@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 10:03:02.192014",
+    "@@last_modified": "2026-12-30 15:36:12.660447",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Maimidwe amawu/vidiyo",
     "xpKindPracticeExercises": "Zochita zolimbitsa thupi",
     "openCanDoPage": "Tsegulani tsamba la {canDo}",
-    "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano."
+    "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano.",
+    "selectEmoji": "Sankhani emoji ya mawu awa",
+    "practiceEmojiChoice": "Kusankha emoji",
+    "practiceEmojiAllChosen": "Mwasankha kale ma emoji a mawu awa",
+    "practiceMaxXp": "Mpaka {xp} XP",
+    "practiceSizeSlider": "Chiwerengero cha zochita"
 }

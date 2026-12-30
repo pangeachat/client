@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-30 10:03:01.230419",
+    "@@last_modified": "2026-12-30 15:36:11.631213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Дуут/видео дуудлага",
     "xpKindPracticeExercises": "Дасгал ажил",
     "openCanDoPage": "{canDo} хуудсыг нээх",
-    "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй."
+    "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй.",
+    "selectEmoji": "Энэ үгэнд эможи сонгоно уу",
+    "practiceEmojiChoice": "Эможи сонголт",
+    "practiceEmojiAllChosen": "Та эдгээр үгэнд эможи сонгосон байна",
+    "practiceMaxXp": "Хамгийн ихдээ {xp} XP",
+    "practiceSizeSlider": "Дасгалын тоо"
 }

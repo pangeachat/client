@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -12,19 +11,24 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 /// The start page every fresh practice session opens on
 /// (practice-exercises.instructions.md, "Start page").
 void main() {
-  late List<Set<LearningSkillsEnum>> changes;
+  late List<Set<PracticeExerciseTypeEnum>> changes;
   late int starts;
+  late List<int> sizes;
+  late List<int> chosen;
 
   setUp(() {
     changes = [];
     starts = 0;
+    sizes = [];
+    chosen = [];
   });
 
   Future<void> pump(
     WidgetTester tester, {
     ConstructTypeEnum type = ConstructTypeEnum.vocab,
-    Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
-    Set<LearningSkillsEnum> available = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> vocabTypes = PracticeSkillsStore.vocabTypes,
+    Set<PracticeExerciseTypeEnum> available = PracticeSkillsStore.vocabTypes,
+    int maxSize = 20,
     bool scoped = false,
     bool offline = false,
   }) async {
@@ -36,12 +40,17 @@ void main() {
           body: PracticeStartPage(
             type: type,
             count: 8,
+            size: 8,
+            maxSize: maxSize,
+            maxXp: 56,
+            onSizeChanged: sizes.add,
+            onSizeChosen: chosen.add,
             emojiWords: const [],
             offline: offline,
             scoped: scoped,
-            skills: skills,
-            availableSkills: available,
-            onSkillsChanged: changes.add,
+            vocabTypes: vocabTypes,
+            availableVocabTypes: available,
+            onVocabTypesChanged: changes.add,
             onStart: () => starts++,
           ),
         ),
@@ -57,12 +66,31 @@ void main() {
 
     expect(find.text('8'), findsOneWidget);
     expect(find.text('words to practice'), findsOneWidget);
-    for (final label in ['Meaning', 'Listening', 'Speaking']) {
+    for (final label in ['Meaning', 'Emoji choice', 'Listening', 'Speaking']) {
       expect(tester.widget<PracticeSkillTile>(chip(label)).selected, isTrue);
     }
 
     await tester.tap(find.text('Start'));
     expect(starts, 1);
+  });
+
+  // Will, 2026-12-30.
+  testWidgets('the slider picks a size and the most XP shows under it', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('Up to 56 XP'), findsOneWidget);
+
+    await tester.drag(find.byType(Slider), const Offset(2000, 0));
+    expect(sizes.last, 20);
+    expect(chosen, hasLength(1));
+  });
+
+  testWidgets('the slider is dimmed with no more words than its least', (
+    tester,
+  ) async {
+    await pump(tester, maxSize: 5);
+    expect(tester.widget<Slider>(find.byType(Slider)).onChanged, isNull);
   });
 
   testWidgets('Start spans the page at its foot', (tester) async {
@@ -80,8 +108,29 @@ void main() {
 
     await tester.tap(chip('Speaking'));
     expect(changes, [
-      {LearningSkillsEnum.reading, LearningSkillsEnum.hearing},
+      {
+        PracticeExerciseTypeEnum.lemmaMeaning,
+        PracticeExerciseTypeEnum.lemmaEmoji,
+        PracticeExerciseTypeEnum.lemmaAudio,
+      },
     ]);
+  });
+
+  testWidgets('a phone shows the tiles two to a line, names in full', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await pump(tester);
+
+    final meaning = tester.getRect(chip('Meaning'));
+    final emoji = tester.getRect(chip('Emoji choice'));
+    final listening = tester.getRect(chip('Listening'));
+    expect(emoji.top, meaning.top);
+    expect(listening.top, greaterThan(meaning.bottom));
+    expect(listening.width, meaning.width);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a screen reader can toggle a tile', (tester) async {
@@ -91,28 +140,32 @@ void main() {
     tester.semantics.tap(find.semantics.byLabel('Speaking'));
     await tester.pump();
     expect(changes, [
-      {LearningSkillsEnum.reading, LearningSkillsEnum.hearing},
+      {
+        PracticeExerciseTypeEnum.lemmaMeaning,
+        PracticeExerciseTypeEnum.lemmaEmoji,
+        PracticeExerciseTypeEnum.lemmaAudio,
+      },
     ]);
     handle.dispose();
   });
 
   testWidgets('the last chip on stays on', (tester) async {
-    await pump(tester, skills: {LearningSkillsEnum.hearing});
+    await pump(tester, vocabTypes: {PracticeExerciseTypeEnum.lemmaAudio});
 
     await tester.tap(chip('Listening'));
     expect(changes, isEmpty);
 
     await tester.tap(chip('Speaking'));
     expect(changes, [
-      {LearningSkillsEnum.hearing, LearningSkillsEnum.speaking},
+      {PracticeExerciseTypeEnum.lemmaAudio, PracticeExerciseTypeEnum.readAloud},
     ]);
   });
 
   testWidgets('a type with no words is disabled', (tester) async {
     await pump(
       tester,
-      skills: {LearningSkillsEnum.reading},
-      available: {LearningSkillsEnum.reading},
+      vocabTypes: {PracticeExerciseTypeEnum.lemmaMeaning},
+      available: {PracticeExerciseTypeEnum.lemmaMeaning},
     );
 
     expect(
@@ -129,28 +182,30 @@ void main() {
     );
   });
 
-  group("a goal's or an activity's practice says why Listening is off:", () {
+  group("a goal's or an activity's practice says why a type is off:", () {
     const pausedToday =
         'You practiced these words this way today. Try again tomorrow.';
     const meaningOnly = 'This practice covers meanings only.';
     const offlineReason = 'Needs an internet connection.';
+    const allChosen = "You've already picked emojis for these words";
 
     Future<void> expectReason(
       WidgetTester tester,
-      Set<LearningSkillsEnum> available,
+      Set<PracticeExerciseTypeEnum> available,
       String reason, {
+      String tile = 'Listening',
       bool offline = false,
     }) async {
       await pump(
         tester,
-        skills: available,
+        vocabTypes: available,
         available: available,
         scoped: true,
         offline: offline,
       );
-      await tester.tap(chip('Listening'));
+      await tester.tap(chip(tile));
       await tester.pumpAndSettle();
-      for (final text in [pausedToday, meaningOnly, offlineReason]) {
+      for (final text in [pausedToday, meaningOnly, offlineReason, allChosen]) {
         expect(find.text(text), text == reason ? findsOneWidget : findsNothing);
       }
       expect(changes, isEmpty);
@@ -158,23 +213,45 @@ void main() {
 
     testWidgets('its words were heard today', (tester) async {
       await expectReason(tester, {
-        LearningSkillsEnum.reading,
-        LearningSkillsEnum.speaking,
+        PracticeExerciseTypeEnum.lemmaMeaning,
+        PracticeExerciseTypeEnum.readAloud,
       }, pausedToday);
     });
 
     testWidgets('its words were heard and read today', (tester) async {
-      await expectReason(tester, {LearningSkillsEnum.speaking}, pausedToday);
+      await expectReason(tester, {
+        PracticeExerciseTypeEnum.readAloud,
+      }, pausedToday);
     });
 
     testWidgets('the learner has used none of its words', (tester) async {
-      await expectReason(tester, {LearningSkillsEnum.reading}, meaningOnly);
+      for (final tile in ['Listening', 'Emoji choice']) {
+        await expectReason(
+          tester,
+          {PracticeExerciseTypeEnum.lemmaMeaning},
+          meaningOnly,
+          tile: tile,
+        );
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('its words all have an emoji', (tester) async {
+      await expectReason(
+        tester,
+        {
+          PracticeExerciseTypeEnum.lemmaMeaning,
+          PracticeExerciseTypeEnum.readAloud,
+        },
+        allChosen,
+        tile: 'Emoji choice',
+      );
     });
 
     testWidgets('it runs offline', (tester) async {
       await expectReason(
         tester,
-        {LearningSkillsEnum.reading},
+        {PracticeExerciseTypeEnum.lemmaMeaning},
         offlineReason,
         offline: true,
       );
@@ -184,8 +261,8 @@ void main() {
   testWidgets('a dimmed type says why on a tap', (tester) async {
     await pump(
       tester,
-      skills: {LearningSkillsEnum.hearing},
-      available: {LearningSkillsEnum.hearing},
+      vocabTypes: {PracticeExerciseTypeEnum.lemmaAudio},
+      available: {PracticeExerciseTypeEnum.lemmaAudio},
     );
 
     await tester.tap(chip('Meaning'));
@@ -218,11 +295,16 @@ void main() {
             body: PracticeStartPage(
               type: ConstructTypeEnum.morph,
               count: 8,
+              size: 8,
+              maxSize: 20,
+              maxXp: 56,
+              onSizeChanged: (_) {},
+              onSizeChosen: (_) {},
               emojiWords: const [],
               offline: offline,
-              skills: const {},
-              availableSkills: const {},
-              onSkillsChanged: changes.add,
+              vocabTypes: const {},
+              availableVocabTypes: const {},
+              onVocabTypesChanged: changes.add,
               grammarTypes: types,
               availableGrammarTypes: available,
               onGrammarTypesChanged: grammarChanges.add,

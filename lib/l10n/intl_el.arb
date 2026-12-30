@@ -3357,7 +3357,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-30 10:02:56.455814",
+    "@@last_modified": "2026-12-30 15:36:06.931572",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10980,5 +10980,10 @@
     "xpKindCalls": "Φωνητικές/βιντεοκλήσεις",
     "xpKindPracticeExercises": "Ασκήσεις εξάσκησης",
     "openCanDoPage": "Άνοιγμα σελίδας {canDo}",
-    "sessionClosedToNewPlayers": "Πολύ αργά! Αυτή η συνεδρία δεν μπορεί να δεχτεί νέους παίκτες."
+    "sessionClosedToNewPlayers": "Πολύ αργά! Αυτή η συνεδρία δεν μπορεί να δεχτεί νέους παίκτες.",
+    "selectEmoji": "Διάλεξε ένα emoji για αυτή τη λέξη",
+    "practiceEmojiChoice": "Επιλογή emoji",
+    "practiceEmojiAllChosen": "Έχεις ήδη διαλέξει emoji για αυτές τις λέξεις",
+    "practiceMaxXp": "Έως {xp} XP",
+    "practiceSizeSlider": "Αριθμός ασκήσεων"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-30 10:03:01.626381",
+    "@@last_modified": "2026-12-30 15:36:12.370003",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Tale-/videosamtaler",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åpne {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere.",
+    "selectEmoji": "Velg en emoji for dette ordet",
+    "practiceEmojiChoice": "Emoji-valg",
+    "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
+    "practiceMaxXp": "Opptil {xp} XP",
+    "practiceSizeSlider": "Antall øvelser"
 }

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_emojis.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_icon_lines.dart';
 
 ConstructIdentifier _word(String lemma) => ConstructIdentifier(
   lemma: lemma,
@@ -129,5 +130,61 @@ void main() {
     expect(find.text('🍎'), findsOneWidget);
     expect(placeholders, findsNothing);
     expect(fetches, isEmpty);
+  });
+
+  group('when the words change', () {
+    Offset at(WidgetTester tester, String emoji) =>
+        tester.getCenter(find.text(emoji));
+
+    testWidgets('a word that stays keeps its place and a new one takes the '
+        'place of one that left', (tester) async {
+      saved = {'a': '🍎', 'b': '🚲', 'c': '☕', 'd': '⏰'};
+      await pump(tester, ['a', 'b', 'c']);
+      final places = [for (final e in '🍎 🚲 ☕'.split(' ')) at(tester, e)];
+
+      await pump(tester, ['b', 'c', 'd']);
+      // Both sides of the flip are there while it turns.
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('🍎'), findsOneWidget);
+      expect(find.text('⏰'), findsOneWidget);
+
+      await tester.pumpAndSettle();
+      expect(find.text('🍎'), findsNothing);
+      expect([for (final e in '⏰ 🚲 ☕'.split(' ')) at(tester, e)], places);
+    });
+
+    testWidgets('one with no replacement fades out and the rest close up', (
+      tester,
+    ) async {
+      saved = {'a': '🍎', 'b': '🚲', 'c': '☕'};
+      await pump(tester, ['a', 'b', 'c']);
+      final before = at(tester, '☕').dx - at(tester, '🍎').dx;
+
+      await pump(tester, ['a', 'c']);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('🚲'), findsOneWidget);
+
+      await tester.pumpAndSettle();
+      expect(find.text('🚲'), findsNothing);
+      expect(at(tester, '☕').dx - at(tester, '🍎').dx, before / 2);
+    });
+  });
+
+  test('up to fifty emojis fit in the height of ten', () {
+    for (final width in [288.0, 343.0, 686.0]) {
+      final ten = PracticeStartIconLines.positions(10, width);
+      for (final count in [20, 50]) {
+        final positions = PracticeStartIconLines.positions(count, width);
+        expect(positions.length, count);
+        expect(
+          positions.last.bottom,
+          lessThanOrEqualTo(ten.last.bottom + 0.01),
+        );
+        for (final rect in positions) {
+          expect(rect.left, greaterThanOrEqualTo(-0.01));
+          expect(rect.right, lessThanOrEqualTo(width + 0.01));
+        }
+      }
+    }
   });
 }

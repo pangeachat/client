@@ -29,7 +29,6 @@ mixin LemmaEmojiSetter {
   /// loses even while the durable answer is still catching up. Keyed by account
   /// and language so that neither an account switch nor an L2 switch inherits
   /// the other's claims.
-  @visibleForTesting
   static bool claimEmojiXP(
     ConstructIdentifier constructId, {
     required String accountId,
@@ -41,6 +40,18 @@ mixin LemmaEmojiSetter {
       '$accountId|$language|${constructId.storageKey}',
     );
   }
+
+  /// Whether the learner has given [constructId] an emoji, counting one chosen
+  /// this app run that has yet to sync.
+  static bool hasChosenEmoji(
+    ConstructIdentifier constructId, {
+    required String accountId,
+    required String language,
+  }) =>
+      constructId.userSetEmoji != null ||
+      _claimedEmojiXP.contains(
+        '$accountId|$language|${constructId.storageKey}',
+      );
 
   /// Saves [emoji] for the word, and returns whether the learner's room has it.
   Future<bool> setLemmaEmoji(

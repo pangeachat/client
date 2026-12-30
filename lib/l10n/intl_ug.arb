@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-30 10:03:04.964016",
+    "@@last_modified": "2026-12-30 15:36:15.794582",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "ئاۋازلىق/سىنلىق تېلېفونلار",
     "xpKindPracticeExercises": "مەشقىي كۆنۈكمىلەر",
     "openCanDoPage": "{canDo} بېتىنى ئېچىڭ",
-    "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ."
+    "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ.",
+    "selectEmoji": "بۇ سۆز ئۈچۈن بىر ئېموجى تاللاڭ",
+    "practiceEmojiChoice": "ئېموجى تاللاش",
+    "practiceEmojiAllChosen": "بۇ سۆزلەر ئۈچۈن ئېموجى تاللاپ بولدىڭىز",
+    "practiceMaxXp": "{xp} XP غىچە",
+    "practiceSizeSlider": "مەشقلەر سانى"
 }

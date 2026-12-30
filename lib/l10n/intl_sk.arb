@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 10:03:03.034851",
+    "@@last_modified": "2026-12-30 15:36:13.685754",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11050,5 +11050,10 @@
     "xpKindCalls": "Hlasové/videohovory",
     "xpKindPracticeExercises": "Cvičné úlohy",
     "openCanDoPage": "Otvoriť stránku {canDo}",
-    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov."
+    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov.",
+    "selectEmoji": "Vyberte emoji pre toto slovo",
+    "practiceEmojiChoice": "Výber emoji",
+    "practiceEmojiAllChosen": "Pre tieto slová ste už vybrali emoji",
+    "practiceMaxXp": "Až {xp} XP",
+    "practiceSizeSlider": "Počet cvičení"
 }

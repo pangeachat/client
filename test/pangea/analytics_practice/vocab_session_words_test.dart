@@ -6,10 +6,10 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_extra_target_generator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -31,15 +31,17 @@ AnalyticsPracticeTarget _ranked(String lemma) => AnalyticsPracticeTarget(
 
 PracticeWord _word(
   String lemma, [
-  Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
-]) => PracticeWord(token: _token(lemma), skills: skills);
+  Set<PracticeExerciseTypeEnum> vocabTypes = PracticeSkillsStore.vocabTypes,
+]) => PracticeWord(token: _token(lemma), types: vocabTypes);
 
 AnalyticsPracticeSessionModel _session(
   List<PracticeWord> words,
-  Set<LearningSkillsEnum> skills,
-) => AnalyticsPracticeSessionModel.vocab(
+  Set<PracticeExerciseTypeEnum> vocabTypes, {
+  int size = 10,
+}) => AnalyticsPracticeSessionModel.vocab(
+  size: size,
   words: words,
-  skills: skills,
+  vocabTypes: vocabTypes,
   userL1: 'en',
   userL2: 'es',
 );
@@ -64,9 +66,11 @@ void main() {
   group('rankVocabWords', () {
     test('the meaning and listening rankings take turns, each word once', () {
       final words = AnalyticsPracticeSessionRepo.rankVocabWords(
-        [_ranked('a'), _ranked('b'), _ranked('c')],
-        [_ranked('b'), _ranked('d')],
-        skillsOf: (_) => PracticeSkillsStore.vocabSkills,
+        [
+          [_ranked('a'), _ranked('b'), _ranked('c')],
+          [_ranked('b'), _ranked('d')],
+        ],
+        typesOf: (_) => PracticeSkillsStore.vocabTypes,
         total: 15,
       );
       expect([for (final w in words) w.token.lemma.text], ['a', 'b', 'd', 'c']);
@@ -74,12 +78,25 @@ void main() {
 
     test('stops at the session size', () {
       final words = AnalyticsPracticeSessionRepo.rankVocabWords(
-        [for (var i = 0; i < 20; i++) _ranked('m$i')],
-        [for (var i = 0; i < 20; i++) _ranked('l$i')],
-        skillsOf: (_) => PracticeSkillsStore.vocabSkills,
+        [
+          [for (var i = 0; i < 20; i++) _ranked('m$i')],
+          [for (var i = 0; i < 20; i++) _ranked('l$i')],
+        ],
+        typesOf: (_) => PracticeSkillsStore.vocabTypes,
         total: 15,
       );
       expect(words.length, 15);
+    });
+
+    test('leaves out words already picked', () {
+      final words = AnalyticsPracticeSessionRepo.rankVocabWords(
+        [
+          [_ranked('a'), _ranked('b')],
+        ],
+        typesOf: (_) => PracticeSkillsStore.vocabTypes,
+        except: {_token('a').vocabConstructID},
+      );
+      expect([for (final w in words) w.token.lemma.text], ['b']);
     });
   });
 
@@ -154,7 +171,7 @@ void main() {
         except: {'precio'},
       );
       expect([for (final w in words) w.token.lemma.text], ['Casa', 'fresa']);
-      expect(words.last.skills, {LearningSkillsEnum.reading});
+      expect(words.last.types, {PracticeExerciseTypeEnum.lemmaMeaning});
       expect(
         [for (final id in words.last.distractorCandidates) id.lemma],
         ['casa', 'precio'],
@@ -164,12 +181,12 @@ void main() {
     test('keeps its scope when the start page changes the exercise types', () {
       final session = AnalyticsPracticeSessionModel.vocab(
         words: [_word('a')],
-        skills: PracticeSkillsStore.vocabSkills,
+        vocabTypes: PracticeSkillsStore.vocabTypes,
         userL1: 'en',
         userL2: 'es',
         activityRoomId: 'r1',
         scopeLabel: 'At the fruit market',
-      ).withSkills({LearningSkillsEnum.reading});
+      ).withVocabTypes({PracticeExerciseTypeEnum.lemmaMeaning});
       expect(session.activityRoomId, 'r1');
       expect(session.scopeLabel, 'At the fruit market');
     });
@@ -179,61 +196,177 @@ void main() {
     final words = [for (var i = 0; i < 15; i++) _word('w$i')];
 
     test('every word gets one exercise and the types come out even', () {
-      final session = _session(words, PracticeSkillsStore.vocabSkills);
+      final session = _session(words, PracticeSkillsStore.vocabTypes);
 
       expect(session.practiceTargets.length, 15);
       expect(_types(session), {
-        'lemmaAudio': 5,
-        'readAloud': 5,
-        'lemmaMeaning': 5,
+        'lemmaAudio': 4,
+        'readAloud': 4,
+        'lemmaEmoji': 4,
+        'lemmaMeaning': 3,
       });
       expect(session.plannedPoints.length, 10);
     });
 
-    test('the words stay the same whatever the chips', () {
-      final all = _session(words, PracticeSkillsStore.vocabSkills);
-      for (final skills in [
-        {LearningSkillsEnum.reading},
-        {LearningSkillsEnum.hearing, LearningSkillsEnum.speaking},
-        {LearningSkillsEnum.speaking},
+    test('words every type suits stay the same whatever the chips', () {
+      final all = _session(words, PracticeSkillsStore.vocabTypes);
+      for (final vocabTypes in [
+        {PracticeExerciseTypeEnum.lemmaMeaning},
+        {
+          PracticeExerciseTypeEnum.lemmaAudio,
+          PracticeExerciseTypeEnum.readAloud,
+        },
+        {PracticeExerciseTypeEnum.readAloud},
       ]) {
-        expect(_lemmas(all.withSkills(skills)), _lemmas(all));
+        expect(_lemmas(all.withVocabTypes(vocabTypes)), _lemmas(all));
       }
-      expect(_types(all.withSkills({LearningSkillsEnum.speaking})), {
+      expect(_types(all.withVocabTypes({PracticeExerciseTypeEnum.readAloud})), {
         'readAloud': 15,
       });
     });
 
-    test('a word left with no exercise drops out and no spare replaces it', () {
-      final mixed = [
-        _word('meaningOnly', {LearningSkillsEnum.reading}),
-        ...words.skip(1),
-      ];
-      final session = _session(mixed, {LearningSkillsEnum.hearing});
-
-      expect(_lemmas(session), [for (var i = 1; i < 10; i++) 'w$i']);
-      expect(session.practiceTargets.length, 14);
+    // Will, 2026-12-30.
+    test('the next word that suits the types takes the place of one that '
+        'does not', () {
+      final session = _session(
+        [
+          _word('meaningOnly', {PracticeExerciseTypeEnum.lemmaMeaning}),
+          ...words,
+        ],
+        {PracticeExerciseTypeEnum.lemmaAudio},
+      );
+      expect(_lemmas(session), [for (var i = 0; i < 10; i++) 'w$i']);
     });
 
-    test('a type no planned word can take is unavailable', () {
-      final session = _session([
-        for (var i = 0; i < 10; i++) _word('w$i', {LearningSkillsEnum.reading}),
-        _word('spare'),
-      ], PracticeSkillsStore.vocabSkills);
+    test('a session is as long as asked, or as there are suited words', () {
+      final many = [for (var i = 0; i < 30; i++) _word('w$i')];
+      final session = _session(many, PracticeSkillsStore.vocabTypes, size: 7);
+      expect(_lemmas(session).length, 7);
+      expect(session.practiceTargets.length, 12);
+      expect(session.maxSize, 30);
+      expect(
+        _session([
+          for (var i = 0; i < 70; i++) _word('w$i'),
+        ], PracticeSkillsStore.vocabTypes).maxSize,
+        50,
+      );
 
-      expect(session.availableSkills, {LearningSkillsEnum.reading});
-      expect(session.skills, {LearningSkillsEnum.reading});
+      final longer = session.withSize(20);
+      expect(_lemmas(longer).length, 20);
+      expect(_lemmas(longer).take(7), _lemmas(session));
+
+      final few = _session(many.take(6).toList(), {
+        PracticeExerciseTypeEnum.readAloud,
+      }, size: 20);
+      expect(few.maxSize, 6);
+      expect(few.plannedSize, 6);
+      expect(_lemmas(few).length, 6);
+    });
+
+    test('the size asked for comes back when the types have the words', () {
+      final session = _session(
+        [
+          for (var i = 0; i < 12; i++)
+            _word('w$i', {
+              PracticeExerciseTypeEnum.lemmaMeaning,
+              if (i < 4) PracticeExerciseTypeEnum.lemmaEmoji,
+            }),
+        ],
+        {PracticeExerciseTypeEnum.lemmaMeaning},
+        size: 12,
+      );
+      final emoji = session.withVocabTypes({
+        PracticeExerciseTypeEnum.lemmaEmoji,
+      });
+      expect(emoji.plannedSize, 4);
+      expect(
+        emoji.withVocabTypes({
+          PracticeExerciseTypeEnum.lemmaMeaning,
+        }).plannedSize,
+        12,
+      );
+    });
+
+    test('a session longer than the default finishes at its own length', () {
+      final session = _session(
+        [for (var i = 0; i < 30; i++) _word('w$i')],
+        {PracticeExerciseTypeEnum.lemmaMeaning},
+        size: 20,
+      );
+      for (var i = 0; i < 19; i++) {
+        session.completeExercise();
+      }
+      expect(session.isComplete, isFalse);
+      session.completeExercise();
+      expect(session.isComplete, isTrue);
+    });
+
+    test('the most XP is every answer and both bonuses', () {
+      int xp(PracticeExerciseTypeEnum type, {int size = 10}) =>
+          _session(words, {type}, size: size).maxXp;
+      // 5 and 2 bonuses; 3 and 2.
+      expect(xp(PracticeExerciseTypeEnum.lemmaMeaning), 70);
+      expect(xp(PracticeExerciseTypeEnum.lemmaMeaning, size: 5), 35);
+      expect(xp(PracticeExerciseTypeEnum.lemmaEmoji), 50);
+      // Four words heard; the word and seven others read.
+      expect(xp(PracticeExerciseTypeEnum.lemmaAudio), 280);
+      expect(xp(PracticeExerciseTypeEnum.readAloud), 490);
+    });
+
+    test('extra words need a message and to be able to take the type', () {
+      ConstructUses seen(String lemma, {bool inMessage = true}) =>
+          ConstructUses(
+            lemma: lemma,
+            constructType: ConstructTypeEnum.vocab,
+            category: 'noun',
+            uses: [
+              OneConstructUse(
+                useType: ConstructUseTypeEnum.ga,
+                lemma: lemma,
+                constructType: ConstructTypeEnum.vocab,
+                metadata: ConstructUseMetaData(
+                  roomId: inMessage ? 'r' : null,
+                  eventId: inMessage ? 'e' : null,
+                  timeStamp: DateTime.utc(2026, 12),
+                ),
+                category: 'noun',
+                form: lemma,
+                xp: 1,
+              ),
+            ],
+          );
+      final targets = VocabExtraTargetGenerator.get(
+        [seen('casa'), seen('perro'), seen('pan', inMessage: false)],
+        PracticeExerciseTypeEnum.lemmaEmoji,
+        canTake: (construct) => construct.lemma != 'perro',
+      );
+      expect(
+        [for (final t in targets) t.target.tokens.first.lemma.text],
+        ['casa'],
+      );
+    });
+
+    test('a type no word can take is unavailable', () {
+      final session = _session([
+        for (var i = 0; i < 10; i++)
+          _word('w$i', {PracticeExerciseTypeEnum.lemmaMeaning}),
+      ], PracticeSkillsStore.vocabTypes);
+
+      expect(session.availableVocabTypes, {
+        PracticeExerciseTypeEnum.lemmaMeaning,
+      });
+      expect(session.vocabTypes, {PracticeExerciseTypeEnum.lemmaMeaning});
     });
 
     test('chips none of the words can take fall back to what they can', () {
       final session = _session(
         [
-          _word('a', {LearningSkillsEnum.reading}),
+          _word('a', {PracticeExerciseTypeEnum.lemmaMeaning}),
         ],
-        {LearningSkillsEnum.speaking},
+        {PracticeExerciseTypeEnum.readAloud},
       );
 
-      expect(session.skills, {LearningSkillsEnum.reading});
+      expect(session.vocabTypes, {PracticeExerciseTypeEnum.lemmaMeaning});
       expect(_lemmas(session), ['a']);
     });
   });

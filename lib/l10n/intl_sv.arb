@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:03.926083",
+    "@@last_modified": "2026-12-30 15:36:14.500823",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10623,5 +10623,10 @@
     "xpKindCalls": "Röst-/videosamtal",
     "xpKindPracticeExercises": "Övningsuppgifter",
     "openCanDoPage": "Öppna {canDo}-sidan",
-    "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare."
+    "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare.",
+    "selectEmoji": "Välj en emoji för det här ordet",
+    "practiceEmojiChoice": "Val av emoji",
+    "practiceEmojiAllChosen": "Du har redan valt emojis för dessa ord",
+    "practiceMaxXp": "Upp till {xp} XP",
+    "practiceSizeSlider": "Antal övningar"
 }

@@ -339,6 +339,8 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                       if (switch (exercise) {
                                             VocabMeaningPracticeExerciseModel() =>
                                               InstructionsEnum.selectMeaning,
+                                            VocabEmojiPracticeExerciseModel() =>
+                                              InstructionsEnum.selectEmoji,
                                             VocabAudioPracticeExerciseModel() =>
                                               InstructionsEnum.selectHeardWords,
                                             _ => null,

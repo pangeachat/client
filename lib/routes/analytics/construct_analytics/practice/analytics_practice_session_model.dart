@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'package:uuid/uuid.dart';
@@ -7,7 +9,6 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
@@ -217,27 +218,24 @@ class AnalyticsPracticeTarget {
 /// "Start page").
 class PracticeWord {
   final PangeaToken token;
-  final Set<LearningSkillsEnum> skills;
+  final Set<PracticeExerciseTypeEnum> types;
 
   /// Wrong answers for its meaning exercise, for a word from a Mission plan.
   final List<ConstructIdentifier> distractorCandidates;
 
   const PracticeWord({
     required this.token,
-    required this.skills,
+    required this.types,
     this.distractorCandidates = const [],
   });
 
-  AnalyticsPracticeTarget targetFor(LearningSkillsEnum skill) =>
+  AnalyticsPracticeTarget targetFor(PracticeExerciseTypeEnum exerciseType) =>
       AnalyticsPracticeTarget(
         target: PracticeTarget(
           tokens: [token],
-          exerciseType: switch (skill) {
-            LearningSkillsEnum.hearing => PracticeExerciseTypeEnum.lemmaAudio,
-            LearningSkillsEnum.speaking => PracticeExerciseTypeEnum.readAloud,
-            _ => PracticeExerciseTypeEnum.lemmaMeaning,
-          },
-          distractorCandidates: skill == LearningSkillsEnum.reading
+          exerciseType: exerciseType,
+          distractorCandidates:
+              exerciseType == PracticeExerciseTypeEnum.lemmaMeaning
               ? distractorCandidates
               : const [],
         ),
@@ -274,8 +272,8 @@ class AnalyticsPracticeSessionModel {
   /// The exercise types this vocab session practices, and those this device
   /// had words for when it was picked, for the start page's chips; both
   /// empty for grammar. See practice-exercises.instructions.md, "Start page".
-  final Set<LearningSkillsEnum> skills;
-  final Set<LearningSkillsEnum> availableSkills;
+  final Set<PracticeExerciseTypeEnum> vocabTypes;
+  final Set<PracticeExerciseTypeEnum> availableVocabTypes;
 
   /// A vocab session's words, in the order picked; empty for grammar.
   final List<PracticeWord> words;
@@ -292,10 +290,15 @@ class AnalyticsPracticeSessionModel {
   final Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>>
   grammarPools;
 
-  /// How many exercises the session plans to show, when fewer than
-  /// [AnalyticsPracticeConstants.practiceGroupSize] because some of its words
-  /// have no exercise among the start page's chips.
-  final int? plannedSize;
+  /// How many exercises the learner asked for on the start page, and how many
+  /// the types on have words or grammar for, up to
+  /// [AnalyticsPracticeConstants.maxGroupSize].
+  final int size;
+  final int maxSize;
+
+  /// How many exercises the session plans to show: [size], or [maxSize] when
+  /// that is fewer.
+  int get plannedSize => min(size, maxSize);
 
   /// Written on every use this session records, so a teacher's view can
   /// group them without guessing from their times.
@@ -314,100 +317,113 @@ class AnalyticsPracticeSessionModel {
     this.activityRoomId,
     this.scopeLabel,
     this.offline = false,
-    this.skills = const {},
-    this.availableSkills = const {},
+    this.vocabTypes = const {},
+    this.availableVocabTypes = const {},
     this.words = const [],
     this.grammarTypes = const {},
     this.availableGrammarTypes = const {},
     this.grammarPools = const {},
-    this.plannedSize,
+    this.size = AnalyticsPracticeConstants.practiceGroupSize,
+    this.maxSize = AnalyticsPracticeConstants.maxGroupSize,
     AnalyticsPracticeSessionState? state,
   }) : id = id ?? const Uuid().v4(),
        state = state ?? const AnalyticsPracticeSessionState();
 
-  /// A vocab session over [words]: the first
-  /// [AnalyticsPracticeConstants.practiceGroupSize] are the ones it plans to
-  /// show and the rest are spares. It practices the [skills] its planned
-  /// words can take, or all of those when none of [skills] can be. A word
-  /// left with no exercise drops out, and no spare takes its place.
+  /// A vocab session of [size] exercises over the first of [words] that the
+  /// [vocabTypes] suit, with a few spares behind them. It practices the
+  /// [vocabTypes] its words can take, or all of those when none of
+  /// [vocabTypes] can be (Will, 2026-12-30: whatever is on, the session fills
+  /// with words that suit it).
   factory AnalyticsPracticeSessionModel.vocab({
     required List<PracticeWord> words,
-    required Set<LearningSkillsEnum> skills,
+    required Set<PracticeExerciseTypeEnum> vocabTypes,
     required String userL1,
     required String userL2,
+    int size = AnalyticsPracticeConstants.practiceGroupSize,
     String? missionId,
     String? activityRoomId,
     String? scopeLabel,
     bool offline = false,
   }) {
-    final groupSize = AnalyticsPracticeConstants.practiceGroupSize;
-    final available = {
-      for (final word in words.take(groupSize)) ...word.skills,
-    };
-    var practiced = skills.intersection(available);
+    final available = {for (final word in words) ...word.types};
+    var practiced = vocabTypes.intersection(available);
     if (practiced.isEmpty) practiced = available;
-    final planned = [
-      for (final word in words.take(groupSize))
-        if (word.skills.any(practiced.contains)) word,
-    ];
-    final spares = [
-      for (final word in words.skip(groupSize))
-        if (word.skills.any(practiced.contains)) word,
+    final suited = [
+      for (final word in words)
+        if (word.types.any(practiced.contains)) word,
     ];
     return AnalyticsPracticeSessionModel(
       type: ConstructTypeEnum.vocab,
-      practiceTargets: dealSkills([...planned, ...spares], practiced),
+      practiceTargets: dealVocabTypes(
+        suited.take(size + AnalyticsPracticeConstants.errorBufferSize).toList(),
+        practiced,
+      ),
       userL1: userL1,
       userL2: userL2,
       missionId: missionId,
       activityRoomId: activityRoomId,
       scopeLabel: scopeLabel,
       offline: offline,
-      skills: practiced,
-      availableSkills: available,
+      vocabTypes: practiced,
+      availableVocabTypes: available,
       words: words,
-      plannedSize: planned.length,
+      size: size,
+      maxSize: min(AnalyticsPracticeConstants.maxGroupSize, suited.length),
     );
   }
 
-  /// The same words dealt for other start page chips.
-  AnalyticsPracticeSessionModel withSkills(Set<LearningSkillsEnum> skills) =>
-      AnalyticsPracticeSessionModel.vocab(
-        words: words,
-        skills: skills,
-        userL1: userL1,
-        userL2: userL2,
-        missionId: missionId,
-        activityRoomId: activityRoomId,
-        scopeLabel: scopeLabel,
-        offline: offline,
-      );
+  /// The same words dealt for other start page chips or another size.
+  AnalyticsPracticeSessionModel withVocabTypes(
+    Set<PracticeExerciseTypeEnum> vocabTypes, {
+    int? size,
+  }) => AnalyticsPracticeSessionModel.vocab(
+    words: words,
+    vocabTypes: vocabTypes,
+    userL1: userL1,
+    userL2: userL2,
+    size: size ?? this.size,
+    missionId: missionId,
+    activityRoomId: activityRoomId,
+    scopeLabel: scopeLabel,
+    offline: offline,
+  );
 
-  /// Listening first on a tie, then speaking, so the two take turns.
-  static const List<LearningSkillsEnum> _dealOrder = [
-    LearningSkillsEnum.hearing,
-    LearningSkillsEnum.speaking,
-    LearningSkillsEnum.reading,
+  /// The same session with [size] exercises.
+  AnalyticsPracticeSessionModel withSize(int size) =>
+      type == ConstructTypeEnum.vocab
+      ? withVocabTypes(vocabTypes, size: size)
+      : withGrammarTypes(grammarTypes, size: size);
+
+  /// Listening first on a tie, then speaking, so the two take turns; then
+  /// emoji choice, which a word can only have once.
+  static const List<PracticeExerciseTypeEnum> _dealOrder = [
+    PracticeExerciseTypeEnum.lemmaAudio,
+    PracticeExerciseTypeEnum.readAloud,
+    PracticeExerciseTypeEnum.lemmaEmoji,
+    PracticeExerciseTypeEnum.lemmaMeaning,
   ];
 
-  /// One exercise per word: each gets the type among [skills] it can take
+  /// One exercise per word: each gets the type among [vocabTypes] it can take
   /// that has been dealt least so far. An even share keeps speaking in every
   /// session that has it on without an item that needs a microphone and the
   /// network dominating it (practice-targets.instructions.md, "Which words come
   /// first").
   @visibleForTesting
-  static List<AnalyticsPracticeTarget> dealSkills(
+  static List<AnalyticsPracticeTarget> dealVocabTypes(
     List<PracticeWord> words,
-    Set<LearningSkillsEnum> skills,
+    Set<PracticeExerciseTypeEnum> vocabTypes,
   ) {
-    final dealt = <LearningSkillsEnum, int>{};
+    final dealt = <PracticeExerciseTypeEnum, int>{};
     final targets = <AnalyticsPracticeTarget>[];
     for (final word in words) {
-      LearningSkillsEnum? pick;
-      for (final skill in _dealOrder) {
-        if (!skills.contains(skill) || !word.skills.contains(skill)) continue;
-        if (pick == null || (dealt[skill] ?? 0) < (dealt[pick] ?? 0)) {
-          pick = skill;
+      PracticeExerciseTypeEnum? pick;
+      for (final exerciseType in _dealOrder) {
+        if (!vocabTypes.contains(exerciseType) ||
+            !word.types.contains(exerciseType)) {
+          continue;
+        }
+        if (pick == null || (dealt[exerciseType] ?? 0) < (dealt[pick] ?? 0)) {
+          pick = exerciseType;
         }
       }
       if (pick == null) continue;
@@ -426,6 +442,7 @@ class AnalyticsPracticeSessionModel {
     required Set<PracticeExerciseTypeEnum> types,
     required String userL1,
     required String userL2,
+    int size = AnalyticsPracticeConstants.practiceGroupSize,
     bool offline = false,
   }) {
     final available = {
@@ -439,7 +456,7 @@ class AnalyticsPracticeSessionModel {
       practiceTargets: dealGrammar(
         pools,
         practiced,
-        total: AnalyticsPracticeConstants.targetsToGenerate,
+        total: size + AnalyticsPracticeConstants.errorBufferSize,
       ),
       userL1: userL1,
       userL2: userL2,
@@ -447,15 +464,23 @@ class AnalyticsPracticeSessionModel {
       grammarTypes: practiced,
       availableGrammarTypes: available,
       grammarPools: pools,
+      size: size,
+      maxSize: min(
+        AnalyticsPracticeConstants.maxGroupSize,
+        practiced.fold(0, (sum, type) => sum + pools[type]!.length),
+      ),
     );
   }
 
-  /// The same grammar targets shared for other start page tiles.
+  /// The same grammar targets shared for other start page tiles or another
+  /// size.
   AnalyticsPracticeSessionModel withGrammarTypes(
-    Set<PracticeExerciseTypeEnum> types,
-  ) => AnalyticsPracticeSessionModel.grammar(
+    Set<PracticeExerciseTypeEnum> types, {
+    int? size,
+  }) => AnalyticsPracticeSessionModel.grammar(
     pools: grammarPools,
     types: types,
+    size: size ?? this.size,
     userL1: userL1,
     userL2: userL2,
     offline: offline,
@@ -491,15 +516,12 @@ class AnalyticsPracticeSessionModel {
   }
 
   // Maximum activities to attempt (including skips)
-  int get _maxAttempts => AnalyticsPracticeConstants.targetsToGenerate
-      .clamp(0, practiceTargets.length)
-      .toInt();
+  int get _maxAttempts => min(
+    size + AnalyticsPracticeConstants.errorBufferSize,
+    practiceTargets.length,
+  );
 
-  int get _completionGoal =>
-      (plannedSize ?? AnalyticsPracticeConstants.practiceGroupSize).clamp(
-        0,
-        practiceTargets.length,
-      );
+  int get _completionGoal => min(plannedSize, practiceTargets.length);
 
   // Total attempted so far (completed + skipped)
   int get _totalAttempted => state.currentIndex + state.skippedActivities;
@@ -535,6 +557,32 @@ class AnalyticsPracticeSessionModel {
     ];
   }
 
+  /// The most XP the planned exercises can pay: every answer right, and both
+  /// finishing bonuses. A listening or speaking item pays per word of a
+  /// sentence that is not known yet, so it counts the most words one can have.
+  int get maxXp =>
+      plannedTargets.fold(0, (sum, planned) => sum + _maxXpOf(planned.target));
+
+  static int _maxXpOf(PracticeTarget target) {
+    final correct = target.exerciseType.correctUse.pointValue;
+    final (answers, otherWordsXp, otherWords) = switch (target.exerciseType) {
+      PracticeExerciseTypeEnum.lemmaAudio => (
+        1 + AnalyticsPracticeConstants.listeningMaxOtherAnswers,
+        0,
+        0,
+      ),
+      PracticeExerciseTypeEnum.readAloud => (
+        1,
+        ConstructUseTypeEnum.pvm.pointValue,
+        AnalyticsPracticeConstants.readAloudMaxWords - 1,
+      ),
+      _ => (target.tokens.length, 0, 0),
+    };
+    return answers * correct +
+        otherWords * otherWordsXp +
+        2 * (answers + otherWords) * ConstructUseTypeEnum.bonus.pointValue;
+  }
+
   double get progress {
     final possibleCompletions =
         (state.currentIndex + _maxAttempts - _totalAttempted).clamp(
@@ -563,8 +611,6 @@ class AnalyticsPracticeSessionModel {
 
   /// Returns congratulations message based on performance
   String getCompletionMessage(BuildContext context) {
-    final hasTimeBonus =
-        state.bonusClockSeconds <= AnalyticsPracticeConstants.timeForBonus;
     final hintsUsed = state.hintsUsed;
 
     final bool perfectAccuracy = state.accuracy == 100;
@@ -575,7 +621,7 @@ class AnalyticsPracticeSessionModel {
     final conditionsMet = [
       perfectAccuracy,
       !hintsAvailable || noHintsUsed,
-      hasTimeBonus,
+      earnsTimeBonus,
     ].where((c) => c).length;
 
     if (conditionsMet == 3) {
@@ -606,8 +652,18 @@ class AnalyticsPracticeSessionModel {
 
   /// Ends the session and fixes its bonus uses, so the ones recorded are the
   /// ones the completion view measures.
-  void finishSession() =>
-      state = state.copyWith(finished: true, bonusUses: state.earnedBonusUses);
+  void finishSession() => state = state.copyWith(
+    finished: true,
+    bonusUses: state.earnedBonusUses(timeBonus: earnsTimeBonus),
+  );
+
+  /// The longest the session's clock can run and still earn the speed bonus.
+  int get secondsForBonus =>
+      plannedSize * AnalyticsPracticeConstants.bonusSecondsPerExercise;
+
+  bool get earnsTimeBonus => state.bonusClockSeconds <= secondsForBonus;
+
+  int get timeBonusXP => earnsTimeBonus ? state._bonusXP : 0;
 
   void completeExercise() =>
       state = state.copyWith(currentIndex: state.currentIndex + 1);
@@ -656,6 +712,10 @@ class AnalyticsPracticeSessionModel {
       activityRoomId: json['activityRoomId'] as String?,
       scopeLabel: json['scopeLabel'] as String?,
       offline: json['offline'] as bool? ?? false,
+      size:
+          json['size'] as int? ?? AnalyticsPracticeConstants.practiceGroupSize,
+      maxSize:
+          json['maxSize'] as int? ?? AnalyticsPracticeConstants.maxGroupSize,
       state: AnalyticsPracticeSessionState.fromJson(json),
     );
   }
@@ -672,6 +732,8 @@ class AnalyticsPracticeSessionModel {
       if (activityRoomId != null) 'activityRoomId': activityRoomId,
       if (scopeLabel != null) 'scopeLabel': scopeLabel,
       'offline': offline,
+      'size': size,
+      'maxSize': maxSize,
       ...state.toJson(),
     };
   }
@@ -725,12 +787,7 @@ class AnalyticsPracticeSessionState {
 
   bool get _giveAccuracyBonus => accuracy >= 100.0;
 
-  bool get _giveTimeBonus =>
-      bonusClockSeconds <= AnalyticsPracticeConstants.timeForBonus;
-
   int get accuracyBonusXP => _giveAccuracyBonus ? _bonusXP : 0;
-
-  int get timeBonusXP => _giveTimeBonus ? _bonusXP : 0;
 
   int get _bonusXP => _bonusUses.fold(0, (sum, use) => sum + use.xp);
 
@@ -739,9 +796,9 @@ class AnalyticsPracticeSessionState {
 
   /// The bonus uses the answers so far earn, freshly stamped on each read;
   /// [AnalyticsPracticeSessionModel.finishSession] fixes them as [bonusUses].
-  List<OneConstructUse> get earnedBonusUses => [
+  List<OneConstructUse> earnedBonusUses({required bool timeBonus}) => [
     if (_giveAccuracyBonus) ..._bonusUses,
-    if (_giveTimeBonus) ..._bonusUses,
+    if (timeBonus) ..._bonusUses,
   ];
 
   OneConstructUse _bonusUse(OneConstructUse originalUse) => OneConstructUse(

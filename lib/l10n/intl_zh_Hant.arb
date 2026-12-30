@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:04.991036",
+    "@@last_modified": "2026-12-30 15:36:16.047817",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10217,5 +10217,10 @@
     "xpKindCalls": "語音/視訊通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "開啟 {canDo} 頁面",
-    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。"
+    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。",
+    "selectEmoji": "為這個單字挑選一個表情符號",
+    "practiceEmojiChoice": "表情符號選擇",
+    "practiceEmojiAllChosen": "您已為這些單字挑選了表情符號",
+    "practiceMaxXp": "高達 {xp} 經驗值",
+    "practiceSizeSlider": "練習數量"
 }

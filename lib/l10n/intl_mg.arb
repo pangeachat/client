@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 10:03:00.978966",
+    "@@last_modified": "2026-12-30 15:36:11.580852",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Antso am-peo/video",
     "xpKindPracticeExercises": "Fanazaran-tena",
     "openCanDoPage": "Sokafy ny pejy {canDo}",
-    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!"
+    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!",
+    "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
+    "practiceEmojiChoice": "Safidy emoji",
+    "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
+    "practiceMaxXp": "Hatramin'ny {xp} XP",
+    "practiceSizeSlider": "Isan'ny fanazaran-tena"
 }

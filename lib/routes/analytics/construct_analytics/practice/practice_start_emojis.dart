@@ -42,11 +42,15 @@ class PracticeStartEmojis extends StatefulWidget {
 }
 
 class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
-  late List<String?> _emojis;
-  int _pending = 0;
+  /// The word in each slot. A word that stays keeps its slot when the words
+  /// change, so only the slots of those that left flip or fade.
+  final List<ConstructIdentifier?> _slots = [];
+  final Map<ConstructIdentifier, String?> _emojis = {};
+  final Set<ConstructIdentifier> _fetching = {};
 
-  /// Bumped when the words change, so a fetch for the old ones is dropped.
-  int _generation = 0;
+  /// Words already shown, or left out, with every fetch settled: a fetch for a
+  /// newer word does not bring back a placeholder for them.
+  final Set<ConstructIdentifier> _settled = {};
 
   @override
   void initState() {
@@ -63,70 +67,89 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
     }
   }
 
+  bool get _waiting => widget.words.any(_fetching.contains);
+
   void _resolve() {
-    final generation = ++_generation;
-    _emojis = [for (final word in widget.words) widget.savedEmojiOf(word)];
-    _pending = 0;
-    if (widget.offline) return;
-    for (var i = 0; i < _emojis.length; i++) {
-      if (_emojis[i] != null) continue;
-      _pending++;
-      _fetch(i, generation);
+    final words = widget.words.toSet();
+    final added = words.difference(_slots.toSet()).iterator;
+    for (var i = 0; i < _slots.length; i++) {
+      if (words.contains(_slots[i])) continue;
+      _slots[i] = added.moveNext() ? added.current : null;
     }
+    while (added.moveNext()) {
+      _slots.add(added.current);
+    }
+
+    for (final word in words) {
+      final saved = widget.savedEmojiOf(word);
+      if (saved != null) _emojis[word] = saved;
+      if (_emojis.containsKey(word) || widget.offline) continue;
+      if (_fetching.add(word)) _fetch(word);
+    }
+    if (!_waiting) _settled.addAll(words);
   }
 
-  Future<void> _fetch(int index, int generation) async {
-    final word = widget.words[index];
+  Future<void> _fetch(ConstructIdentifier word) async {
     String? emoji;
     try {
       emoji = await widget.fetchEmojiOf(word);
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'index': index});
+      ErrorHandler.logError(e: e, s: s, data: {});
     }
-    if (!mounted || generation != _generation) return;
+    if (!mounted) return;
     setState(() {
-      _emojis[index] = emoji;
-      _pending--;
+      _emojis[word] = emoji;
+      _fetching.remove(word);
+      if (!_waiting) _settled.addAll(widget.words);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final settled = _pending == 0;
-    // Each emoji shows once. Until every fetch settles, a word with no emoji
-    // yet, or one already shown, keeps a placeholder slot.
+    // Each emoji shows once. Until every fetch settles, a new word with no
+    // emoji yet, or one already shown, keeps a placeholder.
+    final waiting = _waiting;
     final shown = <String>{};
-    final slots = <String?>[
-      for (final emoji in _emojis)
-        if (emoji != null && shown.add(emoji)) emoji else if (!settled) null,
+    final slots = [
+      for (final word in _slots)
+        if (word == null)
+          (emoji: null, placeholder: false)
+        else if (_emojis[word] case final emoji? when shown.add(emoji))
+          (emoji: emoji, placeholder: false)
+        else
+          (emoji: null, placeholder: waiting && !_settled.contains(word)),
     ];
     final placeholderColor = Theme.of(
       context,
     ).colorScheme.surfaceContainerHighest;
     return PracticeStartIconLines(
       slots: [
-        for (final emoji in slots)
-          SizedBox.square(
-            dimension: PracticeStartIconLines.slotSize,
-            child: Center(
-              child: emoji != null
-                  ? Text(
-                      emoji,
-                      // Room for the emoji glyph's full height, which a
-                      // 40px font overruns at the default line height.
-                      style: const TextStyle(fontSize: 40.0, height: 1.2),
-                      overflow: TextOverflow.visible,
-                    )
-                  : Container(
-                      width: 24.0,
-                      height: 24.0,
-                      decoration: BoxDecoration(
-                        color: placeholderColor,
-                        shape: BoxShape.circle,
+        for (final (:emoji, :placeholder) in slots)
+          if (emoji == null && !placeholder)
+            null
+          else
+            SizedBox.square(
+              key: ValueKey(emoji),
+              dimension: PracticeStartIconLines.slotSize,
+              child: Center(
+                child: emoji != null
+                    ? Text(
+                        emoji,
+                        // Room for the emoji glyph's full height, which a
+                        // 40px font overruns at the default line height.
+                        style: const TextStyle(fontSize: 40.0, height: 1.2),
+                        overflow: TextOverflow.visible,
+                      )
+                    : Container(
+                        width: 24.0,
+                        height: 24.0,
+                        decoration: BoxDecoration(
+                          color: placeholderColor,
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
+              ),
             ),
-          ),
       ],
     );
   }

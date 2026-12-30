@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:00.010148",
+    "@@last_modified": "2026-12-30 15:36:09.465865",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10184,5 +10184,10 @@
     "xpKindCalls": "Chiamate vocali/video",
     "xpKindPracticeExercises": "Esercizi pratici",
     "openCanDoPage": "Apri la pagina {canDo}",
-    "sessionClosedToNewPlayers": "Troppo tardi! Questa sessione non può accettare nuovi giocatori."
+    "sessionClosedToNewPlayers": "Troppo tardi! Questa sessione non può accettare nuovi giocatori.",
+    "selectEmoji": "Scegli un'emoji per questa parola",
+    "practiceEmojiChoice": "Scelta emoji",
+    "practiceEmojiAllChosen": "Hai già scelto le emoji per queste parole",
+    "practiceMaxXp": "Fino a {xp} XP",
+    "practiceSizeSlider": "Numero di esercizi"
 }

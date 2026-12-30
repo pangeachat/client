@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-30 10:03:00.771085",
+    "@@last_modified": "2026-12-30 15:36:11.346817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Гласовни/видео повици",
     "xpKindPracticeExercises": "Вежби за пракса",
     "openCanDoPage": "Отвори ја страницата {canDo}",
-    "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи."
+    "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи.",
+    "selectEmoji": "Изберете емоџи за овој збор",
+    "practiceEmojiChoice": "Избор на емоџи",
+    "practiceEmojiAllChosen": "Веќе избравте емоџи за овие зборови",
+    "practiceMaxXp": "До {xp} XP",
+    "practiceSizeSlider": "Број на вежби"
 }

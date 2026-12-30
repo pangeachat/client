@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-30 10:03:03.623328",
+    "@@last_modified": "2026-12-30 15:36:14.667964",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Mehala ea lentsoe/video",
     "xpKindPracticeExercises": "Boikoetliso ba ho itloaetsa",
     "openCanDoPage": "Bula leqephe la {canDo}",
-    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha."
+    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha.",
+    "selectEmoji": "Khetha emoji bakeng sa lentswe lena",
+    "practiceEmojiChoice": "Kgetho ya emoji",
+    "practiceEmojiAllChosen": "O se o kgethile emoji bakeng sa mantswe ana",
+    "practiceMaxXp": "Ho fihla ho {xp} XP",
+    "practiceSizeSlider": "Palo ya ditsianeletso"
 }

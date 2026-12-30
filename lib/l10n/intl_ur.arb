@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-30 10:03:04.859020",
+    "@@last_modified": "2026-12-30 15:36:15.389017",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "صوتی/ویڈیو کالز",
     "xpKindPracticeExercises": "مشقیں",
     "openCanDoPage": "{canDo} صفحہ کھولیں",
-    "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔"
+    "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔",
+    "selectEmoji": "اس لفظ کے لیے ایک ایموجی منتخب کریں",
+    "practiceEmojiChoice": "ایموجی کا انتخاب",
+    "practiceEmojiAllChosen": "آپ پہلے ہی ان الفاظ کے لیے ایموجیز منتخب کر چکے ہیں",
+    "practiceMaxXp": "{xp} XP تک",
+    "practiceSizeSlider": "مشقوں کی تعداد"
 }

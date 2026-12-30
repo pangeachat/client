@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_practice_generator.dart';
@@ -71,7 +70,7 @@ class GrammarErrorTargetGenerator {
     for (final event in events) {
       final eventTargets = await _getTargetFromEvent(event, offline: offline);
       targets.addAll(eventTargets);
-      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+      if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
         return targets;
       }
     }
@@ -134,7 +133,6 @@ class GrammarErrorTargetGenerator {
       return targets;
     }
 
-    String? translation;
     for (int i = 0; i < choreo.choreoSteps.length; i++) {
       final step = choreo.choreoSteps[i];
       if (!step.isGrammarErrorPracticeTarget) {
@@ -183,29 +181,6 @@ class GrammarErrorTargetGenerator {
         continue;
       }
 
-      // The translation is the exercise's hint, and it comes from the network,
-      // so an offline exercise goes without it.
-      if (!offline) {
-        try {
-          final resp = await event.requestTranslationByL1();
-          translation ??= resp.bestTranslation;
-        } catch (e, s) {
-          ErrorHandler.logError(
-            e: e,
-            s: s,
-            data: {
-              'context': 'AnalyticsPracticeSessionRepo._fetchErrors',
-              'message': 'Failed to fetch translation for analytics practice',
-              'event_id': event.eventId,
-            },
-          );
-        }
-
-        if (translation == null) {
-          continue;
-        }
-      }
-
       targets.add(
         AnalyticsPracticeTarget(
           target: PracticeTarget(
@@ -216,7 +191,14 @@ class GrammarErrorTargetGenerator {
             choreo: choreo,
             stepIndex: i,
             eventID: event.eventId,
-            translation: translation,
+            // The translation is the exercise's hint, and it comes from the
+            // network: an offline exercise goes without it, and otherwise it
+            // is asked for only when the exercise is made, so a long list of
+            // corrections does not hold up the start page.
+            loadTranslation: offline
+                ? null
+                : () async =>
+                      (await event.requestTranslationByL1()).bestTranslation,
             // The example is shown off the sent message, which is gated to L2
             // above, so it reads as L2 with every correction applied (#8044).
             sentText: originalSent?.text ?? event.body,

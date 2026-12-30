@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:02.374150",
+    "@@last_modified": "2026-12-30 15:36:13.431808",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10837,5 +10837,10 @@
     "xpKindCalls": "Apeluri voce/video",
     "xpKindPracticeExercises": "Exerciții de practică",
     "openCanDoPage": "Deschide pagina {canDo}",
-    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi."
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
+    "selectEmoji": "Alege un emoji pentru acest cuvânt",
+    "practiceEmojiChoice": "Alegere emoji",
+    "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
+    "practiceMaxXp": "Până la {xp} XP",
+    "practiceSizeSlider": "Număr de exerciții"
 }

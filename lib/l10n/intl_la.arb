@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-30 10:03:00.445316",
+    "@@last_modified": "2026-12-30 15:36:10.779811",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Voces/video vocat",
     "xpKindPracticeExercises": "Exercitationes practicae",
     "openCanDoPage": "Aperi paginam {canDo}",
-    "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest."
+    "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest.",
+    "selectEmoji": "Elige emoji huic verbo",
+    "practiceEmojiChoice": "Electio emoji",
+    "practiceEmojiAllChosen": "Iam elegisti emoji his verbis",
+    "practiceMaxXp": "Usque ad {xp} XP",
+    "practiceSizeSlider": "Numerus exercitationum"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 10:02:59.153819",
+    "@@last_modified": "2026-12-30 15:36:09.438052",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Radd-/myndsímtöl",
     "xpKindPracticeExercises": "Æfingar",
     "openCanDoPage": "Opna {canDo} síðu",
-    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum."
+    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum.",
+    "selectEmoji": "Veldu emoji fyrir þetta orð",
+    "practiceEmojiChoice": "Emoji val",
+    "practiceEmojiAllChosen": "Þú hefur nú þegar valið emoji fyrir þessi orð",
+    "practiceMaxXp": "Allt að {xp} XP",
+    "practiceSizeSlider": "Fjöldi æfinga"
 }

@@ -21,6 +21,10 @@ class GameChoiceCard extends StatefulWidget {
   /// practice panel closed would come back blank (#8309).
   final bool isSelected;
 
+  /// The fill of a picked card where no choice is right or wrong; null tints
+  /// it by [isCorrect].
+  final Color? pickedFill;
+
   const GameChoiceCard({
     required this.child,
     required this.onPressed,
@@ -32,6 +36,7 @@ class GameChoiceCard extends StatefulWidget {
     this.isEnabled = true,
     this.shrinkWrap = false,
     this.isSelected = false,
+    this.pickedFill,
     super.key,
   });
 
@@ -44,11 +49,14 @@ class GameChoiceCard extends StatefulWidget {
   /// card's text keeps its full ink; small text on it is held to 4.5:1 by
   /// listening_exercise_test.
   static Color answerFill(ThemeData theme, {required bool isCorrect}) =>
-      Color.alphaBlend(
-        (isCorrect ? theme.pangea.successGraphic : theme.pangea.errorGraphic)
-            .withValues(alpha: 0.2),
-        theme.colorScheme.surface,
+      markFill(
+        theme,
+        isCorrect ? theme.pangea.successGraphic : theme.pangea.errorGraphic,
       );
+
+  /// The wash [answerFill] gives a card, in any [mark] colour.
+  static Color markFill(ThemeData theme, Color mark) =>
+      Color.alphaBlend(mark.withValues(alpha: 0.2), theme.colorScheme.surface);
 
   @override
   State<GameChoiceCard> createState() => _GameChoiceCardState();
@@ -112,10 +120,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
       theme.colorScheme.onSurface.withValues(alpha: 0.08),
       neutralFill,
     );
-    final answerFill = GameChoiceCard.answerFill(
-      theme,
-      isCorrect: widget.isCorrect,
-    );
+    final answerFill =
+        widget.pickedFill ??
+        GameChoiceCard.answerFill(theme, isCorrect: widget.isCorrect);
 
     // The XP burst is hosted in the overlay nearest this anchor, found
     // through the registry's key; a card that gives only the link gets no

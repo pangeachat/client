@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-30 10:03:05.215186",
+    "@@last_modified": "2026-12-30 15:36:15.746878",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Àwọn ìpe ohùn/fídíò",
     "xpKindPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́",
     "openCanDoPage": "Ṣí ojúewé {canDo}",
-    "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun."
+    "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun.",
+    "selectEmoji": "Yan emoji kan fun ọrọ yii",
+    "practiceEmojiChoice": "Aṣayan emoji",
+    "practiceEmojiAllChosen": "O ti yan emoji tẹlẹ fun awọn ọrọ wọnyi",
+    "practiceMaxXp": "Titi di {xp} XP",
+    "practiceSizeSlider": "Nọmba awọn adaṣe"
 }

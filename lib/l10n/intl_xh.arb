@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-30 10:03:05.203286",
+    "@@last_modified": "2026-12-30 15:36:15.904671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Iifowuni zelizwi/zevidiyo",
     "xpKindPracticeExercises": "Imithambo yokuziqhelanisa",
     "openCanDoPage": "Vula iphepha le-{canDo}",
-    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha."
+    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha.",
+    "selectEmoji": "Khetha i-emoji yeli gama",
+    "practiceEmojiChoice": "Ukukhetha i-emoji",
+    "practiceEmojiAllChosen": "Sele ukhethe ii-emoji zamagama onke",
+    "practiceMaxXp": "Ukuya kuthi ga kwi-{xp} XP",
+    "practiceSizeSlider": "Inani lezinto zokuziqhelanisa"
 }

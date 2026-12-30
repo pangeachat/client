@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:56.020834",
+    "@@last_modified": "2026-12-30 15:36:06.780352",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10238,5 +10238,10 @@
     "xpKindCalls": "Trucades de veu/vídeo",
     "xpKindPracticeExercises": "Exercicis de pràctica",
     "openCanDoPage": "Obre la pàgina {canDo}",
-    "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors."
+    "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors.",
+    "selectEmoji": "Tria un emoji per a aquesta paraula",
+    "practiceEmojiChoice": "Elecció d'emoji",
+    "practiceEmojiAllChosen": "Ja has triat emojis per a aquestes paraules",
+    "practiceMaxXp": "Fins a {xp} XP",
+    "practiceSizeSlider": "Nombre d'exercicis"
 }

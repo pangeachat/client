@@ -16,16 +16,17 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_match_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_target_generator.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_extra_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_target_generator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class InsufficientDataException implements Exception {
@@ -59,9 +60,9 @@ class AnalyticsPracticeSessionRepo {
   /// other target words the same way, and nothing from elsewhere. Grammar
   /// practice has no vocabulary to scope by and ignores both.
   ///
-  /// A vocab session's words are picked here once, whatever [skills] the
-  /// learner has on at the start page; [skills] only decides which exercise
-  /// each word gets (see [AnalyticsPracticeSessionModel.vocab]). A grammar
+  /// A vocab session's words are picked here once, enough for any [vocabTypes]
+  /// and [size] the learner chooses at the start page; those only decide which
+  /// of them it uses and which exercise each gets (see [AnalyticsPracticeSessionModel.vocab]). A grammar
   /// session's targets are likewise picked once, and [grammarTypes] only
   /// shares the session among them (see
   /// [AnalyticsPracticeSessionModel.grammar]).
@@ -71,9 +72,10 @@ class AnalyticsPracticeSessionRepo {
     LanguageModel userL2, {
     String? missionId,
     String? activityRoomId,
-    Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> vocabTypes = PracticeSkillsStore.vocabTypes,
     Set<PracticeExerciseTypeEnum> grammarTypes =
         PracticeSkillsStore.grammarTypes,
+    int size = AnalyticsPracticeConstants.practiceGroupSize,
   }) async {
     if (!MatrixState
         .pangeaController
@@ -162,36 +164,70 @@ class AnalyticsPracticeSessionRepo {
           words.add(
             PracticeWord(
               token: target.target.tokens.first,
-              skills: {LearningSkillsEnum.reading},
+              types: {PracticeExerciseTypeEnum.lemmaMeaning},
             ),
           );
         }
       } else {
+        final accountId =
+            MatrixState.pangeaController.matrixState.client.userID ?? '';
+        bool hasEmoji(ConstructIdentifier word) =>
+            LemmaEmojiSetter.hasChosenEmoji(
+              word,
+              accountId: accountId,
+              language: userL2.langCodeShort,
+            );
         final constructsById = {for (final c in vocabConstructs) c.id: c};
+        // Every word here has an example message, so every word can be read
+        // aloud; each type's 24-hour pause decides the others. Emoji choice
+        // has none: a word takes it until the learner has given it an emoji.
+        Set<PracticeExerciseTypeEnum> typesOf(PangeaToken token) {
+          final construct = constructsById[token.vocabConstructID];
+          bool paused(PracticeExerciseTypeEnum type) =>
+              construct?.shouldSkipForRecentPractice(type) == true;
+          return {
+            if (!paused(PracticeExerciseTypeEnum.lemmaMeaning))
+              PracticeExerciseTypeEnum.lemmaMeaning,
+            if (!hasEmoji(token.vocabConstructID))
+              PracticeExerciseTypeEnum.lemmaEmoji,
+            if (!paused(PracticeExerciseTypeEnum.lemmaAudio))
+              PracticeExerciseTypeEnum.lemmaAudio,
+            PracticeExerciseTypeEnum.readAloud,
+          };
+        }
+
+        final meaning = await VocabMeaningTargetGenerator.get(vocabConstructs);
+        final listening = await VocabAudioTargetGenerator.get(vocabConstructs);
+        // Shuffled once, so a session is a random pick of the best ranked
+        // rather than always the top ones, which seldom include the words a
+        // learner has given an emoji to. The order is then fixed: the start
+        // page takes the first words that suit the types on.
         words.addAll(
           rankVocabWords(
-            await VocabMeaningTargetGenerator.get(vocabConstructs),
-            await VocabAudioTargetGenerator.get(vocabConstructs),
+            [meaning, listening],
+            typesOf: typesOf,
             total: AnalyticsPracticeConstants.targetsToGenerate,
-            // Both rankings hold only words with an example message, so
-            // every word can be read aloud; each type's 24-hour pause
-            // decides the other two.
-            skillsOf: (token) {
-              final construct = constructsById[token.vocabConstructID];
-              return {
-                if (construct?.shouldSkipForRecentPractice(
-                      PracticeExerciseTypeEnum.lemmaMeaning,
-                    ) !=
-                    true)
-                  LearningSkillsEnum.reading,
-                if (construct?.shouldSkipForRecentPractice(
-                      PracticeExerciseTypeEnum.lemmaAudio,
-                    ) !=
-                    true)
-                  LearningSkillsEnum.hearing,
-                LearningSkillsEnum.speaking,
-              };
-            },
+          )..shuffle(),
+        );
+        // Behind them, enough words to fill a longer session, or one with only
+        // some of the types on (Will, 2026-12-30).
+        words.addAll(
+          rankVocabWords(
+            [
+              meaning,
+              listening,
+              VocabExtraTargetGenerator.get(
+                vocabConstructs,
+                PracticeExerciseTypeEnum.lemmaEmoji,
+                canTake: (construct) => !hasEmoji(construct.id),
+              ),
+              VocabExtraTargetGenerator.get(
+                vocabConstructs,
+                PracticeExerciseTypeEnum.readAloud,
+              ),
+            ],
+            typesOf: typesOf,
+            except: {for (final word in words) word.token.vocabConstructID},
           ),
         );
         if (scope != null) addPlanWords(words, scope.vocab, except: withheld);
@@ -206,27 +242,14 @@ class AnalyticsPracticeSessionRepo {
         );
       }
 
-      // Shuffled once, so the ten the session plans to show are a random ten
-      // of those picked rather than always the top-ranked, which seldom
-      // include the words a learner has given an emoji to. The order is then
-      // fixed for the session: the chips re-deal the words' exercises, but
-      // never reorder or replace them.
-      if (activityRoomId == null) {
-        words.shuffle();
-      } else {
-        // The words used in the session come before the activity's others, so
-        // only those it plans to show change places.
-        final planned =
-            words.take(AnalyticsPracticeConstants.practiceGroupSize).toList()
-              ..shuffle();
-        words.setRange(0, planned.length, planned);
-      }
+      if (offline) words.shuffle();
       // startedAt is deliberately left unset here — selection is not the
       // start of practice. The clock is stamped when the first exercise
       // paints.
       return AnalyticsPracticeSessionModel.vocab(
         words: words,
-        skills: skills,
+        vocabTypes: vocabTypes,
+        size: size,
         userL1: userL1Code,
         userL2: userL2Code,
         missionId: scope?.objective.id,
@@ -257,30 +280,32 @@ class AnalyticsPracticeSessionRepo {
     return AnalyticsPracticeSessionModel.grammar(
       pools: pools,
       types: grammarTypes,
+      size: size,
       userL1: userL1Code,
       userL2: userL2Code,
       offline: offline,
     );
   }
 
-  /// A vocab session's words, ranked across its exercise types: the meaning
-  /// and listening rankings take turns, each word once, up to [total].
+  /// Words ranked across exercise types: the [rankings] take turns, each word
+  /// once, up to [total] when given. [except] are words already picked.
   @visibleForTesting
   static List<PracticeWord> rankVocabWords(
-    List<AnalyticsPracticeTarget> meaningTargets,
-    List<AnalyticsPracticeTarget> listeningTargets, {
-    required Set<LearningSkillsEnum> Function(PangeaToken token) skillsOf,
-    required int total,
+    List<List<AnalyticsPracticeTarget>> rankings, {
+    required Set<PracticeExerciseTypeEnum> Function(PangeaToken token) typesOf,
+    int? total,
+    Set<ConstructIdentifier> except = const {},
   }) {
-    final seen = <ConstructIdentifier>{};
+    final seen = {...except};
     final words = <PracticeWord>[];
-    final longest = max(meaningTargets.length, listeningTargets.length);
-    for (var i = 0; i < longest && words.length < total; i++) {
-      for (final ranking in [meaningTargets, listeningTargets]) {
-        if (i >= ranking.length || words.length >= total) continue;
+    final longest = rankings.map((ranking) => ranking.length).fold(0, max);
+    for (var i = 0; i < longest; i++) {
+      for (final ranking in rankings) {
+        if (total != null && words.length >= total) return words;
+        if (i >= ranking.length) continue;
         final token = ranking[i].target.tokens.first;
         if (!seen.add(token.vocabConstructID)) continue;
-        words.add(PracticeWord(token: token, skills: skillsOf(token)));
+        words.add(PracticeWord(token: token, types: typesOf(token)));
       }
     }
     return words;
@@ -338,14 +363,18 @@ class AnalyticsPracticeSessionRepo {
       for (final word in vocab)
         if (word.pos != 'phrase') word,
     ];
+    var meanings = words
+        .where((w) => w.types.contains(PracticeExerciseTypeEnum.lemmaMeaning))
+        .length;
     for (final word in planWords) {
-      if (words.length >= AnalyticsPracticeConstants.targetsToGenerate) break;
+      if (meanings >= AnalyticsPracticeConstants.targetsPerType) break;
       final lemma = QuestObjectiveGroup.lemmaKey(word.lemma);
       if (!covered.add(lemma)) continue;
+      meanings++;
       words.add(
         PracticeWord(
           token: word.asToken(),
-          skills: {LearningSkillsEnum.reading},
+          types: {PracticeExerciseTypeEnum.lemmaMeaning},
           // The plan's other words as wrong answers, so a learner with
           // little vocabulary of their own still gets a real multiple choice.
           distractorCandidates: [

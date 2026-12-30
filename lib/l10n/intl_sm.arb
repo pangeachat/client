@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-30 10:03:03.094333",
+    "@@last_modified": "2026-12-30 15:36:14.108091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2765,5 +2765,10 @@
     "xpKindCalls": "Valaau leo/vitio",
     "xpKindPracticeExercises": "Faʻataʻitaʻiga faʻamalositino",
     "openCanDoPage": "Tatala le itulau {canDo}",
-    "sessionClosedToNewPlayers": "Ua tuai tele! E le mafai e lenei sauniga ona talia ni tagata taaalo fou."
+    "sessionClosedToNewPlayers": "Ua tuai tele! E le mafai e lenei sauniga ona talia ni tagata taaalo fou.",
+    "selectEmoji": "Filifili se emoji mo lenei upu",
+    "practiceEmojiChoice": "Filifiliga o emoji",
+    "practiceEmojiAllChosen": "Ua uma ona e filifilia emojis mo nei upu",
+    "practiceMaxXp": "E oʻo atu i le {xp} XP",
+    "practiceSizeSlider": "Numera o faʻamalositino"
 }

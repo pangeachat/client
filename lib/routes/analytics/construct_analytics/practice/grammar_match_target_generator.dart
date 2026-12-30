@@ -45,7 +45,7 @@ class GrammarMatchTargetGenerator {
     final targets = <AnalyticsPracticeTarget>[];
 
     for (final construct in sortedConstructs) {
-      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+      if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
         break;
       }
 
@@ -68,7 +68,7 @@ class GrammarMatchTargetGenerator {
           .toSet();
 
       for (final form in constructForms) {
-        if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+        if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
           break;
         }
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 10:02:58.367268",
+    "@@last_modified": "2026-12-30 15:36:09.303669",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10214,5 +10214,10 @@
     "xpKindCalls": "Hang-/videóhívások",
     "xpKindPracticeExercises": "Gyakorló feladatok",
     "openCanDoPage": "{canDo} oldal megnyitása",
-    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat."
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
+    "selectEmoji": "Válassz emojit ehhez a szóhoz",
+    "practiceEmojiChoice": "Emoji választás",
+    "practiceEmojiAllChosen": "Már választottál emojit ezekhez a szavakhoz",
+    "practiceMaxXp": "Akár {xp} XP",
+    "practiceSizeSlider": "Gyakorlatok száma"
 }

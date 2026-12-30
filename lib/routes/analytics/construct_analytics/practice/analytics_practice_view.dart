@@ -229,6 +229,11 @@ class AnalyticsPracticeView extends StatelessWidget {
           return PracticeStartPage(
             type: session.type,
             count: points.length,
+            size: session.plannedSize,
+            maxSize: session.maxSize,
+            maxXp: session.maxXp,
+            onSizeChanged: controller.setSize,
+            onSizeChosen: controller.saveSize,
             emojiWords: session.type == ConstructTypeEnum.vocab
                 ? [
                     for (final point in points)
@@ -237,9 +242,9 @@ class AnalyticsPracticeView extends StatelessWidget {
                 : const [],
             offline: session.offline,
             scoped: session.isScoped,
-            skills: session.skills,
-            availableSkills: session.availableSkills,
-            onSkillsChanged: controller.setSkills,
+            vocabTypes: session.vocabTypes,
+            availableVocabTypes: session.availableVocabTypes,
+            onVocabTypesChanged: controller.setVocabTypes,
             grammarPoints: session.type == ConstructTypeEnum.morph
                 ? session.plannedTargets
                 : const [],

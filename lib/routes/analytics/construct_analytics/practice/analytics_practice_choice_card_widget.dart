@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/audio_choice_card.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/emoji_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/grammar_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/meaning_choice_card.dart';
@@ -59,6 +60,19 @@ class AnalyticsPracticeExerciseChoiceCard extends StatelessWidget {
           langCode: analyticsPracticeExercise.langCode,
           onPressed: onPressed,
           isCorrect: isCorrect,
+          height: cardHeight,
+          isEnabled: enabled,
+          isSelected: isSelected,
+        );
+
+      case PracticeExerciseTypeEnum.lemmaEmoji:
+        return EmojiChoiceCard(
+          key: ValueKey(
+            '${constructId.string}_${exerciseType.name}_emoji_$choiceId',
+          ),
+          emoji: choiceText,
+          targetId: targetId,
+          onPressed: onPressed,
           height: cardHeight,
           isEnabled: enabled,
           isSelected: isSelected,
