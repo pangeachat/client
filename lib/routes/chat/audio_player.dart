@@ -808,46 +808,62 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                                           : Colors.transparent,
                                     ),
                                     // Pangea#
-                                    child: Slider(
-                                      // #Pangea
-                                      // thumbColor:
-                                      //     widget.event.senderId ==
-                                      //         widget.event.room.client.userID
-                                      //     ? theme.colorScheme.onPrimary
-                                      //     : theme.colorScheme.primary,
-                                      // activeColor: waveform == null
-                                      //     ? widget.color
-                                      //     : Colors.transparent,
-                                      // inactiveColor: waveform == null
-                                      //     ? widget.color.withAlpha(128)
-                                      //     : Colors.transparent,
-                                      // Pangea#
-                                      max: maxPosition,
-                                      value: currentPosition,
-                                      // #Pangea
-                                      onChanged: !widget.enableClicks
-                                          ? null
-                                          : (position) {
-                                              if (audioPlayer == null) {
-                                                _onButtonTap();
-                                                return;
-                                              }
-                                              _scrubbed = true;
-                                              audioPlayer.seek(
-                                                Duration(
-                                                  milliseconds: position
-                                                      .round(),
-                                                ),
-                                              );
-                                            },
-                                      // onChanged: (position) => audioPlayer == null
-                                      //     ? _onButtonTap()
-                                      //     : audioPlayer.seek(
-                                      //         Duration(
-                                      //           milliseconds: position.round(),
-                                      //         ),
-                                      //       ),
-                                      // Pangea#
+                                    // A Slider keeps an OverlayPortal for its
+                                    // value indicator shown at all times, and
+                                    // the portal puts an empty semantics node
+                                    // the size of the nearest Overlay there.
+                                    // That was the chat panel's: on web the
+                                    // node covered the whole chat and took
+                                    // every mouse click, so a click on the
+                                    // focused message box moved browser focus
+                                    // off it and typing was lost (#10411).
+                                    // An Overlay of the slider's own size
+                                    // keeps the node on the slider. Unclipped,
+                                    // because the thumb's hover and focus halo
+                                    // is taller than the slider's box.
+                                    child: Overlay.wrap(
+                                      clipBehavior: Clip.none,
+                                      child: Slider(
+                                        // #Pangea
+                                        // thumbColor:
+                                        //     widget.event.senderId ==
+                                        //         widget.event.room.client.userID
+                                        //     ? theme.colorScheme.onPrimary
+                                        //     : theme.colorScheme.primary,
+                                        // activeColor: waveform == null
+                                        //     ? widget.color
+                                        //     : Colors.transparent,
+                                        // inactiveColor: waveform == null
+                                        //     ? widget.color.withAlpha(128)
+                                        //     : Colors.transparent,
+                                        // Pangea#
+                                        max: maxPosition,
+                                        value: currentPosition,
+                                        // #Pangea
+                                        onChanged: !widget.enableClicks
+                                            ? null
+                                            : (position) {
+                                                if (audioPlayer == null) {
+                                                  _onButtonTap();
+                                                  return;
+                                                }
+                                                _scrubbed = true;
+                                                audioPlayer.seek(
+                                                  Duration(
+                                                    milliseconds: position
+                                                        .round(),
+                                                  ),
+                                                );
+                                              },
+                                        // onChanged: (position) => audioPlayer == null
+                                        //     ? _onButtonTap()
+                                        //     : audioPlayer.seek(
+                                        //         Duration(
+                                        //           milliseconds: position.round(),
+                                        //         ),
+                                        //       ),
+                                        // Pangea#
+                                      ),
                                     ),
                                   ),
                                 ),
