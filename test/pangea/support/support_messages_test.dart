@@ -58,6 +58,7 @@ void main() {
   late List<Map<String, Object?>> sent;
   late bool refuses;
   Object? refusal;
+  late bool refusalIsThrown;
 
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('support_messages');
@@ -82,6 +83,7 @@ void main() {
     FakeMatrixApi.client = client;
     sent = [];
     refuses = false;
+    refusalIsThrown = false;
     await client.handleSync(
       SyncUpdate(
         nextBatch: 'b1',
@@ -256,7 +258,13 @@ void main() {
     // Recorded in place of the server, by room and transaction.
     late Room room;
     setUp(
-      () => room = _RecordingRoom(client, sent, () => refuses, () => refusal),
+      () => room = _RecordingRoom(
+        client,
+        sent,
+        () => refuses,
+        () => refusal,
+        () => refusalIsThrown,
+      ),
     );
 
     test(
@@ -295,8 +303,9 @@ void main() {
     });
 
     group('a message that did not go', () {
-      Future<Object> failWith(Object? cause) async {
+      Future<Object> failWith(Object? cause, {bool thrown = false}) async {
         refuses = true;
+        refusalIsThrown = thrown;
         refusal = cause;
         try {
           await room.sendSupportReport(details: details, words: 'Stuck here');
@@ -318,6 +327,20 @@ void main() {
           'errcode': 'M_LIMIT_EXCEEDED',
         });
         expect('$error', isNot(contains('Stuck here')));
+
+        // As the SDK throws a forbidden send and a failed upload.
+        final forbidden = await failWith(
+          MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'Stuck here',
+          }),
+          thrown: true,
+        );
+        expect((forbidden as SupportMessageNotSentException).reportData, {
+          'sendError': 'MatrixException',
+          'errcode': 'M_FORBIDDEN',
+        });
+        expect('$forbidden', isNot(contains('Stuck here')));
 
         final offline = await failWith(http.ClientException('No connection'));
         offline as SupportMessageNotSentException;
@@ -345,10 +368,8 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        String shown(Object? cause) => SupportMessageNotSentException(
-          cause: cause,
-          reportData: const {},
-        ).toLocalizedString(context);
+        String shown(Object? cause) =>
+            SupportMessageNotSentException(cause).toLocalizedString(context);
         expect(
           shown(MatrixException.fromJson({'errcode': 'M_LIMIT_EXCEEDED'})),
           l10n.tooManyRequestsWarning,
@@ -370,9 +391,15 @@ class _RecordingRoom extends Room {
 
   /// What the SDK keeps as the cause, if anything.
   final Object? Function() refusal;
+  final bool Function() refusalIsThrown;
 
-  _RecordingRoom(Client client, this.sent, this.refuses, this.refusal)
-    : super(id: '!support:fakeServer.notExisting', client: client);
+  _RecordingRoom(
+    Client client,
+    this.sent,
+    this.refuses,
+    this.refusal,
+    this.refusalIsThrown,
+  ) : super(id: '!support:fakeServer.notExisting', client: client);
 
   @override
   Future<String?> sendEvent(
@@ -387,6 +414,7 @@ class _RecordingRoom extends Room {
   }) async {
     if (refuses()) {
       final error = refusal();
+      if (error != null && refusalIsThrown()) throw error;
       if (error != null) lastSendEventFailure = (txid: txid!, error: error);
       return null;
     }

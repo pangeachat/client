@@ -23,7 +23,11 @@ extension SendFailureReport on Room {
     if (txid == null || failure == null || failure.txid != txid) {
       return {'sendError': 'unrecorded'};
     }
-    final error = failure.error;
+    return describe(failure.error);
+  }
+
+  /// [error] as [sendFailureData] describes it, for a send that threw.
+  static Map<String, Object?> describe(Object error) {
     if (error is MatrixException) {
       return {'sendError': 'MatrixException', 'errcode': error.errcode};
     }

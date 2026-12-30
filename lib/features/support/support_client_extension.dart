@@ -7,8 +7,8 @@ import 'package:fluffychat/features/support/report/support_report_details.dart';
 import 'package:fluffychat/features/support/support_event_keys.dart';
 import 'package:fluffychat/features/support/support_message_not_sent_exception.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
-import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 
 extension SupportClientExtension on Client {
   bool get hasSupportDM => rooms.any((r) => r.isSupportDM);
@@ -93,15 +93,19 @@ extension SupportRoomExtension on Room {
       // The SDK answers null for most failures and keeps the cause.
       if (await send(txid) == null) {
         final failure = lastSendEventFailure;
-        throw SupportMessageNotSentException(
-          cause: failure?.txid == txid ? failure?.error : null,
-          reportData: sendFailureData(txid),
-        );
+        throw failure != null && failure.txid == txid
+            ? failure.error
+            : const SupportMessageNotSentException(null);
       }
-    } catch (_) {
+    } catch (e, s) {
       final unsent = await client.database.getEventById(txid, this);
       if (unsent != null && !unsent.status.isSent) await unsent.cancelSend();
-      rethrow;
+      // One that is never reported stays itself, so that it still is not.
+      if (e is SupportMessageNotSentException ||
+          !ErrorHandler.shouldReport(e)) {
+        rethrow;
+      }
+      Error.throwWithStackTrace(SupportMessageNotSentException(e), s);
     }
   }
 }
