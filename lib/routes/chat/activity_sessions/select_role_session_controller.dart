@@ -143,8 +143,11 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   bool showStarsCard(String id) => false;
 
+  /// Faded, as on the page before a session is chosen, until the taken seats
+  /// are known: at full strength an unnamed card reads as an open seat.
   @override
-  double get roleCardOpacity => 1.0;
+  double get roleCardOpacity =>
+      widget.controller.awaitingLinkedSession ? 0.7 : 1.0;
 
   @override
   bool get showRoleCards => true;
@@ -161,7 +164,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
   @override
   bool canSelectRole(String id) {
-    if (widget.activity == null) return false;
+    if (widget.activity == null || widget.controller.awaitingLinkedSession) {
+      return false;
+    }
     return !widget.controller.assignedRoles.containsKey(id);
   }
 
