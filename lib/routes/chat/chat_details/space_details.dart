@@ -68,9 +68,6 @@ class SpaceDetails extends StatefulWidget {
 class SpaceDetailsController extends State<SpaceDetails> {
   late final QuestObjectivesLoader _objectivesProvider;
 
-  /// A ping can land WHILE the course page is open — nothing remounts then,
-  /// so re-run the ping capture when this course's timeline gains one.
-
   StreamSubscription? _spaceGoneSubscription;
 
   /// The course's access setting, for the More section's "Who can join?" row.

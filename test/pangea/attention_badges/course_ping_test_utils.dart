@@ -84,11 +84,15 @@ class FakeSessionPreviews {
   /// Every session asked about has a seat, whatever [previews] holds.
   final bool allOpen;
   Object? failWith;
+
+  /// When set, a request does not answer until it completes.
+  Future<void>? holdUntil;
   int requests = 0;
 
   FakeSessionPreviews({this.allOpen = false}) {
     CoursePingStore.loadSessionSummaries = (_, ids) async {
       requests++;
+      await holdUntil;
       final failure = failWith;
       if (failure != null) throw failure;
       return {

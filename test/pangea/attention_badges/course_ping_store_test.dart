@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -227,20 +228,125 @@ void main() {
       expect(store.countOf(course), 0);
     });
 
-    test('before anything watches, reads the pings first', () async {
+    test('while the pings are still being read, waits for them', () async {
+      final course = await courseWith([]);
+      final answer = Completer<void>();
+      sessions
+        ..previews[id('!a')] = sessionPreview()
+        ..holdUntil = answer.future;
+      final update = JoinedRoomUpdate(
+        timeline: TimelineUpdate(
+          events: [pingEvent(id('\$a'), session: id('!a'), day: 2)],
+        ),
+      );
+      final syncUpdate = SyncUpdate(
+        nextBatch: 'late',
+        rooms: RoomsUpdate(join: {course: update}),
+      );
+      await client.handleSync(syncUpdate);
+      client.onSync.add(syncUpdate);
+      await Future<void>.delayed(Duration.zero);
+      unawaited(store.refresh());
+
+      // The learner opens the activity before the read has finished.
+      final acting = store.actOn('activity-1', courseId: course);
+      answer.complete();
+
+      expect((await acting)?.sessionRoomId, id('!a'));
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), id('\$a'));
+    });
+
+    test('a ping read after its session was opened is acted on, as when a '
+        'push is tapped before its message syncs', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([]);
+
+      expect(
+        await store.actOn(
+          'activity-1',
+          courseId: course,
+          sessionRoomId: id('!a'),
+        ),
+        isNull,
+      );
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [pingEvent(id('\$a'), session: id('!a'), day: 2)],
+          ),
+        ),
+      );
+
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), id('\$a'));
+    });
+
+    test('a ping long after its session was opened waits', () async {
+      CoursePingStore.openedSessionWindow = Duration.zero;
+      addTearDown(
+        () => CoursePingStore.openedSessionWindow = const Duration(minutes: 2),
+      );
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([]);
+
+      await store.actOn(
+        'activity-1',
+        courseId: course,
+        sessionRoomId: id('!a'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [pingEvent(id('\$a'), session: id('!a'), day: 2)],
+          ),
+        ),
+      );
+
+      expect(store.countOf(course), 1);
+      expect(await markedRead(course), isNull);
+    });
+
+    test('a ping already hidden is not acted on, so an older ping that '
+        'still waits is kept', () async {
+      sessions
+        ..previews[id('!old')] = sessionPreview(activityId: 'activity-2')
+        ..previews[id('!full')] = sessionPreview(secondSeat: '@ana:x');
+      final course = await courseWith([
+        pingEvent(
+          id('\$old'),
+          session: id('!old'),
+          day: 2,
+          activityId: 'activity-2',
+        ),
+        pingEvent(id('\$full'), session: id('!full'), day: 3),
+      ]);
+      expect(store.countOf(course), 1);
+
+      expect(await store.actOn('activity-1', courseId: course), isNull);
+
+      expect(store.pingOf(course)?.sessionRoomId, id('!old'));
+      expect(await markedRead(course), isNull);
+    });
+
+    test('does not notify in the turn it is called in, since a page calls '
+        'it while it is being built', () async {
       sessions.previews[id('!a')] = sessionPreview();
       final course = await courseWith([
         pingEvent(id('\$a'), session: id('!a'), day: 2),
       ]);
-      store.removeListener(onChange);
-      final fresh = await getTestClient();
-      addTearDown(fresh.dispose);
+      var notified = 0;
+      void count() => notified++;
+      store.addListener(count);
+      addTearDown(() => store.removeListener(count));
 
-      // A store nothing has listened to yet, as on a cold deep link.
-      expect(
-        await CoursePingStore.of(fresh).actOn('activity-1', courseId: course),
-        isNull,
-      );
+      final acting = store.actOn('activity-1', courseId: course);
+      expect(notified, 0);
+      await acting;
+      expect(notified, 1);
     });
   });
 
@@ -275,13 +381,62 @@ void main() {
       expect(store.countOf(course), 0);
     });
 
-    test('the session is gone: its ping never shows', () async {
+    test('the session is gone: its ping never shows, and clears once a '
+        'second answer leaves it out', () async {
+      shortSeatChecks();
       final course = await courseWith([
         pingEvent(id('\$a'), session: id('!gone'), day: 2),
       ]);
 
+      // One answer can leave a room out when the server fails to read it.
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), isNull);
+      final requests = sessions.requests;
+      await sync(course, JoinedRoomUpdate());
+      expect(sessions.requests, requests, reason: 'not asked at each sync');
+
+      await nextSeatCheck();
       expect(store.countOf(course), 0);
       expect(await markedRead(course), id('\$a'));
+    });
+
+    test(
+      'closed to new members, it still has a seat for its invitee',
+      () async {
+        sessions.previews[id('!a')] = sessionPreview()
+          ..closedToNewMembers = true;
+        sessions.previews[id('!b')] = sessionPreview()
+          ..closedToNewMembers = true;
+        client.rooms.add(
+          Room(id: id('!a'), client: client, membership: Membership.invite),
+        );
+        final course = await courseWith([
+          pingEvent(id('\$a'), session: id('!a'), day: 2),
+          pingEvent(id('\$b'), session: id('!b'), day: 3),
+        ]);
+
+        expect(store.countOf(course), 1);
+        expect(store.pingOf(course)?.sessionRoomId, id('!a'));
+      },
+    );
+
+    test('is found while the account keeps syncing', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      expect(store.countOf(course), 1);
+
+      // Syncs closer together than the seat check must not keep putting it
+      // off.
+      sessions.previews[id('!a')] = sessionPreview(secondSeat: '@ana:x');
+      for (var i = 0; i < 10; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await sync(course, JoinedRoomUpdate());
+      }
+
+      expect(store.countOf(course), 0);
     });
 
     test('a plan not yet loaded is not a full session', () async {

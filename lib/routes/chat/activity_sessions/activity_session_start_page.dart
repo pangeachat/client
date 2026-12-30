@@ -230,6 +230,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       activityId,
       // A bare map pin's course is a guess: the ping may be another's.
       courseId: widget.scopeSessionsToCourse ? widget.parentId : null,
+      sessionRoomId: widget.roomId,
     );
     if (!mounted || ping == null || activityId != widget.activityId) return;
     setState(() => followedPing = ping);
@@ -335,10 +336,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.roomId != widget.roomId ||
         oldWidget.activityId != widget.activityId) {
-      if (oldWidget.activityId != widget.activityId) {
-        followedPing = null;
-        unawaited(_actOnPing());
-      }
+      // The same activity opened on another session, as Join on a Catch up
+      // row or a tapped push does with its page already open, is acting too.
+      if (oldWidget.activityId != widget.activityId) followedPing = null;
+      unawaited(_actOnPing());
       setState(() {
         showInstructions = false;
         _initSummariesFromCache();

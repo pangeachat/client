@@ -81,6 +81,10 @@ class CoursePing {
 /// [seatCheckInterval] while one waits, and whenever the map's discovery pass
 /// brings the session's preview anyway.
 ///
+/// A failed read, seat request or marker move is tried again at the next
+/// seat check and not at every sync, which would press a server that is
+/// refusing.
+///
 /// Watches the client only while something listens.
 class CoursePingStore extends ChangeNotifier {
   static final Expando<CoursePingStore> _stores = Expando();
@@ -135,6 +139,25 @@ class CoursePingStore extends ChangeNotifier {
   /// Pings the read marker was already moved to.
   final Set<String> _markedReadEventIds = {};
 
+  /// Pings whose marker move failed, by event id.
+  final Map<String, CoursePing> _markRetry = {};
+
+  /// Courses whose last read failed.
+  final Set<String> _readFailed = {};
+
+  /// Sessions one seat answer left out. One more makes a session gone: a
+  /// single answer can leave a room out when the server fails to read it, and
+  /// a ping cleared for a gone session is cleared on every device.
+  final Set<String> _missingOnce = {};
+
+  /// Sessions whose page the learner opened, and when. A ping for one that
+  /// is read within [openedSessionWindow] is acted on: a tapped push opens
+  /// the session before the ping's own message has synced.
+  final Map<String, DateTime> _openedSessions = {};
+
+  @visibleForTesting
+  static Duration openedSessionWindow = const Duration(minutes: 2);
+
   Map<String, List<CoursePing>> _waiting = const {};
 
   /// Courses to read at the next refresh: those changed since the last one
@@ -149,8 +172,7 @@ class CoursePingStore extends ChangeNotifier {
   bool _refreshAgain = false;
   bool _checkEverySeatNext = false;
 
-  /// The last seat request failed: it is asked again at the next seat check
-  /// and not at every sync, which would press a server that is refusing.
+  /// The last seat request failed.
   bool _seatCheckFailed = false;
 
   /// The newest ping waiting in [courseId], or null.
@@ -201,7 +223,18 @@ class CoursePingStore extends ChangeNotifier {
     DiscoveredSessionsCache.instance.addListener(_onSessionsDiscovered);
     // A session whose plan had not loaded reads as open until it does.
     ActivityPlanRepo.instance.addListener(_publish);
-    unawaited(refresh());
+    // A refresh from before the last stop ends without reading on; the new
+    // one starts once it has.
+    final ending = _refreshing;
+    if (ending == null) {
+      unawaited(refresh());
+    } else {
+      unawaited(
+        ending.whenComplete(() {
+          if (hasListeners) unawaited(refresh());
+        }),
+      );
+    }
   }
 
   void _stop() {
@@ -222,26 +255,44 @@ class CoursePingStore extends ChangeNotifier {
     ActivityPlanRepo.instance.removeListener(_publish);
   }
 
-  /// The learner opened [activityId]: its newest unread ping, and every older
-  /// ping in the same course, is cleared. [courseId] is the course it was
-  /// opened in; without one (the world map) every course's ping for the
-  /// activity is acted on. Returns the newest ping acted on, so the page the
-  /// learner opened can still point at the session it named.
-  Future<CoursePing?> actOn(String activityId, {String? courseId}) async {
-    if (_courseIdsToRead == null) await refresh();
+  /// The learner opened [activityId]: its newest waiting ping, and every
+  /// older ping in the same course, is cleared. [courseId] is the course it
+  /// was opened in; without one (the world map) every course's ping for the
+  /// activity is acted on. [sessionRoomId] is the session the page was opened
+  /// on, if any: a ping for it that is read only later is acted on too.
+  /// Returns the newest ping acted on, so the page the learner opened can
+  /// still point at the session it named.
+  ///
+  /// A ping already hidden, its session full or gone, is not acted on: it
+  /// would take a course's older, still waiting pings with it.
+  Future<CoursePing?> actOn(
+    String activityId, {
+    String? courseId,
+    String? sessionRoomId,
+  }) async {
+    if (sessionRoomId != null) _openedSessions[sessionRoomId] = DateTime.now();
+    // Always a turn later, since a page calls this as it is being built; and
+    // after the first read, or one under way, so its pings are known.
+    await (_courseIdsToRead == null
+        ? refresh()
+        : (_refreshing ?? Future<void>.value()));
     CoursePing? newest;
     for (final MapEntry(key: course, value: pings) in _unread.entries) {
       if (courseId != null && course != courseId) continue;
       final ping = pings.firstWhereOrNull(
-        (p) => p.activityId == activityId && !_actedOn(p),
+        (p) => p.activityId == activityId && !_actedOn(p) && _hasSeat(p),
       );
       if (ping == null) continue;
-      _actedUpTo[course] = ping.sentAt;
-      unawaited(_markRead(ping));
+      _act(ping);
       if (newest == null || ping.sentAt.isAfter(newest.sentAt)) newest = ping;
     }
     _publish();
     return newest;
+  }
+
+  void _act(CoursePing ping) {
+    _actedUpTo[ping.courseId] = ping.sentAt;
+    unawaited(_markRead(ping));
   }
 
   /// Reads what changed and republishes. One at a time: a call during a
@@ -263,10 +314,16 @@ class CoursePingStore extends ChangeNotifier {
     do {
       _refreshAgain = false;
       final toRead = _courseIdsToRead;
-      final retry = _courseIdsToRead = {};
+      _courseIdsToRead = {};
       final checkEverySeat = _checkEverySeatNext;
       _checkEverySeatNext = false;
-      if (checkEverySeat) _seatCheckFailed = false;
+      if (checkEverySeat) {
+        _seatCheckFailed = false;
+        for (final ping in _markRetry.values.toList()) {
+          _markedReadEventIds.remove(ping.eventId);
+          unawaited(_markRead(ping));
+        }
+      }
 
       final joined = _client.rooms
           .where((room) => room.isSpace && room.membership == Membership.join)
@@ -274,17 +331,25 @@ class CoursePingStore extends ChangeNotifier {
       final joinedIds = {for (final course in joined) course.id};
       _unread.removeWhere((id, _) => !joinedIds.contains(id));
       _actedUpTo.removeWhere((id, _) => !joinedIds.contains(id));
+      _readFailed.removeWhere((id) => !joinedIds.contains(id));
 
       for (final course in joined) {
-        if (!(toRead?.contains(course.id) ?? true)) continue;
+        // A course whose read failed is read again when it changes, and
+        // otherwise at the next seat check.
+        final read =
+            toRead == null ||
+            toRead.contains(course.id) ||
+            (checkEverySeat && _readFailed.contains(course.id));
+        if (!read) continue;
         // Signed out while reading: the rest would only fail.
         if (!_client.isLogged()) return;
         try {
           _unread[course.id] = await _withinReadTimeout(_readUnread(course));
+          _readFailed.remove(course.id);
         } catch (e, s) {
           // silent-ok: sign-out landed while this course was being read.
           if (!_client.isLogged()) return;
-          retry.add(course.id);
+          _readFailed.add(course.id);
           // silent-ok: the store stopped watching, which ends this refresh;
           // the course is read when something watches again.
           if (e is _StoppedWatching) return;
@@ -307,12 +372,14 @@ class CoursePingStore extends ChangeNotifier {
       };
       _previews.removeWhere((id, _) => !pinged.contains(id));
       _noSeat.removeWhere((id) => !pinged.contains(id));
+      _missingOnce.removeWhere((id) => !pinged.contains(id));
       if (!_seatCheckFailed) {
         await _checkSeats(
           pinged.where(
             (id) =>
                 !_noSeat.contains(id) &&
-                (checkEverySeat || !_previews.containsKey(id)),
+                (checkEverySeat ||
+                    (!_previews.containsKey(id) && !_missingOnce.contains(id))),
           ),
         );
       }
@@ -375,14 +442,19 @@ class CoursePingStore extends ChangeNotifier {
     final ids = sessionRoomIds.toList();
     if (ids.isEmpty || !_client.isLogged()) return;
     try {
-      final summaries = await _withinReadTimeout(
-        loadSessionSummaries(_client, ids),
+      // A session closed to new members still has a seat for its invitee.
+      final summaries = _client.openToInvitees(
+        await _withinReadTimeout(loadSessionSummaries(_client, ids)),
       );
       for (final id in ids) {
-        // A session the answer leaves out is one the server no longer has,
-        // or one whose state this app cannot read and so cannot seat the
-        // learner in.
-        _previews[id] = summaries[id];
+        final summary = summaries[id];
+        if (summary != null) {
+          _missingOnce.remove(id);
+          _previews[id] = summary;
+        } else if (!_missingOnce.add(id)) {
+          // Left out twice: the server no longer has it.
+          _previews[id] = null;
+        }
       }
     } catch (e, s) {
       // silent-ok: sign-out landed while the request was out, or the store
@@ -414,19 +486,25 @@ class CoursePingStore extends ChangeNotifier {
     _publish();
   }
 
+  /// Keeps one seat check ahead while there is something to ask. A check
+  /// already ahead is left alone: restarting it at each refresh would put it
+  /// off for as long as the account keeps syncing.
   void _scheduleSeatCheck() {
-    _seatCheckTimer?.cancel();
-    _seatCheckTimer = null;
-    // A ping that waits, or one whose session's seats are not known yet.
     final somethingToAsk =
-        (_courseIdsToRead?.isNotEmpty ?? false) ||
+        _readFailed.isNotEmpty ||
+        _markRetry.isNotEmpty ||
         _unread.values.any(
           (pings) => pings.any(
             (p) => !_actedOn(p) && !_noSeat.contains(p.sessionRoomId),
           ),
         );
-    if (!somethingToAsk || !hasListeners) return;
-    _seatCheckTimer = Timer(seatCheckInterval, () {
+    if (!somethingToAsk || !hasListeners) {
+      _seatCheckTimer?.cancel();
+      _seatCheckTimer = null;
+      return;
+    }
+    _seatCheckTimer ??= Timer(seatCheckInterval, () {
+      _seatCheckTimer = null;
       _checkEverySeatNext = true;
       unawaited(refresh());
     });
@@ -455,8 +533,20 @@ class CoursePingStore extends ChangeNotifier {
 
   void _publish() {
     if (_fixedForTest) return;
+    final now = DateTime.now();
+    _openedSessions.removeWhere(
+      (_, openedAt) => now.difference(openedAt) > openedSessionWindow,
+    );
     final waiting = <String, List<CoursePing>>{};
     for (final MapEntry(key: course, value: pings) in _unread.entries) {
+      final opened = pings.firstWhereOrNull(
+        (ping) =>
+            _openedSessions.containsKey(ping.sessionRoomId) &&
+            !_actedOn(ping) &&
+            _hasSeat(ping),
+      );
+      if (opened != null) _act(opened);
+
       final stillWaiting = [
         for (final ping in pings)
           if (!_actedOn(ping) && _hasSeat(ping)) ping,
@@ -482,18 +572,21 @@ class CoursePingStore extends ChangeNotifier {
     if (course == null) return;
     try {
       await course.setReadMarker(ping.eventId);
+      _markRetry.remove(ping.eventId);
     } catch (e, s) {
-      // The ping stays cleared on this device for as long as the app runs;
-      // the next start reads it as unread again.
-      _markedReadEventIds.remove(ping.eventId);
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {
-          'where': 'CoursePingStore._markRead',
-          'eventId': ping.eventId,
-          'roomId': ping.courseId,
-        },
+      // silent-ok: sign-out landed while the request was out.
+      if (!_client.isLogged()) return;
+      // The ping stays cleared on this device, and the move is tried again
+      // at the next seat check. One that keeps failing is reported once.
+      _markRetry[ping.eventId] = ping;
+      _scheduleSeatCheck();
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'course-ping-mark-read-${ping.eventId}',
+          e: e,
+          s: s,
+          data: {'eventId': ping.eventId, 'roomId': ping.courseId},
+        ),
       );
     }
   }
