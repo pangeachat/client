@@ -32,6 +32,10 @@ Future<Result<T>> showFutureLoadingDialog<T>({
   String? Function()? onSuccess,
   VoidCallback? onDismiss,
   bool popOnSuccess = true,
+  // Whether Back closes the dialog while the future still runs. Closing it
+  // does not stop the future and returns an error, so turn this off for a send
+  // that must not be repeated on that answer.
+  bool canCloseWhileLoading = true,
   // Pangea#
 }) async {
   assert(
@@ -89,6 +93,7 @@ Future<Result<T>> showFutureLoadingDialog<T>({
       onDismiss: onDismiss,
       onSuccess: onSuccess,
       popOnSuccess: true,
+      canCloseWhileLoading: canCloseWhileLoading,
       // Pangea#
     ),
   );
@@ -109,6 +114,7 @@ class LoadingDialog<T> extends StatefulWidget {
   final String? Function()? onSuccess;
   final VoidCallback? onDismiss;
   final bool popOnSuccess;
+  final bool canCloseWhileLoading;
   // Pangea#
 
   const LoadingDialog({
@@ -125,6 +131,7 @@ class LoadingDialog<T> extends StatefulWidget {
     this.onSuccess,
     this.onDismiss,
     this.popOnSuccess = true,
+    this.canCloseWhileLoading = true,
     // Pangea#
   });
 
@@ -228,7 +235,7 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
               L10n.of(context).loadingPleaseWait;
     // Pangea#
 
-    return AlertDialog.adaptive(
+    final dialog = AlertDialog.adaptive(
       title: exception == null
           ? null
           : Icon(
@@ -335,6 +342,13 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
               ),
             ],
       // Pangea#
+    );
+    return PopScope(
+      canPop:
+          widget.canCloseWhileLoading ||
+          exception != null ||
+          _successMessage != null,
+      child: dialog,
     );
   }
 }

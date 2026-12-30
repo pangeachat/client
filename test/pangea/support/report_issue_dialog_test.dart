@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/support/report/report_issue_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
 void main() {
   final picture = base64Decode(
@@ -108,6 +110,99 @@ void main() {
     await tester.tap(send);
     await tester.pumpAndSettle();
     expect(sent, hasLength(2));
+  });
+
+  testWidgets('Back while sending neither closes the report nor sends twice', (
+    tester,
+  ) async {
+    // In steps, so that a dialog that does close is gone by the end.
+    Future<void> pumpHalfASecond() async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    final server = Completer<bool>();
+    var sends = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (dialogContext) => ReportIssueDialog(
+                onSend: (_, _) async {
+                  sends++;
+                  final result = await showFutureLoadingDialog(
+                    context: dialogContext,
+                    canCloseWhileLoading: false,
+                    future: () => server.future,
+                  );
+                  final arrived = result.isValue;
+                  if (arrived) Navigator.of(dialogContext).pop();
+                  return arrived;
+                },
+              ),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Words');
+    await tester.pump();
+    await tester.tap(send);
+    await tester.pump();
+
+    // Before the loading dialog shows, and once it does.
+    await tester.binding.handlePopRoute();
+    await pumpHalfASecond();
+    expect(find.byType(ReportIssueDialog), findsOneWidget);
+    final loading = find.byType(LoadingDialog<bool>);
+    expect(loading, findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await pumpHalfASecond();
+    expect(loading, findsOneWidget);
+
+    server.complete(true);
+    await tester.pumpAndSettle();
+    expect(sends, 1);
+    expect(find.byType(ReportIssueDialog), findsNothing);
+  });
+
+  testWidgets('a failed send can be closed with Back', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showFutureLoadingDialog<void>(
+              context: context,
+              canCloseWhileLoading: false,
+              future: () async => throw Exception('offline'),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    // The loading dialog waits 300 ms before it shows.
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    expect(find.byType(LoadingDialog<void>), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(LoadingDialog<void>), findsNothing);
   });
 
   testWidgets('says so when the picture could not be taken', (tester) async {

@@ -26,6 +26,7 @@ class _AskForPersonButtonState extends State<AskForPersonButton> {
     try {
       await showFutureLoadingDialog(
         context: context,
+        canCloseWhileLoading: false,
         future: () => widget.room.askForSupportPerson(message),
       );
     } finally {

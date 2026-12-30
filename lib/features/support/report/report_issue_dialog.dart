@@ -80,6 +80,7 @@ class ReportIssueDialog extends StatefulWidget {
         onSend: (words, picture) async {
           final sent = await showFutureLoadingDialog(
             context: dialogContext,
+            canCloseWhileLoading: false,
             future: () async => client.sendSupportReport(
               details: await details,
               words: words,
@@ -141,102 +142,111 @@ class _ReportIssueDialogState extends State<ReportIssueDialog> {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
     final picture = _picture;
-    return DialogWrapper(
-      backgroundColor: theme.colorScheme.surfaceContainerHigh,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          Row(
-            children: [
-              IconButton(
-                tooltip: l10n.close,
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.reportIssue,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium,
+    return PopScope(
+      // Closing now would not stop the send, only lose its answer.
+      canPop: !_isSending,
+      child: DialogWrapper(
+        backgroundColor: theme.colorScheme.surfaceContainerHigh,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  tooltip: l10n.close,
+                  icon: const Icon(Icons.close),
+                  onPressed: _isSending
+                      ? null
+                      : () => Navigator.of(context).pop(),
+                ),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.reportIssue,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium,
+                    ),
                   ),
                 ),
-              ),
-              // Balances the close button, so the title is centered.
-              const SizedBox(width: kMinInteractiveDimension),
-            ],
-          ),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 12,
-                children: [
-                  if (picture != null) ...[
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: min(
-                          _maxPictureHeight,
-                          MediaQuery.sizeOf(context).height * _maxPictureShare,
+                // Balances the close button, so the title is centered.
+                const SizedBox(width: kMinInteractiveDimension),
+              ],
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 12,
+                  children: [
+                    if (picture != null) ...[
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: min(
+                            _maxPictureHeight,
+                            MediaQuery.sizeOf(context).height *
+                                _maxPictureShare,
+                          ),
+                        ),
+                        child: Image.memory(
+                          picture,
+                          fit: BoxFit.contain,
+                          semanticLabel: l10n.reportIssuePicture,
                         ),
                       ),
-                      child: Image.memory(
-                        picture,
-                        fit: BoxFit.contain,
-                        semanticLabel: l10n.reportIssuePicture,
+                      Center(
+                        child: TextButton.icon(
+                          onPressed: _isSending
+                              ? null
+                              : () => setState(() => _picture = null),
+                          icon: const Icon(Icons.hide_image_outlined),
+                          label: Text(l10n.reportIssueRemovePicture),
+                        ),
                       ),
+                    ],
+                    if (widget.pictureFailed)
+                      Text(
+                        l10n.reportIssuePictureFailed,
+                        textAlign: TextAlign.center,
+                      ),
+                    Text(
+                      l10n.reportIssuePrompt,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge,
                     ),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: _isSending
-                            ? null
-                            : () => setState(() => _picture = null),
-                        icon: const Icon(Icons.hide_image_outlined),
-                        label: Text(l10n.reportIssueRemovePicture),
+                    TextField(
+                      controller: _words,
+                      // On a phone the keyboard would cover the picture.
+                      autofocus: !PlatformInfos.isPhoneOrTabletSystem,
+                      minLines: 3,
+                      maxLines: 6,
+                      keyboardType: TextInputType.multiline,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                        labelText: l10n.reportIssueHint,
+                        alignLabelWithHint: true,
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ],
-                  if (widget.pictureFailed)
-                    Text(
-                      l10n.reportIssuePictureFailed,
-                      textAlign: TextAlign.center,
-                    ),
-                  Text(
-                    l10n.reportIssuePrompt,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                  TextField(
-                    controller: _words,
-                    // On a phone the keyboard would cover the picture.
-                    autofocus: !PlatformInfos.isPhoneOrTabletSystem,
-                    minLines: 3,
-                    maxLines: 6,
-                    keyboardType: TextInputType.multiline,
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l10n.reportIssueHint,
-                      alignLabelWithHint: true,
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-          ValueListenableBuilder(
-            valueListenable: _words,
-            builder: (context, words, _) => FilledButton.icon(
-              onPressed: _isSending || words.text.trim().isEmpty ? null : _send,
-              icon: const Icon(Icons.send_outlined),
-              label: Text(l10n.reportIssueSend),
+            ValueListenableBuilder(
+              valueListenable: _words,
+              builder: (context, words, _) => FilledButton.icon(
+                onPressed: _isSending || words.text.trim().isEmpty
+                    ? null
+                    : _send,
+                icon: const Icon(Icons.send_outlined),
+                label: Text(l10n.reportIssueSend),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
