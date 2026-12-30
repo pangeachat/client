@@ -71,12 +71,14 @@ void main() {
       expect(chat.editEvent.value, isNull);
       expect(composer.currentText, 'typed before\n$request');
 
-      // In a reply, closing the reply would throw the offer away.
+      // In a reply, closing the reply would throw the offer away: the reply
+      // is dropped, and what was typed in it stays.
       composer.textController.text = '';
       chat.replyAction(replyTo: message(r'$asked', ana, 'hola'));
+      composer.textController.text = 'typed in the reply';
       offers.offer(room.id, request);
       expect(chat.replyEvent.value, isNull);
-      expect(composer.currentText, request);
+      expect(composer.currentText, 'typed in the reply\n$request');
 
       // A closed chat no longer listens, and the offer waits.
       await tester.pumpWidget(const SizedBox());

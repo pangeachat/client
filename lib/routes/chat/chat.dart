@@ -532,11 +532,14 @@ class ChatController extends State<ChatPageWithRoom>
   void _takeDraftOffer() {
     final offered = ComposerDraftOffers.instance.take(roomId);
     if (offered == null) return;
-    // The offer is a new message: left in an edit it would rewrite the
-    // edited one, and closing a reply would throw it away. Closing either
-    // first puts back what the learner had typed before it.
-    if (replyEvent.value != null || editEvent.value != null) {
+    // The offer is a new message. Left in an edit it would rewrite the edited
+    // one: the edit closes, which puts back what the learner had typed before
+    // it. Left in a reply it would go out as the reply, and the reply's X
+    // would empty the box: only the reply is dropped, and its text stays.
+    if (editEvent.value != null) {
       cancelReplyEventAction();
+    } else if (replyEvent.value != null) {
+      setState(() => replyEvent.value = null);
     }
     final text = ComposerDraftOffers.merge(sendController.text, offered);
     if (text == sendController.text) return;
