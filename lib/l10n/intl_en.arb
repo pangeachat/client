@@ -5092,6 +5092,8 @@
     "vocabLevelsDescSeed": "This is where new vocab words will appear!",
     "readingAssistanceTutorialCollectToken": "Select words to learn more about them",
     "playWithOthers": "Play with others",
+    "startChoiceWithBot": "With Pangea Bot",
+    "startChoiceWithOthers": "With others",
     "playLevelTitle": "How do you want to play?",
     "playLevelEasy": "Easy",
     "playLevelEasyDescription": "Text and voice messages with translation, grammar, and word help.",

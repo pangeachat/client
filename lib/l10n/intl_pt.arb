@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:02.218579",
+    "@@last_modified": "2026-12-30 17:33:32.264929",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11049,5 +11049,7 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercícios de prática",
     "openCanDoPage": "Abrir página {canDo}",
-    "sessionClosedToNewPlayers": "Tarde demais! Esta sessão não pode aceitar novos jogadores."
+    "sessionClosedToNewPlayers": "Tarde demais! Esta sessão não pode aceitar novos jogadores.",
+    "startChoiceWithBot": "Com o Pangea Bot",
+    "startChoiceWithOthers": "Com outras pessoas"
 }

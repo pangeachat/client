@@ -14,7 +14,6 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
-import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
 import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
@@ -82,7 +81,6 @@ void main() {
   /// loads asynchronously and leaves the subtree empty for the pumped frames.
   Future<void> pumpVocab(
     WidgetTester tester, {
-    bool plain = false,
     bool wordsAreNew = false,
   }) async {
     await tester.pumpWidget(
@@ -107,7 +105,6 @@ void main() {
               activityLangCode: 'es',
               usedVocab: null,
               roomId: null,
-              plain: plain,
             ),
           ),
         ),
@@ -159,26 +156,6 @@ void main() {
 
   bool cardIsOpen(Vocab v) =>
       MatrixState.pAnyState.isOverlayOpen(overlayKey: overlayKeyFor(v));
-
-  testWidgets('plain: no heading, no underline on the open word, and a tap '
-      'still opens its card', (tester) async {
-    await pumpVocab(tester, plain: true);
-    expect(find.text('Suggested vocab'), findsNothing);
-
-    await tester.tap(find.text(vocab.first.lemma, findRichText: true));
-    await tester.pump();
-    await tester.pump();
-    expect(cardIsOpen(vocab.first), isTrue);
-    for (final word in tester.widgetList<UnderlineText>(
-      find.descendant(
-        of: find.byType(ActivityVocabWidget),
-        matching: find.byType(UnderlineText),
-      ),
-    )) {
-      expect(word.underlineColor, isNull);
-    }
-    await tester.pump(const Duration(seconds: 1));
-  });
 
   testWidgets('collecting a new word shows its XP, and a second tap shows '
       'none', (tester) async {

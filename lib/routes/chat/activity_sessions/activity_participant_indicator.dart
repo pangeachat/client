@@ -73,9 +73,14 @@ class ActivityParticipantIndicator extends StatelessWidget {
   static const _personStyle = TextStyle(fontSize: 12.0);
   static const _goalIconSize = 22.0;
 
+  /// A role name under its avatar wraps to this many lines before it is cut:
+  /// the name is what a learner picks by, and a long one on a phone needs the
+  /// third (#10149).
+  static const _roleNameMaxLines = 3;
+
   static TextStyle? _roleStyle(BuildContext context) => Theme.of(
     context,
-  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500);
+  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700);
 
   /// The height the tallest card needs in a row of [nameUnderAvatar] cards
   /// [cardWidth] wide, one per role in [names], [seatTaken] when anyone holds
@@ -105,7 +110,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
 
     final roleStyle = _roleStyle(context);
     final nameHeight = names
-        .map((name) => textHeight(name, roleStyle, 2))
+        .map((name) => textHeight(name, roleStyle, _roleNameMaxLines))
         .fold(0.0, math.max);
     // A card's last line: its goals or whoever holds the seat.
     final lastLineHeight = math.max(
@@ -132,7 +137,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
           Text(
             name,
             style: _roleStyle(context),
-            maxLines: 2,
+            maxLines: _roleNameMaxLines,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
           ),

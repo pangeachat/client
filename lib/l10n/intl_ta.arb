@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:03.848911",
+    "@@last_modified": "2026-12-30 17:33:33.362450",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10203,5 +10203,7 @@
     "xpKindCalls": "குரல்/வீடியோ அழைப்புகள்",
     "xpKindPracticeExercises": "பயிற்சிப் பயிற்சிகள்",
     "openCanDoPage": "{canDo} பக்கத்தைத் திறக்கவும்",
-    "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது."
+    "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது.",
+    "startChoiceWithBot": "பாங்கியா பாட் உடன்",
+    "startChoiceWithOthers": "மற்றவர்களுடன்"
 }

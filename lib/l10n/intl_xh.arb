@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-30 10:03:05.203286",
+    "@@last_modified": "2026-12-30 17:33:34.114381",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Iifowuni zelizwi/zevidiyo",
     "xpKindPracticeExercises": "Imithambo yokuziqhelanisa",
     "openCanDoPage": "Vula iphepha le-{canDo}",
-    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha."
+    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha.",
+    "startChoiceWithBot": "Nge-Pangea Bot",
+    "startChoiceWithOthers": "Nabanye"
 }

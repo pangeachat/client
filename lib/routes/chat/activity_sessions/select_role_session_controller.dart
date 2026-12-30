@@ -9,9 +9,12 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -63,6 +66,73 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     // visit would satisfy the roles tutorial's armed step instantly.
     widget.controller.pickedRoleNotifier.value = null;
     _revealRoleCardsOnceLoaded();
+    // The page's bar is mid-build here, so its notifiers wait a frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
+  }
+
+  /// Whether Confirm brings the bot, read once when this step opens: the
+  /// bot's intent expires, and the line must go on saying what Confirm does.
+  late final bool _startWithBot =
+      widget.roomId == null &&
+      PlayWithBotIntent.isPending(widget.controller.widget.activityId);
+
+  /// The bar says what was chosen so far (#10149). A start of the learner's
+  /// own has no session yet (it launches on Confirm), so its back returns to
+  /// the level step and loses nothing. A session being viewed keeps its own
+  /// way back, which leaves that session.
+  void _showStartStep() {
+    if (!mounted) return;
+    final page = widget.controller;
+    final activityId = page.widget.activityId;
+    final role = widget.activity?.roles[_selectedRoleId]?.name;
+    final roomId = widget.roomId;
+    if (roomId != null) {
+      if (page.stepBack.value == _backToLevelStep) page.stepBack.value = null;
+      // Said from the session itself, once it is known: its room's plan, or
+      // else its preview. Until then the line says nothing.
+      final room = Matrix.of(context).client.getRoomById(roomId);
+      final known =
+          room?.getState(PangeaEventTypes.activityPlan) != null ||
+          widget.summary != null;
+      if (!known) {
+        page.clearStartChoices(this);
+        return;
+      }
+      final withBot = page.assignedRoles.values.any(
+        (seat) => seat.userId == BotName.byEnvironment,
+      );
+      page.showStartChoices(this, (
+        choice: withBot ? PlayChoice.bot : PlayChoice.others,
+        level: _joinedPlayLevel(room),
+        role: role,
+      ));
+      return;
+    }
+    page.stepBack.value = _backToLevelStep;
+    // Reached by a launch link or a page reload: no choice is remembered, so
+    // there is nothing to say, and back lands on the play choice.
+    if (PlayChoiceIntent.peek(activityId) == null) {
+      page.clearStartChoices(this);
+      return;
+    }
+    page.showStartChoices(this, (
+      // What Confirm will do, not what was tapped.
+      choice: _startWithBot ? PlayChoice.bot : PlayChoice.others,
+      level: PlayLevelIntent.peek(activityId),
+      role: role,
+    ));
+  }
+
+  void _backToLevelStep() {
+    // The bar can deliver a second tap after the first has left this step.
+    if (!mounted) return;
+    final activityId = widget.controller.widget.activityId;
+    PlayChoiceIntent.resumeLevelStep(activityId);
+    final current = GoRouterState.of(context).uri;
+    final from = PlayChoiceIntent.takeLaunchedFrom(activityId, current);
+    context.go(
+      from?.toString() ?? WorkspaceNav.backFromActivityLaunch(current),
+    );
   }
 
   /// On a short screen the role names sit below the picture, out of view. A
@@ -85,6 +155,12 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   void dispose() {
     _goalsHandler.cancel();
+    final page = widget.controller;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!page.mounted) return;
+      if (page.stepBack.value == _backToLevelStep) page.stepBack.value = null;
+      page.clearStartChoices(this);
+    });
     super.dispose();
   }
 
@@ -99,6 +175,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       });
       widget.controller.pickedRoleNotifier.value = null;
     }
+    // A session's preview or the activity's translation can land after this
+    // step opens, and the session shown can change; the line follows each.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
   }
 
   Room? get activityRoom => widget.roomId != null
@@ -179,6 +258,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Published for the roles tutorial's armed step — picking a role is the
       // thing it is waiting for.
       widget.controller.pickedRoleNotifier.value = _selectedRoleId;
+      _showStartStep();
     }
   }
 
@@ -255,6 +335,11 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Peeked, not taken: a failed launch leaves Confirm retryable with the
       // same choice.
       final level = PlayLevelIntent.peek(activity.activityId);
+      // The choice this step opened with still stands, however long the
+      // learner took to pick a role.
+      if (_startWithBot) {
+        PlayWithBotIntent.set(activity.activityId, withBot: true);
+      }
       // Read once, so the bot's seat below matches the launch even if the
       // intent expires during it.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
@@ -274,13 +359,15 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         ),
       );
       if (resp.isError || resp.result == null) {
-        // No session was made: drop any bot choice so it can't carry into a
-        // later launch.
-        PlayWithBotIntent.consume(activity.activityId);
+        // No session was made. Confirm stays retryable with the same choice,
+        // bot included; the intent's own expiry keeps it out of a later
+        // launch.
+        PlayWithBotIntent.set(activity.activityId, withBot: withBot);
       }
 
       if (!resp.isError && resp.result != null) {
         PlayLevelIntent.consume(activity.activityId);
+        PlayChoiceIntent.consume(activity.activityId);
         launchedLevel = PlayLevel.storedFor(
           level,
           seats: activity.req.numberOfParticipants,

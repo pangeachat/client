@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-30 10:02:59.816882",
+    "@@last_modified": "2026-12-30 17:33:30.313902",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "ការហៅជាសំឡេង/វីដេអូ",
     "xpKindPracticeExercises": "លំហាត់អនុវត្ត",
     "openCanDoPage": "បើកទំព័រ {canDo}",
-    "sessionClosedToNewPlayers": "យឺតពេលហើយ! វគ្គនេះមិនអាចទទួលអ្នកលេងថ្មីបានទេ"
+    "sessionClosedToNewPlayers": "យឺតពេលហើយ! វគ្គនេះមិនអាចទទួលអ្នកលេងថ្មីបានទេ",
+    "startChoiceWithBot": "ជាមួយ Pangea Bot",
+    "startChoiceWithOthers": "ជាមួយអ្នកដទៃ"
 }

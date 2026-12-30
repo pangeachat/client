@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-30 10:02:59.306145",
+    "@@last_modified": "2026-12-30 17:33:29.803305",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Oku olu/vidiyo",
     "xpKindPracticeExercises": "Mmega ahụ omume",
     "openCanDoPage": "Mepee ibe {canDo}",
-    "sessionClosedToNewPlayers": "Oge agafeela! Nzukọ a enweghị ike ịnabata ndị egwuregwu ọhụrụ."
+    "sessionClosedToNewPlayers": "Oge agafeela! Nzukọ a enweghị ike ịnabata ndị egwuregwu ọhụrụ.",
+    "startChoiceWithBot": "Na Pangea Bot",
+    "startChoiceWithOthers": "Na ndị ọzọ"
 }

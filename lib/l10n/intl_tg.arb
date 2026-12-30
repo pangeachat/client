@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-30 10:03:04.035897",
+    "@@last_modified": "2026-12-30 17:33:33.504609",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Зангҳои овозӣ/видеоӣ",
     "xpKindPracticeExercises": "Машқҳои амалӣ",
     "openCanDoPage": "Саҳифаи {canDo}-ро кушоед",
-    "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад."
+    "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад.",
+    "startChoiceWithBot": "Бо Pangea Bot",
+    "startChoiceWithOthers": "Бо дигарон"
 }

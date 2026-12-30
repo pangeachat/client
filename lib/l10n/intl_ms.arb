@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-30 10:03:01.468602",
+    "@@last_modified": "2026-12-30 17:33:31.361844",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Panggilan suara/video",
     "xpKindPracticeExercises": "Latihan amali",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu."
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu.",
+    "startChoiceWithBot": "Dengan Pangea Bot",
+    "startChoiceWithOthers": "Dengan orang lain"
 }

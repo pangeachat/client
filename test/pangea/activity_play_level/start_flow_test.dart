@@ -631,10 +631,16 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
       expect(find.byType(SelectRoleSession), findsOneWidget);
+      // The level question's back is gone with it: the back now showing is
+      // the role step's own, which returns to the activity's page (#10149).
       final page = tester.state<ActivitySessionStartState>(
         find.byType(ActivitySessionStartPage),
       );
-      expect(page.stepBack.value, isNull);
+      expect(page.stepBack.value, isNotNull);
+      page.stepBack.value!();
+      await h.settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(h.launching, isFalse);
       await leave(tester);
     });
 
@@ -717,6 +723,8 @@ void main() {
       await tester.tap(find.text(l10n.close));
       await h.settle(tester);
       expect(find.byType(PlayLevelChoices), findsNothing);
+      // Nothing is chosen any more, so the line under the title is gone.
+      expect(find.textContaining(l10n.startChoiceWithOthers), findsNothing);
       await tester.ensureVisible(others);
       expect(others.hitTestable(), findsOneWidget);
 

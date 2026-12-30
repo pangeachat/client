@@ -12,6 +12,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -108,9 +109,26 @@ class NotStartedSessionController extends State<NotStartedSession>
     super.initState();
     _participants.watch(_courseToCount);
     // The client is read through context, which isn't available yet.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _openJoinedSessionIfFull(),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openJoinedSessionIfFull();
+      _resumeLevelStep();
+    });
+  }
+
+  /// Back from the role step lands here on the level step of the same play
+  /// choice, not on the play choice (#10149).
+  void _resumeLevelStep() {
+    if (!mounted) return;
+    switch (PlayChoiceIntent.takeResume(widget.activityId)) {
+      case PlayChoice.bot:
+        playWithBot();
+      case PlayChoice.others:
+        playWithHuman();
+      case PlayChoice.own:
+        startOwnSession();
+      case null:
+        break;
+    }
   }
 
   @override
@@ -144,7 +162,10 @@ class NotStartedSessionController extends State<NotStartedSession>
     _playLevelAnswer?.complete(null);
     // The page's bar is already built by now, and can't rebuild until after.
     final page = widget.controller;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _clearStepBack(page));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _clearStepBack(page);
+      page.clearStartChoices(this);
+    });
     playLevelChoices.dispose();
     pickedPlayLevel.dispose();
     super.dispose();
@@ -357,6 +378,16 @@ class NotStartedSessionController extends State<NotStartedSession>
   final ValueNotifier<PlayLevel?> pickedPlayLevel = ValueNotifier(null);
   Completer<PlayLevel?>? _playLevelAnswer;
 
+  /// The line under the page's title: who the learner plays with, and
+  /// [level] once picked (#10149).
+  void _showChoices(PlayLevel? level) {
+    final choice = PlayChoiceIntent.peek(widget.activityId);
+    widget.controller.showStartChoices(
+      this,
+      choice == null ? null : (choice: choice, level: level, role: null),
+    );
+  }
+
   /// How the learner wants to play, asked before anything is matched, joined
   /// or picked. Null when they go back. Every roleplay asks, offering Easy and
   /// Medium (and Hard only to a two-seat one, while it is available). A discussion has no starter, so it never gets here and plays
@@ -376,6 +407,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     );
     // The page's top-left back now goes back to the play choice.
     widget.controller.stepBack.value = _backToPlayChoice;
+    _showChoices(null);
     final askedFor = widget.activityId;
     final level = await answer.future;
     // An answer about another activity than the one now shown starts nothing.
@@ -390,6 +422,13 @@ class NotStartedSessionController extends State<NotStartedSession>
     _playLevelAnswer = null;
     pickedPlayLevel.value = level;
     if (level == null) playLevelChoices.value = null;
+    if (answer != null && widget.controller.mounted) {
+      if (level == null) {
+        widget.controller.showStartChoices(this, null);
+      } else {
+        _showChoices(level);
+      }
+    }
     _clearStepBack(widget.controller);
     answer?.complete(level);
   }
@@ -417,6 +456,8 @@ class NotStartedSessionController extends State<NotStartedSession>
     } finally {
       if (!left && mounted && widget.activityId == activityId) {
         choosePlayLevel(null);
+        // The play tiles are back, so nothing is chosen any more.
+        widget.controller.clearStartChoices(this);
       }
     }
   }
@@ -427,6 +468,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     // A course the account's controls keep it out of refuses this too: the
     // session would be in no course (#612).
     if (_refusedInCourse(withBot: true)) return;
+    PlayChoiceIntent.set(widget.activityId, PlayChoice.bot);
     await _startAtLevel(
       (level) => startNewActivity(withBot: true, playLevel: level),
     );
@@ -436,6 +478,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// then pick a role.
   Future<void> startOwnSession() async {
     if (_refusedInCourse()) return;
+    PlayChoiceIntent.set(widget.activityId, PlayChoice.own);
     await _startAtLevel((level) => startNewActivity(playLevel: level));
   }
 
@@ -479,6 +522,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     // A Protected course's refusal first: no level is asked for a play the
     // course keeps out.
     if (_refusedInCourse()) return;
+    PlayChoiceIntent.set(widget.activityId, PlayChoice.others);
     await _startAtLevel(_joinOrStart);
   }
 
@@ -622,11 +666,11 @@ class NotStartedSessionController extends State<NotStartedSession>
     // from and its Mission; otherwise launch the activity as a standalone
     // immersive panel over the map (no course context to clear — this session
     // already has none). See routing.instructions.md.
-    context.go(
-      course != null
-          ? WorkspaceNav.launchCourseActivity(uri, course.id, widget.activityId)
-          : WorkspaceNav.openActivity(uri, widget.activityId, launch: true),
-    );
+    final launch = course != null
+        ? WorkspaceNav.launchCourseActivity(uri, course.id, widget.activityId)
+        : WorkspaceNav.openActivity(uri, widget.activityId, launch: true);
+    PlayChoiceIntent.launched(widget.activityId, from: uri, to: launch);
+    context.go(launch);
     return true;
   }
 

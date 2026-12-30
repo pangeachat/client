@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-30 10:03:02.118677",
+    "@@last_modified": "2026-12-30 17:33:32.125748",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "ਵੌਇਸ/ਵੀਡੀਓ ਕਾਲਾਂ",
     "xpKindPracticeExercises": "ਅਭਿਆਸ ਅਭਿਆਸ",
     "openCanDoPage": "{canDo} ਪੰਨਾ ਖੋਲ੍ਹੋ",
-    "sessionClosedToNewPlayers": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਸੈਸ਼ਨ ਨਵੇਂ ਖਿਡਾਰੀਆਂ ਨੂੰ ਨਹੀਂ ਲੈ ਸਕਦਾ।"
+    "sessionClosedToNewPlayers": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਸੈਸ਼ਨ ਨਵੇਂ ਖਿਡਾਰੀਆਂ ਨੂੰ ਨਹੀਂ ਲੈ ਸਕਦਾ।",
+    "startChoiceWithBot": "ਪੈਂਗੇਆ ਬੋਟ ਨਾਲ",
+    "startChoiceWithOthers": "ਦੂਜਿਆਂ ਨਾਲ"
 }

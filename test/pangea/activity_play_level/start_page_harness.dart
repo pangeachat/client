@@ -129,6 +129,9 @@ class RecordingMatrixApi extends http.BaseClient {
   /// The rooms a join to fails for a reason that is not about the room.
   final Set<String> failedJoins = {};
 
+  /// Whether creating a room fails, as a launch does when the server is down.
+  bool failCreateRoom = false;
+
   /// The rooms a join request named, in order.
   List<String> get joinedRoomIds => [
     for (final request in requests)
@@ -184,6 +187,21 @@ class RecordingMatrixApi extends http.BaseClient {
         (jsonDecode(request.body) as Map<String, dynamic>)['body'] as String,
       );
       return Future.value(_json({'event_id': '\$sent${sentTexts.length}'}));
+    }
+    if (failCreateRoom &&
+        request.method == 'POST' &&
+        path.endsWith('/createRoom')) {
+      return Future.value(
+        http.StreamedResponse(
+          Stream.value(
+            utf8.encode(
+              jsonEncode({'errcode': 'M_UNKNOWN', 'error': 'Server is down'}),
+            ),
+          ),
+          500,
+          headers: {'content-type': 'application/json'},
+        ),
+      );
     }
     if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
       final roomId = path.substring(_joinPrefix.length);

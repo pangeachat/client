@@ -9,6 +9,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/language_flag_chip.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
@@ -31,7 +32,6 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_start_hero.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -118,16 +118,44 @@ class ActivitySessionStartView extends StatelessWidget {
             // it was set from the plan's title at room creation.
             title: (activity?.title ?? _archivedRoomName(context)) == null
                 ? null
-                : TranslatingTitle(
-                    activity?.title ?? _archivedRoomName(context)!,
-                    translating: controller.translating,
-                    announced: true,
-                    maxLines: 1,
-                    style: FluffyThemes.isColumnMode(context)
-                        ? theme.textTheme.titleLarge
-                        : theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TranslatingTitle(
+                        activity?.title ?? _archivedRoomName(context)!,
+                        translating: controller.translating,
+                        announced: true,
+                        maxLines: 1,
+                        style: FluffyThemes.isColumnMode(context)
+                            ? theme.textTheme.titleLarge
+                            : theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                      ),
+                      // What was chosen so far in a start, so a learner a
+                      // step or two in can see it and go back (#10149).
+                      ValueListenableBuilder<StartChoices?>(
+                        valueListenable: controller.startChoices,
+                        builder: (context, choices, _) {
+                          if (choices == null) return const SizedBox.shrink();
+                          final l10n = L10n.of(context);
+                          final level = choices.level;
+                          return Text(
+                            [
+                              choices.choice.label(l10n),
+                              if (level != null) level.title(l10n),
+                              ?choices.role,
+                            ].join(' · '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
             centerTitle: false,
             titleSpacing: 4,
@@ -347,25 +375,6 @@ class ActivitySessionStartView extends StatelessWidget {
                                                 link.url,
                                               ).launchUrl(),
                                             ),
-                                            if (activity.vocab.isNotEmpty)
-                                              ActivityVocabWidget(
-                                                key: ValueKey(
-                                                  'activity-start-vocab-${activity.activityId}',
-                                                ),
-                                                vocab: activity.vocab,
-                                                langCode:
-                                                    activity.req.targetLanguage,
-                                                targetId:
-                                                    'activity-start-vocab',
-                                                usedVocab: null,
-                                                activityLangCode:
-                                                    activity.req.targetLanguage,
-                                                // The start page precedes the
-                                                // session room, so a chip tapped
-                                                // here belongs to no room at all.
-                                                roomId: null,
-                                                plain: true,
-                                              ),
                                           ],
                                         ),
                                       ),

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-30 10:03:00.229366",
+    "@@last_modified": "2026-12-30 17:33:30.678041",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Stëmm-/Video-Uriff",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "Säit {canDo} opmaachen",
-    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen."
+    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen.",
+    "startChoiceWithBot": "Mat Pangea Bot",
+    "startChoiceWithOthers": "Mat aneren"
 }

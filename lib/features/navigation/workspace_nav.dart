@@ -579,6 +579,30 @@ abstract class WorkspaceNav {
         : selectMission(Uri.parse(launch), missionId);
   }
 
+  /// Back from the role step of a start to the activity's own page: the same
+  /// location with the activity token's launch dropped, so where the page was
+  /// opened from, the course and the Mission all stay (#10149).
+  static String backFromActivityLaunch(Uri current) => _mutate(
+    current,
+    'left',
+    (tokens) => [
+      for (final token in tokens)
+        if (token.param case final ActivityTokenParam param)
+          ActivityPanelToken(
+            ActivityTokenParam(
+              activityId: param.activityId,
+              roomId: param.roomId,
+              autoplay: param.autoplay,
+              fromCoursePlan: param.fromCoursePlan,
+              fromCourseCard: param.fromCourseCard,
+              fromJoinList: param.fromJoinList,
+            ),
+          )
+        else
+          token,
+    ],
+  );
+
   /// Seat [activityId] as the SOLE left `activity:` token over the current
   /// map — the token-native "open this activity from here" (a map pin tap, a
   /// start-page reopen). Session binding, launch, and autoplay ride the

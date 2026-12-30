@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-30 10:02:58.781370",
+    "@@last_modified": "2026-12-30 17:33:26.792808",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Səsli/video zənglər",
     "xpKindPracticeExercises": "Təcrübə tapşırıqları",
     "openCanDoPage": "{canDo} səhifəsini açın",
-    "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz."
+    "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz.",
+    "startChoiceWithBot": "Pangea Bot ilə",
+    "startChoiceWithOthers": "Başqaları ilə"
 }

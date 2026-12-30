@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-30 10:03:03.094333",
+    "@@last_modified": "2026-12-30 17:33:32.677168",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Valaau leo/vitio",
     "xpKindPracticeExercises": "Faʻataʻitaʻiga faʻamalositino",
     "openCanDoPage": "Tatala le itulau {canDo}",
-    "sessionClosedToNewPlayers": "Ua tuai tele! E le mafai e lenei sauniga ona talia ni tagata taaalo fou."
+    "sessionClosedToNewPlayers": "Ua tuai tele! E le mafai e lenei sauniga ona talia ni tagata taaalo fou.",
+    "startChoiceWithBot": "Faʻatasi ma Pangea Bot",
+    "startChoiceWithOthers": "Faʻatasi ma isi"
 }

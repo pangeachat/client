@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 10:03:03.034851",
+    "@@last_modified": "2026-12-30 17:33:32.644469",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11050,5 +11050,7 @@
     "xpKindCalls": "Hlasové/videohovory",
     "xpKindPracticeExercises": "Cvičné úlohy",
     "openCanDoPage": "Otvoriť stránku {canDo}",
-    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov."
+    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov.",
+    "startChoiceWithBot": "S Pangea Botom",
+    "startChoiceWithOthers": "S ostatnými"
 }

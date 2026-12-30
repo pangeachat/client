@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 10:02:59.153819",
+    "@@last_modified": "2026-12-30 17:33:29.830454",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Radd-/myndsímtöl",
     "xpKindPracticeExercises": "Æfingar",
     "openCanDoPage": "Opna {canDo} síðu",
-    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum."
+    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum.",
+    "startChoiceWithBot": "Með Pangea Bot",
+    "startChoiceWithOthers": "Með öðrum"
 }

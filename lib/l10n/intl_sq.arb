@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-30 10:03:03.287259",
+    "@@last_modified": "2026-12-30 17:33:32.961224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Thirrje zanore/video",
     "xpKindPracticeExercises": "Ushtrime praktike",
     "openCanDoPage": "Hap faqen {canDo}",
-    "sessionClosedToNewPlayers": "Shumë vonë! Kjo seancë nuk mund të pranojë lojtarë të rinj."
+    "sessionClosedToNewPlayers": "Shumë vonë! Kjo seancë nuk mund të pranojë lojtarë të rinj.",
+    "startChoiceWithBot": "Me Pangea Bot",
+    "startChoiceWithOthers": "Me të tjerët"
 }

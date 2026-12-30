@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-30 10:02:57.739052",
+    "@@last_modified": "2026-12-30 17:33:28.687950",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Glaodhan guth/bhidio",
     "xpKindPracticeExercises": "Eacarsaichean cleachdaidh",
     "openCanDoPage": "Fosgail duilleag {canDo}",
-    "sessionClosedToNewPlayers": "Ro fhadalach! Chan urrainn don t-seisean seo cluicheadairean ùra a ghabhail."
+    "sessionClosedToNewPlayers": "Ro fhadalach! Chan urrainn don t-seisean seo cluicheadairean ùra a ghabhail.",
+    "startChoiceWithBot": "Le Pangea Bot",
+    "startChoiceWithOthers": "Le càch"
 }

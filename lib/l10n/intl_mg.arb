@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 10:03:00.978966",
+    "@@last_modified": "2026-12-30 17:33:30.887760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Antso am-peo/video",
     "xpKindPracticeExercises": "Fanazaran-tena",
     "openCanDoPage": "Sokafy ny pejy {canDo}",
-    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!"
+    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!",
+    "startChoiceWithBot": "Amin'ny Pangea Bot",
+    "startChoiceWithOthers": "Amin'ny hafa"
 }

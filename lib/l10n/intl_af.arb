@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-30 10:02:55.324231",
+    "@@last_modified": "2026-12-30 17:33:26.747249",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Stem-/video-oproepe",
     "xpKindPracticeExercises": "Oefeninge",
     "openCanDoPage": "Maak {canDo}-bladsy oop",
-    "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie."
+    "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie.",
+    "startChoiceWithBot": "Met Pangea Bot",
+    "startChoiceWithOthers": "Met ander"
 }

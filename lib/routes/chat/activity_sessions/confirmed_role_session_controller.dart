@@ -9,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/notifications/open_session_notice.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -84,7 +85,10 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     _loadCoursemates();
     _roomStateSub = widget.room.client.onRoomState.stream
         .where((update) => update.roomId == widget.room.id)
-        .listen((_) => _openChatOnceStarted());
+        .listen((_) {
+          _openChatOnceStarted();
+          _showStartChoices();
+        });
     // From the sync, not [Client.onRoomState]: that stream also carries each
     // member [Room.requestParticipants] loads, which the ping button asks for
     // on every build, and it leaves out a member who left a room whose
@@ -94,9 +98,34 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
         .listen((_) => _rereadSessionOnMemberChange());
     _openChatOnceStarted();
     OpenSessionNotice.offerBotIn.addListener(_offerBotIfOpenedFromNotice);
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _offerBotIfOpenedFromNotice(),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _offerBotIfOpenedFromNotice();
+      _showStartChoices();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant ConfirmedRoleSession oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The plan can load or be translated after the room opens; the role named
+    // on the line follows it.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartChoices());
+  }
+
+  /// The waiting room keeps the line under the title, read from the session
+  /// itself, so a learner who comes back later still sees how it is played
+  /// and which role is theirs (#10149).
+  void _showStartChoices() {
+    final page = widget.controller;
+    if (!mounted || !page.mounted) return;
+    final room = widget.room;
+    page.showStartChoices(this, (
+      // The live seat: the roles keep the entry of a bot that left (#8099).
+      choice: room.botHasActivityRole ? PlayChoice.bot : PlayChoice.others,
+      level: room.playLevel,
+      // The seat's own record names the role when the plan cannot.
+      role: room.ownRole?.name ?? room.ownRoleState?.role,
+    ));
   }
 
   /// Opens the chat once every seat is filled, whether that happens while the
@@ -126,6 +155,10 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     presence.dispose();
     coursemateIds.dispose();
     _goalsHandler.cancel();
+    final page = widget.controller;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => page.clearStartChoices(this),
+    );
     super.dispose();
   }
 

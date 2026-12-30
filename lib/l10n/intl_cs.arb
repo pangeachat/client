@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-30 10:02:58.025448",
+    "@@last_modified": "2026-12-30 17:33:27.356115",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10599,5 +10599,7 @@
     "xpKindCalls": "Hlasové/video hovory",
     "xpKindPracticeExercises": "Cvičení",
     "openCanDoPage": "Otevřít stránku {canDo}",
-    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči."
+    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči.",
+    "startChoiceWithBot": "S Pangea Botem",
+    "startChoiceWithOthers": "S ostatními"
 }

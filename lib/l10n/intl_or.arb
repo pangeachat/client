@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-30 10:03:02.227416",
+    "@@last_modified": "2026-12-30 17:33:32.024850",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "ଭଏସ୍/ଭିଡିଓ କଲ୍",
     "xpKindPracticeExercises": "ଅଭ୍ୟାସ ଅଭ୍ୟାସ",
     "openCanDoPage": "{canDo} ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
-    "sessionClosedToNewPlayers": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି ସେସନ୍ ନୂଆ ଖେଳାଳିଙ୍କୁ ନେଇପାରିବ ନାହିଁ।"
+    "sessionClosedToNewPlayers": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି ସେସନ୍ ନୂଆ ଖେଳାଳିଙ୍କୁ ନେଇପାରିବ ନାହିଁ।",
+    "startChoiceWithBot": "ପାଙ୍ଗିଆ ବଟ୍ ସହିତ",
+    "startChoiceWithOthers": "ଅନ୍ୟମାନଙ୍କ ସହିତ"
 }

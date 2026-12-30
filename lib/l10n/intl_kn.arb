@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-30 10:02:59.646421",
+    "@@last_modified": "2026-12-30 17:33:30.382328",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "ಧ್ವನಿ/ವೀಡಿಯೊ ಕರೆಗಳು",
     "xpKindPracticeExercises": "ಅಭ್ಯಾಸ ವ್ಯಾಯಾಮಗಳು",
     "openCanDoPage": "{canDo} ಪುಟವನ್ನು ತೆರೆಯಿರಿ",
-    "sessionClosedToNewPlayers": "ತುಂಬಾ ತಡವಾಯಿತು! ಈ ಸೆಷನ್ ಹೊಸ ಆಟಗಾರರನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    "sessionClosedToNewPlayers": "ತುಂಬಾ ತಡವಾಯಿತು! ಈ ಸೆಷನ್ ಹೊಸ ಆಟಗಾರರನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "startChoiceWithBot": "ಪ್ಯಾಂಗಿಯಾ ಬಾಟ್‌ನೊಂದಿಗೆ",
+    "startChoiceWithOthers": "ಇತರರೊಂದಿಗೆ"
 }
