@@ -8,6 +8,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/dotted_border_painter.dart';
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 
 void main() => runApp(const MaterialApp(home: _MemoryFixture()));
 
@@ -42,7 +44,9 @@ class _MemoryFixtureState extends State<_MemoryFixture>
     return Scaffold(
       body: Center(
         child: CustomPaint(
-          painter: _AnimatedPaths(_clock),
+          painter: mode == 'outlines'
+              ? _Outlines(_clock)
+              : _AnimatedPaths(_clock),
           size: const Size(300, 300),
           child: mode == 'bot'
               ? const BotFace(width: 300, expression: BotExpression.idle)
@@ -78,4 +82,35 @@ class _AnimatedPaths extends CustomPainter {
 
   @override
   bool shouldRepaint(_AnimatedPaths oldDelegate) => false;
+}
+
+/// The app's own outlines, 40 of each a frame so a leak shows in a minute
+/// (CLIENT-FCJ).
+class _Outlines extends CustomPainter {
+  _Outlines(this.clock) : super(repaint: clock);
+
+  final Animation<double> clock;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    _paintedFrames = (++_frames).toJS;
+    final xp = XpBorderPainter(
+      progress: clock.value,
+      trackColor: Colors.brown,
+      progressColor: Colors.amber,
+      stroke: 4,
+      innerRadius: 20,
+    );
+    final dotted = DottedBorderPainter(
+      color: Colors.black,
+      borderRadius: BorderRadius.circular(22),
+    );
+    for (var i = 0; i < 40; i++) {
+      xp.paint(canvas, size);
+      dotted.paint(canvas, const Size(44, 44));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Outlines oldDelegate) => false;
 }
