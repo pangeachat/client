@@ -76,9 +76,13 @@ class _GatedProfileApi extends FakeMatrixApi {
   /// The error code of that refusal, sent with a 429. Null is a 500.
   String? refusalCode;
 
+  /// Called as each history read arrives, with its count from 1.
+  void Function(int read)? onHistoryRead;
+
   http.Response _historyPage(http.Request request) {
     final query = request.url.queryParameters;
     historyReadsFrom.add(query['from']);
+    onHistoryRead?.call(historyReadsFrom.length);
     if (historyReadsFrom.length == refusedHistoryRead) {
       return http.Response(
         jsonEncode({'errcode': refusalCode ?? 'M_UNKNOWN', 'error': 'refused'}),
@@ -1319,6 +1323,287 @@ void main() {
       expect(api.historyReadsFrom.take(2), ['expired', null]);
       expect(await service.isHistoryComplete(testLang), isTrue);
       expect(await service.getUses(testLang), isNotEmpty);
+    });
+
+    // client#10394
+    group('uploads that arrive by sync', () {
+      /// A construct event of one use of [lemma], as the server holds it.
+      Map<String, dynamic> upload(String lemma, int minute) => {
+        'type': PangeaEventTypes.construct,
+        'event_id': '\$live$minute',
+        'sender': testUserId,
+        'origin_server_ts': at(minute).millisecondsSinceEpoch,
+        'content': ConstructAnalyticsModel(
+          uses: [use(lemma: lemma, ts: at(minute))],
+        ).toJson(),
+      };
+
+      /// [event] reaching [client] in a sync of the analytics room for
+      /// [lang].
+      void sync(
+        Client client,
+        Map<String, dynamic> event, {
+        String lang = testLang,
+      }) => client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'live',
+          rooms: RoomsUpdate(
+            join: {
+              ownAnalyticsRoom(client, lang: lang).id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(events: [MatrixEvent.fromJson(event)]),
+              ),
+            },
+          ),
+        ),
+      );
+
+      Future<Set<String>> storedLemmas(AnalyticsDatabase db) async => {
+        for (final use in await db.getUses(testLang)) use.lemma,
+      };
+
+      test('one that arrives while the history is read is kept', () async {
+        history = _serverHistory(300);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+          },
+        );
+        api.history = history;
+        // After the server answered with its newest events, so no page has it.
+        api.onHistoryRead = (read) {
+          if (read == 1) sync(client, upload('nueva', 400));
+        };
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await storedLemmas(db), contains('nueva'));
+        expect((await db.getLastEventTimestamp(testLang))?.toUtc(), at(400));
+      });
+
+      test(
+        'one for another language, after the learner switches to it '
+        'during the read, is not filed under the language being read',
+        () async {
+          history = _serverHistory(300);
+          late Client client;
+          final (service, api, db) = await loggedInService(
+            seed: (c, db) async {
+              client = c;
+              await seedRoom(c, db);
+            },
+          );
+          api.history = history;
+          api.onHistoryRead = (read) {
+            if (read != 1) return;
+            client.rooms.add(ownAnalyticsRoom(client, lang: 'en'));
+            client.accountData[UserConstants.userProfile] = BasicEvent(
+              type: UserConstants.userProfile,
+              content: pangea.Profile(
+                userSettings: pangea.UserSettings(
+                  sourceLanguage: 'es',
+                  targetLanguage: 'en',
+                ),
+              ).toJson(),
+            );
+            // Dropping the cached profile makes the app read the new one.
+            MatrixState.pangeaController.userController.clear();
+            sync(client, upload('house', 400), lang: 'en');
+            sync(client, upload('nueva', 401));
+          };
+          await service.initCompleter.future.timeout(
+            const Duration(seconds: 30),
+          );
+
+          expect(
+            MatrixState.pangeaController.userController.userL2?.langCode,
+            'en',
+            reason: 'the switch reached the app',
+          );
+          final stored = await storedLemmas(db);
+          expect(stored, isNot(contains('house')));
+          expect(stored, contains('nueva'));
+        },
+      );
+
+      test('a new device whose load fails keeps none, and the next start '
+          'reads it from the room', () async {
+        history = _serverHistory(300);
+        final live = upload('nueva', 400);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+          },
+        );
+        api.history = history;
+        api.refusedHistoryRead = 2;
+        api.onHistoryRead = (read) {
+          if (read == 1) sync(client, live);
+        };
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNotNull);
+        // An event that arrives after the failure is not stored either.
+        sync(client, upload('otra', 401));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        expect(await storedLemmas(db), isNot(contains('nueva')));
+        expect(await storedLemmas(db), isNot(contains('otra')));
+        expect((await db.getLastEventTimestamp(testLang))?.toUtc(), at(299));
+
+        api.history = [live, ...history];
+        api.refusedHistoryRead = null;
+        api.onHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await service.isHistoryComplete(testLang), isTrue);
+        expect(await storedLemmas(db), contains('nueva'));
+      });
+
+      test('one held while the read of newer events fails is kept, and the '
+          'next start still gets what that read missed', () async {
+        // The store holds the oldest 10; the room holds 300 more.
+        history = _serverHistory(310);
+        final events = await ServerEventFactory.create();
+        addTearDown(events.dispose);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+            await db.updateServerAnalytics(
+              [
+                for (final event in history.reversed.take(10))
+                  events.event(
+                    ConstructAnalyticsModel.fromJson(
+                      event['content'] as Map<String, dynamic>,
+                    ).uses,
+                    ts: DateTime.fromMillisecondsSinceEpoch(
+                      event['origin_server_ts'] as int,
+                    ),
+                    eventId: event['event_id'] as String,
+                  ),
+              ],
+              testLang,
+              historyLoad: const AnalyticsHistoryLoad.finished(),
+            );
+          },
+        );
+        final live = upload('nueva', 400);
+        api.history = history;
+        api.refusedHistoryRead = 1;
+        api.onHistoryRead = (read) {
+          if (read == 1) sync(client, live);
+        };
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await storedLemmas(db), contains('nueva'));
+        expect(
+          (await db.getHistoryLoad(testLang))?.newerOwedSince?.toUtc(),
+          at(9),
+        );
+
+        api.history = [live, ...history];
+        api.refusedHistoryRead = null;
+        api.onHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(await db.getUses(testLang), hasLength(311));
+        expect((await db.getHistoryLoad(testLang))?.newerOwedSince, isNull);
+      });
+
+      test('a failed read of newer events on a store with no events yet is '
+          'made good from the start of the room', () async {
+        history = _serverHistory(300);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+            await db.saveHistoryLoad(
+              testLang,
+              const AnalyticsHistoryLoad.finished(),
+            );
+          },
+        );
+        api.history = history;
+        api.refusedHistoryRead = 1;
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+        expect(service.initError, isNull);
+
+        sync(client, upload('nueva', 400));
+        for (var i = 0; i < 100; i++) {
+          if ((await storedLemmas(db)).contains('nueva')) break;
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+
+        api.refusedHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(await db.getUses(testLang), hasLength(301));
+      });
+
+      test('after a failed read of newer events, the next start still gets '
+          'the ones that read missed', () async {
+        // The store holds the oldest 10. Another device then sent 300, more
+        // than one page, and one more that reaches this device by sync.
+        history = _serverHistory(311);
+        final events = await ServerEventFactory.create();
+        addTearDown(events.dispose);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+            await db.updateServerAnalytics(
+              [
+                for (final event in history.reversed.take(10))
+                  events.event(
+                    ConstructAnalyticsModel.fromJson(
+                      event['content'] as Map<String, dynamic>,
+                    ).uses,
+                    ts: DateTime.fromMillisecondsSinceEpoch(
+                      event['origin_server_ts'] as int,
+                    ),
+                    eventId: event['event_id'] as String,
+                  ),
+              ],
+              testLang,
+              historyLoad: const AnalyticsHistoryLoad.finished(),
+            );
+          },
+        );
+        api.history = history.skip(1).toList();
+        api.refusedHistoryRead = 1;
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(
+          (await db.getHistoryLoad(testLang))?.newerOwedSince?.toUtc(),
+          at(9),
+        );
+
+        sync(client, history.first);
+        for (var i = 0; i < 100; i++) {
+          if ((await db.getLastEventTimestamp(testLang))?.toUtc() == at(310)) {
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        expect((await db.getLastEventTimestamp(testLang))?.toUtc(), at(310));
+
+        api.history = history;
+        api.refusedHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await db.getUses(testLang), hasLength(311));
+        expect((await db.getHistoryLoad(testLang))?.newerOwedSince, isNull);
+      });
     });
 
     test(

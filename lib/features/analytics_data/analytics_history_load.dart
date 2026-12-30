@@ -16,23 +16,39 @@ class AnalyticsHistoryLoad {
   /// use while it is checked.
   final bool predatesRecord;
 
+  /// Set when a read of the events newer than the store failed: the time
+  /// that read asked from. Events that arrive by sync afterwards move the
+  /// store's newest time past the ones the read missed, so the next read
+  /// asks from here instead (#10394).
+  final DateTime? newerOwedSince;
+
   const AnalyticsHistoryLoad({
     required this.complete,
     required this.predatesRecord,
     this.resumeFrom,
+    this.newerOwedSince,
   });
 
   const AnalyticsHistoryLoad.finished()
     : complete = true,
       resumeFrom = null,
-      predatesRecord = false;
+      predatesRecord = false,
+      newerOwedSince = null;
 
   AnalyticsHistoryLoad continuingFrom(String? olderFrom) =>
       AnalyticsHistoryLoad(
         complete: false,
         resumeFrom: olderFrom,
         predatesRecord: predatesRecord,
+        newerOwedSince: newerOwedSince,
       );
+
+  AnalyticsHistoryLoad owingNewerSince(DateTime? since) => AnalyticsHistoryLoad(
+    complete: complete,
+    resumeFrom: resumeFrom,
+    predatesRecord: predatesRecord,
+    newerOwedSince: since,
+  );
 
   factory AnalyticsHistoryLoad.fromJsonString(String source) {
     final json = jsonDecode(source) as Map<String, dynamic>;
@@ -40,6 +56,9 @@ class AnalyticsHistoryLoad {
       complete: json['complete'] as bool,
       resumeFrom: json['resume_from'] as String?,
       predatesRecord: json['predates_record'] as bool,
+      newerOwedSince: DateTime.tryParse(
+        json['newer_owed_since'] as String? ?? '',
+      ),
     );
   }
 
@@ -47,5 +66,7 @@ class AnalyticsHistoryLoad {
     'complete': complete,
     'resume_from': resumeFrom,
     'predates_record': predatesRecord,
+    if (newerOwedSince != null)
+      'newer_owed_since': newerOwedSince!.toUtc().toIso8601String(),
   });
 }

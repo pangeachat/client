@@ -1146,6 +1146,24 @@ class AnalyticsDataService {
         );
   }
 
+  /// Records the time a failed read of newer events asked from
+  /// ([AnalyticsHistoryLoad.newerOwedSince]). An earlier time already
+  /// recorded stays: the read it stands for has not been made good either.
+  Future<void> oweNewerEvents(String language, DateTime since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince != null) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
+  /// Clears that time, after a read from it has been stored.
+  Future<void> settleNewerEvents(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored?.newerOwedSince == null) return;
+    await database.saveHistoryLoad(language, stored!.owingNewerSince(null));
+  }
+
   /// Whether the store holds the language's whole history. Until it does, a
   /// word's early uses may be missing and its XP limit counts from too late,
   /// so a figure that is kept for good must not be taken from it (#10367).

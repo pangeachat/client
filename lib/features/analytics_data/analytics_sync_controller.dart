@@ -45,6 +45,15 @@ class AnalyticsSyncController {
 
   StreamSubscription? _subscription;
 
+  /// The analytics room's events that sync brings while [bulkUpdate] reads
+  /// the room, kept until it has stored what it read. Null when none is
+  /// running.
+  List<MatrixEvent>? _held;
+
+  /// The room that read is of. The learner's target language can change
+  /// while it runs, and the events of that language's room are not its.
+  Room? _heldRoom;
+
   AnalyticsSyncController({required this.client, required this.dataService});
 
   LanguageModel? get _l2 => MatrixState.pangeaController.userController.userL2;
@@ -56,9 +65,24 @@ class AnalyticsSyncController {
   void dispose() {
     _subscription?.cancel();
     _subscription = null;
+    _held = null;
+    _heldRoom = null;
   }
 
   Future<void> _onSync(SyncUpdate update) async {
+    final held = _held;
+    if (held != null) {
+      held.addAll(
+        update.rooms?.join?[_heldRoom?.id]?.timeline?.events?.where(
+              (e) =>
+                  e.type == PangeaEventTypes.construct &&
+                  e.senderId == client.userID,
+            ) ??
+            const [],
+      );
+      return;
+    }
+
     final analyticsRoom = _getAnalyticsRoom();
     final l2 = _l2;
     if (analyticsRoom == null || l2 == null) return;
@@ -107,21 +131,25 @@ class AnalyticsSyncController {
     Room analyticsRoom,
     String language,
   ) async {
-    final constructEvents = events
-        .map(
-          (e) => ConstructAnalyticsEvent(
-            event: Event.fromMatrixEvent(e, analyticsRoom),
-          ),
-        )
-        .where((e) => e.event.status == EventStatus.synced)
-        .toList();
-
+    final constructEvents = _syncedConstructEvents(events, analyticsRoom);
     if (constructEvents.isEmpty) return;
     await dataService.updateDispatcher.sendServerAnalyticsUpdate(
       constructEvents,
       language,
     );
   }
+
+  List<ConstructAnalyticsEvent> _syncedConstructEvents(
+    List<MatrixEvent> events,
+    Room analyticsRoom,
+  ) => events
+      .map(
+        (e) => ConstructAnalyticsEvent(
+          event: Event.fromMatrixEvent(e, analyticsRoom),
+        ),
+      )
+      .where((e) => e.event.status == EventStatus.synced)
+      .toList();
 
   void _onActivityEvents(List<MatrixEvent> events) {
     for (final event in events) {
@@ -222,6 +250,25 @@ class AnalyticsSyncController {
       return;
     }
 
+    // Listening starts before the read, and what arrives during it is kept
+    // until the read is stored: an upload from another device in that time
+    // is in neither the pages read nor a sync yet to come (#10394).
+    start();
+    _held = [];
+    _heldRoom = analyticsRoom;
+    try {
+      await _readRoom(analyticsRoom, language);
+      await _storeHeld(analyticsRoom, language);
+    } catch (_) {
+      // A new device that could not read its history keeps nothing from
+      // sync: an event stored now would move the store's newest time past
+      // the ones the next start's read has to ask for.
+      dispose();
+      rethrow;
+    }
+  }
+
+  Future<void> _readRoom(Room analyticsRoom, String language) async {
     final load = await dataService.getHistoryLoad(language);
     if (!load.complete) {
       try {
@@ -239,6 +286,27 @@ class AnalyticsSyncController {
       _reportFailedRead(e, s, analyticsRoom, language);
     }
   }
+
+  /// Stores the construct events held during the read, and goes back to
+  /// handling updates as they arrive. The store skips the events the read
+  /// already brought.
+  Future<void> _storeHeld(Room analyticsRoom, String language) async {
+    final events = _syncedConstructEvents(_held ?? const [], analyticsRoom);
+    _held = null;
+    _heldRoom = null;
+    if (events.isEmpty) return;
+    final newest = await dataService.getLastUpdatedAnalytics(language);
+    try {
+      await dataService.updateServerAnalytics(events, language);
+    } catch (e, s) {
+      _reportFailedRead(e, s, analyticsRoom, language);
+      // The next event sync brings moves the store's newest time past these.
+      await dataService.oweNewerEvents(language, newest ?? _roomStart);
+    }
+  }
+
+  /// Asked from, a read of newer events reads the whole room.
+  static final _roomStart = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
 
   void _reportFailedRead(
     Object error,
@@ -295,13 +363,29 @@ class AnalyticsSyncController {
   /// Reads the events newer than the store's newest and stores them in one
   /// go: stored a page at a time, a read that stopped would leave a gap that
   /// no later read asks for.
+  ///
+  /// A read that fails records the time it asked from. The store's newest
+  /// time moves on with the events that arrive by sync, and a read from
+  /// there would skip the ones this read missed.
   Future<void> _loadNewerEvents(Room analyticsRoom, String language) async {
-    final events = await analyticsRoom.getAnalyticsEvents(
-      userId: client.userID!,
-      since: await dataService.getLastUpdatedAnalytics(language),
-    );
-    if (events.isEmpty) return;
-    await dataService.updateServerAnalytics(events, language);
+    final owedSince = (await dataService.getHistoryLoad(
+      language,
+    )).newerOwedSince;
+    final since =
+        owedSince ?? await dataService.getLastUpdatedAnalytics(language);
+    try {
+      final events = await analyticsRoom.getAnalyticsEvents(
+        userId: client.userID!,
+        since: since,
+      );
+      if (events.isNotEmpty) {
+        await dataService.updateServerAnalytics(events, language);
+      }
+    } catch (_) {
+      await dataService.oweNewerEvents(language, since ?? _roomStart);
+      rethrow;
+    }
+    await dataService.settleNewerEvents(language);
   }
 
   Room? _getAnalyticsRoom() {
