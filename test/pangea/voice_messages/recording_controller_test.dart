@@ -316,11 +316,17 @@ void main() {
 
     test('a hold set aside can be sent with a press on return', () async {
       await record(isHold: true);
+      mic().speak(301000);
+      await reaches(RecordingPhase.ended);
+      expect(recording.isHold, isTrue);
       recording
         ..endForCall()
         ..setAside();
-      await reaches(RecordingPhase.ended);
       expect(recording.isHold, isFalse);
+      expect(recording.isKeptForReturn, isTrue);
+      recording.onSend = phone.onSend;
+      await recording.send();
+      expect(phone.sent, hasLength(1));
     });
 
     test(
