@@ -36,7 +36,7 @@ extension LocalNotificationsExtension on MatrixState {
     final roomId = event.room.id;
     if (staysQuietWhileAppInFront(
       event: event,
-      lifecycle: WidgetsBinding.instance.lifecycleState,
+      appInFront: appIsInFront(),
       activeRoomId: activeRoomId,
     )) {
       return;

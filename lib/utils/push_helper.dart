@@ -55,6 +55,13 @@ Future<void> pushHelper(
   } catch (e, s) {
     Logs().e('Push Helper has crashed! Writing into temporary file', e, s);
 
+    if (fallbackStaysQuietWhileAppInFront(
+      pushedEventType: notification.type,
+      appInFront: appIsInFront(),
+    )) {
+      rethrow;
+    }
+
     l10n ??= await lookupL10n(PlatformDispatcher.instance.locale);
     // Awaited, inside its own guard. This fallback fails for exactly the
     // reasons the original show did — an iOS device that will not save the
@@ -166,7 +173,7 @@ Future<void> _tryPushHelper(
   // must still remove notifications while the app is in front.
   if (staysQuietWhileAppInFront(
     event: event,
-    lifecycle: WidgetsBinding.instance.lifecycleState,
+    appInFront: appIsInFront(),
     activeRoomId: activeRoomId,
   )) {
     Logs().v('App is in front. The badges tell the learner. Do not display.');
@@ -185,8 +192,9 @@ Future<void> _tryPushHelper(
             'Failed to join room ${event.room.id} after receiving join event',
           );
           // Once per session: this runs for every invite push. In the
-          // background isolate Sentry is not started, so this reaches only
-          // pushes handled while the app is open.
+          // background isolate Sentry is not started, and a push handled with
+          // the app in front returns before here, so this reaches only pushes
+          // handled while the app is running but not in front.
           ErrorHandler.logErrorOnce(
             key: 'push-invite-room-missing',
             e: Exception('Invite room not found after waiting for it in sync'),

@@ -73,14 +73,12 @@ void main() {
     room: Room(id: roomId, client: client),
   );
 
-  bool quiet(
-    Event event, {
-    AppLifecycleState? lifecycle = AppLifecycleState.resumed,
-  }) => staysQuietWhileAppInFront(
-    event: event,
-    lifecycle: lifecycle,
-    activeRoomId: openRoomId,
-  );
+  bool quiet(Event event, {bool appInFront = true}) =>
+      staysQuietWhileAppInFront(
+        event: event,
+        appInFront: appInFront,
+        activeRoomId: openRoomId,
+      );
 
   group('with the app in front', () {
     test('a message in the open chat is quiet', () {
@@ -113,18 +111,56 @@ void main() {
   });
 
   group('with the app not in front', () {
+    test('a message notifies, the open chat included', () {
+      expect(quiet(eventIn(otherRoomId), appInFront: false), isFalse);
+      expect(quiet(eventIn(openRoomId), appInFront: false), isFalse);
+    });
+
+    // On a phone, "in front" is the resumed lifecycle and nothing else.
     for (final lifecycle in [
       AppLifecycleState.inactive,
       AppLifecycleState.hidden,
       AppLifecycleState.paused,
       AppLifecycleState.detached,
-      null,
     ]) {
-      test('$lifecycle notifies, the open chat included', () {
-        expect(quiet(eventIn(otherRoomId), lifecycle: lifecycle), isFalse);
-        expect(quiet(eventIn(openRoomId), lifecycle: lifecycle), isFalse);
+      test('$lifecycle is not in front', () {
+        addTearDown(
+          () =>
+              binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+        );
+        binding.handleAppLifecycleStateChanged(lifecycle);
+        expect(appIsInFront(), isFalse);
       });
     }
+
+    test('resumed is in front', () {
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      expect(appIsInFront(), isTrue);
+    });
+  });
+
+  group('the fallback for a push whose event cannot be read', () {
+    bool quietFallback(String? type, {bool appInFront = true}) =>
+        fallbackStaysQuietWhileAppInFront(
+          pushedEventType: type,
+          appInFront: appInFront,
+        );
+
+    test('is quiet in front for a push that names a message', () {
+      expect(quietFallback(EventTypes.Message), isTrue);
+    });
+
+    test('still shows in front for a ring', () {
+      expect(quietFallback(PangeaEventTypes.callNotification), isFalse);
+    });
+
+    test('still shows in front for a push that names no type', () {
+      expect(quietFallback(null), isFalse);
+    });
+
+    test('still shows when the app is not in front', () {
+      expect(quietFallback(EventTypes.Message, appInFront: false), isFalse);
+    });
   });
 
   group('pushHelper', () {
@@ -173,6 +209,51 @@ void main() {
         client: client,
         l10n: l10n,
         flutterLocalNotificationsPlugin: plugin,
+      );
+
+      expect(plugin.showCalls, 1);
+    });
+
+    // No such event on the fake homeserver, so the lookup throws and
+    // pushHelper reaches its fallback notification.
+    PushNotification unreadablePush({String? type}) => PushNotification(
+      counts: PushNotificationCounts(unread: 1),
+      devices: const [],
+      roomId: '!nope:fakeServer.notExisting',
+      eventId: '\$nope',
+      type: type,
+    );
+
+    test('shows no fallback in front for an unreadable message', () async {
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final plugin = _CountingPlugin();
+
+      await expectLater(
+        pushHelper(
+          unreadablePush(type: EventTypes.Message),
+          client: client,
+          l10n: l10n,
+          flutterLocalNotificationsPlugin: plugin,
+        ),
+        throwsA(isA<MatrixException>()),
+        reason: 'the lookup failure still reaches the caller to be reported',
+      );
+
+      expect(plugin.showCalls, 0);
+    });
+
+    test('shows the fallback in front for an unreadable ring', () async {
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final plugin = _CountingPlugin();
+
+      await expectLater(
+        pushHelper(
+          unreadablePush(type: PangeaEventTypes.callNotification),
+          client: client,
+          l10n: l10n,
+          flutterLocalNotificationsPlugin: plugin,
+        ),
+        throwsA(isA<MatrixException>()),
       );
 
       expect(plugin.showCalls, 1);
