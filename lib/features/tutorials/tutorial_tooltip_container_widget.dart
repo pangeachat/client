@@ -37,6 +37,11 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
   final VoidCallback? onActivate;
   final String? activateHint;
 
+  /// Where a card shorter than [height] sits in the room kept for it: against
+  /// the edge nearest what it describes. Only a message-only card is shorter
+  /// ([TutorialTooltipWidget.isMessageOnly]).
+  final Alignment alignment;
+
   const TutorialTooltipContainerWidget({
     super.key,
     required this.width,
@@ -52,32 +57,59 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
     this.wordBubble,
     this.onActivate,
     this.activateHint,
+    this.alignment = Alignment.topCenter,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      elevation: 4,
-      child: SizedBox(
-        width: width + padding * 2,
-        height: height + padding,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: TutorialTooltipWidget(
-              text: text,
-              currentStep: currentStep,
-              totalSteps: totalSteps,
-              onSkip: onSkip,
-              onNext: onNext,
-              choices: choices,
-              onChoice: onChoice,
-              wordBubble: wordBubble,
-              onActivate: onActivate,
-              activateHint: activateHint,
+    final onActivate = this.onActivate;
+    // The outer box is only the room kept for the card: it takes no taps and
+    // draws nothing, so where a short card leaves part of it empty, what is
+    // under that part (a lit role, say) can still be seen and tapped. The tap
+    // surface and the shadow are the card's own size.
+    return SizedBox(
+      width: width + padding * 2,
+      height: height + padding,
+      child: Align(
+        alignment: alignment,
+        child: MouseRegion(
+          cursor: onActivate != null
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
+          // Pointer only: the card's accessible tap is the message's. A tap
+          // on the card does what a tap on the scrim does instead of falling
+          // through onto the pointer layer beneath.
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTap: onActivate,
+            child: Material(
+              color: Colors.transparent,
+              elevation: 4,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(padding, 0, padding, padding),
+                // The width is the step's; the height is at most the step's,
+                // and only a message-only card takes less.
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: width,
+                    maxWidth: width,
+                    maxHeight: height,
+                  ),
+                  child: TutorialTooltipWidget(
+                    text: text,
+                    currentStep: currentStep,
+                    totalSteps: totalSteps,
+                    onSkip: onSkip,
+                    onNext: onNext,
+                    choices: choices,
+                    onChoice: onChoice,
+                    wordBubble: wordBubble,
+                    onActivate: onActivate,
+                    activateHint: activateHint,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
