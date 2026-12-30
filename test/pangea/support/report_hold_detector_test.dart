@@ -36,7 +36,7 @@ void main() {
         home: Material(
           child: ReportHoldDetector(
             router: router,
-            isEnabled: () => isEnabled,
+            isEnabled: (_) => isEnabled,
             onReport: (_, picture) async => reports.add(picture),
             child: Center(child: child),
           ),

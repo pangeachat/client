@@ -19,7 +19,6 @@ import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/support/report/report_hold_audience.dart';
 import 'package:fluffychat/features/support/report/report_hold_detector.dart';
-import 'package:fluffychat/features/support/support_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
@@ -85,12 +84,6 @@ class FluffyChatApp extends StatelessWidget {
     debugLogDiagnostics: true,
   );
 
-  /// Signed out there is no support chat to send a report to.
-  static bool _canHoldToReport(List<Client> clients) =>
-      MatrixState.isPangeaControllerInitialized &&
-      clients.any((client) => client.canReportToSupport) &&
-      ReportHoldAudience.current.includesThisUser;
-
   @override
   Widget build(BuildContext context) {
     return ThemeBuilder(
@@ -130,7 +123,7 @@ class FluffyChatApp extends StatelessWidget {
                     // so a locked app starts no report.
                     child: ReportHoldDetector(
                       router: router,
-                      isEnabled: () => _canHoldToReport(clients),
+                      isEnabled: ReportHoldAudience.includesUserOf,
                       // Inside Matrix, so the call service is resolvable; above
                       // the router, so a call announces itself wherever the
                       // learner is rather than only on the chat it belongs to.

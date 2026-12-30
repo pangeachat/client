@@ -24,8 +24,9 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 class ReportHoldDetector extends StatefulWidget {
   final GoRouter router;
 
-  /// Whether a hold may start a report now. Read as each press begins.
-  final bool Function() isEnabled;
+  /// Whether a hold may start a report now. Read as each press begins, with a
+  /// context inside the app's [Matrix].
+  final bool Function(BuildContext context) isEnabled;
 
   /// Opens the report on a picture of the screen, null when none could be
   /// taken. Tests replace it.
@@ -83,7 +84,7 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
     if (_down.length > 1) return _stop();
     if (_isReporting ||
         event.buttons != kPrimaryButton ||
-        !widget.isEnabled()) {
+        !widget.isEnabled(context)) {
       return;
     }
     final screen = _screen;
