@@ -78,6 +78,8 @@ void main() {
     int totalSteps = 4,
     FocusNode? behindFocus,
     double textScale = 1.0,
+    double targetTop = 300,
+    double targetHeight = 40,
   }) {
     final target = MatrixState.pAnyState.layerLinkAndKey(targetId);
     return MaterialApp(
@@ -105,10 +107,14 @@ void main() {
             ),
             Positioned(
               left: 100,
-              top: 300,
+              top: targetTop,
               child: CompositedTransformTarget(
                 link: target.link,
-                child: SizedBox(key: target.key, width: 40, height: 40),
+                child: SizedBox(
+                  key: target.key,
+                  width: 40,
+                  height: targetHeight,
+                ),
               ),
             ),
             if (tutorial != null)
@@ -359,6 +365,49 @@ void main() {
           contains(cardBox),
         );
       }
+    });
+
+    testWidgets('a short card under its target sits against it', (
+      tester,
+    ) async {
+      // No room above a target this near the top, so the card goes below.
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.readingAssistance),
+          totalSteps: 1,
+          targetTop: 20,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      expect(card.height, lessThan(room.height - 28.0));
+      expect(card.top, 20.0 + 40.0 + 8.0);
+    });
+
+    testWidgets('a short card on a target too tall to sit beside rests at the '
+        'bottom of its room', (tester) async {
+      // The test screen is 600 tall: no room above or below this target.
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.readingAssistance),
+          totalSteps: 1,
+          targetTop: 10,
+          targetHeight: 570,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      expect(card.height, lessThan(room.height - 28.0));
+      // Inside the target, at the distance a full-height card keeps from its
+      // bottom edge.
+      expect(room.bottom, 580.0 - 16.0);
+      expect(card.bottom, room.bottom - 8.0);
     });
 
     testWidgets('a message-only card at a large text size stays inside its '
