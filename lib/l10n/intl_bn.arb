@@ -10701,7 +10701,7 @@
     "emailChangeAddress": "ইমেল ঠিকানা পরিবর্তন করুন",
     "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
+    "writingAssistanceChoicesDescription": "একটি বিকল্প বেছে নিন: কিছু সঠিক, কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক।",
     "translatingLabel": "অনুবাদ হচ্ছে...",
     "contentByCreator": "{name} দ্বারা",
     "turnPhoneUpright": "Pangea Chat ব্যবহার করতে আপনার ফোন সোজা করে ধরুন",

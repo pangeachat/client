@@ -11022,7 +11022,7 @@
     "emailChangeAddress": "Promeni adresu e-pošte",
     "emailLoadErrorTitle": "Nismo mogli da učitamo vaša podešavanja e-pošte",
     "emailLoadErrorBody": "Proverite vezu i pokušajte ponovo.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne samo da ispravlja ili prevodi vašu poruku. Nudi vam izbore. Neki su tačni, a neki pogrešni, a ponekad je više od jednog tačno.",
+    "writingAssistanceChoicesDescription": "Izaberite opciju: neke su tačne, neke su pogrešne, a ponekad je više od jedne tačno.",
     "translatingLabel": "Prevođenje…",
     "contentByCreator": "Autor: {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat",

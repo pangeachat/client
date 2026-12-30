@@ -10152,7 +10152,7 @@
     "emailChangeAddress": "Cambia indirizzo e-mail",
     "emailLoadErrorTitle": "Non è stato possibile caricare le impostazioni e-mail",
     "emailLoadErrorBody": "Controlla la tua connessione e riprova.",
-    "writingAssistanceChoicesDescription": "Pangea Chat non si limita a correggere o tradurre il tuo messaggio. Ti offre delle scelte. Alcune sono giuste e alcune sono sbagliate, e a volte più di una è giusta.",
+    "writingAssistanceChoicesDescription": "Scegli un'opzione: alcune sono giuste, altre sbagliate, e a volte più di una è corretta.",
     "translatingLabel": "Traduzione in corso…",
     "contentByCreator": "Di {name}",
     "turnPhoneUpright": "Tieni il telefono in verticale per usare Pangea Chat",

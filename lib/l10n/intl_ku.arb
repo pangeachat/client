@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "ناونیشانی ئیمەیڵ بگۆڕە",
     "emailLoadErrorTitle": "نەمانتوانی ڕێکخستنەکانی ئیمەیڵەکەت باربکەین",
     "emailLoadErrorBody": "پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
-    "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
+    "writingAssistanceChoicesDescription": "هەڵبژاردەیەک هەڵبژێرە: هەندێکیان ڕاستن، هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
     "translatingLabel": "وەردەگێڕدرێت…",
     "contentByCreator": "لە لایەن {name}",
     "turnPhoneUpright": "مۆبایلەکەت ڕاست بکەرەوە بۆ بەکارهێنانی پانجیا چات",

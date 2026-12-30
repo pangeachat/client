@@ -10152,7 +10152,7 @@
     "emailChangeAddress": "Ubah alamat email",
     "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
-    "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
+    "writingAssistanceChoicesDescription": "Pilih salah satu: beberapa benar, beberapa salah, dan terkadang lebih dari satu benar.",
     "translatingLabel": "Menerjemahkan…",
     "contentByCreator": "Oleh {name}",
     "turnPhoneUpright": "Posisikan ponsel Anda tegak untuk menggunakan Pangea Chat",

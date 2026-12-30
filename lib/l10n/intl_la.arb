@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Muta inscriptionem electronicam",
     "emailLoadErrorTitle": "Optiones epistularum tuarum onerare non potuimus",
     "emailLoadErrorBody": "Coniunctionem tuam verifica et iterum conare.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est.",
+    "writingAssistanceChoicesDescription": "Elige optionem: quaedam rectae sunt, quaedam falsae, et interdum plures rectae sunt.",
     "translatingLabel": "Interpretans…",
     "contentByCreator": "Ab {name}",
     "turnPhoneUpright": "Telephonum tuum erige ut Pangea Chat utaris",

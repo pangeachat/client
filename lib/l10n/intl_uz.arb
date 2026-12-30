@@ -10083,7 +10083,7 @@
     "emailChangeAddress": "Elektron pochta manzilini oʻzgartirish",
     "emailLoadErrorTitle": "Elektron pochta sozlamalaringizni yuklay olmadik",
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
-    "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
+    "writingAssistanceChoicesDescription": "Tanlovni tanlang: ba'zilari to'g'ri, ba'zilari noto'g'ri, ba'zan esa bir nechta to'g'ri bo'ladi.",
     "translatingLabel": "Tarjima qilinmoqda…",
     "contentByCreator": "{name} tomonidan",
     "turnPhoneUpright": "Pangea Chat'dan foydalanish uchun telefoningizni tik holatga keltiring",

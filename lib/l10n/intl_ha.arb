@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Canza adireshin imel",
     "emailLoadErrorTitle": "Ba mu iya ɗaukar saitunan imel ɗinka ba",
     "emailLoadErrorBody": "Duba haɗinka kuma sake gwadawa.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ba kawai yana gyara ko fassara saƙonka ba. Yana ba ka zaɓuɓɓuka. Wasu daidai ne, wasu kuma ba daidai ba ne, kuma wani lokacin fiye da ɗaya yana daidai.",
+    "writingAssistanceChoicesDescription": "Zaɓi: wasu daidai ne, wasu ba daidai ba ne, kuma wani lokacin fiye da ɗaya daidai ne.",
     "translatingLabel": "Ana fassara…",
     "contentByCreator": "Daga {name}",
     "turnPhoneUpright": "Juya wayarka tsaye don amfani da Pangea Chat",

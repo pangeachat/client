@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Breyta tölvupóstfangi",
     "emailLoadErrorTitle": "Við gátum ekki hlaðið tölvupóststillingunum þínum",
     "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur.",
-    "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur.",
+    "writingAssistanceChoicesDescription": "Veldu einn valmöguleika: sumir eru réttir, sumir eru rangir og stundum eru fleiri en einn réttur.",
     "translatingLabel": "Þýði…",
     "contentByCreator": "Eftir {name}",
     "turnPhoneUpright": "Snúðu símanum þínum uppréttum til að nota Pangea Chat",

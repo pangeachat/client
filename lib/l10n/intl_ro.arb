@@ -10805,7 +10805,7 @@
     "emailChangeAddress": "Schimbă adresa de e-mail",
     "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
+    "writingAssistanceChoicesDescription": "Alege o variantă: unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
     "translatingLabel": "Se traduce...",
     "contentByCreator": "De {name}",
     "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat",

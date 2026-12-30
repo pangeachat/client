@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "ඊමේල් ලිපිනය වෙනස් කරන්න",
     "emailLoadErrorTitle": "අපට ඔබේ ඊමේල් සැකසුම් පූරණය කිරීමට නොහැකි විය",
     "emailLoadErrorBody": "ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ඔබගේ පණිවිඩය නිවැරදි කිරීම හෝ පරිවර්තනය කිරීම පමණක් සිදු නොකරයි. එය ඔබට විකල්ප ලබා දෙයි. සමහර ඒවා නිවැරදි වන අතර සමහර ඒවා වැරදි වන අතර සමහර විට එකකට වඩා නිවැරදි වේ.",
+    "writingAssistanceChoicesDescription": "තෝරාගැනීමක් කරන්න: සමහරක් නිවැරදියි, සමහරක් වැරදියි, සමහර විට එකකට වඩා නිවැරදි විය හැක.",
     "translatingLabel": "පරිවර්තනය වෙමින් පවතී…",
     "contentByCreator": "{name} විසින්",
     "turnPhoneUpright": "Pangea Chat භාවිත කිරීමට ඔබගේ දුරකථනය කෙළින් තබා ගන්න",

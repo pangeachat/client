@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Tukar alamat e-mel",
     "emailLoadErrorTitle": "Kami tidak dapat memuatkan tetapan e-mel anda",
     "emailLoadErrorBody": "Semak sambungan anda dan cuba lagi.",
-    "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
+    "writingAssistanceChoicesDescription": "Pilih satu pilihan: ada yang betul, ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
     "translatingLabel": "Menterjemah…",
     "contentByCreator": "Oleh {name}",
     "turnPhoneUpright": "Tegakkan telefon anda untuk menggunakan Pangea Chat",

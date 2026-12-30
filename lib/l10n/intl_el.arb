@@ -10948,7 +10948,7 @@
     "emailChangeAddress": "Αλλαγή διεύθυνσης email",
     "emailLoadErrorTitle": "Δεν μπορέσαμε να φορτώσουμε τις ρυθμίσεις email σας",
     "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-    "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
+    "writingAssistanceChoicesDescription": "Επιλέξτε μία απάντηση: κάποιες είναι σωστές, κάποιες είναι λάθος, και μερικές φορές περισσότερες από μία είναι σωστές.",
     "translatingLabel": "Μεταφράζεται…",
     "contentByCreator": "Από τον/την {name}",
     "turnPhoneUpright": "Γυρίστε το τηλέφωνό σας κάθετα για να χρησιμοποιήσετε το Pangea Chat",

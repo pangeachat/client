@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Atharraich seòladh post-d",
     "emailLoadErrorTitle": "Cha b' urrainn dhuinn na roghainnean post-d agad a luchdachadh",
     "emailLoadErrorBody": "Thoir sùil air a' cheangal agad agus feuch ris a-rithist.",
-    "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
+    "writingAssistanceChoicesDescription": "Tagh roghainn: tha cuid ceart, tha cuid ceàrr, agus uaireannan tha barrachd air aon ceart.",
     "translatingLabel": "’Ga eadar-theangachadh…",
     "contentByCreator": "Le {name}",
     "turnPhoneUpright": "Tionndaidh am fòn agad gu dìreach gus Pangea Chat a chleachdadh",

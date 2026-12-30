@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Yi adirẹsi imeeli pada",
     "emailLoadErrorTitle": "A ko le gbe awọn eto imeeli rẹ",
     "emailLoadErrorBody": "Ṣàyẹ̀wò àsopọ̀ rẹ kí o sì tún gbìyànjú.",
-    "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
+    "writingAssistanceChoicesDescription": "Yan aṣayan kan: diẹ ninu tọ̀nà, diẹ ninu kò tọ̀nà, ati nigbamiran ju ọkan lọ tọ̀nà.",
     "translatingLabel": "Ń Túmọ̀…",
     "contentByCreator": "Láti ọwọ́ {name}",
     "turnPhoneUpright": "Gbé fóònù rẹ dúró láti lo Pangea Chat",

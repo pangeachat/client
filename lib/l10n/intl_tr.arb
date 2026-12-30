@@ -10377,7 +10377,7 @@
     "emailChangeAddress": "E-posta adresini değiştir",
     "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
+    "writingAssistanceChoicesDescription": "Bir seçim yapın: bazıları doğru, bazıları yanlış ve bazen birden fazlası doğru.",
     "translatingLabel": "Çevriliyor…",
     "contentByCreator": "Yazan: {name}",
     "turnPhoneUpright": "Pangea Chat'i kullanmak için telefonunuzu dik tutun",

@@ -11030,7 +11030,7 @@
     "emailChangeAddress": "更改電郵地址",
     "emailLoadErrorTitle": "我哋無法載入你嘅電郵設定",
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
-    "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
+    "writingAssistanceChoicesDescription": "揀一個選項：有啲啱，有啲錯，有時唔止一個啱。",
     "translatingLabel": "翻譯中…",
     "contentByCreator": "由 {name} 提供",
     "turnPhoneUpright": "請將手機打直以使用 Pangea Chat",

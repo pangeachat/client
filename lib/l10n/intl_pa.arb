@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "ਈਮੇਲ ਪਤਾ ਬਦਲੋ",
     "emailLoadErrorTitle": "ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਈਮੇਲ ਸੈਟਿੰਗਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕੇ",
     "emailLoadErrorBody": "ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "writingAssistanceChoicesDescription": "ਪੈਂਜੀਆ ਚੈਟ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨੂੰ ਠੀਕ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਤੁਹਾਨੂੰ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਕੁਝ ਸਹੀ ਹਨ ਅਤੇ ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
+    "writingAssistanceChoicesDescription": "ਇੱਕ ਚੋਣ ਚੁਣੋ: ਕੁਝ ਸਹੀ ਹਨ, ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
     "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
     "contentByCreator": "{name} ਦੁਆਰਾ",
     "turnPhoneUpright": "Pangea Chat ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਸਿੱਧਾ ਕਰੋ",

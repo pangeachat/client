@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Ibdel l-indirizz tal-email",
     "emailLoadErrorTitle": "Ma stajniex nitgħabbew is-settings tal-email tiegħek",
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
-    "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
+    "writingAssistanceChoicesDescription": "Agħżel: xi wħud huma korretti, xi wħud huma żbaljati, u xi kultant aktar minn waħda hija korretta.",
     "translatingLabel": "Qed nittraduċi…",
     "contentByCreator": "Minn {name}",
     "turnPhoneUpright": "Dawwar it-telefon tiegħek wieqaf biex tuża Pangea Chat",

@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "የኢሜይል አድራሻ ይቀይሩ",
     "emailLoadErrorTitle": "የኢሜይል ቅንብሮችዎን መጫን አልቻልንም",
     "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
-    "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።",
+    "writingAssistanceChoicesDescription": "አማራጭ ይምረጡ፦ አንዳንዶቹ ትክክል ናቸው፣ አንዳንዶቹ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ሊሆኑ ይችላሉ።",
     "translatingLabel": "በመተርጎም ላይ…",
     "contentByCreator": "በ{name}",
     "turnPhoneUpright": "ፓንጋያ ቻትን ለመጠቀም ስልክዎን ቀጥ አድርገው ይያዙ",
