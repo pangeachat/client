@@ -44,7 +44,9 @@ void main() {
       ),
     );
     // Nothing is painted over the card's text.
-    expect(container.foregroundDecoration, isNull);
+    final foreground = container.foregroundDecoration as BoxDecoration?;
+    expect(foreground?.color, isNull);
+    expect(foreground?.border, isNull);
     return (container.decoration as BoxDecoration?)?.color;
   }
 
@@ -85,6 +87,7 @@ void main() {
         final semantics = tester.ensureSemantics();
         await pumpCard(tester, isSelected: false);
         final size = tester.getSize(find.text('choice'));
+        final content = tester.element(find.text('choice'));
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
         Container card() => tester.widget<Container>(
@@ -97,6 +100,8 @@ void main() {
         expect(ring?.border, isNotNull);
         expect(ring?.color, isNull);
         expect(tester.getSize(find.text('choice')), size);
+        // The same element: content with its own loading does not start over.
+        expect(tester.element(find.text('choice')), same(content));
 
         await tester.sendKeyEvent(key);
         await tester.pump();
