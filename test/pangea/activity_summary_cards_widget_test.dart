@@ -17,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_model.dar
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
@@ -431,7 +432,6 @@ void main() {
       }).toJson(),
     );
     setRoles(lateDone: false);
-    setCard(room, late, card(late, 'You arrived late.'));
     setCard(room, learner, card(learner, 'You ordered well.'));
     setCard(room, coursemate, card(coursemate, 'You served well.'));
     await pump(tester, room);
@@ -439,6 +439,18 @@ void main() {
     String? focused() => FocusManager.instance.primaryFocus?.context
         ?.findAncestorWidgetOfExactType<ActivityParticipantIndicator>()
         ?.userId;
+    List<String?> ringed() => [
+      for (final tile in find.byType(ActivityParticipantIndicator).evaluate())
+        if (tester
+            .widget<FocusRing>(
+              find.descendant(
+                of: find.byWidget(tile.widget),
+                matching: find.byType(FocusRing),
+              ),
+            )
+            .show)
+          (tile.widget as ActivityParticipantIndicator).userId,
+    ];
     Future<void> press(LogicalKeyboardKey key) async {
       await tester.sendKeyEvent(key);
       await tester.pump(const Duration(milliseconds: 50));
@@ -460,10 +472,14 @@ void main() {
     expect(focused(), coursemate);
     expect(find.text('You ordered well.'), findsOneWidget);
 
+    expect(find.byType(ActivityParticipantIndicator), findsNWidgets(2));
+
+    setCard(room, late, card(late, 'You arrived late.'));
     setRoles(lateDone: true);
     await pump(tester, room);
     expect(find.byType(ActivityParticipantIndicator), findsNWidgets(3));
     expect(focused(), coursemate);
+    expect(ringed(), [coursemate]);
 
     await tester.pumpWidget(const SizedBox());
     // The avatars' profile reads carry 30 s timeouts.

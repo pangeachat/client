@@ -388,6 +388,9 @@ class ActivityParticipantSummaries extends StatelessWidget {
               children: [
                 for (final card in view.cards)
                   _ParticipantPickerTile(
+                    // A learner who finishes later can be listed before the
+                    // others; the focus stays on the learner it was on.
+                    key: ValueKey(card.userId),
                     userId: card.userId,
                     activityController: activityController,
                     selected: card.userId == selected.userId,
@@ -432,6 +435,7 @@ class _ParticipantPickerTile extends StatelessWidget {
   final bool selected;
 
   const _ParticipantPickerTile({
+    super.key,
     required this.userId,
     required this.activityController,
     required this.selected,
