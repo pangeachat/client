@@ -66,7 +66,9 @@ void main() {
 
     expect(find.text(chipText), findsNothing);
 
-    controller.add(const LevelUpdate(prevLevel: 3, newLevel: 4));
+    controller.add(
+      const LevelUpdate(prevLevel: 3, newLevel: 4, language: 'es'),
+    );
     await tester.pump(); // deliver the stream event
     await tester.pump(); // first celebration frame
 
@@ -88,7 +90,9 @@ void main() {
     await pumpCelebration(tester, controller.stream);
     final chipText = l10nOf(tester).levelUpChip(2);
 
-    controller.add(const LevelUpdate(prevLevel: 1, newLevel: 2));
+    controller.add(
+      const LevelUpdate(prevLevel: 1, newLevel: 2, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
     expect(find.text(chipText), findsOneWidget);
@@ -116,7 +120,9 @@ void main() {
 
     expect(chimes, 0);
 
-    controller.add(const LevelUpdate(prevLevel: 3, newLevel: 4));
+    controller.add(
+      const LevelUpdate(prevLevel: 3, newLevel: 4, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -140,8 +146,12 @@ void main() {
       playChime: () async => chimes++,
     );
 
-    controller.add(const LevelUpdate(prevLevel: 4, newLevel: 4));
-    controller.add(const LevelUpdate(prevLevel: 4, newLevel: 3));
+    controller.add(
+      const LevelUpdate(prevLevel: 4, newLevel: 4, language: 'es'),
+    );
+    controller.add(
+      const LevelUpdate(prevLevel: 4, newLevel: 3, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -154,8 +164,12 @@ void main() {
     await pumpCelebration(tester, controller.stream);
     final l10n = l10nOf(tester);
 
-    controller.add(const LevelUpdate(prevLevel: 4, newLevel: 4));
-    controller.add(const LevelUpdate(prevLevel: 4, newLevel: 3));
+    controller.add(
+      const LevelUpdate(prevLevel: 4, newLevel: 4, language: 'es'),
+    );
+    controller.add(
+      const LevelUpdate(prevLevel: 4, newLevel: 3, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -172,7 +186,9 @@ void main() {
 
     expect(tester.getSize(find.byType(LevelUpBadgeCelebration)), badgeSize);
 
-    controller.add(const LevelUpdate(prevLevel: 3, newLevel: 4));
+    controller.add(
+      const LevelUpdate(prevLevel: 3, newLevel: 4, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -191,7 +207,9 @@ void main() {
     await pumpCelebration(tester, controller.stream);
     final chipText = l10nOf(tester).levelUpChip(4);
 
-    controller.add(const LevelUpdate(prevLevel: 3, newLevel: 4));
+    controller.add(
+      const LevelUpdate(prevLevel: 3, newLevel: 4, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -213,7 +231,9 @@ void main() {
     await pumpCelebration(tester, controller.stream, chipBelow: true);
     final chipText = l10nOf(tester).levelUpChip(4);
 
-    controller.add(const LevelUpdate(prevLevel: 3, newLevel: 4));
+    controller.add(
+      const LevelUpdate(prevLevel: 3, newLevel: 4, language: 'es'),
+    );
     await tester.pump();
     await tester.pump();
 
@@ -239,7 +259,9 @@ void main() {
     await pumpCelebration(tester, controller.stream);
     final chipText = l10nOf(tester).levelUpChip(5);
 
-    controller.add(const LevelUpdate(prevLevel: 4, newLevel: 5));
+    controller.add(
+      const LevelUpdate(prevLevel: 4, newLevel: 5, language: 'es'),
+    );
     await tester.pump(); // deliver the stream event
     await tester.pump(); // anchor the animation tickers
     // Let the fade-in finish: FadeTransition contributes no semantics at

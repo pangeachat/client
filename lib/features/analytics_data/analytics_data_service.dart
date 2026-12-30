@@ -1014,7 +1014,7 @@ class AnalyticsDataService {
     );
 
     if (newData.level > prevData.level) {
-      events.add(LevelUpEvent(prevData.level, newData.level));
+      events.add(LevelUpEvent(prevData.level, newData.level, language));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
       // Level protection (analytics-system.instructions.md, "Growth and
       // levels"): negative-XP uses are not meant to lower the level a learner

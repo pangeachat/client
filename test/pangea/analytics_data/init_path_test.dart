@@ -820,6 +820,23 @@ void main() {
       );
     });
 
+    // A call credits the language its speaker used, so a level can be gained
+    // in a language the learner is not studying. The event says which, so the
+    // level badge can leave it alone.
+    test('name their own language when they gain a level (#10398)', () async {
+      final (service, _, _) = await loggedInService();
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([use(lemma: 'house', xp: 50, ts: at(1))]),
+        'en',
+      );
+
+      final levelUp = events.whereType<LevelUpEvent>().single;
+      expect(levelUp.language, 'en');
+      expect(levelUp.language, isNot(testLang));
+    });
+
     test('earn XP for a spelling that is not the canonical one', () async {
       final (service, _, db) = await loggedInService();
       await service.initCompleter.future.timeout(const Duration(seconds: 10));
