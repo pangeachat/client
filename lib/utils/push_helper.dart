@@ -13,6 +13,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/join_codes/knock_notification_utils.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/notifications/app_in_front_rule.dart';
 import 'package:fluffychat/features/notifications/notification_avatar_attachment.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -158,6 +159,17 @@ Future<void> _tryPushHelper(
   // notification, no matter which server path generated the push.
   if (event.room.isAnalyticsRoom) {
     Logs().v('Push message is for an analytics room. Do not display.');
+    return;
+  }
+
+  // After the clearing branch above: a clearing push carries no event and
+  // must still remove notifications while the app is in front.
+  if (staysQuietWhileAppInFront(
+    event: event,
+    lifecycle: WidgetsBinding.instance.lifecycleState,
+    activeRoomId: activeRoomId,
+  )) {
+    Logs().v('App is in front. The badges tell the learner. Do not display.');
     return;
   }
 
