@@ -159,4 +159,33 @@ void main() {
     expect((at(1000).satisfied, at(1000).fraction), (true, 1.0));
     expect((at(2000).satisfied, at(2000).fraction), (false, 0.1));
   });
+
+  test('a Can-Do\'s stars in a course: the learner\'s own on it, out of those '
+      'the course asks for', () {
+    (int, int) starsAt(int xp, int threshold, {int best = 0, int kept = 0}) {
+      final progress = MissionProgress(
+        breakdown: MissionXpBreakdown(chat: xp),
+        threshold: threshold,
+        recordedBest: best,
+        recordedStars: kept,
+      );
+      return (progress.starsEarned, progress.starsAsked);
+    }
+
+    expect(starsAt(21, 1000), (0, 1));
+    expect(starsAt(999, 1000), (0, 1));
+    expect(starsAt(1000, 1000), (1, 1));
+    expect(starsAt(21, 4000), (0, 4));
+    expect(starsAt(3999, 4000), (3, 4));
+    // Not capped at what the course asks, and kept when the XP drops.
+    expect(starsAt(2655, 1000), (2, 1));
+    expect(starsAt(200, 3000, best: 2100), (2, 3));
+    // One on the record from completing an older course stays when the course
+    // asks for more.
+    expect(starsAt(500, 1000, kept: 1), (1, 1));
+    // An older course can ask for part of a star, which counts as one asked.
+    // A star is still 1,000 XP, so finishing it earns no more than that.
+    expect(starsAt(300, 300), (0, 1));
+    expect(starsAt(1500, 1500), (1, 2));
+  });
 }

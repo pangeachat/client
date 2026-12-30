@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -195,6 +196,24 @@ void main() {
     final there = resolution.forCourse('!hard')!.rollup['order']!;
     expect((here.xp, here.satisfied), (1200, true));
     expect((there.xp, there.satisfied), (1200, false));
+  });
+
+  test('a star on the learner\'s record counts in every course, though its '
+      'XP alone would not give one', () {
+    final course = CourseLoOutline(
+      courseId: '!spanish',
+      orderedLoIds: const ['order'],
+      activityIdsByLo: const {
+        'order': {'cafe'},
+      },
+      xpToComplete: 2000,
+    );
+    final progress = resolveProgression(
+      outlines: [course],
+      totals: CanDoTotals.of(sessions: const [], courses: [course]),
+      stars: const CanDoStars({'order': CanDoBest(bestXp: 500, stars: 1)}),
+    ).forCourse('!spanish')!.rollup['order']!;
+    expect((progress.starsEarned, progress.starsAsked), (1, 2));
   });
 
   test('XP from elsewhere is the message and goal XP the course\'s own '

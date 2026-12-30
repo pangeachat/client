@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -208,6 +209,20 @@ void main() {
     );
     final loader = await load();
     expect(loader.missionProgress('lo-1')?.bestXp, 30);
+  });
+
+  test('counts the stars kept in that language\'s own record', () async {
+    course('de');
+    final room = analyticsRoom('de', record: record());
+    expect((await load()).missionProgress('lo-1')?.starsEarned, 0);
+
+    put(
+      room,
+      PangeaEventTypes.canDoStars,
+      const CanDoStars({'lo-1': CanDoBest(bestXp: 650, stars: 1)}).toJson(),
+    );
+    final progress = (await load()).missionProgress('lo-1');
+    expect((progress?.starsEarned, progress?.starsAsked), (1, 1));
   });
 
   test('a Can-Do the record does not carry has no progress to show, never '
