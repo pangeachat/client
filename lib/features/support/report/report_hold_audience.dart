@@ -8,12 +8,12 @@ import 'package:fluffychat/widgets/matrix.dart';
 enum ReportHoldAudience {
   everyone,
 
-  /// Accounts with developer options turned on, which is how the app knows a
-  /// team member's account.
+  /// Accounts with "Show developer options" turned on in their profile. The app
+  /// has no record of who is on the team, and any user can turn this on.
   team;
 
   /// The one switch between the two (pangeachat/.github#1197).
-  static const ReportHoldAudience current = ReportHoldAudience.everyone;
+  static const ReportHoldAudience current = ReportHoldAudience.team;
 
   /// Whether a hold starts a report for the account in use. It asks that
   /// account and no other signed-in one, because the report is sent from it.

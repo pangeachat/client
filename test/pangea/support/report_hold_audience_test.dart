@@ -10,13 +10,15 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/support/report/report_hold_audience.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
-/// Holding on a screen asks the account the report is sent from.
+/// Holding on a screen is for team accounts first, and asks the account the
+/// report is sent from.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -30,7 +32,7 @@ void main() {
     await GetStorage.init('env_override');
   });
 
-  testWidgets('another signed-in account does not turn the hold on', (
+  testWidgets('only an account with developer options that can report', (
     tester,
   ) async {
     dotenv.testLoad(
@@ -56,7 +58,8 @@ void main() {
       );
       return (first, second);
     }))!;
-    MatrixState.pangeaController = FakePangeaController();
+    final user = _User();
+    MatrixState.pangeaController = _Controller(user);
 
     Future<bool> holdIsOnFor(List<Client> clients) async {
       late BuildContext inside;
@@ -79,9 +82,29 @@ void main() {
 
     expect(await holdIsOnFor([blocksSupport, canReport]), isFalse);
     expect(await holdIsOnFor([canReport, blocksSupport]), isTrue);
+
+    user.showDeveloperOptions = false;
+    expect(await holdIsOnFor([canReport, blocksSupport]), isFalse);
     await tester.runAsync(() async {
       await blocksSupport.dispose();
       await canReport.dispose();
     });
   });
+}
+
+class _Controller extends FakePangeaController {
+  final UserController _user;
+
+  _Controller(this._user);
+
+  @override
+  UserController get userController => _user;
+}
+
+class _User implements UserController {
+  @override
+  bool showDeveloperOptions = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
