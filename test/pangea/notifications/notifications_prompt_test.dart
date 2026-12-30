@@ -306,15 +306,16 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.android),
   );
 
-  testWidgets('gives way to the course introduction still to come', (
-    tester,
-  ) async {
+  testWidgets('a returning learner who has the course introduction still to '
+      'see is asked all the same', (tester) async {
     MatrixState.tutorialOverlayController = TutorialOverlayController(
       progress: const FakeTutorialProgress(
         seen: {TutorialEnum.welcome, TutorialEnum.worldMap},
       ),
     );
     await openApp(tester);
-    expect(prompt, findsNothing);
+    expect(prompt, findsOneWidget);
+    await dismiss(tester);
+    await closeApp(tester);
   }, variant: onIOS);
 }

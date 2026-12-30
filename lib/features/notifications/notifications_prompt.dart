@@ -43,18 +43,18 @@ class _NotificationsPromptState extends State<NotificationsPrompt> {
     super.dispose();
   }
 
-  /// Gives way to a tutorial that is running or queued, to the greeting and
-  /// the map and course introductions a new learner has still to see, to any
-  /// other dialog, and to a call or a voice recording (no permission ask
-  /// interrupts a call: voice-video-calls.instructions.md). It opens once they
-  /// are done; a recording's end sends no signal, so after one it opens with
-  /// the next of the others. A learner whose introductions stay unseen is
-  /// asked on their course's page.
+  /// Gives way to a tutorial that is running or queued, to the world-map
+  /// greeting a new learner has still to see, to any other dialog, and to a
+  /// call or a voice recording (no permission ask interrupts a call:
+  /// voice-video-calls.instructions.md). It opens once they are done; a
+  /// recording's end sends no signal, so after one it opens with the next of
+  /// the others. Not to the course introduction merely unseen: it shows only
+  /// on a course's page, and a returning learner has it still to see, so
+  /// waiting on it would leave them unasked until they open a course.
   bool get _mustWait {
     final tutorials = MatrixState.tutorialOverlayController;
     return !tutorials.isIdle ||
         TutorialSequences.worldOrientationSequence.any(tutorials.isPending) ||
-        TutorialSequences.courseOrientationSequence.any(tutorials.isPending) ||
         OpenDialogs.instance.any ||
         Matrix.of(context).activeCall.value != null ||
         RecordingViewModelState.isRecordingAnywhere;
@@ -76,6 +76,7 @@ class _NotificationsPromptState extends State<NotificationsPrompt> {
       retry: Listenable.merge([
         MatrixState.tutorialOverlayController.sequenceEnded,
         OpenDialogs.instance,
+        Matrix.of(context).activeCall,
       ]),
       run: _ask,
     )..start();
