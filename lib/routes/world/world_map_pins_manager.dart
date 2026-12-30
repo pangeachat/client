@@ -11,6 +11,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_discovery.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
@@ -245,8 +246,8 @@ class WorldMapPinsManager {
   /// scoped course is already a joined course (its outline is in the cache).
   CourseLoOutline? _scopedCourseOutline;
 
-  /// Activity ids with a recently-pinged open session (best-effort, scanned from
-  /// joined course-space messages). Folded into [_signals], and read off the
+  /// Activity ids a waiting ping points at ([CoursePingStore]). Folded into
+  /// [_signals], and read off the
   /// map by the course page's Mission stars, which bell a Mission whose
   /// pinged session the Mission-scoped map doesn't show. Reset to empty when
   /// the map's pins manager is disposed.
@@ -399,52 +400,13 @@ class WorldMapPinsManager {
     _courseAvailableParticipants = null;
   }
 
-  /// Best-effort pinged detection: scan joined course spaces' recent messages
-  /// for the host's recruit ping (carries `pangea.activity.id`), within a day.
-  /// A ping leaves no persistent room state, so this proxy is intentionally
-  /// approximate — its efficacy is worth watching (world-map.instructions.md).
-  ///
-  /// Reads the spaces through [ActivitySessionDiscovery.joinedCourseSpaces],
-  /// which snapshots `client.rooms` — load-bearing here, not just DRY (#8361,
-  /// CLIENT-DBW). The SDK mutates `client.rooms` IN PLACE from its sync handler
-  /// (`rooms.insert` on a join, `rooms.removeAt` on a leave), and this loop
-  /// awaits a timeline per space, so a lazy `where` view over that list threw
-  /// `Concurrent modification during iteration` when a course arrived or left
-  /// mid-scan — aborting the pass and stranding pinged pins stale until the
-  /// next clean one. The room list moving is correct SDK behaviour the map
-  /// can't block, so the scan reads a snapshot and picks up a course that
-  /// joined mid-pass on the next sync tick (which that join itself produces).
-  /// Returns whether the pinged set changed. It derives no signals itself: the
-  /// scan awaits a timeline per course, and the map may have re-scoped
-  /// meanwhile, so the caller re-derives against the scope current then
+  /// Takes the activities a waiting ping points at from [CoursePingStore],
+  /// the one source every surface's bell reads, so a pin's bell clears with
+  /// the others. Returns whether the pinged set changed. It derives no
+  /// signals itself: the caller re-derives against the scope current then
   /// ([recomputeProgress], #9026).
-  Future<bool> recomputePinged(Client client) async {
-    final pinged = <String>{};
-    final cutoff = DateTime.now().subtract(const Duration(hours: 24));
-
-    for (final space in client.joinedCourseRooms) {
-      try {
-        final timeline = await space.getTimeline();
-        for (final e in timeline.events) {
-          if (!e.originServerTs.isAfter(cutoff)) continue;
-          // Own pings recruit others, never their sender (#8610).
-          if (e.senderId == client.userID) continue;
-          final id = e.content['pangea.activity.id'];
-          if (id is String && id.isNotEmpty) pinged.add(id);
-        }
-        timeline.cancelSubscriptions();
-      } catch (e, s) {
-        // A space whose timeline won't load just contributes no pings. The
-        // scan reruns on every sync, so one report per space and error type.
-        ErrorHandler.logErrorOnce(
-          key: 'world-map-pinged-timeline:${space.id}:${e.runtimeType}',
-          e: e,
-          s: s,
-          data: {'roomId': space.id},
-        );
-      }
-    }
-
+  bool recomputePinged(Client client) {
+    final pinged = CoursePingStore.of(client).pingedActivityIds;
     final current = pingedActivityIds.value;
     if (pinged.length == current.length && pinged.containsAll(current)) {
       return false;

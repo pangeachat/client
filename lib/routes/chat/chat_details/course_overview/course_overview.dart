@@ -5,13 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/mission_pick.dart';
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_creator_row.dart';
@@ -225,9 +225,9 @@ class _CourseOverviewState extends State<CourseOverview> {
                     listenable: Listenable.merge([
                       widget.controller.objectivesProvider.questLoader,
                       widget.controller.objectivesProvider.progression,
-                      // The course page stashes a ping asynchronously (it
-                      // reads the timeline), usually after this first builds.
-                      CoursePingBadgeCache.instance,
+                      // A ping is read from the course's messages, usually
+                      // after this first builds.
+                      CoursePingStore.of(widget.room.client),
                     ]),
                     builder: (context, _) {
                       final provider = widget.controller.objectivesProvider;

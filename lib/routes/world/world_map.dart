@@ -17,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -424,11 +425,11 @@ class WorldMapController extends State<WorldMap>
       // below rebuilds it when the joined-course set changes (or a prior build
       // resolved nothing), so banding + the gate recover within the session
       // instead of staying blank until a remount (which never happens for this
-      // persistent map). The pinged scan runs here and on sync (below) — it
-      // surfaces recruit pings on the map and clears each course space's stuck
-      // ping badge once consumed (#7366).
+      // persistent map).
       _rebuildObjectiveCache(client);
-      _recomputePinged(client);
+      _pings?.removeListener(_recomputePinged);
+      _pings = CoursePingStore.of(client)..addListener(_recomputePinged);
+      _recomputePinged();
       _discoverCoursemateSessions(client);
       _loadSessionParticipants(client);
       // A teacher publishing a course's own copy (content-studio) changes that
@@ -446,7 +447,6 @@ class WorldMapController extends State<WorldMap>
             if (!mounted) return;
             _recomputeProgress();
             _maybeRebuildObjectiveCache(client);
-            _recomputePinged(client);
             _discoverCoursemateSessions(client);
             _loadSessionParticipants(client);
             // Keep the "can't start" count live: a new invite/join changes the
@@ -543,6 +543,7 @@ class WorldMapController extends State<WorldMap>
       _onDiscoveredPreviewsChanged,
     );
     MissionXpCache.instance.removeListener(_recomputeProgress);
+    _pings?.removeListener(_recomputePinged);
     _routeProvider?.removeListener(_scheduleOrientationCheck);
     _unregisterTutorialLaunchers();
     // Reset the process-global so a pin selected at teardown (e.g. logging out
@@ -900,14 +901,13 @@ class WorldMapController extends State<WorldMap>
     }
   }
 
-  /// Best-effort pinged detection: scan joined course spaces' recent messages
-  /// for the host's recruit ping (carries `pangea.activity.id`), within a day.
-  /// A ping leaves no persistent room state, so this proxy is intentionally
-  /// approximate — its efficacy is worth watching (world-map.instructions.md).
-  Future<void> _recomputePinged(Client client) async {
-    // Derived here, after the scan's awaits, so the signals read the scope
-    // current NOW rather than the one the scan started under (#9026).
-    if (await _pinsManager.recomputePinged(client)) _recomputeProgress();
+  /// The account's waiting pings, which bell the pins they point at.
+  CoursePingStore? _pings;
+
+  void _recomputePinged() {
+    final client = _client;
+    if (client == null || !mounted) return;
+    if (_pinsManager.recomputePinged(client)) _recomputeProgress();
   }
 
   /// Refill the member lists the map's seat math and participant rows read —

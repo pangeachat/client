@@ -70,13 +70,8 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
 
     // The session a course ping pointed at gets the bell badge, so a learner
     // choosing between several open sessions lands in the right one (#8319).
-    final ping = CoursePingBadgeCache.instance.value;
     final pingedRoomId =
-        ping != null &&
-            ping.courseId == controller.widget.course?.id &&
-            ping.activityId == controller.widget.activityId
-        ? ping.sessionRoomId
-        : null;
+        controller.widget.controller.followedPing?.sessionRoomId;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(

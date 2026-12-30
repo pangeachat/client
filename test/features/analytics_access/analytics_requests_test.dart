@@ -12,11 +12,11 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/analytics/analytics_page_constants.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import '../../pangea/get_test_client.dart';
@@ -96,6 +96,9 @@ void main() {
       importantStateEvents: ClientManager.importantStateEvents,
       httpClient: server,
     );
+    // Catch up draws the store's pings. Left to read them itself it reads
+    // each course's messages, which nothing here is about.
+    CoursePingStore.of(client).debugSetWaiting(const []);
   });
 
   tearDown(() => client.dispose());
@@ -275,7 +278,6 @@ void main() {
     'a request sits under a ping and over a request to join, and Review is '
     'reached by keyboard',
     (tester) async {
-      addTearDown(() => CoursePingBadgeCache.instance.value = null);
       await tester.runAsync(() async {
         // The student is an admin too here, so a request to join shows as
         // well.
@@ -287,12 +289,16 @@ void main() {
           }),
         ]);
       });
-      CoursePingBadgeCache.instance.value = (
-        courseId: courseA,
-        activityId: 'activity-1',
-        sessionRoomId: '!session:fakeServer.notExisting',
-        senderId: other,
-      );
+      CoursePingStore.of(client).debugSetWaiting([
+        CoursePing(
+          courseId: courseA,
+          activityId: 'activity-1',
+          sessionRoomId: '!session:fakeServer.notExisting',
+          senderId: other,
+          eventId: '\$ping',
+          sentAt: DateTime.utc(2026, 1, 2),
+        ),
+      ]);
       final l10n = await openCourse(tester, courseA);
 
       // The ping is the only row with a clock on it, so it leads.

@@ -26,9 +26,6 @@ import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
@@ -73,7 +70,6 @@ class SpaceDetailsController extends State<SpaceDetails> {
 
   /// A ping can land WHILE the course page is open — nothing remounts then,
   /// so re-run the ping capture when this course's timeline gains one.
-  StreamSubscription? _coursePingSub;
 
   StreamSubscription? _spaceGoneSubscription;
 
@@ -115,8 +111,6 @@ class SpaceDetailsController extends State<SpaceDetails> {
     _loadCourseAccess();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      _handleCoursePing();
-
       if (!mounted) return;
       await SpaceGoneGate.maybeShowDialog(context, room.id);
 
@@ -126,19 +120,6 @@ class SpaceDetailsController extends State<SpaceDetails> {
       if (!mounted || _tutorialRunningOrAboutToStart) return;
       Matrix.of(context).showEnableNotificationsDialog(context);
     });
-
-    _coursePingSub = room.client.onSync.stream
-        .where((sync) {
-          final events = sync.rooms?.join?[room.id]?.timeline?.events;
-          return events?.any(
-                (e) =>
-                    e.content[CoursePingConstants.coursePingActivityId]
-                        is String &&
-                    e.content[CoursePingConstants.coursePingRoomId] is String,
-              ) ??
-              false;
-        })
-        .listen((_) => _handleCoursePing());
 
     // A deletion or kick while this space is open arrives as a leave sync
     _spaceGoneSubscription = room.client.onSync.stream
@@ -155,7 +136,6 @@ class SpaceDetailsController extends State<SpaceDetails> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) SpaceGoneGate.maybeShowDialog(context, room.id);
       });
-      _handleCoursePing();
       _objectivesProvider.loadOutline(_questId, courseRoomId: room.id);
       courseAccess = null;
       _loadCourseAccess();
@@ -164,48 +144,9 @@ class SpaceDetailsController extends State<SpaceDetails> {
 
   @override
   void dispose() {
-    _coursePingSub?.cancel();
     _spaceGoneSubscription?.cancel();
     _objectivesProvider.dispose();
     super.dispose();
-  }
-
-  Future<void> _handleCoursePing() async {
-    final event = await room.unreadCoursePingEvent;
-    if (event == null) {
-      // Back on the course with no unread ping left: this course's badge
-      // pass (course plan card, session tile) is over. See #8319.
-      CoursePingBadgeCache.clearForCourse(room.id);
-      return;
-    }
-
-    // Stash the pinged activity/session BEFORE setting the read marker — the
-    // badges render from this cache for the rest of the visit, while the
-    // marker makes the next visit start clean.
-    final activityId = event.content[CoursePingConstants.coursePingActivityId];
-    final sessionRoomId = event.content[CoursePingConstants.coursePingRoomId];
-    if (activityId is String && sessionRoomId is String) {
-      CoursePingBadgeCache.set((
-        courseId: room.id,
-        activityId: activityId,
-        sessionRoomId: sessionRoomId,
-        senderId: event.senderId,
-      ));
-    }
-
-    try {
-      await room.setReadMarker(event.eventId);
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {
-          'where': 'setReadMarker',
-          'eventId': event.eventId,
-          'roomId': room.id,
-        },
-      );
-    }
   }
 
   /// Open the invite flow beside the card, seated on the most relevant contact

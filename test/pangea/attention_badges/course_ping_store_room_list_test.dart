@@ -1,22 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
-import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import '../get_test_client.dart';
 
-/// #8361 (Sentry CLIENT-DBW) — `recomputePinged` awaits `getTimeline()` once per
-/// course space, and the SDK's sync handler mutates `client.rooms` **in place**
-/// across those awaits (`rooms.insert` on a join, `rooms.removeAt` on a leave —
+/// #8361 (Sentry CLIENT-DBW) — reading the pings awaits a timeline per course
+/// space, and the SDK's sync handler mutates `client.rooms` **in place** across
+/// those awaits (`rooms.insert` on a join, `rooms.removeAt` on a leave —
 /// `Client._handleRooms`). Iterating a lazy `client.rooms.where(...)` view over
-/// that list therefore threw `Concurrent modification during iteration`, aborting
-/// the scan partway and leaving pinged pins stale until the next clean pass.
+/// that list threw `Concurrent modification during iteration`, aborting the
+/// read partway and leaving pings stale until the next clean pass.
 ///
-/// The room list moving mid-scan is correct SDK behaviour and not something the
-/// map may block, so the scan reads a snapshot — these tests drive exactly the
-/// two mutations the sync path performs and assert the scan still completes.
+/// The room list moving mid-read is correct SDK behaviour, so the store reads
+/// a snapshot — these tests drive exactly the two mutations the sync path
+/// performs and assert the read still completes.
 void main() {
   late Client client;
 
@@ -45,7 +45,7 @@ void main() {
   );
 
   /// A joined course space — a space carrying a course plan, which is exactly
-  /// what the pinged scan selects out of `client.rooms`.
+  /// what the ping read selects out of `client.rooms`.
   Room courseSpace(String id, {bool unloadable = false}) {
     final space = unloadable
         ? _UnloadableRoom(id: id, client: client)
@@ -76,15 +76,13 @@ void main() {
     }
   }
 
-  group('recomputePinged survives client.rooms moving mid-scan', () {
+  group('reading the pings survives client.rooms moving mid-read', () {
     test(
       'a course joined during the scan (the SDK sync-path rooms.insert)',
       () {
         seedCourseSpaces();
-        final manager = WorldMapPinsManager();
-
         // Not awaited: the scan is now suspended on its first getTimeline().
-        final scan = manager.recomputePinged(client);
+        final scan = CoursePingStore.of(client).refresh();
         courseSpace('!joinedMidScan:fakeServer.notExisting');
 
         expect(scan, completes);
@@ -95,9 +93,7 @@ void main() {
       'a course left during the scan (the SDK sync-path rooms.removeAt)',
       () {
         seedCourseSpaces();
-        final manager = WorldMapPinsManager();
-
-        final scan = manager.recomputePinged(client);
+        final scan = CoursePingStore.of(client).refresh();
         client.rooms.removeLast();
 
         expect(scan, completes);
@@ -107,9 +103,7 @@ void main() {
     test('a non-course room arriving during the scan — the list it walks is '
         'the whole of client.rooms, so any room update is a mutation', () {
       seedCourseSpaces();
-      final manager = WorldMapPinsManager();
-
-      final scan = manager.recomputePinged(client);
+      final scan = CoursePingStore.of(client).refresh();
       client.rooms.add(
         Room(
           id: '!chat:fakeServer.notExisting',
@@ -128,18 +122,14 @@ void main() {
     addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
     seedCourseSpaces();
     courseSpace('!unloadable:fakeServer.notExisting', unloadable: true);
-    final manager = WorldMapPinsManager();
-
-    await manager.recomputePinged(client);
-    await manager.recomputePinged(client);
+    await CoursePingStore.of(client).refresh();
+    await CoursePingStore.of(client).refresh();
 
     expect(
       ErrorHandler.reportedOnceKeysForTest
-          .where((k) => k.startsWith('world-map-pinged-timeline:'))
+          .where((k) => k.startsWith('course-ping-read-'))
           .toList(),
-      [
-        'world-map-pinged-timeline:!unloadable:fakeServer.notExisting:StateError',
-      ],
+      ['course-ping-read-!unloadable:fakeServer.notExisting'],
     );
   });
 }

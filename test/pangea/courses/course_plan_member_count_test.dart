@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
@@ -47,6 +48,8 @@ void main() {
     server = _MembersServer();
     client = await getTestClient(httpClient: server);
     MatrixState.pangeaController = FakePangeaController(client: client);
+    // The plan draws the store's pings, which no case here is about.
+    CoursePingStore.of(client).debugSetWaiting(const []);
   });
 
   tearDown(() async {

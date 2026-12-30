@@ -6,9 +6,9 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_access/analytics_request_extension.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
 
 /// The course's number of every course of one account: how many things wait
@@ -16,11 +16,10 @@ import 'package:fluffychat/utils/stream_extension.dart';
 /// the phone bar and the Courses list read the same numbers from one load, and
 /// a list that reorders moves no state with it.
 ///
-/// A course's number counts its unread pings (one per pinged session), the
-/// invitation to it, the admins asking for the learner's analytics and, for an
-/// admin, the people asking to join. Requests are counted as the course page
-/// lists them. Pings are counted until read: one whose session has since
-/// filled still counts until the course is opened (#10326).
+/// A course's number counts its waiting pings ([CoursePingStore], one per
+/// pinged session), the invitation to it, the admins asking for the learner's
+/// analytics and, for an admin, the people asking to join. Requests are
+/// counted as the course page lists them.
 ///
 /// Watches the client only while something listens.
 class CourseNumberStore extends ChangeNotifier {
@@ -33,8 +32,9 @@ class CourseNumberStore extends ChangeNotifier {
 
   final Client _client;
 
+  late final CoursePingStore _pings = CoursePingStore.of(_client);
+
   Map<String, int> _numbers = const {};
-  final Map<String, int> _unreadPings = {};
 
   /// Per admin course, the people asking to join, counted when the course
   /// changes: the count walks the whole member list.
@@ -114,11 +114,13 @@ class CourseNumberStore extends ChangeNotifier {
     for (final course in _courses.where((course) => course.isRoomAdmin)) {
       _joinRequests[course.id] = course.knockingUsers.length;
     }
+    _pings.addListener(_recount);
     _numbers = _count();
     unawaited(refresh());
   }
 
   void _stop() {
+    _pings.removeListener(_recount);
     _changesSubscription?.cancel();
     _refreshSubscription?.cancel();
     _retryTimer?.cancel();
@@ -153,9 +155,7 @@ class CourseNumberStore extends ChangeNotifier {
           .where((course) => course.membership == Membership.join)
           .toList();
       final joinedIds = {for (final course in joined) course.id};
-      for (final kept in [_unreadPings, _joinRequests]) {
-        kept.removeWhere((id, _) => !joinedIds.contains(id));
-      }
+      _joinRequests.removeWhere((id, _) => !joinedIds.contains(id));
       _memberListsLoaded.removeWhere(
         (room) => !joined.any((current) => identical(current, room)),
       );
@@ -177,15 +177,6 @@ class CourseNumberStore extends ChangeNotifier {
         retry,
       );
 
-      // A learner's courses before the ones they run: a ping matters for
-      // minutes, and an admin course's member list can wait on the server.
-      await _readEach(
-        joined.where((c) => !c.isRoomAdmin && needsRead(c)),
-        _readPings,
-        retry,
-      );
-      _recount();
-
       await _readEach(
         joined.where(
           (c) =>
@@ -193,24 +184,12 @@ class CourseNumberStore extends ChangeNotifier {
               (needsRead(c) || !_memberListsLoaded.contains(c)),
         ),
         (course) async {
-          // Pings first, and counted course by course: they are on the
-          // device, and must not wait on a member list the server is slow
-          // to send or fails to send.
-          // Neither waits on the other's failure: the requests are counted
-          // when the pings cannot be read.
-          try {
-            if (needsRead(course)) {
-              await _readPings(course);
-              _recount();
-            }
-          } finally {
-            if (!_memberListsLoaded.contains(course)) {
-              await course.loadMemberList();
-              _memberListsLoaded.add(course);
-            }
-            _joinRequests[course.id] = course.knockingUsers.length;
-            _recount();
+          if (!_memberListsLoaded.contains(course)) {
+            await course.loadMemberList();
+            _memberListsLoaded.add(course);
           }
+          _joinRequests[course.id] = course.knockingUsers.length;
+          _recount();
         },
         retry,
       );
@@ -244,11 +223,6 @@ class CourseNumberStore extends ChangeNotifier {
       wait > _shortestRetryWait ? wait : _shortestRetryWait,
       () => unawaited(refresh()),
     );
-  }
-
-  Future<void> _readPings(Room course) async {
-    _unreadPings[course.id] =
-        (await course.loadUnreadCoursePingEvents()).length;
   }
 
   /// Runs [read] on each of [rooms]. One room's failure leaves the others'
@@ -308,7 +282,7 @@ class CourseNumberStore extends ChangeNotifier {
           course.id: 1
         else if (course.membership == Membership.join)
           course.id:
-              (_unreadPings[course.id] ?? 0) +
+              _pings.countOf(course.id) +
               // Only an admin can answer a request to join.
               (course.isRoomAdmin ? _joinRequests[course.id] ?? 0 : 0) +
               course.analyticsRequestsAmong(analyticsRooms).length,

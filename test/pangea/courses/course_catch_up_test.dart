@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
@@ -71,21 +72,26 @@ void main() {
 
   setUp(() async {
     client = await getTestClient();
+    // The rows are drawn from what a case puts in the store ([pingCourse]);
+    // the store reads nothing itself.
+    CoursePingStore.of(client).debugSetWaiting(const []);
   });
 
   tearDown(() async {
-    // The ping cache is a static ValueNotifier shared across cases.
-    CoursePingBadgeCache.instance.value = null;
     await client.dispose();
   });
 
   void pingCourse({String course = courseId}) =>
-      CoursePingBadgeCache.instance.value = (
-        courseId: course,
-        activityId: activityId,
-        sessionRoomId: sessionRoomId,
-        senderId: pingerId,
-      );
+      CoursePingStore.of(client).debugSetWaiting([
+        CoursePing(
+          courseId: course,
+          activityId: activityId,
+          sessionRoomId: sessionRoomId,
+          senderId: pingerId,
+          eventId: '\$ping',
+          sentAt: DateTime.utc(2026, 1, 2),
+        ),
+      ]);
 
   void setStateEvent(
     Room room,

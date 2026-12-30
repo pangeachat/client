@@ -10,6 +10,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -41,7 +42,6 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/start_practice.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_live_state_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
@@ -169,17 +169,22 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   bool get _isFullCoursePlan =>
       widget.room != null && !widget.suggestedOnly && !widget.readOnly;
 
+  /// The account's waiting pings, held from [initState] so [dispose] stops
+  /// listening to the same store.
+  CoursePingStore? _pings;
+
   @override
   void initState() {
     super.initState();
     final room = widget.room;
+    if (room != null) _pings = CoursePingStore.of(room.client);
     if (_isFullCoursePlan && room != null) {
       _returnActivityId = CoursePlanReturn.take(room.id);
     }
     _loadAvailableParticipants();
-    // The course page stashes the ping asynchronously (it reads the timeline),
-    // usually after this list first builds — rebuild when it lands.
-    CoursePingBadgeCache.instance.addListener(_onLiveStateSourcesChanged);
+    // A ping is read from the course's messages, usually after this list
+    // first builds — rebuild when it lands, and when it clears.
+    _pings?.addListener(_onLiveStateSourcesChanged);
     _scrollController.addListener(_checkPingedSectionSeen);
     _registerTutorialLaunchers();
     _maybeStartOrientation();
@@ -218,7 +223,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   @override
   void dispose() {
     DiscoveredSessionsCache.instance.removeListener(_onLiveStateSourcesChanged);
-    CoursePingBadgeCache.instance.removeListener(_onLiveStateSourcesChanged);
+    _pings?.removeListener(_onLiveStateSourcesChanged);
     _availableParticipantsSub?.cancel();
     _scrollController.dispose();
     if (_hostsTutorial) {
@@ -355,11 +360,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   }
 
   /// The activity a course ping pointed at, when it's for THIS course.
-  /// Previews (no room) never match. See [CoursePingBadgeCache].
+  /// Previews (no room) never have one.
   String? get _pingedActivityId {
-    final ping = CoursePingBadgeCache.instance.value;
-    if (ping == null || ping.courseId != widget.room?.id) return null;
-    return ping.activityId;
+    final room = widget.room;
+    return room == null ? null : _pings?.pingOf(room.id)?.activityId;
   }
 
   /// Hide the ping-bar for good once the pinged section shows in the

@@ -3,64 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
-/// The activity and session a course ping pointed at, and the coursemate who
-/// sent it. [senderId] names them rather than a display name: the ping event
-/// is composed in the SENDER's locale with their localpart, so a surface that
-/// shows who pinged resolves the name against the course's own member list
-/// instead of reading it back out of the message body (#8944).
-typedef CoursePingBadgeData = ({
-  String courseId,
-  String activityId,
-  String sessionRoomId,
-  String senderId,
-});
-
-/// In-memory carrier for the ping the learner is following (#8319).
-///
-/// The ping's read marker is set the moment the course page opens
-/// ([SpaceDetailsController._handleCoursePing]), so the unread event can't be
-/// re-queried by the surfaces that badge the pinged activity — the course
-/// plan's card list and the activity's join-session list. The course page
-/// stashes the ping here before marking it read; the next visit to the same
-/// course with no unread ping clears it, which is what makes the badges
-/// disappear once the learner backs out and returns.
-class CoursePingBadgeCache {
-  CoursePingBadgeCache._();
-
-  static final ValueNotifier<CoursePingBadgeData?> instance = ValueNotifier(
-    null,
-  );
-
-  /// The learner opened the pinged activity, so the ping has served its
-  /// purpose and the next return to the course may clear it.
-  static bool _followed = false;
-
-  static void set(CoursePingBadgeData data) {
-    // Re-capturing the SAME unread ping (a second course-page mount racing
-    // the read marker's round trip) must not reset the followed flag.
-    if (instance.value != data) _followed = false;
-    instance.value = data;
-  }
-
-  /// Record that the activity a ping pointed at was opened. Hooked where the
-  /// activity start page mounts, so it covers the course-plan card, a map
-  /// pin, and a deep link alike.
-  static void markFollowed(String activityId) {
-    if (instance.value?.activityId == activityId) _followed = true;
-  }
-
-  /// Called by a course-page mount that found no unread ping. Only a FOLLOWED
-  /// ping is cleared: the read marker is set the moment the course page first
-  /// opens, so a premature remount (compact peek expanding, a route rebuild)
-  /// finds the ping already read and would otherwise wipe the badges before
-  /// the learner ever saw them.
-  static void clearForCourse(String courseId) {
-    if (_followed && instance.value?.courseId == courseId) {
-      instance.value = null;
-    }
-  }
-}
-
 /// The circular bell badge marking the pinged activity card / session tile.
 ///
 /// Its fill is the state hue of the surface it badges, so the bell reads as

@@ -1,0 +1,414 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:matrix/matrix.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
+import '../get_test_client.dart';
+import 'course_ping_test_utils.dart';
+
+/// #10326 — a ping waits until the learner acts on it or its session has no
+/// seat left to take, and not merely until the course page is opened
+/// (attention-badges.instructions.md, "When a badge clears").
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+
+  late Client client;
+  late CoursePingStore store;
+  late FakeSessionPreviews sessions;
+  void onChange() {}
+
+  // sqflite's ':memory:' database is shared process-wide, so rows outlive a
+  // client. Fresh ids per test keep one test's pings out of the next.
+  var testCounter = 0;
+  String id(String name) => '$name$testCounter:example.com';
+
+  setUpAll(() async {
+    // A session's seats leave the bot out by its name from the environment,
+    // read through a GetStorage box, which needs path_provider.
+    dotenv.testLoad(fileInput: 'BOT_NAME=$pingBot');
+    final tempDir = await Directory.systemTemp.createTemp('course_ping_store');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+  });
+
+  setUp(() async {
+    client = await getTestClient();
+    FakeMatrixApi.client = client;
+    store = CoursePingStore.of(client);
+    sessions = FakeSessionPreviews();
+    testCounter++;
+  });
+  tearDown(() async {
+    store.removeListener(onChange);
+    // Let a read still running finish before the database closes.
+    await store.refresh();
+    DiscoveredSessionsCache.instance.clear();
+    await client.dispose();
+  });
+
+  Future<void> sync(String courseId, JoinedRoomUpdate update) async {
+    final syncUpdate = SyncUpdate(
+      nextBatch: 'batch${update.hashCode}',
+      rooms: RoomsUpdate(join: {courseId: update}),
+    );
+    await client.handleSync(syncUpdate);
+    client.onSync.add(syncUpdate);
+    await Future<void>.delayed(Duration.zero);
+    await store.refresh();
+  }
+
+  /// A joined course holding [pings], watched by the store.
+  Future<String> courseWith(List<MatrixEvent> pings) async {
+    final courseId = id('!course');
+    await client.handleSync(
+      SyncUpdate(
+        nextBatch: 'course$testCounter',
+        rooms: RoomsUpdate(
+          join: {
+            courseId: JoinedRoomUpdate(
+              state: [
+                MatrixEvent(
+                  eventId: id('\$create'),
+                  type: EventTypes.RoomCreate,
+                  content: {'type': RoomCreationTypes.mSpace},
+                  senderId: pingHost,
+                  stateKey: '',
+                  originServerTs: DateTime.utc(2026),
+                ),
+              ],
+              timeline: TimelineUpdate(prevBatch: 'prev', events: pings),
+            ),
+          },
+        ),
+      ),
+    );
+    store.addListener(onChange);
+    await store.refresh();
+    return courseId;
+  }
+
+  /// The event the course's read marker was last moved to, or null.
+  Future<String?> markedRead(String courseId) async {
+    // The marker is moved without the caller waiting on it.
+    await pumpEventQueue();
+    final calls = FakeMatrixApi
+        .calledEndpoints['/client/v3/rooms/${Uri.encodeComponent(courseId)}/read_markers'];
+    if (calls == null || calls.isEmpty) return null;
+    final body = calls.last;
+    final json = body is String ? jsonDecode(body) : body;
+    return (json as Map)['m.fully_read'] as String?;
+  }
+
+  /// The seat check the store runs on its own timer.
+  Future<void> nextSeatCheck() async {
+    await Future<void>.delayed(
+      CoursePingStore.seatCheckInterval + const Duration(milliseconds: 50),
+    );
+    await store.refresh();
+  }
+
+  void shortSeatChecks() {
+    CoursePingStore.seatCheckInterval = const Duration(milliseconds: 50);
+    addTearDown(
+      () => CoursePingStore.seatCheckInterval = const Duration(minutes: 1),
+    );
+  }
+
+  test('a ping for a session with a seat waits, and nothing marks it '
+      'read', () async {
+    sessions.previews[id('!a')] = sessionPreview();
+    final course = await courseWith([
+      pingEvent(id('\$a'), session: id('!a'), day: 2),
+    ]);
+
+    expect(store.countOf(course), 1);
+    expect(store.pingOf(course)?.sessionRoomId, id('!a'));
+    expect(store.pingedActivityIds, {'activity-1'});
+    expect(await markedRead(course), isNull);
+  });
+
+  test('a learner\'s own ping never waits for them', () async {
+    sessions.previews[id('!a')] = sessionPreview();
+    final course = await courseWith([
+      pingEvent(
+        id('\$own'),
+        session: id('!a'),
+        day: 2,
+        senderId: client.userID!,
+      ),
+    ]);
+
+    expect(store.countOf(course), 0);
+    expect(store.pingedActivityIds, isEmpty);
+  });
+
+  group('acting on a ping', () {
+    test('clears it and moves the read marker to it', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      final acted = await store.actOn('activity-1', courseId: course);
+
+      expect(acted?.sessionRoomId, id('!a'));
+      expect(store.countOf(course), 0);
+      expect(store.pingedActivityIds, isEmpty);
+      expect(await markedRead(course), id('\$a'));
+    });
+
+    test('clears the older pings of the course too, and leaves a newer '
+        'one', () async {
+      for (final session in ['!old', '!mid', '!new']) {
+        sessions.previews[id(session)] = sessionPreview();
+      }
+      final course = await courseWith([
+        pingEvent(id('\$old'), session: id('!old'), day: 2, activityId: 'old'),
+        pingEvent(id('\$mid'), session: id('!mid'), day: 3, activityId: 'mid'),
+        pingEvent(id('\$new'), session: id('!new'), day: 4, activityId: 'new'),
+      ]);
+      expect(store.countOf(course), 3);
+
+      await store.actOn('mid', courseId: course);
+
+      expect(store.countOf(course), 1);
+      expect(store.pingOf(course)?.activityId, 'new');
+      expect(await markedRead(course), id('\$mid'));
+    });
+
+    test('stays cleared when the course is read again before the marker '
+        'comes back', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      await store.actOn('activity-1', courseId: course);
+
+      // Something else in the course, with the marker's echo still out.
+      await sync(course, JoinedRoomUpdate());
+
+      expect(store.countOf(course), 0);
+    });
+
+    test('opening another activity leaves the ping', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      expect(await store.actOn('another', courseId: course), isNull);
+
+      expect(store.countOf(course), 1);
+      expect(await markedRead(course), isNull);
+    });
+
+    test('with no course named, acts on the activity\'s ping wherever it '
+        'is', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      await store.actOn('activity-1');
+
+      expect(store.countOf(course), 0);
+    });
+
+    test('before anything watches, reads the pings first', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      store.removeListener(onChange);
+      final fresh = await getTestClient();
+      addTearDown(fresh.dispose);
+
+      // A store nothing has listened to yet, as on a cold deep link.
+      expect(
+        await CoursePingStore.of(fresh).actOn('activity-1', courseId: course),
+        isNull,
+      );
+    });
+  });
+
+  group('a session with no seat left', () {
+    test('filled by people: its ping clears without the learner '
+        'acting', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      expect(store.countOf(course), 1);
+
+      sessions.previews[id('!a')] = sessionPreview(secondSeat: '@ana:x');
+      await nextSeatCheck();
+
+      expect(store.countOf(course), 0);
+      expect(store.pingedActivityIds, isEmpty);
+      expect(await markedRead(course), id('\$a'));
+    });
+
+    test('the bot took the last seat: its ping clears', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      sessions.previews[id('!a')] = sessionPreview(secondSeat: pingBot);
+      await nextSeatCheck();
+
+      expect(store.countOf(course), 0);
+    });
+
+    test('the session is gone: its ping never shows', () async {
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!gone'), day: 2),
+      ]);
+
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), id('\$a'));
+    });
+
+    test('a plan not yet loaded is not a full session', () async {
+      sessions.previews[id('!a')] = sessionPreview(planLoaded: false);
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      expect(store.countOf(course), 1);
+    });
+
+    test('a seat that reopens does not bring the ping back', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = sessionPreview(secondSeat: '@ana:x');
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      expect(store.countOf(course), 0);
+
+      sessions.previews[id('!a')] = sessionPreview();
+      await sync(course, JoinedRoomUpdate());
+
+      expect(store.countOf(course), 0);
+    });
+
+    test('an older ping that still waits keeps the read marker behind '
+        'it', () async {
+      sessions.previews[id('!open')] = sessionPreview();
+      sessions.previews[id('!full')] = sessionPreview(secondSeat: '@ana:x');
+      final course = await courseWith([
+        pingEvent(id('\$open'), session: id('!open'), day: 2),
+        pingEvent(id('\$full'), session: id('!full'), day: 3),
+      ]);
+
+      // The full session's ping is hidden; moving the marker to it would
+      // clear the older one, which still has a seat.
+      expect(store.countOf(course), 1);
+      expect(store.pingOf(course)?.sessionRoomId, id('!open'));
+      expect(await markedRead(course), isNull);
+    });
+
+    test('the map\'s discovery pass, finding the session full, clears the '
+        'ping with no request', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      final requests = sessions.requests;
+
+      DiscoveredSessionsCache.instance.replaceAll({
+        'activity-1': {id('!a'): sessionPreview(secondSeat: '@ana:x')},
+      });
+
+      expect(store.countOf(course), 0);
+      expect(sessions.requests, requests);
+    });
+  });
+
+  group('seats are asked for', () {
+    test('once per new ping, and not again at each sync', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      final requests = sessions.requests;
+
+      await sync(course, JoinedRoomUpdate());
+      await sync(course, JoinedRoomUpdate());
+
+      expect(sessions.requests, requests);
+    });
+
+    test('a request that fails hides the ping until one answers', () async {
+      shortSeatChecks();
+      sessions
+        ..previews[id('!a')] = sessionPreview()
+        ..failWith = Exception('refused');
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), isNull);
+
+      // A sync does not ask a refusing server again.
+      final requests = sessions.requests;
+      await sync(course, JoinedRoomUpdate());
+      expect(sessions.requests, requests);
+
+      sessions.failWith = null;
+      await nextSeatCheck();
+      expect(store.countOf(course), 1);
+    });
+  });
+
+  test('a ping that arrives while watching shows once its seats are '
+      'known', () async {
+    final course = await courseWith([]);
+    expect(store.countOf(course), 0);
+
+    sessions.previews[id('!a')] = sessionPreview();
+    await sync(
+      course,
+      JoinedRoomUpdate(
+        timeline: TimelineUpdate(
+          events: [pingEvent(id('\$a'), session: id('!a'), day: 2)],
+        ),
+      ),
+    );
+
+    expect(store.countOf(course), 1);
+  });
+
+  test('a marker moved on another device clears the ping here', () async {
+    sessions.previews[id('!a')] = sessionPreview();
+    final course = await courseWith([
+      pingEvent(id('\$a'), session: id('!a'), day: 2),
+    ]);
+
+    await sync(
+      course,
+      JoinedRoomUpdate(
+        accountData: [
+          BasicEvent(type: 'm.fully_read', content: {'event_id': id('\$a')}),
+        ],
+      ),
+    );
+
+    expect(store.countOf(course), 0);
+  });
+}
