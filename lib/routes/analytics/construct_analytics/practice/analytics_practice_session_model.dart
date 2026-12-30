@@ -355,7 +355,7 @@ class AnalyticsPracticeSessionModel {
     return AnalyticsPracticeSessionModel(
       type: ConstructTypeEnum.vocab,
       practiceTargets: dealVocabTypes(
-        suited.take(size + AnalyticsPracticeConstants.errorBufferSize).toList(),
+        suited.take(AnalyticsPracticeConstants.maxAttempts(size)).toList(),
         practiced,
       ),
       userL1: userL1,
@@ -456,7 +456,7 @@ class AnalyticsPracticeSessionModel {
       practiceTargets: dealGrammar(
         pools,
         practiced,
-        total: size + AnalyticsPracticeConstants.errorBufferSize,
+        total: AnalyticsPracticeConstants.maxAttempts(size),
       ),
       userL1: userL1,
       userL2: userL2,
@@ -516,12 +516,13 @@ class AnalyticsPracticeSessionModel {
   }
 
   // Maximum activities to attempt (including skips)
-  int get _maxAttempts => min(
-    size + AnalyticsPracticeConstants.errorBufferSize,
-    practiceTargets.length,
-  );
+  int get _maxAttempts =>
+      min(AnalyticsPracticeConstants.maxAttempts(size), practiceTargets.length);
 
   int get _completionGoal => min(plannedSize, practiceTargets.length);
+
+  /// How many exercises are still to be answered, the one on screen included.
+  int get exercisesLeft => _completionGoal - state.currentIndex;
 
   // Total attempted so far (completed + skipped)
   int get _totalAttempted => state.currentIndex + state.skippedActivities;

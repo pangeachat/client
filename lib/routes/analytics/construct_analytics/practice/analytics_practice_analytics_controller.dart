@@ -19,7 +19,7 @@ class AnalyticsPracticeAnalyticsController {
 
   Future<void> addCompletedExerciseAnalytics(
     List<OneConstructUse> uses,
-    String targetId,
+    String? targetId,
     String language,
   ) => analyticsService.updateService.addAnalytics(targetId, uses, language);
 

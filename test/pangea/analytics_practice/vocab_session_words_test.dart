@@ -242,7 +242,7 @@ void main() {
       final many = [for (var i = 0; i < 30; i++) _word('w$i')];
       final session = _session(many, PracticeSkillsStore.vocabTypes, size: 7);
       expect(_lemmas(session).length, 7);
-      expect(session.practiceTargets.length, 12);
+      expect(session.practiceTargets.length, 14);
       expect(session.maxSize, 30);
       expect(
         _session([

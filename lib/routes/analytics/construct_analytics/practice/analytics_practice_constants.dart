@@ -15,6 +15,11 @@ class AnalyticsPracticeConstants {
   /// session does not ask for all of its content at once.
   static const int exercisesAhead = 10;
   static const int errorBufferSize = 5;
+
+  /// How many exercises a session of [size] may try, where there is material
+  /// for them: one spare each, so that words with nothing to ask, such as one
+  /// with no emojis to choose from, seldom leave it short.
+  static int maxAttempts(int size) => size * 2;
   static const int maxHints = 5;
   static const Duration recentPracticeCooldown = Duration(hours: 24);
 

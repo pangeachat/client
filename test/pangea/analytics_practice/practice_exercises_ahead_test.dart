@@ -22,11 +22,19 @@ PangeaToken _token(String lemma) => PangeaToken(
 void main() {
   const ahead = AnalyticsPracticeConstants.exercisesAhead;
 
-  test('a session of 50 makes a few ahead and still shows every one', () async {
-    final made = <String>[];
+  /// The words shown in a session of [size] out of [pool] words, where the
+  /// [failing] ones have no exercise. [made] gathers every word tried.
+  Future<List<String>> play({
+    required int size,
+    required int pool,
+    required List<String> made,
+    Set<String> failing = const {},
+  }) async {
     final controller = PracticeSessionController(
       makeExercise: (req, {required messageInfo}) async {
-        made.add(req.target.tokens.first.lemma.text);
+        final word = req.target.tokens.first.lemma.text;
+        made.add(word);
+        if (failing.contains(word)) return Result.error('no content');
         return Result.value(
           VocabMeaningPracticeExerciseModel(
             tokens: req.target.tokens,
@@ -41,7 +49,7 @@ void main() {
     );
     controller.session = AnalyticsPracticeSessionModel.vocab(
       words: [
-        for (var i = 0; i < 70; i++)
+        for (var i = 0; i < pool; i++)
           PracticeWord(
             token: _token('w$i'),
             types: const {PracticeExerciseTypeEnum.lemmaMeaning},
@@ -50,19 +58,47 @@ void main() {
       vocabTypes: const {PracticeExerciseTypeEnum.lemmaMeaning},
       userL1: 'en',
       userL2: 'es',
-      size: 50,
+      size: size,
     );
 
     final shown = <String>[];
     while (!controller.session!.isComplete) {
       final exercise = await controller.getNextExercise(
-        (_) async {},
+        (_) async => controller.skipExercise(),
         (_) async {},
       );
-      shown.add(exercise!.tokens.first.lemma.text);
-      expect(made.length, lessThanOrEqualTo(shown.length + ahead));
+      if (exercise == null) break;
+      shown.add(exercise.tokens.first.lemma.text);
+      expect(
+        made.length,
+        lessThanOrEqualTo(shown.length + failing.length + ahead),
+      );
       controller.completeExercise();
     }
-    expect(shown, [for (var i = 0; i < 50; i++) 'w$i']);
+    return shown;
+  }
+
+  test('a session of 50 makes a few ahead and still shows every one', () async {
+    final made = <String>[];
+    expect(await play(size: 50, pool: 70, made: made), [
+      for (var i = 0; i < 50; i++) 'w$i',
+    ]);
+    // A few spares were ready at the end, not one for every exercise.
+    expect(
+      made.length,
+      lessThanOrEqualTo(50 + AnalyticsPracticeConstants.errorBufferSize),
+    );
+  });
+
+  test('words with no exercise do not leave the session short', () async {
+    expect(
+      await play(
+        size: 10,
+        pool: 30,
+        made: [],
+        failing: {for (var i = 0; i < 9; i++) 'w$i'},
+      ),
+      [for (var i = 9; i < 19; i++) 'w$i'],
+    );
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
@@ -252,14 +253,21 @@ class PracticeSessionController {
   }
 
   /// Starts making the next exercises, up to
-  /// [AnalyticsPracticeConstants.exercisesAhead] ready or on their way.
+  /// [AnalyticsPracticeConstants.exercisesAhead] ready or on their way, and
+  /// near the end no more than the session needs with a few spares.
   void _fillExerciseQueue(
     Future Function(PracticeTarget) onSkip,
     Future Function(MultipleChoicePracticeExerciseModel) onFetch,
   ) {
     final generation = _generation;
-    while (_queue.length < AnalyticsPracticeConstants.exercisesAhead &&
-        _waiting.isNotEmpty) {
+    final ahead = min(
+      AnalyticsPracticeConstants.exercisesAhead,
+      // Less the one about to be on screen.
+      (session?.exercisesLeft ?? 0) -
+          1 +
+          AnalyticsPracticeConstants.errorBufferSize,
+    );
+    while (_queue.length < ahead && _waiting.isNotEmpty) {
       final request = _waiting.removeFirst();
       final completer = Completer<MultipleChoicePracticeExerciseModel?>();
       _queue.add(_PracticeQueueEntry(request: request, completer: completer));

@@ -70,27 +70,19 @@ void main() {
       alreadySet: alreadySet,
       save: save,
     );
-    bool chosen(ConstructIdentifier id) => LemmaEmojiSetter.hasChosenEmoji(
-      id,
-      accountId: '@alex:staging',
-      language: 'es',
-    );
-
     test('that is saved earns once', () async {
       final id = idFor('cantar');
       expect(await pick(id, () async => true), (saved: true, earns: true));
-      expect(chosen(id), isTrue);
       expect(await pick(id, () async => true), (saved: true, earns: false));
     });
 
-    test('that is not saved earns nothing and is offered again', () async {
+    test('that is not saved earns nothing, and can earn later', () async {
       final id = idFor('bailar');
       for (final save in <Future<bool> Function()>[
         () async => false,
         () async => throw Exception('no room'),
       ]) {
         expect(await pick(id, save), (saved: false, earns: false));
-        expect(chosen(id), isFalse);
       }
       expect(await pick(id, () async => true), (saved: true, earns: true));
     });
@@ -99,7 +91,7 @@ void main() {
       final id = idFor('nadar');
       expect(claim(id), isTrue);
       await pick(id, () async => false);
-      expect(chosen(id), isTrue);
+      expect(await pick(id, () async => true), (saved: true, earns: false));
     });
   });
 }
