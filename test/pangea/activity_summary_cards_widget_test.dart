@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
@@ -17,6 +18,8 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -155,7 +158,12 @@ void main() {
           body: SingleChildScrollView(
             child: Column(
               children: [
-                ActivitySummaryCards(activityController: controller),
+                // The chat's list wraps each row like this, which lets the
+                // row's plain text merge into one semantics node.
+                IndexedSemantics(
+                  index: 0,
+                  child: ActivitySummaryCards(activityController: controller),
+                ),
                 ActivityFinishedStatusMessage(activityController: controller),
               ],
             ),
@@ -201,7 +209,13 @@ void main() {
 
     final l10n = await pump(tester, room);
 
-    expect(find.text(l10n.generatingSummary), findsOneWidget);
+    // The card's own waiting state: what the bot is doing, over the card's
+    // outline, with no spinner (#9414).
+    // The marker is almost two minutes old, so the card opens on its last
+    // line: the lines follow the wait, not when the card came on screen.
+    expect(find.text(l10n.activitySummaryWritingFeedback), findsOneWidget);
+    expect(find.byType(ActivitySummaryCardLoading), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text(l10n.waitingForOthersToFinish), findsOneWidget);
 
     // A bot that never answers ends in the error, not an endless spinner.
@@ -209,8 +223,170 @@ void main() {
       () => Future.delayed(const Duration(milliseconds: 400)),
     );
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(l10n.generatingSummary), findsNothing);
+    expect(find.byType(ActivitySummaryCardLoading), findsNothing);
     expect(find.text(l10n.activitySummaryError), findsOneWidget);
+  });
+
+  testWidgets('a screen reader hears the waiting line alone, not the text '
+      'around it', (tester) async {
+    final handle = tester.ensureSemantics();
+    // With the bot as the only partner the whole activity is finished, so
+    // "all finished" sits in the same block as the waiting line.
+    final room = activityRoom(botPartner: true);
+    // The loading marker's deadline, which reads the real clock, is close.
+    setCard(
+      room,
+      learner,
+      ActivitySummaryModel(
+        requestedAt: DateTime.now().subtract(
+          ActivitySummaryModel.requestTimeout -
+              const Duration(milliseconds: 300),
+        ),
+      ),
+    );
+
+    final l10n = await pump(tester, room);
+
+    expect(find.text(l10n.activityFinishedMessage), findsOneWidget);
+    // What is announced is the live node's whole label.
+    final announced = [
+      for (final node in tester.semantics.simulatedAccessibilityTraversal())
+        if (node.flagsCollection.isLiveRegion) node.label,
+    ];
+    expect(announced, [l10n.activitySummaryWritingFeedback]);
+    handle.dispose();
+
+    // Let the deadline pass, so its timer is not left pending.
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 400)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('the card arriving grows the box, with no jump', (tester) async {
+    final room = activityRoom();
+    setCard(room, learner, ActivitySummaryModel(requestedAt: DateTime.now()));
+    await pump(tester, room);
+
+    double height() => tester.getSize(find.byType(ActivitySummaryCards)).height;
+    final waiting = height();
+
+    // Feedback long enough that the card is taller than its outline.
+    setCard(
+      room,
+      learner,
+      card(learner, List.filled(40, 'You ordered well.').join(' ')),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(
+        PangeaEventTypes.activitySummary,
+        ActivitySummaryStateKeys.card(learner),
+      )!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(ActivitySummaryCardLoading), findsNothing);
+    expect(height(), waiting);
+    await tester.pump(FluffyThemes.animationDuration ~/ 2);
+    final midway = height();
+    await tester.pumpAndSettle();
+    expect(midway, greaterThan(waiting));
+    expect(height(), greaterThan(midway));
+  });
+
+  testWidgets('with reduced motion the box takes the card\'s height at once', (
+    tester,
+  ) async {
+    // iOS reports it as an accessibility feature, not through MediaQuery.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    final room = activityRoom();
+    setCard(room, learner, ActivitySummaryModel(requestedAt: DateTime.now()));
+    await pump(tester, room);
+    final waiting = tester.getSize(find.byType(ActivitySummaryCards)).height;
+
+    setCard(
+      room,
+      learner,
+      card(learner, List.filled(40, 'You ordered well.').join(' ')),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(
+        PangeaEventTypes.activitySummary,
+        ActivitySummaryStateKeys.card(learner),
+      )!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    final landed = tester.getSize(find.byType(ActivitySummaryCards)).height;
+    expect(landed, greaterThan(waiting));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(ActivitySummaryCards)).height, landed);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the save landing eases its line in, with no jump', (
+    tester,
+  ) async {
+    final room = activityRoom();
+    setCard(room, learner, card(learner, 'You ordered well.'));
+    final l10n = await pump(tester, room);
+
+    double height() => tester.getSize(find.byType(ActivitySummaryCards)).height;
+    final before = height();
+    expect(find.byType(TextButton), findsNothing);
+
+    // The save archives the learner's role.
+    setState(
+      room,
+      PangeaEventTypes.activityRole,
+      '',
+      ActivityRolesModel({
+        'role1': ActivityRoleModel(
+          id: 'role1',
+          userId: learner,
+          role: 'Customer',
+          finishedAt: DateTime.utc(2026),
+          archivedAt: DateTime.utc(2026, 1, 1, 14),
+        ),
+        'role2': ActivityRoleModel(
+          id: 'role2',
+          userId: coursemate,
+          role: 'Barista',
+        ),
+      }).toJson(),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(PangeaEventTypes.activityRole)!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      find.textContaining(l10n.activitySavedTo('').trim()),
+      findsOneWidget,
+    );
+    expect(height(), before);
+    await tester.pump(FluffyThemes.animationDuration ~/ 2);
+    final midway = height();
+    // Only the height eases: the line is at its full width from the start,
+    // not opening sideways from the centre.
+    final foot = find.ancestor(
+      of: find.byType(ActivitySavedNotice),
+      matching: find.byType(AnimatedSize),
+    );
+    final midwayWidth = tester.getSize(foot).width;
+    await tester.pumpAndSettle();
+    expect(midway, greaterThan(before));
+    expect(height(), greaterThan(midway));
+    expect(midwayWidth, tester.getSize(foot).width);
   });
 
   testWidgets('a failed card offers a retry where the card would be', (

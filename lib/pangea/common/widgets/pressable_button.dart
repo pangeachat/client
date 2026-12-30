@@ -155,8 +155,14 @@ class PressableButtonState extends State<PressableButton>
 
   @override
   Widget build(BuildContext context) {
+    // The side is the button's colour mixed with black. A button that is
+    // already dark has nowhere darker to go, so its side would vanish; mix
+    // white in for those, and the button sits on a lighter lip.
+    final sideTint = widget.color.computeLuminance() < 0.05
+        ? Colors.white
+        : Colors.black;
     final shadowColor = Color.alphaBlend(
-      Colors.black.withAlpha((255 * widget.colorFactor).round()),
+      sideTint.withAlpha((255 * widget.colorFactor).round()),
       widget.color,
     );
 

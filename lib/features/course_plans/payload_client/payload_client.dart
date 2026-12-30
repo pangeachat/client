@@ -58,41 +58,6 @@ class PayloadClient {
     return response;
   }
 
-  /// Generic POST request
-  Future<http.Response> _post(
-    String endpoint,
-    Map<String, dynamic> body,
-  ) async {
-    final url = Uri.parse('$baseUrl$endpoint');
-    final response = await http.post(
-      url,
-      headers: _headers,
-      body: jsonEncode(body),
-    );
-    return response;
-  }
-
-  /// Generic PATCH request
-  Future<http.Response> _patch(
-    String endpoint,
-    Map<String, dynamic> body,
-  ) async {
-    final url = Uri.parse('$baseUrl$endpoint');
-    final response = await http.patch(
-      url,
-      headers: _headers,
-      body: jsonEncode(body),
-    );
-    return response;
-  }
-
-  /// Generic DELETE request
-  Future<http.Response> _delete(String endpoint) async {
-    final url = Uri.parse('$baseUrl$endpoint');
-    final response = await http.delete(url, headers: _headers);
-    return response;
-  }
-
   /// Find documents with pagination
   Future<PayloadPaginatedResponse<T>> find<T>(
     String collection,
@@ -138,54 +103,6 @@ class PayloadClient {
         : '';
     final endpoint = '$basePath/$collection/$id$query';
     final response = await _get(endpoint);
-    if (response.statusCode >= 400) {
-      throw PangeaHttpException.fromResponse(response);
-    }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return fromJson(json);
-  }
-
-  /// Create a new document
-  Future<T> createDocument<T>(
-    String collection,
-    Map<String, dynamic> data,
-    T Function(Map<String, dynamic>) fromJson,
-  ) async {
-    final endpoint = '$basePath/$collection';
-    final response = await _post(endpoint, data);
-
-    if (response.statusCode >= 400) {
-      throw PangeaHttpException.fromResponse(response);
-    }
-
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return fromJson(json);
-  }
-
-  /// Update an existing document
-  Future<T> updateDocument<T>(
-    String collection,
-    String id,
-    Map<String, dynamic> data,
-    T Function(Map<String, dynamic>) fromJson,
-  ) async {
-    final endpoint = '$basePath/$collection/$id';
-    final response = await _patch(endpoint, data);
-    if (response.statusCode >= 400) {
-      throw PangeaHttpException.fromResponse(response);
-    }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return fromJson(json);
-  }
-
-  /// Delete a document
-  Future<T> deleteDocument<T>(
-    String collection,
-    String id,
-    T Function(Map<String, dynamic>) fromJson,
-  ) async {
-    final endpoint = '$basePath/$collection/$id';
-    final response = await _delete(endpoint);
     if (response.statusCode >= 400) {
       throw PangeaHttpException.fromResponse(response);
     }

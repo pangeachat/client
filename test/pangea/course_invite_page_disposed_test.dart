@@ -18,6 +18,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/own/invite/course_invite_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 
@@ -36,23 +37,6 @@ import 'get_test_client.dart';
 /// resolves to the space id. Without the fix the lookup fails with the null
 /// check, and the parked FutureBuilder futures fail the test as uncaught
 /// errors.
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -156,7 +140,7 @@ void main() {
       await http.runWithClient(
         () async {
           await tester.pumpWidget(
-            _TestMatrix(
+            TestMatrix(
               clients: [client],
               store: store,
               child: MaterialApp(
@@ -224,7 +208,7 @@ void main() {
       await http.runWithClient(
         () async {
           await tester.pumpWidget(
-            _TestMatrix(
+            TestMatrix(
               clients: [client],
               store: store,
               child: MaterialApp(

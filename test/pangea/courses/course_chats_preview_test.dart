@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
-import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
@@ -19,6 +18,7 @@ import 'package:fluffychat/routes/chat_list/chat_list_item.dart';
 import 'package:fluffychat/routes/chat_list/unjoined_chat_list_item.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../audio_players_stub.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
@@ -30,15 +30,6 @@ import '../get_test_client.dart';
 /// create the course's chats. Which hierarchy
 /// children count as joinable is covered in
 /// course_hierarchy_extension_test.dart.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   tearDownAll(AudioPlayersStub.uninstall);
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -174,7 +165,7 @@ void main() {
     supportedLocales: L10n.supportedLocales,
     home: Scaffold(
       body: Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: SingleChildScrollView(
           child: SizedBox(
             width: 380,
@@ -211,9 +202,10 @@ void main() {
   }
 
   Finder sectionHeader() => find.text('Chats');
-  Finder seeAll() => find.text('See all');
-  Finder createChat() =>
-      find.widgetWithText(BoldTonalButton, 'New course chat');
+
+  /// The header's expand button, named by its section.
+  Finder seeAll() => find.byTooltip(RegExp('^See all '));
+  Finder createChat() => find.widgetWithText(TextButton, 'New course chat');
 
   testWidgets('a learner with no chats gets no section at all', (tester) async {
     stubHierarchy([]);

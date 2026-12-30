@@ -37,10 +37,14 @@ class ActivityDropdownContent extends StatelessWidget {
   /// (activity-session.instructions.md, "The goal header").
   final void Function(ActivityRoleGoal goal)? onReportStar;
 
+  /// The gold share of an unearned goal's diamond, 0 to 1; none when null.
+  final double Function(ActivityRoleGoal)? fillFor;
+
   const ActivityDropdownContent({
     super.key,
     required this.goals,
     required this.isGoalCompleted,
+    this.fillFor,
     this.activeGoalId,
     this.showEndForAll = false,
     this.showEndForMe = false,
@@ -156,6 +160,7 @@ class ActivityDropdownContent extends StatelessWidget {
                         goal: g,
                         complete: isGoalCompleted(g),
                         isActive: g.id == activeGoalId,
+                        fill: fillFor?.call(g) ?? 0.0,
                         onReportStar: onReportStar,
                       ),
                     ],
@@ -193,6 +198,7 @@ class _GoalRow extends StatelessWidget {
   final ActivityRoleGoal goal;
   final bool complete;
   final bool isActive;
+  final double fill;
 
   /// Staging only — see [ActivityDropdownContent.onReportStar].
   final void Function(ActivityRoleGoal goal)? onReportStar;
@@ -201,6 +207,7 @@ class _GoalRow extends StatelessWidget {
     required this.goal,
     required this.complete,
     required this.isActive,
+    this.fill = 0.0,
     this.onReportStar,
   });
 
@@ -211,6 +218,7 @@ class _GoalRow extends StatelessWidget {
       goal: goal,
       complete: complete,
       isActive: isActive,
+      fill: fill,
       showLabel: false,
     );
 

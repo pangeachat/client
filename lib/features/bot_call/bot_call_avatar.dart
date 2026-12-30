@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 
 /// Where a bot call stands, as the avatar shows it. Who is talking inside a
 /// live call is read from the two voice levels, not passed in.
@@ -90,7 +91,7 @@ abstract class _Motion {
 }
 
 class _BotCallAvatarState extends State<BotCallAvatar>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, ReduceMotionState {
   late final Ticker _ticker;
   final _Pose _pose = _Pose();
 
@@ -111,6 +112,12 @@ class _BotCallAvatarState extends State<BotCallAvatar>
 
   /// Reduce motion, as of the last build; read by [_onTick].
   bool _still = false;
+
+  /// Whether the face may drop in when its animation loads. Only on the
+  /// call's first appearance: a learner who turns reduced motion off mid-call
+  /// sees the face come alive in place, not fall in from above.
+  bool _entrance = true;
+  bool? _lastStill;
 
   @override
   void initState() {
@@ -215,7 +222,9 @@ class _BotCallAvatarState extends State<BotCallAvatar>
 
   @override
   Widget build(BuildContext context) {
-    final still = _still = MediaQuery.disableAnimationsOf(context);
+    final still = _still = reduceMotion;
+    if (_lastStill != null && _lastStill != still) _entrance = false;
+    _lastStill = still;
     final size = widget.size;
     // Waiting is muted, not alarming: the same purple, dimmed.
     final fill = widget.phase == BotCallAvatarPhase.reconnecting
@@ -226,13 +235,13 @@ class _BotCallAvatarState extends State<BotCallAvatar>
       child: BotFace(
         width: size * 0.74,
         expression: _expression,
-        // A recoloured BotFace shows nothing while its Rive file decodes
-        // (its still fallback can't wear the colour), then drops in; a file
-        // that fails to decode still falls back to the still image.
         forceColor: fill,
-        // The drop-in reads as waking up; with reduced motion it appears in
-        // place.
-        playEntrance: !still,
+        // With reduced motion the face is the asset's still picture in the
+        // same colour: the animation's own idle loop (blinks, small moves)
+        // would otherwise run for the whole call on a phone (#10243).
+        animate: !still,
+        // The drop-in reads as waking up; see [_entrance].
+        playEntrance: _entrance,
       ),
     );
 

@@ -113,6 +113,9 @@ ActivityPlanModel activityPlanFromV2(Map<String, dynamic> doc) {
     // Absent for direct CMS reads → defaults to "honored".
     usedFallbackVersion: doc['used_fallback_version'] == true,
     fallbackCause: doc['fallback_cause'] as String?,
+    // The activity's country (top-level, like version_id); absent for direct
+    // CMS reads.
+    country: doc['country'] as String?,
     req: request,
     title: (plan['title'] ?? '') as String,
     description: plan['description'] as String?,

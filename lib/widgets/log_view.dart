@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 
 class LogViewer extends StatefulWidget {
   const LogViewer({super.key});
@@ -38,14 +39,11 @@ class LogViewerState extends State<LogViewer> {
           ),
           PopupMenuButton<Level>(
             useRootNavigator: true,
-            itemBuilder: (context) => Level.values
-                .map(
-                  (level) => PopupMenuItem(
-                    value: level,
-                    child: Text(level.toString()),
-                  ),
-                )
-                .toList(),
+            itemBuilder: (context) => [
+              const PopupMenuKeyboardFocus(),
+              for (final level in Level.values)
+                PopupMenuItem(value: level, child: Text(level.toString())),
+            ],
             onSelected: (Level level) => setState(() => logLevel = level),
           ),
         ],

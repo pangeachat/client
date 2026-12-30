@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 
 /// The bot's words under its face: the line being spoken, growing as its
 /// transcript arrives, and the last finished line until the next starts.
 /// The height of [lines] lines is always held, so nothing above or below
 /// moves when text appears, grows or is hidden. A line longer than that
 /// follows its latest words, and the learner can scroll back to its start.
-class BotCallCaptions extends StatelessWidget {
+class BotCallCaptions extends StatefulWidget {
   final ValueListenable<BotCaption?> caption;
   final bool visible;
 
@@ -26,35 +27,53 @@ class BotCallCaptions extends StatelessWidget {
 
   static const minLines = 3;
   static const maxLines = 6;
-  static const _lineHeight = 1.35;
+  static const double _fontSize = 20;
+  static const _lineHeight = 1.4;
   static const double _gutter = 12;
 
-  static TextStyle _style(BuildContext context) =>
-      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle(fontSize: 16))
-          .copyWith(color: Colors.white, height: _lineHeight);
+  /// The space kept clear at each side of the call's words.
+  static const double margin = 20;
+
+  /// The style of the call's words, the bot's here and the hint's.
+  static TextStyle styleOf(BuildContext context) =>
+      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle()).copyWith(
+        color: Colors.white,
+        fontSize: _fontSize,
+        height: _lineHeight,
+        letterSpacing: 0,
+      );
 
   /// The height of one caption line at the reader's text size.
   static double lineHeightOf(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(_style(context).fontSize ?? 16) *
-      _lineHeight;
+      MediaQuery.textScalerOf(context).scale(_fontSize) * _lineHeight;
+
+  @override
+  State<BotCallCaptions> createState() => _BotCallCaptionsState();
+}
+
+class _BotCallCaptionsState extends State<BotCallCaptions>
+    with ReduceMotionState {
+  static const _gutter = BotCallCaptions._gutter;
 
   @override
   Widget build(BuildContext context) {
-    final style = _style(context);
-    final still = MediaQuery.disableAnimationsOf(context);
-    // The text keeps a 32 margin and a 480 width; [_gutter] of each is
+    final style = BotCallCaptions.styleOf(context);
+    final still = reduceMotion;
+    // The text keeps [margin] and a 480 width; [_gutter] of each is
     // inside the box, clear of the text, for the scroll bar.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32 - _gutter),
+      padding: const EdgeInsets.symmetric(
+        horizontal: BotCallCaptions.margin - _gutter,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480 + 2 * _gutter),
         child: SizedBox(
-          height: lineHeightOf(context) * lines,
+          height: BotCallCaptions.lineHeightOf(context) * widget.lines,
           width: double.infinity,
-          child: !visible
+          child: !widget.visible
               ? null
               : ValueListenableBuilder<BotCaption?>(
-                  valueListenable: caption,
+                  valueListenable: widget.caption,
                   builder: (context, caption, _) => AnimatedSwitcher(
                     duration: still
                         ? Duration.zero

@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/attention_badges/course_number_badge.dart';
+import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/dm_invite/dm_invite_ferry_consumer.dart';
 import 'package:fluffychat/features/navigation/app_section.dart';
@@ -21,19 +23,18 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/notifications/notifications_prompt.dart';
 import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift_announcer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
-import 'package:fluffychat/pangea/common/widgets/invited_course_badge.dart';
 import 'package:fluffychat/pangea/extensions/friend_dm_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_role_filter.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat_list/dm_list_tile.dart';
 import 'package:fluffychat/routes/chat_list/friend_dm_prompt.dart';
 import 'package:fluffychat/routes/courses/add_course_options.dart';
@@ -45,6 +46,7 @@ import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
 import 'package:fluffychat/routes/world/left_panel/workspace_left_panel.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/mobile_course_map_notice.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/right_panel/workspace_right_panel.dart';
@@ -113,8 +115,8 @@ final List<String> _paneRecency = <String>[];
 /// The course panel's slot height at its floor: the context bar inside its
 /// [PanelCard] margins. The slot is drawn at exactly this height, and the map
 /// treats exactly this band as covered (#9291).
-final double _courseFloorSlotHeight =
-    CourseContextBar.height + PanelCard.margin.vertical;
+double _courseFloorSlotHeight(BuildContext context) =>
+    CourseContextBar.heightOf(context) + PanelCard.margin.vertical;
 
 /// Whether the previous shell build showed the wide course context bar — a
 /// `?c=` course with no course card drawn. A course card appearing right
@@ -225,6 +227,37 @@ bool courseShortcutHostsCavity({
   }
   return cavityToken.type.isCoursePanel && shortcutCourseId == activeSpaceId;
 }
+
+/// Whether the phone's bottom box carries a course map's empty-view card
+/// ([MobileCourseMapNotice]) above it: under a course context, over the bare
+/// map or the course's own sheet. With no search bar to hold the card there,
+/// a learner whose course pins were all off screen or under the sheet was
+/// told nothing (#10372). Not over any other sheet opened from the course: an
+/// activity's is about that one pin, and the rest are not about the map.
+/// Pure so it is unit-tested directly.
+@visibleForTesting
+bool showsCourseMapNotice({
+  required PanelToken? cavityToken,
+  required String? activeSpaceId,
+}) =>
+    activeSpaceId != null &&
+    (cavityToken == null || cavityToken.type.isCoursePanel);
+
+/// The part of the map's left overlay ([mapLeftOverlay]) that its cards and
+/// mid pins keep clear of ([WorldMap.pinLeftOverlayWidth]): all of it while a
+/// left panel is open in the [layout], and nothing while only the rail is drawn
+/// there. The rail is a short bar that marks its own box ([WorkspaceDock]), so
+/// pins may sit on the open map below it (#10319). A course resting as its
+/// context bar ([courseBarShown]) is not an open panel: the map covers the
+/// bar's own footprint instead (#9291). Pure so it is unit-tested directly.
+@visibleForTesting
+double mapPinLeftOverlayFor({
+  required WorkspaceLayout layout,
+  required double mapLeftOverlay,
+  required bool courseBarShown,
+}) => !courseBarShown && layout.left.any((slot) => slot.vis == PanelVis.full)
+    ? mapLeftOverlay
+    : 0.0;
 
 /// Sync the back-stack [recency] against the currently open [allTokens] (merged
 /// `[left…, right…]`, the allocator's entry order) and return the allocator
@@ -424,6 +457,7 @@ class WorkspaceShell extends StatelessWidget {
                   child: WorldMap(
                     key: _persistentWorldMapKey,
                     leftOverlayWidth: l.mapLeftOverlay,
+                    pinLeftOverlayWidth: l.mapPinLeftOverlay,
                     rightOverlayWidth: l.allocation.mapRightOverlay,
                     bottomOverlayHeight: l.mapBottomOverlay,
                     courseBarRect: l.mapCourseBarRect,
@@ -447,9 +481,18 @@ class WorkspaceShell extends StatelessWidget {
                 /// and shows the outcome (SPEC §4 Student).
                 PendingClaimsConsumer(uri: state.uri),
 
+                /// Headless: tells an account once that it was given Pro,
+                /// over the app, so never during onboarding.
+                const ProGiftAnnouncer(),
+
                 /// Headless: asks an account with no role for one, once the
                 /// shell is up, so never during onboarding.
                 const UserTypePrompt(),
+
+                /// Headless: on iOS, asks a learner whose notifications are
+                /// off to turn them on, once the shell is up, so never
+                /// during onboarding.
+                const NotificationsPrompt(),
 
                 /// Headless: asks a teacher let in with no language for one,
                 /// over the app, so never during onboarding.
@@ -594,7 +637,7 @@ class WorkspaceShell extends StatelessWidget {
                                 // map's pins (#8903's failure mode). (#9037)
                                 bottom: l.courseAtFloor && i == 0 ? null : 0,
                                 height: l.courseAtFloor && i == 0
-                                    ? _courseFloorSlotHeight
+                                    ? _courseFloorSlotHeight(context)
                                     : null,
                                 left: l.allocation.left[i].left,
                                 width: l.allocation.left[i].width,
@@ -674,6 +717,8 @@ class WorkspaceShell extends StatelessWidget {
                             right: _ShellLayout.chromeMargin,
                             child: FocusTraversalOrder(
                               order: WorkspaceOrder.cluster.focusOrder,
+                              // Its parts mark themselves as drawn over the
+                              // map, so its pins keep clear of them.
                               child: WorldUserCluster(key: _userClusterKey),
                             ),
                           )
@@ -699,6 +744,9 @@ class WorkspaceShell extends StatelessWidget {
                                   ),
                               child: FocusTraversalOrder(
                                 order: WorkspaceOrder.cluster.focusOrder,
+                                // Drawn over the map: its pill and avatar mark
+                                // themselves, so the map's pins keep clear of
+                                // them and not of the room beside them.
                                 child: WorldAnalyticsBar(key: _userClusterKey),
                               ),
                             ),
@@ -911,11 +959,10 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             // the nearest one with content").
             filter: () => mapController.filter,
             onWidenSearch: mapController.widenFilters,
-            // Resets to the whole-world view (all the way out, centered over
-            // the fullest window of matching pins, #8121) — the map's World
-            // control — so one tap reveals the most matches a floor-zoomed
-            // narrow viewport can show, not just the next zoom level.
-            onZoomOut: mapController.resetToWorld,
+            // All the way out, to the view that shows the most matching pins
+            // in the map nothing covers (#8121, #10372), so one tap reveals
+            // the most matches a floor-zoomed narrow viewport can show.
+            onZoomOut: mapController.revealMatches,
             viewRevision: mapController.viewRevision,
             // The collapsible filter surface riding above the bar — the narrow
             // twin of the wide overlay's [WorldMapFilterBar], wired to the same
@@ -938,7 +985,23 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
     // in this same slot — a bar here would be a verbatim duplicate of the
     // panel it points at (#8816, narrowing #8736 to wide; see
     // world-map.instructions.md -> The course context bar).
-    final topAttachment = searchBar;
+    //
+    // What a course-scoped map does carry here is the empty-view card
+    // ([showsCourseMapNotice]), while the course sheet rests at its peek.
+    final showsNotice = showsCourseMapNotice(
+      cavityToken: cavityToken,
+      activeSpaceId: activeSpaceId,
+    );
+    final courseMapNotice = showsNotice && mapController != null
+        ? MobileCourseMapNotice(
+            emptyVerdict: () => mapController.emptyVerdict,
+            canZoomOut: () => mapController.canZoomOut,
+            onWidenSearch: mapController.widenFilters,
+            onRevealMatches: mapController.revealMatches,
+            viewRevision: mapController.viewRevision,
+          )
+        : null;
+    final topAttachment = searchBar ?? courseMapNotice;
 
     // Full height: the widget grows until whatever rides above it sits
     // immediately below the analytics bar (routing.instructions.md).
@@ -952,7 +1015,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
     // widget push the search bar under the analytics bar.
     final reserved = _ShellLayout.navChromeReserved(
       screenPadding: widget.screenPadding,
-      hasSearchBar: topAttachment != null,
+      // The course map's notice is not reserved for: it draws only while
+      // the sheet rests at its peek, never beside a full-height one.
+      hasSearchBar: searchBar != null,
       // The activity plan has no rail and covers the analytics bar at full, so
       // its full-height bound extends through both bands. The course preview
       // hides the rail too (#7826) but keeps the analytics bar.
@@ -1163,17 +1228,16 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                       clearRight: true,
                     ),
             ),
-            // The same all-chats unread badge the web rail's Chats item wears
-            // (navigation_rail.dart): identical top-level-chats filter, identical
-            // sync-driven rebuild — so the two tabs can't disagree (#8129).
+            // The same unread badge the web rail's Chats item wears
+            // (navigation_rail.dart): every unread chat, in a course or not,
+            // on the same sync-driven rebuild — so the two tabs can't disagree
+            // (#8129).
             chatsBadgeBuilder: (child) => StreamBuilder(
               stream: client.onSync.stream
                   .where((s) => s.hasRoomUpdate)
                   .rateLimit(const Duration(seconds: 1)),
               builder: (context, _) => UnreadRoomsBadge(
-                rooms: client.unreadRooms
-                    .where((room) => room.firstSpaceParent == null)
-                    .toList(),
+                rooms: client.unreadRooms,
                 // Sits at the icon's corner with the web rail's proportions: the
                 // rail badge covers ~30% of its 41px icon, so over this 24px icon
                 // the badge must ride further up-and-out — at (4,4) it covered
@@ -1184,26 +1248,29 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                 child: child,
               ),
             ),
-            // The same gold envelope the invited course's own avatar wears in the
-            // hub list, on the tab that opens it: a pending invitation is
-            // otherwise invisible until the learner opens the Courses hub (#8190).
-            // Same invited-space predicate as `sortedCourses`, so the badge shows
-            // exactly when the hub has an invited course to show.
+            // The number of every course the bar gives no slot of its own,
+            // an invited course included: what waits there is otherwise
+            // invisible until the learner opens the Courses hub (#8190). Same
+            // list as the hub, so the badge has a course behind it there.
             coursesBadgeBuilder: (child) => StreamBuilder(
               stream: client.onSync.stream
                   .where((s) => s.hasRoomUpdate)
                   .rateLimit(const Duration(seconds: 1)),
-              builder: (context, _) =>
-                  client.rooms.any(
-                    (r) => r.isSpace && r.membership == Membership.invite,
-                  )
-                  ? InvitedCourseBadge(
-                      // The unread badge's position on the sibling Chats tab —
-                      // both ride the corner of a 24px rail icon.
-                      position: BadgePosition.topEnd(top: -1, end: -1),
-                      child: child,
-                    )
-                  : child,
+              builder: (context, _) => CourseNumberBuilder(
+                client: client,
+                courses: coursesWithoutBarSlot(
+                  client,
+                  l10n,
+                  activeSpaceId: activeSpaceId,
+                ),
+                builder: (context, number) => CourseNumberBadge(
+                  number: number,
+                  // The unread badge's position on the sibling Chats tab —
+                  // both ride the corner of a 24px rail icon.
+                  position: BadgePosition.topEnd(top: -1, end: -1),
+                  child: child,
+                ),
+              ),
             ),
             onSectionTap: (section) => context.go(switch (section) {
               // World is home: clear every panel and reveal the full map.
@@ -1292,6 +1359,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                 !isCoursePreviewCavity &&
                 !isCourseInviteCavity,
             topAttachment: topAttachment,
+            topAttachmentWhileCollapsedOnly: searchBar == null,
             keyboardInset: widget.keyboardInset,
           );
         },
@@ -1411,6 +1479,23 @@ Room? courseBarShortcutCourse(
 Room? courseBarSecondCourse(Client client, L10n l10n) =>
     _coursesInOwnBarSlots(client, l10n).elementAtOrNull(1);
 
+/// The courses of the Courses list that the phone bar gives no slot of its
+/// own: the Courses item carries their numbers.
+List<Room> coursesWithoutBarSlot(
+  Client client,
+  L10n l10n, {
+  required String? activeSpaceId,
+}) {
+  final inSlots = {
+    courseBarShortcutCourse(client, l10n, activeSpaceId: activeSpaceId)?.id,
+    courseBarSecondCourse(client, l10n)?.id,
+  };
+  return client
+      .sortedCourses(l10n)
+      .where((course) => !inSlots.contains(course.id))
+      .toList();
+}
+
 /// What the bar's course slots render, as one comparable string: the shortcut,
 /// the second course, and whether an invitation waits, which keeps the
 /// Courses item. The sync-driven rebuild in [_MobileNavLayerState] fires when
@@ -1427,34 +1512,25 @@ String courseBarFingerprint(
   if (client.hasCourseInvite) 'invited',
 ].join('#');
 
-/// A course's avatar in a phone-bar slot, with the same knock badge the web
-/// rail's course avatar wears: the builder loads the member list (admins only)
-/// and rebuilds on member changes, so the red "!" appears while users are
-/// knocking and clears when the admin accepts/denies (#8139).
+/// A course's avatar in a phone-bar slot, with the course's number the web
+/// rail's course avatar wears.
 class _CourseSlotAvatar extends StatelessWidget {
   final Room course;
 
   const _CourseSlotAvatar({required this.course});
 
   @override
-  Widget build(BuildContext context) => KnockingUsersBuilder(
-    room: course,
-    builder: (context, knockingUsers) {
-      final avatar = CourseAvatar(
-        avatar: course.avatar,
-        courseId: course.coursePlan?.uuid,
-        displayname: course.getLocalizedDisplayname(
-          MatrixLocals(L10n.of(context)),
-        ),
-        size: 32,
-      );
-      return knockingUsers.isEmpty
-          ? avatar
-          : KnockingUsersBadge(
-              position: BadgePosition.topEnd(top: -5, end: -7),
-              child: avatar,
-            );
-    },
+  Widget build(BuildContext context) => CourseNumberBuilder.single(
+    course: course,
+    builder: (context, number) => CourseAvatar(
+      avatar: course.avatar,
+      courseId: course.coursePlan?.uuid,
+      displayname: course.getLocalizedDisplayname(
+        MatrixLocals(L10n.of(context)),
+      ),
+      size: 32,
+      number: number,
+    ),
   );
 }
 
@@ -1573,6 +1649,10 @@ class _ShellLayout {
   /// Map camera left padding (the left inset plus any center detail width).
   final double mapLeftOverlay;
 
+  /// The part of [mapLeftOverlay] the map's cards and mid pins keep clear of
+  /// ([mapPinLeftOverlayFor]).
+  final double mapPinLeftOverlay;
+
   /// The course context bar's footprint over the full-bleed map, while the
   /// course panel rests at its floor; null otherwise. The collapsed panel is
   /// not seated, so it is not part of [mapLeftOverlay] — only this band is
@@ -1616,6 +1696,7 @@ class _ShellLayout {
     required this.isColumnMode,
     required this.leftInset,
     required this.mapLeftOverlay,
+    required this.mapPinLeftOverlay,
     required this.mapCourseBarRect,
     required this.mapBottomOverlay,
     required this.courseAtFloor,
@@ -1815,12 +1896,17 @@ class _ShellLayout {
     // (world-map.instructions.md → Priority matrix): its one-line bar covers
     // only its own band, not the column's full height. So the map keeps the
     // rail as its left overlay and gets the bar's footprint on its own, which
-    // card placement and camera fits keep clear of (#9291). The canvas keeps
+    // cards, mid pins and camera fits keep clear of (#9291). The canvas keeps
     // [leftInset].
     final courseBarSlot = courseAtFloor && layout.left[0].vis != PanelVis.hidden
         ? layout.left[0]
         : null;
     final mapLeftOverlay = courseBarSlot != null ? columnWidth : leftInset;
+    final mapPinLeftOverlay = mapPinLeftOverlayFor(
+      layout: layout,
+      mapLeftOverlay: mapLeftOverlay,
+      courseBarShown: courseBarSlot != null,
+    );
     final safeAreaPadding = MediaQuery.paddingOf(context);
     final mapCourseBarRect = courseBarSlot == null
         ? null
@@ -1828,7 +1914,7 @@ class _ShellLayout {
             safeAreaPadding.left + courseBarSlot.left,
             safeAreaPadding.top,
             courseBarSlot.width,
-            _courseFloorSlotHeight,
+            _courseFloorSlotHeight(context),
           );
 
     // The narrow activity-plan sheet covers the bottom of the full-width map —
@@ -1915,6 +2001,7 @@ class _ShellLayout {
       isColumnMode: isColumnMode,
       leftInset: leftInset,
       mapLeftOverlay: mapLeftOverlay,
+      mapPinLeftOverlay: mapPinLeftOverlay,
       mapCourseBarRect: mapCourseBarRect,
       mapBottomOverlay: mapBottomOverlay,
       courseAtFloor: courseAtFloor,

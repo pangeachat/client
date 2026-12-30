@@ -94,6 +94,10 @@
         "type": "String",
         "placeholders": {}
     },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
     "alias": "alias",
     "@alias": {
         "type": "String",
@@ -133,35 +137,6 @@
     "@showLess": {
         "type": "String",
         "placeholders": {}
-    },
-    "markAllRead": "Mark all read",
-    "@markAllRead": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "usersAreTryingToJoinCourse": "Users are trying to join your course",
-    "@usersAreTryingToJoinCourse": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllUsers": "Deny all users",
-    "@denyAllUsers": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllKnocksDescription": "These users will be rejected from the course. They may attempt to join again at any time.",
-    "@denyAllKnocksDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "countNewMessages": "{count, plural, =1{1 new message} other{{count} new messages}}",
-    "@countNewMessages": {
-        "type": "String",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
     },
     "seeFullCoursePlan": "See full course plan",
     "@seeFullCoursePlan": {
@@ -2474,6 +2449,8 @@
     "@kickUserDescription": {},
     "makeAdminDescription": "Once you make this user admin, you may not be able to undo this as they will then have the same permissions as you.",
     "@makeAdminDescription": {},
+    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
+    "@makeOwnerDescription": {},
     "pushNotificationsNotAvailable": "Push notifications not available",
     "@pushNotificationsNotAvailable": {},
     "learnMore": "Learn more",
@@ -3468,12 +3445,17 @@
     "listenFirstDescription": "When Listen First is on, one click just plays audio and double-click selects the option.",
     "@listenFirstDescription": {
         "type": "text",
-        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in the audio section of learning settings."
+        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in Audio settings."
+    },
+    "writingAssistanceChoicesDescription": "Pick a choice: some are right, some are wrong, and sometimes more than one is right.",
+    "@writingAssistanceChoicesDescription": {
+        "type": "text",
+        "description": "Dismissable instruction shown under the choices in the writing assistance card until the learner closes it, telling the learner to pick a choice and that some choices are right, some are wrong, and sometimes more than one is right."
     },
     "listenFirstNeedsChoiceAudio": "Turn on Choices audio to use Listen First.",
     "@listenFirstNeedsChoiceAudio": {
         "type": "text",
-        "description": "Subtitle on the disabled Listen First row in learning settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
+        "description": "Subtitle on the disabled Listen First row in Audio settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
     },
     "trialPeriodExpired": "Your trial period has expired",
     "translations": "translations",
@@ -3710,17 +3692,9 @@
     "@callNotificationsMissedMessage": {
         "description": "Android only. Body of the explanation shown after a call could not ring because notifications were off, before Android's own notifications prompt."
     },
-    "callMicrophoneTitle": "Use your microphone for calls",
-    "@callMicrophoneTitle": {
-        "description": "iPhone only. Title of the one-time explanation shown before iOS asks for the microphone, so calls answered later from the lock screen can connect."
-    },
-    "callMicrophoneMessage": "Pangea Chat needs your microphone for calls, including calls you answer from the lock screen.",
-    "@callMicrophoneMessage": {
-        "description": "iPhone only. Body of the one-time explanation shown before iOS's own microphone prompt."
-    },
     "callMicrophoneOffTitle": "Your call didn't connect",
     "@callMicrophoneOffTitle": {
-        "description": "iPhone only. Title of the notification shown when the learner answered a call but the microphone is turned off for Pangea Chat in iOS Settings."
+        "description": "iPhone only. Title of the notification shown when the learner answered a call that could not connect because Pangea Chat cannot use the microphone."
     },
     "callMicrophoneOffMessage": "Pangea Chat can't use your microphone. Tap to turn it on in Settings.",
     "@callMicrophoneOffMessage": {
@@ -3982,7 +3956,7 @@
             }
         }
     },
-    "audioSettingDisabledBody": "You can enable {toolName} audio in your learning settings",
+    "audioSettingDisabledBody": "You can enable {toolName} audio in your audio settings",
     "@audioSettingDisabledBody": {
         "type": "String",
         "placeholders": {
@@ -4104,7 +4078,6 @@
     "speakingExercisesTooltip": "Speaking",
     "duration": "Duration",
     "transcriptionFailed": "Failed to transcribe audio",
-    "aUserIsKnocking": "1 user is requesting to join your course",
     "usersAreKnocking": "{users} users are requesting to join your course",
     "@usersAreKnocking": {
         "type": "int",
@@ -4223,10 +4196,6 @@
         }
     },
     "coursePlan": "Course Plan",
-    "upNext": "Up next",
-    "@upNext": {
-        "description": "Label on the course plan's next Can-Do header — the one the learner should work on next — and above the activity the Can-Do card's main button opens."
-    },
     "missionDueDate": "Due {date}, {time}",
     "@missionDueDate": {
         "description": "Soft due date a teacher set on a Can-Do, shown under its title on the course page, e.g. 'Due Oct 20, 5:00 PM'. Nothing is blocked after it.",
@@ -4247,7 +4216,7 @@
     "inviteDesc": "By username, by code or link",
     "editCourseDesc": "Here you can edit course title, description, etc.",
     "permissionsDesc": "Set permissions such as who can invite users, send messages, create chats, etc.",
-    "deleteDesc": "Only admins can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
+    "deleteDesc": "Only the course owner can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
     "whatNow": "What now?",
     "chooseNextActivity": "Choose your next activity!",
     "letsGo": "Let's go",
@@ -4269,7 +4238,10 @@
     "playWithBot": "Play with Pangea Bot",
     "waitNotDone": "Wait, I’m not done!",
     "waitingForOthersToFinish": "Waiting for the rest to finish up...",
-    "generatingSummary": "Analyzing chat and generating results",
+    "activitySummaryReadingChat": "Reading the conversation",
+    "activitySummaryCheckingGoals": "Checking the goals",
+    "activitySummaryCheckingAnswers": "Checking the answers",
+    "activitySummaryWritingFeedback": "Writing the feedback",
     "rateActivityTitle": "How was this activity?",
     "rateActivityLiked": "Liked it",
     "rateActivityDisliked": "Didn't like it",
@@ -4390,7 +4362,6 @@
     "allLanguages": "All languages",
     "directMessageBotTitle": "Direct message Pangea Bot",
     "feedbackTitle": "Activity Feedback",
-    "feedbackRespDesc": "Check back tomorrow for activity updates.",
     "feedbackHint": "Your feedback",
     "feedbackButton": "Submit feedback",
     "summaryFeedbackProcessing": "Sending your feedback and updating the summary…",
@@ -4484,12 +4455,16 @@
     "addCourseEnterCode": "Enter code for private course",
     "addCourseBrowsePublic": "Browse public courses",
     "vocabLevelsDesc": "This is where vocab words will go once you’ve leveled them up!",
-    "canDoAnalyticsTooltipBody": "Each {canDo} fills with XP from its activities and practice. A full {canDo} earns a star.",
+    "canDoAnalyticsTooltipBody": "Activities and practice add XP.\n{xp} XP on a {canDo} earns 1 star.",
     "@canDoAnalyticsTooltipBody": {
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
         "placeholders": {
             "canDo": {
                 "type": "String"
+            },
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
             }
         }
     },
@@ -4844,6 +4819,16 @@
     "endPractice": "End practice",
     "practiceGrammar": "Practice grammar",
     "notEnoughToPractice": "Send more messages to unlock practice",
+    "lockedItemLabel": "{name}, locked",
+    "@lockedItemLabel": {
+        "description": "Read aloud by a screen reader, never shown. The name of a button the learner has not unlocked yet, such as a grammar point (Noun) or Practice grammar, followed by the word for locked.",
+        "type": "String",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "constructUseCorGCDesc": "Correct grammar category practice",
     "constructUseIncGCDesc": "Incorrect grammar category practice",
     "constructUseCorGEDesc": "Correct grammar error practice",
@@ -4870,7 +4855,6 @@
     "supportSubtitle": "Questions? We're here to help!",
     "autoIGCToolName": "Autocheck on send",
     "autoIGCToolDescription": "Check your message for mistakes when you tap send. When this is off, tap the writing assistance button to check a message yourself.",
-    "emptyAudioError": "Recording failed. Please check your audio permissions and try again.",
     "spanTypeSpelling": "Spelling",
     "spanTypePunctuation": "Punctuation",
     "spanTypeStyle": "Style",
@@ -4961,7 +4945,6 @@
     "notificationDeviceSubtitle": "View and manage devices that send you push notifications.",
     "notificationRuleDM": "Direct Message",
     "notificationRuleDMDescription": "Notifies the user about messages in direct message rooms.",
-    "enableEmailNotifications": "Enable email notifications",
     "learningAnalytics": "Learning analytics",
     "searchLanguagesHint": "Search languages",
     "switchLanguageChipLabel": "Switch to {language}",
@@ -4993,7 +4976,6 @@
         }
     },
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Click here to add an email address.",
     "clickToLogin": "Click here to sign back in.",
     "spanTypeDefinition": "Definition",
     "spanTypeVerbConjugation": "Verb Conjugation",
@@ -5084,6 +5066,7 @@
     "errorRateLimited": "We're loading a lot right now. Please wait a moment and try again.",
     "acceptAll": "Accept all",
     "removeAdminDescription": "Lowering this user's permission level will remove admin privileges.",
+    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
     "emojiToolbarInstruction": "This mode allows you to set emojis to words! Select a word to associate an emoji with it!",
     "analyticsVocabListBodyEmpty": "The vocabulary words you collect will go here. Start chatting and interacting to earn some!",
     "deletedVocabListBody": "These words are hidden from your vocabulary and don't earn XP. Restore one to bring it back.",
@@ -5244,6 +5227,7 @@
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
     "writingAssistanceSuggestion": "Suggestion",
+    "goalHint": "Hint",
     "viewError": "View error",
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
@@ -5317,6 +5301,15 @@
     "@courseImage": {},
     "contentCreatedBy": "Created by",
     "@contentCreatedBy": {},
+    "contentByCreator": "By {name}",
+    "@contentByCreator": {
+        "description": "Credit under an activity's title: the person who made it.",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "avatarPreview": "Avatar preview",
     "@avatarPreview": {},
     "emotePreview": "Emote preview: {name}",
@@ -5451,7 +5444,6 @@
     },
     "notYou": "Not you?",
     "userRole": "Role",
-    "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -5570,6 +5562,14 @@
     },
     "cancelDescriptionWithRenewalDate": "Your subscription will be active until it’s renewal date ({date}), then deactivate. You’ll retain analytics but be unable to use pro features.",
     "@cancelDescriptionWithRenewalDate": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "cancelDescriptionPlanNotStarted": "Your paid plan hasn’t started yet, so you won’t be charged. Your free trial continues until {date}.",
+    "@cancelDescriptionPlanNotStarted": {
         "placeholders": {
             "date": {
                 "type": "String"
@@ -5760,7 +5760,6 @@
     "mapNoSearchMatches": "No activities match your search.",
     "mapNoActivitiesArea": "No activities in this area.",
     "streamingSttDegradedLiveBanner": "Live transcription is running on a backup service. Quality may vary, please check the text.",
-    "streamingSttDegradedToBatchBanner": "Live transcription is unavailable right now. Your message was transcribed the standard way, without live editing. We're working to restore it.",
     "streamingSttLanguageUnsupportedBanner": "Live transcription isn't available for this language yet. We're working on it.",
     "pingedLabel": "Pinged",
     "pingedActivity": "Pinged activity",
@@ -5953,18 +5952,6 @@
     "@watchOnYoutube": {
         "description": "Button beside the note that an activity video won't play here. It opens the video in the YouTube app or the browser. YouTube is a brand name; keep it as is."
     },
-    "joinWithYourCode": "Join with your code",
-    "@joinWithYourCode": {
-        "description": "Title of the dialog a signed-out visitor sees on the welcome screen after opening a join link. The code may be for a course or for an activity, and the app can't tell which before sign-in, so don't name either."
-    },
-    "joinCodeJoinExplanation": "Log in or sign up, and we'll use your code to add you automatically.",
-    "@joinCodeJoinExplanation": {
-        "description": "Body of the dialog a signed-out visitor sees after opening a join link, telling them the saved code will join them once they sign in. The code may be for a course or for an activity, so don't name either."
-    },
-    "joinCodeLabel": "Code",
-    "@joinCodeLabel": {
-        "description": "Label shown before the join code itself (a short code like k7m2qa9) in the welcome dialog."
-    },
     "joinCodeSaved": "Code {code} saved",
     "@joinCodeSaved": {
         "description": "Heading of the card on the sign-up and login pages telling a signed-out visitor their join code was kept. The code may be for a course or for an activity, so don't name either.",
@@ -6150,26 +6137,16 @@
     "@newCourseChat": {
         "description": "Label of the button in the course page's Chats section header that creates a new group chat in the course. Shown to course admins."
     },
-    "canDoNumber": "{canDo} {index}",
-    "@canDoNumber": {
-        "description": "Pill at the top of the course page's Can-Do card naming which Can-Do it shows. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            },
-            "index": {}
-        }
-    },
     "xpToYourStar": "{xp} XP to your star",
     "@xpToYourStar": {
-        "description": "Beside the Can-Do card's ring: how much more XP completes the Can-Do and earns its star.",
+        "description": "Beside the ring on the Can-Do's detail page: how much more XP completes the Can-Do and earns its star.",
         "placeholders": {
             "xp": {}
         }
     },
     "missionStarEarned": "Star earned!",
     "@missionStarEarned": {
-        "description": "Beside the Can-Do card's ring once the Can-Do is complete."
+        "description": "Beside the ring on the Can-Do's detail page once the Can-Do is complete."
     },
     "xpFromConversation": "Conversation {xp}",
     "@xpFromConversation": {
@@ -6330,7 +6307,7 @@
     },
     "classLocation": "Class location",
     "@classLocation": {
-        "description": "Above the Can-Do circle the teacher's due dates say the class is on now."
+        "description": "Label after the statement of the Can-Do the class is on by the teacher's due dates, in the full course plan; also said in its star's accessible name on the course page."
     },
     "xpThresholdSuffix": "/ {threshold} XP",
     "@xpThresholdSuffix": {
@@ -6463,7 +6440,7 @@
     },
     "seatInviteTitle": "Join {course}",
     "@seatInviteTitle": {
-        "description": "Heading of the seat invitation card on the sign-up and login pages and of the confirmation, naming the course the student was invited to.",
+        "description": "Heading of the invitation card on the welcome, sign-up and login pages, naming the course a student was invited to, or the course made for a teacher who opened its link.",
         "placeholders": {
             "course": {
                 "type": "String"
@@ -6489,7 +6466,7 @@
     },
     "seatInviteOtherEmailTitle": "Not using {email}?",
     "@seatInviteOtherEmailTitle": {
-        "description": "Title of the confirmation when an invited student signs up with another address than the invited one. The placeholder is the invited address.",
+        "description": "Title of the confirmation when an invited student or teacher signs up with another address than the invited one, and the first line of the warning under the sign-up form's email field while another address is typed. The placeholder is the invited address.",
         "placeholders": {
             "email": {
                 "type": "String"
@@ -6498,7 +6475,7 @@
     },
     "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
     "@seatInviteOtherEmailApprovalMessage": {
-        "description": "Body of the confirmation when an invited student signs up with another address than the invited one."
+        "description": "Body of the confirmation when an invited student signs up with another address than the invited one, and the second line of the warning under the sign-up form's email field."
     },
     "seatInviteUseInvitedEmail": "Use {email}",
     "@seatInviteUseInvitedEmail": {
@@ -6513,18 +6490,31 @@
     "@seatInviteContinueAnyway": {
         "description": "Second button of that confirmation: signs up with the address the student typed."
     },
-    "courseInviteEmailHint": "Use {email} so your course finds you.",
-    "@courseInviteEmailHint": {
-        "description": "Line on the same invitation card when a teacher opened the link to a course made for them; seatInviteEmailHint is the line a student sees. The placeholder is the email address the teacher requested the course from.",
+    "courseInviteWelcomeHint": "Your course is waiting. Sign up or log in with {email}.",
+    "@courseInviteWelcomeHint": {
+        "description": "Line on the course card on the welcome screen, before Get started and Login, when a teacher opened the link to a course made for them. It suggests the address without requiring it: a teacher who already has an account with it logs in, and a new one signs up with it. The placeholder is the email address the course was requested from, which the course is linked to.",
         "placeholders": {
             "email": {
                 "type": "String"
             }
         }
     },
+    "courseInviteSetUpForHint": "Your course was set up for {email}.",
+    "@courseInviteSetUpForHint": {
+        "description": "Line on the course card on the sign-up and login pages, for a teacher who opened the link to a course made for them. The placeholder is the email address the course was requested from. Any account that signs up or logs in through the link claims the course, so this says which address the course was set up for and does not require it: that address is the one that claims the course at sign-in if the link is lost.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "invitedEmailFieldHint": "This is the address your course invitation was sent to.",
+    "@invitedEmailFieldHint": {
+        "description": "Helper line under the email field of the sign-up form, shown while the field holds the address a course invitation was sent to (a teacher's course or a student's seat), which the form filled in."
+    },
     "courseInviteOtherEmailMessage": "You'll still join the course.",
     "@courseInviteOtherEmailMessage": {
-        "description": "Body of the same confirmation when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
+        "description": "Body of the same confirmation, and second line of the same warning, when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
     },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {
@@ -6645,10 +6635,6 @@
     "@discussionJoinArriving": {
         "description": "Shown after tapping Join on a discussion when the learner was placed in its chat but the chat has not reached their device yet; it opens by itself once it does."
     },
-    "roleplayLabel": "Roleplay",
-    "@roleplayLabel": {
-        "description": "Mode tag on an activity card for a roleplay: learners take roles and work toward goals in a structured conversation."
-    },
     "changeBaseLanguageTitle": "Change base language?",
     "@changeBaseLanguageTitle": {
         "description": "Title of the confirmation shown before a new base language switches the language of the app's menus and buttons."
@@ -6759,24 +6745,6 @@
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {
         "description": "Shown when the server cannot confirm a Protected course allows an action."
-    },
-    "protectedAskedToManage": "Your teacher asked to manage your account in {course}",
-    "protectedDeclineLeaves": "If you decline, you'll leave {course}.",
-    "@protectedDeclineLeaves": {
-        "description": "Under the ask to manage a student's account: declining removes the student from the course.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
-    },
-    "@protectedAskedToManage": {
-        "description": "Asks a student whether a Protected course may manage their account; Accept and Decline follow.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
     },
     "managedByCourse": "Managed by {course}",
     "@managedByCourse": {
@@ -6895,29 +6863,21 @@
     "@botCallHideCaptions": {
         "description": "Button in a call with Pangea Bot, while captions are on; hides the text of the bot's words."
     },
-    "botCallRepeat": "Say that again",
+    "botCallRepeat": "Repeat",
     "@botCallRepeat": {
-        "description": "Button in a call with Pangea Bot: the bot says its last line again, slowly and clearly, with the same words."
+        "description": "Name and tooltip of the round button in a call with Pangea Bot: the bot repeats its last line, slowly and clearly, with the same words."
     },
     "botCallRepeatTooltip": "Pangea Bot says its last line again, more slowly",
     "@botCallRepeatTooltip": {
-        "description": "Tooltip of the button in a call with Pangea Bot that makes the bot repeat its last line slowly."
+        "description": "Said by a screen reader after the name of the Repeat button in a call with Pangea Bot."
     },
     "botCallHint": "Hint",
     "@botCallHint": {
-        "description": "Button in a call with Pangea Bot: shows one short sentence the learner could say next."
+        "description": "Name and tooltip of the round button in a call with Pangea Bot: shows one short sentence the learner could say next."
     },
     "botCallHintTooltip": "Show a sentence you could say next",
     "@botCallHintTooltip": {
-        "description": "Tooltip of the hint button in a call with Pangea Bot."
-    },
-    "botCallHintHeading": "You could say",
-    "@botCallHintHeading": {
-        "description": "Heading above the hint sentence shown in a call with Pangea Bot; the sentence is in the language the learner practises."
-    },
-    "activityCallCoursemates": "Coursemates",
-    "@activityCallCoursemates": {
-        "description": "Section heading in \"Call a friend\" for members of the activity's course you have no direct chat with yet."
+        "description": "Said by a screen reader after the name of the Hint button in a call with Pangea Bot."
     },
     "callTimeLeft": "{time} left",
     "@callTimeLeft": {
@@ -6955,6 +6915,18 @@
     "activityCallNotReachable": "They cannot be called yet. Try again once they open the app.",
     "@activityCallNotReachable": {
         "description": "Shown when the other learner has not joined the direct chat a call needs."
+    },
+    "activityCallSendChatRequest": "Send chat request",
+    "@activityCallSendChatRequest": {
+        "description": "Button in an activity played by call when the two learners have no direct chat both have joined; sends the other learner a chat request, after which they can call."
+    },
+    "activityCallAcceptChatRequest": "Accept chat request",
+    "@activityCallAcceptChatRequest": {
+        "description": "Button in an activity played by call when the other learner already sent this learner a chat request; accepts it, after which they can call."
+    },
+    "activityCallChatRequestSent": "Chat request sent",
+    "@activityCallChatRequestSent": {
+        "description": "Disabled button in an activity played by call while the other learner has not yet accepted the chat request; the call button appears once they do."
     },
     "activityCallNoFriends": "No contacts to call yet. Start a conversation with someone first.",
     "@activityCallNoFriends": {
@@ -7078,5 +7050,582 @@
     "vocabPractice": "Vocab practice",
     "@vocabPractice": {
         "description": "Title of a vocabulary practice session, on its start page and while practicing."
+    },
+    "voiceMessageHoldOrTap": "Hold or tap to record a voice message",
+    "@voiceMessageHoldOrTap": {
+        "description": "Label and tooltip of the microphone button in a chat. Holding it records until the learner lets go; tapping it records hands-free."
+    },
+    "recordingHoldHint": "Let go to send, slide left to cancel",
+    "@recordingHoldHint": {
+        "description": "Shown under the recording controls while the learner holds the microphone button. The slide is to the left in every language."
+    },
+    "recordingSending": "Sending your voice message…",
+    "@recordingSending": {
+        "description": "Shown and read out between sending a voice message and its appearing in the chat."
+    },
+    "recordingSent": "Voice message sent",
+    "@recordingSent": {
+        "description": "Read out by a screen reader once a voice message is sent."
+    },
+    "recordingCanceled": "Recording canceled",
+    "@recordingCanceled": {
+        "description": "Read out by a screen reader when the learner cancels a recording."
+    },
+    "recordingCheckWords": "Recording stopped. Check your words, then send.",
+    "@recordingCheckWords": {
+        "description": "Read out by a screen reader when a recording ends and its transcript can be edited."
+    },
+    "recordingLetGoTooSoon": "Nothing was recorded. Keep holding while you talk, or tap once to record hands-free.",
+    "@recordingLetGoTooSoon": {
+        "description": "Shown when the learner lets go of the microphone button before any sound was recorded."
+    },
+    "recordingNoSound": "No sound was recorded, so nothing was sent. Check your microphone and try again.",
+    "@recordingNoSound": {
+        "description": "Shown when a recording held only silence."
+    },
+    "recordingSendFailed": "Your voice message wasn't sent. You can try again.",
+    "@recordingSendFailed": {
+        "description": "Shown when sending a voice message fails. The recording is still there to send."
+    },
+    "recordingLiveWordsStopped": "Live transcription stopped, but you are still recording. Your message will be transcribed when you send it.",
+    "@recordingLiveWordsStopped": {
+        "description": "Shown while the learner is recording, when their words stop appearing as they talk."
+    },
+    "recordingLimitReached": "Recording stopped at the 5-minute limit. You can still send what you said.",
+    "@recordingLimitReached": {
+        "description": "Shown when a voice message reaches the longest it can be."
+    },
+    "recordingInterrupted": "A call or another app stopped the recording. You can still send what you said.",
+    "@recordingInterrupted": {
+        "description": "Shown when a phone call or another app takes the microphone during a recording."
+    },
+    "recordingMicrophoneStopped": "The microphone stopped working. You can still send what you said.",
+    "@recordingMicrophoneStopped": {
+        "description": "Shown when the microphone fails during a recording."
+    },
+    "recordingMicrophoneOffTitle": "The microphone is off",
+    "@recordingMicrophoneOffTitle": {
+        "description": "Title of the message shown when the learner has not allowed the app to use the microphone."
+    },
+    "recordingMicrophoneOffApp": "To record a voice message, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
+    "@recordingMicrophoneOffApp": {
+        "description": "Shown in the phone app, above a button that opens the settings."
+    },
+    "recordingMicrophoneOffWeb": "To record a voice message, allow the microphone for this site in your browser's settings. Then try again.",
+    "@recordingMicrophoneOffWeb": {
+        "description": "Shown in a web browser."
+    },
+    "recordingMicrophoneUnavailable": "The microphone didn't start. Check that it is connected and that no other app is using it, then try again.",
+    "@recordingMicrophoneUnavailable": {
+        "description": "Shown when the microphone can't be opened for a reason other than permission."
+    },
+    "recordingPaused": "Recording paused",
+    "@recordingPaused": {
+        "description": "Read out by a screen reader when the learner pauses a recording."
+    },
+    "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
+    "@callMicrophoneAskMessage": {
+        "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
+    },
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "@modeTipVoiceMessage": {
+        "description": "Small closable tip above the message box in an activity, shown to a learner who has only typed so far"
+    },
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "@modeTipWordEmoji": {
+        "description": "Small closable tip above the message box in an activity, pointing a subscriber to the emoji choice on a word's card"
+    },
+    "voiceAuto": "Auto",
+    "@voiceAuto": {
+        "description": "Voice picker: let the app choose the voice"
+    },
+    "voiceAutoDescription": "The best voice we can find for you",
+    "@voiceAutoDescription": {
+        "description": "Voice picker: what Auto does"
+    },
+    "deviceVoicesHeader": "On this device",
+    "@deviceVoicesHeader": {
+        "description": "Voice picker: heading over the device's own voices"
+    },
+    "deviceVoicesNote": "For words and read-aloud. The Listen button keeps a Pangea voice.",
+    "@deviceVoicesNote": {
+        "description": "Voice picker: where a device voice is used"
+    },
+    "serverVoicesHeader": "Pangea voices",
+    "@serverVoicesHeader": {
+        "description": "Voice picker: heading over the server voices, Pro only"
+    },
+    "voiceSample": "Hello! This is how I sound.",
+    "@voiceSample": {
+        "description": "Spoken as a voice sample, in the learner's target language"
+    },
+    "playVoiceSample": "Play a sample",
+    "@playVoiceSample": {
+        "description": "Voice picker: button that plays a voice sample"
+    },
+    "noDeviceVoices": "This device has no {language} voices.",
+    "@noDeviceVoices": {
+        "description": "Voice picker: the device has no voice for the target language",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
+    },
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "@aboutMeSuggestion": {
+        "description": "Example text in the empty bio field, suggesting topics that give a conversation partner something to talk about."
+    },
+    "addYourPhoto": "Add your photo",
+    "@addYourPhoto": {
+        "description": "Button on the sign-up profile page that opens the device's photos to pick a profile picture."
+    },
+    "orPickAnAvatar": "or pick an avatar",
+    "@orPickAnAvatar": {
+        "description": "Shown above the row of preset avatars, as the alternative to adding your own photo."
+    },
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "@safeProfilePhotoTip": {
+        "description": "Safety guidance under the profile picture choices on the sign-up profile page."
+    },
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "@completeProfileNudge": {
+        "description": "Reminder on the learner's own profile page while they have no photo of their own or no bio."
+    },
+    "deviceOutOfStorageTitle": "Your device is out of storage",
+    "@deviceOutOfStorageTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the device has no free space left to save the app's data."
+    },
+    "deviceOutOfStorageBody": "Pangea Chat needs some free space to open your chats. Delete photos, videos or apps you don't need, then tap {button}.",
+    "@deviceOutOfStorageBody": {
+        "description": "Shown under deviceOutOfStorageTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceStorageFailedTitle": "Pangea Chat can't open your chats",
+    "@deviceStorageFailedTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the app cannot open or save the data it keeps on the device, for a reason other than a full device."
+    },
+    "deviceStorageFailedBody": "Something on this device stopped Pangea Chat from opening the data it saved. Tap {button}. If that doesn't work, restart your device and open Pangea Chat again.",
+    "@deviceStorageFailedBody": {
+        "description": "Shown under deviceStorageFailedTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
+                "type": "String"
+            }
+        }
+    },
+    "sessionXpBoardOpen": "Everyone's XP this session",
+    "@sessionXpBoardOpen": {
+        "description": "Spoken name of the button beside a running activity session's XP, in its goal header, that opens the list of every learner's XP in that session."
+    },
+    "sessionXpBoardTitle": "XP this session",
+    "@sessionXpBoardTitle": {
+        "description": "Heading of the list of every learner's XP earned so far in one running activity session, highest first."
+    },
+    "sessionXpNotShown": "No XP shown",
+    "@sessionXpNotShown": {
+        "description": "Spoken in place of a dash on the session XP list for a learner whose app does not share their XP (an older app version)."
+    },
+    "sessionXpBoardLoadFailed": "Couldn't load everyone's XP. Each learner's appears once they earn more.",
+    "@sessionXpBoardLoadFailed": {
+        "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
+    },
+    "goalProgress": "Goal progress",
+    "@goalProgress": {
+        "description": "A row in the Level page's list of what earned the learner XP: a message of theirs got them part of the way to one of their goals in an activity, and paid part of the goal's XP. The XP it earned stands at the end of the row."
+    },
+    "goalMet": "Goal met",
+    "@goalMet": {
+        "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
+    },
+    "goalStatusInProgress": "Goal in progress",
+    "@goalStatusInProgress": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has got part of the way to this goal."
+    },
+    "goalStatusNotStarted": "Goal not started",
+    "@goalStatusNotStarted": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has made no progress on this goal yet."
+    },
+    "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
+    "@courseCanDoListUnavailable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "courseCanDoListUnreadable": "This course's {canDo} list can't be read.",
+    "@courseCanDoListUnreadable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "courseCanDoListMissing": "This course has no {canDo} list.",
+    "@courseCanDoListMissing": {
+        "description": "Shown to a course admin once the app is sure the course has no Can-Do list. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "confirmCourseQuestPrompt": "Set it up from this course's plan, “{planName}”?",
+    "@confirmCourseQuestPrompt": {
+        "description": "Asks a course admin to confirm the course plan its missing Can-Do list is built from. planName is the course plan's title.",
+        "placeholders": {
+            "planName": {
+                "type": "String"
+            }
+        }
+    },
+    "confirmCourseQuest": "Use this course plan",
+    "@confirmCourseQuest": {
+        "description": "Button: builds the Can-Do list of a course that has none from its course plan.",
+        "placeholders": {}
+    },
+    "botCallMicrophoneOffApp": "To call Pangea Bot, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
+    "@botCallMicrophoneOffApp": {
+        "description": "Shown in the phone app when the learner calls Pangea Bot with the microphone not allowed, above a button that opens the settings."
+    },
+    "botCallMicrophoneOffWeb": "To call Pangea Bot, allow the microphone for this site in your browser's settings. Then try again.",
+    "@botCallMicrophoneOffWeb": {
+        "description": "Shown in a web browser when the learner calls Pangea Bot with the microphone not allowed."
+    },
+    "courseLanguageLocked": "Students have joined this course, so its plan can only change to another one in the same language.",
+    "@courseLanguageLocked": {},
+    "courseLanguageLockedTo": "Students have joined this course, so only {language} plans are shown.",
+    "@courseLanguageLockedTo": {
+        "description": "Shown above the list of course plans when a teacher changes the plan of a course that has students. language is the name of the course's language.",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
+    },
+    "proGiftTitle": "You have Pro!",
+    "@proGiftTitle": {
+        "description": "Title of the one-time notice, shown with confetti, telling a person their account was given Pro, the paid tier of Pangea Chat, without paying."
+    },
+    "proGiftFromTeacher": "A gift from your teacher",
+    "@proGiftFromTeacher": {
+        "description": "In the notice that an account was given Pro: says who gave it, when a teacher's class paid for the student's seat."
+    },
+    "proGiftFromPangeaChat": "A gift from Pangea Chat",
+    "@proGiftFromPangeaChat": {
+        "description": "In the notice that an account was given Pro: says who gave it, when Pangea Chat, the company, granted it."
+    },
+    "proGiftUntil": "Yours until {date}",
+    "@proGiftUntil": {
+        "description": "In the notice that an account was given Pro: the day the gift ends.",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "proGiftNoEnd": "Yours to keep, with no end date",
+    "@proGiftNoEnd": {
+        "description": "In the notice that an account was given Pro: said in place of an end date when the gift never ends."
+    },
+    "showAllLevels": "Show all levels",
+    "noCoursesAtLevel": "No courses at {level} yet.",
+    "@noCoursesAtLevel": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "emailSentTo": "Sent to {address}",
+    "@emailSentTo": {
+        "description": "Under the Email heading in notification settings. {address} is the account's email address.",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "emailGroupPeople": "When people reach you",
+    "@emailGroupPeople": {
+        "description": "Heading over the email switches for mail caused by another person, such as a missed message."
+    },
+    "emailGroupPangea": "Reminders and news from Pangea",
+    "@emailGroupPangea": {
+        "description": "Heading over the email switches for mail Pangea sends by itself."
+    },
+    "emailGroupTeachers": "For teachers",
+    "@emailGroupTeachers": {
+        "description": "Heading over the email switches that only a course's teacher gets."
+    },
+    "emailPauseAllTitle": "Pause all reminders and news",
+    "@emailPauseAllTitle": {
+        "description": "Switch that stops every reminder and news email at once."
+    },
+    "emailPauseAllDesc": "You still get email when someone writes to you or invites you to a course.",
+    "@emailPauseAllDesc": {
+        "description": "Under the pause switch in email settings."
+    },
+    "emailNotSentWhilePaused": "Not sent while paused.",
+    "@emailNotSentWhilePaused": {
+        "description": "Shown under an email switch that the pause switch has turned off."
+    },
+    "emailMissedMessagesTitle": "Missed messages",
+    "@emailMissedMessagesTitle": {
+        "description": "Email switch: mail about chat messages the person has not read."
+    },
+    "emailMissedMessagesDesc": "When someone writes to you and you haven't opened the app.",
+    "emailCourseInvitesTitle": "Course invitations",
+    "@emailCourseInvitesTitle": {
+        "description": "Email switch: mail inviting the person to a course."
+    },
+    "emailCourseInvitesDesc": "When a teacher invites you to a course.",
+    "emailActivityRemindersTitle": "Activity reminders",
+    "@emailActivityRemindersTitle": {
+        "description": "Email switch: reminders about conversation activities."
+    },
+    "emailActivityRemindersDesc": "A nudge to come back to an activity you started or a session that is open.",
+    "emailSuggestionsTitle": "Suggestions",
+    "@emailSuggestionsTitle": {
+        "description": "Email switch: suggestions of what to practice."
+    },
+    "emailSuggestionsDesc": "Ideas for what to practice next.",
+    "emailClassMessagesTitle": "Messages from your class",
+    "@emailClassMessagesTitle": {
+        "description": "Email switch: notes a teacher sends a student through Pangea."
+    },
+    "emailClassMessagesDesc": "Notes your teacher sends you through Pangea, such as a weekly report.",
+    "emailGettingStartedTitle": "Getting started",
+    "@emailGettingStartedTitle": {
+        "description": "Email switch: tips sent to a new account."
+    },
+    "emailGettingStartedDesc": "Tips while you set up your account.",
+    "emailProOffersTitle": "Pangea Pro offers",
+    "@emailProOffersTitle": {
+        "description": "Email switch: offers for the paid plan, Pangea Pro."
+    },
+    "emailProOffersDesc": "Trials and offers for Pangea Pro.",
+    "emailNewsTitle": "News from Pangea",
+    "@emailNewsTitle": {
+        "description": "Email switch: product news."
+    },
+    "emailNewsDesc": "New features and announcements.",
+    "emailCourseSetupTitle": "Course setup help",
+    "@emailCourseSetupTitle": {
+        "description": "Email switch, teachers only: reminders to finish setting up a course."
+    },
+    "emailCourseSetupDesc": "Help with creating a course and setting it up.",
+    "emailWeeklyClassReportTitle": "Weekly class report",
+    "@emailWeeklyClassReportTitle": {
+        "description": "Email switch, teachers only: a weekly summary of the class."
+    },
+    "emailWeeklyClassReportDesc": "A summary of your class's week.",
+    "emailAccountAlwaysSent": "Email about your account, such as a password reset, is always sent.",
+    "@emailAccountAlwaysSent": {
+        "description": "Note under the email switches."
+    },
+    "emailNoAddressTitle": "No email address on this account",
+    "@emailNoAddressTitle": {
+        "description": "Shown in email settings when the account has no email address."
+    },
+    "emailNoAddressBody": "Add an email address to get email from Pangea, such as a note when someone writes to you.",
+    "emailAddAddress": "Add email address",
+    "@emailAddAddress": {
+        "description": "Button that opens the page for adding an email address."
+    },
+    "emailUndeliverableTitle": "Some email is on hold",
+    "@emailUndeliverableTitle": {
+        "description": "Warning in email settings when mail to the account's address fails."
+    },
+    "emailUndeliverableBody": "We have stopped sending most email to your address, so you may not get everything switched on below. If the address is wrong, change it.",
+    "emailChangeAddress": "Change email address",
+    "@emailChangeAddress": {
+        "description": "Button that opens the page for changing the email address."
+    },
+    "emailLoadErrorTitle": "We couldn't load your email settings",
+    "@emailLoadErrorTitle": {
+        "description": "Shown in place of the email switches when they could not be loaded."
+    },
+    "emailLoadErrorBody": "Check your connection and try again.",
+    "translatingLabel": "Translating…",
+    "@translatingLabel": {
+        "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
+    },
+    "turnPhoneUpright": "Turn your phone upright to use Pangea Chat",
+    "@turnPhoneUpright": {
+        "description": "Covers the whole app while a phone is held sideways (landscape). It goes away when the phone is upright (portrait) again."
+    },
+    "protectedNowManages": "{course} now manages your account",
+    "@protectedNowManages": {
+        "description": "Title of the notice telling a student that a course they were already in was made Protected, so it now manages their account. It offers no choice.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedNowManagesWho": "{teacher} made it a Protected course. Its teachers decide what you can do outside the course, and only they can graduate you.",
+    "@protectedNowManagesWho": {
+        "description": "Under 'protectedNowManages': who made the course Protected, and what that means. A Protected course is a kind of course; to graduate a student is to end the course's management of their account. Written for students, often children: plain and calm.",
+        "placeholders": {
+            "teacher": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedAlsoManagedBy": "Your account is also managed by {courses}. Where their settings differ, the stricter one applies.",
+    "@protectedAlsoManagedBy": {
+        "description": "Added to the notice when other Protected courses already manage the student's account. courses is one course name or several, comma separated.",
+        "placeholders": {
+            "courses": {
+                "type": "String"
+            }
+        }
+    },
+    "reviewRequest": "Review",
+    "@reviewRequest": {
+        "description": "Button at the end of a row on the course page that shows a course admin has asked to see the learner's analytics. Pressing it opens a dialog where the learner looks over the request and allows or denies it. A verb: to look over and decide, not to study again or to write a rating."
+    },
+    "welcomeSlideOfCount": "Slide {index} of {count}",
+    "@welcomeSlideOfCount": {
+        "description": "Screen-reader name of one of the dots under the welcome page's slides. Each dot is a button that shows its slide.",
+        "placeholders": {
+            "index": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "welcomePauseSlides": "Pause slides",
+    "@welcomePauseSlides": {
+        "description": "Name of the button that stops the welcome page's slides from changing by themselves."
+    },
+    "welcomePlaySlides": "Play slides",
+    "@welcomePlaySlides": {
+        "description": "Name of the button that makes the welcome page's slides change by themselves again."
+    },
+    "courseCanDoListNewerFormat": "This course's {canDo} list was saved with a newer version of the app. Update the app to see it.",
+    "@courseCanDoListNewerFormat": {
+        "description": "Shown on a course page when the course's Can-Do list was saved in a format this version of the app cannot read. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "sessionClosedToNewPlayers": "Too late! This session can't take new players.",
+    "@sessionClosedToNewPlayers": {
+        "description": "Shown on an activity's page in place of Join when the learner opened a session (from a ping, a notification or a link) that nobody new can join, even though it may still show empty seats."
+    },
+    "courseNumberLabel": "Waiting for you: {count}",
+    "@courseNumberLabel": {
+        "description": "Screen reader label for the numbered badge on a course's picture. count is how many things in that course wait for the learner's answer: pings to join a session, an invitation, and requests.",
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "xpToNextStar": "{xp} / {threshold} XP to next star",
+    "@xpToNextStar": {
+        "description": "Under a Can-Do in the Can-Dos list: the XP earned toward its next star, out of the XP a star takes.",
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            },
+            "threshold": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "canDoCompletedActivities": "Completed activities ({num})",
+    "@canDoCompletedActivities": {
+        "description": "Section title on a Can-Do's page, above the activities for this Can-Do that the learner has completed. num is how many.",
+        "type": "String",
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "canDoIncludedIn": "Included in",
+    "@canDoIncludedIn": {
+        "description": "Section title on a Can-Do's page, above the learner's courses that include this Can-Do."
+    },
+    "missionConversation": "Conversation",
+    "@missionConversation": {
+        "type": "String",
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned in conversation activities, as opposed to practice. A noun."
+    },
+    "courseItinerary": "Itinerary",
+    "@courseItinerary": {
+        "description": "Heading of the course page's section that shows the course's Can-Dos in order with the dates the class is on each."
+    },
+    "changeCoursePlan": "Change course plan",
+    "@changeCoursePlan": {
+        "description": "Page title and button for a course admin picking a different plan for a course that already has one. Also the confirm button of the dialog that asks before changing."
+    },
+    "changeCoursePlanConfirmTitle": "Change course plan?",
+    "@changeCoursePlanConfirmTitle": {
+        "description": "Title of the dialog that asks a course admin to confirm changing the plan of a course students have joined."
+    },
+    "changeCoursePlanConfirmMessage": "Students have joined this course and may already have progress in it. Changing the plan replaces the {canDos} they are working through.",
+    "@changeCoursePlanConfirmMessage": {
+        "description": "Body of the dialog that asks a course admin to confirm changing the plan of a course students have joined. canDos is the product term Can-Dos, inserted in English in every language; keep it as one plural noun in the sentence.",
+        "placeholders": {
+            "canDos": {
+                "type": "String"
+            }
+        }
+    },
+    "editCurriculumInDashboard": "Are you an educator? You can edit your course curriculum in {dashboard}.",
+    "@editCurriculumInDashboard": {
+        "description": "Line on the edit-course page pointing a teacher to the educator dashboard. dashboard is the dashboard's product name, shown as a link; keep the placeholder as is.",
+        "placeholders": {
+            "dashboard": {
+                "type": "String"
+            }
+        }
+    },
+    "xpKindGoals": "Communicative goals",
+    "@xpKindGoals": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by meeting an activity's goals in conversation."
+    },
+    "xpKindTextMessaging": "Text messaging",
+    "@xpKindTextMessaging": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from typed messages."
+    },
+    "xpKindVoiceMessages": "Voice messages",
+    "@xpKindVoiceMessages": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from recorded voice messages."
+    },
+    "xpKindCalls": "Voice/video calls",
+    "@xpKindCalls": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by speaking in voice or video calls."
+    },
+    "xpKindPracticeExercises": "Practice exercises",
+    "@xpKindPracticeExercises": {
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned from practice exercises, as opposed to conversation."
+    },
+    "openCanDoPage": "Open {canDo} page",
+    "@openCanDoPage": {
+        "description": "Button in a Can-Do's XP breakdown dialog that opens that Can-Do's own page. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

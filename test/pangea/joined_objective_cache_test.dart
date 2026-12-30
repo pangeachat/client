@@ -5,17 +5,20 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'courses/course_missions_fixtures.dart';
 import 'get_test_client.dart';
+import 'quests/can_do_totals_fixture.dart';
 
 CourseLoOutline _outline(
   List<String> los, {
@@ -123,8 +126,8 @@ void main() {
   });
 
   /// The cache reads each joined course as that course shows it: its own
-  /// Can-Do list (content-studio) when a course admin sent one, else today's
-  /// pins. Two rooms of one quest share one cached outline, so the Can-Do list
+  /// Can-Do list (content-studio), and nothing for a course with none it can
+  /// read. Two rooms of one quest share one cached outline, so the Can-Do list
   /// must apply per course and never leak into the shared cache.
   group('JoinedObjectiveCache.rebuildFromJoinedCourses (Can-Do list)', () {
     const questId = 'quest-1';
@@ -210,54 +213,86 @@ void main() {
     CourseLoOutline outlineOf(JoinedObjectiveCache cache, String roomId) =>
         cache.outlines.firstWhere((o) => o.courseId == roomId);
 
-    test('a course with a copy reads it; its sibling without one reads the '
-        'shared quest with its pins', () async {
-      final withCopy = course('!copy:x');
-      putCopy(withCopy, {
-        'lo-3': ['c1'],
-        'lo-1': ['a2'],
-      });
-      final withPins = course('!pins:x');
-      putState(
-        withPins,
-        PangeaEventTypes.teacherMode,
-        const TeacherModeModel(
-          enabled: false,
-          pinnedActivitiesByObjective: {
-            'lo-1': ['a1'],
+    test(
+      'a course with a copy reads it; its sibling without one is '
+      'reported and places nothing, never the shared quest (#9828)',
+      () async {
+        final withCopy = course('!copy:x');
+        putCopy(withCopy, {
+          'lo-3': ['c1'],
+          'lo-1': ['a2'],
+        });
+        course('!nolist:x');
+        final failed = <String>[];
+
+        final cache = JoinedObjectiveCache();
+        await cache.rebuildFromJoinedCourses(
+          client,
+          onError: (roomId, questId, e, s) {
+            expect(e, isA<CourseListUnreadableException>());
+            failed.add(roomId);
           },
-        ).toJson(),
+        );
+
+        final copied = outlineOf(cache, '!copy:x');
+        expect(copied.orderedLoIds, ['lo-3', 'lo-1']);
+        expect(copied.activityIdsByLo, {
+          'lo-3': {'c1'},
+          'lo-1': {'a2'},
+        });
+
+        expect(failed, ['!nolist:x']);
+        expect(cache.outlines.map((o) => o.courseId), ['!copy:x']);
+      },
+    );
+
+    test('a course\'s due dates decide its next Can-Do; its sibling without '
+        'dates goes in course order', () async {
+      String inDays(int days) =>
+          DateTime.now().add(Duration(days: days)).toUtc().toIso8601String();
+      putCopy(
+        course('!dated:x'),
+        {
+          'lo-1': ['a1'],
+          'lo-2': ['b1'],
+          'lo-3': ['c1'],
+        },
+        dueAt: {'lo-1': inDays(-2), 'lo-2': inDays(5), 'lo-3': inDays(12)},
       );
+      putCopy(course('!undated:x'), {
+        'lo-1': ['a1'],
+        'lo-2': ['b1'],
+        'lo-3': ['c1'],
+      });
 
       final cache = JoinedObjectiveCache();
       await cache.rebuildFromJoinedCourses(client);
+      final progression = resolveFor(outlines: cache.outlines);
 
-      final copied = outlineOf(cache, '!copy:x');
-      expect(copied.orderedLoIds, ['lo-3', 'lo-1']);
-      expect(copied.activityIdsByLo, {
-        'lo-3': {'c1'},
-        'lo-1': {'a2'},
-      });
-
-      final pinned = outlineOf(cache, '!pins:x');
-      expect(pinned.orderedLoIds, ['lo-1', 'lo-2', 'lo-3']);
-      expect(pinned.activityIdsByLo['lo-1'], {'a1'});
+      expect(progression.forCourse('!dated:x')!.anchorMissionId, 'lo-2');
+      expect(progression.forCourse('!undated:x')!.anchorMissionId, 'lo-1');
     });
 
-    test('a copy sent by a non-admin is ignored', () async {
-      final room = course('!forged:x');
-      putCopy(room, {
-        'lo-2': ['b1'],
-      }, sender: kStudent);
+    test('a damaged list: nothing is placed, never the shared quest '
+        '(#9828)', () async {
+      putDamagedCopy(course('!damaged:x'));
 
       final cache = JoinedObjectiveCache();
-      await cache.rebuildFromJoinedCourses(client);
+      Object? failure;
+      await cache.rebuildFromJoinedCourses(
+        client,
+        onError: (roomId, questId, e, s) => failure = e,
+      );
 
-      expect(outlineOf(cache, '!forged:x').orderedLoIds, [
-        'lo-1',
-        'lo-2',
-        'lo-3',
-      ]);
+      expect(cache.outlines, isEmpty);
+      expect(
+        failure,
+        isA<CourseListUnreadableException>().having(
+          (e) => e.problem,
+          'problem',
+          CourseListProblem.damaged,
+        ),
+      );
     });
   });
 }

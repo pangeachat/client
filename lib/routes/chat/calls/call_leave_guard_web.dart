@@ -10,6 +10,9 @@ extension type _Event._(JSObject _) implements JSObject {
 bool _guarding = false;
 bool _listening = false;
 
+/// Whether [setCallLeaveGuard] is on.
+bool get callLeaveGuarded => _guarding;
+
 /// While [on], closing or reloading the tab asks first. Browsers show their
 /// own wording for this.
 void setCallLeaveGuard(bool on) {

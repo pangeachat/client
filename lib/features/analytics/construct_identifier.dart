@@ -14,6 +14,7 @@ import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/navigation/token_fields.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_request.dart';
@@ -54,7 +55,7 @@ class ConstructIdentifier {
 
     if (type == null) {
       Sentry.addBreadcrumb(Breadcrumb(message: "type is: ${json['type']}"));
-      Sentry.addBreadcrumb(Breadcrumb(data: json));
+      Sentry.addBreadcrumb(Breadcrumb(data: ReportData.scrub(json)));
       throw Exception("Matching construct type not found");
     }
 

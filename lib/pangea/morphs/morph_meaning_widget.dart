@@ -13,7 +13,6 @@ class MorphMeaningWidget extends StatefulWidget {
   final String feature;
   final String tag;
   final TextStyle? style;
-  final bool blankErrorFeedback;
 
   /// Bumped by an ancestor when the cached meaning for this (feature, tag) is
   /// regenerated in place — e.g. after grammar-meaning feedback is applied
@@ -27,7 +26,6 @@ class MorphMeaningWidget extends StatefulWidget {
     required this.feature,
     required this.tag,
     this.style,
-    this.blankErrorFeedback = false,
     this.reloadNotifier,
   });
 

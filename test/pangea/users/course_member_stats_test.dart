@@ -14,18 +14,7 @@ import 'package:fluffychat/widgets/goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/course_member_stats.dart';
 import '../../utils/test_client.dart';
-
-/// What a course page shows about another member (#8438): their banked goal checkmarks
-/// and level in THE COURSE'S language, which is not necessarily the language
-/// that member is studying now.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import '../fake_matrix.dart';
 
 class _StubUserController extends UserController {
   _StubUserController(this.profiles);
@@ -37,6 +26,9 @@ class _StubUserController extends UserController {
       profiles[userId];
 }
 
+/// What a course page shows about another member (#8438): their banked goal checkmarks
+/// and level in THE COURSE'S language, which is not necessarily the language
+/// that member is studying now.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -61,7 +53,7 @@ void main() {
     client = await prepareTestClient();
     SharedPreferences.setMockInitialValues({});
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     MatrixState.pangeaController.userController = _StubUserController({
       starredId: profile({

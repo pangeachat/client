@@ -1,33 +1,21 @@
 ---
 applyTo: "lib/routes/chat/chat_details/space_details_content.dart,lib/routes/chat/chat_details/course_overview/**,lib/routes/courses/course_objectives/**"
-description: "What a learner sees on a course's page: the Can-Do circles, the Can-Do card and its activity row, the full course plan, the Chats section, the section header, the course's credit and its image."
+description: "What a learner sees on a course's page: which Can-Do is on show, its activity row, the full course plan, the Chats section, the section header, the course's credit and its image."
 ---
 
 # Course Page
 
-The course page is a course's main view. It opens on the **Can-Do circles** and the **Can-Do card**, then the sections **Chats**, [Participants](course-participants.instructions.md) and **More**. What its progress counts is [Can-Do progress](quests.instructions.md). This doc runs past 800 words because it covers the whole page, including the Can-Do circles and card that the Can-Do progress doc used to hold.
+The course page is a course's main view. The page itself is the source of truth for how it looks; this doc holds its rules and their reasons. What its progress counts is [Can-Do progress](quests.instructions.md), and its people section is [Participants](course-participants.instructions.md).
 
-## The Can-Do circles
+<a id="the-can-do-circles"></a>
 
-- One numbered circle per Can-Do that has activities, in course order. A gold ring shows its XP, a complete Can-Do shows its gold star, and the [next Can-Do](quests.instructions.md#the-next-can-do) is tinted. Its tooltip is its statement and its accessible name carries its state and XP, so colour is never the only carrier.
-- A tap shows that Can-Do. A pointer marks the **Can-Do on show**: the one the learner picked, else the next Can-Do. The [course's map](world-map.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
-- **Class location:** a quiet grey bubble marks the circle the teacher's due dates put the class on: the first Can-Do still due, else the last dated one. Today a due date blocks, hides and locks nothing; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression)).
-- **A bell** marks a circle not on show when a coursemate has pinged one of its sessions and it is still open, because the map shows only the Can-Do on show.
-- While progress loads the circles shimmer, so nothing reads as zero. A course preview shows empty rings.
-- No activity count sits beside the progress: it read as a second requirement.
+## The Can-Do on show
 
-## The Can-Do card
-
-Top to bottom, for the Can-Do on show:
-
-1. The Can-Do's number, the teacher's due date, and **Practice** with the Can-Do's word count, which opens [practice on its words](practice-exercises.instructions.md#objective-practice). The course's note sits below.
-2. Its star and statement, linking to the Can-Do's detail page.
-3. The Conversation and Practice legend and a bar of XP toward the star.
-4. **Play**, the page's one solid button, pulsing while the Can-Do is unfinished. It opens the activity row's first card. Its label says whether it continues a session the learner is in, starts the next activity or replays a finished one.
-5. The activity row.
-
-- A course in another language shows [the switch](quests.instructions.md#progress-in-another-language) in place of progress.
-- When every Can-Do is complete and no circle is picked, a course complete card replaces it, with the count of Can-Dos done and Practice.
+- The page shows one Can-Do at a time: the one the learner picked, else the [next Can-Do](quests.instructions.md#the-next-can-do). The [course's map](world-map.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
+- A Can-Do's star here means it is [complete in this course](../../../.github/.github/instructions/can-do-progress.instructions.md#complete-in-a-course), a different count from the learner's own stars.
+- **Class location** is the Can-Do the teacher's due dates put the class on: the first still due, else the last dated one. Today a due date blocks, hides and locks nothing; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression)).
+- A coursemate's open ping in a Can-Do not on show is still signalled, because the map shows only the Can-Do on show.
+- A Can-Do's accessible name carries its state and XP, so colour is never the only carrier. Progress still loading never reads as zero.
 
 ## The activity row
 
@@ -43,8 +31,7 @@ The row holds every activity of the Can-Do, as [activity cards](activities.instr
 
 ## The full course plan
 
-- A "See full course plan" link under the card lists every Can-Do with its circle, statement and activities. It is a text link because educators asked to read the course's shape; it is not for choosing what to do next.
-- Labels mark the next Can-Do as current and the class location. A complete Can-Do shows its star and muted text, and its activities stay playable. Each state is said in words, never by colour alone.
+It lists every Can-Do with its activities, because educators asked to read the course's shape; it is not for choosing what to do next. A complete Can-Do's activities stay playable. Each state is said in words, never by colour alone.
 
 ## The Chats section
 
@@ -53,9 +40,8 @@ The row holds every activity of the Can-Do, as [activity cards](activities.instr
 
 ## The section header
 
-- Every section starts with its icon, title and actions. On a narrow screen the actions sit on their own line under the title; on a wide screen they follow the title and drop under it only when they don't fit.
-- **See all** opens the section's full page, and shows only when that page holds more than the section. Its accessible name adds the section's title.
-- A section may offer one other action, before See all: an icon named in its tooltip, or with a visible label when people miss the icon.
+- **See all** shows only when the section's full page holds more than the section. Its accessible name adds the section's title.
+- An action gets a visible label when people miss its icon.
 
 ## Who made the course
 

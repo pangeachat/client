@@ -1,190 +1,170 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/editable_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/transcript_diff_view.dart';
-import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
+import 'package:fluffychat/routes/chat/recording_cancel_button.dart';
+import 'package:fluffychat/routes/chat/recording_controller.dart';
+import 'package:fluffychat/routes/chat/recording_main_button.dart';
+import 'package:fluffychat/routes/chat/recording_press.dart';
+import 'package:fluffychat/routes/chat/recording_status.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 
+/// Takes the message box's place while a voice message is recorded: the words
+/// heard so far, where there are any, above the controls.
 class RecordingInputRow extends StatelessWidget {
   final RecordingViewModelState state;
-  final VoiceMessageSend onSend;
-  const RecordingInputRow({
-    required this.state,
-    required this.onSend,
-    super.key,
-  });
+
+  const RecordingInputRow({required this.state, super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    const maxDecibalWidth = 36.0;
-    const buttonBoxSize = 48.0;
-    final time =
-        '${state.duration.inMinutes.toString().padLeft(2, '0')}:${(state.duration.inSeconds % 60).toString().padLeft(2, '0')}';
-    final controlsRow = Row(
-      children: [
-        // #Pangea
-        Container(
-          height: buttonBoxSize,
-          width: buttonBoxSize,
-          alignment: Alignment.center,
-          child:
-              // Pangea#
-              IconButton(
-                tooltip: L10n.of(context).cancel,
-                icon: const Icon(Icons.delete_outlined),
-                color: theme.colorScheme.error,
-                // #Pangea
-                // onPressed: state.cancel,
-                onPressed: state.isSending ? null : state.cancel,
-                // Pangea#
-              ),
-          // #Pangea
-        ),
-        // Pangea#
-        // #Pangea
-        // The pilot streaming socket has no resumable pause, so the pause/resume
-        // control is only shown on the batch path (D6).
-        if (!state.isStreaming)
-          // Pangea#
-          if (state.isPaused)
-            IconButton(
-              tooltip: L10n.of(context).resume,
-              icon: const Icon(Icons.play_circle_outline_outlined),
-              // #Pangea
-              // onPressed: state.resume,
-              onPressed: state.isSending ? null : state.resume,
-              // Pangea#
-            )
-          else
-            IconButton(
-              tooltip: L10n.of(context).pause,
-              icon: const Icon(Icons.pause_circle_outline_outlined),
-              // #Pangea
-              // onPressed: state.pause,
-              onPressed: state.isSending ? null : state.pause,
-              // Pangea#
-            ),
-        Text(time),
-        const SizedBox(width: 8),
-        Expanded(
-          // Waveform source: the streaming session's PCM-RMS timeline when
-          // streaming, else the amplitude timeline.
-          child: LiveAmplitudeBars(
-            amplitudes: state.waveformAmplitudes,
-            color: theme.colorScheme.primary,
-            maxHeight: maxDecibalWidth,
-          ),
-        ),
-        // #Pangea
-        Container(
-          height: buttonBoxSize,
-          width: buttonBoxSize,
-          alignment: Alignment.center,
-          child:
-              // Pangea#
-              IconButton(
-                style: IconButton.styleFrom(
-                  disabledBackgroundColor: theme.bubbleColor.withAlpha(128),
-                  backgroundColor: theme.bubbleColor,
-                  foregroundColor: theme.onBubbleColor,
-                ),
-                // #Pangea
-                // tooltip: L10n.of(context).sendAudio,
-                // While the button's press stops the live stream rather than
-                // sending (#8292), it must look like a stop control; it reverts
-                // to the send icon once the transcript is editable.
-                tooltip: state.shouldStopStreamingToEditable
-                    ? L10n.of(context).stop
-                    : L10n.of(context).sendAudio,
-                // Pangea#
-                icon: state.isSending
-                    ? const SizedBox.square(
-                        dimension: 24,
-                        child: CircularProgressIndicator.adaptive(),
-                      )
-                    // #Pangea
-                    // : const Icon(Icons.send_outlined),
-                    : Icon(
-                        state.shouldStopStreamingToEditable
-                            ? Icons.stop_circle_outlined
-                            : Icons.send_outlined,
-                      ),
-                // Pangea#
-                // #Pangea
-                // Streaming, still recording: the primary button STOPS to the
-                // editable transcript (D7 finalizing -> editableClean) rather
-                // than sending immediately, so the learner can review/correct
-                // before sending. In the editable state (and on the batch path)
-                // it sends.
-                // onPressed: state.isSending ? null : () => state.stopAndSend(onSend),
-                // While the finalizing->editable transition is in flight the
-                // stop is disabled so a double-tap cannot re-enter
-                // stopStreamingToEditable.
-                onPressed: state.isSending || state.isFinalizingToEditable
-                    ? null
-                    : state.shouldStopStreamingToEditable
-                    ? () => state.stopStreamingToEditable(onSend)
-                    : () => state.stopAndSend(onSend),
-                // Pangea#
-              ),
-          // #Pangea
-        ),
-        // Pangea#
-      ],
-    );
-
-    // #Pangea
-    // Batch path: today's single Row, byte-identical. Streaming path: a
-    // Column whose TOP is the transcript surface and whose BOTTOM is the
-    // unchanged controls Row. While recording, the surface is a read-only
-    // replace-in-place live line; after stop (D7 editableClean/Dirty) it is
-    // the editable TextField pre-filled with the settled final. The
-    // degradation banner (D11 language gate / H9b runner-up / B4 batch
-    // degrade) no longer mounts here — it renders ABOVE the composer's
-    // Material box in chat_input_bar.dart (via the lifted RecordingViewModel),
-    // since that box's Clip.hardEdge was cutting off the banner's shadow.
-    if (!state.isStreaming && !state.isEditingTranscript) {
-      return controlsRow;
-    }
+    final controller = state.controller;
+    final editable = controller.editableController;
+    final press = state.press;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (state.isEditingTranscript)
-          EditableTranscriptDiffField(controller: state.editableController!)
-        else
-          _LiveTranscriptLine(text: state.liveTranscript),
-        controlsRow,
+        if (editable != null)
+          EditableTranscriptDiffField(controller: editable)
+        else if (controller.isLive)
+          LanguageSemantics(
+            langCode: controller.liveLanguage,
+            child: _LiveWords(text: controller.liveText),
+          ),
+        // Above the controls, so that the microphone stays under the finger.
+        if (press != null && controller.phase != RecordingPhase.sending)
+          _HoldHint(isHold: press.isHold),
+        _Controls(state: state, press: press),
       ],
     );
-    // Pangea#
   }
 }
 
-// #Pangea
-/// Read-only transcript surface for the streaming pilot: renders the settling
-/// live transcript in place (never an append log). A display-only partial never
-/// reaches the embed/bot/analytics (D10 invariant); only the guarded settled
-/// final (or the user's wave-4 edit of it) is ever sent. Replaced by an
-/// editable `TextField` in wave 4.
-class _LiveTranscriptLine extends StatelessWidget {
-  final String text;
-  const _LiveTranscriptLine({required this.text});
+class _Controls extends StatelessWidget {
+  final RecordingViewModelState state;
+  final RecordingPress? press;
+
+  const _Controls({required this.state, required this.press});
+
+  static const double _buttonBoxSize = 48;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = state.controller;
+    final slide = press?.slide;
+    final cancel = controller.phase == RecordingPhase.sending
+        ? null
+        : state.cancel;
+    return Row(
+      children: [
+        SizedBox.square(
+          dimension: _buttonBoxSize,
+          child: Center(
+            child: slide == null
+                ? RecordingCancelButton(onPressed: cancel)
+                : ValueListenableBuilder(
+                    valueListenable: slide,
+                    builder: (context, slide, _) =>
+                        RecordingCancelButton(onPressed: cancel, slide: slide),
+                  ),
+          ),
+        ),
+        if (controller.canPause) _PauseButton(controller: controller),
+        Expanded(child: RecordingStatus(controller: controller)),
+        SizedBox.square(
+          dimension: _buttonBoxSize,
+          child: Center(
+            child: RecordingMainButton(
+              controller: controller,
+              focusNode: state.controlsFocus,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PauseButton extends StatelessWidget {
+  final RecordingController controller;
+
+  const _PauseButton({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final isPaused = controller.phase == RecordingPhase.paused;
+    return IconButton(
+      tooltip: isPaused ? L10n.of(context).resume : L10n.of(context).pause,
+      icon: Icon(
+        isPaused
+            ? Icons.play_circle_outline_outlined
+            : Icons.pause_circle_outline_outlined,
+      ),
+      onPressed: () =>
+          unawaited(isPaused ? controller.resume() : controller.pause()),
+    );
+  }
+}
+
+/// What a hold does next. Waits until the press is a hold, so a tap doesn't
+/// flash it.
+class _HoldHint extends StatelessWidget {
+  final ValueNotifier<bool> isHold;
+
+  const _HoldHint({required this.isHold});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
+    return ValueListenableBuilder(
+      valueListenable: isHold,
+      builder: (context, isHold, hint) => isHold ? hint! : const SizedBox(),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
         child: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
+          L10n.of(context).recordingHoldHint,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The words heard so far, replaced in place as the server changes its mind.
+/// Keeps to a few lines and shows the newest, so that a long message doesn't
+/// push the chat off the screen.
+class _LiveWords extends StatelessWidget {
+  final ValueNotifier<String> text;
+
+  const _LiveWords({required this.text});
+
+  static const double _maxHeight = 96;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.textScalerOf(context).scale(_maxHeight),
+      ),
+      child: SingleChildScrollView(
+        reverse: true,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: ValueListenableBuilder(
+          valueListenable: text,
+          builder: (context, text, _) => Text(
+            text,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
       ),
@@ -236,5 +216,3 @@ class EditableTranscriptDiffField extends StatelessWidget {
     );
   }
 }
-
-// Pangea#

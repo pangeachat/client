@@ -206,6 +206,21 @@ void main() {
       );
     });
 
+    // #10323: the Courses item carries the numbers of these, and each
+    // slot's own picture carries its own.
+    test('the courses with no slot are the rest of the Courses list', () {
+      joinedSpace(courseAId, name: 'Course A');
+      joinedSpace(courseBId, name: 'Course B');
+      joinedSpace(courseCId, name: 'Course C', membership: Membership.invite);
+      final withoutSlot = coursesWithoutBarSlot(
+        client,
+        l10n,
+        activeSpaceId: courseBId,
+      ).map((course) => course.id);
+      expect(withoutSlot, unorderedEquals([courseAId, courseCId]));
+      expect(withoutSlot, isNot(contains(shortcut()?.id)));
+    });
+
     test('other students keep the usual shortcut and no second slot', () {
       joinedSpace(courseAId, name: 'Course A');
       joinedSpace(courseBId, name: 'Course B');

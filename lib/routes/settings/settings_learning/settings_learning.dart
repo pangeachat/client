@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
+import 'package:fluffychat/routes/settings/settings_learning/save_profile_settings.dart';
 import 'package:fluffychat/routes/settings/settings_learning/settings_learning_view.dart';
-import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class SettingsLearning extends StatefulWidget {
@@ -61,34 +59,7 @@ class SettingsLearningController extends State<SettingsLearning> {
       languageMatchError.value = null;
     }
 
-    try {
-      await MatrixState.pangeaController.userController
-          .updateProfile(
-            (_) => viewModel.updatedProfile,
-            waitForDataInSync: true,
-          )
-          .timeoutNamed(
-            const Duration(seconds: 15),
-            'updateProfile: learning settings',
-          );
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"updatedProfile": viewModel.updatedProfile.toJson()},
-      );
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBarAnnounced(
-          SnackBar(
-            content: Text(L10n.of(context).oopsSomethingWentWrong),
-            showCloseIcon: true,
-          ),
-          assertive: true,
-        );
-      }
-    }
+    await saveProfileSettings(context, viewModel, page: 'learning');
   }
 
   @override

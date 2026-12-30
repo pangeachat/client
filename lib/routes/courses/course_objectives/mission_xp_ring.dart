@@ -2,14 +2,16 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 
 /// The colours of a Mission's XP meter, shared by every surface that draws
 /// one (the course page's Mission card bar, the Learning Objectives list and
 /// detail rings): deep gold for conversation, pale gold for practice — apart
-/// by lightness rather than hue alone — on the same track as the Mission
-/// circles, whose single deeper gold marks overall progress (#9559).
+/// by lightness rather than hue alone — on one shared track (#9559).
 class MissionRingPalette {
   final Color track;
   final Color conversation;
@@ -21,34 +23,50 @@ class MissionRingPalette {
     required this.practice,
   });
 
+  /// Practice's icon, on its card and its buttons.
+  static const IconData practiceIcon = Symbols.fitness_center;
+
   factory MissionRingPalette.of(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return MissionRingPalette._(
-      track: scheme.outlineVariant,
-      conversation: theme.pangea.goldFixedDim,
+      // The level ring's own unfilled colour (XpBorderPainter.trackColorFor),
+      // so every XP meter rides the same track.
+      track: theme.pangea.goldTrack,
+      conversation: XpBorderPainter.arcColorFor(theme),
       practice: theme.pangea.goldFixed,
     );
   }
 
   /// A Mission's meter: its conversation XP (typed and spoken messages, and
-  /// goals) then its practice XP, each as its share of [threshold].
-  List<MissionXpRingSegment> segmentsFor(
-    MissionXpBreakdown breakdown,
-    int threshold,
-  ) => [
-    MissionXpRingSegment(
-      fraction: _share(breakdown.conversation, threshold),
-      color: conversation,
-    ),
-    MissionXpRingSegment(
-      fraction: _share(breakdown.practice, threshold),
-      color: practice,
-    ),
-  ];
+  /// goals) then its practice XP, each as its share of what the course asks
+  /// for. A complete Mission's is full even when its XP has since fallen below
+  /// that (#10086): the two shares then fill it between them. Empty before its
+  /// progress is known.
+  List<MissionXpRingSegment> segmentsFor(MissionProgress? progress) {
+    if (progress == null) return const [];
+    final MissionProgress(:breakdown, :threshold, :xp, :satisfied) = progress;
+    final whole = satisfied ? math.min(threshold, xp) : threshold;
+    // Complete, with none of its XP left to share.
+    if (whole <= 0) {
+      return [MissionXpRingSegment(fraction: 1.0, color: conversation)];
+    }
+    return [
+      MissionXpRingSegment(
+        fraction: breakdown.conversation / whole,
+        color: conversation,
+      ),
+      MissionXpRingSegment(
+        fraction: breakdown.practice / whole,
+        color: practice,
+      ),
+    ];
+  }
 
-  static double _share(int xp, int threshold) =>
-      threshold <= 0 ? 0 : xp / threshold;
+  /// The whole of a Can-Do's meter as one share of what the course asks for,
+  /// for [MissionXpBar]'s single fill. Zero before its progress is known.
+  double fractionFor(MissionProgress? progress) => segmentsFor(
+    progress,
+  ).fold<double>(0.0, (sum, segment) => sum + segment.fraction).clamp(0.0, 1.0);
 }
 
 /// One XP source's colour key — a dot in that source's gold, outlined so

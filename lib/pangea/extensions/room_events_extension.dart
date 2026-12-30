@@ -73,7 +73,10 @@ extension EventsRoomExtension on Room {
     final data = {'roomId': id, 'eventId': eventId};
     try {
       if (await sendReaction(eventId, key, txid: txid) != null) return;
-      ErrorHandler.logError(e: 'Reaction failed to send', data: data);
+      ErrorHandler.logError(
+        e: 'Reaction failed to send',
+        data: {...data, ...sendFailureData(txid)},
+      );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: data);
     }
@@ -91,7 +94,8 @@ extension EventsRoomExtension on Room {
     if (!canSendEvent(type)) return null;
     final initialMembership = membership;
     try {
-      Sentry.addBreadcrumb(Breadcrumb(data: content));
+      // Scrubbed: event content holds transcripts and message text (#10191).
+      Sentry.addBreadcrumb(Breadcrumb(data: ReportData.scrub(content)));
       if (parentEventId.contains("Pangea Chat")) {
         debugger(when: kDebugMode);
         Sentry.addBreadcrumb(
@@ -130,7 +134,7 @@ extension EventsRoomExtension on Room {
         data: {
           "type": type,
           "parentEventId": parentEventId,
-          "content": content,
+          "content": ReportData.scrub(content),
           "roomMembership": membership.name,
           "initialMembership": initialMembership.name,
         },
@@ -328,70 +332,6 @@ extension EventsRoomExtension on Room {
     );
   }
 
-  /// Get a list of events in the room that are of type [PangeaEventTypes.construct]
-  /// and have the sender as [userID]. If [count] is provided, the function will
-  /// return at most [count] events.
-  ///
-  /// Only the server's events count: a send that failed stays in the local
-  /// timeline with an error status, and reading it as analytics counts uses
-  /// that never reached the server (#9511).
-  Future<List<Event>> getRoomAnalyticsEvents({
-    String? userID,
-    int? count,
-    DateTime? since,
-  }) async {
-    userID ??= client.userID;
-    if (userID == null) return [];
-
-    final timeline = await getTimeline();
-
-    int numSearches = 0;
-    while (numSearches < 10 && timeline.canRequestFuture) {
-      await timeline.requestFuture(
-        historyCount: 100,
-        filter: StateFilter(
-          types: [PangeaEventTypes.construct],
-          senders: [userID],
-        ),
-      );
-      numSearches += 1;
-    }
-
-    while (numSearches < 10 &&
-        timeline.canRequestHistory &&
-        (count == null || timeline.events.length < count) &&
-        (since == null ||
-            timeline.chunk.events.first.originServerTs.isAfter(since))) {
-      await timeline.requestHistory(
-        historyCount: 100,
-        filter: StateFilter(
-          types: [PangeaEventTypes.construct],
-          senders: [userID],
-        ),
-      );
-      numSearches += 1;
-    }
-
-    final events = timeline.chunk.events
-        .where(
-          (e) =>
-              e.type == PangeaEventTypes.construct &&
-              e.senderId == userID &&
-              e.status.isSynced,
-        )
-        .map((e) => Event.fromMatrixEvent(e, this));
-
-    if (count != null) {
-      return events.take(count).toList();
-    }
-
-    if (since != null) {
-      return events.where((e) => e.originServerTs.isAfter(since)).toList();
-    }
-
-    return events.toList();
-  }
-
   Future<List<Event>> getAllEvents({String? since}) async {
     final GetRoomEventsResponse initalResp = await client.getRoomEvents(
       id,
@@ -455,41 +395,5 @@ extension EventsRoomExtension on Room {
         .toList();
 
     return allPangeaMessages;
-  }
-
-  List<PreviousMessage> getPreviousMessages({int numMessages = 5}) {
-    if (timeline == null) return [];
-    final events = timeline!.events
-        .where(
-          (e) =>
-              e.type == EventTypes.Message &&
-              (e.messageType == MessageTypes.Text ||
-                  e.messageType == MessageTypes.Audio),
-        )
-        .toList();
-
-    final List<PreviousMessage> messages = [];
-    for (final Event event in events) {
-      final String? content = event.messageType == MessageTypes.Text
-          ? event.content.toString()
-          : PangeaMessageEvent(
-              event: event,
-              timeline: timeline!,
-              ownMessage: event.senderId == client.userID,
-            ).getSpeechToTextLocal()?.transcript.text.trim();
-
-      if (content == null) continue;
-      messages.add(
-        PreviousMessage(
-          content: content,
-          sender: event.senderId,
-          timestamp: event.originServerTs,
-        ),
-      );
-      if (messages.length >= numMessages) {
-        return messages;
-      }
-    }
-    return messages;
   }
 }

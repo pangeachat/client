@@ -13,6 +13,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -24,6 +25,8 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../activity_session_fixtures.dart';
@@ -31,9 +34,12 @@ import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
 
 /// The course's own copy (content-studio.instructions.md): parsed strictly,
-/// counted only when a course admin sent it, snapshotted from the shown list
-/// at creation, and applied to the course-scoped map's markers.
+/// snapshotted from the shown list at creation, and applied to the
+/// course-scoped map's markers.
 void main() {
+  // ErrorHandler reads the app's lifecycle state for a timeout it reports.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('CourseMissionsEvent.tryParse', () {
     Map<String, dynamic> valid() => copyContent(
       {
@@ -143,25 +149,49 @@ void main() {
       expect(room.courseListRules.revision, 1);
     });
 
-    test('ignores a copy a non-admin sent — a student cannot forge it', () {
-      putCopy(room, {
-        'lo-a': ['a1'],
-      }, sender: kStudent);
-      expect(room.courseMissions, isNull);
-      expect(room.courseListRules.revision, 0);
-    });
-
-    test('ignores a copy whose sender lost admin since', () {
+    test('counts a copy whose sender lost admin since (client#10313)', () {
       putCopy(room, {
         'lo-a': ['a1'],
       });
       putState(room, EventTypes.RoomPowerLevels, {
-        'users': {kTeacher: 50},
+        'users': {kTeacher: 0},
       });
-      expect(room.courseMissions, isNull);
+      expect(room.courseMissions?.missions.single.loId, 'lo-a');
     });
 
     test('no copy reads as none', () {
+      expect(room.courseMissions, isNull);
+    });
+
+    test('an emptied copy is no list at all, as Matrix clears state; a '
+        'malformed one is a damaged list', () {
+      putState(room, PangeaEventTypes.courseMissions, const {});
+      expect(room.courseListRules.problem, CourseListProblem.missing);
+
+      for (final malformed in [
+        const {'version': 1, 'revision': 0, 'missions': <Object>[]},
+        const {'version': 0},
+        const {'version': '2'},
+        const {'revision': 1},
+      ]) {
+        putState(room, PangeaEventTypes.courseMissions, malformed);
+        expect(
+          room.courseListRules.problem,
+          CourseListProblem.damaged,
+          reason: '$malformed',
+        );
+      }
+    });
+
+    test('a copy in a newer format is its own problem, never a damaged list '
+        '(client#10346)', () {
+      putState(room, PangeaEventTypes.courseMissions, {
+        ...copyContent({
+          'lo-a': ['a1'],
+        }),
+        'version': CourseMissionsEvent.schemaVersion + 1,
+      });
+      expect(room.courseListRules.problem, CourseListProblem.newerFormat);
       expect(room.courseMissions, isNull);
     });
   });
@@ -173,30 +203,44 @@ void main() {
   });
 
   group('CourseMissionsEvent.snapshotOf (creation copy)', () {
-    test('matches the shown outline: every Can-Do in order, its activities, '
-        'revision 1, no time zone', () {
-      QuestObjectiveGroup group(String lo, List<String> ids) =>
-          QuestObjectiveGroup(
-            objective: LearningObjective(id: lo, objective: lo),
-            activities: [
-              for (final id in ids)
-                QuestActivity(activityId: id, plan: _plan(id)),
-            ],
-          );
-      final outline = QuestOutline(
-        quest: const QuestPlan(
-          id: 'q1',
-          name: '',
-          description: '',
-          targetLanguage: 'es',
-          sequence: [],
-        ),
-        groups: [
-          group('lo-2', ['b1', 'b2']),
-          group('lo-1', ['a1']),
-          group('lo-3', []),
+    QuestObjectiveGroup group(String lo, List<String> ids) =>
+        QuestObjectiveGroup(
+          objective: LearningObjective(id: lo, objective: lo),
+          activities: [
+            for (final id in ids)
+              QuestActivity(activityId: id, plan: _plan(id)),
+          ],
+        );
+    QuestObjectiveStep step(String lo, [List<String>? selected]) =>
+        QuestObjectiveStep(
+          objective: LearningObjective(id: lo, objective: lo),
+          wasMinted: false,
+          activityIds: selected,
+        );
+    // lo-2 selects two of its three listed activities; lo-1 selects none;
+    // lo-3 selects one the listing no longer returns.
+    final outline = QuestOutline(
+      quest: QuestPlan(
+        id: 'q1',
+        name: '',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [
+          step('lo-2', ['b2', 'b1']),
+          step('lo-1'),
+          step('lo-3', ['gone']),
         ],
-      );
+      ),
+      groups: [
+        group('lo-2', ['b1', 'b2', 'b3']),
+        group('lo-1', ['a1', 'a2']),
+        group('lo-3', ['c1']),
+      ],
+    );
+
+    test('every Can-Do in order with its listed selection, revision 1, no '
+        'time zone; one with nothing selected starts empty, not with the '
+        'whole listing (#9864)', () {
       final json = CourseMissionsEvent.snapshotOf(outline).toJson();
       expect(json, {
         'version': 1,
@@ -204,17 +248,33 @@ void main() {
         'missions': [
           {
             'lo_id': 'lo-2',
-            'activity_ids': ['b1', 'b2'],
+            'activity_ids': ['b2', 'b1'],
           },
-          {
-            'lo_id': 'lo-1',
-            'activity_ids': ['a1'],
-          },
+          {'lo_id': 'lo-1', 'activity_ids': <String>[]},
           {'lo_id': 'lo-3', 'activity_ids': <String>[]},
         ],
       });
       // And it reads back as a valid copy.
       expect(CourseMissionsEvent.tryParse(json), isNotNull);
+    });
+
+    test('pins win over the selection; a stale pin falls to it', () {
+      final copy = CourseMissionsEvent.snapshotOf(
+        outline,
+        pins: {
+          'lo-2': ['gone'],
+          'lo-1': ['a2'],
+          'lo-3': ['c1'],
+        },
+      );
+      expect(
+        {for (final m in copy.missions) m.loId: m.activityIds},
+        {
+          'lo-2': ['b2', 'b1'],
+          'lo-1': ['a2'],
+          'lo-3': ['c1'],
+        },
+      );
     });
   });
 
@@ -261,7 +321,7 @@ void main() {
       client.dispose();
     });
 
-    Room space({required int ownLevel, String planId = 'q1'}) {
+    Room space({required int ownLevel, String? planId = 'q1'}) {
       final room = Room(
         id: spaceId,
         client: client,
@@ -271,13 +331,16 @@ void main() {
         'users': {self: ownLevel},
         'events': {'m.space.child': 0},
       }, sender: self);
-      // Already on this plan, so only the copy is left to write.
-      putState(
-        room,
-        PangeaEventTypes.coursePlan,
-        CoursePlanEvent(uuid: planId, l2: 'es').toJson(),
-        sender: self,
-      );
+      // Already on this plan, so only the copy is left to write. Null: a space
+      // that is not a course yet.
+      if (planId != null) {
+        putState(
+          room,
+          PangeaEventTypes.coursePlan,
+          CoursePlanEvent(uuid: planId, l2: 'es').toJson(),
+          sender: self,
+        );
+      }
       putState(room, PangeaEventTypes.teacherMode, {
         'enabled': false,
         'pinned_activities_by_objective': {
@@ -340,7 +403,8 @@ void main() {
         .having((e) => e.roomId, 'roomId', spaceId)
         .having((e) => e.questId, 'questId', 'q1');
 
-    test('an admin writes the snapshot, pins applied, revision 1', () async {
+    test('an admin writes the snapshot, pins applied and a Can-Do with '
+        'nothing chosen left empty, revision 1', () async {
       answer = (_) => shown();
       await space(ownLevel: 100).addCourseToSpace('q1', targetLanguage: 'es');
       final writes = copyWrites();
@@ -353,12 +417,24 @@ void main() {
             'lo_id': 'lo-1',
             'activity_ids': ['a1'],
           },
-          {
-            'lo_id': 'lo-2',
-            'activity_ids': ['b1'],
-          },
+          {'lo_id': 'lo-2', 'activity_ids': <String>[]},
         ],
       });
+    });
+
+    test('the read asks for what the pins name, so a pinned activity the '
+        'listing would leave out is still listed', () async {
+      answer = (_) => shown();
+      await space(ownLevel: 100).addCourseToSpace('q1', targetLanguage: 'es');
+      expect(
+        QuestRepo.cachedOutline(
+          'q1',
+          courseRoomId: spaceId,
+          activityIds: {'a1'},
+        ),
+        isNotNull,
+      );
+      expect(QuestRepo.cachedOutline('q1', courseRoomId: spaceId), isNull);
     });
 
     test('a non-admin reads and writes nothing', () async {
@@ -371,13 +447,27 @@ void main() {
     test('the snapshot is the list this course shows its members: read '
         'through the course-scoped listing, so the quest owner\'s private '
         'activities stay in the copy', () async {
-      // The course-scoped read also returns 'p1', a private activity of the
-      // quest owner; an unscoped read (a preview) would not.
+      // The plan selects 'p1', a private activity of the quest owner, which
+      // the course-scoped read also returns; an unscoped read (a preview)
+      // would not.
+      const quest = QuestPlan(
+        id: 'q1',
+        name: '',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-2', objective: ''),
+            wasMinted: false,
+            activityIds: ['b1', 'p1'],
+          ),
+        ],
+      );
       answer = (courseRoomId) {
         final base = shown();
         if (courseRoomId != spaceId) return base;
         return QuestOutline(
-          quest: base.quest,
+          quest: quest,
           groups: [
             base.groups[0],
             QuestObjectiveGroup(
@@ -440,6 +530,42 @@ void main() {
         [for (final m in written['missions'] as List) (m as Map)['lo_id']],
         ['lo-1', 'lo-2'],
       );
+    });
+
+    test('a space\'s first plan makes it a new course: it asks for 2,000 XP on '
+        'each Can-Do and keeps its other settings', () async {
+      await replacePlan(space(ownLevel: 100, planId: null));
+      expect(server.log, [
+        'read',
+        'put ${PangeaEventTypes.teacherMode}',
+        'put ${PangeaEventTypes.coursePlan}',
+        'put ${PangeaEventTypes.courseMissions}',
+      ]);
+      final write = FakeMatrixApi.calledEndpoints.entries
+          .singleWhere(
+            (e) => e.key.contains('/state/${PangeaEventTypes.teacherMode}'),
+          )
+          .value
+          .single;
+      final saved = TeacherModeModel.fromJson(jsonDecode(write as String));
+      expect(saved.xpToCompleteObjective, 2000);
+      expect(saved.pinnedActivitiesByObjective, {
+        'lo-1': ['a1'],
+      });
+    });
+
+    test('a first plan keeps a number the space already has', () async {
+      final room = space(ownLevel: 100, planId: null);
+      putState(room, PangeaEventTypes.teacherMode, {
+        'enabled': false,
+        'xp_to_complete_objective': 5000,
+      }, sender: self);
+      await replacePlan(room);
+      expect(
+        server.log,
+        isNot(contains('put ${PangeaEventTypes.teacherMode}')),
+      );
+      expect(planWrites(), isNotEmpty);
     });
 
     for (final hasOldCopy in [true, false]) {
@@ -624,6 +750,260 @@ void main() {
         expect(copyWrites(), isEmpty);
       },
     );
+
+    // A course kept on its quest gets a list only in place of none, and the
+    // server says whether there is none (client#10346).
+    group('on its own quest', () {
+      test('a list the server has, which the sync missed, is kept: nothing '
+          'is written, and the caller is told', () async {
+        answer = (_) => shown();
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        }, revision: 4);
+        final room = space(ownLevel: 100);
+        expect(await room.addCourseToSpace('q1', targetLanguage: 'es'), isTrue);
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a list emptied on the server is not written over, and the admin '
+          'is told it cannot be read', () async {
+        answer = (_) => shown();
+        server.courseListOnServer = const {};
+        final room = space(ownLevel: 100);
+        await expectLater(
+          room.addCourseToSpace('q1', targetLanguage: 'es'),
+          throwsA(notSaved(CanDoListNotSavedReason.listUnreadable)),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('an admin by being the creator of a version 12 room, where '
+          'creators are in no power-level list, counts as one', () async {
+        answer = (_) => shown();
+        server.ownLevelOnServer = 0;
+        final room = space(ownLevel: 100);
+        putState(room, EventTypes.RoomCreate, {
+          'type': RoomCreationTypes.mSpace,
+          'room_version': '12',
+        }, sender: self);
+        expect(
+          await room.addCourseToSpace('q1', targetLanguage: 'es'),
+          isFalse,
+        );
+        expect(copyWrites(), hasLength(1));
+      });
+
+      test('a plan this device has not synced is read from the server: the '
+          "course's own quest is not a new one, so the server's list is "
+          'kept', () async {
+        answer = (_) => shown();
+        server.coursePlanOnServer = CoursePlanEvent(
+          uuid: 'q1',
+          l2: 'es',
+        ).toJson();
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        }, revision: 9);
+        final room = space(ownLevel: 100, planId: null);
+        expect(await room.addCourseToSpace('q1', targetLanguage: 'es'), isTrue);
+        expect(copyWrites(), isEmpty);
+        // Not a new course either: its settings are left as they are.
+        expect(
+          server.log,
+          isNot(contains('put ${PangeaEventTypes.teacherMode}')),
+        );
+      });
+
+      test(
+        'a synced plan the course has since left is checked against the '
+        "server's: the quest the course is now on is not a new one",
+        () async {
+          answer = (_) => shown();
+          server.coursePlanOnServer = CoursePlanEvent(
+            uuid: 'q1',
+            l2: 'es',
+          ).toJson();
+          server.courseListOnServer = copyContent({
+            'lo-1': ['a1'],
+          }, revision: 9);
+          final room = space(ownLevel: 100, planId: 'q0');
+          expect(
+            await room.addCourseToSpace('q1', targetLanguage: 'es'),
+            isTrue,
+          );
+          expect(planWrites(), isEmpty);
+          expect(copyWrites(), isEmpty);
+        },
+      );
+
+      test('a plan the server cannot be asked for changes nothing', () async {
+        answer = (_) => shown();
+        server.coursePlanReadFails = true;
+        final room = space(ownLevel: 100, planId: null);
+        await expectLater(
+          room.addCourseToSpace('q1', targetLanguage: 'es'),
+          throwsA(notSaved(CanDoListNotSavedReason.listUnconfirmed)),
+        );
+        expect(outlineReads, isEmpty);
+        expect(planWrites(), isEmpty);
+        expect(copyWrites(), isEmpty);
+      });
+
+      // The plan changed and its list failed to save, with no list before:
+      // the list is owed, and still only built in place of none.
+      Future<Room> owedWithNoList() async {
+        answer = (_) => shown();
+        final room = space(ownLevel: 100, planId: 'q0');
+        server.refusedStateWrites.add(PangeaEventTypes.courseMissions);
+        await expectLater(
+          room.addCourseToSpace('q1', targetLanguage: 'es'),
+          throwsA(notSaved(CanDoListNotSavedReason.writeFailed)),
+        );
+        putState(
+          room,
+          PangeaEventTypes.coursePlan,
+          CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
+          sender: self,
+        );
+        server.refusedStateWrites.clear();
+        FakeMatrixApi.calledEndpoints.clear();
+        return room;
+      }
+
+      test(
+        'an owed list is saved once the server says there is none',
+        () async {
+          final room = await owedWithNoList();
+          expect(
+            await room.addCourseToSpace('q1', targetLanguage: 'es'),
+            isFalse,
+          );
+          expect(server.courseListReads, 1);
+          expect(copyWrites(), hasLength(1));
+        },
+      );
+
+      test('an owed list is not saved over one the server has, which the '
+          'sync missed', () async {
+        final room = await owedWithNoList();
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        }, revision: 9);
+        expect(await room.addCourseToSpace('q1', targetLanguage: 'es'), isTrue);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('an owed list is not saved over a list in a newer format that '
+          'arrived since', () async {
+        final room = await owedWithNoList();
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 2,
+          'revision': 7,
+        }, sender: self);
+        await expectLater(
+          room.addCourseToSpace('q1', targetLanguage: 'es'),
+          throwsA(notSaved(CanDoListNotSavedReason.listNewerFormat)),
+        );
+        expect(server.courseListReads, 0);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('no list on the server, asked right before the write, is saved, '
+          'and the caller has nothing to show', () async {
+        answer = (_) => shown();
+        final room = space(ownLevel: 100);
+        expect(
+          await room.addCourseToSpace('q1', targetLanguage: 'es'),
+          isFalse,
+        );
+        expect(server.log, containsAllInOrder(['read', 'ask list']));
+        expect(copyWrites(), hasLength(1));
+      });
+
+      for (final (name, arrange) in <(String, void Function())>[
+        ('cannot be asked', () => server.courseListReadFails = true),
+        (
+          'no longer has this account joined',
+          () {
+            server.membershipOnServer = 'leave';
+          },
+        ),
+        (
+          'no longer has this account as an admin',
+          () {
+            server.ownLevelOnServer = 50;
+          },
+        ),
+        (
+          'cannot say who is an admin',
+          () {
+            server.memberReadFails = true;
+          },
+        ),
+      ]) {
+        test('a server that $name writes nothing and says so', () async {
+          answer = (_) => shown();
+          arrange();
+          final room = space(ownLevel: 100);
+          await expectLater(
+            room.addCourseToSpace('q1', targetLanguage: 'es'),
+            throwsA(notSaved(CanDoListNotSavedReason.listUnconfirmed)),
+          );
+          expect(copyWrites(), isEmpty);
+        });
+      }
+
+      for (final (name, content, reason)
+          in <(String, Map<String, Object?>, CanDoListNotSavedReason)>[
+            (
+              'a damaged list',
+              const {'version': 1, 'revision': 0},
+              CanDoListNotSavedReason.listUnreadable,
+            ),
+            (
+              'a list in a newer format',
+              const {'version': 2, 'revision': 7},
+              CanDoListNotSavedReason.listNewerFormat,
+            ),
+          ]) {
+        test('$name is not written over, nothing is asked or read, and the '
+            'admin is told', () async {
+          answer = (_) => shown();
+          final room = space(ownLevel: 100);
+          putState(
+            room,
+            PangeaEventTypes.courseMissions,
+            content,
+            sender: self,
+          );
+          await expectLater(
+            room.addCourseToSpace('q1', targetLanguage: 'es'),
+            throwsA(notSaved(reason)),
+          );
+          expect(outlineReads, isEmpty);
+          expect(server.courseListReads, 0);
+          expect(copyWrites(), isEmpty);
+        });
+      }
+    });
+
+    test('replacing the plan of a course whose list is in a newer format '
+        'changes nothing and says to update', () async {
+      answer = (_) => shown();
+      final room = space(ownLevel: 100, planId: 'old-quest');
+      putState(room, PangeaEventTypes.courseMissions, const {
+        'version': 2,
+        'revision': 7,
+      }, sender: self);
+      await expectLater(
+        room.addCourseToSpace('q1', targetLanguage: 'es'),
+        throwsA(notSaved(CanDoListNotSavedReason.listNewerFormat)),
+      );
+      expect(outlineReads, isEmpty);
+      expect(planWrites(), isEmpty);
+      expect(copyWrites(), isEmpty);
+    });
 
     test('a non-admin replacing the plan writes no copy (today)', () async {
       final room = space(ownLevel: 50, planId: 'q0');
@@ -849,13 +1229,21 @@ void main() {
     late Client client;
     late List<String?> scopes;
 
+    /// The plan selects `a1` and the quest owner's private `p1`, which only a
+    /// read scoped to the course returns.
     QuestOutline outline({bool withPrivate = false}) => QuestOutline(
       quest: const QuestPlan(
         id: 'q1',
         name: '',
         description: '',
         targetLanguage: 'es',
-        sequence: [],
+        sequence: [
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-1', objective: ''),
+            wasMinted: false,
+            activityIds: ['a1', 'p1'],
+          ),
+        ],
       ),
       groups: [
         QuestObjectiveGroup(
@@ -1042,6 +1430,380 @@ void main() {
       expect(scopes, isEmpty);
       expect(copyWrites(), isEmpty);
     });
+
+    test(
+      'a course with a list it cannot read reads and writes nothing',
+      () async {
+        final room = newSpace();
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 99,
+        }, sender: self);
+        await room.writeNewCanDoList('q1');
+        expect(scopes, isEmpty);
+        expect(copyWrites(), isEmpty);
+      },
+    );
+
+    test('an emptied list is not none: nothing is saved over it, and the '
+        'call says so', () async {
+      server.courseListOnServer = const {};
+      final room = newSpace();
+      putState(room, PangeaEventTypes.courseMissions, const {}, sender: self);
+      await expectLater(
+        room.writeNewCanDoList('q1'),
+        throwsA(notSaved(CanDoListNotSavedReason.listUnreadable)),
+      );
+      expect(copyWrites(), isEmpty);
+    });
+
+    test('the server is asked right before the write: a list it has, which '
+        'the sync missed, is kept', () async {
+      server.courseListOnServer = copyContent({
+        'lo-1': ['a1'],
+      }, revision: 9);
+      await newSpace().writeNewCanDoList('q1');
+      expect(server.courseListReads, 1);
+      expect(copyWrites(), isEmpty);
+    });
+
+    test('a server that cannot be asked saves nothing and says so; the next '
+        'call asks again', () async {
+      server.courseListReadFails = true;
+      final room = newSpace();
+      await expectLater(
+        room.writeNewCanDoList('q1'),
+        throwsA(notSaved(CanDoListNotSavedReason.listUnconfirmed)),
+      );
+      expect(copyWrites(), isEmpty);
+
+      server.courseListReadFails = false;
+      await room.writeNewCanDoList('q1');
+      expect(copyWrites(), hasLength(1));
+    });
+
+    test('a list that arrives during the read is not written over', () async {
+      final pending = Completer<Result<QuestOutline>>();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) => pending.future;
+      final room = newSpace();
+      final save = room.writeNewCanDoList('q1');
+      putCopy(room, {
+        'lo-1': ['a1'],
+      }, sender: self);
+      pending.complete(Result.value(outline()));
+      await save;
+      expect(copyWrites(), isEmpty);
+    });
+
+    // A course page finds no list: it waits for one, then says the list is
+    // not available. For its admin it asks the server directly, and only a
+    // server that says there is none asks the admin to confirm the quest,
+    // which saves the list; the app never saves it alone (client#9828,
+    // pangeachat/.github#1130, client#10346). Real time, with a short wait:
+    // the client's requests do not run inside fakeAsync.
+    group('course page with no list', () {
+      const wait = Duration(milliseconds: 20);
+      const quest = QuestPlan(
+        id: 'q1',
+        name: 'Cafe Spanish',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [],
+      );
+      setUp(() {
+        QuestObjectivesLoader.courseListArrivalWait = wait;
+        QuestObjectivesLoader.courseListServerReadWait = wait;
+        QuestRepo.debugQuest = (id) async => Result.value(quest);
+      });
+      tearDown(() {
+        QuestObjectivesLoader.courseListArrivalWait =
+            QuestObjectivesLoader.planArrivalWait;
+        QuestObjectivesLoader.courseListServerReadWait =
+            QuestObjectivesLoader.serverReadWait;
+        QuestRepo.debugQuest = null;
+      });
+
+      /// The loader's state once [loader] leaves loading, or still loading
+      /// after a second.
+      Future<AsyncState<QuestOutline>> settled(
+        QuestObjectivesLoader loader,
+      ) async {
+        for (var i = 0; i < 50; i++) {
+          await Future<void>.delayed(wait);
+          if (loader.questLoader.value is! AsyncLoading) break;
+        }
+        return loader.questLoader.value;
+      }
+
+      TypeMatcher<AsyncError> unreadable(
+        CourseListProblem problem, {
+        bool confirm = false,
+      }) => isA<AsyncError>().having(
+        (e) => e.error,
+        'error',
+        isA<CourseListUnreadableException>()
+            .having((e) => e.problem, 'problem', problem)
+            .having(
+              (e) => e.questToConfirm?.id,
+              'quest to confirm',
+              confirm ? 'q1' : isNull,
+            ),
+      );
+
+      test("its admin's page waits for the list, asks the server, then asks "
+          'the admin to confirm the quest and writes nothing; the confirmed '
+          "list shows once it arrives, never the quest's", () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        await Future<void>.delayed(Duration.zero);
+        expect(server.courseListReads, 0, reason: 'it may still be on its way');
+
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+
+        // The admin confirms: the page's button saves it as "Add a course
+        // plan" does. This fake server never sends it back in sync.
+        await room.addCourseToSpace('q1', targetLanguage: 'es');
+        expect(copyWrites(), hasLength(1));
+
+        putCopy(room, {
+          'lo-1': ['a1'],
+        }, sender: self);
+        final shown = await settled(loader);
+        expect(shown, isA<AsyncLoaded<QuestOutline>>());
+        expect(
+          (shown as AsyncLoaded<QuestOutline>).value.groups.single.activities
+              .map((a) => a.activityId),
+          ['a1'],
+        );
+      });
+
+      test('a list emptied on the server is not "no list": the page says it '
+          'cannot be read, and offers no rebuild', () async {
+        var questReads = 0;
+        QuestRepo.debugQuest = (id) async {
+          questReads++;
+          return Result.value(quest);
+        };
+        server.courseListOnServer = const {};
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.damaged));
+        expect(questReads, 0);
+        await expectLater(
+          room.addCourseToSpace('q1', targetLanguage: 'es'),
+          throwsA(isA<CanDoListNotSavedException>()),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      for (final (name, arrange) in <(String, void Function())>[
+        (
+          'does not have this account joined',
+          () {
+            server.membershipOnServer = 'leave';
+          },
+        ),
+        (
+          'does not have this account as an admin',
+          () {
+            server.ownLevelOnServer = 50;
+          },
+        ),
+        (
+          'cannot say who is an admin',
+          () {
+            server.powerLevelsReadFails = true;
+          },
+        ),
+      ]) {
+        test('a server with no list that $name keeps the retry', () async {
+          arrange();
+          newSpace();
+          final loader = QuestObjectivesLoader(client: client);
+          addTearDown(loader.dispose);
+          unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+          expect(await settled(loader), unreadable(CourseListProblem.missing));
+          expect(copyWrites(), isEmpty);
+        });
+      }
+
+      test('a list saved between the check and the press is kept: the press '
+          'asks again and writes nothing', () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+
+        // A co-admin saves a list this device has not synced.
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        }, revision: 2);
+        expect(await room.addCourseToSpace('q1', targetLanguage: 'es'), isTrue);
+        expect(server.courseListReads, 2);
+        expect(copyWrites(), isEmpty);
+
+        // The page loads again, as the button does: the list is on its way.
+        loader.retryLoad();
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+      });
+
+      test('a list on the server that the sync missed keeps the retry, asks '
+          'nothing and writes nothing', () async {
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        });
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a server that cannot be asked keeps the retry; the retry asks '
+          'again at once', () async {
+        server.courseListReadFails = true;
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+
+        server.courseListReadFails = false;
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 2);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a server that never answers ends the wait with the retry, and '
+          'writes nothing', () async {
+        server.courseListReadHangs = true;
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a quest that is gone asks its admin to choose another', () async {
+        QuestRepo.debugQuest = (id) async =>
+            Result<QuestPlan>.error(MissingQuestException());
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<MissingQuestException>(),
+          ),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a quest that cannot be read keeps the retry', () async {
+        QuestRepo.debugQuest = (id) async => Result<QuestPlan>.error('boom');
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(copyWrites(), isEmpty);
+      });
+
+      for (final (problem, content)
+          in <(CourseListProblem, Map<String, Object?>)>[
+            (CourseListProblem.damaged, const {'version': 1, 'revision': 0}),
+            (
+              CourseListProblem.newerFormat,
+              const {'version': 2, 'revision': 7},
+            ),
+          ]) {
+        test('a ${problem.name} list that arrives during the wait is shown '
+            'as that to its admin: the server and the quest are not asked, '
+            'and confirming the quest writes nothing over it', () async {
+          var questReads = 0;
+          QuestRepo.debugQuest = (id) async {
+            questReads++;
+            return Result.value(quest);
+          };
+          final room = newSpace();
+          final loader = QuestObjectivesLoader(client: client);
+          addTearDown(loader.dispose);
+          unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+          await Future<void>.delayed(Duration.zero);
+
+          putState(
+            room,
+            PangeaEventTypes.courseMissions,
+            content,
+            sender: self,
+          );
+          expect(await settled(loader), unreadable(problem));
+          loader.retryLoad();
+          expect(await settled(loader), unreadable(problem));
+          expect(server.courseListReads, 0);
+          expect(questReads, 0);
+          expect(scopes, isEmpty);
+
+          await expectLater(
+            room.addCourseToSpace('q1', targetLanguage: 'es'),
+            throwsA(isA<CanDoListNotSavedException>()),
+          );
+          expect(copyWrites(), isEmpty);
+        });
+      }
+
+      test("a member's page asks nothing and never reads the quest; its "
+          'retry says so at once', () async {
+        var questReads = 0;
+        QuestRepo.debugQuest = (id) async {
+          questReads++;
+          return Result.value(quest);
+        };
+        newSpace(ownLevel: 0);
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        loader.retryLoad();
+        expect(loader.questLoader.value, unreadable(CourseListProblem.missing));
+        await Future<void>.delayed(wait * 3);
+        expect(server.log, isEmpty);
+        expect(server.courseListReads, 0);
+        expect(questReads, 0);
+        expect(scopes, isEmpty);
+      });
+    });
   });
 
   group('restrictCardsForCourse (course-scoped map markers)', () {
@@ -1169,14 +1931,17 @@ void main() {
       expect(card.familyIds, ['a1', 'a1-copy']);
     });
 
-    test('no copy is exactly today: the fail-open pin rule', () {
-      const pins = CourseListRules(
-        pins: {
-          'lo-a': ['a1'],
-          'lo-b': ['gone'],
-        },
-      );
-      expect(ids(restrictCardsForCourse(cards, pins)), ['a1', 'b1', 'c1']);
+    test('a course with no list it can read shows no cards (#9828)', () {
+      for (final problem in CourseListProblem.values) {
+        expect(
+          restrictCardsForCourse(cards, CourseListRules.unreadable(problem)),
+          isEmpty,
+          reason: '$problem',
+        );
+      }
+    });
+
+    test('no course: every card the plan does not narrow', () {
       expect(ids(restrictCardsForCourse(cards, CourseListRules.none)), [
         'a1',
         'a2',
@@ -1312,10 +2077,90 @@ class _CourseServer extends http.BaseClient {
   /// their own entries (a read) to place the writes among them.
   final List<String> log = [];
 
+  /// What a direct read of the course's Can-Do list answers: none (404) when
+  /// null.
+  Map<String, Object?>? courseListOnServer;
+
+  /// A direct read of the course's Can-Do list fails (500).
+  bool courseListReadFails = false;
+
+  /// A direct read of the course's Can-Do list never answers.
+  bool courseListReadHangs = false;
+
+  /// How many times the course's Can-Do list was read directly.
+  int courseListReads = 0;
+
+  /// What a direct read of this account's membership of the course answers.
+  String membershipOnServer = 'join';
+
+  /// A direct read of this account's membership fails (500).
+  bool memberReadFails = false;
+
+  /// This account's power level in a direct read of the course's.
+  int ownLevelOnServer = 100;
+
+  /// A direct read of the course's power levels fails (500).
+  bool powerLevelsReadFails = false;
+
+  /// What a direct read of the course's plan answers: none (404) when null.
+  Map<String, Object?>? coursePlanOnServer;
+
+  /// A direct read of the course's plan fails (500).
+  bool coursePlanReadFails = false;
+
+  static const _self = '@test:fakeServer.notExisting';
+  static final _down = {'errcode': 'M_UNKNOWN', 'error': 'down'};
+
+  static http.StreamedResponse _json(Object body, int status) =>
+      http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        status,
+        headers: {'content-type': 'application/json'},
+      );
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     final stateType = RegExp(r'/state/([^/]+)').firstMatch(path)?.group(1);
+    if (request.method == 'GET' &&
+        stateType == PangeaEventTypes.courseMissions) {
+      courseListReads++;
+      log.add('ask list');
+      if (courseListReadHangs) return Completer<http.StreamedResponse>().future;
+      if (courseListReadFails) return Future.value(_json(_down, 500));
+      final list = courseListOnServer;
+      return Future.value(
+        list == null
+            ? _json({'errcode': 'M_NOT_FOUND', 'error': 'none'}, 404)
+            : _json(list, 200),
+      );
+    }
+    if (request.method == 'GET' && stateType == PangeaEventTypes.coursePlan) {
+      final plan = coursePlanOnServer;
+      return Future.value(
+        coursePlanReadFails
+            ? _json(_down, 500)
+            : plan == null
+            ? _json({'errcode': 'M_NOT_FOUND', 'error': 'none'}, 404)
+            : _json(plan, 200),
+      );
+    }
+    if (request.method == 'GET' && stateType == EventTypes.RoomMember) {
+      return Future.value(
+        memberReadFails
+            ? _json(_down, 500)
+            : _json({'membership': membershipOnServer}, 200),
+      );
+    }
+    if (request.method == 'GET' && stateType == EventTypes.RoomPowerLevels) {
+      return Future.value(
+        powerLevelsReadFails
+            ? _json(_down, 500)
+            : _json({
+                'users': {_self: ownLevelOnServer},
+              }, 200),
+      );
+    }
     if (request.method == 'PUT' && stateType != null) {
       log.add('put $stateType');
       if (refusedStateWrites.contains(stateType)) {

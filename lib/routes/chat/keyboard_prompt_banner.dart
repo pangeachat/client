@@ -42,10 +42,15 @@ class KeyboardPromptBanner extends StatefulWidget {
   /// is seen without needing a new widget instance.
   final String? Function() targetLanguageCode;
 
+  /// Shown in the prompt's place while it has nothing to say, so a lesser
+  /// note above the composer waits for it.
+  final Widget? child;
+
   const KeyboardPromptBanner({
     super.key,
     required this.composerFocusNode,
     required this.targetLanguageCode,
+    this.child,
   });
 
   @override
@@ -259,7 +264,7 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
   Widget build(BuildContext context) {
     switch (_step) {
       case null:
-        return const SizedBox.shrink();
+        return widget.child ?? const SizedBox.shrink();
       case KeyboardPromptStep.addKeyboard:
         return InlineTooltip(
           message: L10n.of(context).keyboardPromptAddKeyboardMessage,

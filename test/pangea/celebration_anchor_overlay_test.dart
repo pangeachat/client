@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
+import 'package:fluffychat/features/analytics/construct_level_enum.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 import 'package:fluffychat/features/overlay/any_state_holder.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/analytics_details_popup.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -118,16 +122,132 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('XP-earning surfaces outside chat host the celebration listeners', () {
-    // #8613 regression pin: these pages record construct uses with a targetId
-    // (emoji picks on the vocab page, collectable chips on the activity start
-    // page) but sat outside every AnalyticsUpdater host, so the XP was
-    // recorded silently. The typed tear-off list stops COMPILING if a refactor
-    // drops the mixin — caught here instead of in user testing.
-    final List<AnalyticsUpdater Function()> hosts = [
-      ConstructAnalyticsViewState.new,
-      ActivitySessionStartState.new,
-    ];
-    expect(hosts, hasLength(2));
+  /// The dispatcher shows both animations itself, so XP earned on any page
+  /// animates: a page used to need its own listener, and one without it, such
+  /// as a Can-Do's page, recorded the XP silently.
+  group('XP recorded with no listener on the page', () {
+    late _FakeAnalytics analytics;
+
+    setUp(() => analytics = _FakeAnalytics());
+    tearDown(() => analytics.updateDispatcher.dispose());
+
+    Future<void> earn(int xp, {String? targetID = targetId}) =>
+        analytics.updateDispatcher.sendLocalAnalyticsUpdate(
+          AnalyticsUpdate([_use(xp)], targetID: targetID),
+          'es',
+        );
+
+    testWidgets('bursts once on its target', (tester) async {
+      await pumpAnchoredApp(tester);
+      await earn(2);
+      await tester.pump();
+      expect(find.byType(PointsGainedAnimation), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 2100));
+      await tester.pump();
+      expect(find.byType(PointsGainedAnimation), findsNothing);
+    });
+
+    testWidgets('shows the growth of the word', (tester) async {
+      await pumpAnchoredApp(tester);
+      analytics.levelsUp = true;
+      await earn(2);
+      await tester.pump();
+      expect(find.byType(GrowthAnimation), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 2100));
+      await tester.pump();
+    });
+
+    testWidgets('shows nothing for 0 XP, no target or another account', (
+      tester,
+    ) async {
+      await pumpAnchoredApp(tester);
+      await earn(0);
+      await earn(2, targetID: null);
+      analytics.isActiveAccount = false;
+      await earn(2);
+      await tester.pump();
+      expect(find.byType(PointsGainedAnimation), findsNothing);
+    });
+
+    testWidgets('waits for the frame that puts the target on screen', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(targetId);
+      final page = MaterialApp(
+        home: Scaffold(
+          body: CompositedTransformTarget(
+            key: linkAndKey.key,
+            link: linkAndKey.link,
+            child: const SizedBox(width: 24, height: 24),
+          ),
+        ),
+      );
+      tester.binding.scheduleFrame();
+      await earn(2);
+      await tester.pumpWidget(page);
+      await tester.pump();
+      expect(find.byType(PointsGainedAnimation), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 2100));
+      await tester.pump();
+    });
+
+    testWidgets("bursts on a tutorial's own word, which blocks other "
+        'overlays', (tester) async {
+      await pumpAnchoredApp(tester);
+      MatrixState.pAnyState.openOverlay(
+        OverlayEntry(builder: (_) => const SizedBox.shrink()),
+        nestedOverlayKey.currentContext!,
+        rootOverlay: true,
+        overlayKey: 'tutorial',
+        canPop: false,
+        blockOverlay: true,
+      );
+      await earn(2);
+      await tester.pump();
+      expect(find.byType(PointsGainedAnimation), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 2100));
+      await tester.pump();
+      MatrixState.pAnyState.closeOverlay('tutorial');
+    });
   });
+}
+
+OneConstructUse _use(int xp) => OneConstructUse(
+  useType: ConstructUseTypeEnum.click,
+  lemma: 'país',
+  form: 'país',
+  constructType: ConstructTypeEnum.vocab,
+  category: 'NOUN',
+  metadata: ConstructUseMetaData(roomId: null, timeStamp: DateTime(2026)),
+  xp: xp,
+);
+
+/// Answers an update as the real service does, without a store.
+class _FakeAnalytics implements AnalyticsDataService {
+  bool levelsUp = false;
+
+  @override
+  bool isActiveAccount = true;
+
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
+
+  @override
+  Future<List<AnalyticsUpdateEvent>> updateLocalAnalytics(
+    AnalyticsUpdate update,
+    String language,
+  ) async => [
+    XPGainedEvent.fromUses(update.addedConstructs, 0, update.targetID),
+    if (levelsUp)
+      ConstructLevelUpEvent(
+        update.addedConstructs.first.identifier,
+        ConstructLevelEnum.greens,
+        update.targetID,
+      ),
+  ];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }

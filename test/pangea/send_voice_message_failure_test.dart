@@ -17,7 +17,7 @@ import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/send_file_failure.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_controller.dart';
-import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'get_test_client.dart';
 import 'sentry_capture_harness.dart';
 
@@ -149,7 +149,7 @@ void main() {
     final store = await SharedPreferences.getInstance();
     final unsent = _UnsentEvent(Room(id: '!1:example.com', client: client));
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -175,6 +175,52 @@ void main() {
     expect(unsent.downloads, 0);
 
     // Lets the timers that closing the app's root widget starts run out.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
+  // A Slider's value indicator lives in an OverlayPortal that is always
+  // shown, and the portal's semantics node is the size of the nearest Overlay.
+  // In a chat that was the whole chat panel, and on web the node took every
+  // mouse click there (#10411).
+  testWidgets("the seek bar's overlay layer is no bigger than the seek bar", (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final unsent = _UnsentEvent(Room(id: '!1:example.com', client: client));
+    await tester.pumpWidget(
+      TestMatrix(
+        clients: [client],
+        store: await SharedPreferences.getInstance(),
+        child: MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: AudioPlayerWidget(
+              unsent,
+              color: Colors.black,
+              linkColor: Colors.black,
+              fontSize: 12,
+              eventId: unsent.eventId,
+              roomId: unsent.room.id,
+              senderId: unsent.senderId,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final seekBar = find.byType(Slider);
+    final overlayLayer = find.descendant(
+      of: seekBar,
+      matching: find.byWidgetPredicate(
+        (widget) => '${widget.runtimeType}' == '_DeferredLayout',
+      ),
+    );
+    expect(overlayLayer, findsOneWidget);
+    expect(tester.getSize(overlayLayer), tester.getSize(seekBar));
+
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 1));
   });
@@ -244,22 +290,4 @@ class _UnsentEvent extends Event {
     downloads++;
     return MatrixFile(bytes: Uint8List(1), name: 'recording.wav');
   }
-}
-
-/// Skips the app start-up in [MatrixState.initState], which needs plugins.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
 }

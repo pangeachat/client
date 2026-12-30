@@ -3,11 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
-import 'package:fluffychat/features/activity_sessions/activity_feedback_repo.dart';
-import 'package:fluffychat/features/activity_sessions/activity_feedback_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
@@ -18,7 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_discovery
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
@@ -29,6 +28,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -44,8 +44,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_response_dialog.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
@@ -54,6 +52,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -120,6 +119,12 @@ class ActivitySessionStartPage extends StatefulWidget {
   /// while its green came from every joined course.
   final bool scopeSessionsToCourse;
 
+  /// Whether the course is still being looked up, so a null [parentId] means
+  /// "not known yet" rather than "none". The page shows at once either way;
+  /// only what depends on the course waits, so a session can't start
+  /// attributed to no course (#10363).
+  final bool parentPending;
+
   const ActivitySessionStartPage({
     super.key,
     required this.activityId,
@@ -127,17 +132,14 @@ class ActivitySessionStartPage extends StatefulWidget {
     this.roomId,
     this.launch = false,
     this.scopeSessionsToCourse = false,
+    this.parentPending = false,
   });
 
   @override
   ActivitySessionStartState createState() => ActivitySessionStartState();
 }
 
-// AnalyticsUpdater: this page is reachable from the world map with no chat
-// open, so it must host its own XP/growth listeners for the collectable
-// vocab chips (#8613).
-class ActivitySessionStartState extends State<ActivitySessionStartPage>
-    with AnalyticsUpdater {
+class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   bool loading = true;
 
   /// Set while the start is a step in (the level choice): the top-left back
@@ -154,6 +156,11 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// activity's sessions without the one the learner is invited to.
   bool _sessionReadEnded = false;
 
+  /// The page's read of its plan has not ended. The plan may be on screen
+  /// already, from the copy on the device, but its uploaded pictures may have
+  /// no address yet.
+  bool planReadPending = false;
+
   Object? error;
 
   /// The backend confirmed this activity no longer exists (404). [activity]
@@ -164,11 +171,24 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool activityRemoved = false;
 
   ActivityPlanModel? activity;
+
+  /// Reads the plan again while it is shown in its original language and its
+  /// translation is on its way.
+  PendingTranslationReread<ActivityPlanLookup>? _translationReread;
+
+  /// About as long as one translation takes.
+  static const Duration _translationInterval = Duration(seconds: 3);
+
+  /// Whether the page says that its text is being translated.
+  bool get translating => _translationReread?.isActive ?? false;
   late ActivitySessionSummariesModel _roomSummariesModel;
 
   /// The learner's saved sessions of this activity outside the course in
   /// context (#9559), for the finished view's "Other courses".
   Map<String, RoomSummaryResponse> _otherCompletedSessions = const {};
+
+  /// The ones among [_otherCompletedSessions] still being read.
+  final Set<String> _otherCompletedBeingRead = {};
 
   bool showInstructions = false;
 
@@ -307,6 +327,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       _load();
       _syncTutorialRegistration();
       _subscribeTutorialRoomState();
+    } else if (_scopeId(oldWidget) != _scopeId(widget)) {
+      // The sessions on the page are the other scope's.
+      setState(_initSummariesFromCache);
+      unawaited(_loadSummary());
     }
     // Unconditional: the launch flag alone flips [_sessionState] to role
     // selection with no id change, and narrow layouts publish no focus token
@@ -314,10 +338,32 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     _maybeStartStartPageTutorials();
   }
 
+  /// The course that scopes [page]'s join list, by id ([_sessionScope]).
+  static String? _scopeId(ActivitySessionStartPage page) =>
+      page.scopeSessionsToCourse ? page.parentId : null;
+
+  /// A page taken out of the tree is cut off from its ancestors while
+  /// [mounted] still says true, so it stops hearing the map's reads until it
+  /// is put back.
+  @override
+  void deactivate() {
+    DiscoveredSessionsCache.instance.removeListener(
+      _onDiscoveredSessionsChanged,
+    );
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    DiscoveredSessionsCache.instance.addListener(_onDiscoveredSessionsChanged);
+  }
+
   @override
   void dispose() {
     // The next activity opens at the usual height until its CTAs measure.
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
+    _translationReread?.cancel();
     scrollController.dispose();
     pickedRoleNotifier.dispose();
     stepBack.dispose();
@@ -383,9 +429,30 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         : null;
   }
 
-  /// The preview hasn't said yet whether this learner's invite still has a
-  /// seat, so the page can't offer one.
-  bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
+  /// What one goal pays in the session on this page: what the session saved,
+  /// from its room once that has synced, else from its preview. Before there
+  /// is a session, what the level picked for it will pay.
+  int get goalXp {
+    final roomId = widget.roomId;
+    if (roomId == null) return PlayLevelIntent.peek(widget.activityId).goalXp;
+    final room = activityRoom;
+    return room?.getState(PangeaEventTypes.activityPlan) != null
+        ? room!.goalXp
+        : _roomSummariesModel.getRoomSummary(roomId)?.goalXp ?? kGoalXp;
+  }
+
+  /// A new session can't be made yet: its course isn't known, or the plan's
+  /// pictures have no address, one of which becomes the session's avatar.
+  bool get awaitingLaunch =>
+      widget.roomId == null && (widget.parentPending || planReadPending);
+
+  /// The preview hasn't said yet which seats are taken in the session a ping,
+  /// a push or a link led to, or whether it can still be joined, so the page
+  /// can't offer a seat in it. A member's seats come from the room instead.
+  bool get awaitingLinkedSession =>
+      widget.roomId != null &&
+      activityRoom?.membership != Membership.join &&
+      !_sessionReadEnded;
 
   /// The session this learner is invited to has finished. Only the preview
   /// can say, because an invite's local state carries no roles. Finished is
@@ -399,6 +466,20 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// for every joined course's — so a pin the map showed joinable always finds
   /// its session here, never a green pin that dead-ends at Start (#9026).
   Room? get _sessionScope => widget.scopeSessionsToCourse ? courseParent : null;
+
+  /// Whether nobody new can join the session on show
+  /// ([RoomSummaryResponse.closedToNewMembers]), as of the page's last read.
+  bool get sessionClosedToNewMembers {
+    final roomId = widget.roomId;
+    return roomId != null &&
+        _roomSummariesModel.getRoomSummary(roomId)?.closedToNewMembers == true;
+  }
+
+  /// Whether a ping, a push or a link led to a session this learner cannot
+  /// join: closed to new members, and they hold no invite to it (the page's
+  /// read clears the mark for an invitee, [openToInvitees]).
+  bool get linkedSessionClosed =>
+      sessionClosedToNewMembers && activityRoom?.membership != Membership.join;
 
   Map<String, ActivityRoleModel> get assignedRoles {
     final roomId = widget.roomId;
@@ -429,25 +510,42 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         activity?.versionId == pinned;
   }
 
+  /// The plan this page can show before its read: the one on screen when it
+  /// is still the right one, else the copy on the device. A session's must be
+  /// the version it is pinned to, since role ids differ between versions and
+  /// another's would show taken roles as open (#8213). So a session whose
+  /// version isn't known here waits for the read.
+  ActivityPlanModel? get _planOnDevice {
+    if (_showsSessionPlan) return activity;
+    final pinned = activityRoom?.pinnedActivityVersionId;
+    if (widget.roomId != null && pinned == null) return null;
+    final repo = ActivityPlanRepo.instance;
+    if (repo.isKnownRemoved(widget.activityId)) return null;
+    return repo.cachedPlan(widget.activityId, version: pinned);
+  }
+
   Future<void> _load() async {
     final activityId = widget.activityId;
     final roomId = widget.roomId;
-    final keepsPlan = _showsSessionPlan;
+    final planOnDevice = _planOnDevice;
+    _translationReread?.cancel();
+    _translationReread = null;
+    setState(() {
+      activity = planOnDevice ?? activity;
+      loading = planOnDevice == null;
+      planReadPending = true;
+      error = null;
+      activityRemoved = false;
+    });
+    // Beside the activity's read, which it needs nothing from. Never awaited,
+    // so a slow or stalled read of the sessions cannot block the
+    // activity-or-error render (#7085, #7159).
+    unawaited(_loadSummary());
     try {
-      setState(() {
-        loading = !keepsPlan;
-        error = null;
-        activityRemoved = false;
-      });
-      // Gate `loading` on the bounded activity fetch ALONE, so the page always
-      // resolves to the activity or the not-found error. The room summaries are
-      // non-essential to that render and their fetch can stall, so they load as
-      // a self-catching side-effect (below) that must never wedge the spinner
-      // (#7085, #7159).
       await _loadActivity();
     } catch (e, s) {
-      // A plan kept on screen is still good when its re-read fails.
-      if (_stillShows(activityId, roomId) && !keepsPlan) error = e;
+      // A plan already on screen is still good when its read fails.
+      if (_stillShows(activityId, roomId) && planOnDevice == null) error = e;
       ErrorHandler.logError(
         e: e,
         s: s,
@@ -459,11 +557,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       );
     }
     if (!_stillShows(activityId, roomId)) return;
-    setState(() => loading = false);
-    // Refresh summary-derived UI (member counts, role availability) when it
-    // lands; never awaited, so a slow or stalled summary fetch cannot block the
-    // activity-or-error render.
-    unawaited(_loadSummary());
+    setState(() {
+      loading = false;
+      planReadPending = false;
+    });
+    // Some saved sessions are known to be in the learner's language only by
+    // their plan, so ones the sessions' read passed over may count now.
+    if (_sessionReadEnded) unawaited(_loadOtherCompletedSessions());
     _maybeStartStartPageTutorials();
   }
 
@@ -492,6 +592,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         _maybeStartStartPageTutorials();
       }
     }
+    await _loadOtherCompletedSessions();
   }
 
   /// Re-reads this activity's sessions now and returns them. Unlike
@@ -534,17 +635,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           .map((r) => r.id),
     };
 
-    // The learner's own saved sessions of this activity, in any course or
-    // none: the finished view lists the ones outside the course in context
-    // under "Other courses", since the total over it counts them (#9559).
-    final savedIds = <String>{
-      for (final room
-          in client.savedSessionsByActivity[activityId] ?? const <Room>[])
-        room.id,
-    };
-
-    if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty && savedIds.isEmpty) {
-      if (mounted) setState(() => _summariesLoading = false);
+    if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _summariesLoading = false;
+          _sessionReadEnded = true;
+        });
+      }
       return _roomSummariesModel;
     }
     final l1Code = MatrixState.pangeaController.userController.userL1Code;
@@ -572,7 +669,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // Written first, so the join list below is that same read scoped to the
     // course in context (#9026).
     if (courseSpaceIds.isNotEmpty) {
-      DiscoveredSessionsCache.instance.updateActivity(activityId, results[0]);
+      DiscoveredSessionsCache.instance.updateActivity(
+        activityId,
+        client.openToInvitees(results[0]),
+      );
     }
     // Opened from a course, the join list offers only the sessions that
     // course lists ([_sessionScope]); a bare pin or link offers every joined
@@ -585,20 +685,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
                 course: _sessionScope,
               ) ??
               const <String, RoomSummaryResponse>{};
-    final otherSaved = await _loadOtherSavedSessions(
-      savedIds: savedIds,
-      known: {...results[0], ...results[1]},
-      inScope: {...courseSessions.keys, ...results[1].keys},
-      l1Code: l1Code,
+    final summaries = ActivitySessionSummariesModel(
+      client.openToInvitees({...courseSessions, ...results[1]}),
+      activityId: activityId,
     );
-    final summaries = ActivitySessionSummariesModel({
-      ...courseSessions,
-      ...results[1],
-    }, activityId: activityId);
     if (!_stillShows(activityId, roomId)) return summaries;
     setState(() {
       _roomSummariesModel = summaries;
-      _otherCompletedSessions = otherSaved;
       _summariesLoading = false;
       _sessionReadEnded = true;
     });
@@ -608,38 +701,66 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     return summaries;
   }
 
-  /// The learner's saved sessions of this activity that the page's own
-  /// list leaves out — played in another course, or in none — read from
-  /// [known] where the course read already has them, else in one batched
-  /// read. Best-effort: a failed read lists none of them (the total over the
-  /// view still counts them).
-  Future<Map<String, RoomSummaryResponse>> _loadOtherSavedSessions({
-    required Set<String> savedIds,
-    required Map<String, RoomSummaryResponse> known,
-    required Set<String> inScope,
-    required String? l1Code,
-  }) async {
-    final otherIds = savedIds.difference(inScope);
-    if (otherIds.isEmpty) return const {};
-    final missing = otherIds.difference(known.keys.toSet());
-    var fetched = const <String, RoomSummaryResponse>{};
-    if (missing.isNotEmpty) {
-      try {
-        fetched = await Matrix.of(context).client
-            .loadRoomSummaries(missing.toList(), l1Code: l1Code)
-            .timeoutNamed(
-              const Duration(seconds: 30),
-              'loadRoomSummaries: other courses\' sessions',
-            );
-      } catch (e, s) {
-        ErrorHandler.logError(
-          e: e,
-          s: s,
-          data: {"activityId": widget.activityId},
-        );
-      }
+  /// Reads the learner's own saved sessions of this activity that the page's
+  /// list leaves out: played in another course, or in none. The finished view
+  /// lists them under "Other courses", since the total over it counts them
+  /// (#9559). Nothing else waits for them, so they are read once the page's
+  /// own sessions are in, and only the ones that read didn't come across.
+  Future<void> _loadOtherCompletedSessions() async {
+    if (!mounted) return;
+    final activityId = widget.activityId;
+    final saved = Matrix.of(context).client.savedSessionsByActivity[activityId];
+    final discovered =
+        DiscoveredSessionsCache.instance.forActivity(activityId) ?? const {};
+    final others = {
+      for (final room in saved ?? const <Room>[])
+        if (_roomSummariesModel.getRoomSummary(room.id) == null &&
+            !_otherCompletedSessions.containsKey(room.id) &&
+            !_otherCompletedBeingRead.contains(room.id))
+          room.id,
+    };
+    if (others.isEmpty) return;
+    final unread = others.difference(discovered.keys.toSet());
+    setState(() {
+      _otherCompletedSessions = {
+        ..._otherCompletedSessions,
+        for (final id in others) id: ?discovered[id],
+      };
+      _otherCompletedBeingRead.addAll(unread);
+    });
+    if (unread.isEmpty) return;
+    final read = await _loadSavedSessions(unread);
+    if (!mounted || widget.activityId != activityId) return;
+    setState(() {
+      _otherCompletedSessions = {..._otherCompletedSessions, ...read};
+      _otherCompletedBeingRead.removeAll(unread);
+    });
+  }
+
+  /// The learner's saved sessions [roomIds], in one batched read.
+  /// Best-effort: a failed read lists none of them (the total over the
+  /// finished view still counts them).
+  Future<Map<String, RoomSummaryResponse>> _loadSavedSessions(
+    Set<String> roomIds,
+  ) async {
+    try {
+      return await Matrix.of(context).client
+          .loadRoomSummaries(
+            roomIds.toList(),
+            l1Code: MatrixState.pangeaController.userController.userL1Code,
+          )
+          .timeoutNamed(
+            const Duration(seconds: 30),
+            'loadRoomSummaries: other courses\' sessions',
+          );
+    } catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {"activityId": widget.activityId},
+      );
+      return const {};
     }
-    return {for (final id in otherIds) id: ?(known[id] ?? fetched[id])};
   }
 
   Future<void> _loadActivity() async {
@@ -664,6 +785,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     switch (lookup.status) {
       case ActivityPlanLookupStatus.found:
         activity = lookup.plan;
+        _followTranslation(lookup);
       case ActivityPlanLookupStatus.removed:
         // Removed-activity fallback ladder
         // (activity-start-page.instructions.md, "When the activity can't be
@@ -684,6 +806,35 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         // connection") (#8705).
         throw lookup.error ?? Exception("Activity plan fetch failed");
     }
+  }
+
+  void _followTranslation(ActivityPlanLookup first) {
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
+    final version = activityRoom?.pinnedActivityVersionId;
+    final repo = ActivityPlanRepo.instance;
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread(
+      every: _translationInterval,
+      read: () async {
+        final lookup = await repo.lookup(
+          activityId,
+          version: version,
+          // Behind another panel it asks nothing of its own, and takes what
+          // the repo's slower re-reads bring.
+          forceRefresh: _isFocused,
+        );
+        return lookup.plan == null
+            ? Result.error(lookup.error ?? lookup.status)
+            : Result.value(lookup);
+      },
+      pendingCount: (lookup) => lookup.translationPending ? 1 : 0,
+      onRead: (lookup) {
+        if (_stillShows(activityId, roomId)) {
+          setState(() => activity = lookup.plan);
+        }
+      },
+    )..follow(first);
   }
 
   /// Copy the activity's standalone shareable link to the clipboard. Mirrors
@@ -713,52 +864,6 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         content: Text(L10n.of(context).copiedToClipboard),
         showCloseIcon: true,
       ),
-    );
-  }
-
-  Future<void> submitActivityFeedback() async {
-    final feedback = await showDialog<String?>(
-      context: context,
-      builder: (context) {
-        return FeedbackDialog(
-          title: L10n.of(context).feedbackTitle,
-          onSubmit: (feedback) {
-            Navigator.of(context).pop(feedback);
-          },
-        );
-      },
-    );
-
-    if (feedback == null || feedback.isEmpty) {
-      return;
-    }
-
-    final resp = await showFutureLoadingDialog(
-      context: context,
-      future: () => ActivityFeedbackRepo.submitFeedback(
-        ActivityFeedbackRequest(
-          activityId: widget.activityId,
-          feedbackText: feedback,
-          userId: Matrix.of(context).client.userID!,
-          userL1: MatrixState.pangeaController.userController.userL1Code!,
-          userL2: MatrixState.pangeaController.userController.userL2Code!,
-        ),
-      ),
-    );
-
-    if (resp.isError) {
-      return;
-    }
-
-    await showDialog(
-      context: context,
-      builder: (context) {
-        return FeedbackResponseDialog(
-          title: L10n.of(context).feedbackTitle,
-          feedback: resp.result!.userFriendlyResponse,
-          description: L10n.of(context).feedbackRespDesc,
-        );
-      },
     );
   }
 
@@ -860,7 +965,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       final total = activity?.roles.length ?? 0;
       final canSelectRole = assigned < total;
 
-      if (!canSelectRole || invitedSessionFinished) {
+      if (!canSelectRole || invitedSessionFinished || linkedSessionClosed) {
         return SessionState.selectedSessionFull;
       }
 
@@ -885,41 +990,43 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool _tutorialLaunchersRegistered = false;
 
   /// Whether THIS instance is the focused start page — the only one allowed to
-  /// claim the tutorial targets and drive the sequences, because the page can
+  /// claim the tutorial targets, drive the sequences and keep asking for its
+  /// translation, because the page can
   /// be mounted twice at once (an `activity` panel and a session room's start
   /// view) and a target id has one claimant ([TutorialTarget]). Mirrors
   /// [ChatController.isFocused]: the shell publishes the one live left token;
   /// with none published, this is the single route-driven mount.
-  bool get _hostsTutorial {
+  bool get _isFocused {
     final focused = PanelFocusController.instance.focusedLeftToken;
     if (focused == null) return true;
-    try {
-      final param = PanelToken.parse(focused)?.param;
-      if (param is ActivityTokenParam) {
-        return param.activityId == widget.activityId;
-      }
-      if (param is RoomTokenParam) {
-        final roomId = widget.roomId;
-        return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
-      }
-      return false;
-    } catch (_) {
-      return false;
+    // [PanelToken.parse] returns null for a malformed token rather than
+    // throwing, so nothing here can throw.
+    final param = PanelToken.parse(focused)?.param;
+    if (param is ActivityTokenParam) {
+      return param.activityId == widget.activityId && _shows(param.roomId);
     }
+    return param is RoomTokenParam && _shows(param.id);
+  }
+
+  /// Whether this page is on the session [roomId], or on none when null.
+  bool _shows(String? roomId) {
+    final own = widget.roomId;
+    if (own == null || roomId == null) return own == roomId;
+    return shortRoomId(own) == shortRoomId(roomId);
   }
 
   /// The join list's target id, passed into the view only while this instance
   /// hosts — the non-hosting mount gets null and stays a pass-through.
   String? get openSessionsTargetId =>
-      _hostsTutorial ? TutorialTargetIds.openSessionsList : null;
+      _isFocused ? TutorialTargetIds.openSessionsList : null;
 
   /// The role grid's target id; same hosting rule as [openSessionsTargetId].
   String? get activityRolesTargetId =>
-      _hostsTutorial ? TutorialTargetIds.activityRolesList : null;
+      _isFocused ? TutorialTargetIds.activityRolesList : null;
 
   /// A level tile's target id; same hosting rule as [openSessionsTargetId].
   String? playLevelTargetId(PlayLevel level) =>
-      _hostsTutorial ? TutorialTargetIds.playLevel(level.name) : null;
+      _isFocused ? TutorialTargetIds.playLevel(level.name) : null;
 
   /// A tutorial surface changed below this state's own setState horizon —
   /// the sub-page switched ([NotStartedSessionController]), or a target
@@ -929,7 +1036,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   void _onPanelFocusChanged() {
     if (!mounted) return;
-    // The target-id getters read [_hostsTutorial]; rebuild so the pass-downs
+    // The target-id getters read [_isFocused]; rebuild so the pass-downs
     // re-evaluate before the registration check runs post-frame.
     setState(() {});
     _syncTutorialRegistration();
@@ -940,7 +1047,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// when focus moves — a non-hosting instance left registered would win the
   /// launcher slot and no-op forever.
   void _syncTutorialRegistration() {
-    final shouldHost = _hostsTutorial;
+    final shouldHost = _isFocused;
     if (shouldHost == _tutorialLaunchersRegistered) return;
     if (shouldHost) {
       _tutorials.registerLauncher(
@@ -1006,7 +1113,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   }
 
   void _checkStartPageTutorials() {
-    if (!mounted || !_hostsTutorial) return;
+    if (!mounted || !_isFocused) return;
     // An unloaded profile reports every tutorial as already seen — not a "no".
     if (!MatrixState
         .pangeaController
@@ -1025,7 +1132,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // empty or still-loading surface.
     final state = _sessionState;
     if (state == SessionState.selectRole &&
-        !awaitingInvitedSession &&
+        !awaitingLinkedSession &&
         _tutorials.isPending(TutorialEnum.activityRoles) &&
         _targetOnScreen(TutorialTargetIds.activityRolesList)) {
       _requestOrResume(TutorialSequences.activityRolesSequence);
@@ -1110,7 +1217,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
@@ -1147,7 +1254,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
@@ -1183,7 +1290,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           activity: activity,
           activityId: widget.activityId,
           summaries: _roomSummariesModel,
-          otherCompletedSessions: _otherCompletedSessions,
+          otherCompletedSessions: {
+            // Less any the page's own list has since come to hold.
+            for (final other in _otherCompletedSessions.entries)
+              if (_roomSummariesModel.getRoomSummary(other.key) == null)
+                other.key: other.value,
+          },
+          otherCompletedLoading: _otherCompletedBeingRead.isNotEmpty,
           summariesLoading: _summariesLoading,
           scrollController: scrollController,
           controller: this,

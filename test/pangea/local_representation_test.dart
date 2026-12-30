@@ -7,12 +7,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Profile;
 import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -496,6 +497,10 @@ class _LearnerSettings implements UserController {
 
   @override
   bool isToolEnabled(ToolSetting setting) => false;
+
+  /// No voice picked (#10025).
+  @override
+  Profile get profile => Profile(userSettings: UserSettings());
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

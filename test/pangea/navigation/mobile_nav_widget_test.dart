@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
@@ -50,6 +52,8 @@ void main() {
     bool showCourseShortcut = true,
     bool showCoursesItem = true,
     MobileCourseSlot? secondCourseSlot,
+    Widget? topAttachment,
+    bool topAttachmentWhileCollapsedOnly = false,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -85,6 +89,8 @@ void main() {
             tapBodyExpands: tapBodyExpands,
             hideRail: hideRail,
             rememberHeight: rememberHeight,
+            topAttachment: topAttachment,
+            topAttachmentWhileCollapsedOnly: topAttachmentWhileCollapsedOnly,
           ),
         ),
       ),
@@ -358,6 +364,33 @@ void main() {
     });
   });
 
+  testWidgets('the Courses item and the number on it read as one button', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpNav(
+      tester,
+      // The shape of the course number's badge: a labelled mark stacked on
+      // the button.
+      coursesBadgeBuilder: (child) => Stack(
+        children: [
+          child,
+          Semantics(
+            label: '2 waiting',
+            child: const SizedBox.square(dimension: 8),
+          ),
+        ],
+      ),
+    );
+
+    final node = tester
+        .getSemantics(find.bySemanticsLabel('2 waiting'))
+        .getSemanticsData();
+    expect(node.tooltip, 'Courses');
+    expect(node.flagsCollection.isButton, isTrue);
+    semantics.dispose();
+  });
+
   group('cavity open height', () {
     testWidgets('a section cavity opens at half height by default', (
       tester,
@@ -438,12 +471,13 @@ void main() {
 
       final maxHeightPx = 800.0 * 0.75;
       final height = cavityHeightOf(tester);
-      // The designed 172px peek — the compact course header (title + the
-      // labelled Mission circles, #9420), sections below the fold (#7597): above 0 (rail-only) and clearly
+      // The designed 204px peek — the compact course header (title, the
+      // Can-Do stars, the Can-Do on show and its bar), sections below the
+      // fold (#7597): above 0 (rail-only) and clearly
       // short of half. Before the rest state was derived per-build, a cold
       // mount resolved against a zero max height and rendered the 0.2 fallback
       // (120px) instead.
-      expect(height, closeTo(172.0, 1.0));
+      expect(height, closeTo(204.0, 1.0));
       expect(height, lessThan(maxHeightPx * 0.5));
     });
 
@@ -753,6 +787,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(cavityHeightOf(tester), closeTo(maxHeightPx * 0.5, 1.0));
     });
+
+    // Half of the first sheet is under the 204px small course. The second is
+    // shorter than the small course, which stops at nine tenths of it.
+    for (final (fraction, full) in [(0.4, 320.0), (0.25, 200.0)]) {
+      testWidgets('in a ${full}px sheet the course handle toggles full and the '
+          'small course, which still opens', (tester) async {
+        Future<void> tapHandle() async {
+          // The small course's body opens it too; the handle comes first.
+          await tester.tap(handleFinder().first);
+          await tester.pumpAndSettle();
+        }
+
+        await pumpNav(
+          tester,
+          activeSection: AppSection.courses,
+          cavityChild: const Text('Course card'),
+          cavityKey: 'course-a',
+          cavityDefaultsToPeek: true,
+          maxHeightFraction: fraction,
+        );
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(min(204.0, full * 0.9), 1.0));
+
+        // It is the small course, not a half one: a tap on its body opens it.
+        await tester.tap(find.text('Course card'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+      });
+    }
 
     testWidgets('drag up grows the cavity, drag down shrinks it', (
       tester,
@@ -1364,7 +1429,7 @@ void main() {
       await pumpExpandedCourse(tester, 'course-a');
 
       await pumpCourse(tester, 'course-b');
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
       expect(chevronIsExpanded(tester), isFalse);
     });
 
@@ -1462,7 +1527,7 @@ void main() {
       final height = cavityHeightOf(tester);
       expect(
         height,
-        closeTo(172.0, 1.0), // the course peek, NOT the chats key's full
+        closeTo(204.0, 1.0), // the course peek, NOT the chats key's full
         reason: 'a different key must not inherit the previous key\'s height',
       );
       expect(height, lessThan(maxHeightPx));
@@ -1613,7 +1678,7 @@ void main() {
       tester,
     ) async {
       await pumpCourseCavity(tester);
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
 
       // Tap the field, then let the keyboard the tap summoned arrive.
       await tester.tap(find.byType(TextField));
@@ -1665,7 +1730,7 @@ void main() {
       // not the full the keyboard forced (#7332, #7609).
       await unmountNav(tester);
       await pumpCourseCavity(tester);
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
     });
 
     testWidgets('holds the floor — but does not grow — without cavity focus', (
@@ -1805,6 +1870,167 @@ void main() {
       // bar renders at opacity 0 for the rest of the process.
       await pumpNav(tester, onCavityFullChanged: reports.add);
       expect(reports.last, isFalse);
+    });
+  });
+
+  // #10372: a course map's notice rides above the course sheet only while the
+  // sheet rests at its peek. A sheet drawn taller leaves too little map for
+  // the notice to be about, and at full height no room above for it.
+  group('an attachment for the collapsed rest only', () {
+    const rider = ValueKey('rider');
+
+    Future<void> pumpCourse(
+      WidgetTester tester, {
+      required bool whileCollapsedOnly,
+    }) => pumpNav(
+      tester,
+      activeSection: AppSection.courses,
+      cavityChild: const Text('Course card'),
+      cavityKey: 'course-a',
+      cavityContextId: 'course-a',
+      cavityDefaultsToPeek: true,
+      topAttachment: const SizedBox(key: rider, height: 48),
+      topAttachmentWhileCollapsedOnly: whileCollapsedOnly,
+    );
+
+    testWidgets('shows above a course at its peek, and over the bare rail', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      expect(find.byKey(rider), findsOneWidget);
+      await unmountNav(tester);
+
+      await pumpNav(
+        tester,
+        topAttachment: const SizedBox(key: rider, height: 48),
+        topAttachmentWhileCollapsedOnly: true,
+      );
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('leaves when the sheet is opened, and returns at the peek', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+
+      // Expand (tap-the-body, #7609).
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), greaterThan(peek));
+      expect(find.byKey(rider), findsNothing);
+
+      // Back down to the peek by the handle's drag.
+      await tester.drag(handleFinder(), const Offset(0, 600));
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('waits for a sheet closing from full to reach the peek', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(rider), findsNothing);
+
+      // The handle closes it: collapsed by name at once, still drawn tall.
+      await tester.tap(handleFinder());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('a stepped drag of the sheet raises no error', (tester) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(handleFinder().first),
+      );
+      for (var i = 0; i < 5; i++) {
+        await gesture.moveBy(const Offset(0, -30));
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(tester.takeException(), isNull, reason: 'step $i');
+      }
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      await gesture.up();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('the search bar\'s kind of attachment rides at every height', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: false);
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(rider), findsOneWidget);
+    });
+  });
+
+  // #10319: the box is drawn over the map, so the map's cards and mid pins
+  // keep clear of it at the height it is drawn, and of nothing above it.
+  group('map pin obstacle', () {
+    Rect obstacleOnScreen(WidgetTester tester) => MapPinObstacles.instance
+        .rectsIn(tester.renderObject<RenderBox>(find.byType(MaterialApp)))
+        .single;
+
+    testWidgets('the rail alone covers only the bottom of the screen', (
+      tester,
+    ) async {
+      await pumpNav(tester);
+      final rect = obstacleOnScreen(tester);
+      // The rounded box as drawn, inside the 12 px margin around it.
+      expect(rect.left, 12);
+      expect(rect.right, 400 - 12);
+      expect(rect.bottom, 800 - 12);
+      expect(rect.top, greaterThan(800 * 0.75));
+    });
+
+    testWidgets('what rides above the box is not marked by it', (tester) async {
+      // The search bar marks its own drawn parts: the room beside them
+      // shows the map.
+      await pumpNav(
+        tester,
+        topAttachment: const SizedBox(key: ValueKey('rider'), height: 48),
+      );
+      final rider = tester.getRect(find.byKey(const ValueKey('rider')));
+      final rect = obstacleOnScreen(tester);
+      expect(rect.top, greaterThanOrEqualTo(rider.bottom));
+    });
+
+    testWidgets('a course sheet raises it to the sheet\'s top', (tester) async {
+      await pumpNav(tester);
+      final railOnly = obstacleOnScreen(tester);
+      await unmountNav(tester);
+
+      await pumpNav(
+        tester,
+        activeSection: AppSection.courses,
+        cavityChild: const Text('Course card'),
+        cavityKey: 'course-a',
+        cavityDefaultsToPeek: true,
+      );
+      final cavity = tester.getRect(find.byKey(const ValueKey('navCavityBox')));
+      final withSheet = obstacleOnScreen(tester);
+      expect(withSheet.top, lessThanOrEqualTo(cavity.top));
+      // The map's credits sit above the sheet, not the menu row (#10375).
+      expect(
+        MapPinObstacles.instance.bottomMenuTopIn(
+          tester.renderObject<RenderBox>(find.byType(MaterialApp)),
+        ),
+        withSheet.top,
+      );
+      expect(withSheet.top, lessThan(railOnly.top - cavity.height + 1));
+      expect(withSheet.bottom, 800 - 12);
     });
   });
 }

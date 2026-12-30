@@ -13,15 +13,15 @@ Onboarding asks a new user whether they teach or learn, the language they speak,
 
 Onboarding is a series of pages:
 
-1. **Profile.** A display name and an avatar, which starts as a random pick from a preset list.
+1. **Profile.** A display name, an optional bio, and an avatar: their own photo, or a preset picked at random until they choose.
 2. **Role.** Learner or teacher.
-3. **Class code.** Asks for a class code. Someone whose class link, opened before signing up, has joined them skips this page.
+3. **Class code.** Asks for a class code. Someone already in a course, by class link or emailed invitation, skips this page.
 4. **Languages.** The language they learn or teach, and the one they already speak, which starts on the device's language. The two must differ. Skipped when a joined course supplies them.
 5. **Level.** Their CEFR level, or the level they teach. Skipped when a joined course supplies it.
 6. **Course:**
    - Someone who joined a course sees a welcome page for it, which says when its teachers [can see their progress](../../../.github/.github/instructions/course-analytics-access.instructions.md).
    - A teacher in no course can request a course built on their textbook, or skip.
-7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no seat and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once.
+7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no Pro already and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once. An account given Pro sees [its notice](subscriptions.instructions.md#managing-a-subscription) here instead.
 
 They land in their course if they joined one; otherwise on the world map, where the first tutorial starts.
 
@@ -31,7 +31,7 @@ Each page, setup and a teacher's language question included, names the signed-in
 
 ### What onboarding reads and saves
 
-The pages start from the account's saved choices, and save the name, avatar, role, languages and level to it as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
+The pages start from the account's saved choices, and save each page's choices as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
 
 When a save fails, the page shows the error and stays until Next works; offline, it asks them to retry online. The class-code and course request pages can be skipped. On the profile, role, level and trial pages, a failed save does not stop the person (a [refused name](../../../synapse-pangea-chat/.github/instructions/name-checks.instructions.md) does), and the role is saved again with their languages.
 
@@ -62,4 +62,4 @@ A teacher gives their name, institution, and textbook or curriculum. Submitting 
 ## Future work
 
 - Keep choices on the device when a save fails offline, and save them once back online.
-- Offer a learner with no class code or link their L2's central course, or a course of their own if they decline, so every learner lands in a course. Teachers aren't offered one.
+- Offer a learner with no class code or link a public course for their L2, as [where a learner lands](../../../.github/.github/instructions/course-spaces.instructions.md#where-a-learner-lands) describes.

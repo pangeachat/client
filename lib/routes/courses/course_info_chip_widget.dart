@@ -4,6 +4,7 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -77,8 +78,8 @@ class CourseInfoChips extends StatefulWidget {
   /// and can't count a different activity set than the panel renders.
   final String? courseRoomId;
 
-  /// The list and pins of a course the learner has not joined, from its room
-  /// preview (client#9848). A joined [courseRoomId]'s own list wins.
+  /// The list of a course the learner has not joined, from its room preview
+  /// (client#9848). A joined [courseRoomId]'s own list wins.
   final CourseListRules? listRules;
 
   /// Leads the row as a [CourseMembersChip] when set. It lives in this wrap,
@@ -125,7 +126,18 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
   @override
   void initState() {
     super.initState();
+    CourseReloadRequests.notifier.addListener(_retryFailedLoad);
     _loadOutline();
+  }
+
+  @override
+  void dispose() {
+    CourseReloadRequests.notifier.removeListener(_retryFailedLoad);
+    super.dispose();
+  }
+
+  void _retryFailedLoad() {
+    if (_outline == null) _loadOutline();
   }
 
   @override
@@ -145,9 +157,9 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
     // is nothing to clear and setState would be premature.
     if (_outline != null) setState(() => _outline = null);
 
-    // Shown as the course shows it: a joined course's own list, else its
-    // activity pins, or a previewed course's from its room preview; a plan
-    // with no course (the plan picker) shows its own selections.
+    // Shown as the course shows it: a joined course's own list, or a
+    // previewed course's from its room preview; a plan with no course (the
+    // plan picker) shows its own selections.
     // `QuestRepo.outline` caches one outline per quest, shared by every course
     // built from it, so the course's list has to be applied per course.
     // Without it the chip would count activities the course panel does not

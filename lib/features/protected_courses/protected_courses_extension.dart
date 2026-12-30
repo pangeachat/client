@@ -7,11 +7,12 @@ import 'package:matrix/matrix_api_lite/generated/api.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// What `course_management/mine` says about the signed-in account
 /// (managed-accounts.instructions.md): the courses managing it, its unseen
-/// graduations, and the Protected courses asking to manage it.
+/// graduations, and the courses made Protected with the student in them.
 class ProtectedCourseStatus {
   /// The courses managing the account. A course the student admins keeps its
   /// record, but its controls do not apply, so it is not shown as managing.
@@ -21,7 +22,10 @@ class ProtectedCourseStatus {
   /// included: their own controls, which the call button reads.
   final List<ManagingCourse> courses;
   final List<String> graduations;
-  final List<String> asked;
+
+  /// The courses that manage the account since they were made Protected with
+  /// the student already in them, which the app has not told them yet.
+  final List<MadeProtected> madeProtected;
 
   /// Whether the account may take part in its managing courses' chats and
   /// sessions (the effective `in_course.other_courses`); null when `/mine`
@@ -50,7 +54,7 @@ class ProtectedCourseStatus {
     this.managedBy = const [],
     this.courses = const [],
     this.graduations = const [],
-    this.asked = const [],
+    this.madeProtected = const [],
     this.courseChatsAllowed,
     this.otherCoursesAllowed,
     this.suspension,
@@ -73,7 +77,14 @@ class ProtectedCourseStatus {
               ManagingCourse.fromJson(roomId, c),
         ],
         graduations: _roomIds(_entries(json['graduations'])),
-        asked: _roomIds(_entries(json['asked'])),
+        madeProtected: [
+          for (final c in _entries(json['made_protected']))
+            if (c case {
+              'room_id': final String roomId,
+              'protected_by': final String by,
+            })
+              MadeProtected(roomId, by: by),
+        ],
         courseChatsAllowed: switch (json['controls']) {
           {'in_course': {'other_courses': final bool allowed}} => allowed,
           _ => null,
@@ -84,6 +95,14 @@ class ProtectedCourseStatus {
         },
         suspension: AccountSuspension.read(json['suspension']),
       );
+}
+
+/// A course made Protected with the student in it, and the educator who did.
+class MadeProtected {
+  final String roomId;
+  final String by;
+
+  const MadeProtected(this.roomId, {required this.by});
 }
 
 /// `/mine`'s `suspension` (synapse-pangea-chat student_invitations
@@ -237,13 +256,9 @@ extension ProtectedCoursesExtension on Client {
   Future<ProtectedCourseStatus> protectedCourseStatus() async =>
       ProtectedCourseStatus.fromJson(await _courseManagement('GET', 'mine'));
 
-  /// Accepts or declines a Protected course's ask to manage the account.
-  /// Declining takes the student out of the course.
-  Future<void> answerManagement(String roomId, {required bool accept}) =>
-      _courseManagement('POST', 'answer', {
-        'room_id': roomId,
-        'accept': accept,
-      });
+  /// The student has read that this course manages their account.
+  Future<void> markMadeProtectedSeen(String roomId) =>
+      _courseManagement('POST', 'protected_seen', {'room_id': roomId});
 
   Future<void> markGraduationSeen(String roomId) =>
       _courseManagement('POST', 'graduation_seen', {'room_id': roomId});
@@ -323,10 +338,55 @@ extension ProtectedCourseRoom on Room {
   /// Protected course's member who is not its admin is taken to be managed.
   /// A course whose Protected setting the app has not loaded yet reads as not
   /// Protected, so Leave can still show on it until the setting loads.
+  /// Nor to a course's teacher when no other teacher holds her level: the
+  /// homeserver refuses that leave, since a level stays listed after its
+  /// holder leaves (a sole owner leaving only admins could not be replaced).
   bool get offersLeave {
+    if (isSpace && _isCourse && isRoomAdmin && !_anotherTeacherAtMyLevel) {
+      return false;
+    }
     if (!isSpace || !isProtectedCourse || isRoomAdmin) return true;
     final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
     if (status == null) return false;
     return !status.managedBy.contains(id);
+  }
+
+  /// A course, as the homeserver tells one: a non-empty course plan.
+  bool get _isCourse =>
+      getState(PangeaEventTypes.coursePlan)?.content.isNotEmpty ?? false;
+
+  /// Another teacher at or above the user's level who is still joined, the
+  /// homeserver's leave rule: on this homeserver, at instructor power or
+  /// above, and not a bot (`bot`, `bot-*`, `*-bot`, as the server reads one).
+  /// One whose membership the app has not loaded (members load lazily)
+  /// counts, as does one the server knows is deactivated: Leave is hidden
+  /// only when the app can tell nobody else would hold the course, and the
+  /// server refuses the rest.
+  bool get _anotherTeacherAtMyLevel {
+    final me = client.userID;
+    final users = getState(EventTypes.RoomPowerLevels)?.content['users'];
+    if (me == null || users is! Map) return true;
+    final mine = ownPowerLevel;
+    final server = me.domain;
+    return users.entries.any((entry) {
+      final userId = entry.key;
+      final level = entry.value;
+      if (userId is! String || level is! int) return false;
+      if (userId == me || userId.domain != server) return false;
+      final local = userId.localpart ?? '';
+      if (local == 'bot' ||
+          local.startsWith('bot-') ||
+          local.endsWith('-bot')) {
+        return false;
+      }
+      if (level < mine || level < SpaceConstants.powerLevelOfAdmin) {
+        return false;
+      }
+      final membership = getState(
+        EventTypes.RoomMember,
+        userId,
+      )?.content['membership'];
+      return membership == null || membership == Membership.join.name;
+    });
   }
 }

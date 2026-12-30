@@ -5,6 +5,7 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart'
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/language_service.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
@@ -236,4 +237,9 @@ class _TrialPageProvider implements TrialInfoProvider {
 
   @override
   Future<void> setShowedTrialPage() async {}
+  @override
+  List<ProGift> get proGiftsToAnnounce => const [];
+
+  @override
+  Future<void> markProGiftsAnnounced(List<ProGift> gifts) async {}
 }

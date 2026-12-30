@@ -83,12 +83,14 @@ class IosCallScreen {
 
   static const _channel = MethodChannel('chat.pangea/call_screen');
 
-  /// Marks the notification [tellMicrophoneOff] shows: tapping it opens
-  /// Pangea Chat's page in Settings rather than a chat.
-  static const microphoneSettingsTap = 'pangea_microphone_settings';
+  /// Marks the notification [tellMicrophoneOff] shows: tapping it gets the
+  /// microphone turned on rather than opening a chat.
+  static const microphoneTap = 'pangea_microphone_settings';
 
   final _rings = StreamController<CallScreenRing>.broadcast();
   final _answers = StreamController<CallScreenRing>.broadcast();
+  final _answersWithoutMicrophone =
+      StreamController<CallScreenRing>.broadcast();
   final _ends = StreamController<CallScreenEnd>.broadcast();
   final _mutes = StreamController<bool>.broadcast();
 
@@ -102,6 +104,13 @@ class IosCallScreen {
 
   /// Rings the learner answered on the call screen.
   Stream<CallScreenRing> get answers => _answers.stream;
+
+  /// Rings the learner answered on the call screen that it refused, because
+  /// iOS had never asked for the microphone and could not ask with the app
+  /// out of sight. The call screen has ended them, and they never reach
+  /// [answers].
+  Stream<CallScreenRing> get answersWithoutMicrophone =>
+      _answersWithoutMicrophone.stream;
 
   /// Calls the learner ended on the call screen.
   Stream<CallScreenEnd> get ends => _ends.stream;
@@ -134,6 +143,8 @@ class IosCallScreen {
         _rings.add(CallScreenRing.fromMap(args));
       case 'answer':
         _answers.add(CallScreenRing.fromMap(args));
+      case 'answerWithoutMicrophone':
+        _answersWithoutMicrophone.add(CallScreenRing.fromMap(args));
       case 'end':
         _ends.add(
           CallScreenEnd(
@@ -170,30 +181,55 @@ class IosCallScreen {
       (await Permission.microphone.status).isGranted;
 
   /// Tells the learner that a call they answered on the call screen did not
-  /// connect because the microphone is off. iOS does not let the app ask
-  /// again once it has been turned off, so the notification takes them to
-  /// where they can turn it on.
+  /// connect because the microphone is off, or because iOS had never asked
+  /// for it (see [answersWithoutMicrophone]). Tapping the notification gets
+  /// it turned on (see [turnOnMicrophone]).
   Future<void> tellMicrophoneOff(
     L10n l10n, {
     required String account,
     required String roomId,
     required String eventId,
-  }) => FlutterLocalNotificationsPlugin().show(
-    eventId.hashCode,
-    l10n.callMicrophoneOffTitle,
-    l10n.callMicrophoneOffMessage,
-    const NotificationDetails(iOS: DarwinNotificationDetails()),
-    payload: FluffyChatPushPayload(
-      account,
-      roomId,
-      eventId,
-      additionalData: {microphoneSettingsTap: 'true'},
-    ).toString(),
-  );
+  }) async {
+    // On iOS "denied" is the status before iOS has ever asked.
+    final neverAsked = (await Permission.microphone.status).isDenied;
+    await FlutterLocalNotificationsPlugin().show(
+      eventId.hashCode,
+      l10n.callMicrophoneOffTitle,
+      neverAsked
+          ? l10n.callMicrophoneAskMessage
+          : l10n.callMicrophoneOffMessage,
+      const NotificationDetails(iOS: DarwinNotificationDetails()),
+      payload: FluffyChatPushPayload(
+        account,
+        roomId,
+        eventId,
+        additionalData: {microphoneTap: 'true'},
+      ).toString(),
+    );
+  }
+
+  /// Gets the microphone turned on from the [tellMicrophoneOff] notification:
+  /// iOS's own prompt if it has never asked, otherwise Pangea Chat's page in
+  /// Settings, the only place iOS lets the learner change their answer.
+  /// Decided at the tap, since the learner may have answered in between: if
+  /// they have allowed it, the tap only opens the app.
+  static Future<void> turnOnMicrophone() async {
+    final status = await Permission.microphone.status;
+    if (status.isGranted) return;
+    // On iOS "denied" is the status before iOS has ever asked.
+    if (status.isDenied) {
+      await Permission.microphone.request();
+    } else {
+      await openAppSettings();
+    }
+  }
 
   /// Gives the audio session back to the app, for calls made inside it, once
-  /// the call answered on the call screen has released its media.
+  /// the call answered on the call screen has released its media, or when the
+  /// answer started no call. The call screen is told first, so iOS turning the
+  /// session off afterwards does not gate the engine off again.
   Future<void> returnAudioSession() async {
+    await _channel.invokeMethod<void>('audioReturned');
     await AudioManager.instance.setAudioSessionManagementMode(
       AudioSessionManagementMode.automatic,
     );

@@ -21,6 +21,7 @@ import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 const _profileFieldRoute =
     '/client/unstable/uk.tcpip.msc4133/profile/'
@@ -49,13 +50,6 @@ class _GatedProfileApi extends FakeMatrixApi {
     }
     return super.mockIntercept(request);
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-  final Client _client;
-  @override
-  Client get client => _client;
 }
 
 /// #8611 — the public profile goes up as one blob, from four call sites,
@@ -117,7 +111,7 @@ void main() {
     );
 
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     MatrixState.pangeaController.userController.setPublicProfile(
       PublicProfileModel(analytics: AnalyticsProfileModel()),

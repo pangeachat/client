@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
 /// What the persistent world map is currently scoped to (world_v2 "Map
@@ -39,13 +40,46 @@ class CourseMapContext extends MapContext {
   /// The Mission the map shows, given this course's resolved [progress]:
   /// [missionId] when it is one of the course's Missions, else the course's
   /// current (anchor) Mission — so a stale or filtered-out `?mission=` lands
-  /// on the same Mission the course page's circles fall back to. Null before
-  /// the course's progression resolves.
-  String? selectedMissionIn(QuestProgress? progress) {
-    if (progress == null) return null;
+  /// on the same Mission the course page's stars fall back to.
+  ///
+  /// A course in another language than the learner's resolves no progress, yet
+  /// its stars still switch (#9784), so without [progress] the Mission is
+  /// read from the course's [outline] the way the course page reads it: the
+  /// picked one, else the one the class is on at [now], else the first. Null
+  /// when neither has landed yet.
+  ///
+  /// [savedCompleted] is the Missions the progress saved for that course
+  /// leaves complete, when there is a saved record: the course opens on the
+  /// first it leaves unfinished, as the course page does.
+  String? selectedMissionIn(
+    QuestProgress? progress, {
+    CourseLoOutline? outline,
+    DateTime? now,
+    Set<String>? savedCompleted,
+  }) {
     final picked = missionId;
-    if (picked != null && progress.rollup.containsKey(picked)) return picked;
-    return progress.anchorMissionId;
+    if (progress != null) {
+      if (picked != null && progress.rollup.containsKey(picked)) return picked;
+      return progress.anchorMissionId;
+    }
+    if (outline == null) return null;
+    // Only a Mission with an activity is shown, as in the resolver's rollup.
+    final shown = [
+      for (final id in outline.orderedLoIds)
+        if (outline.activityIdsByLo[id]?.isNotEmpty ?? false) id,
+    ];
+    if (shown.isEmpty) return null;
+    if (picked != null && shown.contains(picked)) return picked;
+    final opening = CourseLoOutline.openingIndexWithoutProgress(
+      [for (final id in shown) outline.dueAtByLo[id]],
+      now ?? DateTime.now(),
+      completed: savedCompleted == null
+          ? null
+          : [for (final id in shown) savedCompleted.contains(id)],
+    );
+    // A course its saved progress leaves finished has no Mission to show,
+    // as a finished course with resolved progress has none.
+    return opening == null ? null : shown[opening];
   }
 
   @override
@@ -71,7 +105,7 @@ class CoursePreviewMapContext extends CourseMapContext {
 
   const CoursePreviewMapContext(super.coursePlanId, {this.roomId});
 
-  /// The previewed course's own list and pins (client#9848); none for a plan.
+  /// The previewed course's own list (client#9848); none for a plan.
   CourseListRules get listRules =>
       CoursePreviewPlans.rulesFor(roomId) ?? CourseListRules.none;
 
@@ -86,7 +120,7 @@ class CoursePreviewMapContext extends CourseMapContext {
 }
 
 /// The browse-preview's room → plan-uuid resolution (#7826), with the
-/// course's own list and pins from the same room preview (client#9848). The
+/// course's own list from the same room preview (client#9848). The
 /// own flow's plan id rides the URL, but the browse preview only knows its
 /// room id until the room summary lands — the page publishes the resolved
 /// uuid here (which also sets the live context), and the shell reads it on
@@ -162,7 +196,7 @@ abstract class ActivitySheetCtaHeight {
     if ((notifier.value - height).abs() > 0.5) notifier.value = height;
   }
 
-  /// The cavity handle, the start page's app bar, and its info row: what the
+  /// The cavity handle, the start page's app bar, and its credit row: what the
   /// minimized sheet holds above the CTA area. An estimate, so a sliver of
   /// the content may peek below the buttons — preferred to snapping the sheet
   /// to a content boundary.

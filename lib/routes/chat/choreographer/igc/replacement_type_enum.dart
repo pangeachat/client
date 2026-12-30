@@ -122,12 +122,6 @@ extension SpanDataTypeEnumExt on ReplacementTypeEnum {
   /// Whether this type should be auto-applied without user interaction.
   bool get isAutoApply => autoApplyTypes.contains(this);
 
-  /// Whether this is a grammar-related type (for analytics grouping).
-  bool get isGrammarType => grammarTypes.contains(this);
-
-  /// Whether this is a word-choice-related type (for analytics grouping).
-  bool get isWordChoiceType => wordChoiceTypes.contains(this);
-
   /// Convert enum to snake_case string for JSON serialization.
   String get name {
     switch (this) {

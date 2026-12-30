@@ -20,15 +20,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/courses/add_course_tile.dart';
 import 'package:fluffychat/routes/courses/find_course_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import '../fake_matrix.dart';
 
 /// The browse page shows the access pills and they narrow the list (#9358;
 /// course-preview.instructions.md).
@@ -134,7 +126,7 @@ void main() {
     client.homeserver = Uri.parse('https://matrix.test');
     client.bearerToken = 'syt_test';
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -155,7 +147,7 @@ void main() {
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
           home: Provider<MatrixState>.value(
-            value: _FakeMatrixState(client),
+            value: FakeMatrixState(client),
             child: const FindCoursePage(
               closeButton: SizedBox.shrink(),
               showAll: true,

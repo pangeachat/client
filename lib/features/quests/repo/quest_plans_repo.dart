@@ -188,6 +188,11 @@ class QuestPlansRepo {
     _failedCovers.addAll(questIds);
   }
 
+  /// Lowest level first, newest first within a level. The level is stored as
+  /// its code, so this orders A1 to C2 and puts `PREA1` last; a caller that
+  /// wants Pre-A1 first reads it on its own (see [NewCourseSearchController]).
+  static const String _levelThenNewest = 'req.target_cefr,-createdAt';
+
   /// Translate a v1-style [CourseFilter] into a v3 quest-plans `where` clause.
   /// Field names differ (v1: top-level ``l1``/``l2``/``cefrLevel``; v3: nested
   /// under ``req.target_l1``/``req.target_language``/``req.target_cefr``).
@@ -221,6 +226,11 @@ class QuestPlansRepo {
         'req.target_cefr': {'equals': filter.cefrLevel!.string},
       });
     }
+    if (filter.exceptCefrLevel != null) {
+      clauses.add({
+        'req.target_cefr': {'not_equals': filter.exceptCefrLevel!.string},
+      });
+    }
     if (clauses.length == 1) return clauses.first;
     return {'and': clauses};
   }
@@ -239,6 +249,7 @@ class QuestPlansRepo {
       page: page,
       limit: limit,
       where: _whereFor(filter),
+      sort: _levelThenNewest,
       depth: 0,
     );
     final imageUrls = await _resolveImageUrls(resp.docs);

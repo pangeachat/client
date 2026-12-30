@@ -5,9 +5,37 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 /// Groups identifiers that are the same word written with different casing
 /// ("Hello", "hello"), so the learner sees one word with one XP total and not
 /// a duplicate per spelling.
+///
+/// The table holds one target language at a time, the one named by
+/// [language]: the sidebar's Vocab and Grammar totals are read from it, so a
+/// use in any other language must not reach it (#10173).
 class ConstructMergeTable {
   Map<String, Set<ConstructIdentifier>> lemmaTypeGroups = {};
   final Map<ConstructIdentifier, ConstructIdentifier> caseInsensitive = {};
+
+  /// The language whose constructs the table holds, or null before one is
+  /// loaded and after [clear].
+  String? get language => _language;
+  String? _language;
+
+  /// Makes the table [language]'s. Switching from another language empties
+  /// it first, so no construct of the old language is counted for the new.
+  void holdLanguage(String language) {
+    if (_language == language) return;
+    clear();
+    _language = language;
+  }
+
+  /// [addConstructsByUses] for uses filed under [language], which are skipped
+  /// unless the table holds that language.
+  void addLanguageUses(
+    List<OneConstructUse> uses,
+    Set<ConstructIdentifier> exclude, {
+    required String language,
+  }) {
+    if (language != _language) return;
+    addConstructsByUses(uses, exclude);
+  }
 
   void addConstructsByUses(
     List<OneConstructUse> uses,
@@ -82,26 +110,25 @@ class ConstructMergeTable {
     return caseInsensitive[key] ?? key;
   }
 
+  /// Every known spelling of [id]'s word: [id] and each identifier in the
+  /// table that differs from it only in capitals, less those in [exclude].
+  /// A word's XP is read over the whole group, so the cap applies once however
+  /// the uses are spelled. The group does not depend on which spelling is
+  /// canonical, so a read before a write and one after it cover the same rows
+  /// even when the write adds a spelling or moves the canonical.
   List<ConstructIdentifier> groupedIds(
     ConstructIdentifier id,
     Set<ConstructIdentifier> exclude,
   ) {
-    final keys = <ConstructIdentifier>[];
-    if (exclude.contains(id) || id.isInvalid) {
-      return keys;
-    }
+    if (exclude.contains(id) || id.isInvalid) return [];
 
-    keys.add(id);
-
-    // if this key maps to a different case variant, include that as well
-    final differentCase = caseInsensitive[id];
-    if (differentCase != null && differentCase != id) {
-      if (!exclude.contains(differentCase)) {
-        keys.add(differentCase);
+    final keys = <ConstructIdentifier>{id};
+    for (final variant in lemmaTypeGroups[id.compositeKey] ?? const {}) {
+      if (variant.string == id.string && !exclude.contains(variant)) {
+        keys.add(variant);
       }
     }
-
-    return keys;
+    return keys.toList();
   }
 
   /// Memo of [uniqueConstructsByType] per type; cleared by every mutator.
@@ -132,6 +159,7 @@ class ConstructMergeTable {
       lemmaTypeGroups[id.compositeKey]?.contains(id) ?? false;
 
   void clear() {
+    _language = null;
     lemmaTypeGroups.clear();
     caseInsensitive.clear();
     _invalidateCounts();

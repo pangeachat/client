@@ -2,15 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
-import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/features/notifications/notifications_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/settings/settings_notifications/push_rule_extensions.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
@@ -22,9 +18,6 @@ import 'package:fluffychat/widgets/local_notifications_extension.dart';
 import '../../../widgets/matrix.dart';
 import 'settings_notifications_view.dart';
 
-// #Pangea
-// Pangea#
-
 class SettingsNotifications extends StatefulWidget {
   const SettingsNotifications({super.key});
 
@@ -35,24 +28,14 @@ class SettingsNotifications extends StatefulWidget {
 
 class SettingsNotificationsController extends State<SettingsNotifications> {
   bool isLoading = false;
-  // #Pangea
-  ScaffoldMessengerState? messenger;
 
   @override
   void initState() {
     super.initState();
-    // #Pangea
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => Matrix.of(context).showEnableNotificationsDialog(context),
     );
   }
-
-  @override
-  void dispose() {
-    messenger?.hideCurrentSnackBar();
-    super.dispose();
-  }
-  // Pangea#
 
   void onPusherTap(Pusher pusher) async {
     final delete = await showModalActionPopup<bool>(
@@ -224,84 +207,6 @@ class SettingsNotificationsController extends State<SettingsNotifications> {
   void updateVolume(double value) {
     volumeNotifier.value = value;
     AppSettings.volume.setItem(value);
-  }
-
-  Future<void> setEmailNotificationsEnabled(bool enable) async {
-    try {
-      await Matrix.of(context).client.setMissedMessageEmailsEnabled(enable);
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'enable': enable});
-
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(
-          content: Text(e.toLocalizedString(context)),
-          showCloseIcon: true,
-        ),
-        assertive: true,
-      );
-    } finally {
-      if (mounted) {
-        setState(() {
-          pusherFuture = null;
-        });
-      }
-    }
-  }
-
-  void showNoEmailSnackbar() {
-    messenger ??= ScaffoldMessenger.of(context);
-    messenger!.hideCurrentSnackBar();
-    messenger!.showSnackBarAnnounced(
-      SnackBar(
-        content: RichText(
-          textScaler: MediaQuery.textScalerOf(context),
-          text: TextSpan(
-            style: Theme.of(context).snackBarTheme.contentTextStyle,
-            children: [
-              TextSpan(text: L10n.of(context).noAddressDescription),
-              const TextSpan(text: ' '),
-              WidgetSpan(
-                alignment: PlaceholderAlignment.baseline,
-                baseline: TextBaseline.alphabetic,
-                // A WidgetSpan child is already scaled by the placeholder it
-                // sits in; scaling its text here too squares the device text
-                // size (#7719).
-                child: MediaQuery.withNoTextScaling(
-                  child: InkWell(
-                    onTap: () {
-                      messenger!.hideCurrentSnackBar();
-                      context.go(
-                        WorkspaceNav.openSettings(
-                          GoRouterState.of(context).uri,
-                          page: 'security/3pid',
-                        ),
-                      );
-                    },
-                    child: Text(
-                      L10n.of(context).clickToAddEmail,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        duration: Duration(seconds: 15),
-        showCloseIcon: true,
-      ),
-      // The call to action lives in a WidgetSpan, which toPlainText() drops, so
-      // announce the full message (description + CTA) explicitly (#7203).
-      announcement:
-          '${L10n.of(context).noAddressDescription} '
-          '${L10n.of(context).clickToAddEmail}',
-    );
   }
   // Pangea#
 

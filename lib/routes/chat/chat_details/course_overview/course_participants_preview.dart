@@ -62,8 +62,6 @@ class CourseParticipantsPreview extends StatelessWidget {
             final fit = participantsThatFit(constraints.maxWidth);
             final joined = participants.joined;
             final shown = joined.take(fit).toList();
-            final subpageHasMore =
-                joined.length > fit || participants.pending.isNotEmpty;
             final title = SpaceSettingsTabs.participants.title(context);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,11 +74,12 @@ class CourseParticipantsPreview extends StatelessWidget {
                       CourseSectionShortcut(
                         icon: Icons.person_add_outlined,
                         label: l10n.invite,
-                        showLabel: false,
+                        showLabel: true,
                         onPressed: onInvite,
                       ),
-                    if (subpageHasMore)
-                      CourseSectionButton(section: title, onPressed: onShowAll),
+                    // Always there, so the header's controls never move
+                    // as people join.
+                    CourseSectionButton(section: title, onPressed: onShowAll),
                   ],
                 ),
                 const SizedBox(height: 8.0),
@@ -99,18 +98,29 @@ class CourseParticipantsPreview extends StatelessWidget {
                     // One Tab stop for the line, the arrow keys inside it.
                     child: RovingFocusGroup(
                       ids: [for (final user in shown) user.id],
-                      child: Row(
-                        spacing: _spacing,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final user in shown)
-                            ParticipantCard(
-                              user: user,
-                              room: room,
-                              rovingId: user.id,
-                              showStats: false,
-                            ),
-                        ],
+                      // A card keeps room around its avatar; pull the row
+                      // back by it, so the first avatar itself starts at
+                      // the edge the section's heading does.
+                      child: Transform.translate(
+                        offset: Offset(
+                          Directionality.of(context) == TextDirection.rtl
+                              ? ParticipantCard.avatarInset
+                              : -ParticipantCard.avatarInset,
+                          0,
+                        ),
+                        child: Row(
+                          spacing: _spacing,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final user in shown)
+                              ParticipantCard(
+                                user: user,
+                                room: room,
+                                rovingId: user.id,
+                                showStats: false,
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

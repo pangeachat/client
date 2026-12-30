@@ -60,11 +60,26 @@ class ActivityStartHero extends StatefulWidget {
   final ActivitySessionStateController sessionController;
   final ActivityPlanModel activity;
 
+  /// How much of the picture shows above the role cards.
+  final double pictureAboveCards;
+
+  static const maxPictureAboveCards = 300.0;
+
+  /// The [pictureAboveCards] for a page [pageHeight] tall. A short page gets
+  /// less of the picture, so the role names under the avatars show above the
+  /// play buttons without scrolling. The rest of the page (the credit row, a
+  /// row of cards and the buttons) is about 310 tall. From the page's height,
+  /// not the space the buttons leave, so the picture holds still as they
+  /// change.
+  static double pictureAboveCardsFor(double pageHeight) =>
+      (pageHeight - 310.0).clamp(150.0, maxPictureAboveCards);
+
   const ActivityStartHero({
     super.key,
     required this.controller,
     required this.sessionController,
     required this.activity,
+    this.pictureAboveCards = maxPictureAboveCards,
   });
 
   @override
@@ -85,7 +100,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
 
   /// The hero's height while the media is open: the height it had with the
   /// overlays in place, so the page below doesn't move when they leave.
-  double _openHeight = _bgHeight;
+  late double _openHeight = _bgHeight;
 
   final FocusNode _posterFocus = FocusNode(debugLabel: 'activity hero poster');
 
@@ -94,12 +109,21 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
   bool _playerAutofocus = false;
 
   static const _fadeDuration = Duration(milliseconds: 250);
-  static const _bgHeight = 375.0;
+  double get _bgHeight => widget.pictureAboveCards + 75.0;
 
   ActivitySessionStartState get _controller => widget.controller;
   ActivitySessionStateController get _session => widget.sessionController;
   ActivityPlanModel get _activity => widget.activity;
   ActivityMediaBlock? get _hero => _activity.visibleHeroBlock;
+
+  /// The lead media's address is on its way: its place is held empty, since
+  /// the plan's stand-in picture would be swapped a moment later.
+  bool get _awaitingHero {
+    final hero = _hero;
+    return _controller.planReadPending &&
+        hero?.uploadId != null &&
+        hero?.resolvedUrl == null;
+  }
 
   void _openMedia() {
     final hero = _hero;
@@ -207,7 +231,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
           // fades with the cards and doesn't tint the video or hide its
           // controls.
           Positioned.fill(
-            top: 300.0,
+            top: widget.pictureAboveCards,
             child: _overlay(
               Container(
                 decoration: BoxDecoration(
@@ -225,7 +249,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
           ),
           if (_session.showRoleCards)
             Padding(
-              padding: const EdgeInsets.only(top: 300.0),
+              padding: EdgeInsets.only(top: widget.pictureAboveCards),
               child: Center(
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -242,6 +266,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
                         canSelect: _session.canSelectRole,
                         isSelected: _session.isRoleSelected,
                         isShimmering: _session.isRoleShimmering,
+                        nameUnderAvatar: true,
                         showStarsCard: _session.showStarsCard,
                         completedGoalsForRole: _session.completedGoalIdsForRole,
                         tutorialTargetId: _controller.activityRolesTargetId,
@@ -310,7 +335,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
     }
 
     final poster = ImageByUrl(
-      imageUrl: _activity.heroDisplayUrl,
+      imageUrl: _awaitingHero ? null : _activity.heroDisplayUrl,
       borderRadius: BorderRadius.zero,
       width: width,
       // Open, the image shows whole instead of the poster's crop.
@@ -333,7 +358,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
       ),
     );
 
-    if (hero == null) return poster;
+    if (hero == null || _awaitingHero) return poster;
 
     if (!_activity.heroIsPlayable) {
       return FocusRingTapTarget(
@@ -366,9 +391,9 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
 }
 
 /// The learner's total XP from an activity, as the completed stamp with its
-/// XP — the badge the activity's card wears, larger — or nothing while they
-/// have none. Follows their XP as it is read; what counts is
-/// quests.instructions.md, "What fills a Mission".
+/// XP — the badge the activity's card wears, larger — or nothing until they
+/// have finished it. Follows their XP as it is read; what counts is
+/// quests.instructions.md, "What fills a Can-Do".
 class _ActivityXpTotalBadge extends StatelessWidget {
   final String activityId;
 
@@ -378,11 +403,10 @@ class _ActivityXpTotalBadge extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: MissionXpCache.instance,
     builder: (context, _) {
-      final xp =
-          Matrix.of(
-            context,
-          ).client.cachedXpBreakdownByActivity[activityId]?.total ??
-          0;
+      final client = Matrix.of(context).client;
+      final xp = client.finishedActivityIds.contains(activityId)
+          ? client.cachedXpBreakdownByActivity[activityId]?.total ?? 0
+          : 0;
       if (xp <= 0) return const SizedBox.shrink();
       return CompletedStamp(size: 28.0, xp: xp, labelSize: 16.0);
     },

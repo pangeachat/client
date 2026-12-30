@@ -1,11 +1,10 @@
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// One Mission (Can-Do) in a course's own copy: which Learning Objective, the
@@ -65,10 +64,9 @@ class RemovedMission {
 }
 
 /// The `pangea.course_missions` course-space state event: the course's own
-/// frozen copy of its Can-Do list (content-studio.instructions.md). When it is
-/// valid the course reads only this list; when it is absent or invalid every
-/// reader behaves exactly as before it existed (shared quest order, with the
-/// teacher-mode pins, else the plan's selections).
+/// frozen copy of its Can-Do list (content-studio.instructions.md). The course
+/// reads only this list; a course with none it can read shows no Can-Dos
+/// ([CourseListRules]).
 class CourseMissionsEvent {
   static const int schemaVersion = 1;
   static const int maxNoteLength = 280;
@@ -76,6 +74,10 @@ class CourseMissionsEvent {
 
   final int revision;
   final String? timeZone;
+
+  /// The course's first day ("YYYY-MM-DD" in [timeZone]), where its first
+  /// Can-Do starts. Read only; null when the record has none.
+  final String? startDate;
   final List<CourseMission> missions;
 
   /// Can-Dos the teacher removed; empty on every v1 record. Readers that
@@ -87,6 +89,7 @@ class CourseMissionsEvent {
     required this.missions,
     this.removedMissions = const [],
     this.timeZone,
+    this.startDate,
   });
 
   /// Every Can-Do the record names: the shown ones and the removed ones.
@@ -188,19 +191,29 @@ class CourseMissionsEvent {
     return CourseMissionsEvent(
       revision: revision,
       timeZone: timeZone as String?,
+      startDate: switch (content['start_date']) {
+        final String day when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) =>
+          day,
+        _ => null,
+      },
       missions: missions,
       removedMissions: removedMissions,
     );
   }
 
-  /// The copy a new course starts with: a snapshot of the list it shows
-  /// without one — every Can-Do in order, each with the activities shown for
-  /// it and the plan's note. A note longer than [maxNoteLength] is left out,
-  /// since it would make readers refuse the whole copy ([longNoteLoIds]). No
-  /// time zone (dates show in the viewer's zone until the Studio's first
-  /// publish sets one).
+  /// The copy a new course starts with: every Can-Do of [outline] in order,
+  /// each with the listed activities its [pins] name, else its quest entry's
+  /// selection ([chosenActivityIds]), and the plan's note. A Can-Do with
+  /// neither starts empty and shows the short list
+  /// [missionShownActivityIds] picks on each read, which is ranked once choreo
+  /// ranks a member's read of its own course. Copying the whole listing froze
+  /// dozens of activities at any level into it (#9864). A note longer than
+  /// [maxNoteLength] is left out, since it would make readers refuse the
+  /// whole copy ([longNoteLoIds]). No time zone (dates show in the viewer's
+  /// zone until the Studio's first publish sets one).
   static CourseMissionsEvent snapshotOf(
     QuestOutline outline, {
+    Map<String, List<String>>? pins,
     int revision = 1,
   }) => CourseMissionsEvent(
     revision: revision,
@@ -208,7 +221,13 @@ class CourseMissionsEvent {
       for (final group in outline.groups)
         CourseMission(
           loId: group.objective.id,
-          activityIds: [for (final a in group.activities) a.activityId],
+          activityIds: [
+            ...?chosenActivityIds(
+              {for (final a in group.activities) a.activityId},
+              pins?[group.objective.id],
+              selected: outline.quest.activitySelections[group.objective.id],
+            ),
+          ],
           note: (group.pacing?.note?.length ?? 0) <= maxNoteLength
               ? group.pacing?.note
               : null,
@@ -235,46 +254,81 @@ class CourseMissionsEvent {
   }
 }
 
-/// What a course room says about its own Can-Do list: its copy, if valid, and
-/// the teacher-mode pins (used only when there is no copy).
+/// Why a course has no Can-Do list of its own that the app can read.
+enum CourseListProblem {
+  /// The course has no list at all: its creator's save never landed, or an
+  /// older app emptied it, as Matrix clears state.
+  missing,
+
+  /// The course has a list the app cannot use: it is malformed.
+  damaged,
+
+  /// The course has a list in a format newer than this build reads
+  /// ([CourseMissionsEvent.schemaVersion]): a valid list, shown once the app
+  /// is updated.
+  newerFormat,
+}
+
+/// What a course says about its own Can-Do list: its copy, or why there is
+/// none it can read. A course never shows its quest in place of its own list
+/// (content-lifecycle, "Course spaces"; client#9828), so a course with a
+/// [problem] shows no Can-Dos at all.
 class CourseListRules {
   final CourseMissionsEvent? missions;
-  final Map<String, List<String>>? pins;
-  const CourseListRules({this.missions, this.pins});
+  final CourseListProblem? problem;
 
-  /// No room: the shared quest, unrestricted.
+  /// A course's readable list; null [missions] is [none].
+  const CourseListRules({this.missions}) : problem = null;
+
+  const CourseListRules.unreadable(CourseListProblem this.problem)
+    : missions = null;
+
+  /// No course: a quest on its own (the plan picker, a quest preview) shows
+  /// the quest with the plan's selections.
   static const none = CourseListRules();
+
+  /// A course's rules from its `pangea.course_missions` state [content]: null
+  /// or empty when the course has none. Who sent it is not checked: a new
+  /// course takes one only from an admin (`default_power_level.dart`), and it
+  /// stays the course's list when they are no longer one (client#10313).
+  factory CourseListRules.ofCourse(Object? content) {
+    if (content == null || content is Map && content.isEmpty) {
+      return const CourseListRules.unreadable(CourseListProblem.missing);
+    }
+    final missions = CourseMissionsEvent.tryParse(content);
+    if (missions != null) return CourseListRules(missions: missions);
+    final version = content is Map ? content['version'] : null;
+    return CourseListRules.unreadable(
+      version is int && version > CourseMissionsEvent.schemaVersion
+          ? CourseListProblem.newerFormat
+          : CourseListProblem.damaged,
+    );
+  }
 
   /// The copy's revision, 0 when there is none — what a refresh compares.
   int get revision => missions?.revision ?? 0;
 
-  /// Every activity the course shows by its own choice: its list's, else its
-  /// pins'.
+  /// Every activity the course's list names, removed ones included because
+  /// the course still credits them: what a read of its outline asks for, so
+  /// the listing lists them all (#9864).
   Set<String> get activityIds => {
-    if (missions case final copy?)
-      for (final m in copy.missions) ...m.activityIds
-    else
-      for (final ids in pins?.values ?? const <List<String>>[]) ...ids,
+    if (missions case final copy?) ...[
+      for (final m in copy.missions) ...[
+        ...m.activityIds,
+        ...m.removedActivityIds,
+      ],
+      for (final m in copy.removedMissions) ...m.activityIds,
+    ],
   };
 }
 
 extension CourseMissionsRoomExtension on Room {
-  /// The course's own copy, or null when absent, malformed, or sent by
-  /// someone who is not a course admin (power level 100) in this room now — a
-  /// student can never forge their own list or due dates.
-  CourseMissionsEvent? get courseMissions {
-    final event = getState(PangeaEventTypes.courseMissions);
-    if (event == null) return null;
-    if (getPowerLevelByUserId(event.senderId) <
-        SpaceConstants.powerLevelOfAdmin) {
-      return null;
-    }
-    return CourseMissionsEvent.tryParse(event.content);
-  }
+  /// The course's own copy, or null when absent or malformed.
+  CourseMissionsEvent? get courseMissions => courseListRules.missions;
 
-  CourseListRules get courseListRules => CourseListRules(
-    missions: courseMissions,
-    pins: teacherMode.pinnedActivitiesByObjective,
+  /// This course's list, or why it has none it can read.
+  CourseListRules get courseListRules => CourseListRules.ofCourse(
+    getState(PangeaEventTypes.courseMissions)?.content,
   );
 }
 
@@ -337,8 +391,9 @@ List<String> missionShownActivityIds(
   // The entry's own selection is shown whole, as the quest shows it. Without
   // one, the quest shows a short ranked list, so the fallback is cut to the
   // same length rather than every activity the listing returns for the
-  // Can-Do. In a course room the listing is newest first, not ranked, until
-  // client#9864.
+  // Can-Do. Choreo still answers a member's read of its own course newest
+  // first, not ranked; it ranks that read once every reader sends its
+  // course's ids (client#9864).
   final entryWins = entrySelection?.any(candidates.toSet().contains) ?? false;
   return entryWins || limit == null ? shown : shown.take(limit).toList();
 }
@@ -371,10 +426,19 @@ extension QuestOutlineForCourse on QuestOutline {
   /// ids the copy lists are shown. Everything the copy credits — shown,
   /// hidden, and in removed Can-Dos — is gathered into [QuestOutline.credit]
   /// so progress follows an activity across its copies.
-  /// Without a copy: the pins, else the plan's selections ([restrictedTo]).
+  /// A course with no list it can read ([CourseListRules.problem]) shows no
+  /// Can-Dos, never the quest's. No course ([CourseListRules.none]): the
+  /// plan's selections ([restrictedTo]).
   QuestOutline forRules(CourseListRules rules) {
+    if (rules.problem != null) {
+      return withCourse(
+        quest: quest.withSequence(const []),
+        groups: const [],
+        credit: CourseCredit.none,
+      );
+    }
     final copy = rules.missions;
-    if (copy == null) return restrictedTo(rules.pins);
+    if (copy == null) return restrictedTo(null);
 
     final groupsById = {
       for (final g in [...groups, ...addedGroups]) g.objective.id: g,
@@ -406,9 +470,14 @@ extension QuestOutlineForCourse on QuestOutline {
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
+    // Each Can-Do starts where the one before it ended, the first on the
+    // course's start date.
+    DateTime? previousEnd = courseStartInstant(copy.startDate, copy.timeZone);
     for (final mission in copy.missions) {
       final group = groupsById[mission.loId];
       if (group == null) continue;
+      final startAt = previousEnd;
+      previousEnd = mission.dueAt ?? previousEnd;
       // Shown in the record's order: a teacher can reorder a Can-Do's
       // activities (Content Studio v2). Records written before that listed
       // the library's order, so they read as they always did. An id the
@@ -435,6 +504,7 @@ extension QuestOutlineForCourse on QuestOutline {
       final pacing = MissionPacing(
         note: mission.note,
         dueAt: mission.dueAt,
+        startAt: mission.dueAt == null ? null : startAt,
         timeZone: copy.timeZone,
       );
       nextGroups.add(
@@ -530,20 +600,21 @@ extension QuestOutlineForCourse on QuestOutline {
 /// show. With a copy, a card stays when a listed Can-Do it satisfies shows it
 /// ([missionShownActivityIds], so an empty selection falls back to the quest
 /// entry's [selections] exactly as on the course page; [cards] must be the
-/// whole listing, placed or not, for the two to agree); without one, the
-/// fail-open rule over the pins and then the plan's
-/// [selections] ([QuestPlan.activitySelections], [effectivePinnedActivityIds]).
-/// Without a copy, only the quest's Can-Dos ([listedLoIds]) decide, as on the
-/// course page: a card stays when one of them shows it, and a Can-Do the
-/// quest does not list never lets an unselected card in (client#9839). With
-/// [listedLoIds] unknown (the outline read failed), every Can-Do of a card
-/// counts.
+/// whole listing, placed or not, for the two to agree). A course with no list
+/// it can read shows no cards, never the quest's (client#9828). No course
+/// ([CourseListRules.none]): the plan's [selections]
+/// ([QuestPlan.activitySelections], [effectivePinnedActivityIds]), where only
+/// the quest's Can-Dos ([listedLoIds]) decide, as on the quest's own page: a
+/// card stays when one of them shows it, and a Can-Do the quest does not list
+/// never lets an unselected card in (client#9839). With [listedLoIds] unknown
+/// (the outline read failed), every Can-Do of a card counts.
 List<QuestActivityCard> restrictCardsForCourse(
   List<QuestActivityCard> cards,
   CourseListRules rules, {
   Map<String, List<String>> selections = const {},
   Set<String>? listedLoIds,
 }) {
+  if (rules.problem != null) return const [];
   final copy = rules.missions;
   if (copy != null) {
     final availableByLo = <String, List<String>>{};
@@ -573,8 +644,7 @@ List<QuestActivityCard> restrictCardsForCourse(
         )
         .toList();
   }
-  final pinnedByObjective = rules.pins ?? const <String, List<String>>{};
-  if (pinnedByObjective.isEmpty && selections.isEmpty) return cards;
+  if (selections.isEmpty) return cards;
   bool counts(String loId) => listedLoIds?.contains(loId) ?? true;
   final availableByLo = <String, Set<String>>{};
   for (final card in cards) {
@@ -586,7 +656,7 @@ List<QuestActivityCard> restrictCardsForCourse(
     for (final entry in availableByLo.entries)
       entry.key: effectivePinnedActivityIds(
         entry.value,
-        pinnedByObjective[entry.key],
+        null,
         selected: selections[entry.key],
       ),
   };

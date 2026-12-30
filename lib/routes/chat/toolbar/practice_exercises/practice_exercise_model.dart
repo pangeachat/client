@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
@@ -64,14 +65,14 @@ sealed class PracticeExerciseModel {
 
   factory PracticeExerciseModel.fromJson(Map<String, dynamic> json) {
     if (json[ModelKey.langCode] is! String) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw ("lang_code is not a string in PracticeExerciseModel.fromJson");
     }
 
     final targetConstructsEntry =
         json['tgt_constructs'] ?? json['target_constructs'];
     if (targetConstructsEntry is! List) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw ("tgt_constructs is not a list in PracticeExerciseModel.fromJson");
     }
 

@@ -1,14 +1,13 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
-import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
-import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
@@ -70,6 +69,11 @@ Future<bool> reportCourseOutlineFailure(
   // CLIENT-CY3 volume — every new session's first rebuild re-reported every
   // dead quest (#8691).
   if (error is MissingQuestException) return Future.value(false);
+  // A new course has no list until its creator's app saves it, so a rebuild
+  // can meet a healthy course without one. The course page reports a list
+  // that is still not there after its wait (client#9828).
+  // silent-ok: the course page reports it, after the list's arrival wait
+  if (error is CourseListUnreadableException) return Future.value(false);
   return ErrorHandler.logErrorOnce(
     key: '$keyPrefix:$roomId',
     e: error,
@@ -82,11 +86,11 @@ Future<bool> reportCourseOutlineFailure(
 
 /// Holds the learner's joined-course quest outlines: each course's ordered
 /// learning-objective sequence and the activities that satisfy each objective.
-/// World-map relevance banding resolves these ordered [outlines] (plus the
-/// learner's per-activity stars) into a [ProgressionResolution] via [resolution]
-/// — the shared next-Mission gradient the Priority matrix ranks toward (see
-/// world-map.instructions.md and quests.instructions.md). [ids] is the flattened
-/// objective-id set, used only to detect a cache that resolved nothing.
+/// `Client.progressionOver` resolves these ordered [outlines] with the learner's
+/// XP into the shared next-Mission gradient the world map's Priority matrix
+/// ranks toward (see world-map.instructions.md and quests.instructions.md).
+/// [ids] is the flattened objective-id set, used only to detect a cache that
+/// resolved nothing.
 ///
 /// Rebuilt wholesale on course join/leave — the simplest invalidation, and the
 /// set is small. Resolution is injectable so the rebuild is unit-testable
@@ -102,36 +106,6 @@ class JoinedObjectiveCache {
   /// The flattened, deduped objective-id set across all joined courses. Used to
   /// detect a cache that resolved nothing (so the rebuild can self-heal).
   Set<String> get ids => _ids;
-
-  /// Resolve the shared [ProgressionResolution] for the world map's relevance
-  /// band from the cached [outlines] and the learner's activity XP per
-  /// activity ([xpByActivity], `Client.userXpByActivity`). [extraOutlines]
-  /// adds in-scope outlines the learner hasn't joined — e.g. a course-scoped
-  /// map ranks toward the viewed course's next Mission even before it's
-  /// joined. Pure and cheap; the controller calls it where the inputs change
-  /// (course join/leave, an XP update), not per frame.
-  ///
-  /// [inScope] keeps only the courses whose progress counts — the app passes
-  /// [CourseLanguageScope.courseInTargetLanguage], so a course in another
-  /// language resolves no progress at all rather than its goals without its XP
-  /// (#9559). Null resolves every outline. [recordedByCourse] is the
-  /// learner's progress record per joined course, which keeps a recorded
-  /// completion complete.
-  ProgressionResolution resolution(
-    Map<String, int> xpByActivity, {
-    Iterable<CourseLoOutline> extraOutlines = const [],
-    Map<String, int> practiceXpByLemma = const {},
-    Map<String, Map<String, CanDoProgress>> recordedByCourse = const {},
-    bool Function(String courseId)? inScope,
-  }) => resolveProgression(
-    outlines: [
-      for (final outline in [..._outlines, ...extraOutlines])
-        if (inScope?.call(outline.courseId) ?? true) outline,
-    ],
-    xpByActivity: xpByActivity,
-    practiceXpByLemma: practiceXpByLemma,
-    recordedByCourse: recordedByCourse,
-  );
 
   /// [starsByActivity] with each course's shown activities credited across
   /// their copies, for the pins the map draws by activity id. Raw stars are
@@ -190,6 +164,7 @@ class JoinedObjectiveCache {
               xpToComplete:
                   xpToCompleteOf?.call(key) ?? kDefaultXpToCompleteObjective,
               credit: o.credit,
+              dueAtByLo: o.dueAtByLo,
             ),
           );
         } catch (e, s) {
@@ -205,12 +180,12 @@ class JoinedObjectiveCache {
   }
 
   /// [rebuild] from the client's joined courses — each course room with its
-  /// quest uuid and teacher config (XP-per-Mission override + per-Mission
-  /// activity pins). The single home for that mapping: the world map's pins
+  /// quest uuid, its own Can-Do list and its XP-per-Mission override. The
+  /// single home for that mapping: the world map's pins
   /// manager and the course panel's star display both rebuild through here, so
-  /// every surface resolves identical outlines. Pins are applied as a pure copy
-  /// per course (never to the shared quest-outline cache), so two courses
-  /// sharing a quest can restrict differently.
+  /// every surface resolves identical outlines. Each course's own list is
+  /// applied as a pure copy per course (never to the shared quest-outline
+  /// cache), so two courses sharing a quest can restrict differently.
   ///
   /// Keyed by course ROOM id, not quest uuid: one quest launched into two
   /// rooms is two courses, and uuid keys collapsed them to a single entry
@@ -234,8 +209,8 @@ class JoinedObjectiveCache {
     final questIdByRoom = <String, String>{
       for (final room in rooms) room.id: room.coursePlan!.uuid,
     };
-    final modes = <String, TeacherModeModel>{
-      for (final room in rooms) room.id: room.teacherMode,
+    final xpToComplete = <String, int>{
+      for (final room in rooms) room.id: room.xpToCompleteMission,
     };
     final rules = <String, CourseListRules>{
       for (final room in rooms) room.id: room.courseListRules,
@@ -251,8 +226,7 @@ class JoinedObjectiveCache {
         rules: rules[roomId] ?? CourseListRules.none,
         courseRoomId: roomId,
       ),
-      xpToCompleteOf: (roomId) =>
-          modes[roomId]?.xpToCompleteObjective ?? kDefaultXpToCompleteObjective,
+      xpToCompleteOf: (roomId) => xpToComplete[roomId]!,
       onError: onError == null
           ? null
           : (roomId, e, s) => onError(roomId, questIdByRoom[roomId]!, e, s),
@@ -264,11 +238,20 @@ class JoinedObjectiveCache {
     required CourseListRules rules,
     String? courseRoomId,
   }) async {
+    // A course with no list it can read has no Can-Dos to place (client#9828).
+    if (rules.problem case final problem?) {
+      throw CourseListUnreadableException(
+        problem: problem,
+        roomId: courseRoomId,
+        questId: uuid,
+      );
+    }
     final outlineResult = await QuestRepo.outline(
       uuid,
       courseRoomId: courseRoomId,
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     final outline = outlineResult.result;
     if (outline == null) {

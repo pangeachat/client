@@ -16,6 +16,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_image_builder.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_room_extension.dart';
@@ -125,7 +126,10 @@ extension on ChatContextAction {
         if (!room.isActivitySession) return true;
         return !room.isActivityStarted || !room.hasPickedRole;
       case ChatContextAction.delete:
-        return room.isRoomAdmin && !room.isDirectChat;
+        // A course is deleted only by its highest power level (its owner).
+        return room.isSpace
+            ? room.isRoomAdmin && room.holdsHighestPowerLevel
+            : room.isRoomAdmin && !room.isDirectChat;
       case ChatContextAction.endActivity:
         return room.isActiveInActivity && room.isActivityStarted;
       default:
@@ -381,11 +385,11 @@ List<PopupMenuEntry<ChatContextAction>> chatContextMenuItems(
       ),
   ];
 
-  return [
+  return PopupMenuKeyboardFocus.forItems([
     ...leading,
     if (leading.isNotEmpty && actions.isNotEmpty) const PopupMenuDivider(),
     ...actions,
-  ];
+  ]);
 }
 
 /// Runs a chosen [action] against [room].

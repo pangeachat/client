@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import '../get_test_client.dart';
@@ -45,8 +46,10 @@ void main() {
 
   /// A joined course space — a space carrying a course plan, which is exactly
   /// what the pinged scan selects out of `client.rooms`.
-  Room courseSpace(String id) {
-    final space = Room(id: id, client: client, membership: Membership.join);
+  Room courseSpace(String id, {bool unloadable = false}) {
+    final space = unloadable
+        ? _UnloadableRoom(id: id, client: client)
+        : Room(id: id, client: client, membership: Membership.join);
     space.setState(
       stateEvent(
         space,
@@ -118,4 +121,42 @@ void main() {
       expect(scan, completes);
     });
   });
+
+  test('a space whose timeline will not load is reported once, and the scan '
+      'still reads the other spaces', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+    addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+    seedCourseSpaces();
+    courseSpace('!unloadable:fakeServer.notExisting', unloadable: true);
+    final manager = WorldMapPinsManager();
+
+    await manager.recomputePinged(client);
+    await manager.recomputePinged(client);
+
+    expect(
+      ErrorHandler.reportedOnceKeysForTest
+          .where((k) => k.startsWith('world-map-pinged-timeline:'))
+          .toList(),
+      [
+        'world-map-pinged-timeline:!unloadable:fakeServer.notExisting:StateError',
+      ],
+    );
+  });
+}
+
+/// A course space whose timeline read fails, as a broken local store would.
+class _UnloadableRoom extends Room {
+  _UnloadableRoom({required super.id, required super.client})
+    : super(membership: Membership.join);
+
+  @override
+  Future<Timeline> getTimeline({
+    void Function(int index)? onChange,
+    void Function(int index)? onRemove,
+    void Function(int insertID)? onInsert,
+    void Function()? onNewEvent,
+    void Function()? onUpdate,
+    String? eventContextId,
+    int? limit = Room.defaultHistoryCount,
+  }) => throw StateError('timeline unavailable');
 }

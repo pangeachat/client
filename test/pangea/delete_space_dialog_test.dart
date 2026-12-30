@@ -24,6 +24,7 @@ import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'settle_participants.dart';
@@ -33,25 +34,6 @@ import 'tutorials/fake_tutorial_progress.dart';
 /// gone. On a phone the keyboard for the course code takes most of the course
 /// sheet's height, and a short sheet swaps its page for the circles-only peek,
 /// so the row is unmounted while the teacher is still confirming.
-
-/// Skips `initMatrix()`: the page only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-    super.key,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _CoursePageTestPangeaController extends FakePangeaController {
   final GlobalKey<MatrixState> matrixKey;
@@ -81,6 +63,7 @@ void main() {
   late Client client;
   late SharedPreferences store;
   late ValueNotifier<double> sheetHeight;
+  late ValueNotifier<bool> coursePageShown;
   late GoRouter router;
 
   setUpAll(() async {
@@ -154,11 +137,13 @@ void main() {
       adminRoom(chatId, {}, 'Homework'),
     ]);
     sheetHeight = ValueNotifier(openHeight);
+    coursePageShown = ValueNotifier(true);
   });
 
   tearDown(() async {
     MatrixState.tutorialOverlayController = appTutorials;
     sheetHeight.dispose();
+    coursePageShown.dispose();
     await client.dispose();
   });
 
@@ -173,7 +158,7 @@ void main() {
     }
   }
 
-  Future<void> openDeleteConfirmation(WidgetTester tester) async {
+  Future<void> openCoursePage(WidgetTester tester) async {
     tester.view.physicalSize = const Size(600, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -190,12 +175,19 @@ void main() {
               valueListenable: sheetHeight,
               builder: (_, height, child) =>
                   SizedBox(height: height, child: child),
-              child: ClipRect(
-                child: SpaceDetails(
-                  room: client.getRoomById(spaceId)!,
-                  activeTab: SpaceSettingsTabs.more,
-                  expandedSection: true,
-                ),
+              // As the course's panel does once the course is left: the page
+              // gives way to another widget.
+              child: ValueListenableBuilder(
+                valueListenable: coursePageShown,
+                builder: (_, shown, _) => shown
+                    ? ClipRect(
+                        child: SpaceDetails(
+                          room: client.getRoomById(spaceId)!,
+                          activeTab: SpaceSettingsTabs.more,
+                          expandedSection: true,
+                        ),
+                      )
+                    : const Text('course page gone'),
               ),
             ),
           ),
@@ -204,7 +196,7 @@ void main() {
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         key: matrixKey,
         clients: [client],
         store: store,
@@ -216,6 +208,10 @@ void main() {
         ),
       ),
     );
+  }
+
+  Future<void> openDeleteConfirmation(WidgetTester tester) async {
+    await openCoursePage(tester);
     final deleteRow = find.text('Delete');
     await settle(tester, deleteRow);
     await letRequestsAnswer(tester);
@@ -301,6 +297,31 @@ void main() {
     expectWorldMap();
   });
 
+  testWidgets('the course page goes away while the course is being left: '
+      'the app still goes to the world map', (tester) async {
+    server.holdLeave = Completer<void>();
+    await openCoursePage(tester);
+    final leaveRow = find.text('Leave');
+    await settle(tester, leaveRow);
+    await letRequestsAnswer(tester);
+    await tester.ensureVisible(leaveRow);
+    await tester.pump();
+    await tester.tap(leaveRow);
+    await letRequestsAnswer(tester);
+    await tester.tap(find.widgetWithText(TextButton, 'Leave'));
+    await letRequestsAnswer(tester);
+    expect(server.left, [spaceId]);
+    expect(router.state.uri.path, coursePath);
+
+    coursePageShown.value = false;
+    await tester.pump();
+    expect(find.byType(SpaceDetails), findsNothing);
+    server.holdLeave!.complete();
+    await letRequestsAnswer(tester);
+
+    expectWorldMap();
+  });
+
   testWidgets('a failed deletion says so and stays on the course', (
     tester,
   ) async {
@@ -337,11 +358,15 @@ class _CourseServer extends http.BaseClient {
   final String spaceId;
   final FakeMatrixApi _fallback = FakeMatrixApi();
   final List<String> deleted = [];
+  final List<String> left = [];
   List<String> childRoomIds = [];
   int deleteStatus = 200;
 
   /// When set, a deletion answers only once this completes.
   Completer<void>? holdDelete;
+
+  /// When set, leaving the course answers only once this completes.
+  Completer<void>? holdLeave;
 
   _CourseServer({required this.spaceId});
 
@@ -369,6 +394,11 @@ class _CourseServer extends http.BaseClient {
       );
       await holdDelete?.future;
       return _json({'message': 'Deleted'}, status: deleteStatus);
+    }
+    if (path.endsWith('/rooms/$spaceId/leave')) {
+      left.add(spaceId);
+      await holdLeave?.future;
+      return _json({});
     }
     return _fallback.send(request);
   }

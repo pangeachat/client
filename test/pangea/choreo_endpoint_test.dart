@@ -4,8 +4,6 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/src/response.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_feedback_request.dart';
-import 'package:fluffychat/features/activity_sessions/activity_feedback_response.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
@@ -15,12 +13,15 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_request_m
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_request.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_response.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_request.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_models.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_request.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_response.dart';
@@ -357,37 +358,6 @@ void main() {
       ActivitySummaryResponseModel.fromJson(json);
     });
 
-    test("Activity feedback endpoint test", () async {
-      // This endpoint fetches the activity from CMS before the LLM call, so it
-      // needs a real activity id in the target environment (mock=true replaces
-      // only the LLM call, not the CMS fetch). Set TEST_ACTIVITY_ID in .env.
-      final activityId = EndpointTestEnv.testActivityId;
-      if (activityId == null) {
-        markTestSkipped('Set TEST_ACTIVITY_ID to an activities-v2 id');
-        return;
-      }
-      // Send mock request
-      final Map<String, dynamic> request = ActivityFeedbackRequest(
-        activityId: activityId,
-        feedbackText: "test",
-        userId: userID,
-        userL1: "en",
-        userL2: "es",
-        mock: true,
-      ).toJson();
-
-      final Requests req = Requests(accessToken: authToken);
-      final Response res = await req.post(
-        url: "$choreoApi/activity_plan/feedback",
-        body: request,
-      );
-
-      // Ensure mock response is valid and compatible with response model
-      assert(res.statusCode == 200);
-      final json = jsonDecode(utf8.decode(res.bodyBytes).toString());
-      ActivityFeedbackResponse.fromJson(json);
-    });
-
     test("Activity rate endpoint test", () async {
       // Rating needs a real activity in the target environment for the
       // server's owner (self-rating) check. mock=true skips only the live
@@ -430,7 +400,20 @@ void main() {
         data: TokenInfoFeedbackRequestData(
           userId: userID,
           detectedLanguage: "es",
-          tokens: [],
+          fullText: "hola",
+          // selectedToken must index into tokens; choreo answers 422 otherwise.
+          tokens: [
+            PangeaToken(
+              text: PangeaTokenText.fromJson({
+                'content': 'hola',
+                'offset': 0,
+                'length': 4,
+              }),
+              lemma: Lemma(text: 'hola', saveVocab: true, form: 'hola'),
+              pos: 'INTJ',
+              morph: const {},
+            ),
+          ],
           selectedToken: 0,
           lemmaInfo: LemmaInfoResponse(emoji: [], meaning: ""),
           wordCardL1: "",

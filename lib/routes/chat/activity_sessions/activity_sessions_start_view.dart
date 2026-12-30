@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
@@ -22,6 +21,8 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_meter.dart';
@@ -49,15 +50,15 @@ import 'package:fluffychat/widgets/matrix.dart';
 // (#7561); the activity plan's close (#7156) reads it from there.
 
 /// Below this body height the start page is at its mobile minimized rest and
-/// renders only the header + info row + CTA — the scroll content is dropped
+/// renders only the header + credit row + CTA — the scroll content is dropped
 /// until the sheet is dragged/tapped up. It sits above the body of the tallest
 /// minimized sheet ([ActivitySheetCtaHeight.maxSheetHeight]) and below
-/// where the full layout's footer still fits beside the info row, so neither
+/// where the full layout's footer still fits beside the credit row, so neither
 /// layout overflows mid-drag. The app is portrait-only, so a full sheet always
 /// clears it.
 ///
 /// Dropping the content, as the course card's compact peek does
-/// (`_kCompactCardMaxHeight`), is what spares the sheet any scroll-versus-grow
+/// (`compactCardMaxHeight`), is what spares the sheet any scroll-versus-grow
 /// coordination: with nothing to scroll at the minimized rest, an upward drag
 /// can only grow the sheet, and the content mounts and scrolls once it is
 /// full. See activity-start-page.instructions.md, "The sheet and its
@@ -117,10 +118,11 @@ class ActivitySessionStartView extends StatelessWidget {
             // it was set from the plan's title at room creation.
             title: (activity?.title ?? _archivedRoomName(context)) == null
                 ? null
-                : Text(
+                : TranslatingTitle(
                     activity?.title ?? _archivedRoomName(context)!,
+                    translating: controller.translating,
+                    announced: true,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: FluffyThemes.isColumnMode(context)
                         ? theme.textTheme.titleLarge
                         : theme.textTheme.titleMedium?.copyWith(
@@ -211,27 +213,13 @@ class ActivitySessionStartView extends StatelessWidget {
                 ),
               ),
             ),
+            // The menu sits as far from the right edge as the close button does
+            // from the left, instead of at the theme's per-width padding.
+            actionsPadding: const EdgeInsets.only(right: 4.0),
             actions: [
-              // While a confirmed session waits to fill, the "…" menu takes
-              // share's place at every size, so nobody confuses sharing the
-              // activity with inviting people into the room. See
-              // activity-start-page.instructions.md, "The waiting room".
-              if (controller.activityRoom case final room?
-                  when controller.isPendingSession)
-                _WaitingRoomMenuButton(room, page: controller)
-              // Share sits in the app bar, left of focus, at every size.
-              else
-                IconButton(
-                  tooltip: L10n.of(context).share,
-                  icon: const Icon(Icons.share_outlined),
-                  onPressed: controller.copyActivityLink,
-                ),
-              // The one camera path that zooms (#7616): selection only pans,
-              // so this button zoom+pans the map to the activity's pin.
-              IconButton(
-                tooltip: L10n.of(context).focusOnMap,
-                icon: const Icon(Icons.my_location),
-                onPressed: MapCameraFocusRequests.request,
+              SizedBox(
+                width: 48.0,
+                child: Center(child: _PageMenuButton(page: controller)),
               ),
             ],
           ),
@@ -271,7 +259,7 @@ class ActivitySessionStartView extends StatelessWidget {
                           constraints.maxHeight.isFinite &&
                           constraints.maxHeight < kActivityCompactMaxHeight;
                       // No scroll content at this rest, so fill the short sheet and
-                      // space the info row and CTA evenly down it — the slack reads
+                      // space the credit row and CTA evenly down it — the slack reads
                       // as breathing room rather than a gap under the CTA. The
                       // sheet grows to the CTA height the page measures, but for
                       // the frame before it does (or at a very large text size)
@@ -288,7 +276,7 @@ class ActivitySessionStartView extends StatelessWidget {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                _ActivityStartInfoRow(activity: activity),
+                                _ActivityStartCreditRow(activity: activity),
                                 ActivitySessionButtons(
                                   controller: controller,
                                   sessionController: sessionController,
@@ -301,7 +289,7 @@ class ActivitySessionStartView extends StatelessWidget {
                       }
                       return Column(
                         children: [
-                          _ActivityStartInfoRow(activity: activity),
+                          _ActivityStartCreditRow(activity: activity),
                           Expanded(
                             child: SingleChildScrollView(
                               controller: controller.scrollController,
@@ -312,6 +300,10 @@ class ActivitySessionStartView extends StatelessWidget {
                                     controller: controller,
                                     sessionController: sessionController,
                                     activity: activity,
+                                    pictureAboveCards:
+                                        ActivityStartHero.pictureAboveCardsFor(
+                                          constraints.maxHeight,
+                                        ),
                                   ),
                                   if (sessionController.showDescriptionSection)
                                     Center(
@@ -321,7 +313,7 @@ class ActivitySessionStartView extends StatelessWidget {
                                         ),
                                         padding: const EdgeInsets.fromLTRB(
                                           16.0,
-                                          50.0,
+                                          20.0,
                                           16.0,
                                           0.0,
                                         ),
@@ -330,60 +322,30 @@ class ActivitySessionStartView extends StatelessWidget {
                                               CrossAxisAlignment.start,
                                           spacing: 12.0,
                                           children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  child: Linkify(
-                                                    text: activity.description,
-                                                    options:
-                                                        const LinkifyOptions(
-                                                          humanize: false,
-                                                        ),
-                                                    useMouseRegion: true,
-                                                    style: theme
-                                                        .textTheme
-                                                        .bodyLarge,
-                                                    linkStyle: theme
-                                                        .textTheme
-                                                        .bodyLarge
-                                                        ?.copyWith(
-                                                          color: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                          decorationColor: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                        ),
-                                                    onOpen: (link) =>
-                                                        UrlLauncher(
-                                                          context,
-                                                          link.url,
-                                                        ).launchUrl(),
+                                            Linkify(
+                                              text: activity.description,
+                                              options: const LinkifyOptions(
+                                                humanize: false,
+                                              ),
+                                              useMouseRegion: true,
+                                              style: theme.textTheme.bodyLarge,
+                                              linkStyle: theme
+                                                  .textTheme
+                                                  .bodyLarge
+                                                  ?.copyWith(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .primary,
+                                                    decoration: TextDecoration
+                                                        .underline,
+                                                    decorationColor: theme
+                                                        .colorScheme
+                                                        .primary,
                                                   ),
-                                                ),
-                                                // The flag rides the top-right of
-                                                // the text content at every size:
-                                                // out of the buttons, which hold
-                                                // only the choices, and on the
-                                                // main page alone, since the
-                                                // Completed subpage has no
-                                                // description to anchor it.
-                                                IconButton(
-                                                  tooltip: L10n.of(
-                                                    context,
-                                                  ).feedbackButton,
-                                                  icon: const Icon(
-                                                    Icons.flag_outlined,
-                                                  ),
-                                                  onPressed: controller
-                                                      .submitActivityFeedback,
-                                                ),
-                                              ],
+                                              onOpen: (link) => UrlLauncher(
+                                                context,
+                                                link.url,
+                                              ).launchUrl(),
                                             ),
                                             if (activity.vocab.isNotEmpty)
                                               ActivityVocabWidget(
@@ -402,6 +364,7 @@ class ActivitySessionStartView extends StatelessWidget {
                                                 // session room, so a chip tapped
                                                 // here belongs to no room at all.
                                                 roomId: null,
+                                                plain: true,
                                               ),
                                           ],
                                         ),
@@ -437,139 +400,127 @@ class ActivitySessionStartView extends StatelessWidget {
   }
 }
 
-/// The waiting-room "…" menu in the app bar: the same actions the session's
-/// chat-list row offers, from the same list, surfaced while a confirmed session
-/// waits to fill. It carries none of the chat header's extras: invite is
-/// already a waiting-room button, and there is no chat yet to search. See
-/// activity-start-page.instructions.md, "The waiting room".
-class _WaitingRoomMenuButton extends StatelessWidget {
-  final Room room;
+/// The page's own actions in its menu, beside the chat's.
+enum _PageMenuAction { share, focus }
 
+/// The title row's one menu: share and focus on map. While a confirmed session
+/// waits to fill, the chat-list row's actions, from the same list, replace
+/// share. It carries none of the chat header's extras: invite is already a
+/// waiting-room button, and there is no chat yet to search.
+class _PageMenuButton extends StatelessWidget {
   /// The start page this menu sits on. A leave or delete closes the panel
-  /// from the page, not from this button: when the leave lands in sync, the
-  /// page is no longer a waiting room and removes the button (#9417).
+  /// from the page, not from this button (#9417).
   final ActivitySessionStartState page;
 
-  const _WaitingRoomMenuButton(this.room, {required this.page});
+  const _PageMenuButton({required this.page});
+
+  static PopupMenuItem<Object> _item(
+    _PageMenuAction action,
+    IconData icon,
+    String label,
+  ) => PopupMenuItem(
+    value: action,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [Icon(icon), const SizedBox(width: 12), Text(label)],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final space = room.pangeaSpaceParents.firstOrNull;
-    return PopupMenuButton<ChatContextAction>(
-      tooltip: L10n.of(context).moreOptions,
-      itemBuilder: (itemContext) => chatContextMenuItems(
-        itemContext,
-        room: room,
-        space: space,
-        source: ChatMenuSource.startPage,
-      ),
-      onSelected: (action) => handleChatContextAction(
-        action,
-        context: context,
-        outerContext: page.context,
-        room: room,
-        space: space,
-        source: ChatMenuSource.startPage,
-      ),
+    final l10n = L10n.of(context);
+    final room = page.isPendingSession ? page.activityRoom : null;
+    final space = room?.pangeaSpaceParents.firstOrNull;
+    return PopupMenuButton<Object>(
+      tooltip: l10n.moreOptions,
+      icon: const Icon(Icons.more_vert),
+      itemBuilder: (itemContext) => [
+        const PopupMenuKeyboardFocus(),
+        if (room == null)
+          _item(_PageMenuAction.share, Icons.share_outlined, l10n.share),
+        _item(_PageMenuAction.focus, Icons.my_location, l10n.focusOnMap),
+        if (room != null)
+          ...chatContextMenuItems(
+            itemContext,
+            room: room,
+            space: space,
+            source: ChatMenuSource.startPage,
+          ),
+      ],
+      onSelected: (action) {
+        switch (action) {
+          case _PageMenuAction.share:
+            page.copyActivityLink();
+          // The one camera path that zooms (#7616): selection only pans, so
+          // this zoom+pans the map to the activity's pin.
+          case _PageMenuAction.focus:
+            MapCameraFocusRequests.request();
+          case final ChatContextAction action when room != null:
+            handleChatContextAction(
+              action,
+              context: context,
+              outerContext: page.context,
+              room: room,
+              space: space,
+              source: ChatMenuSource.startPage,
+            );
+        }
+      },
     );
   }
 }
 
-/// The always-visible second row under the title: who made the activity and
-/// its at-a-glance facts (L2, level, participant count, rating). It sits above
-/// the scrollable body so a map explorer sees the essentials without expanding
-/// the sheet. The creator is the plan's own owner — Pangea's name and logo
+/// The always-visible row under the title: who made the activity and how
+/// players rated it, with the language chip only when it offers a switch. It
+/// sits above the scrollable body so a map explorer sees it without expanding
+/// the sheet. The creator is the plan's own owner: Pangea's name and logo
 /// only for content Pangea genuinely owns ([ContentCreatorChip]), never for a
 /// teacher's. See activity-start-page.instructions.md, "The top of the page".
-class _ActivityStartInfoRow extends StatelessWidget {
+class _ActivityStartCreditRow extends StatelessWidget {
   final ActivityPlanModel activity;
 
-  const _ActivityStartInfoRow({required this.activity});
+  const _ActivityStartCreditRow({required this.activity});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final language = PLanguageStore.byLangCode(activity.req.targetLanguage);
-    final onVariant = theme.colorScheme.onSurfaceVariant;
 
     return Container(
       color: theme.colorScheme.surface,
-      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 8.0, 8.0),
+      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 8.0),
       child: Row(
         children: [
           // An activity whose read path carries no owner credits nobody: the
-          // chip collapses and the Expanded keeps the facts to the right in
+          // chip collapses and the Expanded keeps the rating to the right in
           // place, rather than crediting Pangea for someone else's work.
-          Expanded(child: ContentCreatorChip(ownerId: activity.ownerId)),
+          Expanded(
+            child: ContentCreatorChip(ownerId: activity.ownerId, byline: true),
+          ),
           const SizedBox(width: 8.0),
-          // Never empty: the flag when the language resolves to one, else a
-          // langcode chip (shared with the analytics cluster's flag). Doubles
-          // as the switch to that language when it isn't the learner's
-          // target (activity-start-page.instructions.md, "The top of the
-          // page").
           ContextLanguageSwitchTarget(
             contentLanguage: language,
-            builder: (context, canSwitch) => LanguageFlagChip(
-              language: language,
-              langCode: activity.req.targetLanguage,
-              width: 24.0,
-              height: 18.0,
-              fontSize: 12.0,
-              radius: 3.0,
-              borderWidth: 1.0,
-              alwaysShowCode: false,
-              tintColor: canSwitch ? theme.pangea.warningGraphic : null,
-            ),
+            builder: (context, canSwitch) => !canSwitch
+                ? const SizedBox.shrink()
+                : LanguageFlagChip(
+                    language: language,
+                    langCode: activity.req.targetLanguage,
+                    width: 24.0,
+                    height: 18.0,
+                    fontSize: 12.0,
+                    radius: 3.0,
+                    borderWidth: 1.0,
+                    alwaysShowCode: false,
+                    tintColor: theme.pangea.warningGraphic,
+                  ),
           ),
           const SizedBox(width: 12.0),
-          _IconLabel(
-            icon: Icons.school_outlined,
-            label: activity.req.cefrLevel.string,
-            color: onVariant,
-          ),
-          if (activity.activityMode.showsPlayerCount) ...[
-            const SizedBox(width: 12.0),
-            _IconLabel(
-              icon: Icons.group_outlined,
-              label: '${activity.req.numberOfParticipants}',
-              color: onVariant,
-            ),
-          ],
-          const SizedBox(width: 8.0),
           ActivityRatingMeter(
             average: activity.ratingAverage,
             count: activity.ratingCount,
           ),
         ],
       ),
-    );
-  }
-}
-
-/// A compact icon + text pair for the info row's level and participant facts.
-class _IconLabel extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  const _IconLabel({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18.0, color: color),
-        const SizedBox(width: 4.0),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color),
-        ),
-      ],
     );
   }
 }

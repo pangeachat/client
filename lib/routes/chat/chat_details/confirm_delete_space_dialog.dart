@@ -66,23 +66,45 @@ class ConfirmDeleteSpaceDialogState extends State<ConfirmDeleteSpaceDialog> {
       scrollable: true,
       title: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 256),
-        child: Text(l10n.areYouSure),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8.0,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Icon(
+                Icons.warning_amber_rounded,
+                color: theme.colorScheme.error,
+                size: 32.0,
+              ),
+            ),
+            Text(
+              l10n.areYouSure,
+              style: TextStyle(color: theme.colorScheme.error),
+              textAlign: TextAlign.start,
+            ),
+          ],
+        ),
       ),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 256),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 16.0,
           children: [
             Text(
               widget.hasSpaceChildren
                   ? l10n.deleteSpaceDesc
                   : l10n.deleteEmptySpaceDesc,
+              textAlign: TextAlign.start,
             ),
             Text(
               joinCode != null
                   ? l10n.typeCourseCodeToConfirm(joinCode)
                   : l10n.typeCourseNameToConfirm(widget.displayname),
+              textAlign: TextAlign.start,
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -112,7 +134,11 @@ class ConfirmDeleteSpaceDialogState extends State<ConfirmDeleteSpaceDialog> {
             child: Text(
               l10n.delete,
               style: TextStyle(
-                color: isConfirmed ? theme.colorScheme.error : null,
+                // Red before it unlocks too, dimmed, so the dialog reads as a
+                // destructive one from the start.
+                color: theme.colorScheme.error.withAlpha(
+                  isConfirmed ? 255 : 110,
+                ),
               ),
             ),
           ),

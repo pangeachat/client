@@ -5,7 +5,7 @@ import 'package:fluffychat/features/quests/repo/activity_v2_mapper.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 
 void main() {
-  // The choreo `GET /choreo/quests/{id}/activities` entry shape. Canonical-only
+  // The choreo `/choreo/quests/{id}/activities` entry shape. Canonical-only
   // filtering and hidden/private gating are server-side now (org activities
   // doc § Ownership, visibility, and removal) — these tests pin the client's
   // parse of that response into cards and plans.

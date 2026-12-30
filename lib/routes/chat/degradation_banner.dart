@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 
-/// The degradation reason to surface in [DegradationBanner], mounted above
-/// [RecordingInputRow]'s controls while the streaming-STT pilot is degraded,
-/// or [none] when nothing has degraded (or the reason was dismissed this
-/// recording). See `RecordingViewModelState.degradationBanner`.
+/// What a voice recording has to tell the learner above the recording row, or
+/// [none]: its live transcription changed, or it ended by itself.
 enum DegradationBannerKind {
   /// Nothing to show — the banner does not mount.
   none,
@@ -14,24 +12,26 @@ enum DegradationBannerKind {
   /// streaming stays fully live (H9b `{"type":"provider","degraded":true}`).
   degradedLive,
 
-  /// The whole streaming chain failed (relay `all_providers_down`) or the
-  /// session hit any other unexpected post-`ready` terminal (B4); the
-  /// retained audio was (or is being) sent through today's BATCH
-  /// transcription path instead.
+  /// Live transcription stopped while recording goes on; the whole recording
+  /// is transcribed when it is sent.
   degradedToBatch,
 
   /// Client-local: the gate does not route the recording's language at all
   /// (D11) — no server round-trip ever happens.
   languageUnsupported,
+
+  /// The recording reached the longest a voice message can be.
+  limitReached,
+
+  /// A phone call or another app took the microphone.
+  interrupted,
+
+  /// The microphone stopped giving sound.
+  microphoneStopped,
 }
 
-/// Small dismissible notice mounted ABOVE the voice input row's controls
-/// (delete / pause / waveform / send) when the streaming-STT pilot degrades.
-/// Purely presentational — `RecordingViewModelState.degradationBanner` owns
-/// the state; [onDismiss] should call
-/// `RecordingViewModelState.dismissDegradationBanner`. Additive UI only: it
-/// never gates the voice tile, edit-diff, read-aloud, or send controls
-/// beneath it.
+/// Small dismissible notice above the recording row. The
+/// `RecordingController` decides what it says and when it goes.
 class DegradationBanner extends StatelessWidget {
   final DegradationBannerKind kind;
   final VoidCallback onDismiss;
@@ -42,22 +42,24 @@ class DegradationBanner extends StatelessWidget {
     super.key,
   });
 
-  String? _message(BuildContext context) {
-    switch (kind) {
-      case DegradationBannerKind.degradedLive:
-        return L10n.of(context).streamingSttDegradedLiveBanner;
-      case DegradationBannerKind.degradedToBatch:
-        return L10n.of(context).streamingSttDegradedToBatchBanner;
-      case DegradationBannerKind.languageUnsupported:
-        return L10n.of(context).streamingSttLanguageUnsupportedBanner;
-      case DegradationBannerKind.none:
-        return null;
-    }
-  }
+  /// What the banner says, also read out when it appears.
+  static String? messageOf(
+    DegradationBannerKind kind,
+    L10n l10n,
+  ) => switch (kind) {
+    DegradationBannerKind.none => null,
+    DegradationBannerKind.degradedLive => l10n.streamingSttDegradedLiveBanner,
+    DegradationBannerKind.degradedToBatch => l10n.recordingLiveWordsStopped,
+    DegradationBannerKind.languageUnsupported =>
+      l10n.streamingSttLanguageUnsupportedBanner,
+    DegradationBannerKind.limitReached => l10n.recordingLimitReached,
+    DegradationBannerKind.interrupted => l10n.recordingInterrupted,
+    DegradationBannerKind.microphoneStopped => l10n.recordingMicrophoneStopped,
+  };
 
   @override
   Widget build(BuildContext context) {
-    final message = _message(context);
+    final message = messageOf(kind, L10n.of(context));
     if (message == null) return const SizedBox.shrink();
 
     final theme = Theme.of(context);

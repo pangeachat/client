@@ -92,11 +92,6 @@ class OverlayCenterContent extends StatelessWidget {
                     isTransitionAnimation: isTransitionAnimation,
                     readingAssistanceMode: readingAssistanceMode,
                     useTokenKeys: useTokenKeys,
-                    canRefresh:
-                        (event.eventId ==
-                            host.chatController?.refreshEventID) &&
-                        (readingAssistanceMode !=
-                            ReadingAssistanceMode.practiceMode),
                   ),
                 ),
               ),

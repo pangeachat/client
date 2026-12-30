@@ -42,6 +42,9 @@ class ActivitySummaryGoals extends StatelessWidget {
           Center(child: GoalHeaderSessionXp(room: room)),
         for (final goal in role.allGoals)
           GoalStatusWidget(
+            // Per participant and goal, so picking another participant is
+            // never read as this diamond's goal being earned.
+            key: ValueKey('summary-goal-$participantId-${goal.id}'),
             goal: goal,
             complete:
                 awardKey != null &&
@@ -50,6 +53,14 @@ class ActivitySummaryGoals extends StatelessWidget {
                   goal.id,
                   goalSlug: goal.goalSlug,
                 ),
+            // A goal left part-earned keeps the fill the header showed.
+            fill: awardKey == null
+                ? 0.0
+                : awarded.fillForRole(
+                    awardKey,
+                    goal.id,
+                    goalSlug: goal.goalSlug,
+                  ),
           ),
       ],
     );

@@ -5,7 +5,6 @@ import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/utils/date_time_extension.dart';
 
 /// A Mission's soft due date as wall-clock time in the course's IANA
 /// [timeZone], so everyone in the class reads the same deadline
@@ -25,16 +24,64 @@ DateTime missionDueWallTime(DateTime dueAt, String? timeZone) {
   return dueAt.toLocal();
 }
 
-/// "Due Oct 20, 5:00 PM" — the year is added only when it is not this year.
-String missionDueLabel(BuildContext context, DateTime dueAt, String? timeZone) {
-  final wall = missionDueWallTime(dueAt, timeZone);
+/// When a Can-Do runs, as an itinerary line and not a deadline: "Dec 6-12",
+/// or "Dec 28-Jan 13" across months; the end date alone when the start is
+/// not known. No year and no time of day.
+String missionDueLabel(
+  BuildContext context,
+  DateTime dueAt,
+  String? timeZone, {
+  DateTime? startAt,
+}) {
   final locale = L10n.of(context).localeName;
-  final date = wall.year == DateTime.now().year
-      ? DateFormat.MMMd(locale).format(wall)
-      : DateFormat.yMMMd(locale).format(wall);
-  return L10n.of(
-    context,
-  ).missionDueDate(date, wall.localizedTimeOfDay(context));
+  final end = missionDueWallTime(dueAt, timeZone);
+  final monthDay = DateFormat.MMMd(locale);
+  if (startAt == null) return monthDay.format(end);
+  final start = missionDueWallTime(startAt, timeZone);
+  if (start.year == end.year && start.month == end.month) {
+    if (start.day == end.day) return monthDay.format(end);
+    return '${monthDay.format(start)}-${DateFormat.d(locale).format(end)}';
+  }
+  return '${monthDay.format(start)}-${monthDay.format(end)}';
+}
+
+/// [missionDueLabel] written out, for where there is room: "Friday, January
+/// 8 – Friday, January 15". Still no year and no time of day.
+String missionDueLabelFull(
+  BuildContext context,
+  DateTime dueAt,
+  String? timeZone, {
+  DateTime? startAt,
+}) {
+  final day = DateFormat.MMMMEEEEd(L10n.of(context).localeName);
+  final end = missionDueWallTime(dueAt, timeZone);
+  if (startAt == null) return day.format(end);
+  final start = missionDueWallTime(startAt, timeZone);
+  if (start.year == end.year &&
+      start.month == end.month &&
+      start.day == end.day) {
+    return day.format(end);
+  }
+  return '${day.format(start)} – ${day.format(end)}';
+}
+
+/// The instant a course's start [day] ("YYYY-MM-DD") begins in its
+/// [timeZone] (the viewer's own without one); null for no day.
+DateTime? courseStartInstant(String? day, String? timeZone) {
+  if (day == null) return null;
+  final parts = day.split('-').map(int.tryParse).toList();
+  if (parts.length != 3 || parts.contains(null)) return null;
+  if (timeZone != null) {
+    try {
+      _ensureTimeZones();
+      final location = tz.getLocation(_currentZoneIds[timeZone] ?? timeZone);
+      return tz.TZDateTime(location, parts[0]!, parts[1]!, parts[2]!).toUtc();
+    } on tz.LocationNotFoundException {
+      // silent-ok: an unknown zone reads the day in the viewer's own zone,
+      // the same fallback the dates themselves use.
+    }
+  }
+  return DateTime(parts[0]!, parts[1]!, parts[2]!).toUtc();
 }
 
 /// Old IANA ids that browsers still offer (Chrome's Intl names these zones

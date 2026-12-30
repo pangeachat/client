@@ -189,6 +189,7 @@ class ActivityStatsMenu extends StatelessWidget {
             child: ActivityDropdownContent(
               goals: goals,
               isGoalCompleted: _isGoalCompleted,
+              fillFor: model.fillFor,
               activeGoalId: model.activeGoal?.id,
               showEndForAll: model.showEndForAll,
               showEndForMe: model.showEndForMe,

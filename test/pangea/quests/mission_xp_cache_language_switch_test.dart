@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -147,6 +148,9 @@ class _Analytics implements AnalyticsDataService {
 
   /// What the store holds, by language.
   final Map<String, List<OneConstructUse>> store = {};
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async => const [];
 
   @override
   Future<List<OneConstructUse>> getUses(

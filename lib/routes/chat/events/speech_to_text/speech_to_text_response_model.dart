@@ -307,9 +307,6 @@ class Transcript {
     this.wordTimings,
   });
 
-  /// Returns the number of words per minute rounded to one decimal place.
-  double? get wordsPerMinute => wordsPerHr != null ? wordsPerHr! / 60 : null;
-
   /// One transcript alternative, or null when its TEXT cannot be read.
   ///
   /// The text is the only field left that can make an alternative unreadable;

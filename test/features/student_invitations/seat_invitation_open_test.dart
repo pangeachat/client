@@ -18,6 +18,7 @@ import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/courses/private/course_code_page.dart';
 import '../../pangea/sentry_capture_harness.dart';
@@ -55,9 +56,6 @@ void main() {
   late Map<String, http.Response Function(http.Request)> routes;
   late List<ClaimNotice> notices;
   late MockClient module;
-  late bool? consentAnswer;
-  late List<String?> askedAbout;
-  late List<String> left;
 
   http.Response json(int status, Object body) => http.Response(
     jsonEncode(body),
@@ -68,9 +66,6 @@ void main() {
   setUp(() async {
     sent = [];
     notices = [];
-    consentAnswer = null;
-    askedAbout = [];
-    left = [];
     routes = {
       'POST $prefix/student_invitations/$inv/open': (_) => json(200, {
         'result': 'claimed',
@@ -98,16 +93,8 @@ void main() {
     homeserver: Uri.parse(homeserver),
   );
 
-  PendingClaimsFlow flow() => PendingClaimsFlow(
-    api: api(),
-    accessToken: token,
-    notify: notices.add,
-    askConsent: (roomId) async {
-      askedAbout.add(roomId);
-      return consentAnswer;
-    },
-    leaveCourse: (roomId) async => left.add(roomId),
-  );
+  PendingClaimsFlow flow() =>
+      PendingClaimsFlow(api: api(), accessToken: token, notify: notices.add);
 
   Iterable<http.Request> calls(String path) =>
       sent.where((r) => r.url.path == '$prefix/$path');
@@ -117,8 +104,8 @@ void main() {
         'the entry is gone', () async {
       await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
 
-      expect(await flow().consumeInvitation(), isTrue);
-      expect(await flow().consumeInvitation(), isTrue, reason: 'none left');
+      await flow().consumeInvitation();
+      await flow().consumeInvitation();
 
       final open = calls('student_invitations/$inv/open').single;
       expect(open.method, 'POST');
@@ -195,191 +182,74 @@ void main() {
     });
   });
 
-  // An existing account invited to a Protected course is asked before the
-  // course manages it (managed-accounts.instructions.md, client#9997).
-  group('a Protected course asks an existing account first', () {
-    setUp(() async {
-      await SpaceCodeRepo.setSeatApprovalPending(false);
+  // No account is asked before a Protected course manages it
+  // (managed-accounts.instructions.md, synapse-pangea-chat#513).
+  test('an answer the app does not know is a failure, reported once and not '
+      'opened again', () async {
+    await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
+    routes['POST $prefix/student_invitations/$inv/open'] = (_) => json(200, {
+      'result': 'needs_consent',
+      'invitation_id': inv,
+      'room_id': '!c',
+    });
+    final reported = <Object>[];
+
+    await PendingClaimsFlow(
+      api: api(),
+      accessToken: token,
+      notify: notices.add,
+      onError: (e, _) => reported.add(e),
+    ).consumeInvitation();
+
+    expect(calls('student_invitations/$inv/open'), hasLength(1));
+    expect(notices.single.kind, ClaimNoticeKind.failed);
+    expect(reported.single, isA<FormatException>());
+    expect(SpaceCodeRepo.pendingInvitation, isNull);
+  });
+
+  group('a class link opens its invitation before the code join', () {
+    test('the open has answered when the join may run', () async {
       await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
-      routes['POST $prefix/student_invitations/$inv/open'] = (request) =>
-          jsonDecode(request.body)['consent'] == true
-          ? json(200, {
-              'result': 'claimed',
-              'invitation_id': inv,
-              'room_id': '!c',
-            })
-          : json(200, {
-              'result': 'needs_consent',
-              'invitation_id': inv,
-              'room_id': '!c',
-            });
-    });
 
-    test('accepting opens it again with consent and claims', () async {
-      consentAnswer = true;
+      await CourseCodePage.openInvitationBeforeJoin(
+        inbound: true,
+        openInvitation: flow().consumeInvitation,
+      );
 
-      expect(await flow().consumeInvitation(), isTrue);
-
-      expect(askedAbout, ['!c']);
-      final opens = calls('student_invitations/$inv/open').toList();
-      expect(opens.map((r) => jsonDecode(r.body)), [
-        <String, Object?>{},
-        {'consent': true},
-      ]);
+      final open = calls('student_invitations/$inv/open').single;
+      expect(jsonDecode(open.body), <String, Object?>{});
       expect(notices.single.kind, ClaimNoticeKind.claimed);
-      expect(left, isEmpty);
-      expect(SpaceCodeRepo.seatApprovalPending, isFalse);
     });
 
-    test('accepting with another address waits for approval', () async {
-      consentAnswer = true;
-      routes['POST $prefix/student_invitations/$inv/open'] = (request) =>
-          json(200, {
-            'result': jsonDecode(request.body)['consent'] == true
-                ? 'pending'
-                : 'needs_consent',
-            'invitation_id': inv,
-            'room_id': '!c',
-          });
+    test('a failed open does not stop the join', () async {
+      await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
+      routes['POST $prefix/student_invitations/$inv/open'] = (_) =>
+          json(500, {'errcode': 'M_UNKNOWN'});
 
-      await flow().consumeInvitation();
-
-      expect(notices.single.kind, ClaimNoticeKind.pendingApproval);
-      expect(SpaceCodeRepo.seatApprovalPending, isTrue);
-    });
-
-    test('declining leaves the course, shows no failure and does not hold '
-        'back the trial', () async {
-      consentAnswer = false;
-
-      expect(
-        await flow().consumeInvitation(),
-        isFalse,
-        reason: 'the link must not join by code after a decline',
+      await CourseCodePage.openInvitationBeforeJoin(
+        inbound: true,
+        openInvitation: flow().consumeInvitation,
       );
 
-      expect(calls('student_invitations/$inv/open'), hasLength(1));
-      expect(left, ['!c']);
-      expect(notices, isEmpty);
-      expect(SpaceCodeRepo.seatApprovalPending, isFalse);
-    });
-
-    test('closing the question without an answer joins nothing', () async {
-      consentAnswer = null;
-
-      expect(await flow().consumeInvitation(), isFalse);
-
-      expect(calls('student_invitations/$inv/open'), hasLength(1));
-      expect(left, isEmpty);
-      expect(notices, isEmpty);
-      expect(SpaceCodeRepo.seatApprovalPending, isFalse);
-    });
-
-    test('the invitation stays stored while the question is open, so a '
-        'reload asks again', () async {
-      PendingInvitation? storedWhileAsked;
-      final asking = PendingClaimsFlow(
-        api: api(),
-        accessToken: token,
-        notify: notices.add,
-        askConsent: (_) async {
-          storedWhileAsked = SpaceCodeRepo.pendingInvitation;
-          return false;
-        },
-        leaveCourse: (roomId) async => left.add(roomId),
-      );
-
-      await asking.consumeInvitation();
-
-      expect(storedWhileAsked?.invitationId, inv);
-      expect(SpaceCodeRepo.pendingInvitation, isNull);
-    });
-
-    test(
-      'a question that fails to show never lets the code join run',
-      () async {
-        final failing = PendingClaimsFlow(
-          api: api(),
-          accessToken: token,
-          notify: notices.add,
-          askConsent: (_) async => throw StateError('no dialog'),
-          leaveCourse: (roomId) async => left.add(roomId),
-        );
-
-        expect(await failing.consumeInvitation(), isFalse);
-        expect(notices.single.kind, ClaimNoticeKind.failed);
-        expect(SpaceCodeRepo.pendingInvitation, isNull);
-      },
-    );
-
-    group('a class link opens its invitation before the code join', () {
-      test('a decline or no answer stops the code join', () async {
-        for (final answer in [false, null]) {
-          await SpaceCodeRepo.setPendingInvitation(
-            const PendingInvitation(inv),
-          );
-          consentAnswer = answer;
-
-          final mayJoin = await CourseCodePage.mayJoinByCode(
-            inbound: true,
-            openInvitation: flow().consumeInvitation,
-          );
-
-          expect(mayJoin, isFalse, reason: '$answer');
-        }
-      });
-
-      test('accepting lets the code join run after the claim', () async {
-        consentAnswer = true;
-
-        final mayJoin = await CourseCodePage.mayJoinByCode(
-          inbound: true,
-          openInvitation: flow().consumeInvitation,
-        );
-
-        expect(mayJoin, isTrue);
-        expect(calls('student_invitations/$inv/open'), hasLength(2));
-      });
-
-      test('a typed code, or a link with no invitation, joins without '
-          'opening anything', () async {
-        var opened = 0;
-        Future<bool> open() async {
-          opened++;
-          return false;
-        }
-
-        expect(
-          await CourseCodePage.mayJoinByCode(
-            inbound: false,
-            openInvitation: open,
-          ),
-          isTrue,
-        );
-        await SpaceCodeRepo.clearPendingInvitation();
-        expect(
-          await CourseCodePage.mayJoinByCode(
-            inbound: true,
-            openInvitation: open,
-          ),
-          isTrue,
-        );
-        expect(opened, 0);
-      });
-    });
-
-    test('asked again after consenting is a failure', () async {
-      consentAnswer = true;
-      routes['POST $prefix/student_invitations/$inv/open'] = (_) => json(200, {
-        'result': 'needs_consent',
-        'invitation_id': inv,
-        'room_id': '!c',
-      });
-
-      expect(await flow().consumeInvitation(), isTrue);
-
-      expect(calls('student_invitations/$inv/open'), hasLength(2));
       expect(notices.single.kind, ClaimNoticeKind.failed);
+    });
+
+    test('a typed code, or a link with no invitation, opens nothing', () async {
+      var opened = 0;
+      Future<void> open() async => opened++;
+
+      await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
+      await CourseCodePage.openInvitationBeforeJoin(
+        inbound: false,
+        openInvitation: open,
+      );
+      await SpaceCodeRepo.clearPendingInvitation();
+      await CourseCodePage.openInvitationBeforeJoin(
+        inbound: true,
+        openInvitation: open,
+      );
+
+      expect(opened, 0);
     });
   });
 
@@ -418,6 +288,72 @@ void main() {
       'invitation_id': inv,
       'access_code': 'abc2def',
     });
+  });
+
+  // #10105: the welcome screen, the sign-up page's card and its form each show
+  // the hint, and the claim hint is rate-limited per network address.
+  test('a hint is asked for once, and again after an ask failed', () async {
+    var status = 500;
+    routes['GET $prefix/student_invitations/hint'] = (_) => json(status, {
+      'course_name': 'Spanish 101',
+      'invited_email': 'ana@school.edu',
+    });
+    final lookUp = api();
+
+    await expectLater(
+      lookUp.hint(const PendingInvitation(inv)),
+      throwsA(isA<PangeaHttpException>()),
+    );
+    status = 200;
+    final first = await lookUp.hint(const PendingInvitation(inv));
+    final again = await lookUp.hint(const PendingInvitation(inv));
+
+    expect(again, same(first));
+    expect(sent, hasLength(2));
+  });
+
+  test('asks made at the same time share one request', () async {
+    routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
+      'course_name': 'Spanish 101',
+      'invited_email': 'ana@school.edu',
+    });
+    final lookUp = api();
+
+    final first = lookUp.hint(const PendingInvitation(inv));
+    final second = lookUp.hint(const PendingInvitation(inv));
+    expect(second, same(first));
+    await first;
+
+    expect(sent, hasLength(1));
+  });
+
+  // A withdrawn or used invitation soon shows as gone.
+  test(
+    'a hint is asked for again once its answer is no longer fresh',
+    () async {
+      routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
+        'course_name': 'Spanish 101',
+        'invited_email': 'ana@school.edu',
+      });
+      final lookUp = StudentInvitationApi(
+        httpClient: module,
+        homeserver: Uri.parse(homeserver),
+        hintFreshFor: Duration.zero,
+      );
+
+      final first = await lookUp.hint(const PendingInvitation(inv));
+      final again = await lookUp.hint(const PendingInvitation(inv));
+
+      expect(again, isNot(same(first)));
+      expect(sent, hasLength(2));
+    },
+  );
+
+  test('the signed-out pages share one look-up', () {
+    expect(
+      StudentInvitationApi.signedOut(),
+      same(StudentInvitationApi.signedOut()),
+    );
   });
 
   test('no email or Matrix id is ever put in a request URL', () async {
@@ -513,6 +449,40 @@ void main() {
       await showCard(tester);
 
       expect(sentry.levels, [SentryLevel.warning]);
+    });
+
+    // The welcome screen stays under the sign-up and login pages, so its card
+    // and theirs can wait on the same look-up.
+    testWidgets('is reported once, however many cards wait on it', (
+      tester,
+    ) async {
+      final answer = Completer<http.Response>();
+      var asked = 0;
+      final shared = StudentInvitationApi(
+        httpClient: MockClient((_) {
+          asked++;
+          return answer.future;
+        }),
+        homeserver: Uri.parse(homeserver),
+      );
+      const pending = PendingInvitation(inv);
+      await tester.pumpWidget(
+        host(
+          Column(
+            children: [
+              InvitationNotice(pending: pending, api: shared),
+              InvitationNotice(pending: pending, api: shared),
+            ],
+          ),
+        ),
+      );
+      answer.complete(json(500, {'errcode': 'M_UNKNOWN'}));
+      await tester.pumpAndSettle();
+      await tester.runAsync(pumpEventQueue);
+
+      expect(asked, 1);
+      expect(sentry.events, 1);
+      expect(find.text('Join your course'), findsNWidgets(2));
     });
 
     testWidgets('for a withdrawn invitation is not reported', (tester) async {

@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
@@ -41,11 +46,24 @@ void main() {
       );
     });
 
-    test('any other outline failure stays an error', () {
+    test('an outline failure the repo rates an error stays an error', () {
       expect(
         courseOutlineErrorLevel(Exception('choreo unreachable')),
         SentryLevel.error,
       );
+    });
+
+    test('a listing read with no answer keeps the warning the repo reported '
+        'it at (#9864)', () {
+      final noAnswer = TimeoutException(
+        'POST /choreo/quests/q1/activities',
+        const Duration(seconds: 20),
+      );
+      expect(
+        courseOutlineErrorLevel(noAnswer),
+        PangeaHttpException.severityOf(noAnswer),
+      );
+      expect(courseOutlineErrorLevel(noAnswer), SentryLevel.warning);
     });
   });
 
@@ -74,6 +92,25 @@ void main() {
       );
       expect(first, isTrue);
       expect(second, isFalse);
+    });
+
+    test('a course with no list it can read is left to its course page, '
+        "which reports it after the list's wait: a new course has none until "
+        "its creator's app saves it (#9828)", () async {
+      expect(
+        await reportCourseOutlineFailure(
+          '!new:server',
+          'quest-1',
+          const CourseListUnreadableException(
+            problem: CourseListProblem.missing,
+            roomId: '!new:server',
+            questId: 'quest-1',
+          ),
+          StackTrace.current,
+        ),
+        isFalse,
+      );
+      expect(ErrorHandler.reportedOnceKeysForTest, isEmpty);
     });
 
     test('spends a separate key per course room', () async {

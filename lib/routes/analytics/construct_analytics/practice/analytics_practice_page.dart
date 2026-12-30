@@ -7,7 +7,6 @@ import 'package:record/record.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/journey_checklist/journey_moments.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -83,8 +82,7 @@ class AnalyticsPractice extends StatefulWidget {
   AnalyticsPracticeState createState() => AnalyticsPracticeState();
 }
 
-class AnalyticsPracticeState extends State<AnalyticsPractice>
-    with AnalyticsUpdater {
+class AnalyticsPracticeState extends State<AnalyticsPractice> {
   /// Session state lives in the holder, not this State, so it survives the
   /// panel closing and re-attaches on reopen.
   late final PracticeSessionState _holderState;
@@ -265,7 +263,14 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       _clearState();
       await _analyticsController.waitForUpdate();
       await startSession();
-    } catch (e) {
+    } catch (e, s) {
+      // startSession reports its own failures; what reaches here is the
+      // wait for the new language's analytics.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'constructType': widget.type.name},
+      );
       if (mounted) {
         practiceExerciseState.value = AsyncState.error(e);
       }
@@ -412,7 +417,11 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     final bonus = session.bonusUses;
     final language = _l2!.langCodeShort;
     try {
-      await _analyticsController.addSessionAnalytics(bonus, language);
+      await _analyticsController.addSessionAnalytics(
+        bonus,
+        AnalyticsPracticeUiController.earnedXpTargetId(widget.type),
+        language,
+      );
     } finally {
       // Measured even when the bonus write fails: the view then shows what
       // did count rather than waiting on a number that never comes.
@@ -488,7 +497,15 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       } else {
         await _completeSession();
       }
-    } catch (e) {
+    } catch (e, s) {
+      // Too little to practice is a normal state with its own screen.
+      if (e is! InsufficientDataException) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'constructType': widget.type.name},
+        );
+      }
       practiceExerciseState.value = AsyncState.error(e);
     }
   }
@@ -687,11 +704,22 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
         ),
       );
       final meaning = response.exercise;
-      if (meaning is! MultipleChoicePracticeExerciseModel) return null;
+      if (meaning is! MultipleChoicePracticeExerciseModel) {
+        ErrorHandler.logErrorOnce(
+          key: 'practice_meaning_instead_not_multiple_choice',
+          e: StateError('Meaning exercise is not multiple choice'),
+          data: {'modelType': meaning.runtimeType.toString()},
+        );
+        return null;
+      }
       await data.prefetchExerciseInfo(meaning, offline: model.offline);
       return meaning;
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'exercise': exercise.toJson()});
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'eventId': exercise.eventId, 'roomId': exercise.roomId},
+      );
       return null;
     }
   }

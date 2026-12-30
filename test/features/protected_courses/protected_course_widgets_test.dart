@@ -40,7 +40,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
-import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
@@ -55,32 +55,16 @@ import 'package:fluffychat/routes/settings/protected_courses/protected_course_pr
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_security/settings_security.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import 'package:fluffychat/widgets/navigation_rail.dart';
+import '../../pangea/fake_matrix.dart';
 import '../../pangea/get_test_client.dart';
 
 /// The student side of Protected courses (managed-accounts.instructions.md):
-/// the ask to manage the account, the graduation news, "Managed by", and the
+/// the notice that a course now manages the account, the graduation news, "Managed by", and the
 /// refusal sentence where a refusal surfaces.
-
-/// Skips `initMatrix()`: these widgets only need a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _LoadedUserController implements UserController {
   @override
@@ -149,8 +133,8 @@ class _Server extends http.BaseClient {
   /// When set, every room join is refused with this control.
   String? refuseJoins;
 
-  /// When set, `answer` fails with a server error.
-  bool failAnswer = false;
+  /// When set, `protected_seen` fails with a server error.
+  bool failSeen = false;
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
@@ -192,14 +176,13 @@ class _Server extends http.BaseClient {
     if (!path.startsWith(prefix)) return _matrix.send(request);
     if (path.endsWith('/mine')) mineReads++;
     final route = path.substring(prefix.length);
-    Object? body = route == 'mine' ? mine : <String, Object?>{};
+    final Object body = route == 'mine' ? mine : <String, Object?>{};
     final hold = holdMine;
     if (route == 'mine' && hold != null) await hold.future;
     if (request.method == 'POST') {
       posts.add((route, jsonDecode((request as http.Request).body)));
-      if (route == 'answer') body = {'status': 'managed'};
     }
-    final failed = route == 'answer' && failAnswer;
+    final failed = route == 'protected_seen' && failSeen;
     return http.StreamedResponse(
       Stream.value(
         utf8.encode(jsonEncode(failed ? {'errcode': 'M_UNKNOWN'} : body)),
@@ -314,7 +297,7 @@ void main() {
     List<NavigatorObserver> observers = const [],
   }) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -340,7 +323,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(
@@ -360,106 +343,157 @@ void main() {
     await settle(tester);
   }
 
-  const asked = 'Your teacher asked to manage your account in Spanish 2';
+  const managed = 'Spanish 2 now manages your account';
+  const madeProtected = {
+    'courses': [
+      {'room_id': course, 'admin': false},
+    ],
+    'made_protected': [
+      {'room_id': course, 'protected_by': '@teacher:fakeServer.notExisting'},
+    ],
+  };
   const graduated = 'You graduated from Spanish 2';
 
   group('ProtectedCoursePrompt', () {
-    testWidgets('Accept answers accept: true', (tester) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+    testWidgets('says who manages the account now, and offers no choice', (
+      tester,
+    ) async {
+      server.mine = madeProtected;
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
+      expect(
+        find.textContaining(
+          'teacher made it a Protected course. Its teachers decide what you '
+          'can do outside the course, and only they can graduate you.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('also managed by'), findsNothing);
+      expect(find.byType(AdaptiveDialogAction), findsOneWidget);
 
-      await tap(tester, 'Accept');
-      expect(find.text(asked), findsNothing);
-      expect(server.posts.single.$1, 'answer');
-      expect(server.posts.single.$2, {'room_id': course, 'accept': true});
+      await tap(tester, 'Got it!');
+      expect(find.text(managed), findsNothing);
+      expect(server.posts.single.$1, 'protected_seen');
+      expect(server.posts.single.$2, {'room_id': course});
     });
 
-    testWidgets('the ask stays until the student chooses', (tester) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+    testWidgets('stays until the student says they have read it', (
+      tester,
+    ) async {
+      server.mine = madeProtected;
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
 
       // Tapping outside it, and the system back, leave it open.
       await tester.tapAt(const Offset(2, 2));
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
       await tester.binding.handlePopRoute();
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
       expect(server.posts, isEmpty);
     });
 
-    testWidgets('Decline says it leaves the course and answers accept: false', (
+    testWidgets('names the course that managed the account before', (
       tester,
     ) async {
       server.mine = {
-        'asked': [
-          {'room_id': course},
+        ...madeProtected,
+        'courses': [
+          {'room_id': course, 'admin': false},
+          {'room_id': adminCourse, 'admin': false},
         ],
       };
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text("If you decline, you'll leave Spanish 2."), findsOne);
-      await tap(tester, 'Decline');
-
-      // The server then takes the student out; they chose it, so no
-      // "removed from this course" notice.
-      final room = client.getRoomById(course)!;
-      room.membership = Membership.leave;
-      room.setState(
-        Event(
-          type: EventTypes.RoomMember,
-          content: {'membership': 'leave'},
-          stateKey: client.userID,
-          senderId: '@bot:fakeServer.notExisting',
-          eventId: '\$leave',
-          originServerTs: DateTime.now(),
-          room: room,
+      expect(find.text(managed), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Your account is also managed by French 1. Where their settings '
+          'differ, the stricter one applies.',
         ),
+        findsOneWidget,
       );
-      expect(SpaceGoneGate.reasonFor(room), isNull);
-      expect(server.posts.single.$1, 'answer');
-      expect(server.posts.single.$2, {'room_id': course, 'accept': false});
     });
 
-    testWidgets('a decline that fails still tells a later removal', (
+    testWidgets('a read the server cannot record is shown as a failure', (
       tester,
     ) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
-      server.failAnswer = true;
+      server.mine = madeProtected;
+      server.failSeen = true;
       await open(tester, const ProtectedCoursePrompt());
-      await tap(tester, 'Decline');
+      await tap(tester, 'Got it!');
+      expect(server.posts.single.$1, 'protected_seen');
+      expect(find.text(managed), findsNothing);
       // The loading dialog's error.
-      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
-      await settle(tester);
+      expect(find.bySubtype<AlertDialog>(), findsOneWidget);
+    });
 
+    /// The course becomes Protected in a sync, before the server manages anyone.
+    void becomesProtected() {
       final room = client.getRoomById(course)!;
-      room.membership = Membership.leave;
-      room.setState(
-        Event(
-          type: EventTypes.RoomMember,
-          content: {'membership': 'leave'},
-          stateKey: client.userID,
-          senderId: '@teacher:fakeServer.notExisting',
-          eventId: '\$kick',
-          originServerTs: DateTime.now(),
-          room: room,
+      final event = MatrixEvent(
+        type: PangeaEventTypes.courseManagement,
+        content: {'protected': true},
+        stateKey: '',
+        senderId: '@teacher:fakeServer.notExisting',
+        eventId: r'$protected',
+        originServerTs: DateTime.now(),
+      );
+      room.setState(Event.fromMatrixEvent(event, room));
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(
+            join: {
+              course: JoinedRoomUpdate(
+                timeline: TimelineUpdate(events: [event]),
+              ),
+            },
+          ),
         ),
       );
-      expect(SpaceGoneGate.reasonFor(room), SpaceGoneReason.removed);
-    });
+    }
+
+    testWidgets(
+      'a course made Protected while the app is open is read again until the '
+      'server manages the student',
+      (tester) async {
+        await open(tester, const ProtectedCoursePrompt());
+        expect(find.bySubtype<AlertDialog>(), findsNothing);
+
+        becomesProtected();
+        // A large course can take longer than the first wait or two.
+        for (final wait in const [0, 5, 15]) {
+          await tester.pump(Duration(seconds: wait));
+          await settle(tester);
+          expect(find.text(managed), findsNothing);
+        }
+
+        server.mine = madeProtected;
+        await tester.pump(const Duration(seconds: 45));
+        await settle(tester);
+        expect(find.text(managed), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'reading again stops when the course never manages the student',
+      (tester) async {
+        await open(tester, const ProtectedCoursePrompt());
+        becomesProtected();
+        await settle(tester);
+        for (final wait in const [5, 15, 45, 120]) {
+          await tester.pump(Duration(seconds: wait));
+          await settle(tester);
+        }
+        // Long after the last wait nothing more is read, and no timer is left
+        // for the test to fail on.
+        server.mine = madeProtected;
+        await tester.pump(const Duration(minutes: 10));
+        await settle(tester);
+        expect(find.text(managed), findsNothing);
+      },
+    );
 
     testWidgets(
       'graduation names the course and what comes next; the next Can-Do marks it seen',
@@ -493,20 +527,18 @@ void main() {
       },
     );
 
-    testWidgets('closing without an answer records nothing', (tester) async {
+    testWidgets('closing without reading records nothing', (tester) async {
       server.mine = {
         'graduations': [
           {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
         ],
-        'asked': [
-          {'room_id': course},
-        ],
+        ...madeProtected,
       };
       await open(tester, const ProtectedCoursePrompt());
       expect(find.text(graduated), findsOneWidget);
       tester.state<NavigatorState>(find.byType(Navigator).last).pop();
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
       tester.state<NavigatorState>(find.byType(Navigator).last).pop();
       await settle(tester);
       expect(server.posts, isEmpty);
@@ -519,9 +551,7 @@ void main() {
         'graduations': [
           {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
         ],
-        'asked': [
-          {'room_id': course},
-        ],
+        ...madeProtected,
       };
       final tour = [TutorialEnum.appTour];
       await open(tester, const ProtectedCoursePrompt());
@@ -529,56 +559,48 @@ void main() {
 
       tutorials.requestSequence(tour);
       await tap(tester, 'Go to your next Can-Do');
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
 
       tutorials.releaseSequence(tour);
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
     });
 
-    testWidgets('nothing asked or graduated shows nothing', (tester) async {
-      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+    testWidgets('nothing new shows nothing', (tester) async {
+      server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.bySubtype<AlertDialog>(), findsNothing);
       expect(server.posts, isEmpty);
     });
 
-    testWidgets('waits for the world-map tour, then asks once it ends', (
+    testWidgets('waits for the world-map tour, then tells once it ends', (
       tester,
     ) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      server.mine = {...madeProtected};
       progress.seen.clear();
       tutorials.requestSequence(TutorialSequences.worldOrientationSequence);
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
 
       progress.seen.addAll({TutorialEnum.welcome, TutorialEnum.worldMap});
       tutorials.releaseSequence(TutorialSequences.worldOrientationSequence);
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
     });
 
     testWidgets('a world-map tour not yet seen but not running does not wait', (
       tester,
     ) async {
       // The tour starts only on the bare map; a student who stays in their
-      // course never gets it, and must still be asked.
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      // course never gets it, and must still be told.
+      server.mine = {...madeProtected};
       progress.seen.remove(TutorialEnum.worldMap);
       await open(tester, const ProtectedCoursePrompt());
       expect(tutorials.hasActiveSequence, isFalse);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
 
-      // The tour coming due while the ask is open does not cover it: the
-      // launch is refused under the dialog, which stays answerable.
+      // The tour coming due while the notice is open does not cover it: the
+      // launch is refused under the dialog, which stays readable.
       final under = tester.element(find.byType(ProtectedCoursePrompt));
       tutorials.registerLauncher(TutorialEnum.worldMap, () async {
         tutorials.launchTutorial(
@@ -596,20 +618,16 @@ void main() {
       tutorials.requestSequence([TutorialEnum.worldMap]);
       await settle(tester);
       expect(tutorials.state.model.activeTutorial, isNull);
-      expect(find.text(asked), findsOneWidget);
-      await tap(tester, 'Accept');
-      expect(server.posts.single.$2, {'room_id': course, 'accept': true});
+      expect(find.text(managed), findsOneWidget);
+      await tap(tester, 'Got it!');
+      expect(server.posts.single.$2, {'room_id': course});
     });
 
-    testWidgets('waits for another open dialog, then asks once it closes', (
+    testWidgets('waits for another open dialog, then tells once it closes', (
       tester,
     ) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
-      // Another dialog the app opened on its own, before the ask was ready
+      server.mine = {...madeProtected};
+      // Another dialog the app opened on its own, before the notice was ready
       // (the app-download suggestion, say).
       final other = Builder(
         builder: (context) {
@@ -636,21 +654,17 @@ void main() {
         observers: [OpenDialogs.instance.observer()],
       );
       expect(find.text('Never miss a chat!'), findsOneWidget);
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
 
       await tap(tester, 'Got it');
       expect(find.text('Never miss a chat!'), findsNothing);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
     });
 
     testWidgets('waits for a sheet open on a panel\'s own navigator', (
       tester,
     ) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      server.mine = {...madeProtected};
       // A panel's nested navigator, where a bottom sheet opens by default
       // (nearest navigator, not the root).
       final panel = SizedBox(
@@ -679,21 +693,17 @@ void main() {
         observers: [OpenDialogs.instance.observer()],
       );
       expect(find.text('Close sheet'), findsOneWidget);
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
 
       await tap(tester, 'Close sheet');
       expect(find.text('Close sheet'), findsNothing);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
     });
 
     testWidgets(
-      'a navigator torn down with a sheet open does not hold the ask',
+      'a navigator torn down with a sheet open does not hold the notice',
       (tester) async {
-        server.mine = {
-          'asked': [
-            {'room_id': course},
-          ],
-        };
+        server.mine = {...madeProtected};
         final showPanel = ValueNotifier(true);
         final panel = SizedBox(
           height: 300,
@@ -726,24 +736,20 @@ void main() {
           observers: [OpenDialogs.instance.observer()],
         );
         expect(find.text('Sheet'), findsOneWidget);
-        expect(find.text(asked), findsNothing);
+        expect(find.text(managed), findsNothing);
 
         // The panel closes with its sheet still up: the sheet never pops.
         showPanel.value = false;
         await settle(tester);
         expect(find.text('Sheet'), findsNothing);
-        expect(find.text(asked), findsOneWidget);
+        expect(find.text(managed), findsOneWidget);
       },
     );
 
     testWidgets(
       'a queued tour is waited for, even when the one before it ends at once',
       (tester) async {
-        server.mine = {
-          'asked': [
-            {'room_id': course},
-          ],
-        };
+        server.mine = {...madeProtected};
         final first = [TutorialEnum.coursePlan];
         final instant = [TutorialEnum.appTour];
         final last = [TutorialEnum.openSessions];
@@ -760,20 +766,21 @@ void main() {
         tutorials.releaseSequence(first);
         await settle(tester);
         expect(tutorials.hasActiveSequence, isTrue);
-        expect(find.text(asked), findsNothing);
+        expect(find.text(managed), findsNothing);
 
         tutorials.releaseSequence(last);
         await settle(tester);
-        expect(find.text(asked), findsOneWidget);
+        expect(find.text(managed), findsOneWidget);
       },
     );
   });
 
-  // The server forces analytics access on for a Protected course and refuses
-  // turning it off, so its settings list offers no switch for it.
-  testWidgets('the require-analytics row is only for a regular course', (
-    tester,
-  ) async {
+  // Whether students must share analytics to join is set when the course is
+  // created and changed in the admin dashboard (admin-dash#652), so the
+  // course page's settings list offers no switch for it: not for a regular
+  // course, and not for a Protected one, where the server forces it on.
+  testWidgets('the course page has no require-analytics row, for a regular '
+      'course or a Protected one', (tester) async {
     client
         .getRoomById(adminCourse)!
         .setState(
@@ -787,8 +794,8 @@ void main() {
             room: client.getRoomById(adminCourse)!,
           ),
         );
-    // Read as not managed by it, so Leave stays and only the analytics row
-    // differs (a course that manages the student hides Leave too).
+    // Read as not managed by it, so Leave stays and the two lists can be
+    // compared (a course that manages the student hides Leave too).
     ProtectedCourseStatusStore.instance.debugSet(
       client.userID!,
       const ProtectedCourseStatus(),
@@ -810,9 +817,46 @@ void main() {
       ),
     );
     const row = 'Require analytics access to join';
-    expect(regular, contains(row));
+    expect(regular, isNot(contains(row)));
     expect(protected, isNot(contains(row)));
-    expect(protected.length, regular.length - 1);
+    // The rest of the list is there, the same rows for both.
+    expect(regular, isNotEmpty);
+    expect(protected, regular);
+  });
+
+  // admin-dash#584: only the course's highest power level deletes it (the
+  // Synapse module refuses anyone else), so a co-teacher beside an owner is
+  // not offered Delete.
+  testWidgets('Delete in the settings rows needs the highest level', (
+    tester,
+  ) async {
+    await open(tester, const SizedBox.shrink());
+    final context = tester.element(find.byType(Scaffold));
+    final room = client.getRoomById(adminCourse)!;
+    bool deleteEnabled(Map<String, int> users) {
+      room.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {'users': users, 'users_default': 0},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$levels${users.length}${users.values.join()}',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      return courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        room,
+      ).singleWhere((b) => b.title == 'Delete').enabled;
+    }
+
+    const owner = '@owner:fakeServer.notExisting';
+    expect(deleteEnabled({client.userID!: 100, owner: 150}), isFalse);
+    expect(deleteEnabled({client.userID!: 150, owner: 100}), isTrue);
+    // A course with no owner: its admins share the top level.
+    expect(deleteEnabled({client.userID!: 100, owner: 100}), isTrue);
   });
 
   // A managed student cannot leave the course that manages them, so neither
@@ -1099,7 +1143,7 @@ void main() {
     tester,
   ) async {
     late BuildContext context;
-    server.mine = {'courses': [], 'graduations': [], 'asked': []};
+    server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
     await open(
       tester,
       Builder(
@@ -1175,66 +1219,39 @@ void main() {
       ),
     );
 
-    testWidgets('a course turning Protected asks without reopening the app', (
+    testWidgets('a course turning Protected tells without reopening the app', (
       tester,
     ) async {
-      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
 
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      server.mine = {...madeProtected};
       syncCourseChange();
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
+      expect(find.text(managed), findsOneWidget);
     });
 
-    testWidgets('an ask that arrives while a read is out is not lost', (
+    testWidgets('a notice that arrives while a read is out is not lost', (
       tester,
     ) async {
-      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
       await open(tester, const ProtectedCoursePrompt());
       final hold = server.holdMine = Completer<void>();
       syncCourseChange();
       await settle(tester);
       // The course turns Protected while that read is still out.
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      server.mine = {...madeProtected};
       syncCourseChange();
       await settle(tester);
       server.holdMine = null;
       hold.complete();
       await settle(tester);
-      expect(find.text(asked), findsOneWidget);
-    });
-
-    testWidgets('accepting re-reads who manages the account', (tester) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
-      await open(tester, const ProtectedCoursePrompt());
-      server.mine = {
-        'courses': [
-          {'room_id': course, 'admin': false},
-        ],
-      };
-      await tap(tester, 'Accept');
-      expect(
-        ProtectedCourseStatusStore.instance.isManaged(client.userID),
-        isTrue,
-      );
+      expect(find.text(managed), findsOneWidget);
     });
 
     testWidgets('an unrelated sync reads nothing', (tester) async {
-      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
       await open(tester, const ProtectedCoursePrompt());
       final reads = server.mineReads;
       client.onSync.add(SyncUpdate(nextBatch: 'next'));
@@ -1257,16 +1274,12 @@ void main() {
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
     });
 
-    testWidgets('an ask answered elsewhere while waiting is not shown', (
+    testWidgets('a notice read elsewhere while waiting is not shown', (
       tester,
     ) async {
       final tour = [TutorialEnum.appTour];
       tutorials.requestSequence(tour);
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
+      server.mine = {...madeProtected};
       await open(tester, const ProtectedCoursePrompt());
       server.mine = {
         'courses': [
@@ -1277,7 +1290,7 @@ void main() {
       await settle(tester);
       tutorials.releaseSequence(tour);
       await settle(tester);
-      expect(find.text(asked), findsNothing);
+      expect(find.text(managed), findsNothing);
     });
 
     testWidgets('a graduation seen elsewhere while waiting is not shown', (
@@ -1291,7 +1304,7 @@ void main() {
         ],
       };
       await open(tester, const ProtectedCoursePrompt());
-      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      server.mine = {'courses': [], 'graduations': [], 'made_protected': []};
       syncCourseChange();
       await settle(tester);
       tutorials.releaseSequence(tour);
@@ -1372,6 +1385,66 @@ void main() {
     expect(own.sessionRefusal, isNull);
     expect(other.sessionRefusal, isNull);
   });
+
+  test(
+    'a session with Pangea Bot is refused only in a course it cannot join',
+    () {
+      void plan(String roomId) {
+        final room = client.getRoomById(roomId)!;
+        room.setState(
+          Event(
+            type: PangeaEventTypes.coursePlan,
+            content: {'uuid': 'plan-$roomId'},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: '\$plan$roomId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+      }
+
+      void controls({required bool courseChats, required bool otherCourses}) =>
+          ProtectedCourseStatusStore.instance.debugSet(
+            client.userID!,
+            ProtectedCourseStatus.fromJson({
+              'courses': [
+                {
+                  'room_id': course,
+                  'admin': false,
+                  'management': {
+                    'in_course': {
+                      'other_courses': courseChats,
+                      'dms': true,
+                      'calls': true,
+                    },
+                    'outside': {
+                      'other_courses': otherCourses,
+                      'dms': false,
+                      'calls': false,
+                    },
+                  },
+                },
+              ],
+            }),
+          );
+
+      plan(course);
+      plan(adminCourse);
+      final own = client.getRoomById(course)!;
+      final other = client.getRoomById(adminCourse)!;
+
+      // The managing course always lists its own sessions; another course
+      // cannot list one while its outside control is off (#612).
+      controls(courseChats: false, otherCourses: false);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal?.control, 'outside.other_courses');
+
+      controls(courseChats: false, otherCourses: true);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal, isNull);
+    },
+  );
 
   testWidgets(
     'course chats off: a session shows the refusal, not a Join button',
@@ -1928,6 +2001,35 @@ void main() {
     bool tourPointsAt(WidgetTester tester, String toolTip) =>
         tester.widget<NaviRailItem>(railItem(toolTip)).tutorialTargetId ==
         TutorialTargetIds.navCourses;
+
+    // #10323: a chat is not left off the Chats item for having a course.
+    testWidgets('counts an unread chat of a course on the Chats item', (
+      tester,
+    ) async {
+      const chat = '!courseChat:fakeServer.notExisting';
+      client.rooms.add(
+        Room(id: chat, client: client, notificationCount: 1)..setState(
+          StrippedStateEvent(
+            type: EventTypes.SpaceParent,
+            content: {
+              'via': ['fakeServer.notExisting'],
+            },
+            stateKey: course,
+            senderId: client.userID!,
+          ),
+        ),
+      );
+      await openRail(tester);
+
+      expect(client.getRoomById(chat)!.firstSpaceParent?.id, course);
+      expect(
+        tester
+            .widget<NaviRailItem>(railItem('All chats'))
+            .unreadRooms
+            .map((room) => room.id),
+        contains(chat),
+      );
+    });
 
     testWidgets('shows the courses and no Courses item', (tester) async {
       manage();

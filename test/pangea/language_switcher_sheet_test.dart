@@ -25,15 +25,7 @@ import 'package:fluffychat/routes/settings/settings_learning/language_switcher_s
 import 'package:fluffychat/routes/settings/settings_learning/p_language_dropdown.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #8495 — the language switcher's row-level decisions
 /// (language-switching.instructions.md, point 2): the current
@@ -124,7 +116,7 @@ void main() {
         ),
       ).toJson(),
     );
-    final controller = PangeaController(matrixState: _FakeMatrixState(client));
+    final controller = PangeaController(matrixState: FakeMatrixState(client));
     controller.userController.setPublicProfile(
       PublicProfileModel(
         analytics: AnalyticsProfileModel(languageAnalytics: languageAnalytics),

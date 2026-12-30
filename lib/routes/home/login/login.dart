@@ -4,7 +4,9 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
+import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/home/login/login_options_view.dart';
 import 'package:fluffychat/routes/home/login/p_login.dart';
 import 'package:fluffychat/routes/home/login/pangea_login_view.dart';
@@ -25,7 +27,10 @@ class Login extends StatefulWidget {
   // const Login({required this.client, super.key});
   final bool withEmail;
 
-  const Login({super.key, this.withEmail = false});
+  /// For tests: the invitation look-up the course card uses.
+  final StudentInvitationApi? invitationApi;
+
+  const Login({super.key, this.withEmail = false, this.invitationApi});
   // Pangea#
 
   @override
@@ -69,7 +74,10 @@ class LoginController extends State<Login> {
             });
           }
         })
-        .catchError((e) {
+        .catchError((Object e, StackTrace s) {
+          // The homeserver check failed, so sign-in cannot start; the page
+          // shows the error, and nothing else reports it.
+          ErrorHandler.logError(e: e, s: s, data: {});
           final String err = e.toString();
           if (mounted) {
             setState(() {

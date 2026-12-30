@@ -4,11 +4,14 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
+import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_representation_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/read_aloud_queue.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_use_case.dart';
@@ -74,6 +77,11 @@ class MessageReadAloudController {
   /// no user action at all.
   bool voiceMode = false;
 
+  /// Reads that played to their end before their message's tokens arrived,
+  /// one entry per read (#10357). [stopAndClear] leaves them alone: what stops
+  /// the next read does not undo one already heard.
+  final List<_UnrecordedRead> _unrecordedReads = [];
+
   void start() {
     _openedAt = DateTime.now();
     _syncSubscription?.cancel();
@@ -84,6 +92,7 @@ class MessageReadAloudController {
     _syncSubscription?.cancel();
     _syncSubscription = null;
     stopAndClear();
+    _unrecordedReads.clear();
   }
 
   /// Stops playback in progress and drops the waiting message. Called when the
@@ -132,6 +141,9 @@ class MessageReadAloudController {
   bool get _canReadSomething => _isAutoReadEnabled || voiceMode;
 
   void _onSync(SyncUpdate update) {
+    // Ahead of the gate: turning read-aloud off does not undo a read already
+    // heard.
+    _recordReadsWithTokens();
     if (!_canReadSomething) return;
     final timeline = currentTimeline();
     final matrixEvents = update.rooms?.join?[room.id]?.timeline?.events;
@@ -244,6 +256,7 @@ class MessageReadAloudController {
       message.messageDisplayText,
       langCode: message.messageDisplayLangCode,
       useCase: TtsUseCase.messageClick,
+      roomId: message.room.id,
       allowChoreoPlay: false,
       // `allowChoreoPlay: false` with no known-good device voice returns near
       // instantly and still fires `onStop`, so the returned future cannot tell
@@ -291,6 +304,7 @@ class MessageReadAloudController {
       message.messageDisplayText,
       langCode: message.messageDisplayLangCode,
       useCase: voiceReply ? TtsUseCase.voiceReply : TtsUseCase.newMessage,
+      roomId: message.room.id,
       allowChoreoPlay: voiceReply,
       // The probe opens only when a route is asked to play, so the silent
       // exits — no known-good device voice with the backend disallowed, tool
@@ -316,13 +330,24 @@ class MessageReadAloudController {
   ///
   /// Read from the DISPLAY representation, which is the one whose text is
   /// passed to `tryToSpeak` — a message read in the L2 must not bank exposure
-  /// for the tokens of some other representation of it. A message with no
-  /// usable tokens declares nothing rather than guessing at its words.
+  /// for the tokens of some other representation of it. A message whose tokens
+  /// have not arrived is recorded when they do, see [_recordReadsWithTokens].
   ListeningExposureDeclaration _exposure(PangeaMessageEvent message) {
     final tokens = message.messageDisplayRepresentation?.tokens;
-    if (tokens == null || tokens.isEmpty) {
-      return const ListeningExposureDeclaration.exempt(
-        "message has no usable tokens to attribute exposure to",
+    if (tokens == null || !hasUsableRepresentationTokens(tokens)) {
+      final read = _UnrecordedRead(
+        event: message.event,
+        ownMessage: message.ownMessage,
+        text: message.messageDisplayText,
+        langCode: message.messageDisplayLangCode,
+      );
+      return ListeningExposureDeclaration.deferred(
+        langCode: read.langCode,
+        onHeard: () {
+          _unrecordedReads.add(read);
+          // The tokens often arrive while the message is still being read.
+          _recordReadsWithTokens();
+        },
       );
     }
     // The SAME language handed to `tryToSpeak` for this message. Read-aloud is
@@ -335,6 +360,63 @@ class MessageReadAloudController {
     );
   }
 
+  /// Records the reads whose message has its tokens by now, once each.
+  ///
+  /// Runs on every sync rather than only on one that carries a representation,
+  /// because the tokens can also reach the timeline by a reload.
+  void _recordReadsWithTokens() {
+    final timeline = currentTimeline();
+    if (timeline == null) return;
+
+    _unrecordedReads.removeWhere((read) {
+      try {
+        return _recordIfTokensArrived(read, timeline);
+      } catch (e, s) {
+        // Dropped, so a message that cannot be read costs its own read and
+        // neither the others nor the reading of new messages. The error itself
+        // is not sent: a parse error can quote the message.
+        ErrorHandler.logErrorOnce(
+          key: 'read-aloud-late-tokens',
+          e: Exception('Could not record a read whose tokens arrived late'),
+          s: s,
+          data: {
+            'errorType': e.runtimeType.toString(),
+            'eventId': read.event.eventId,
+          },
+        );
+        return true;
+      }
+    });
+  }
+
+  /// Whether [read] is settled: recorded, or no longer possible to record.
+  bool _recordIfTokensArrived(_UnrecordedRead read, Timeline timeline) {
+    // A new wrapper each time: a [PangeaMessageEvent] keeps the
+    // representations it first read, which had no tokens.
+    final message = PangeaMessageEvent(
+      event: read.event,
+      timeline: timeline,
+      ownMessage: read.ownMessage,
+    );
+    final tokens = message.messageDisplayRepresentation?.tokens;
+    if (tokens == null || !hasUsableRepresentationTokens(tokens)) return false;
+
+    // Edited or corrected since: these are not the words that were heard.
+    if (message.messageDisplayText != read.text ||
+        ListeningExposureBuffer.languageKey(message.messageDisplayLangCode) !=
+            ListeningExposureBuffer.languageKey(read.langCode)) {
+      return true;
+    }
+
+    // Stamped now, not when the read ended. The tokens normally follow the
+    // text by moments; only a connection lost in between makes the gap longer.
+    ListeningExposureDeclaration.ofTokens(
+      tokens,
+      langCode: read.langCode,
+    ).record(room.client.userID);
+    return true;
+  }
+
   DosageTtsListeningProbe _listeningProbe(DosageListeningCategory category) =>
       DosageTtsListeningProbe(
         category: category,
@@ -342,4 +424,20 @@ class MessageReadAloudController {
         userId: () => room.client.userID,
         accessToken: () => room.client.accessToken,
       );
+}
+
+/// A read heard to its end whose words are not known yet, with the text and
+/// language that were spoken.
+class _UnrecordedRead {
+  const _UnrecordedRead({
+    required this.event,
+    required this.ownMessage,
+    required this.text,
+    required this.langCode,
+  });
+
+  final Event event;
+  final bool ownMessage;
+  final String text;
+  final String langCode;
 }

@@ -33,7 +33,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// learner while the card went on showing the previous match, and its buttons
 /// went on editing that match's span.
 ///
-/// See writing-assistance.instructions.md § Interaction Model.
+/// See writing-assistance.instructions.md § The span card.
 void main() {
   late IgcController igc;
 
@@ -155,6 +155,10 @@ class _FakeUserController implements UserController {
   @override
   final StreamController<Profile> settingsUpdateStream =
       StreamController<Profile>.broadcast();
+
+  /// Still loading, so no dismissable explainer shows under the choices.
+  @override
+  final Completer<void> initCompleter = Completer<void>();
 
   /// Listen First off, the fresh-profile default for this card.
   @override

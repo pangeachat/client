@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
+import 'package:fluffychat/features/analytics/analytics_history_page.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -14,8 +14,11 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
@@ -93,6 +96,12 @@ class AnalyticsDataService {
   /// the account's open span + tracker).
   String? get accountUserId => _accountClient.userID;
 
+  /// Whether this is the account the app shows.
+  bool get isActiveAccount =>
+      MatrixState.isPangeaControllerInitialized &&
+      MatrixState.pangeaController.userController.client.userID ==
+          accountUserId;
+
   /// The account's current bearer, for the best-effort dosage lane. Read live
   /// for the same reason as [accountUserId]: tokens refresh mid-session, and a
   /// snapshot taken at construction would post a heartbeat flush under a stale
@@ -161,7 +170,7 @@ class AnalyticsDataService {
     );
   }
 
-  static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
+  static const int _morphUnlockXP = kXpForGreens;
 
   int _cacheVersion = 0;
   int _derivedCacheVersion = -1;
@@ -411,6 +420,11 @@ class AnalyticsDataService {
       );
 
       if (l2 != null) {
+        // Held and seeded before the bulk sync: its updateServerAnalytics
+        // recomputes the XP total through the table, which must already group
+        // the stored spellings with the synced ones, or case variants would
+        // each get their own cap.
+        await _initMergeTable(l2.langCodeShort);
         await _syncController!.bulkUpdate(l2.langCodeShort);
       }
 
@@ -441,7 +455,6 @@ class AnalyticsDataService {
       updateService.start();
 
       if (l2 != null) {
-        await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
       loadedLanguage = l2?.langCodeShort;
@@ -470,6 +483,16 @@ class AnalyticsDataService {
   /// ([AnalyticsDatabase.getAggregateIds]) — the table never needed the uses,
   /// and deserializing them was the last full-corpus parse on the init path.
   Future<void> _initMergeTable(String language) async {
+    // Held before the reads, so a use of this language stored while they run
+    // still reaches the table rather than being skipped as another language's.
+    _mergeTable.holdLanguage(language);
+    await _seedMergeTable(_mergeTable, language);
+  }
+
+  Future<void> _seedMergeTable(
+    ConstructMergeTable table,
+    String language,
+  ) async {
     final database = _analyticsClientGetter.database;
     final (vocab, morph) = await (
       database.getAggregateIds(ConstructTypeEnum.vocab, language),
@@ -477,8 +500,18 @@ class AnalyticsDataService {
     ).wait;
 
     final blocked = blockedConstructs;
-    _mergeTable.addIdentifiers(vocab, blocked);
-    _mergeTable.addIdentifiers(morph, blocked);
+    table.addIdentifiers(vocab, blocked);
+    table.addIdentifiers(morph, blocked);
+  }
+
+  /// The merge table that groups [language]'s case variants: the held table,
+  /// or for any other language one built from that language's stored
+  /// identifiers, so its words still share one XP cap per word (#10173).
+  Future<ConstructMergeTable> _mergeTableFor(String language) async {
+    if (_mergeTable.language == language) return _mergeTable;
+    final table = ConstructMergeTable()..holdLanguage(language);
+    await _seedMergeTable(table, language);
+    return table;
   }
 
   Future<void> reinitialize() async {
@@ -654,6 +687,12 @@ class AnalyticsDataService {
     return filtered;
   }
 
+  /// See [AnalyticsDatabase.getGoalRecords].
+  Future<List<GoalRecord>> getGoalRecords(String language) async {
+    await _ensureInitialized();
+    return _analyticsClientGetter.database.getGoalRecords(language);
+  }
+
   Future<List<OneConstructUse>> getLocalUses(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalUses(language);
@@ -694,8 +733,9 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final blocked = blockedConstructs;
-    final ids = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+    final ids = table.groupedIds(table.resolve(id), blocked);
     if (ids.isEmpty) {
       return ConstructUses(
         uses: [],
@@ -713,11 +753,20 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    return _constructUsesThrough(await _mergeTableFor(language), ids, language);
+  }
+
+  /// [getConstructUses], grouping case variants through [table].
+  Future<Map<ConstructIdentifier, ConstructUses>> _constructUsesThrough(
+    ConstructMergeTable table,
+    List<ConstructIdentifier> ids,
+    String language,
+  ) {
     final Map<ConstructIdentifier, List<ConstructIdentifier>> request = {};
     final blocked = blockedConstructs;
     for (final id in ids) {
       if (blocked.contains(id)) continue;
-      request[id] = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+      request[id] = table.groupedIds(table.resolve(id), blocked);
     }
 
     return _analyticsClientGetter.database.getConstructUses(request, language);
@@ -728,6 +777,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final combined = await _analyticsClientGetter.database
         .getAggregatedConstructs(type, language);
 
@@ -736,7 +786,7 @@ class AnalyticsDataService {
     final cleaned = <ConstructIdentifier, ConstructUses>{};
     final blocked = blockedConstructs;
     for (final entry in combined) {
-      final canonical = _mergeTable.resolve(entry.id);
+      final canonical = table.resolve(entry.id);
 
       // Insert or merge
       final existing = cleaned[canonical];
@@ -760,6 +810,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final ids = await _analyticsClientGetter.database.getAggregateIds(
       type,
       language,
@@ -767,7 +818,7 @@ class AnalyticsDataService {
     final blocked = blockedConstructs;
     final result = <ConstructIdentifier>{};
     for (final id in ids) {
-      final canonical = _mergeTable.resolve(id);
+      final canonical = table.resolve(id);
       if (blocked.contains(canonical) || canonical.isInvalid) continue;
       result.add(canonical);
     }
@@ -839,24 +890,27 @@ class AnalyticsDataService {
         )
         .toList();
 
-    final Map<ConstructIdentifier, int> constructPoints = {};
+    // Per word, not per spelling: the stored XP read below covers every
+    // spelling of the word, so the message's XP is totalled the same way.
+    final Map<String, ConstructIdentifier> wordIds = {};
+    final Map<String, int> wordPoints = {};
     for (final use in uses) {
-      constructPoints[use.identifier] ??= 0;
-      constructPoints[use.identifier] =
-          constructPoints[use.identifier]! + use.xp;
+      final word = use.identifier.string;
+      wordIds[word] ??= use.identifier;
+      wordPoints[word] = (wordPoints[word] ?? 0) + use.xp;
     }
 
     final constructs = await getConstructUses(
-      constructPoints.keys.toList(),
+      wordIds.values.toList(),
       language,
     );
 
     int newConstructCount = 0;
-    for (final entry in constructPoints.entries) {
+    for (final entry in wordPoints.entries) {
       // A word that gained nothing, such as a flagged one left as written, is
       // not a word the learner just collected.
       if (entry.value == 0) continue;
-      final construct = constructs[entry.key]!;
+      final construct = constructs[wordIds[entry.key]!]!;
       if (construct.points == entry.value) {
         newConstructCount++;
       }
@@ -875,20 +929,37 @@ class AnalyticsDataService {
     String language,
   ) async {
     final events = <AnalyticsUpdateEvent>[];
+    // Of no word, so they skip every step below that is about words.
+    final goalRecords = update.addedConstructs.whereType<GoalRecord>().toList();
     final addedConstructs = update.addedConstructs
-        .where((c) => c.category != 'other')
+        .where((c) => c is! GoalRecord && c.category != 'other')
         .toList();
     final updateIds = addedConstructs.map((c) => c.identifier).toSet();
-
     // Everything up to the local write can fail, and a caller that has
     // already marked the work done -- a call crediting a learner's speech
     // once and only once -- needs to tell "nothing landed" from "it landed
     // and something after it failed". Only the first is safe to try again.
     final DerivedAnalyticsDataModel prevData;
     final Map<ConstructIdentifier, ConstructUses> prevConstructs;
+    // One table for the reads before and after the write, so both read the
+    // same spellings of each word, and for the new-word check, which must
+    // run before the new uses are added to it.
+    final ConstructMergeTable table;
+    // One unblocked identifier per word: spellings that differ only in
+    // capitals are one word, read as a group, so its XP change is counted once
+    // per update. A blocked spelling is never the one read, or the word's
+    // other spellings would earn nothing.
+    final List<ConstructIdentifier> wordIds;
     try {
       prevData = await derivedData(language);
-      prevConstructs = await getConstructUses(updateIds.toList(), language);
+      await _ensureInitialized();
+      table = await _mergeTableFor(language);
+      final blockedIds = blockedConstructs;
+      wordIds = {
+        for (final id in updateIds)
+          if (!blockedIds.contains(id)) id.string: id,
+      }.values.toList();
+      prevConstructs = await _constructUsesThrough(table, wordIds, language);
 
       _invalidateCaches();
       await _ensureInitialized();
@@ -898,26 +969,35 @@ class AnalyticsDataService {
 
     final blocked = blockedConstructs;
     final newUnusedConstructs = updateIds
-        .where((id) => !hasUsedConstruct(id))
+        .where((id) => !table.constructUsed(id))
         .toSet();
 
-    _mergeTable.addConstructsByUses(addedConstructs, blocked);
-    await _analyticsClientGetter.database.updateLocalAnalytics(
-      addedConstructs,
-      language,
-    );
+    table.addLanguageUses(addedConstructs, blocked, language: language);
+    if (!identical(table, _mergeTable)) {
+      // The held table may have become this language's during the awaits
+      // above (a language switch), seeded before this write.
+      _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
+    }
+    await _analyticsClientGetter.database.updateLocalAnalytics([
+      ...addedConstructs,
+      ...goalRecords,
+    ], language);
 
-    final newConstructs = await getConstructUses(updateIds.toList(), language);
+    final newConstructs = await _constructUsesThrough(table, wordIds, language);
 
-    int points = 0;
-    if (updateIds.isNotEmpty) {
-      for (final id in updateIds) {
+    int points = GoalRecord.xpOf(goalRecords);
+    if (wordIds.isNotEmpty || goalRecords.isNotEmpty) {
+      for (final id in wordIds) {
         final prevPoints = prevConstructs[id]?.points ?? 0;
         final newPoints = newConstructs[id]?.points ?? 0;
         points += (newPoints - prevPoints);
       }
       events.add(
-        XPGainedEvent.fromUses(addedConstructs, points, update.targetID),
+        XPGainedEvent.fromUses(
+          [...addedConstructs, ...goalRecords],
+          points,
+          update.targetID,
+        ),
       );
     }
 
@@ -934,7 +1014,7 @@ class AnalyticsDataService {
     );
 
     if (newData.level > prevData.level) {
-      events.add(LevelUpEvent(prevData.level, newData.level));
+      events.add(LevelUpEvent(prevData.level, newData.level, language));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
       // Level protection (analytics-system.instructions.md, "Growth and
       // levels"): negative-XP uses are not meant to lower the level a learner
@@ -981,7 +1061,7 @@ class AnalyticsDataService {
       }
     }
 
-    final newUnlockedMorphs = updateIds.where((id) {
+    final newUnlockedMorphs = wordIds.where((id) {
       if (id.type != ConstructTypeEnum.morph) return false;
       final prevPoints = prevConstructs[id]?.points ?? 0;
       final newPoints = newConstructs[id]?.points ?? 0;
@@ -1028,15 +1108,129 @@ class AnalyticsDataService {
     List<ConstructAnalyticsEvent> events,
     String language,
   ) async {
+    await _storeServerAnalytics(events, language);
+    await _recomputeTotalXP(language);
+  }
+
+  Future<void> _storeServerAnalytics(
+    List<ConstructAnalyticsEvent> events,
+    String language, {
+    AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
+  }) async {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
-      _mergeTable.addConstructsByUses(event.content.uses, blocked);
+      _mergeTable.addLanguageUses(
+        event.content.uses,
+        blocked,
+        language: language,
+      );
     }
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,
       language,
+      historyLoad: historyLoad,
+      buildTotals: buildTotals,
     );
+  }
+
+  /// The language's record of how far its history is read, made on first ask
+  /// for a store that keeps none yet.
+  Future<AnalyticsHistoryLoad> getHistoryLoad(String language) async {
+    final database = _analyticsClientGetter.database;
+    return await database.getHistoryLoad(language) ??
+        AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: await database.hasServerEvents(language),
+        );
+  }
+
+  /// Records the time a failed read of newer events asked from
+  /// ([AnalyticsHistoryLoad.newerOwedSince]). An earlier time already
+  /// recorded stays: the read it stands for has not been made good either.
+  Future<void> oweNewerEvents(String language, DateTime since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince != null) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
+  /// Clears that time, after a read from it has been stored.
+  Future<void> settleNewerEvents(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored?.newerOwedSince == null) return;
+    await database.saveHistoryLoad(language, stored!.owingNewerSince(null));
+  }
+
+  /// Whether the store holds the language's whole history. Until it does, a
+  /// word's early uses may be missing and its XP limit counts from too late,
+  /// so a figure that is kept for good must not be taken from it (#10367).
+  Future<bool> isHistoryComplete(String language) async =>
+      (await _analyticsClientGetter.database.getHistoryLoad(
+        language,
+      ))?.complete ??
+      false;
+
+  /// Stores one page of history with where the read goes on from. The XP
+  /// total waits for [finishHistoryLoad]: the level a page gives is not the
+  /// learner's, and is not published.
+  Future<void> storeHistoryPage(
+    AnalyticsHistoryPage page,
+    String language,
+    AnalyticsHistoryLoad load,
+  ) => _storeServerAnalytics(
+    page.events,
+    language,
+    historyLoad: load.continuingFrom(page.olderFrom),
+    buildTotals: false,
+  );
+
+  /// For a language with no analytics room: there is no history to read.
+  /// Pages a load stored before the room went away get their totals here.
+  Future<void> markHistoryComplete(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null) {
+      await database.saveHistoryLoad(
+        language,
+        const AnalyticsHistoryLoad.finished(),
+      );
+    } else if (!stored.complete) {
+      await finishHistoryLoad(language);
+    }
+  }
+
+  /// Builds the per-word totals from the pages stored, marks the language's
+  /// history complete and settles its XP total.
+  Future<void> finishHistoryLoad(String language) =>
+      _rebuildTotals(language, markComplete: true);
+
+  /// For a store already in use whose load stopped partway: the pages stored
+  /// so far have no per-word totals, and a word without them has no XP limit
+  /// (#10364). Builds them, and leaves the history incomplete.
+  Future<void> settlePartialHistory(String language) async {
+    final stored = await _analyticsClientGetter.database.getHistoryLoad(
+      language,
+    );
+    // No page was ever stored without its totals.
+    if (stored == null) return;
+    await _rebuildTotals(language, markComplete: false);
+  }
+
+  Future<void> _rebuildTotals(
+    String language, {
+    required bool markComplete,
+  }) async {
+    await _analyticsClientGetter.database.rebuildServerAggregates(
+      language,
+      markComplete: markComplete,
+    );
+    // The table was seeded from the totals as they were before the rebuild,
+    // which lacked the words of any page stored without them.
+    await _initMergeTable(language);
+    _invalidateCaches();
     await _recomputeTotalXP(language);
   }
 
@@ -1079,26 +1273,29 @@ class AnalyticsDataService {
   /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
   /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
   /// cap that [getAggregatedConstructs] applies, without deserializing every
-  /// stored use (#8418).
+  /// stored use (#8418) — then adds what the learner's goals paid, uncapped.
   Future<void> _storeTotalXP(String language) async {
     final db = _analyticsClientGetter.database;
+    final table = await _mergeTableFor(language);
     final sums = await Future.wait([
       db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
       db.getAggregateXPSums(ConstructTypeEnum.morph, language),
     ]);
-    final totalXP = foldTotalXP(
+    final wordXP = foldTotalXP(
       sums.expand((s) => s),
-      resolve: _mergeTable.resolve,
+      resolve: table.resolve,
       blocked: blockedConstructs,
     );
-    await db.updateTotalXP(totalXP, language);
+    final goalXP = GoalRecord.xpOf(await db.getGoalRecords(language));
+    await db.updateTotalXP(wordXP + goalXP, language);
     _invalidateCaches();
   }
 
-  /// Total XP over per-row uncapped xp [sums]: rows are grouped by their
-  /// merge-table canonical id ([resolve]), groups whose canonical is blocked or
-  /// invalid are dropped, and each remaining group contributes
-  /// `min(sum, xpForFlower)` — exactly what summing [ConstructUses.points]
+  /// The words' part of the XP total, over per-row uncapped xp [sums]: rows
+  /// are grouped by their merge-table canonical id ([resolve]), groups whose
+  /// canonical is blocked or invalid are dropped, and each remaining group
+  /// contributes
+  /// `min(sum, kXpForFlower)` — exactly what summing [ConstructUses.points]
   /// over [getAggregatedConstructs] yields.
   @visibleForTesting
   static int foldTotalXP(
@@ -1114,7 +1311,7 @@ class AnalyticsDataService {
     }
     var total = 0;
     for (final xp in byCanonical.values) {
-      total += min(xp, AnalyticsConstants.xpForFlower);
+      total += min(xp, kXpForFlower);
     }
     return total;
   }

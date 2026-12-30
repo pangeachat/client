@@ -12,6 +12,8 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/world/settings_page_enum.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -32,13 +34,41 @@ class JoinRoomAnalyticsAccessHandler {
   /// always carries on into the room.
   Future<String> handle(BuildContext context) async {
     // A teacher joining their own course shares nothing with themselves.
-    if (room.requiresMyAnalytics) {
+    if (room.requiresMyAnalytics && !await _serverMadeTeacher()) {
       // In the background: landing in the course does not wait on the grant,
       // which reports its own failures.
       unawaited(room.client.grantInstructorsAnalyticsAccess(room.id));
       if (context.mounted) showAnalyticsSharedSnackbar(context, room);
     }
     return room.id;
+  }
+
+  /// How long landing in the course waits to hear the account's role from the
+  /// server. The client's own request limit is far longer.
+  @visibleForTesting
+  static Duration serverRoleWait = const Duration(seconds: 5);
+
+  /// Whether the server holds the account at admin level in a room it said
+  /// the account was already in, though the local room does not yet: asked of
+  /// the server, whose answer came after it set the level
+  /// ([JoinResponse.alreadyJoined]). A read that fails or runs past
+  /// [serverRoleWait] is reported and leaves the local room's word standing.
+  Future<bool> _serverMadeTeacher() async {
+    if (!joinResponse.alreadyJoined) return false;
+    try {
+      final powerLevels = await room.client
+          .getRoomStateWithKey(room.id, EventTypes.RoomPowerLevels, '')
+          .timeoutNamed(serverRoleWait, 'GET room power levels after join');
+      final level =
+          powerLevels.tryGetMap<String, Object?>(
+            'users',
+          )?[room.client.userID] ??
+          powerLevels['users_default'];
+      return level is int && level >= SpaceConstants.powerLevelOfAdmin;
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {"joining_room_id": room.id});
+      return false;
+    }
   }
 
   /// Every join caller runs [handle] on the local room, so a join that outran

@@ -72,6 +72,12 @@ class ActivityPlanModel {
   final double? ratingAverage;
   final int? ratingCount;
 
+  /// The ISO 3166 code of the country of the activity's listed city (`MX`),
+  /// from choreo's activity read, so Auto playback speaks in that place's
+  /// accent (#10025). Null with no listed city, and for a plan read from room
+  /// state, which does not keep it: the read is its one source.
+  final String? country;
+
   ActivityPlanModel({
     required this.req,
     required this.title,
@@ -94,6 +100,7 @@ class ActivityPlanModel {
     this.ratingAverage,
     this.ratingCount,
     this.ownerId,
+    this.country,
   }) : description = (description == null || description.isEmpty)
            ? learningObjective
            : description,
@@ -123,6 +130,7 @@ class ActivityPlanModel {
         ratingAverage: ratingAverage,
         ratingCount: ratingCount,
         ownerId: ownerId,
+        country: country,
       );
 
   List<String> get placeholderImages => [
@@ -310,23 +318,6 @@ class ActivityPlanModel {
   /// once and reuse it rather than per token (issue #7659).
   Set<String> get vocabLemmas =>
       vocab.map((v) => v.lemma.toLowerCase()).toSet();
-
-  String get vocabString {
-    final List<String> vocabList = [];
-    String vocabString = "";
-    // cycle through vocab with index
-    for (var i = 0; i < vocab.length; i++) {
-      // if the lemma appears more than once in the vocab list, show the pos
-      // vocab is a wrapped list of string, separated by commas
-      final v = vocab[i];
-      final bool showPos =
-          vocab.where((vocab) => vocab.lemma == v.lemma).length > 1;
-      vocabString +=
-          '${v.lemma}${showPos ? ' (${v.pos})' : ''}${i + 1 < vocab.length ? ', ' : ''}';
-      vocabList.add("${v.lemma}${showPos ? ' (${v.pos})' : ''}");
-    }
-    return vocabString;
-  }
 
   @override
   bool operator ==(Object other) {

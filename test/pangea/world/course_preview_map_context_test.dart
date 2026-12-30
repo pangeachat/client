@@ -100,11 +100,7 @@ void main() {
       CoursePreviewPlans.publish(
         '!room',
         'plan-uuid',
-        rules: const CourseListRules(
-          pins: {
-            'lo-1': ['a1'],
-          },
-        ),
+        rules: const CourseListRules.unreadable(CourseListProblem.damaged),
       );
       CoursePreviewPlans.clear('!room');
       expect(CoursePreviewPlans.planIdFor('!room'), isNull);

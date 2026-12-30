@@ -8,6 +8,7 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart'
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/activity_course_resolver.dart';
 import 'activity_session_fixtures.dart';
@@ -107,7 +108,7 @@ void main() {
       CourseListRules rules = CourseListRules.none,
     ]) => ActivityCourseResolver.listsActivity(outline(), rules, activityId);
 
-    test('no list or pins: the plan\'s selection, else every activity', () {
+    test('no course: the plan\'s selection, else every activity', () {
       expect(lists('a2'), isTrue);
       expect(lists('a1'), isFalse, reason: 'the plan selects only a2');
       expect(lists('b1'), isTrue, reason: 'lo-2 selects none, so all show');
@@ -115,21 +116,14 @@ void main() {
       expect(lists('z9'), isFalse);
     });
 
-    test('pins win over the selection; pins naming none are ignored', () {
-      const pinned = CourseListRules(
-        pins: {
-          'lo-1': ['a1'],
-        },
-      );
-      expect(lists('a1', pinned), isTrue);
-      expect(lists('a2', pinned), isFalse);
-      const stale = CourseListRules(
-        pins: {
-          'lo-1': ['gone'],
-        },
-      );
-      expect(lists('a2', stale), isTrue, reason: 'back to the selection');
-      expect(lists('a1', stale), isFalse);
+    test('a course with no list it can read lists nothing, never the '
+        'quest\'s (#9828)', () {
+      for (final problem in CourseListProblem.values) {
+        final rules = CourseListRules.unreadable(problem);
+        for (final id in ['a1', 'a2', 'b1', 'b2', 'c1']) {
+          expect(lists(id, rules), isFalse, reason: '$problem: $id');
+        }
+      }
     });
 
     test('its own list: only what it lists, a Can-Do it added included', () {
@@ -140,10 +134,6 @@ void main() {
             'lo-3': ['c1'],
           }),
         ),
-        // Pins count only for a course without its own list.
-        pins: const {
-          'lo-1': ['a1'],
-        },
       );
       expect(lists('b2', rules), isTrue);
       expect(lists('c1', rules), isTrue, reason: 'a Can-Do the teacher added');
@@ -181,6 +171,7 @@ void main() {
       QuestRepo.debugBuildOutline = (questId, {courseRoomId}) async {
         outlineScopes.add(courseRoomId);
         if (questId == 'q-broken') return Result.error('boom');
+        if (questId == 'q-throws') throw StateError('outline bug');
         return Result.value(
           QuestOutline(
             quest: QuestPlan(
@@ -208,7 +199,14 @@ void main() {
       QuestRepo.resetOutlineCacheForTest();
     });
 
-    Room course(String id, {String questId = 'q1'}) {
+    /// A joined course on [questId]. Its own list gives lo-1 the quest
+    /// entry's activities unless [list] says otherwise; null [list] is a
+    /// course with no list of its own.
+    Room course(
+      String id, {
+      String questId = 'q1',
+      Map<String, List<String>>? list = const {'lo-1': []},
+    }) {
       final space = Room(id: id, client: client, membership: Membership.join);
       putState(space, EventTypes.RoomCreate, {
         'type': RoomCreationTypes.mSpace,
@@ -219,6 +217,7 @@ void main() {
         PangeaEventTypes.coursePlan,
         CoursePlanEvent(uuid: questId, l2: 'es').toJson(),
       );
+      if (list != null) putCopy(space, list);
       client.rooms.add(space);
       return space;
     }
@@ -228,16 +227,18 @@ void main() {
 
     test('two courses sharing a Can-Do: only the one that shows the activity '
         'gets its session', () async {
-      final pinned = course('!pinned:fakeServer.notExisting');
-      putState(pinned, PangeaEventTypes.teacherMode, {
-        'pinned_activities_by_objective': {
+      final pinned = course(
+        '!pinned:fakeServer.notExisting',
+        list: {
           'lo-1': ['a1'],
         },
-      });
-      final listed = course('!listed:fakeServer.notExisting');
-      putCopy(listed, {
-        'lo-1': ['a2'],
-      });
+      );
+      final listed = course(
+        '!listed:fakeServer.notExisting',
+        list: {
+          'lo-1': ['a2'],
+        },
+      );
 
       final a1 = await match('a1');
       expect(a1.matches, [pinned]);
@@ -261,6 +262,18 @@ void main() {
       expect(matches.complete, isFalse);
     });
 
+    test('a course with no list of its own never matches, never its quest\'s, '
+        'and leaves the set incomplete: what it will list is unknown '
+        '(#9828)', () async {
+      final shown = course('!shown:fakeServer.notExisting');
+      course('!nolist:fakeServer.notExisting', list: null);
+      final matches = await match('a1');
+      expect(matches.matches, [shown]);
+      expect(matches.complete, isFalse);
+      expect(ActivityCourseResolver.unambiguousCourseId(matches), isNull);
+      expect(outlineScopes, [shown.id], reason: 'its quest is never read');
+    });
+
     test('a course in another language never matches', () async {
       course('!fr:fakeServer.notExisting', questId: 'q-fr');
       final matches = await match('a1');
@@ -275,6 +288,23 @@ void main() {
       expect(matches.matches, [shown]);
       expect(matches.complete, isFalse);
       expect(ActivityCourseResolver.unambiguousCourseId(matches), isNull);
+    });
+
+    test('a course whose outline throws is reported, once per course and '
+        'error type, and leaves the set incomplete', () async {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+      final shown = course('!shown:fakeServer.notExisting');
+      course('!throws:fakeServer.notExisting', questId: 'q-throws');
+      final matches = await match('a1');
+      expect(matches.matches, [shown]);
+      expect(matches.complete, isFalse);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains(
+          'activity-course-resolver:!throws:fakeServer.notExisting:StateError',
+        ),
+      );
     });
   });
 }

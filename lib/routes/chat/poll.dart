@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
-import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/utils/text_scaler_extension.dart';
-import 'package:fluffychat/utils/url_launcher.dart';
+import 'package:fluffychat/routes/chat/linked_message_text.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
@@ -74,25 +72,10 @@ class PollWidget extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Linkify(
-              text: eventContent.pollStartContent.question.mText,
-              // Linkify defaults this multiplier to 1.0 (= no scaling) and must
-              // be given one; see TextScalerFactorExtension.factorAt.
-              textScaleFactor: MediaQuery.textScalerOf(
-                context,
-              ).factorAt(AppConfig.messageFontSize),
-              style: TextStyle(
-                color: textColor,
-                fontSize: AppConfig.messageFontSize,
-              ),
-              options: const LinkifyOptions(humanize: false),
-              linkStyle: TextStyle(
-                color: linkColor,
-                fontSize: AppConfig.messageFontSize,
-                decoration: TextDecoration.underline,
-                decorationColor: linkColor,
-              ),
-              onOpen: (url) => UrlLauncher(context, url.url).launchUrl(),
+            child: LinkedMessageText(
+              eventContent.pollStartContent.question.mText,
+              textColor: textColor,
+              linkColor: linkColor,
             ),
           ),
           Divider(color: linkColor.withAlpha(64)),

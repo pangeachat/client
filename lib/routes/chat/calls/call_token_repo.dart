@@ -214,7 +214,9 @@ class CallTokenRepo {
         if (body is Map && body['error'] is String) {
           detail = '${body['errcode'] ?? 'error'}: ${body['error']}';
         }
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: not JSON, so the raw body thrown below is the detail.
+      }
       throw CallTokenException(detail, statusCode: res.statusCode);
     }
 

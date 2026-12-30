@@ -6,12 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:app_links/app_links.dart';
 import 'package:collection/collection.dart';
 import 'package:desktop_notifications/desktop_notifications.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
 import 'package:pangea_call_capture/pangea_call_capture.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +23,7 @@ import 'package:fluffychat/features/activity_sessions/activity_call_seats.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_state_repair.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/activity_sessions/unlisted_session_repair.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
@@ -56,11 +55,11 @@ import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/calls/call_ringing_ask.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
-import 'package:fluffychat/routes/chat/calls/ios_call_screen.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
 import 'package:fluffychat/routes/chat/events/utils/pending_reports.dart';
+import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/push_helper.dart';
@@ -151,8 +150,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   final Map<String, AnalyticsDataService> _analyticsServices = {};
   final Map<String, ActivityAutoSaveService> _activityAutoSaveServices = {};
   final Map<String, ActivityCallFinisher> _activityCallFinishers = {};
-  final Map<String, HardSessionDmAutoAccept> _hardSessionDmAutoAccepts = {};
   final Map<String, ActivityRolesStateRepair> _activityRolesStateRepairs = {};
+  final Map<String, UnlistedSessionRepair> _unlistedSessionRepairs = {};
   final Map<String, PendingReportReplay> _pendingReportReplays = {};
   final Map<String, CallService> _callServices = {};
 
@@ -178,8 +177,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   // Pangea#
   SharedPreferences get store => widget.store;
 
-  XFile? loginAvatar;
-  String? loginUsername;
   bool? loginRegistrationSupported;
 
   BackgroundPush? backgroundPush;
@@ -316,6 +313,10 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     unawaited(
       fill().catchError((Object e, StackTrace s) {
         Logs().w('Could not fill in a call transcript', e, s);
+        // The peer halves of this call stay untranscribed. Nothing else
+        // reports it: the activity check throws rather than guess, and the
+        // relations read has no reporter.
+        CallTranscriptFillFailed.report(e, s, callKey: callKey);
       }),
     );
   }
@@ -461,6 +462,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         return;
       }
     }
+    // The call takes the microphone, and answering one may open another chat.
+    RecordingViewModelState.endForCall();
     // The services this call will use, resolved from the call's OWN account
     // rather than from whichever account happens to be active later.
     final accountName = room.client.clientName;
@@ -789,6 +792,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     if (activeCall.value != null || !widget.clients.any((c) => c.isLogged())) {
       return;
     }
+    // Allowing the microphone returns to the app with a recording running.
+    if (RecordingViewModelState.isRecordingAnywhere) return;
     _askingForCallRinging = true;
     const ringer = IncomingCallRinger();
     try {
@@ -845,54 +850,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     }
   }
 
-  bool _askingForMicrophone = false;
-
-  /// Asks once, on iOS, for the microphone before a call can ring to this
-  /// phone: the first call is often answered from the lock screen, the wrong
-  /// moment to ask, and a microphone that will not open is no call. Only with
-  /// the app in front, never over a call, and only if iOS has never asked.
-  /// Called once the VoIP pusher is in place, and again on each return to the
-  /// app in case it was not in front then.
-  Future<void> askForMicrophoneOnce() async {
-    if (!PlatformInfos.isIOS || _askingForMicrophone) return;
-    if (AppSettings.callMicrophoneAsked.value || activeCall.value != null) {
-      return;
-    }
-    // Calls can ring here: PushKit has given this phone a VoIP token, and an
-    // account is signed in to register it.
-    if (IosCallScreen.instance.voipToken.value == null ||
-        !widget.clients.any((c) => c.isLogged()) ||
-        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-      return;
-    }
-    _askingForMicrophone = true;
-    try {
-      // On iOS "denied" is the status before iOS has ever asked. Once the
-      // learner has answered, it is granted or permanently denied.
-      if (!(await Permission.microphone.status).isDenied) return;
-      final dialogContext =
-          FluffyChatApp.router.routerDelegate.navigatorKey.currentContext;
-      if (!mounted || dialogContext == null || !dialogContext.mounted) return;
-      // Recorded before the question, so it is asked once even if the learner
-      // puts it off.
-      await AppSettings.callMicrophoneAsked.setItem(true);
-      if (!dialogContext.mounted) return;
-      final l10n = L10n.of(dialogContext);
-      final result = await showOkCancelAlertDialog(
-        context: dialogContext,
-        title: l10n.callMicrophoneTitle,
-        message: l10n.callMicrophoneMessage,
-        okLabel: l10n.continueText,
-        cancelLabel: l10n.cancel,
-      );
-      if (result == OkCancelResult.ok) await Permission.microphone.request();
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {});
-    } finally {
-      _askingForMicrophone = false;
-    }
-  }
-
   /// Answers a ring the learner answered on the notification that rang while
   /// the app was closed, handed over as the payload it was rung with.
   Future<void> _answerFromNotification(String payload) async {
@@ -937,8 +894,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
   }
-
-  bool get isMultiAccount => widget.clients.length > 1;
 
   int getClientIndexByMatrixId(String matrixId) =>
       widget.clients.indexWhere((client) => client.userID == matrixId);
@@ -1319,6 +1274,12 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       Logs().w(
         'Attempted to register subscriptions for non-existing client $name',
       );
+      // Both callers pass a client they have just listed, so the account
+      // would get no sync, login or call listeners with nothing on screen.
+      ErrorHandler.logError(
+        e: StateError('Registering subscriptions for an unlisted client'),
+        data: {'clientName': name},
+      );
       return;
     }
     onRoomKeyRequestSub[name] ??= c.onRoomKeyRequest.stream.listen((
@@ -1375,6 +1336,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // itself starts (#8514).
       if (state == LoginState.loggedOut) {
         _clientsTearingDown.add(c.clientName);
+        RecordingViewModelState.dropKept(c);
       }
       // A failure reporting the state change (e.g. Firebase analytics) must NOT
       // skip the loggedOut teardown below — otherwise the account's services +
@@ -1387,6 +1349,9 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         );
       } catch (e, s) {
         Logs().e('handleLoginStateChange failed', e, s);
+        // Swallowed so the teardown below still runs, which leaves this the
+        // one frame that can record it.
+        ErrorHandler.logError(e: e, s: s, data: {'loginState': state.name});
       }
       // Pangea#
       final loggedInWithMultipleClients = widget.clients.length > 1;
@@ -1521,6 +1486,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     }
     _activityRolesStateRepairs[name] ??= ActivityRolesStateRepair(client: c)
       ..start();
+    _unlistedSessionRepairs[name] ??= UnlistedSessionRepair(client: c)..start();
     _activityCallFinishers[name] ??= ActivityCallFinisher(
       client: c,
       // Bound to this account's analytics now, so a bot call turn is never
@@ -1531,7 +1497,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         name,
       )?.updateService.sendLocalAnalyticsToAnalyticsRoom(),
     )..start();
-    _hardSessionDmAutoAccepts[name] ??= HardSessionDmAutoAccept(c)..start();
     // Reports the app was killed before the module confirmed, resent with
     // their original report ids.
     _pendingReportReplays[name] ??= PendingReportReplay(client: c)..start();
@@ -1578,17 +1543,34 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // delivered at all. Both are bounded and independent — one timing out must
       // not cost the other its flush.
       await Future.wait([
-        DosageEngagementTracker.flushForLogout(
-          userId,
-        ).timeout(const Duration(seconds: 5)).catchError((_) {}),
+        DosageEngagementTracker.flushForLogout(userId)
+            .timeout(_flushWait)
+            .catchError(
+              (Object e, StackTrace s) =>
+                  _reportFlushTimeout(e, s, 'engagement'),
+            ),
         DosageAudioBuffer.flushForLogout(
-          userId,
-          accessToken: service?.accountAccessToken,
-        ).timeout(const Duration(seconds: 5)).catchError((_) {}),
+              userId,
+              accessToken: service?.accountAccessToken,
+            )
+            .timeout(_flushWait)
+            .catchError(
+              (Object e, StackTrace s) => _reportFlushTimeout(e, s, 'audio'),
+            ),
       ]);
-    } catch (_) {
+    } catch (e, s) {
       // Telemetry is best-effort; a flush failure must never block logout.
+      ErrorHandler.logError(e: e, s: s, data: {'signal': 'flush-telemetry'});
     }
+  }
+
+  static const _flushWait = Duration(seconds: 5);
+
+  /// A flush that failed has been reported by `flushForLogout` itself; one
+  /// that ran past [_flushWait] here has not, and its last data is lost.
+  void _reportFlushTimeout(Object e, StackTrace s, String flush) {
+    if (e is! TimeoutException || e.duration != _flushWait) return;
+    ErrorHandler.logError(e: e, s: s, data: {'signal': '$flush-flush-timeout'});
   }
 
   /// DISPOSES THIS account's dosage/analytics services (awaited). The final span
@@ -1616,9 +1598,9 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       try {
         _activityAutoSaveServices[clientName]?.dispose();
         _activityRolesStateRepairs[clientName]?.dispose();
+        _unlistedSessionRepairs[clientName]?.dispose();
         _pendingReportReplays[clientName]?.dispose();
         _activityCallFinishers[clientName]?.dispose();
-        _hardSessionDmAutoAccepts[clientName]?.dispose();
         // The CALL first, and not just the service. Disposing the service
         // retracts this account's MatrixRTC membership, which is bookkeeping;
         // the LiveKit connection, the microphone, the recorder and Android's
@@ -1643,9 +1625,9 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       } finally {
         _activityAutoSaveServices.remove(clientName);
         _activityRolesStateRepairs.remove(clientName);
+        _unlistedSessionRepairs.remove(clientName);
         _pendingReportReplays.remove(clientName);
         _activityCallFinishers.remove(clientName);
-        _hardSessionDmAutoAccepts.remove(clientName);
         // #Pangea
         // Only if it is still the service this teardown disposed. Disposal
         // awaits network work, and a new account can claim the same name in
@@ -1765,7 +1747,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
     if (state == AppLifecycleState.resumed) {
       unawaited(askForCallRingingOnce());
-      unawaited(askForMicrophoneOnce());
       pangeaController.subscriptionController.refreshOnAppResume(client.userID);
       // A call transcript half whose publish was dropped when the app
       // backgrounded at hangup is replayed now that it is back. Each service
@@ -1883,4 +1864,36 @@ class _AccountBundleWithClient {
   final AccountBundle? bundle;
 
   _AccountBundleWithClient({this.client, this.bundle});
+}
+
+/// What a failed fill of a call's peer transcripts is reported to Sentry as:
+/// a fixed type, because the caught error's text can carry the call's room id.
+class CallTranscriptFillFailed implements Exception {
+  const CallTranscriptFillFailed();
+
+  /// Reports [cause] once per call and cause type, since each merged recording
+  /// that arrives asks again. Returns false when this call and cause type
+  /// were already reported, or the cause is one that is never reported.
+  ///
+  /// The cause's type only. [callKey] holds the room id, a credential for the
+  /// call (org voice-video-calls doc), and a caught error's text can carry a
+  /// request URL that holds it too, so the key is used for dedupe here and
+  /// neither it nor the cause reaches the report. Passed as `cause`, the
+  /// failure still decides whether to report, the level, and the one report
+  /// per session a dead connection gets, so an outage already reported is not
+  /// reported again here, or once per call.
+  static Future<bool> report(
+    Object cause,
+    StackTrace s, {
+    required String callKey,
+  }) => ErrorHandler.logErrorOnce(
+    key: 'call-transcript-fill:$callKey:${cause.runtimeType}',
+    e: const CallTranscriptFillFailed(),
+    cause: cause,
+    s: s,
+    data: {'causeType': cause.runtimeType.toString()},
+  );
+
+  @override
+  String toString() => "Could not fill in a call's peer transcripts";
 }

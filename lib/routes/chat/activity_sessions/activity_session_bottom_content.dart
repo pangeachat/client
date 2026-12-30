@@ -136,7 +136,9 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
                 // wants a session of their own for others to join gets a
                 // deliberately quiet way to start one.
                 TextButton(
-                  onPressed: controller.startOwnSession,
+                  onPressed: controller.awaitingCourse
+                      ? null
+                      : controller.startOwnSession,
                   style: TextButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelMedium,
                     foregroundColor: Theme.of(
@@ -155,9 +157,10 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
 
   /// The learner's finished sessions of this activity (#9559): this course's
   /// first, then their saved sessions of it from other courses — or none —
-  /// under "Other courses", so the list holds every session the total over
-  /// the image counts. Each shows what it paid them; a listed session that
-  /// paid them none (another learner's, for a course admin) shows no XP.
+  /// under "Other courses", so the list holds every saved session the total
+  /// over the image counts (it counts a session still running too). Each
+  /// shows what it paid them; a listed session that paid them none (another
+  /// learner's, for a course admin) shows no XP.
   Widget _completedSection(
     BuildContext context, {
     required Map<String, RoomSummaryResponse> roomSummaries,
@@ -198,6 +201,16 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
             onTap: controller.joinActivityByRoomId,
             sessionXpOf: (roomId) =>
                 _sessionXpOf(client, saved[roomId], credited),
+          ),
+        if (controller.otherCompletedLoading)
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 16.0,
+            ),
+            child: LinearProgressIndicator(
+              semanticsLabel: l10n.loadingPleaseWait,
+            ),
           ),
       ],
     );

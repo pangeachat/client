@@ -7,12 +7,10 @@ import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_shortcut.dart';
 
-/// Coverage for #8815: a section's shortcut (invite, create a chat) is a
-/// tonal button beside "See all" — the same pressable fill (#9420), the
-/// header's glyph size,
-/// named by its tooltip — rather than the bare glyph it was, which read as
-/// decoration. #9492 adds a visible label for a shortcut people missed as an
-/// icon.
+/// A section's shortcut (invite, create a chat) rides the header beside the
+/// expand button as one quiet set: a plain icon at the header's glyph size,
+/// named by its tooltip (#8815), with a visible label for a shortcut people
+/// missed as an icon (#9492).
 void main() {
   Future<void> pump(WidgetTester tester, CourseSectionShortcut shortcut) =>
       tester.pumpWidget(
@@ -22,20 +20,9 @@ void main() {
         ),
       );
 
-  void expectTonalFill(WidgetTester tester, Finder button) {
-    final fills = tester
-        .widgetList<Container>(
-          find.descendant(of: button, matching: find.byType(Container)),
-        )
-        .map((c) => (c.decoration as BoxDecoration?)?.color);
-    expect(
-      fills,
-      contains(Theme.of(tester.element(button)).colorScheme.secondaryContainer),
-    );
-  }
-
-  testWidgets('is a tonal button, named by its tooltip, at the header glyph '
-      'size', (tester) async {
+  testWidgets('is a plain icon button with no pill behind it, named by its '
+      'tooltip, at the header glyph size', (tester) async {
+    final semantics = tester.ensureSemantics();
     var taps = 0;
     await pump(
       tester,
@@ -53,11 +40,15 @@ void main() {
       tester.getSize(find.byIcon(Icons.person_add_outlined)),
       const Size.square(CourseSectionHeader.iconSize),
     );
-    expectTonalFill(tester, find.byType(BoldTonalButton));
+    expect(find.byType(BoldTonalButton), findsNothing);
+    final node = tester.getSemantics(find.byType(IconButton));
+    expect(node.getSemanticsData().tooltip, 'Invite');
+    expect(node.getSemanticsData().flagsCollection.isButton, isTrue);
 
-    await tester.tap(find.byType(BoldTonalButton));
+    await tester.tap(find.byType(IconButton));
     await tester.pumpAndSettle();
     expect(taps, 1);
+    semantics.dispose();
   });
 
   testWidgets('with its label shown, reads its name beside the icon, once', (
@@ -75,23 +66,20 @@ void main() {
       ),
     );
 
-    final button = find.byType(BoldTonalButton);
+    expect(find.byType(BoldTonalButton), findsNothing);
+    expect(find.text('New course chat'), findsOneWidget);
+    final icon = tester.getRect(find.byIcon(Icons.add_comment_outlined));
+    expect(icon.size, const Size.square(CourseSectionHeader.iconSize));
     expect(
-      find.descendant(of: button, matching: find.text('New course chat')),
-      findsOneWidget,
+      icon.right,
+      lessThanOrEqualTo(tester.getRect(find.text('New course chat')).left),
     );
-    expect(find.byTooltip('New course chat'), findsOneWidget);
-    expect(
-      tester.getSize(find.byIcon(Icons.add_comment_outlined)),
-      const Size.square(CourseSectionHeader.iconSize),
-    );
-    expectTonalFill(tester, button);
 
-    // The tooltip repeats the visible label, so it stays out of the
-    // accessible name rather than having a screen reader say it twice — and
-    // the name is a button a screen reader can press.
+    // The visible label is the name; no tooltip repeats it to a screen
+    // reader. And the name is a button a screen reader can press.
     final node = tester.getSemantics(find.bySemanticsLabel('New course chat'));
     expect(node.tooltip, isEmpty);
+    expect(node.getSemanticsData().flagsCollection.isButton, isTrue);
     expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
     tester.semantics.tap(find.semantics.byLabel('New course chat'));
     expect(taps, 1);

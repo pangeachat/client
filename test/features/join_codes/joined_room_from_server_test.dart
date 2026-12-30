@@ -281,6 +281,7 @@ void main() {
       );
 
       expect(result.asValue?.value.roomId, roomId);
+      expect(result.asValue?.value.alreadyJoined, isTrue);
       expect(reads, 0);
     });
   });
@@ -349,6 +350,7 @@ void main() {
     );
 
     expect(result.asValue?.value.roomId, roomId);
+    expect(result.asValue?.value.alreadyJoined, isTrue);
     expect(joinCalls, 0);
     // Onboarding reads the course straight away instead of waiting for a
     // sync that never comes (CLIENT-F9K).
@@ -378,6 +380,8 @@ void main() {
     );
 
     expect(result.asValue?.value.roomId, roomId);
+    // The app joined it, so it is a new join whatever the code's answer said.
+    expect(result.asValue?.value.alreadyJoined, isFalse);
     expect(joinCalls, 1);
   });
 

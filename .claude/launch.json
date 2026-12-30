@@ -3,15 +3,18 @@
   "configurations": [
     {
       "name": "pangea-web",
-      "runtimeExecutable": "flutter",
+      "runtimeExecutable": "fvm",
       "runtimeArgs": [
+        "flutter",
         "run",
         "-d",
         "web-server",
         "--web-port",
         "8090",
         "--web-hostname",
-        "0.0.0.0"
+        "0.0.0.0",
+        "--pid-file",
+        ".dart_tool/live-reload.pid"
       ],
       "port": 8090
     }

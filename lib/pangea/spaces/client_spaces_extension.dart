@@ -32,6 +32,7 @@ extension SpacesClientExtension on Client {
       ],
       powerLevelContentOverride: RoomDefaults.defaultSpacePowerLevelsContent(
         spaceChild: spaceChild,
+        ownerUserId: userID,
       ),
     ),
   );

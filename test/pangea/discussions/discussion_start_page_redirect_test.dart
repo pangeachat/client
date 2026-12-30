@@ -111,6 +111,15 @@ void main() {
     discussionRoom(client, courseId: roomCourseId, seats: seats),
   ]);
 
+  /// [body], then the page's end: its read of the sessions, which has no
+  /// server here either, runs out its 30 s.
+  void pageTest(String description, WidgetTesterCallback body) =>
+      testWidgets(description, (tester) async {
+        await body(tester);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 31));
+      });
+
   /// Opens the discussion's start page by its address, in the course unless
   /// [inCourse] is false (the app's own link names no course), and runs a
   /// second of frames. The page never settles: its plan, which has no server
@@ -169,7 +178,7 @@ void main() {
     );
   }
 
-  testWidgets('a learner who ended their seat goes straight to the chat', (
+  pageTest('a learner who ended their seat goes straight to the chat', (
     tester,
   ) async {
     seedRooms(
@@ -180,21 +189,21 @@ void main() {
     expectChat(await openStartPage(tester));
   });
 
-  testWidgets('a learner still in the discussion goes straight to the chat', (
+  pageTest('a learner still in the discussion goes straight to the chat', (
     tester,
   ) async {
     seedRooms(seats: [discussionSeat(testSessionUserId)]);
     expectChat(await openStartPage(tester));
   });
 
-  testWidgets('a learner in the room without a seat gets the start page', (
+  pageTest('a learner in the room without a seat gets the start page', (
     tester,
   ) async {
     seedRooms(seats: [discussionSeat('@classmate:fakeServer.notExisting')]);
     expectStartPage(await openStartPage(tester));
   });
 
-  testWidgets('a seat in another course\'s room never opens this course\'s '
+  pageTest('a seat in another course\'s room never opens this course\'s '
       'discussion', (tester) async {
     seedRooms(
       roomCourseId: otherCourseId,
@@ -205,7 +214,7 @@ void main() {
     expectStartPage(await openStartPage(tester));
   });
 
-  testWidgets('opened outside a course, a learner with a seat goes straight '
+  pageTest('opened outside a course, a learner with a seat goes straight '
       'to the chat', (tester) async {
     seedRooms(
       seats: [
@@ -215,7 +224,7 @@ void main() {
     expectChat(await openStartPage(tester, inCourse: false));
   });
 
-  testWidgets('opened outside a course, a learner with no seat gets the '
+  pageTest('opened outside a course, a learner with no seat gets the '
       'start page', (tester) async {
     seedRooms(seats: [discussionSeat('@classmate:fakeServer.notExisting')]);
     expectStartPage(await openStartPage(tester, inCourse: false));

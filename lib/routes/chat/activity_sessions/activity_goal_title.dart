@@ -14,8 +14,8 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart'
 /// goal diamonds centred where a chat's name would be. Tapping the diamonds
 /// opens and closes the goal list, as the band does.
 ///
-/// The diamonds are always mounted, so they are the fly-up target
-/// ([GoalStarAnimation]).
+/// The diamonds are always mounted, so an earned goal is celebrated at
+/// them: its XP bursts from its diamond.
 class ActivityGoalTitle extends StatelessWidget {
   final Room room;
   final ValueNotifier<ActivityRoleGoal?> activeGoalNotifier;
@@ -48,7 +48,10 @@ class ActivityGoalTitle extends StatelessWidget {
       return LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final diamondsWidth = GoalDiamondRow.widthFor(goals.length);
+          final diamondsWidth = GoalDiamondRow.widthFor(
+            goals.length,
+            hasActive: activeId != null,
+          );
           // Centred in the whole row while the button leaves room for that;
           // otherwise centred in what the button leaves.
           final trueCentre =
@@ -75,6 +78,7 @@ class ActivityGoalTitle extends StatelessWidget {
                     child: GoalDiamondRow(
                       goals: goals,
                       isGoalCompleted: model.isGoalCompleted,
+                      fillFor: model.fillFor,
                       activeGoalId: activeId,
                       isStarTarget: true,
                     ),

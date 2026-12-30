@@ -11,7 +11,6 @@ class DisambiguationResult {
   const DisambiguationResult({this.matched, required this.all});
 
   bool get isAmbiguous => matched == null && all.length > 1;
-  bool get isUnambiguous => all.length == 1 || matched != null;
 
   /// The transcription to display (single match or slash-separated fallback).
   String get displayTranscription {

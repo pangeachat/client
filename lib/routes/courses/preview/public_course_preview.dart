@@ -184,7 +184,7 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
     final planUuid = roomSummary?.coursePlan?.uuid;
     if (planUuid != null) {
       if (mounted) {
-        // The course's own list and pins, as a member sees them (#9848).
+        // The course's own list, as a member sees it (#9848).
         final listRules = roomSummary?.courseListRules ?? CourseListRules.none;
         // Scope the map to this course the moment the plan id is known — the
         // URL only carries the room id, so the page publishes the resolution
@@ -194,15 +194,25 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
           planUuid,
           rules: listRules,
         );
-        objectivesProvider.loadOutline(planUuid, previewRules: listRules);
+        objectivesProvider.loadOutline(
+          planUuid,
+          previewRules: listRules,
+          previewRoomId: fullRoomId(widget.roomID!),
+        );
       }
       await loadCourse(planUuid);
     } else {
-      ErrorHandler.logError(
-        e: Exception("No course plan found in room summary"),
-        data: {'roomID': widget.roomID, 'roomSummary': roomSummary?.toJson()},
-        level: roomSummaryError == null ? SentryLevel.warning : null,
-      );
+      // A failed or empty summary was already reported in the catch above;
+      // a second report of the same state split it across two Sentry issues
+      // (CLIENT-EQP, CLIENT-EQQ). Only a summary that loaded without a plan
+      // is new here.
+      if (roomSummaryError == null) {
+        ErrorHandler.logError(
+          e: Exception("No course plan found in room summary"),
+          data: {'roomID': widget.roomID, 'roomSummary': roomSummary?.toJson()},
+          level: SentryLevel.warning,
+        );
+      }
       if (mounted) {
         setState(() {
           // A summary that loaded but carries no plan is a link to no course;

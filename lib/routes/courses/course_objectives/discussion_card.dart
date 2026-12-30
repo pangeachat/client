@@ -27,6 +27,9 @@ class DiscussionCard extends StatelessWidget {
   final bool frameWhenResting;
   final bool selected;
 
+  /// [ActivitySuggestionCard.translating].
+  final bool translating;
+
   /// Where the learner stands in the discussion, in the course this card
   /// shows it in (or across their courses, on their own history): its Joined
   /// and Answered pills and unread bubble. The parent reads every card's
@@ -47,6 +50,7 @@ class DiscussionCard extends StatelessWidget {
     this.xpEarned = 0,
     this.frameWhenResting = false,
     this.selected = false,
+    this.translating = false,
   });
 
   /// The live state a discussion's card and pins wear: Ongoing while the
@@ -88,6 +92,7 @@ class DiscussionCard extends StatelessWidget {
           xpEarned: xpEarned,
           frameWhenResting: frameWhenResting,
           selected: selected,
+          translating: translating,
         ),
         if (room != null)
           Positioned(

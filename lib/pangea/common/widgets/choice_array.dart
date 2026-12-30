@@ -112,6 +112,7 @@ class _ChoicesArrayState<T> extends State<ChoicesArray<T>> {
       targetID: null,
       langCode: widget.langCode!,
       useCase: TtsUseCase.choices,
+      roomId: widget.roomId,
       // Listening category 6 (#104): audio a DRILL played — a
       // tapped answer choice spoken back to the learner.
       //

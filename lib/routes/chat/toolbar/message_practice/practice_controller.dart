@@ -388,10 +388,10 @@ class PracticeController with ChangeNotifier {
           MatrixState.pangeaController.userController.userL2?.langCodeShort;
       if (l2 == null) {
         ErrorHandler.logError(
-          e: "User L2 is null when trying to log construct use for token ${token.text.content} in practice exercise",
+          e: "User L2 is null when trying to log construct use in practice exercise",
           data: {
             "eventId": pangeaMessageEvent.eventId,
-            "token": token.text.content,
+            "tokenLength": token.text.content.length,
             "activityType": activity.exerciseType.toString(),
           },
         );
@@ -444,6 +444,7 @@ class PracticeController with ChangeNotifier {
         token.text.content,
         langCode: MatrixState.pangeaController.userController.userL2!.langCode,
         useCase: TtsUseCase.choices,
+        roomId: pangeaMessageEvent.room.id,
         pos: token.pos,
         morph: token.morph.map((k, v) => MapEntry(k.name, v)),
         // Listening category 6 (#104): audio a DRILL played — here, the token

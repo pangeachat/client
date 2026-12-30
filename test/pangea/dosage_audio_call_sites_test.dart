@@ -628,7 +628,7 @@ void main() {
   group('speaking emits from the voice send', () {
     test('onVoiceMessageSend records a dosage envelope', () {
       final source = read('lib/routes/chat/chat.dart');
-      final start = source.indexOf('Future<void> onVoiceMessageSend(');
+      final start = source.indexOf('Future<bool> onVoiceMessageSend(');
       expect(start, greaterThan(-1));
       // A line unique to this method, after the send has resolved.
       final end = source.indexOf(

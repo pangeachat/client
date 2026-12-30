@@ -247,28 +247,6 @@ enum PracticeExerciseTypeEnum {
     PracticeExerciseTypeEnum.morphId,
   ];
 
-  static List<PracticeExerciseTypeEnum> get _vocabPracticeTypes => [
-    PracticeExerciseTypeEnum.lemmaMeaning,
-    PracticeExerciseTypeEnum.lemmaAudio,
-    PracticeExerciseTypeEnum.readAloud,
-  ];
-
-  static List<PracticeExerciseTypeEnum> get _grammarPracticeTypes => [
-    PracticeExerciseTypeEnum.grammarCategory,
-    PracticeExerciseTypeEnum.grammarError,
-  ];
-
-  static List<PracticeExerciseTypeEnum> analyticsPracticeTypes(
-    ConstructTypeEnum constructType,
-  ) {
-    switch (constructType) {
-      case ConstructTypeEnum.vocab:
-        return _vocabPracticeTypes;
-      case ConstructTypeEnum.morph:
-        return _grammarPracticeTypes;
-    }
-  }
-
   /// The type of construct uses that these activities produce.
   /// NOTE: Grammar error activities create vocab uses, assosiated with the tokens in the
   /// targeted error span – NOT morph uses.

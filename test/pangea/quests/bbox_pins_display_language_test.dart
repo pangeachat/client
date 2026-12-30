@@ -40,10 +40,13 @@ void main() {
   final bounds = LatLngBounds(const LatLng(0, 0), const LatLng(1, 1));
 
   /// The query parameters of the one request [body] issues.
-  Future<Map<String, String>> requestedParams({String? l1}) async {
+  Future<Map<String, String>> requestedParams({
+    String? l1,
+    LatLngBounds? view,
+  }) async {
     Uri? requested;
     await http.runWithClient(
-      () => ActivityMapRepo.bboxPins(bounds: bounds, l2: 'es', l1: l1),
+      () => ActivityMapRepo.bboxPins(bounds: view ?? bounds, l2: 'es', l1: l1),
       () => MockClient((request) async {
         requested = request.url;
         return http.Response('[]', 200);
@@ -63,6 +66,32 @@ void main() {
     test('omits l1 when none is resolved — canonical response', () async {
       final params = await requestedParams();
       expect(params.containsKey('l1'), isFalse);
+    });
+  });
+
+  // #10374. flutter_map clamps a view's edges at the date line, so the read
+  // used to ask for only the side the camera's centre was on. The server
+  // reads `min_lng > max_lng` as a box that crosses the date line.
+  group('ActivityMapRepo.bboxPins across the date line', () {
+    test('asks for both sides of the date line', () async {
+      final params = await requestedParams(
+        view: LatLngBounds.worldSafe(
+          north: 60,
+          south: -60,
+          longitudeCenter: 170,
+          longitudeWidth: 100,
+        ),
+      );
+      expect(double.parse(params['min_lng']!), closeTo(120, 1e-6));
+      expect(double.parse(params['max_lng']!), closeTo(-140, 1e-6));
+      expect(params['min_lat'], '-60.0');
+      expect(params['max_lat'], '60.0');
+    });
+
+    test('a view away from the date line is sent as it is', () async {
+      final params = await requestedParams();
+      expect(double.parse(params['min_lng']!), closeTo(0, 1e-6));
+      expect(double.parse(params['max_lng']!), closeTo(1, 1e-6));
     });
   });
 }

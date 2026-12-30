@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/mode_tips/mode_tip_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/chat_emoji_picker.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_hint_bar.dart';
 import 'package:fluffychat/routes/chat/degradation_banner.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
-import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
 import 'package:fluffychat/routes/chat/keyboard_prompt_banner.dart';
+import 'package:fluffychat/routes/chat/mode_tip_banner.dart';
 import 'package:fluffychat/routes/chat/pangea_chat_input_row.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/chat/reply_display.dart';
@@ -28,17 +32,10 @@ class ChatInputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // The streaming-STT session factory + D11 language gate, lifted here (from
-    // PangeaChatInputRow) so the RecordingViewModel this creates can sit ABOVE
-    // the composer's Material box below: the degradation banner then renders
-    // as a SIBLING above that box instead of inside it, where the box's
-    // Clip.hardEdge was cutting off the banner's shadow. This is the single
-    // source of truth for recording state — passed down into
-    // PangeaChatInputRow, never duplicated.
     final activel2 = controller.pangeaController.userController.userL2;
-    final streamingSessionFactory = buildStreamingSessionFactory(
+    final buildRepo = SttStreamRepo.factoryFor(
       flagEnabled: Environment.liveStreamingSttEnabled,
-      messageLangCodeShort: activel2?.langCodeShort,
+      langCodeShort: activel2?.langCodeShort,
       accessToken: Matrix.of(context).client.accessToken,
       wsUrl: PApiUrls.speechToTextStream,
     );
@@ -71,11 +68,15 @@ class ChatInputBar extends StatelessWidget {
                   child: _AbandonedDMContent(controller: controller),
                 )
               : RecordingViewModel(
-                  streamingSessionFactory: streamingSessionFactory,
+                  room: controller.room,
+                  onSend: controller.onVoiceMessageSend,
+                  liveTranscriptFactory: buildRepo == null
+                      ? null
+                      : () => LiveTranscript(repo: buildRepo()),
                   languageUnsupportedForStreaming:
                       languageUnsupportedForStreaming,
                   builder: (context, recordingViewModel) {
-                    final bannerKind = recordingViewModel.degradationBanner;
+                    final bannerKind = recordingViewModel.controller.banner;
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,12 +89,25 @@ class ChatInputBar extends StatelessWidget {
                               .pangeaController
                               .userController
                               .userL2Code,
+                          // The chat page reports new events through this
+                          // notifier instead of rebuilding, so the tip's
+                          // message counts listen to it directly.
+                          child: ListenableBuilder(
+                            listenable: controller.timelineUpdateNotifier,
+                            builder: (context, _) => ModeTipBanner(
+                              signals: controller.room.modeTipSignals(
+                                controller.timeline,
+                              ),
+                              composer: controller.sendController,
+                              isRecording: recordingViewModel.isRecording,
+                            ),
+                          ),
                         ),
                         if (bannerKind != DegradationBannerKind.none)
                           DegradationBanner(
                             kind: bannerKind,
                             onDismiss:
-                                recordingViewModel.dismissDegradationBanner,
+                                recordingViewModel.controller.dismissBanner,
                           ),
                         Material(
                           clipBehavior: Clip.hardEdge,
@@ -105,6 +119,13 @@ class ChatInputBar extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               ReplyDisplay(controller),
+                              GoalHintBar(
+                                open: controller.goalHintOpen,
+                                hint: controller
+                                    .choreographer
+                                    .orchestratorController
+                                    .hint,
+                              ),
                               PangeaChatInputRow(
                                 controller: controller,
                                 recordingViewModel: recordingViewModel,

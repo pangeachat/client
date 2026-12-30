@@ -18,12 +18,9 @@ abstract class AppConfig {
 
   // ---------------------------------------------------------------------------
   static const double messageFontSize = 16.0;
-  static const bool allowOtherHomeservers = true;
-  static const bool enableRegistration = true;
   static const bool hideTypingUsernames = false;
 
   static const String inviteLinkPrefix = 'https://matrix.to/#/';
-  static const String schemePrefix = 'matrix:';
 
   static const String pushNotificationsChannelId = 'pangeachat_push';
   static const String pushNotificationsAppId = 'com.talktolearn.chat';
@@ -36,19 +33,15 @@ abstract class AppConfig {
   static const int inputErrorMaxLines = 4;
 
   static const String website = "https://pangea.chat/";
+
+  /// The educator dashboard's product name, the same in every language.
+  static const String educatorDashboardName = 'Pangea Educator';
   static const String appOpenUrlScheme = 'matrix.pangea.chat';
 
-  static const String supportUrl = 'https://www.pangeachat.com/faqs';
   static const String termsOfServiceUrl =
       'https://www.pangeachat.com/terms-of-service';
 
   static const Set<String> defaultReactions = {'👍', '❤️', '😂', '😮', '😢'};
-
-  static final Uri homeserverList = Uri(
-    scheme: 'https',
-    host: 'servers.joinmatrix.org',
-    path: 'servers.json',
-  );
 
   static final Uri privacyUrl = Uri.parse('https://www.pangeachat.com/privacy');
 

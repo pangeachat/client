@@ -17,7 +17,7 @@ See also: [returning-user-detection.instructions.md](returning-user-detection.in
 
 ## The intro carousel
 
-[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one.
+[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one. A pause button at the slide's bottom right corner stops the slides, and each dot opens its slide. With a mouse, the button shows only while the pointer is over the carousel, it has keyboard focus or the slides are paused. After a person pauses, swipes or picks a slide, the slides wait for the play button. When the device asks for reduced motion, they do not advance on their own.
 
 ### Backdrops
 
@@ -77,11 +77,8 @@ Spacing below is in logical pixels and applies to both layouts. The three stacke
 |---|---|
 | Around the carousel group — slides, headline and dots together | 32 above, 24 below |
 | Strip reserved for the headline above the carousel image | 64, growing if scaled text needs it |
-| Headline inset from the top of the slide | 16 |
-| Headline side margins | 20 each side |
-| Between the headline and the carousel image | 24 |
 | Carousel to dots | 24 |
-| Dot size, and gap either side of each dot | 8, with 4 |
+| Dot size, and gap either side of each dot | 8, with 8 |
 | Dots to buttons | 24 |
 | Button column width | Capped at 300 |
 | Button column side padding | 24 |
@@ -106,7 +103,7 @@ Size and weight are the same in both layouts — a headline that changes weight 
 
 Colour and outline come from the scheme roles under Buttons, dots and colour. In the narrow layout the outline does the separating work over the map: taking the surface colour makes it near-white in light and near-dark in dark, so one rule holds in both themes.
 
-**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing the legibility work. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled. The current build disables it instead, recorded in [issue #6294](https://github.com/pangeachat/client/issues/6294).
+**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing the legibility work. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled.
 
 Two lines is headroom for translation, not a target. **A headline should still read as one line at 24 in English** so longer languages have somewhere to go; several run twenty to thirty per cent longer. A third line means the copy is too long.
 
@@ -119,8 +116,6 @@ Slides are fetched at runtime from the bucket named in [`AppConfig`](../../lib/c
 Files are named `Carousel_<number>_<crop>_<version>.png`. The number runs 1 to 6, the crop is `ratio4x5` for the narrow layout or `ratio2x1` for the wide one, and the version marks the design generation — currently `V5`. Twelve files make a full set.
 
 The version suffix means a new set is added alongside the one it replaces rather than overwriting it, so the previous carousel images stay retrievable if a slide has to be rolled back or compared. It also makes the files safe to cache forever, since a new generation never reuses an old name.
-
-The client still composes the legacy wide name `ratio2x1_NoPadding` and no version token, so **it switches to `ratio2x1_V5`** as part of [#7415](https://github.com/pangeachat/client/issues/7415). Until then the files linked under Slide inventory are live in the bucket but unused.
 
 ### Slide inventory
 
@@ -196,8 +191,9 @@ The login page's heading also opens the team's hidden environment switcher ([dep
 
 A visitor who opens a class link while signed out is sent to this screen — and so is one who opens an activity session's share link, which carries a code of the same shape — and the code is kept in the stored destination ([joining-courses.instructions.md § Route 1 — Class link](joining-courses.instructions.md#route-1--class-link), Pre-login). They should know the code was kept and that signing in is the only step left, so they don't look for a code field or give up on the pitch.
 
-- **On arrival**, the landing screen opens a dialog ([`ClassCodeDialog`](../../lib/routes/home/class_code_dialog.dart)): "Join with your code", a line saying we will use the code to add them once they log in or sign up, the code itself, and "Got it!". It opens once per arrival at the landing; coming back from the signup or login page does not reopen it.
-- **On the signup and login pages**, a card ([`ClassCodeNotice`](../../lib/routes/home/class_code_notice.dart)) above the method buttons names the saved code and repeats that they will be added after signing in. The dialog is gone by then, and moving between the two pages is where a visitor wonders whether the code survived.
-- **An emailed invitation's card shows more:** the course's name and the address to sign up with, for [a student](../../../.github/.github/instructions/joining-courses.instructions.md#what-the-student-does) and for [an educator claiming a course](../../../synapse-pangea-chat/.github/instructions/create-course-space.instructions.md#what-the-educator-sees). Once the invitation is used or withdrawn, the card names the saved code instead.
-- **Nothing here uses up the code.** Dismissing the dialog, or moving between signup and login, leaves the stored destination as it is; the join itself runs after sign-in as joining-courses describes. When the stored destination expires (`SpaceCodeRepo.cacheTTL`) or holds no class code (the `/<uuid>` activity link, for example), neither the dialog nor the card appears.
-- **Neither names what the code joins.** Looking a code up needs a signed-in user, so before login the app cannot tell a course's code from an activity session's, nor learn the name of either. The dialog and the card say only "code" and "add you", wording true of both; they never say "course" or "activity" (#9527).
+- **A card, never a pop-up.** There is no arrival pop-up: a teacher read its title as one more step and copied down a code she never needed (#10105). A card asks for nothing and stays in view while the visitor decides.
+- **On the landing screen, only an emailed invitation adds a card**, between the carousel and the two buttons, so the visitor sees the course and the address before choosing between signing up and logging in. Without one, the landing is exactly as it is with no link: no card and no space kept for one, and an invitation that turns out to be used or withdrawn takes its card away.
+- **On the signup and login pages**, a card sits above the method buttons. A class link's card ([`ClassCodeNotice`](../../lib/routes/home/class_code_notice.dart)) names the saved code and says they will be added after signing in; moving between the two pages is where a visitor wonders whether the code survived.
+- **An emailed invitation's card** ([`InvitationNotice`](../../lib/features/student_invitations/invitation_notice.dart)) shows the course's name and the address to use, for [a student](../../../.github/.github/instructions/joining-courses.instructions.md#what-the-student-does) and for [an educator claiming a course](../../../synapse-pangea-chat/.github/instructions/create-course-space.instructions.md#what-the-educator-sees). An educator's card suggests the address the course was set up for but never says it is required, because any account that uses the claim link, Apple and Google included, gets the course; the address is what claims it at sign-in if the link is lost. The email form fills in the invited address and says why it is there. If they type another address, that line becomes a warning saying what changes (a student's seat waits for the teacher; a teacher still gets the course), and it never blocks Create account. Once the invitation is used or withdrawn, the signup and login cards name the saved code instead.
+- **Nothing here uses up the code.** Moving between the landing, signup and login pages leaves the stored destination as it is; the join itself runs after sign-in as joining-courses describes. When the stored destination expires (`SpaceCodeRepo.cacheTTL`) or holds no class code (the `/<uuid>` activity link, for example), no card appears.
+- **The code card never names what the code joins.** Looking a code up needs a signed-in user, so before login the app cannot tell a course's code from an activity session's, nor learn the name of either. Its wording is true of both and never says "course" or "activity" (#9527).

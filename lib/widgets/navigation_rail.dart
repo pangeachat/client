@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/course_plans/map_border.dart';
 import 'package:fluffychat/features/navigation/app_section.dart';
@@ -18,11 +19,8 @@ import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/routes/world/workspace_dock.dart';
 import 'package:fluffychat/utils/chat_list_handle_space_tap.dart';
@@ -102,7 +100,6 @@ class SpacesNavigationRail extends StatelessWidget {
                   // hub's filter pills and search narrow only the hub; the rail
                   // always shows every course.
                   final courses = client.sortedCourses(L10n.of(context));
-                  final unreadRooms = client.unreadRooms;
                   final hideCoursesList = client.hidesCoursesList;
                   return AnimatedContainer(
                     width: naviRailWidth,
@@ -186,11 +183,9 @@ class SpacesNavigationRail extends StatelessWidget {
                                 },
                                 toolTip: L10n.of(context).allChats,
                                 tutorialTargetId: TutorialTargetIds.navChats,
-                                unreadRooms: unreadRooms
-                                    .where(
-                                      (room) => room.firstSpaceParent == null,
-                                    )
-                                    .toList(),
+                                // Every unread chat, in a course or not: a
+                                // course's picture carries no unread count.
+                                unreadRooms: client.unreadRooms,
                                 naviRailWidth: naviRailWidth,
                               ),
                               // 3. Courses — opens the Courses panel (the courses
@@ -257,7 +252,6 @@ class SpacesNavigationRail extends StatelessWidget {
                                       for (final (i, space) in courses.indexed)
                                         _SpaceItem(
                                           space: space,
-                                          unreadRooms: unreadRooms,
                                           iconWidth: largeIconWidth,
                                           naviRailWidth: naviRailWidth,
                                           // Highlight the course avatar only while the course
@@ -294,8 +288,6 @@ class SpacesNavigationRail extends StatelessWidget {
 class _SpaceItem extends StatelessWidget {
   final Room space;
 
-  /// The client-wide unread rooms, narrowed here to this course's children.
-  final List<Room> unreadRooms;
   final double iconWidth;
   final double naviRailWidth;
   final bool selected;
@@ -306,7 +298,6 @@ class _SpaceItem extends StatelessWidget {
 
   const _SpaceItem({
     required this.space,
-    required this.unreadRooms,
     required this.iconWidth,
     required this.naviRailWidth,
     required this.selected,
@@ -362,12 +353,9 @@ class _SpaceItem extends StatelessWidget {
     final displayname = space.getLocalizedDisplayname(
       MatrixLocals(L10n.of(context)),
     );
-    // The builder loads the member list (admins only) and rebuilds on member
-    // changes, so the knock badge appears when someone knocks and clears the
-    // moment the admin accepts/denies (#8139).
-    return KnockingUsersBuilder(
-      room: space,
-      builder: (context, knockingUsers) => NaviRailItem(
+    return CourseNumberBuilder.single(
+      course: space,
+      builder: (context, number) => NaviRailItem(
         toolTip: displayname,
         rovingId: space.id,
         isSelected: selected,
@@ -384,10 +372,7 @@ class _SpaceItem extends StatelessWidget {
           courseId: space.coursePlan?.uuid,
           displayname: displayname,
           size: iconWidth,
-          unreadCoursePingEvent: space.unreadCoursePingEvent,
-          unreadRooms: space.spaceChildrenAmong(unreadRooms),
-          invite: space.membership == .invite,
-          hasKnockingUsers: knockingUsers.isNotEmpty,
+          number: number,
         ),
         naviRailWidth: naviRailWidth,
         // Only with no invitation waiting, so the first course is a joined

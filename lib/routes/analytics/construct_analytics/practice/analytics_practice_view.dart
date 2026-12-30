@@ -76,6 +76,8 @@ class AnalyticsPracticeView extends StatelessWidget {
         // A scoped session names its Mission (#9438) or its activity (#10060)
         // under the title,
         // so the learner knows which words the session draws on.
+        // The title and its Can-Do are centred.
+        centerTitle: true,
         title: ValueListenableBuilder(
           valueListenable: controller.practiceExerciseState,
           builder: (context, _, _) {
@@ -89,7 +91,7 @@ class AnalyticsPracticeView extends StatelessWidget {
             if (label == null) return title;
             return Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 title,
                 Text(

@@ -28,7 +28,6 @@ class AnalyticsPracticeExerciseFeedback extends StatelessWidget {
       child: MorphMeaningWidget(
         feature: selectedChoice.feature.name,
         tag: selectedChoice.tag,
-        blankErrorFeedback: true,
       ),
     );
   }

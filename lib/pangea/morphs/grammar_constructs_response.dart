@@ -39,7 +39,12 @@ class GrammarConstructsResponse extends BaseResponse {
         sourceL1: json["source_l1"],
         targetLanguage: json["target_language"],
         features: List.from(json["features"])
-            .map((f) => GrammarFeature.fromJson(Map<String, dynamic>.from(f)))
+            .map(
+              (f) => GrammarFeature.fromJson(
+                Map<String, dynamic>.from(f),
+                exampleLangCode: json["target_language"],
+              ),
+            )
             .toList(),
       );
 }
@@ -71,12 +76,22 @@ class GrammarFeature {
     "values": tags.map((v) => v.toJson()).toList(),
   };
 
-  static GrammarFeature fromJson(Map<String, dynamic> json) => GrammarFeature(
+  /// [exampleLangCode] is the target language of the response this feature
+  /// came in: the language its tags' examples are written in.
+  static GrammarFeature fromJson(
+    Map<String, dynamic> json, {
+    required String? exampleLangCode,
+  }) => GrammarFeature(
     value: json["feature"],
     title: json["feature_title"],
-    tags: List.from(
-      json["values"],
-    ).map((v) => GrammarTag.fromJson(Map<String, dynamic>.from(v))).toList(),
+    tags: List.from(json["values"])
+        .map(
+          (v) => GrammarTag.fromJson(
+            Map<String, dynamic>.from(v),
+            exampleLangCode: exampleLangCode,
+          ),
+        )
+        .toList(),
   );
 }
 
@@ -88,6 +103,12 @@ class GrammarTag {
   final String description;
   final String title;
 
+  /// The language [example] is written in: the target language of the response
+  /// the tag came in. Not sent with the tag itself. It travels with the tag
+  /// because the built-in English labels stand in for any target language, so
+  /// the learner's settings do not say which language an example is in.
+  final String? exampleLangCode;
+
   const GrammarTag({
     required this.value,
     required this.description,
@@ -95,6 +116,7 @@ class GrammarTag {
     required this.example,
     required this.sequencePosition,
     required this.title,
+    this.exampleLangCode,
   });
 
   GrammarTag copyWith({
@@ -111,6 +133,7 @@ class GrammarTag {
     value: value ?? this.value,
     description: description ?? this.description,
     title: title ?? this.title,
+    exampleLangCode: exampleLangCode,
   );
 
   Map<String, dynamic> toJson() => {
@@ -122,7 +145,11 @@ class GrammarTag {
     "value": value,
   };
 
-  static GrammarTag fromJson(Map<String, dynamic> json) => GrammarTag(
+  static GrammarTag fromJson(
+    Map<String, dynamic> json, {
+    required String? exampleLangCode,
+  }) => GrammarTag(
+    exampleLangCode: exampleLangCode,
     description: json["description"],
     display: json["display"],
     example: json["example"],

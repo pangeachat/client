@@ -32,7 +32,15 @@ final StreamController<Client> _teachersLetInChanges =
 class JoinResponse {
   final String roomId;
 
-  const JoinResponse({required this.roomId});
+  /// Whether the server said the account was in the room before the app
+  /// joined it. It says so for a member using their class code again, and for
+  /// anyone it joined itself: a student opening an emailed invitation, or a
+  /// teacher, whom it makes an admin a moment after the join. That power
+  /// level can reach this device after the join does, so only then is the
+  /// local room not trusted to say who is a teacher (#10359).
+  final bool alreadyJoined;
+
+  const JoinResponse({required this.roomId, this.alreadyJoined = false});
 }
 
 extension JoinRoomAnalyticsAccessClientExtension on Client {

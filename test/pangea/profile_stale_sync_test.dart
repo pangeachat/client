@@ -19,22 +19,14 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-
-/// #9872 — a tutorial the learner skipped came straight back, because a sync
-/// still carrying the profile from before the skip replaced the one in memory.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
 
+/// #9872 — a tutorial the learner skipped came straight back, because a sync
+/// still carrying the profile from before the skip replaced the one in memory.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
@@ -134,7 +126,7 @@ void main() {
         UserConstants.instructionsSettings: <String, Object?>{},
       },
     );
-    final controller = PangeaController(matrixState: _FakeMatrixState(client));
+    final controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
     user = controller.userController;
     await user.initialize();
@@ -233,6 +225,43 @@ void main() {
     expect(user.profile.userSettings.targetLanguage, 'es');
   });
 
+  // #10252: a profile written elsewhere, with no tutorial settings, then a
+  // profile save, then tutorial saves in the same session.
+  test('a profile without tutorial settings saves tutorial progress after a '
+      'profile save', () async {
+    await sync(
+      profile: {
+        UserConstants.userSettings: {
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: 'es',
+        },
+      },
+    );
+    await user.updateProfile(
+      (profile) => profile.copyWith(
+        userSettings: profile.userSettings.copyWith(
+          sourceLanguage: 'es',
+          targetLanguage: 'en',
+        ),
+      ),
+    );
+
+    await user.updateProfile((profile) {
+      profile.instructionSettings.setStepProgress(
+        InstructionsEnum.welcomeTutorial,
+        1,
+      );
+      return profile;
+    });
+    await markSeen(InstructionsEnum.worldMapTutorial);
+
+    final saved = saves.last[UserConstants.instructionsSettings] as Map;
+    expect(saved[InstructionsEnum.worldMapTutorial.toString()], isTrue);
+    expect(saved['tutorialStepProgress'], {
+      InstructionsEnum.welcomeTutorial.toString(): 1,
+    });
+  });
+
   test('a refused save is not waited for', () async {
     refuseSaves = true;
     await expectLater(
@@ -243,5 +272,66 @@ void main() {
     await sync();
 
     expect(isSeen(InstructionsEnum.worldMapTutorial), isFalse);
+  });
+
+  // CLIENT-BDS: a synced profile left the target language unresolved, and the
+  // report could not say how. It now carries each raw code (or that it was
+  // missing or empty), whether the language list knows it, and whether this
+  // device wrote the profile.
+  group('what a lost language reports', () {
+    Map<String, Object?> profileWith(Map<String, Object?> settings) => {
+      UserConstants.userSettings: settings,
+    };
+
+    test('a target language that is missing', () {
+      expect(
+        UserController.syncedLanguageEvidence(
+          profileWith({ModelKey.sourceLanguage: 'en'}),
+          fromPendingSave: false,
+        ),
+        {
+          'hasUserSettings': true,
+          'syncedTargetCode': 'absent',
+          'syncedSourceCode': 'en',
+          'syncedTargetResolves': false,
+          'syncedSourceResolves': true,
+          'fromPendingSave': false,
+        },
+      );
+    });
+
+    test('a target language that is empty', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        profileWith({
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: '',
+        }),
+        fromPendingSave: true,
+      );
+      expect(evidence['syncedTargetCode'], 'empty');
+      expect(evidence['syncedTargetResolves'], false);
+      expect(evidence['fromPendingSave'], true);
+    });
+
+    test('a code the language list does not know', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        profileWith({
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: 'es-ES',
+        }),
+        fromPendingSave: false,
+      );
+      expect(evidence['syncedTargetCode'], 'es-ES');
+      expect(evidence['syncedTargetResolves'], false);
+    });
+
+    test('a profile with no settings', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        null,
+        fromPendingSave: false,
+      );
+      expect(evidence['hasUserSettings'], false);
+      expect(evidence['syncedTargetCode'], 'absent');
+    });
   });
 }

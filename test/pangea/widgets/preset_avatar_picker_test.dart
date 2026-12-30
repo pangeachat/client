@@ -154,4 +154,19 @@ void main() {
       expect(find.text('Choose a Pangea avatar'), findsNothing);
     });
   });
+
+  // The profile page asks for a photo while the avatar is a preset (#9680).
+  group('isPreset', () {
+    test('a preset is not the person\'s own photo', () {
+      expect(PresetAvatars.all.every(PresetAvatars.isPreset), isTrue);
+    });
+
+    test('an uploaded picture, or none, is not a preset', () {
+      expect(
+        PresetAvatars.isPreset(Uri.parse('mxc://example.org/uploaded')),
+        isFalse,
+      );
+      expect(PresetAvatars.isPreset(null), isFalse);
+    });
+  });
 }

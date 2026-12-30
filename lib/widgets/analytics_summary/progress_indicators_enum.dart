@@ -44,9 +44,6 @@ enum ProgressIndicatorEnum {
     }
   }
 
-  static bool isDarkMode(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark;
-
   Color color(BuildContext context) {
     return Theme.of(context).colorScheme.primary;
   }
@@ -59,11 +56,12 @@ enum ProgressIndicatorEnum {
         return L10n.of(context).level;
       case ProgressIndicatorEnum.morphsUsed:
         return L10n.of(context).grammar;
+      // The saved-activities tab is headed "Can-Dos", and this name is what
+      // its panel and close button announce (#10338).
       case ProgressIndicatorEnum.activities:
-        return L10n.of(context).activities;
+      // A star is a completed Can-Do (#9436), so the tracker names what it
+      // counts.
       case ProgressIndicatorEnum.stars:
-        // A star is a completed Learning Objective (#9436), so the tracker
-        // names what it counts.
         return CanDoTerm.plural;
     }
   }

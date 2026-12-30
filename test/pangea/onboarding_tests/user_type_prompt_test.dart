@@ -20,34 +20,18 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt_dialog.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt_repo.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import '../tutorials/fake_tutorial_progress.dart';
 
 /// An account with no self-identified role is asked for one when the app
 /// opens, at most once a day, until it picks one (profile.instructions.md).
-
-/// Skips `initMatrix()`: the prompt only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The profile has loaded; each save is recorded rather than written.
 class _RecordingUserController implements UserController {
@@ -158,7 +142,7 @@ void main() {
 
   Future<void> openApp(WidgetTester tester) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -255,6 +239,54 @@ void main() {
       );
       setRole(null);
       await openApp(tester);
+      expect(find.byType(UserTypePromptDialog), findsNothing);
+      expect(await canAsk(tester), isTrue);
+    },
+  );
+
+  testWidgets(
+    'waits its turn behind a dialog that is already open, and that open '
+    'does not count as the day\'s ask',
+    (tester) async {
+      final navigator = GlobalKey<NavigatorState>();
+      OpenDialogs.instance.reset();
+      addTearDown(OpenDialogs.instance.reset);
+      setRole(null);
+      await tester.pumpWidget(
+        TestMatrix(
+          clients: [client],
+          store: store,
+          child: MaterialApp(
+            navigatorKey: navigator,
+            navigatorObservers: [OpenDialogs.instance.observer()],
+            locale: const Locale('en'),
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: const Scaffold(body: SizedBox()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      unawaited(
+        showDialog<void>(
+          context: navigator.currentContext!,
+          builder: (_) => const AlertDialog(title: Text('another dialog')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      navigator.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => const Scaffold(body: UserTypePrompt()),
+        ),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+      }
+      await tester.pump();
       expect(find.byType(UserTypePromptDialog), findsNothing);
       expect(await canAsk(tester), isTrue);
     },

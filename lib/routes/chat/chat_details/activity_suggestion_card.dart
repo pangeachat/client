@@ -1,5 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
@@ -8,6 +10,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/activity_participant_row.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_video_tag.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_card_state_pill.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
@@ -71,12 +74,20 @@ class ActivitySuggestionCard extends StatelessWidget {
 
   final ActivityCardStatePill? statePill;
 
-  /// The session level to name after the mode ("Roleplay · Hard"), or null
-  /// for none. The caller decides when a level is true
+  /// The session level to name after the language level ("A1 · Hard"), or
+  /// null for none. The caller decides when a level is true
   /// ([PlayLevel.shownOnCard]).
   final PlayLevel? playLevel;
 
+  /// The text is still the original and its translation is on its way
+  /// ([TranslatingTitle]).
+  final bool translating;
+
   static const double _frameWidth = 2.0;
+
+  /// The smallest the level and participant-count line is ever drawn: the
+  /// theme's smallest label size.
+  static const double minLabelFontSize = 11.0;
 
   const ActivitySuggestionCard({
     super.key,
@@ -98,6 +109,7 @@ class ActivitySuggestionCard extends StatelessWidget {
     this.imageHeight,
     this.statePill,
     this.playLevel,
+    this.translating = false,
   });
 
   @override
@@ -127,10 +139,24 @@ class ActivitySuggestionCard extends StatelessWidget {
         ? WorldMapSelection.darken(restingFrame)
         : restingFrame;
 
-    // Shared style for the mode + participant-count labels
+    // Shared style for the level + participant-count labels. However small
+    // the card is drawn, they never go below the theme's smallest label,
+    // and their icons keep up with them.
+    final labelFontSize = math.max(
+      fontSizeSmall ?? minLabelFontSize,
+      theme.textTheme.labelSmall?.fontSize ?? minLabelFontSize,
+    );
+    final labelIconSize = math.max(iconSize ?? 12.0, labelFontSize);
     final labelStyle = fontSizeSmall != null
-        ? TextStyle(fontSize: fontSizeSmall)
+        ? TextStyle(fontSize: labelFontSize)
         : theme.textTheme.labelSmall;
+
+    final l10n = L10n.of(context);
+    final levelLabels = [
+      activity.req.cefrLevel.shortLabel,
+      ?activity.activityMode.cardLabel(l10n),
+      ?playLevel?.title(l10n),
+    ];
 
     return SizedBox(
       height: height,
@@ -233,20 +259,19 @@ class ActivitySuggestionCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Fixed-height card: cap the title and let it yield space
-                          // (Flexible) so the participant/mode row below
+                          // (Flexible) so the participant/level row below
                           // can't be pushed past the card's bottom edge and clipped by
                           // the ClipRRect when a long title wraps (#7675).
                           Flexible(
-                            child: Text(
+                            child: TranslatingTitle(
                               activity.title,
+                              translating: translating,
                               style: TextStyle(fontSize: fontSize),
                               maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Row(
                             mainAxisSize: MainAxisSize.min,
-                            spacing: 8.0,
                             children: [
                               Expanded(
                                 child: Padding(
@@ -255,17 +280,14 @@ class ActivitySuggestionCard extends StatelessWidget {
                                     spacing: 4.0,
                                     children: [
                                       Icon(
-                                        activity.activityMode.icon,
-                                        size: iconSize ?? 12.0,
+                                        Icons.school_outlined,
+                                        size: labelIconSize,
                                       ),
                                       Flexible(
                                         child: Text(
-                                          [
-                                            activity.activityMode.label(
-                                              L10n.of(context),
-                                            ),
-                                            ?playLevel?.title(L10n.of(context)),
-                                          ].join(' · '),
+                                          levelLabels.join(' · '),
+                                          semanticsLabel:
+                                              "${l10n.cefrLevelLabel}: ${levelLabels.join(', ')}",
                                           style: labelStyle,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -284,7 +306,7 @@ class ActivitySuggestionCard extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.group_outlined,
-                                        size: iconSize ?? 12.0,
+                                        size: labelIconSize,
                                       ),
                                       Semantics(
                                         label:

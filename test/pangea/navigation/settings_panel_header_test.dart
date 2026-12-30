@@ -17,7 +17,7 @@ void main() {
       SettingsPageEnum.style,
       SettingsPageEnum.notifications,
       SettingsPageEnum.devices,
-      SettingsPageEnum.chat,
+      SettingsPageEnum.audio,
       SettingsPageEnum.security,
       SettingsPageEnum.password,
       SettingsPageEnum.ignore,
@@ -119,6 +119,13 @@ void main() {
     test('null and unknown degrade to the menu', () {
       expect(SettingsPageEnum.fromString(null), SettingsPageEnum.menu);
       expect(SettingsPageEnum.fromString('nope'), SettingsPageEnum.menu);
+    });
+
+    // #9791 — Audio replaced the Chats page, so an old Chats link lands on
+    // the menu rather than on a page that no longer exists.
+    test('audio resolves to audio, and the retired chat page to the menu', () {
+      expect(SettingsPageEnum.fromString('audio'), SettingsPageEnum.audio);
+      expect(SettingsPageEnum.fromString('chat'), SettingsPageEnum.menu);
     });
   });
 }

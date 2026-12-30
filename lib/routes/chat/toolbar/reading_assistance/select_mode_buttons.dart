@@ -21,8 +21,10 @@ import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -185,7 +187,6 @@ class SelectModeButtons extends StatefulWidget {
 }
 
 class SelectModeButtonsState extends State<SelectModeButtons> {
-  static const double iconWidth = 36.0;
   static const double buttonSize = 40.0;
 
   /// The mode buttons the host's [config] leaves visible.
@@ -615,7 +616,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
       ErrorHandler.logError(
         e: e,
         s: s,
-        data: {'event': messageEvent.event.toJson()},
+        data: {'event': ReportData.scrub(messageEvent.event.toJson())},
       );
     }
   }
@@ -823,11 +824,11 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                                         valueListenable:
                                             _shimmerTranslateButton,
                                         builder: (context, shimmer, child) =>
-                                            ShimmerBackground(
+                                            PulsingGlow(
                                               enabled: shimmer,
+                                              color: theme.toolbarGlow,
                                               borderRadius:
                                                   BorderRadius.circular(100),
-                                              maxOpacity: 0.6,
                                               child: child!,
                                             ),
                                         child: content,
@@ -999,21 +1000,20 @@ class _MoreButton extends StatelessWidget {
       useRootNavigator: true,
       context: context,
       position: position,
-      items: MessageActions.values
-          .where(_messageActionEnabled)
-          .map(
-            (action) => PopupMenuItem<MessageActions>(
-              value: action,
-              child: Row(
-                children: [
-                  Icon(action.icon),
-                  const SizedBox(width: 8.0),
-                  Text(action.tooltip(context)),
-                ],
-              ),
+      items: [
+        const PopupMenuKeyboardFocus(),
+        for (final action in MessageActions.values.where(_messageActionEnabled))
+          PopupMenuItem<MessageActions>(
+            value: action,
+            child: Row(
+              children: [
+                Icon(action.icon),
+                const SizedBox(width: 8.0),
+                Text(action.tooltip(context)),
+              ],
             ),
-          )
-          .toList(),
+          ),
+      ],
     );
 
     if (action == null) return;

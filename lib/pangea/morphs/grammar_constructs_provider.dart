@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix_api_lite/utils/logs.dart';
 
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_repo.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_request.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
@@ -35,11 +38,6 @@ class GrammarConstructsProvider {
   static String? getTagTitle({required String feature, required String tag}) =>
       getTag(feature: feature, tag: tag)?.title;
 
-  static Future<String?> fetchTagDescription({
-    required String feature,
-    required String tag,
-  }) async => (await fetchTag(feature: feature, tag: tag))?.description;
-
   static GrammarTag? getTag({required String feature, required String tag}) {
     final morphs = getFeaturesAndTags();
     return morphs.getTag(feature, tag);
@@ -55,9 +53,6 @@ class GrammarConstructsProvider {
 
   static List<GrammarTag> getTags({required String feature}) =>
       getFeaturesAndTags().getTags(feature);
-
-  static Future<List<GrammarTag>> fetchTags({required String feature}) async =>
-      (await fetchFeaturesAndTags()).getTags(feature);
 
   /// Eligible distractor tag values for a morph practice question on
   /// [feature] with correct answer [answerTag]. Single source of truth for
@@ -94,6 +89,13 @@ class GrammarConstructsProvider {
     return _savedFeaturesAndTags();
   }
 
+  /// Whether [getFeaturesAndTags] answers with this device's saved labels
+  /// right now, so a page that reads them as it builds has nothing to wait
+  /// for.
+  static bool get savedLabelsReadable =>
+      GrammarConstructsRepo.instance.isCacheReady &&
+      _savedFeaturesAndTags() != null;
+
   static MorphFeaturesAndTags? _savedFeaturesAndTags() {
     final response = GrammarConstructsRepo.instance.getSaved(_request);
     if (response == null) return null;
@@ -102,22 +104,44 @@ class GrammarConstructsProvider {
     );
   }
 
-  /// Today's labels, fetched when the saved ones are more than a day old. When
-  /// a fetch fails, or the app cannot reach Pangea, the saved labels of any
-  /// age stand in. No fetch is tried while the app cannot reach Pangea, because
-  /// it would wait out the request timeout before falling back the same way.
+  /// The labels to show now. Labels saved on this device are returned at once,
+  /// whatever their age, and a refresh runs behind them when they are more
+  /// than a day old, so a surface never waits on the server for labels it
+  /// already has (#10363). Only a device with no saved labels for the pair
+  /// waits for the fetch, so the built-in English labels do not flash before
+  /// the learner's own. See grammar-analytics.instructions.md, "Morph feature
+  /// inventory".
   static Future<MorphFeaturesAndTags> fetchFeaturesAndTags() async {
-    if (!ConnectionStatusController.instance.cannotReachPangea) {
-      final result = await GrammarConstructsRepo.instance.get(_request);
-      final response = result.asValue?.value;
-      if (response != null) {
-        return MorphFeaturesAndTags.fromGrammarConstructsResponse(
-          response: response,
-        );
-      }
-    }
+    final saved = await savedFeaturesAndTags();
+    if (saved == null) return await _refreshed() ?? defaultFeaturesAndTags;
 
-    return await savedFeaturesAndTags() ?? defaultFeaturesAndTags;
+    unawaited(_refreshBehind());
+    return saved;
+  }
+
+  /// Today's labels, fetched when the saved ones are more than a day old, or
+  /// null when the fetch fails or the app cannot reach Pangea. No fetch is
+  /// tried while the app cannot reach Pangea, because it would wait out the
+  /// request timeout before failing the same way.
+  static Future<MorphFeaturesAndTags?> _refreshed() async {
+    if (ConnectionStatusController.instance.cannotReachPangea) return null;
+    final result = await GrammarConstructsRepo.instance.get(_request);
+    final response = result.asValue?.value;
+    if (response == null) return null;
+    return MorphFeaturesAndTags.fromGrammarConstructsResponse(
+      response: response,
+    );
+  }
+
+  /// [_refreshed] for a caller that does not wait for it. The repo reports a
+  /// failed fetch itself; anything else that goes wrong here is reported, as
+  /// no caller is left to hear it.
+  static Future<void> _refreshBehind() async {
+    try {
+      await _refreshed();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: _request.toReportData());
+    }
   }
 
   /// Flag a grammar meaning (#6839): send the user's feedback to the
@@ -158,7 +182,6 @@ class GrammarConstructsProvider {
     }
 
     await GrammarConstructsRepo.instance.setCached(request, updatedConstructs);
-    MorphFeaturesAndTags.clearLookupCache();
     return regen;
   }
 

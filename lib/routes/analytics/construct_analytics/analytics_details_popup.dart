@@ -14,7 +14,6 @@ import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target.dart';
@@ -63,23 +62,33 @@ class ConstructAnalyticsView extends StatefulWidget {
   ConstructAnalyticsViewState createState() => ConstructAnalyticsViewState();
 }
 
-class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
-    with AnalyticsUpdater {
+class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
   final TextEditingController searchController = TextEditingController();
   final List<ConstructIdentifier> selectedConstructs = [];
 
-  MorphFeaturesAndTags morphs =
-      GrammarConstructsProvider.defaultFeaturesAndTags;
+  MorphFeaturesAndTags morphs = GrammarConstructsProvider.getFeaturesAndTags();
 
   List<ConstructUses>? vocab;
 
-  /// True until the first vocab+grammar fetch (`_setAnalyticsData`) completes.
+  /// True until this page's own first read (`_setAnalyticsData`) completes.
   /// `analyticsService.isInitializing` only covers the underlying service sync;
   /// the per-type aggregation runs after that, so without this flag the panel
   /// renders an empty list before the data lands and looks like "no data"
   /// rather than "loading" (#7078). Stays false across later stream-driven
   /// refreshes so they update in place instead of flashing a spinner.
-  bool loadingAnalytics = true;
+  ///
+  /// Starts false for a page that draws grammar labels when they are already
+  /// in memory, which they are once the app has started. Waiting for them
+  /// through a future then costs a frame, and a spinner drawn for that frame
+  /// reads as a flicker before the page (#10363).
+  late bool loadingAnalytics =
+      _drawsVocabulary || !GrammarConstructsProvider.savedLabelsReadable;
+
+  /// Only the vocabulary list draws the whole vocabulary. Every other page
+  /// draws grammar labels: the grammar pages for their titles, a word for
+  /// its part of speech.
+  bool get _drawsVocabulary =>
+      widget.view == ConstructTypeEnum.vocab && widget.construct == null;
 
   bool isSearching = false;
   FocusNode searchFocusNode = FocusNode();
@@ -118,21 +127,33 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
   Future<void> _setAnalyticsData() async {
     final l2 = _l2;
     if (l2 == null) {
-      ErrorHandler.logError(
-        e: "No L2 language set for user",
-        data: {"view": widget.view, "construct": widget.construct},
-        level: SentryLevel.warning,
-      );
+      // The page can still build while sign-out clears the profile, and a
+      // signed-out account has no language (CLIENT-FAX). Anything else
+      // without one is reported.
+      if (Matrix.of(context).client.isLogged()) {
+        ErrorHandler.logError(
+          e: "No L2 language set for user",
+          data: {"view": widget.view, "construct": widget.construct},
+          level: SentryLevel.warning,
+        );
+      }
       if (mounted && loadingAnalytics) {
         setState(() => loadingAnalytics = false);
       }
       return;
     }
-    final future = <Future>[_setMorphs(), _setVocab(l2.langCodeShort)];
-    await Future.wait(future);
-    if (mounted && loadingAnalytics) {
-      setState(() => loadingAnalytics = false);
-    }
+    // Each page waits only for what it draws (#10363). A detail view reads
+    // its one construct itself, so reading the whole vocabulary first made
+    // every word opened wait for all of them. The pages that draw grammar
+    // labels read them synchronously as they build, so they wait for the
+    // labels to be readable, which is a disk read unless this device has none
+    // yet.
+    await (_drawsVocabulary ? _setVocab(l2.langCodeShort) : _setMorphs());
+
+    // Always rebuilds, not only on the first read: the update sent when the
+    // analytics service finishes starting arrives here, and the spinner that
+    // covers its start is cleared by this rebuild.
+    if (mounted) setState(() => loadingAnalytics = false);
   }
 
   void _onConstructUpdate(AnalyticsStreamUpdate update) {
@@ -387,7 +408,7 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
               targetId: TutorialTargetIds.analyticsPracticeButton(
                 widget.view.name,
               ),
-              child: _PracticeButton(view: widget.view),
+              child: AnalyticsPracticeButton(view: widget.view),
             ),
             const SizedBox(width: 8.0),
           ],
@@ -428,9 +449,26 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
   }
 }
 
-class _PracticeButton extends StatelessWidget {
+/// The Practice pill in the Vocab and Grammar panels' app bar. Until the
+/// learner has [minConstructsToPractice] words or grammar points it is locked:
+/// it shows a padlock, and a press says why instead of starting a session.
+class AnalyticsPracticeButton extends StatelessWidget {
   final ConstructTypeEnum view;
-  const _PracticeButton({required this.view});
+  const AnalyticsPracticeButton({required this.view, super.key});
+
+  static const int minConstructsToPractice = 10;
+
+  /// The label and icon while practice cannot start. The button still answers
+  /// a press, so its label is held to the 4.5:1 of any other text (#10336).
+  static Color unavailableInk(ColorScheme colorScheme) =>
+      colorScheme.onSurfaceVariant;
+
+  /// What sits behind [unavailableInk] while the button is locked.
+  static Color lockedFill(ColorScheme colorScheme) =>
+      colorScheme.surfaceContainer;
+
+  /// What sits behind [unavailableInk] while analytics are still loading.
+  static Color loadingFill(ColorScheme colorScheme) => colorScheme.surface;
 
   void _showSnackbar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -483,30 +521,23 @@ class _PracticeButton extends StatelessWidget {
     final label = L10n.of(context).practice;
     final tooltip = view.practiceButtonText(context);
 
-    if (analyticsService.isInitializing) {
-      // excludeFromSemantics + semanticsLabel (both branches): the tooltip
-      // otherwise publishes "Practice vocabulary" as a node SEPARATE from the
-      // button's own "Practice", splitting the one control's name in two
-      // (#8726) — the full phrase belongs ON the button, as the comment
-      // above always intended.
-      return Tooltip(
-        message: tooltip,
-        excludeFromSemantics: true,
-        child: FilledButton.icon(
-          onPressed: () =>
-              _showSnackbar(context, L10n.of(context).loadingPleaseWait),
-          icon: const Icon(Symbols.fitness_center, size: 18),
-          label: Text(label, semanticsLabel: tooltip),
-          style: FilledButton.styleFrom(
-            backgroundColor: colorScheme.surface,
-            foregroundColor: colorScheme.onSurface.withValues(alpha: 0.5),
-          ),
-        ),
-      );
-    }
+    // excludeFromSemantics + semanticsLabel: the tooltip otherwise publishes
+    // "Practice vocabulary" as a node SEPARATE from the button's own
+    // "Practice", splitting the one control's name in two (#8726) — the full
+    // phrase belongs ON the button, as the comment above always intended.
+    final loading = analyticsService.isInitializing;
+    final enabled =
+        !loading &&
+        analyticsService.numConstructs(view) >= minConstructsToPractice;
+    final locked = !loading && !enabled;
 
-    final count = analyticsService.numConstructs(view);
-    final enabled = count >= 10;
+    // The padlock and the grey are all a sighted learner gets, so a locked
+    // button says "locked" in its name, and why as its hint (#10336).
+    final l10n = L10n.of(context);
+    final labelText = Text(
+      label,
+      semanticsLabel: locked ? l10n.lockedItemLabel(tooltip) : tooltip,
+    );
 
     return Tooltip(
       message: tooltip,
@@ -514,20 +545,26 @@ class _PracticeButton extends StatelessWidget {
       child: FilledButton.icon(
         onPressed: enabled
             ? () => _startPractice(context)
-            : () =>
-                  _showSnackbar(context, L10n.of(context).notEnoughToPractice),
+            : () => _showSnackbar(
+                context,
+                loading ? l10n.loadingPleaseWait : l10n.notEnoughToPractice,
+              ),
         icon: Icon(
-          enabled ? Symbols.fitness_center : Icons.lock_outline,
+          locked ? Icons.lock_outline : Symbols.fitness_center,
           size: 18,
         ),
-        label: Text(label, semanticsLabel: tooltip),
+        label: locked
+            ? Semantics(hint: l10n.notEnoughToPractice, child: labelText)
+            : labelText,
         style: FilledButton.styleFrom(
           backgroundColor: enabled
               ? colorScheme.primary
-              : colorScheme.surfaceContainer,
+              : locked
+              ? lockedFill(colorScheme)
+              : loadingFill(colorScheme),
           foregroundColor: enabled
               ? colorScheme.onPrimary
-              : colorScheme.onSurface.withValues(alpha: 0.5),
+              : unavailableInk(colorScheme),
         ),
       ),
     );

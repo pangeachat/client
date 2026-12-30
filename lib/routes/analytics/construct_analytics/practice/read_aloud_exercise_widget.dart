@@ -241,19 +241,15 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         );
       } else if (tint != null) {
         spans.add(
-          WidgetSpan(
-            alignment: PlaceholderAlignment.baseline,
-            baseline: TextBaseline.alphabetic,
-            child: MediaQuery.withNoTextScaling(
-              child: exampleWordTint(
-                color: tint,
-                mark: missed
-                    ? ExampleWordMark.missed
-                    : heardNow
-                    ? ExampleWordMark.heard
-                    : ExampleWordMark.none,
-                child: Text(token.text.content, style: baseStyle),
-              ),
+          exampleWordWidgetSpan(
+            exampleWordTint(
+              color: tint,
+              mark: missed
+                  ? ExampleWordMark.missed
+                  : heardNow
+                  ? ExampleWordMark.heard
+                  : ExampleWordMark.none,
+              child: Text(token.text.content, style: baseStyle),
             ),
           ),
         );
@@ -265,7 +261,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     if (previousEnd < chars.length) {
       spans.add(TextSpan(text: chars.sublist(previousEnd).join()));
     }
-    return spans;
+    return joinExamplePunctuation(
+      spans,
+      style: DefaultTextStyle.of(context).style.merge(baseStyle),
+      textDirection: exampleTextDirection(exercise.langCode),
+    );
   }
 
   Widget _xpAnchor(Widget child) {
@@ -379,6 +379,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    // The player can be wider than the sentence, which then
+                    // starts at the side its language reads from.
+                    textDirection: exampleTextDirection(exercise.langCode),
                     children: [
                       LanguageSemantics(
                         langCode: exercise.langCode,
@@ -387,14 +390,29 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                         child: WholeTextSemantics(
                           text: exercise.referenceText,
                           textInButtons: true,
-                          child: Text.rich(
-                            TextSpan(children: _sentenceSpans(context, style)),
-                            style: style,
-                            // The words are widgets, which follow the
-                            // ambient direction, so the language sets it.
-                            textDirection: exampleTextDirection(
-                              exercise.langCode,
-                            ),
+                          child: Builder(
+                            builder: (context) {
+                              final spans = _sentenceSpans(context, style);
+                              final direction = exampleTextDirection(
+                                exercise.langCode,
+                              );
+                              if (exampleFlowsRightToLeft(spans, direction)) {
+                                return RightToLeftExample(
+                                  spans: spans,
+                                  style: DefaultTextStyle.of(
+                                    context,
+                                  ).style.merge(style),
+                                );
+                              }
+                              return Text.rich(
+                                TextSpan(children: spans),
+                                style: style,
+                                // The words are widgets, which follow the
+                                // ambient direction, so the language sets
+                                // it.
+                                textDirection: direction,
+                              );
+                            },
                           ),
                         ),
                       ),

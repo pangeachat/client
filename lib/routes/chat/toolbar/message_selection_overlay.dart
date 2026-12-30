@@ -10,7 +10,6 @@ import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
 import 'package:fluffychat/features/overlay/layer_link_and_key.dart';
@@ -76,10 +75,7 @@ class MessageSelectionOverlay extends StatefulWidget {
 }
 
 class MessageOverlayController extends State<MessageSelectionOverlay>
-    with
-        SingleTickerProviderStateMixin,
-        AnalyticsUpdater,
-        CollectableTokensMixin {
+    with SingleTickerProviderStateMixin, CollectableTokensMixin {
   Event get event => widget._event;
 
   MessageToolbarConfig get config => widget.config;
@@ -247,6 +243,7 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
         selectedToken!.text.content,
         langCode: pangeaMessageEvent.messageDisplayLangCode,
         useCase: TtsUseCase.words,
+        roomId: pangeaMessageEvent.room.id,
         pos: selectedToken!.pos,
         morph: selectedToken!.morph.map((k, v) => MapEntry(k.name, v)),
         // Listening category 5 (#104): a WORD the learner tapped.

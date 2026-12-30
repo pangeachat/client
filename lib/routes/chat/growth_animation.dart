@@ -54,6 +54,8 @@ class GrowthAnimation extends StatefulWidget {
         closePrevOverlay: false,
         backDropToDismiss: false,
         ignorePointer: true,
+        // As [PointsGainedAnimation.show].
+        bypassBlockingOverlays: true,
       ),
     );
   }

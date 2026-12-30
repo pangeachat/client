@@ -112,12 +112,28 @@ extension LocalNotificationsExtension on MatrixState {
         Logs().d('Notification sound refused by the browser', e);
       });
 
-      html.Notification(
-        title,
-        body: body,
-        icon: thumbnailUri?.toString(),
-        tag: event.room.id,
-      );
+      // #Pangea
+      try {
+        // Pangea#
+        html.Notification(
+          title,
+          body: body,
+          icon: thumbnailUri?.toString(),
+          tag: event.room.id,
+        );
+        // #Pangea
+      } catch (e, s) {
+        if (isNotificationConstructorRefusal(e)) {
+          // silent-ok: Chrome on Android allows page notifications only
+          // through a service worker registration, and the web build
+          // registers none (--pwa-strategy=none), so there is nothing to show
+          // it with. The learner's phone never showed these (CLIENT-EV5).
+          Logs().d('Browser refused a page notification', e);
+        } else {
+          ErrorHandler.logError(e: e, s: s, data: {'roomId': event.room.id});
+        }
+      }
+      // Pangea#
     } else if (Platform.isLinux) {
       final avatarUrl = event.room.avatar;
       final hints = [NotificationHint.soundName('message-new-instant')];
@@ -233,9 +249,18 @@ extension LocalNotificationsExtension on MatrixState {
     }
   }
 
-  Future<void> showEnableNotificationsDialog(BuildContext context) async {
+  /// True from the prompt opening until its answer is saved. The app shell
+  /// and a course's page can both ask at once, and the system's own
+  /// permission dialog is no route, so [OpenDialogs] cannot see it.
+  static bool _notificationsPromptOpen = false;
+
+  /// Whether the "turn on notifications" prompt is due: notifications are off,
+  /// the prompt is not already open, and this account has not been asked on
+  /// this device within [NotificationsRequestRepo.requestInterval].
+  Future<bool> notificationsPromptDue() async {
+    if (_notificationsPromptOpen) return false;
     final enabled = await notificationsEnabled;
-    if (enabled) return;
+    if (enabled) return false;
 
     final userId = client.userID;
     if (userId == null) {
@@ -244,29 +269,58 @@ extension LocalNotificationsExtension on MatrixState {
         data: {'client_user_id': client.userID},
         level: SentryLevel.warning,
       );
-      return;
+      return false;
     }
 
-    final canShow = await NotificationsRequestRepo.canShowRequest(userId);
-    if (!canShow) return;
+    return NotificationsRequestRepo.canShowRequest(userId);
+  }
+
+  /// Opens the "turn on notifications" prompt with no wait before the dialog,
+  /// so whatever the caller checked is still true when it opens. Callers ask
+  /// [notificationsPromptDue] first.
+  Future<void> openNotificationsPrompt(BuildContext context) async {
+    if (_notificationsPromptOpen) return;
+    _notificationsPromptOpen = true;
+    try {
+      final result = await showDialog<OkCancelResult>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) =>
+            kIsWeb ? SuggestMobileDialog() : EnableNotificationsDialog(),
+      );
+
+      if (result == OkCancelResult.ok) {
+        await requestNotificationPermission();
+      }
+
+      final userId = client.userID;
+      if (userId == null) return; // signed out while the dialog was open
+      await NotificationsRequestRepo.updateRequestTimestamp(userId);
+    } finally {
+      _notificationsPromptOpen = false;
+    }
+  }
+
+  Future<void> showEnableNotificationsDialog(BuildContext context) async {
+    if (!await notificationsPromptDue()) return;
     // The page that asked may have closed during the checks above (#9528).
     if (!context.mounted) return;
-
-    final result = await showDialog<OkCancelResult>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) =>
-          kIsWeb ? SuggestMobileDialog() : EnableNotificationsDialog(),
-    );
-
-    if (result == OkCancelResult.ok) {
-      await requestNotificationPermission();
-    }
-
-    await NotificationsRequestRepo.updateRequestTimestamp(userId);
+    await openNotificationsPrompt(context);
   }
 
   // Pangea#
 }
 
 enum DesktopNotificationActions { seen, openChat }
+
+// #Pangea
+/// Whether [error] is a browser refusing `new Notification(...)` outright, as
+/// Chrome on Android does: it only shows notifications through
+/// `ServiceWorkerRegistration.showNotification()`.
+bool isNotificationConstructorRefusal(Object error) {
+  final message = error.toString();
+  return message.contains("Failed to construct 'Notification'") &&
+      message.contains('Illegal constructor');
+}
+
+// Pangea#

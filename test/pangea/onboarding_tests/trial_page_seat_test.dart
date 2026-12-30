@@ -5,18 +5,20 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 
-/// A student who already holds a seat is not offered the free trial during
-/// onboarding ("7 DAYS FREE / Claim your trial"): the seat is their access.
-/// The decision reads the subscription status the app already loaded.
+/// An account that already has Pro (a seat, a comp or a paid plan) is not
+/// offered the free trial during onboarding ("7 DAYS FREE / Claim your
+/// trial"): it has its access. The decision reads the subscription status the
+/// app already loaded.
 void main() {
   sqfliteFfiInit();
 
-  Map<String, dynamic> status(List<Map<String, dynamic>> entitlements) => {
-    'access_level': 'full',
-    'entitlements': entitlements,
-    'trial_eligible': true,
-    'trial_claimed': false,
-  };
+  SubscriptionStatusResponse status(List<Map<String, dynamic>> entitlements) =>
+      SubscriptionStatusResponse.fromJson({
+        'access_level': 'full',
+        'entitlements': entitlements,
+        'trial_eligible': true,
+        'trial_claimed': false,
+      });
 
   Map<String, dynamic> entitlement(String type, {String state = 'active'}) => {
     'entitlementRef': '$type:1',
@@ -25,27 +27,26 @@ void main() {
     'ends_at': DateTime.now().add(const Duration(days: 30)).toIso8601String(),
   };
 
-  group('SubscriptionStatusResponse.hasActiveSeat', () {
-    test('an active seat counts', () {
-      expect(
-        SubscriptionStatusResponse.fromJson(
-          status([entitlement('seat')]),
-        ).hasActiveSeat,
-        isTrue,
-      );
+  group('SubscriptionStatusResponse.hasActiveNonTrialAccess', () {
+    test('an active seat, comp or paid plan counts', () {
+      for (final type in ['seat', 'comp', 'paid']) {
+        expect(
+          status([entitlement(type)]).hasActiveNonTrialAccess,
+          isTrue,
+          reason: type,
+        );
+      }
     });
 
-    test('no seat, an ended seat, or another kind of access does not', () {
+    test('no access, ended access, or only a trial does not', () {
       for (final entitlements in [
         <Map<String, dynamic>>[],
         [entitlement('seat', state: 'canceled')],
+        [entitlement('comp', state: 'expired')],
         [entitlement('trial')],
-        [entitlement('paid')],
       ]) {
         expect(
-          SubscriptionStatusResponse.fromJson(
-            status(entitlements),
-          ).hasActiveSeat,
+          status(entitlements).hasActiveNonTrialAccess,
           isFalse,
           reason: '$entitlements',
         );
@@ -67,26 +68,42 @@ void main() {
       );
     });
 
-    test('a seat holder skips the trial page', () {
+    ClientTrialInfoProvider provider({
+      SubscriptionStatusResponse? Function()? subscriptionStatus,
+      bool invitationWaiting = false,
+    }) => ClientTrialInfoProvider(
+      client: client,
+      inTrialWindow: true,
+      subscriptionStatus: subscriptionStatus ?? () => status([]),
+      invitationWaiting: () => invitationWaiting,
+    );
+
+    test('an account given Pro or paying for it skips the trial page', () {
+      for (final type in ['seat', 'comp', 'paid']) {
+        expect(
+          provider(
+            subscriptionStatus: () => status([entitlement(type)]),
+          ).shouldShowTrialPage,
+          isFalse,
+          reason: type,
+        );
+      }
+    });
+
+    test('without Pro the trial page shows as before', () {
+      expect(provider().shouldShowTrialPage, isTrue);
       expect(
-        ClientTrialInfoProvider(
-          client: client,
-          inTrialWindow: true,
-          hasSeat: () => true,
-          invitationWaiting: () => false,
+        provider(
+          subscriptionStatus: () => status([entitlement('trial')]),
         ).shouldShowTrialPage,
-        isFalse,
+        isTrue,
+        reason: 'the trial the app claimed at signup is what the page offers',
       );
     });
 
-    test('without a seat the trial page shows as before', () {
+    test('a status that has not loaded does not hide the trial page', () {
       expect(
-        ClientTrialInfoProvider(
-          client: client,
-          inTrialWindow: true,
-          hasSeat: () => false,
-          invitationWaiting: () => false,
-        ).shouldShowTrialPage,
+        provider(subscriptionStatus: () => null).shouldShowTrialPage,
         isTrue,
       );
     });
@@ -97,29 +114,16 @@ void main() {
     // the trial while the seat may still come.
     test('a student whose seat invitation is not settled yet skips the '
         'trial page', () {
-      expect(
-        ClientTrialInfoProvider(
-          client: client,
-          inTrialWindow: true,
-          hasSeat: () => false,
-          invitationWaiting: () => true,
-        ).shouldShowTrialPage,
-        isFalse,
-      );
+      expect(provider(invitationWaiting: true).shouldShowTrialPage, isFalse);
     });
 
-    test('the seat is read when the step is decided, not when onboarding '
-        'starts (the status may still be loading then)', () {
-      var seat = false;
-      final provider = ClientTrialInfoProvider(
-        client: client,
-        inTrialWindow: true,
-        hasSeat: () => seat,
-        invitationWaiting: () => false,
-      );
-      expect(provider.shouldShowTrialPage, isTrue);
-      seat = true;
-      expect(provider.shouldShowTrialPage, isFalse);
+    test('the status is read when the step is decided, not when onboarding '
+        'starts (it may still be loading then)', () {
+      SubscriptionStatusResponse? loaded;
+      final p = provider(subscriptionStatus: () => loaded);
+      expect(p.shouldShowTrialPage, isTrue);
+      loaded = status([entitlement('seat')]);
+      expect(p.shouldShowTrialPage, isFalse);
     });
   });
 }

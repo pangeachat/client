@@ -5,14 +5,14 @@ description: "Read-aloud of L2 chat messages — the two settings (on new messag
 
 # Message Read-Aloud (Client)
 
-Two boolean learning settings that control read-aloud for chat messages: one for messages as they arrive, one for a message the learner clicks.
+Two boolean audio settings that control read-aloud for chat messages: one for messages as they arrive, one for a message the learner clicks.
 
 Incoming messages in the learner's target language are spoken automatically, turning an ordinary chat into listening practice with nothing to tap. Pronunciation audio for a single tapped word is a separate feature — see [word-text-to-speech.instructions.md](word-text-to-speech.instructions.md).
 
 Two independent switches turn the automatic reads on: the new-message setting below, and [Voice mode](#voice-mode). They differ in what they read and in whether they may spend backend TTS, so treat them separately — `qualifies()` and `useBackendTts()` are the pure predicates that encode the difference.
 
 ## The settings
-Two toggles in the Audio section of learning settings, both **on by default** (#8264):
+Two toggles in Audio settings, both **on by default** (#8264):
 
 - **On new message** — automatic read-aloud of received messages as they arrive, stored as `audioOnNewMessage` (`ToolSetting.audioOnNewMessage`).
 - **On message click** — read-aloud of a message the learner clicks, stored as `audioOnMessageClick` (`ToolSetting.audioOnMessageClick`).
@@ -88,7 +88,7 @@ Minutes are not the only thing a playback produces. Every read-aloud path also r
 
 That makes the lemmas a **second thing the caller declares**, alongside the category, and for the same reason: the shared entry point is handed neither a room nor an event nor the tokens, so it cannot derive them, and optional instrumentation makes forgetting it the default. Declaring is required, with an explicit exemption for paths that genuinely speak no L2 lemma.
 
-The mint happens where the measurement closes — in the same `finally` that brackets the playback — so a route that resolves having played nothing records nothing, and an interrupted read banks no words it never reached.
+Whether a read counts is decided when playback ends: a read that played nothing, or was interrupted, records no words. A read that finished records its words then, or, if the message's tokens have not arrived yet, when they arrive while the chat is open, once per read.
 
 **Voice-message playback is the one path outside this.** It is not a TTS route and does not pass through the entry point; its lemmas come from the message's speech-to-text transcript. When a voice message has no usable transcript there is nothing to attribute, and no exposure is recorded — a known coverage gap, not a fault to work around.
 
