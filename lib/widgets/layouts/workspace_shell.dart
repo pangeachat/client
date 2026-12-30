@@ -489,9 +489,9 @@ class WorkspaceShell extends StatelessWidget {
                 /// shell is up, so never during onboarding.
                 const UserTypePrompt(),
 
-                /// Headless: asks a learner whose notifications are off to
-                /// turn them on, once the shell is up, so never during
-                /// onboarding. Not in a browser.
+                /// Headless: on iOS, asks a learner whose notifications are
+                /// off to turn them on, once the shell is up, so never
+                /// during onboarding.
                 const NotificationsPrompt(),
 
                 /// Headless: asks a teacher let in with no language for one,

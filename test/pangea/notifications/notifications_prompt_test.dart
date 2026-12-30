@@ -30,7 +30,8 @@ import '../tutorials/fake_tutorial_progress.dart';
 
 /// A learner whose notifications are off is asked to turn them on when the
 /// app opens, so one who signs in on a new device is asked without opening a
-/// course or Settings first (#10410, push.instructions.md).
+/// course or Settings first (#10410, get-the-app.instructions.md). The iOS
+/// app only: Android asks at app open for calls, and a browser is not asked.
 
 class _LoadedUserController implements UserController {
   @override
@@ -68,7 +69,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const userId = '@test:fakeServer.notExisting';
-  const worldTutorialsSeen = {TutorialEnum.welcome, TutorialEnum.worldMap};
+  const introductionsSeen = {
+    TutorialEnum.welcome,
+    TutorialEnum.worldMap,
+    TutorialEnum.coursePlan,
+  };
+  final onIOS = TargetPlatformVariant.only(TargetPlatform.iOS);
   const denied = 0; // PermissionStatus.denied
   const granted = 1; // PermissionStatus.granted
   final appTutorials = MatrixState.tutorialOverlayController;
@@ -112,7 +118,7 @@ void main() {
     OpenDialogs.instance.reset();
     permission = denied;
     MatrixState.tutorialOverlayController = TutorialOverlayController(
-      progress: const FakeTutorialProgress(seen: worldTutorialsSeen),
+      progress: const FakeTutorialProgress(seen: introductionsSeen),
     );
     client = await getTestClient();
     MatrixState.pangeaController = _TestPangeaController(client);
@@ -188,7 +194,7 @@ void main() {
     await openApp(tester);
     expect(prompt, findsNothing);
     await closeApp(tester);
-  });
+  }, variant: onIOS);
 
   testWidgets('a learner whose notifications are on is not asked', (
     tester,
@@ -196,7 +202,7 @@ void main() {
     permission = granted;
     await openApp(tester);
     expect(prompt, findsNothing);
-  });
+  }, variant: onIOS);
 
   testWidgets('gives way to the world-map greeting still to come, and that '
       'open does not count as an ask', (tester) async {
@@ -211,7 +217,7 @@ void main() {
       ),
       isTrue,
     );
-  });
+  }, variant: onIOS);
 
   testWidgets('waits for a dialog that is already open, then asks', (
     tester,
@@ -249,7 +255,7 @@ void main() {
 
     await dismiss(tester);
     await closeApp(tester);
-  });
+  }, variant: onIOS);
 
   testWidgets('a course page that asks first is the only ask: the app-open '
       'prompt does not follow it', (tester) async {
@@ -277,8 +283,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     final matrix = tester.state<TestMatrixState>(find.byType(TestMatrix));
-    unawaited(matrix.openNotificationsPrompt(navigator.currentContext!));
-    await tester.pump();
+    unawaited(matrix.showEnableNotificationsDialog(navigator.currentContext!));
+    await settle(tester);
     expect(prompt, findsOneWidget);
 
     // The app-open prompt arrives while the course page's ask is open.
@@ -289,5 +295,26 @@ void main() {
     await dismiss(tester);
     expect(prompt, findsNothing);
     await closeApp(tester);
-  });
+  }, variant: onIOS);
+
+  testWidgets(
+    'the Android app is not asked here: it asks at app open for calls',
+    (tester) async {
+      await openApp(tester);
+      expect(prompt, findsNothing);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
+  testWidgets('gives way to the course introduction still to come', (
+    tester,
+  ) async {
+    MatrixState.tutorialOverlayController = TutorialOverlayController(
+      progress: const FakeTutorialProgress(
+        seen: {TutorialEnum.welcome, TutorialEnum.worldMap},
+      ),
+    );
+    await openApp(tester);
+    expect(prompt, findsNothing);
+  }, variant: onIOS);
 }

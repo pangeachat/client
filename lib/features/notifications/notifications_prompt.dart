@@ -6,17 +6,20 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
+import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/widgets/local_notifications_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// Headless shell resident that asks a learner whose notifications are off to
 /// turn them on when the app opens, so one who signs in on a new device is
 /// asked without opening a course or Settings first (#10410,
-/// push.instructions.md). A course's page and the notification settings ask
-/// too; all three share one prompt and its once-a-month limit.
+/// get-the-app.instructions.md). A course's page and the notification
+/// settings ask too; all three share one prompt and its once-a-month limit.
 ///
-/// The phone and tablet apps only: in a browser the same prompt suggests the
-/// mobile app, which would greet every sign-in on every new browser.
+/// The iOS app only. Android already asks when the app opens, for calls
+/// ([MatrixState.askForCallRingingOnce]), and a second ask beside that one
+/// would stack. In a browser the same prompt suggests the mobile app, which
+/// would greet every sign-in on every new browser.
 class NotificationsPrompt extends StatefulWidget {
   const NotificationsPrompt({super.key});
 
@@ -30,7 +33,7 @@ class _NotificationsPromptState extends State<NotificationsPrompt> {
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) return;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
@@ -40,15 +43,21 @@ class _NotificationsPromptState extends State<NotificationsPrompt> {
     super.dispose();
   }
 
-  /// Gives way to a tutorial that is running or queued, to the world-map
-  /// greeting a new learner has still to see, and to any other dialog; it
-  /// opens once they are done. A new learner who never reaches the map is
+  /// Gives way to a tutorial that is running or queued, to the greeting and
+  /// the map and course introductions a new learner has still to see, to any
+  /// other dialog, and to a call or a voice recording (no permission ask
+  /// interrupts a call: voice-video-calls.instructions.md). It opens once they
+  /// are done; a recording's end sends no signal, so after one it opens with
+  /// the next of the others. A learner whose introductions stay unseen is
   /// asked on their course's page.
   bool get _mustWait {
     final tutorials = MatrixState.tutorialOverlayController;
     return !tutorials.isIdle ||
         TutorialSequences.worldOrientationSequence.any(tutorials.isPending) ||
-        OpenDialogs.instance.any;
+        TutorialSequences.courseOrientationSequence.any(tutorials.isPending) ||
+        OpenDialogs.instance.any ||
+        Matrix.of(context).activeCall.value != null ||
+        RecordingViewModelState.isRecordingAnywhere;
   }
 
   Future<void> _start() async {
