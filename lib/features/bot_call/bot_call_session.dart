@@ -25,6 +25,7 @@ import 'package:fluffychat/routes/chat/calls/call_half_in_flight.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/shell_call.dart';
+import 'package:fluffychat/routes/chat/recording_view_model.dart';
 
 import 'package:pangea_call_capture/pangea_call_capture.dart'
     show CallForegroundControl;
@@ -191,6 +192,8 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
     ({String mute, String channel})? labels,
   }) async {
     if (active.value != null) return;
+    // The call takes the microphone, as a call with a person does.
+    RecordingViewModelState.endForCall();
     final session = BotCallSession._(
       sessionRoomId,
       finisher,

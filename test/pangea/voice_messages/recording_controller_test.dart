@@ -249,6 +249,103 @@ void main() {
     });
   });
 
+  group('a call in the app', () {
+    test('ends the recording, keeps it and says why', () async {
+      await record(isHold: false);
+      expect(recording.isKeptForReturn, isFalse);
+      recording.endForCall();
+      expect(recording.isKeptForReturn, isTrue);
+      await reaches(RecordingPhase.ended);
+      expect(mic().isOn, isFalse);
+      expect(recording.banner, DegradationBannerKind.interrupted);
+      expect(recording.isKeptForReturn, isTrue);
+
+      // The chat closes and opens again: nobody hears from it in between.
+      recording.setAside();
+      await recording.send();
+      expect(recording.phase, RecordingPhase.ended);
+      expect(problems, isEmpty);
+      recording
+        ..onSend = phone.onSend
+        ..onSent = () => sentCount++;
+      await recording.send();
+      expect(phone.sent, hasLength(1));
+      expect(sentCount, 1);
+      expect(recording.isKeptForReturn, isFalse);
+    });
+
+    test('keeps the words to check', () async {
+      await record(isHold: false, isLive: true);
+      server.settle('hola');
+      await until(() => recording.liveText.value == 'hola');
+      recording.endForCall();
+      await reaches(RecordingPhase.checking);
+      expect(recording.isKeptForReturn, isTrue);
+    });
+
+    test('drops a recording that has kept no sound yet', () async {
+      unawaited(recording.start(isHold: false));
+      recording.endForCall();
+      expect(recording.phase, RecordingPhase.idle);
+      expect(recording.isKeptForReturn, isFalse);
+      expect(problems, isEmpty);
+    });
+
+    test('keeps a recording the learner ended and is still checking', () async {
+      await record(isHold: false, isLive: true);
+      server.settle('hola');
+      await until(() => recording.liveText.value == 'hola');
+      await recording.stop();
+      expect(recording.isKeptForReturn, isFalse);
+      recording.endForCall();
+      expect(recording.phase, RecordingPhase.checking);
+      expect(recording.isKeptForReturn, isTrue);
+    });
+
+    test('keeps a recording the phone stopped when the call rang', () async {
+      await record(isHold: false);
+      mic()
+        ..isPausedByPhone = true
+        ..states.add(RecordState.pause);
+      await reaches(RecordingPhase.ended);
+      expect(recording.isKeptForReturn, isFalse);
+      recording.endForCall();
+      expect(recording.isKeptForReturn, isTrue);
+      expect(recording.banner, DegradationBannerKind.interrupted);
+    });
+
+    test('a hold set aside can be sent with a press on return', () async {
+      await record(isHold: true);
+      mic().speak(301000);
+      await reaches(RecordingPhase.ended);
+      expect(recording.isHold, isTrue);
+      recording
+        ..endForCall()
+        ..setAside();
+      expect(recording.isHold, isFalse);
+      expect(recording.isKeptForReturn, isTrue);
+      recording.onSend = phone.onSend;
+      await recording.send();
+      expect(phone.sent, hasLength(1));
+    });
+
+    test(
+      'remembers why a recording was dropped with its chat closed',
+      () async {
+        unawaited(recording.start(isHold: false));
+        await until(() => mic().isOn);
+        mic().hear(500, 0);
+        await reaches(RecordingPhase.recording);
+        recording
+          ..endForCall()
+          ..setAside();
+        await reaches(RecordingPhase.idle);
+        expect(problems, isEmpty);
+        expect(recording.problemWhileAside, RecordingProblem.noSound);
+      },
+    );
+  });
+
   test('live words that stop leave the recording going, and it is transcribed '
       'in full', () async {
     await record(isHold: false, isLive: true);

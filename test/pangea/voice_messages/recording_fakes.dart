@@ -29,6 +29,9 @@ class FakeMicrophone extends RecordPlatform {
   /// Holds the microphone closed until completed.
   Completer<void>? opening;
 
+  /// Holds the microphone on, once asked to stop, until completed.
+  Completer<void>? stopping;
+
   final StreamController<RecordState> states =
       StreamController<RecordState>.broadcast();
   final List<RecordConfig> configs = [];
@@ -80,6 +83,7 @@ class FakeMicrophone extends RecordPlatform {
   @override
   Future<String?> stop(String recorderId) async {
     stopCount++;
+    await stopping?.future;
     unawaited(_sound?.close());
     _sound = null;
     return null;

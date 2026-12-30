@@ -462,6 +462,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         return;
       }
     }
+    // The call takes the microphone, and answering one may open another chat.
+    RecordingViewModelState.endForCall();
     // The services this call will use, resolved from the call's OWN account
     // rather than from whichever account happens to be active later.
     final accountName = room.client.clientName;
@@ -1334,6 +1336,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // itself starts (#8514).
       if (state == LoginState.loggedOut) {
         _clientsTearingDown.add(c.clientName);
+        RecordingViewModelState.dropKept(c);
       }
       // A failure reporting the state change (e.g. Firebase analytics) must NOT
       // skip the loggedOut teardown below — otherwise the account's services +

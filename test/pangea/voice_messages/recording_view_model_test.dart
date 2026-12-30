@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +21,7 @@ void main() {
   late FakePhone phone;
   late FakeServer server;
   late Room room;
+  late Room otherRoom;
   late RecordingViewModelState state;
   final l10n = L10nEn();
 
@@ -28,6 +31,7 @@ void main() {
     // Kept for an hour, so that its timer isn't a test's own.
     await client.getConfig();
     room = Room(id: '!voice:fakeServer.notExisting', client: client);
+    otherRoom = Room(id: '!other:fakeServer.notExisting', client: client);
   });
 
   setUp(() async {
@@ -40,6 +44,9 @@ void main() {
     WidgetTester tester, {
     bool isLive = false,
     bool isUnsupported = false,
+    Room? inRoom,
+    bool isReturn = false,
+    String atMessage = '',
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -47,7 +54,8 @@ void main() {
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: RecordingViewModel(
-            room: room,
+            key: ValueKey((inRoom ?? room, atMessage)),
+            room: inRoom ?? room,
             onSend: phone.onSend,
             liveTranscriptFactory: isLive ? server.transcript : null,
             languageUnsupportedForStreaming: isUnsupported,
@@ -79,7 +87,8 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // A recording kept from before may still be turning the microphone off.
+    isReturn ? await tester.pump() : await tester.pumpAndSettle();
   }
 
   /// Lets files, sockets and the microphone do their work, for as long as the
@@ -92,6 +101,16 @@ void main() {
     };
     for (var i = 0; i < 400; i++) {
       if (i >= 12 && !waiting.contains(state.controller.phase)) break;
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump(const Duration(milliseconds: 10));
+    }
+  }
+
+  /// Time passes with no chat on screen.
+  Future<void> away(WidgetTester tester) async {
+    for (var i = 0; i < 20; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 5)),
       );
@@ -345,6 +364,143 @@ void main() {
     await tester.tap(find.byTooltip(l10n.close));
     await tester.pump();
     expect(notice, findsNothing);
+    await finish(tester);
+  });
+
+  testWidgets('a recording a call ended is kept while the call opens another '
+      'chat, and can be sent on return (#10406)', (tester) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    // Answering opens the caller's chat at once, before the microphone is off.
+    await tester.pumpWidget(const SizedBox());
+    expect(RecordingViewModelState.isRecordingAnywhere, isFalse);
+    await away(tester);
+    expect(phone.microphone.isOn, isFalse);
+    expect(tester.takeException(), isNull);
+
+    await pump(tester, isReturn: true);
+    await settle(tester);
+    expect(state.controller.phase, RecordingPhase.ended);
+    expect(find.text(l10n.recordingInterrupted), findsOneWidget);
+    expect(phone.sent, isEmpty);
+    await tester.tap(find.byTooltip(l10n.sendAudio));
+    await settle(tester);
+    expect(phone.sent.single.recording.milliseconds, 100);
+    await finish(tester);
+  });
+
+  testWidgets('a recording a call ended is not shown in another chat', (
+    tester,
+  ) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+
+    await pump(tester, inRoom: otherRoom);
+    expect(state.isRecording, isFalse);
+    await pump(tester, isReturn: true);
+    await settle(tester);
+    expect(state.controller.phase, RecordingPhase.ended);
+    await finish(tester);
+  });
+
+  testWidgets('a recording a call ended is still there when its chat opens '
+      'again before the old screen has closed', (tester) async {
+    await pump(tester, atMessage: r'$event');
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    // Answering in this same chat opens it without the message it was at.
+    await pump(tester, isReturn: true);
+    await tester.pump();
+    await settle(tester);
+    expect(state.controller.phase, RecordingPhase.ended);
+    expect(find.text(l10n.recordingInterrupted), findsOneWidget);
+    await tester.tap(find.byTooltip(l10n.sendAudio));
+    await settle(tester);
+    expect(phone.sent, hasLength(1));
+    await finish(tester);
+  });
+
+  testWidgets('a recording kept through a call stays kept until it is sent or '
+      'deleted, and goes when its account signs out', (tester) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+    await pump(tester, isReturn: true);
+    await settle(tester);
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+    await pump(tester, isReturn: true);
+    await settle(tester);
+    expect(state.controller.phase, RecordingPhase.ended);
+
+    await tester.pumpWidget(const SizedBox());
+    RecordingViewModelState.dropKept(room.client);
+    await away(tester);
+    await pump(tester);
+    expect(state.isRecording, isFalse);
+    await finish(tester);
+  });
+
+  testWidgets('a kept recording on screen goes when its account signs out', (
+    tester,
+  ) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    await settle(tester);
+    RecordingViewModelState.dropKept(room.client);
+    await settle(tester);
+    expect(state.isRecording, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+    await pump(tester);
+    expect(state.isRecording, isFalse);
+    await finish(tester);
+  });
+
+  testWidgets('a kept recording that turned out silent says so on return', (
+    tester,
+  ) async {
+    await pump(tester);
+    state.startHandsFree();
+    await settle(tester);
+    phone.microphone.hear(500, 0);
+    await settle(tester);
+    // The chat closes before the microphone is off.
+    final stopping = phone.microphone.stopping = Completer<void>();
+    RecordingViewModelState.endForCall();
+    await tester.pumpWidget(const SizedBox());
+    stopping.complete();
+    await away(tester);
+    await pump(tester, isReturn: true);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(state.isRecording, isFalse);
+    expect(find.text(l10n.recordingNoSound), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('leaving a chat by hand still drops its recording', (
+    tester,
+  ) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+    await pump(tester);
+    expect(state.isRecording, isFalse);
     await finish(tester);
   });
 
