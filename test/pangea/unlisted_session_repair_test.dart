@@ -47,6 +47,12 @@ class _CourseServer extends http.BaseClient {
 
   /// The session room ids written into the course's child list, in order.
   final List<String> listed = [];
+
+  /// The session room ids whose parent link was written, in order.
+  final List<String> parentLinked = [];
+
+  /// Every child and parent write, in the order the server got them.
+  final List<String> writes = [];
   final List<String> left = [];
 
   http.StreamedResponse _json(int status, Map<String, Object?> body) =>
@@ -64,6 +70,7 @@ class _CourseServer extends http.BaseClient {
       final at = path.indexOf(childPath);
       if (at != -1) {
         listed.add(path.substring(at + childPath.length));
+        writes.add('child ${listed.last}');
         return switch (listing) {
           _Listing.accepted => _json(200, {'event_id': r'$child'}),
           _Listing.refusedByControl => _json(403, {
@@ -77,7 +84,11 @@ class _CourseServer extends http.BaseClient {
           }),
         };
       }
-      if (path.contains('/state/${EventTypes.SpaceParent}/')) {
+      const parentMarker = '/state/${EventTypes.SpaceParent}/';
+      final parentAt = path.indexOf(parentMarker);
+      if (parentAt != -1) {
+        parentLinked.add(path.substring(path.indexOf('/rooms/') + 7, parentAt));
+        writes.add('parent ${parentLinked.last}');
         return _json(200, {'event_id': r'$parent'});
       }
     }
@@ -141,9 +152,12 @@ void main() {
     String? sourceCourseId = _course,
     String? finishedAt,
     String creator = _me,
+    Map<String, Object?> createContent = const {},
+    List<MatrixEvent> more = const [],
   }) => [
     state(EventTypes.RoomCreate, {
       'type': '${PangeaRoomTypes.activitySession}:$_activity',
+      ...createContent,
     }, sender: creator),
     state(PangeaEventTypes.activityPlan, {
       ActivitySessionConstants.activityId: _activity,
@@ -160,7 +174,18 @@ void main() {
         },
       },
     }, sender: creator),
+    ...more,
   ];
+
+  MatrixEvent link(String type, String to, {bool removed = false}) => state(
+    type,
+    removed
+        ? {}
+        : {
+            'via': ['fakeServer.notExisting'],
+          },
+    stateKey: to,
+  );
 
   String newSessionId() => '!session${sessionCounter++}:fakeServer.notExisting';
 
@@ -213,14 +238,17 @@ void main() {
     /// Puts the course and one session in the account's rooms, then starts
     /// the repair and delivers the first server sync.
     Future<String> startWith({
-      List<MatrixEvent>? course,
-      required List<MatrixEvent> session,
+      List<MatrixEvent> Function(String sessionId)? course,
+      required List<MatrixEvent> Function(String sessionId) session,
       bool courseLeft = false,
     }) async {
       final sessionId = newSessionId();
-      final courseEvents = course ?? courseState();
+      final courseEvents = course?.call(sessionId) ?? courseState();
       await serverSync(
-        join: {sessionId: session, if (!courseLeft) _course: courseEvents},
+        join: {
+          sessionId: session(sessionId),
+          if (!courseLeft) _course: courseEvents,
+        },
         leave: {if (courseLeft) _course: courseEvents},
       );
       repair.start();
@@ -229,35 +257,37 @@ void main() {
     }
 
     test('an unfinished session its course never listed is listed', () async {
-      final sessionId = await startWith(session: sessionState());
-      await settleUntil(() => server.listed.isNotEmpty);
+      final sessionId = await startWith(session: (_) => sessionState());
+      await settleUntil(() => server.parentLinked.isNotEmpty);
       expect(server.listed, [sessionId]);
+      expect(server.parentLinked, [sessionId]);
     });
 
     test('once listed, the course shows the session as ongoing', () async {
-      final sessionId = await startWith(session: sessionState());
+      final sessionId = await startWith(session: (_) => sessionState());
       final course = client.getRoomById(_course)!;
       expect(course.activeActivityRoomId(_activity), isNull);
 
-      await settleUntil(() => server.listed.isNotEmpty);
-      // The server's copy of the write, as the next sync brings it.
+      await settleUntil(() => server.parentLinked.isNotEmpty);
+      // The session changes before the server's copy of the write is back.
+      await serverSync(join: {sessionId: []});
+      await settle();
+      expect(server.listed, [sessionId], reason: 'not written twice');
+
       await serverSync(
         join: {
-          _course: [
-            state(EventTypes.SpaceChild, {
-              'via': ['fakeServer.notExisting'],
-            }, stateKey: sessionId),
-          ],
+          _course: [link(EventTypes.SpaceChild, sessionId)],
+          sessionId: [link(EventTypes.SpaceParent, _course)],
         },
       );
       expect(course.activeActivityRoomId(_activity), sessionId);
       await settle();
-      expect(server.listed, [sessionId], reason: 'listed once');
+      expect(server.listed, [sessionId]);
     });
 
     test('a finished session is not listed', () async {
       await startWith(
-        session: sessionState(finishedAt: '2026-09-04T13:55:30.569Z'),
+        session: (_) => sessionState(finishedAt: '2026-09-04T13:55:30.569Z'),
       );
       await settle();
       expect(server.listed, isEmpty);
@@ -266,50 +296,48 @@ void main() {
     test(
       'a session naming a course the learner has left is not listed',
       () async {
-        await startWith(session: sessionState(), courseLeft: true);
+        await startWith(session: (_) => sessionState(), courseLeft: true);
         await settle();
         expect(server.listed, isEmpty);
       },
     );
 
     test('a session started outside a course is not listed', () async {
-      await startWith(session: sessionState(sourceCourseId: null));
+      await startWith(session: (_) => sessionState(sourceCourseId: null));
       await settle();
       expect(server.listed, isEmpty);
     });
 
-    test('a session the course lists is left alone', () async {
-      final sessionId = newSessionId();
-      await serverSync(
-        join: {
-          sessionId: sessionState(),
-          _course: courseState(
-            children: [
-              state(EventTypes.SpaceChild, {
-                'via': ['fakeServer.notExisting'],
-              }, stateKey: sessionId),
-            ],
-          ),
-        },
+    test('a session the course lists, with its link back, is left '
+        'alone', () async {
+      await startWith(
+        course: (id) =>
+            courseState(children: [link(EventTypes.SpaceChild, id)]),
+        session: (_) =>
+            sessionState(more: [link(EventTypes.SpaceParent, _course)]),
       );
-      repair.start();
-      await serverSync();
       await settle();
       expect(server.listed, isEmpty);
+    });
+
+    test('a session the course lists without the link back gets both halves '
+        'written', () async {
+      final sessionId = await startWith(
+        course: (id) =>
+            courseState(children: [link(EventTypes.SpaceChild, id)]),
+        session: (_) => sessionState(),
+      );
+      await settleUntil(() => server.parentLinked.isNotEmpty);
+      expect(server.parentLinked, [sessionId]);
     });
 
     test('a session someone removed from the course is not put back', () async {
-      final sessionId = newSessionId();
-      await serverSync(
-        join: {
-          sessionId: sessionState(),
-          _course: courseState(
-            children: [state(EventTypes.SpaceChild, {}, stateKey: sessionId)],
-          ),
-        },
+      await startWith(
+        course: (id) => courseState(
+          children: [link(EventTypes.SpaceChild, id, removed: true)],
+        ),
+        session: (_) => sessionState(),
       );
-      repair.start();
-      await serverSync();
       await settle();
       expect(server.listed, isEmpty);
     });
@@ -317,13 +345,51 @@ void main() {
     test("a coursemate's session the account only joined is not listed: it "
         'cannot write the session half of the link', () async {
       await startWith(
-        session: [
-          ...sessionState(creator: _coursemate),
+        session: (_) => sessionState(
+          creator: _coursemate,
+          more: [
+            state(EventTypes.RoomPowerLevels, {
+              'state_default': 50,
+              'users': {_coursemate: 100},
+            }, sender: _coursemate),
+          ],
+        ),
+      );
+      await settle();
+      expect(server.listed, isEmpty);
+    });
+
+    test('a session is not listed in a course whose child list the account '
+        'may not write', () async {
+      await startWith(
+        course: (_) => [
+          state(EventTypes.RoomCreate, {
+            'type': 'm.space',
+          }, sender: _coursemate),
           state(EventTypes.RoomPowerLevels, {
-            'state_default': 50,
+            'events': {EventTypes.SpaceChild: 50},
             'users': {_coursemate: 100},
           }, sender: _coursemate),
         ],
+        session: (_) => sessionState(),
+      );
+      await settle();
+      expect(server.listed, isEmpty);
+    });
+
+    test('a discussion room is left to the server', () async {
+      await startWith(
+        session: (_) => sessionState(
+          creator: 'pangeabot',
+          createContent: {
+            'pangea.discussion': {'course_id': _course},
+          },
+          more: [
+            state(EventTypes.RoomPowerLevels, {
+              'users': {_me: 100},
+            }, sender: 'pangeabot'),
+          ],
+        ),
       );
       await settle();
       expect(server.listed, isEmpty);
@@ -332,17 +398,77 @@ void main() {
     test("a course's control refusing the listing leaves the session where it "
         'is, and is not asked again', () async {
       server.listing = _Listing.refusedByControl;
-      final sessionId = await startWith(session: sessionState());
+      final sessionId = await startWith(session: (_) => sessionState());
       await settleUntil(() => server.listed.isNotEmpty);
       await settle();
 
-      // The session changing again brings it back through the check.
-      await serverSync(join: {sessionId: sessionState()});
+      await serverSync(join: {sessionId: []});
       await settle();
 
       expect(server.listed, [sessionId]);
       expect(server.left, isEmpty);
       expect(client.getRoomById(sessionId)!.membership, Membership.join);
+    });
+
+    test('a failed listing is tried again on a later sync that does not '
+        'bring the session', () async {
+      server.listing = _Listing.failing;
+      await startWith(session: (_) => sessionState());
+      // One attempt is three tries a second apart.
+      await settleUntil(() => server.listed.length == 3);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await settle();
+      expect(server.parentLinked, isEmpty);
+
+      server.listing = _Listing.accepted;
+      await serverSync();
+      await settleUntil(() => server.parentLinked.isNotEmpty);
+      expect(server.listed.length, 4);
+    });
+
+    test('a listing that keeps failing is given up on', () async {
+      repair.dispose();
+      repair = UnlistedSessionRepair(client: client, maxAttempts: 2);
+      server.listing = _Listing.failing;
+      await startWith(session: (_) => sessionState());
+      for (final tries in [3, 6]) {
+        await settleUntil(() => server.listed.length == tries);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await serverSync();
+      }
+      await serverSync();
+      await settle();
+      expect(server.listed.length, 6);
+    }, timeout: const Timeout(Duration(seconds: 60)));
+
+    test('several owed sessions are listed one after another', () async {
+      final ids = [newSessionId(), newSessionId(), newSessionId()];
+      await serverSync(
+        join: {
+          _course: courseState(),
+          for (final id in ids) id: sessionState(),
+        },
+      );
+      repair.start();
+      await serverSync();
+      await settleUntil(() => server.parentLinked.length == 3);
+      // Each session's two writes finish before the next session's start.
+      expect(server.writes, [
+        for (final id in server.listed) ...['child $id', 'parent $id'],
+      ]);
+      expect(server.listed.toSet(), ids.toSet());
+    });
+
+    test('nothing is listed after the repair is disposed', () async {
+      final sessionId = newSessionId();
+      await serverSync(
+        join: {sessionId: sessionState(), _course: courseState()},
+      );
+      repair.start();
+      repair.dispose();
+      await serverSync();
+      await settle();
+      expect(server.listed, isEmpty);
     });
   });
 
@@ -379,26 +505,42 @@ void main() {
       roles: const {},
     );
 
-    /// Launches from the course while the repair runs. The new room's state
-    /// arrives in a sync after the launch has asked for the room, as it does
-    /// from a server.
-    Future<void> launchFromCourse() async {
+    Future<void> startRepair() async {
       await serverSync(join: {_course: courseState()});
       repair.start();
       await serverSync();
+    }
 
-      final launch = client.launchActivitySession(
-        plan(),
-        null,
-        primarySpace: client.getRoomById(_course),
-      );
+    Future<String> launch() => client.launchActivitySession(
+      plan(),
+      null,
+      primarySpace: client.getRoomById(_course),
+    );
+
+    /// Launches from the course while the repair runs. The new room's state
+    /// arrives in a sync after the launch has asked for the room, as it
+    /// mostly does from a server.
+    Future<void> launchFromCourse() async {
+      await startRepair();
+      final launching = launch();
       await settle();
       await serverSync(join: {_launched: sessionState()});
-      await launch;
+      await launching;
     }
 
     test('is listed by the launch alone', () async {
       await launchFromCourse();
+      await settle();
+      expect(server.listed, [_launched]);
+    });
+
+    test('is listed by the repair alone when its room reached a sync before '
+        'the server answered the launch', () async {
+      await startRepair();
+      await serverSync(join: {_launched: sessionState()});
+      await settleUntil(() => server.parentLinked.isNotEmpty);
+
+      await launch();
       await settle();
       expect(server.listed, [_launched]);
     });
@@ -409,10 +551,24 @@ void main() {
       final launchTries = server.listed.length;
       expect(launchTries, greaterThan(0));
 
+      // A later sync that does not bring the session.
       server.listing = _Listing.accepted;
-      await serverSync(join: {_launched: sessionState()});
+      await serverSync();
       await settleUntil(() => server.listed.length > launchTries);
       expect(server.listed.length, launchTries + 1);
     });
+
+    test('is listed by the repair when its room arrived after the launch '
+        'stopped waiting for it', () async {
+      await startRepair();
+      // The launch waits ten seconds for the room, then opens the session
+      // without having listed it.
+      await launch();
+      expect(server.listed, isEmpty);
+
+      await serverSync(join: {_launched: sessionState()});
+      await settleUntil(() => server.parentLinked.isNotEmpty);
+      expect(server.listed, [_launched]);
+    }, timeout: const Timeout(Duration(seconds: 60)));
   });
 }

@@ -219,11 +219,12 @@ extension LaunchActivitySession on Client {
 
     final course = primarySpace;
     if (course != null) {
-      // Claimed before the room can arrive in a sync, so the repair leaves
-      // this session's listing to the launch.
-      SessionCourseListingClaims.claim(roomID);
+      // Claimed so [UnlistedSessionRepair] leaves this session's listing to
+      // the launch. When the room reached a sync before createRoom answered,
+      // the repair holds the claim and is already listing it.
+      final listsHere = SessionCourseListingClaims.claim(roomID);
       await sessionState;
-      await _linkOrAbandon(roomID, course);
+      if (listsHere) await _linkOrAbandon(roomID, course);
       spaces.remove(course.id);
     }
 
@@ -276,11 +277,18 @@ extension LaunchActivitySession on Client {
   /// failure is reported and the session goes on, as sharing always has, and
   /// [UnlistedSessionRepair] is left to list it.
   Future<void> _linkOrAbandon(String roomID, Room course) async {
+    if (getRoomById(roomID) == null) {
+      // The wait for the room gave up, and reported it.
+      // addSpaceChildKeepingParents writes nothing for a room this device
+      // does not hold, so the repair lists it once it arrives.
+      SessionCourseListingClaims.handBack(roomID);
+      return;
+    }
     try {
       await course.addSpaceChildKeepingParents(roomID);
     } catch (e, s) {
       if (ProtectedRefusal.fromError(e) == null) {
-        SessionCourseListingClaims.release(roomID);
+        SessionCourseListingClaims.handBack(roomID);
         ErrorHandler.logError(
           e: e,
           s: s,
