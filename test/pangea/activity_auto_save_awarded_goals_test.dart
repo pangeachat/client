@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -34,10 +35,14 @@ class _FakeUpdateService implements AnalyticsUpdateService {
   /// What [addGoalRecords] answers: whether the records are now held.
   bool holds = true;
 
+  /// When set, a write waits for it, as a slow one would.
+  Completer<void>? writing;
+
   @override
   Future<bool> addGoalRecords(List<GoalRecord> records, String language) async {
     expect(language, 'es');
     goalRecords.add(records);
+    await writing?.future;
     return holds;
   }
 
@@ -58,6 +63,19 @@ class _FakeAnalyticsService implements AnalyticsDataService {
   @override
   late final AnalyticsUpdateDispatcher updateDispatcher =
       AnalyticsUpdateDispatcher(this);
+
+  /// What the learner holds: nothing unless a test adds to it, so each test
+  /// sees what would be written.
+  final List<GoalRecord> held = [];
+
+  /// How many times the store was read.
+  int reads = 0;
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async {
+    reads++;
+    return held;
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -152,6 +170,190 @@ void main() {
 
     return updates.progressChecks;
   }
+
+  test('a goal awarded while another is being written is recorded once that '
+      'write settles', () async {
+    final client = await getTestClient(name: 'autosave-goal-during-write');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService()..writing = Completer<void>();
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: _FakeAnalyticsService(updates),
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 100},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+
+    void award(List<String> goals) => room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: OrchestratorAwardedGoals(awards: {'r1': goals}).toJson(),
+        originServerTs: DateTime.utc(2026, 12, 28, 13, goals.length),
+      ),
+    );
+    List<String?> recorded() => [
+      for (final record in updates.goalRecords.expand((records) => records))
+        record.id,
+    ];
+
+    award(['slug-1']);
+    await pumpEventQueue();
+    award(['slug-1', 'slug-2']);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-1']);
+
+    updates.writing!.complete();
+    await pumpEventQueue();
+    expect(recorded(), [
+      'goal:$testSessionRoomId:slug-1',
+      'goal:$testSessionRoomId:slug-2',
+    ]);
+  });
+
+  // .github#1098: a goal pays in part as it fills, and the rest on earning.
+  test('a part payment is not short a point to binary rounding', () async {
+    final client = await getTestClient(name: 'autosave-goal-rounding');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService();
+    final analytics = _FakeAnalyticsService(updates);
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 150},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': <String, dynamic>{},
+          'progress': {
+            'r1': {
+              'slug-1': {'done': 82, 'total': 100, 'hint': ''},
+            },
+          },
+        },
+        originServerTs: DateTime.utc(2026, 12, 29, 14),
+      ),
+    );
+    await pumpEventQueue();
+
+    // 150 * 0.82 is 122.99999999999999 in binary.
+    expect(updates.goalRecords.single.single.xp, 123);
+  });
+
+  test('a goal part-filled is paid that part, and earning it pays only the '
+      'rest', () async {
+    final client = await getTestClient(name: 'autosave-goal-parts');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService();
+    final analytics = _FakeAnalyticsService(updates);
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 100},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+
+    var minute = 0;
+    Future<void> state(Map<String, dynamic> content) async {
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: PangeaEventTypes.orchestratorAwardedGoals,
+          content: content,
+          originServerTs: DateTime.utc(2026, 12, 28, 14, minute++),
+        ),
+      );
+      await pumpEventQueue();
+      // What was written is now what the learner holds.
+      analytics.held
+        ..clear()
+        ..addAll(updates.goalRecords.expand((records) => records));
+    }
+
+    Map<String, dynamic> filled(int done) => {
+      'awards': <String, dynamic>{},
+      'progress': {
+        'r1': {
+          'slug-1': {'done': done, 'total': 100, 'hint': ''},
+        },
+      },
+    };
+    List<(String?, int)> recorded() => [
+      for (final record in updates.goalRecords.expand((records) => records))
+        (record.id, record.xp),
+    ];
+
+    await state(filled(40));
+    expect(recorded(), [('goal:$testSessionRoomId:slug-1:part:40', 40)]);
+
+    // The same fill seen again pays nothing more, and with every record it
+    // could owe already written the store is not read to find that out.
+    final reads = analytics.reads;
+    await state(filled(40));
+    expect(recorded(), hasLength(1));
+    expect(analytics.reads, reads);
+
+    await state(filled(64));
+    expect(recorded().last, ('goal:$testSessionRoomId:slug-1:part:64', 24));
+
+    await state({
+      'awards': {
+        'r1': ['slug-1'],
+      },
+    });
+    expect(recorded().last, ('goal:$testSessionRoomId:slug-1', 36));
+    expect(GoalRecord.xpOf(analytics.held), 100);
+
+    // After a restart nothing is remembered. The session is read once, found
+    // paid, and not read again on later checks.
+    service.dispose();
+    final restarted = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(restarted.dispose);
+    await restarted.start();
+    await pumpEventQueue();
+    final written = recorded().length;
+    final readsAfterStart = analytics.reads;
+    final earned = {
+      'awards': {
+        'r1': ['slug-1'],
+      },
+    };
+    await state(earned);
+    final readsOnceFound = analytics.reads;
+    expect(readsOnceFound, lessThanOrEqualTo(readsAfterStart + 1));
+    await state(earned);
+    await state(earned);
+    expect(recorded(), hasLength(written));
+    expect(analytics.reads, readsOnceFound);
+  });
 
   test('a goal awarded on a saved session recounts course progress', () async {
     expect(await progressChecksAfterAward(saved: true), 1);

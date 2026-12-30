@@ -78,12 +78,11 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -917,56 +916,36 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// Shows the current goal when the header shows none: once a role is taken,
+  /// or once the activity plan has loaded.
   void _activityRolesListener() {
+    // Part payments are read through the plan's goals, so a chat opened
+    // before the plan landed has none noted yet.
+    _onGoalProgress();
     if (activeGoalNotifier.value != null || room.currentGoal == null) return;
     activeGoalNotifier.value = room.currentGoal;
   }
 
-  /// What the goals paid bursts on the learner's own message that earned
-  /// them, rather than under the diamond (#9929). With no such message in
-  /// view (a goal awarded at the summary or during a call, or judged on
-  /// someone else's message) there is no burst: the diamond and the session
-  /// XP still show it.
+  /// What each of the learner's unearned goals had paid in part when last
+  /// seen, by goal id. Kept because an earned goal's progress has already
+  /// left the room's state by the time it is celebrated.
+  final Map<String, int> _goalXpPaidInPart = {};
+
+  void _onGoalProgress() => _goalXpPaidInPart.addAll(room.ownGoalXpPaidInPart);
+
+  /// Bursts what earning the goals paid, outward from the header's
+  /// diamonds (#10084). That is less than a goal's whole XP when some was
+  /// paid as it filled.
   void _burstGoalXp(Set<ActivityRoleGoal> goals) {
-    final awardKey = room.ownAwardKey;
-    final events = timeline?.events;
-    if (awardKey == null || events == null) return;
     if (!GoalHeaderSessionXp.shows(room)) return;
-
-    final latestOutputEvent = events.firstWhereOrNull(
-      (e) => e.type == PangeaEventTypes.orchestratorOutput,
-    );
-    OrchestratorOutput? latestOutput;
-    if (latestOutputEvent != null) {
-      try {
-        latestOutput = OrchestratorOutput.fromJson(latestOutputEvent.content);
-      } catch (e, s) {
-        ErrorHandler.logError(e: e, s: s, data: latestOutputEvent.content);
-      }
+    for (final goal in goals) {
+      PointsGainedAnimation.show(
+        ActivitySessionConstants.goalMenuStarTargetId(goal.id),
+        room.goalXpOnEarning(_goalXpPaidInPart[goal.id] ?? 0),
+        tag: 'goal_points',
+        outward: true,
+      );
     }
-
-    final eventId = goalEarningEventId(
-      goals: goals,
-      awardKey: awardKey,
-      awarded: room.orchestratorAwardedGoals,
-      latestOutput: latestOutput,
-    );
-    final earningMessage = eventId == null
-        ? null
-        : events.firstWhereOrNull((e) => e.eventId == eventId);
-    if (earningMessage == null ||
-        earningMessage.senderId != room.client.userID ||
-        earningMessage.type != EventTypes.Message) {
-      return;
-    }
-    // Its own overlay, since the message's analytics burst is usually still
-    // up on the same anchor. The burst caps its particles below one goal's
-    // XP, so several goals at once look the same as one.
-    PointsGainedAnimation.show(
-      earningMessage.eventId,
-      room.goalXp,
-      tag: 'goal_points',
-    );
   }
 
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
@@ -980,37 +959,17 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
+    // An earned goal is celebrated where it is shown (#10084): its diamond
+    // fills, then pulses as its XP bursts, and only then does the next goal
+    // take over.
+    // With reduced motion nothing rises or pulses, so there is nothing to
+    // wait for.
+    final still = MediaQuery.disableAnimationsOf(context);
+    if (!still) await Future.delayed(FillingGoalDiamond.rise);
+    if (!mounted) return;
     _burstGoalXp(goals);
-
-    final completer = Completer();
-    final waitStarted = DateTime.now();
-    GoalStarAnimation.show(
-      context,
-      overlayKey: "goal-completion-star-${widget.room.id}",
-      startTarget: ChoreoConstants.inputTransformTargetKey,
-      endTarget: ActivitySessionConstants.goalMenuStarTargetId(visibleGoal.id),
-      onClose: () => completer.complete(),
-    );
-
-    await completer.future.timeout(
-      GoalStarAnimation.closeTimeout,
-      onTimeout: () {
-        // silent-ok: with frames off (a hidden tab or a backgrounded app) the
-        // star can't fly until the learner comes back, so the wait is expected.
-        if (!WidgetsBinding.instance.framesEnabled) return;
-        // silent-ok: the timer fired late, on wake, after the device slept
-        // with the star waiting; frames are back on by then.
-        if (GoalStarAnimation.timedOutLate(waitStarted, DateTime.now())) {
-          return;
-        }
-        ErrorHandler.logError(
-          e: "Goal completion star animation timeout",
-          data: {},
-          level: SentryLevel.warning,
-        );
-      },
-    );
-
+    if (!still) await Future.delayed(FillingGoalDiamond.pulse);
+    if (!mounted) return;
     activeGoalNotifier.value = room.currentGoal;
   }
 
@@ -1174,6 +1133,12 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.addListener(
       () => activityController.goalTextExpanded.value = false,
     );
+    // The next goal's hint waits for the header to move on to that goal.
+    activeGoalNotifier.addListener(_onGoalHint);
+    // With no plan held yet there is no current goal to show: it is read
+    // again once the plan lands, or a waiting hint would have no goal to
+    // open for.
+    ActivityPlanRepo.instance.addListener(_activityRolesListener);
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -1199,6 +1164,16 @@ class ChatController extends State<ChatPageWithRoom>
         .goalCompletionStream
         .stream
         .listen(_goalCompletionListener);
+
+    choreographer.orchestratorController.awardedGoalsVersion.addListener(
+      _onGoalProgress,
+    );
+    _onGoalProgress();
+
+    final hint = choreographer.orchestratorController.hint;
+    hint.addListener(_onGoalHint);
+    // A hint already waiting when the chat opens shows too.
+    _onGoalHint();
 
     _activityRolesSubscription?.cancel();
     // Role state only: the listener reads [Room.currentGoal], which resolves
@@ -1546,6 +1521,11 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.removeListener(
       _activityConfettiListener,
     );
+    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
+    ActivityPlanRepo.instance.removeListener(_activityRolesListener);
+    choreographer.orchestratorController.awardedGoalsVersion.removeListener(
+      _onGoalProgress,
+    );
     choreographer.dispose();
     activityController.dispose();
     readAloudController.dispose();
@@ -1562,6 +1542,7 @@ class ChatController extends State<ChatPageWithRoom>
     scrollableNotifier.dispose();
     TokensUtil.instance.clearNewTokenCache();
     _goalCompletionSubscription?.cancel();
+    goalHintOpen.dispose();
     _activityRolesSubscription?.cancel();
     _unregisterTutorialLaunchers();
     // Nothing can show the remaining steps once this chat is gone. Progress is
@@ -3461,6 +3442,20 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Whether the hint strip in the message bar is showing (#10084).
+  final ValueNotifier<bool> goalHintOpen = ValueNotifier(false);
+
+  /// A hint that has just arrived opens by itself; put away, it stays away
+  /// until the orchestrator writes another.
+  /// Whether a hint is waiting for the goal the header shows.
+  bool get _goalHintShows => OrchestratorController.hintShows(
+    hint: choreographer.orchestratorController.hint.value,
+    shownGoalId: activeGoalNotifier.value?.id,
+    currentGoalId: room.currentGoal?.id,
+  );
+
+  void _onGoalHint() => goalHintOpen.value = _goalHintShows;
+
   Future<void> onManualWritingAssistance() =>
       _onRequestWritingAssistance(manual: true);
 
@@ -3472,6 +3467,16 @@ class ChatController extends State<ChatPageWithRoom>
     bool autosend = false,
     String? feedback,
   }) async {
+    // Nothing to check in an empty composer: the lightbulb only opens and
+    // closes the hint, so no language warning comes first.
+    if (choreographer.assistanceState == AssistanceStateEnum.hinting) {
+      // Opening follows the same rule as a hint that opens by itself, so
+      // the lightbulb cannot open the next goal's hint while the earned
+      // one is still being celebrated.
+      if (manual) goalHintOpen.value = !goalHintOpen.value && _goalHintShows;
+      return;
+    }
+
     if (shouldShowLanguageMismatchPopupByActivity) {
       return showLanguageMismatchPopup(manual: manual, autosend: autosend);
     }

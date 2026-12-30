@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -25,6 +27,13 @@ void main() {
   late Client client;
 
   setUpAll(() {
+    // The orchestrator listens to the stored activity plans, which open
+    // device storage.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => Directory.systemTemp.path,
+        );
     // Disposing a choreographer stops text-to-speech, and an unanswered
     // engine call never returns.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

@@ -5,13 +5,13 @@ description: "Writing assistance in the composer: its button, the span card and 
 
 # Writing Assistance
 
-Writing assistance helps learners write and send messages in their target language. When a message is ready to send, the app can check it and underline words or phrases worth changing; each opens a small card with a hint and a few choices to try. It suggests improvements to grammar, word choice and spelling, and translates text written in another language.
+Writing assistance helps learners write and send messages in their target language. When a message is ready to send, the app can check it and underline words or phrases worth changing; each opens a small card with a hint and a few choices. It suggests improvements to grammar, word choice and spelling, and translates text written in another language.
 
 ## When it runs
 
-Writing assistance is triggered by a button beside Send (`StartIGCButton`) in the chat input field. Assistance can also run automatically on send or after a long pause in typing if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores) (`autoIGC`) is enabled.
+A button beside Send (`StartIGCButton`) triggers writing assistance. It also runs on send or after a long typing pause if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores) (`autoIGC`) is enabled.
 
-Editing the text clears the result. Small surface fixes (punctuation, accents and capitals) are applied as soon as results arrive.
+Editing the text clears the result. Small surface fixes (punctuation, accents and capitals) are applied when results arrive.
 
 ## What it looks like
 
@@ -19,23 +19,25 @@ Editing the text clears the result. Small surface fixes (punctuation, accents an
 
 A match is a span of text that writing assistance suggests changing. Matches can be `open` (not yet viewed), `viewed`, `accepted` (a right choice picked), `automatic` (a surface fix applied on arrival) or `undo` (reverted).
 
-Only one match can be selected at a time. In the input field, the selected match is highlighted and the others are underlined. Clicking an automatic correction shows an undo option. Clicking any other match, corrected or not, selects it and shows the [span card](#the-span-card).
+One match is selected at a time: it is highlighted in the input field and the others underlined. Clicking an automatic correction shows an undo. Clicking any other match, corrected or not, selects it and shows the [span card](#the-span-card).
 
-When results arrive, the first non-automatic match is automatically selected, unless the check ran after a typing pause. When a match is corrected, the next uncorrected one is automatically selected, if there is one.
+When results arrive, the first non-automatic match is selected, unless the check ran after a typing pause. When a match is corrected, the next uncorrected one is selected.
 
 ### The writing assistance button
 
-A ring inside the writing assistance button spins while results load. Once they arrive, the ring shows one segment per match: red for a correction, or the theme color if every choice is fine. Segments turn green once their matches are corrected. A clean check shows a solid green ring. If an error occurs, the ring disappears and the button shows a red error icon.
+A ring inside the button spins while results load. Then the ring shows one segment per match: red for a correction, or the theme color if every choice is fine. Segments turn green once their matches are corrected. A clean check shows a solid green ring. On an error, the ring disappears and the button shows a red error icon.
+
+With an empty message box and a [goal hint](activity-session.instructions.md#the-goal-header) waiting, the button is a lightbulb that opens or closes it. Suggested lines for a learner are no longer sent, so the lightbulb belongs to the hint, and the hint would win if they returned.
 
 ### The span card
 
 The span card appears above the input field and shows the selected match: its category as the title (for example "Verb Conjugation"), a hint, and the choices.
 
-When a correct choice is selected, the corresponding text is replaced in the input field. An incorrect choice stays out of the message; selecting one turns it red, and a line under the choices says it is wrong.
+Selecting a correct choice replaces the text in the input field. An incorrect choice stays out of the message; selecting one turns it red, and a line under the choices says it is wrong.
 
-A learner who expects a corrector or a translator does not know that some choices are wrong on purpose. So under the choices, a short tip tells the learner to pick a choice: some choices are right and some are wrong, and where the answer is subjective more than one can be right. The tip shows on every card with choices until the learner closes it, and then stays closed. Other tips wait for a card opened after it is closed.
+A learner who expects a corrector or a translator does not know that some choices are wrong on purpose. So under the choices, a short tip tells the learner to pick a choice: some choices are right and some are wrong, and where the answer is subjective more than one can be right. The tip shows on every card with choices until the learner closes it, then stays closed. Other tips wait for a card opened after it is closed.
 
-When an accepted match is selected, the span card shows `original → replacement` with an undo, which restores the original text and the choices.
+For an accepted match, the span card shows `original → replacement` with an undo, which restores the original text and the choices.
 
 The span card's header holds the title, the Listen First toggle and a `⋮` menu: **Autocheck on send**, **Report content issue** and **Learning settings**. An accepted match has no choices to hear and no toggle. Reporting a content issue sends the learner's comment on a suggestion, and the check runs again ([choreographer wa.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/wa.instructions.md)).
 
@@ -43,7 +45,7 @@ The span card's header holds the title, the Listen First toggle and a `⋮` menu
 
 Learners who know a language by ear but not its script cannot tell choices apart on sight, and tapping one to hear it would pick it. With [**Listen First**](profile.instructions.md#what-the-profile-stores) on, one tap plays a choice and a quick second tap on the same choice selects it.
 
-The setting can be updated using the header toggle or a row in Audio settings. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the row in Audio settings is disabled with the reason shown.
+The header toggle or a row in Audio settings changes it. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the Audio settings row is disabled with the reason shown.
 
 ## How it's stored
 

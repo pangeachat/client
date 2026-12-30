@@ -27,6 +27,22 @@ class GoalRecord extends OneConstructUse {
   /// The Can-Do its session saved.
   final String? canDoId;
 
+  /// Set on a part payment (.github#1098): how full the goal's diamond was
+  /// when this was paid, out of [partsInWhole]. Null on the record written
+  /// when the goal is earned, which pays whatever its parts had not. A goal's
+  /// records in one session add up to what the goal pays.
+  final int? part;
+
+  /// What [part] is out of: a part is a percentage.
+  static const int partsInWhole = 100;
+
+  /// The share of [fill] a part record stores.
+  static int partOf(double fill) => (fill * partsInWhole).round();
+
+  /// How full the goal's diamond was when this was paid: all of it on the
+  /// record written when the goal was earned.
+  double get fill => part == null ? 1.0 : part! / partsInWhole;
+
   GoalRecord({
     required String roomId,
     required this.goalId,
@@ -36,18 +52,40 @@ class GoalRecord extends OneConstructUse {
     this.versionId,
     this.playLevel,
     this.canDoId,
+    this.part,
   }) : super(
          useType: ConstructUseTypeEnum.nan,
          lemma: '',
          constructType: ConstructTypeEnum.vocab,
          category: recordType,
          form: null,
-         id: '$recordType:$roomId:$goalId',
+         id: '$recordType:$roomId:${_key(goalId, part)}',
          metadata: ConstructUseMetaData(
            roomId: roomId,
            timeStamp: seenAt.toUtc(),
          ),
        );
+
+  /// What names the record within its session. A part's goes in the stored
+  /// `lemma` too, since an app from before part payments builds a record's id
+  /// from that alone and would otherwise count a goal's first part and nothing
+  /// more.
+  static String _key(String goalId, int? part) =>
+      part == null ? goalId : '$goalId$_partMark$part';
+  static const String _partMark = ':part:';
+
+  /// What [records] have paid toward each goal of [roomId], by goal id.
+  static Map<String, int> paidByGoal(
+    Iterable<GoalRecord> records,
+    String roomId,
+  ) {
+    final paid = <String, int>{};
+    for (final record in eachOnce(records)) {
+      if (record.metadata.roomId != roomId) continue;
+      paid[record.goalId] = (paid[record.goalId] ?? 0) + record.xp;
+    }
+    return paid;
+  }
 
   static bool isRecord(Map<dynamic, dynamic> json) =>
       json['useType'] == recordType;
@@ -59,9 +97,14 @@ class GoalRecord extends OneConstructUse {
     if (xp is! int || xp < 1 || xp > goalXpAt(PlayLevel.hard)) {
       throw FormatException('Goal record with no goal XP', xp);
     }
+    final part = json['part'];
+    final String lemma = json['lemma'];
     return GoalRecord(
       roomId: json['chatId'],
-      goalId: json['lemma'],
+      goalId: part is int && lemma.endsWith('$_partMark$part')
+          ? lemma.substring(0, lemma.length - '$_partMark$part'.length)
+          : lemma,
+      part: part is int ? part : null,
       seenAt: DateTime.parse(json['timeStamp']),
       xp: xp,
       activityId: json['activityId'],
@@ -78,7 +121,7 @@ class GoalRecord extends OneConstructUse {
     'useType': recordType,
     'constructType': 'g',
     'id': id,
-    'lemma': goalId,
+    'lemma': _key(goalId, part),
     'categories': recordType,
     'chatId': metadata.roomId,
     'timeStamp': metadata.timeStamp.toIso8601String(),
@@ -87,6 +130,7 @@ class GoalRecord extends OneConstructUse {
     'versionId': ?versionId,
     'playLevel': ?playLevel?.value,
     'canDoId': ?canDoId,
+    'part': ?part,
   };
 
   /// [records] with each id once: written twice, as by two devices, the first

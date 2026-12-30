@@ -5227,6 +5227,7 @@
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
     "writingAssistanceSuggestion": "Suggestion",
+    "goalHint": "Hint",
     "viewError": "View error",
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
@@ -6759,10 +6760,6 @@
         "description": "Title of the dialog telling a student they graduated from a Protected course."
     },
     "sessionFinished": "Too late! This activity has finished.",
-    "sessionClosedToNewPlayers": "Too late! This session can't take new players.",
-    "@sessionClosedToNewPlayers": {
-        "description": "Shown on an activity's page in place of Join when the learner opened a session (from a ping, a notification or a link) that nobody new can join, even though it may still show empty seats."
-    },
     "graduatedFromCourse": "You graduated from {course}",
     "@graduatedFromCourse": {
         "description": "Title of the notice telling a student they graduated from a Protected course. {course} is the course's name.",
@@ -7241,9 +7238,21 @@
     "@sessionXpBoardLoadFailed": {
         "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
     },
+    "goalProgress": "Goal progress",
+    "@goalProgress": {
+        "description": "A row in the Level page's list of what earned the learner XP: a message of theirs got them part of the way to one of their goals in an activity, and paid part of the goal's XP. The XP it earned stands at the end of the row."
+    },
     "goalMet": "Goal met",
     "@goalMet": {
         "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
+    },
+    "goalStatusInProgress": "Goal in progress",
+    "@goalStatusInProgress": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has got part of the way to this goal."
+    },
+    "goalStatusNotStarted": "Goal not started",
+    "@goalStatusNotStarted": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has made no progress on this goal yet."
     },
     "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
     "@courseCanDoListUnavailable": {
@@ -7517,6 +7526,10 @@
                 "type": "String"
             }
         }
+    },
+    "sessionClosedToNewPlayers": "Too late! This session can't take new players.",
+    "@sessionClosedToNewPlayers": {
+        "description": "Shown on an activity's page in place of Join when the learner opened a session (from a ping, a notification or a link) that nobody new can join, even though it may still show empty seats."
     },
     "courseNumberLabel": "Waiting for you: {count}",
     "@courseNumberLabel": {
