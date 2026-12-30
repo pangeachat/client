@@ -121,7 +121,7 @@ class ActivityCourseResolver {
     // No joined courses at all — a definitively complete (empty) answer.
     if (spaces.isEmpty) return (matches: const <Room>[], complete: true);
     // Known offline, so no server can answer, and the activity panel would
-    // hold its spinner for the reads' whole wait (#9883).
+    // hold its buttons for the reads' whole wait (#9883).
     if (ConnectionStatusController.instance.deviceOffline) {
       return (matches: const <Room>[], complete: false);
     }

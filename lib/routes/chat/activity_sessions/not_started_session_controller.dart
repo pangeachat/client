@@ -20,6 +20,7 @@ import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
+import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/room_summaries/activity_sessions_status_model.dart';
 import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
@@ -70,6 +71,9 @@ class NotStartedSession extends StatefulWidget {
   /// courses" (#9559).
   final Map<String, RoomSummaryResponse> otherCompletedSessions;
 
+  /// Some of [otherCompletedSessions] are still being read.
+  final bool otherCompletedLoading;
+
   /// The open-session summaries are still being fetched (a cache miss), so the
   /// CTA should show a loading indicator rather than the join/start choice.
   final bool summariesLoading;
@@ -83,6 +87,7 @@ class NotStartedSession extends StatefulWidget {
     required this.activity,
     required this.summaries,
     this.otherCompletedSessions = const {},
+    this.otherCompletedLoading = false,
     required this.summariesLoading,
     required this.scrollController,
     required this.controller,
@@ -162,7 +167,9 @@ class NotStartedSessionController extends State<NotStartedSession>
 
   /// The learner's room for this activity: their discussion seat, ended or
   /// not, in the course (in any course, with none), else a live roleplay.
+  /// None while the course is being looked up, since it decides which room.
   String? get joinedActivityRoomId {
+    if (awaitingCourse) return null;
     final course = widget.course;
     final client = Matrix.of(context).client;
     final standing = course == null
@@ -172,6 +179,11 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   Room? get course => widget.course;
+
+  /// The course is still being looked up. A new session belongs to it, and it
+  /// says who there is to play with, so the ways to start wait. A session on
+  /// the list already has its own course and can be opened meanwhile.
+  bool get awaitingCourse => widget.controller.widget.parentPending;
 
   /// Whether Continue, back into the learner's own room, takes the play
   /// choice's place. Not while a start is under way: the room it has just
@@ -269,15 +281,28 @@ class NotStartedSessionController extends State<NotStartedSession>
   Map<String, RoomSummaryResponse> get otherCompletedSessions =>
       widget.otherCompletedSessions;
 
+  bool get otherCompletedLoading => widget.otherCompletedLoading;
+
   /// Whether [visibleCompletedSessions] or [otherCompletedSessions] has anything — tested cheaply (no build
   /// or sort of the collection) since it gates several CTAs on every rebuild.
+  /// Sessions still being read count, so Completed doesn't arrive after the
+  /// other buttons and move them. It goes again if that read finds none.
   bool get hasCompletedSessions {
-    if (otherCompletedSessions.isNotEmpty) return true;
+    if (otherCompletedLoading || otherCompletedSessions.isNotEmpty) return true;
     if (isCourseAdmin) return _completedSessions.isNotEmpty;
     final userId = _ownUserId;
     return userId != null &&
         _completedSessions.values.any((s) => s.isCompleteByUserId(userId));
   }
+
+  /// Whether Completed is likely to be among the buttons once the sessions are
+  /// read: the learner has saved one of this activity.
+  bool get expectsCompletedSessions =>
+      hasCompletedSessions ||
+      (Matrix.of(
+            context,
+          ).client.savedSessionsByActivity[widget.activityId]?.isNotEmpty ??
+          false);
 
   /// The course whose members [neededCourseParticipants] counts: none until
   /// the activity is known, and none for a discussion, which has no
