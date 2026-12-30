@@ -276,6 +276,8 @@ class PracticeStartPage extends StatelessWidget {
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  // The least there is between them once the page scrolls.
+                  spacing: 16.0,
                   children: [
                     Column(
                       mainAxisSize: MainAxisSize.min,

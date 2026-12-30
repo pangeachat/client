@@ -69,6 +69,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
 
   late bool _clicked = widget.isSelected;
 
+  /// Reached by keyboard, so outlined.
+  bool _focused = false;
+
   /// Seeded, not derived: an in-progress tap sets [widget.isSelected] before
   /// the flip animation runs, so deriving it would skip the animation.
   late bool _revealed = widget.isSelected;
@@ -111,6 +114,16 @@ class _GameChoiceCardState extends State<GameChoiceCard>
     }
   }
 
+  late final Map<Type, Action<Intent>> _actions = {
+    ActivateIntent: CallbackAction<ActivateIntent>(
+      onInvoke: (_) => _handleTap(),
+    ),
+    // What Enter sends on web.
+    ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+      onInvoke: (_) => _handleTap(),
+    ),
+  };
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -135,39 +148,53 @@ class _GameChoiceCardState extends State<GameChoiceCard>
         builder: (context, hovered) => SizedBox(
           width: widget.shrinkWrap ? null : double.infinity,
           height: widget.shrinkWrap ? null : widget.height,
-          child: GestureDetector(
-            onTap: _handleTap,
-            child: widget.shouldFlip
-                ? AnimatedBuilder(
-                    animation: _scaleAnim,
-                    builder: (context, _) {
-                      final scale = _scaleAnim.value;
-                      final showContent = scale > 0.05;
+          child: Semantics(
+            button: true,
+            selected: _clicked || _revealed,
+            child: FocusableActionDetector(
+              enabled: widget.isEnabled,
+              actions: _actions,
+              onShowFocusHighlight: (focused) =>
+                  setState(() => _focused = focused),
+              child: GestureDetector(
+                onTap: _handleTap,
+                child: widget.shouldFlip
+                    ? AnimatedBuilder(
+                        animation: _scaleAnim,
+                        builder: (context, _) {
+                          final scale = _scaleAnim.value;
+                          final showContent = scale > 0.05;
 
-                      return Transform.scale(
-                        scaleY: scale,
-                        child: _CardContainer(
-                          height: widget.height,
-                          fill: _revealed
-                              ? answerFill
-                              : (hovered ? hoverFill : neutralFill),
-                          shrinkWrap: widget.shrinkWrap,
-                          child: Opacity(
-                            opacity: showContent ? 1 : 0,
-                            child: _revealed ? widget.altChild! : widget.child,
-                          ),
-                        ),
-                      );
-                    },
-                  )
-                : _CardContainer(
-                    height: widget.height,
-                    fill: _clicked
-                        ? answerFill
-                        : (hovered ? hoverFill : neutralFill),
-                    shrinkWrap: widget.shrinkWrap,
-                    child: widget.child,
-                  ),
+                          return Transform.scale(
+                            scaleY: scale,
+                            child: _CardContainer(
+                              height: widget.height,
+                              fill: _revealed
+                                  ? answerFill
+                                  : (hovered ? hoverFill : neutralFill),
+                              shrinkWrap: widget.shrinkWrap,
+                              focused: _focused,
+                              child: Opacity(
+                                opacity: showContent ? 1 : 0,
+                                child: _revealed
+                                    ? widget.altChild!
+                                    : widget.child,
+                              ),
+                            ),
+                          );
+                        },
+                      )
+                    : _CardContainer(
+                        height: widget.height,
+                        fill: _clicked
+                            ? answerFill
+                            : (hovered ? hoverFill : neutralFill),
+                        shrinkWrap: widget.shrinkWrap,
+                        focused: _focused,
+                        child: widget.child,
+                      ),
+              ),
+            ),
           ),
         ),
       ),
@@ -180,12 +207,14 @@ class _CardContainer extends StatelessWidget {
   final Color fill;
   final Widget child;
   final bool shrinkWrap;
+  final bool focused;
 
   const _CardContainer({
     required this.height,
     required this.fill,
     required this.child,
     this.shrinkWrap = false,
+    this.focused = false,
   });
 
   @override
@@ -199,6 +228,14 @@ class _CardContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(16),
+        // Outside the card, so focus never moves its content.
+        border: focused
+            ? Border.all(
+                color: Theme.of(context).colorScheme.primary,
+                width: 2.0,
+                strokeAlign: BorderSide.strokeAlignOutside,
+              )
+            : null,
       ),
       child: child,
     );

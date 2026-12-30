@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -76,6 +77,35 @@ void main() {
         isNotNull,
       );
     });
+
+    for (final key in [LogicalKeyboardKey.enter, LogicalKeyboardKey.space]) {
+      testWidgets('is reached by Tab and picked by ${key.keyLabel}', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await pumpCard(tester, isSelected: false);
+        final size = tester.getSize(find.text('choice'));
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final card = tester.widget<Container>(
+          find.descendant(
+            of: find.byType(GameChoiceCard),
+            matching: find.byType(Container),
+          ),
+        );
+        expect((card.decoration as BoxDecoration?)?.border, isNotNull);
+        expect(tester.getSize(find.text('choice')), size);
+
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+        expect(fillOf(tester), wrongFill(tester));
+        expect(
+          tester.getSemantics(find.text('choice')),
+          isSemantics(isButton: true, isSelected: true, hasTapAction: true),
+        );
+        semantics.dispose();
+      });
+    }
 
     testWidgets('tapping tints the card', (tester) async {
       await pumpCard(tester, isSelected: false);

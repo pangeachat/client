@@ -24,7 +24,7 @@ class PracticeStartIconLines extends StatefulWidget {
   static const double _spacing = 12.0;
   static const double _topPadding = 20.0;
   static const double _minScale = 0.3;
-  static const Duration _duration = Duration(milliseconds: 400);
+  static const Duration _duration = Duration(milliseconds: 300);
 
   /// How many slots go on each line: as few lines as fit [perLine] slots
   /// each, sharing [count] about equally, longer lines first.

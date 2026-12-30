@@ -7,6 +7,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/construct_practice_extension.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_target_lookup.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -42,40 +43,21 @@ class GrammarMatchTargetGenerator {
         .map((f) => f.feature.value)
         .toList();
 
-    final targets = <AnalyticsPracticeTarget>[];
-
-    for (final construct in sortedConstructs) {
-      if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
-        break;
-      }
-
+    Future<List<AnalyticsPracticeTarget>> targetsOf(
+      ConstructUses construct,
+    ) async {
       final feature = MorphFeaturesEnum.fromString(construct.category);
-
-      // Only include features that are in the valid list (have multiple tags)
-      if (feature == MorphFeaturesEnum.Unknown ||
-          (validFeatures.isNotEmpty && !validFeatures.contains(feature.name))) {
-        continue;
-      }
-
-      if (construct.shouldSkipForRecentPractice(exerciseType)) {
-        continue;
-      }
-
-      ExampleMessageInfo? exampleMessage;
       final constructForms = construct.cappedUses
           .where((u) => u.form != null)
           .map((u) => ConstructForm(form: u.form!, cId: construct.id))
           .toSet();
 
       for (final form in constructForms) {
-        if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
-          break;
-        }
+        // Claimed before the look-up, so two looked up at once never share a
+        // form.
+        if (!seenForms.add(form.form)) continue;
 
-        if (seenForms.contains(form.form)) continue;
-        seenForms.add(form.form);
-
-        exampleMessage = await ExampleMessageUtil.getExampleMessage(
+        final exampleMessage = await ExampleMessageUtil.getExampleMessage(
           construct,
           form: form.form,
           savedOnly: offline,
@@ -89,7 +71,7 @@ class GrammarMatchTargetGenerator {
           morph: {feature: form.cId.lemma},
         );
 
-        targets.add(
+        return [
           AnalyticsPracticeTarget(
             target: PracticeTarget(
               tokens: [token],
@@ -98,11 +80,21 @@ class GrammarMatchTargetGenerator {
             ),
             exampleMessage: exampleMessage,
           ),
-        );
-        break;
+        ];
       }
+      return const [];
     }
 
-    return targets;
+    return lookUpPracticeTargets(
+      sortedConstructs.where((construct) {
+        // Only include features that are in the valid list (have multiple tags)
+        final feature = MorphFeaturesEnum.fromString(construct.category);
+        return feature != MorphFeaturesEnum.Unknown &&
+            (validFeatures.isEmpty || validFeatures.contains(feature.name)) &&
+            !construct.shouldSkipForRecentPractice(exerciseType);
+      }).toList(),
+      limit: AnalyticsPracticeConstants.targetsPerType,
+      targetsOf: targetsOf,
+    );
   }
 }
