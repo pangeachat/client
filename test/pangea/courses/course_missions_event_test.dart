@@ -6,6 +6,7 @@ import 'package:async/async.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
@@ -70,7 +71,7 @@ void main() {
     });
 
     final invalid = <String, Map<String, dynamic> Function()>{
-      'version 2': () => valid()..['version'] = 2,
+      'version 3': () => valid()..['version'] = 3,
       'revision 0': () => valid()..['revision'] = 0,
       'revision as a string': () => valid()..['revision'] = '3',
       'missions missing': () => valid()..remove('missions'),
@@ -124,6 +125,102 @@ void main() {
         isNotNull,
       );
     });
+  });
+
+  group('CourseMissionsEvent.tryParse, version 2 (the trip)', () {
+    Map<String, dynamic> trip() => {
+      'version': 2,
+      'revision': 4,
+      'time_zone': 'America/Mexico_City',
+      'start_date': '2026-11-02',
+      'missions': [
+        {
+          'lo_id': 'lo-a',
+          'activity_ids': ['a1', 'a2'],
+          'city': {
+            'name': 'Mexico City',
+            'lat_e6': 19444400,
+            'lng_e6': -99132900,
+          },
+          'due_at': '2026-11-09T05:59:00Z',
+        },
+        {
+          'lo_id': 'lo-b',
+          'activity_ids': ['b1'],
+        },
+      ],
+    };
+
+    test('reads the start date and each Mission\'s city', () {
+      final copy = CourseMissionsEvent.tryParse(trip())!;
+      expect(copy.isTrip, isTrue);
+      expect(copy.isDated, isTrue);
+      expect(copy.startDate, DateTime(2026, 11, 2));
+      expect(copy.missions.first.city?.name, 'Mexico City');
+      expect(copy.missions.first.city?.point, const LatLng(19.4444, -99.1329));
+      // A Mission whose pins fall under no listed city has none.
+      expect(copy.missions.last.city, isNull);
+    });
+
+    test('round-trips through toJson', () {
+      final copy = CourseMissionsEvent.tryParse(trip())!;
+      final json = copy.toJson();
+      expect(json['version'], 2);
+      expect(json['start_date'], '2026-11-02');
+      expect(CourseMissionsEvent.tryParse(json)!.toJson(), json);
+    });
+
+    test('an undated trip has no start date and runs by progress', () {
+      final copy = CourseMissionsEvent.tryParse(trip()..remove('start_date'))!;
+      expect(copy.isDated, isFalse);
+      expect(copy.toJson().containsKey('start_date'), isFalse);
+    });
+
+    test('a version 1 record keeps its start date and is still no trip', () {
+      final v1 = trip()..['version'] = 1;
+      final copy = CourseMissionsEvent.tryParse(v1)!;
+      expect(copy.isTrip, isFalse);
+      expect(copy.isDated, isFalse);
+      expect(copy.startDate, DateTime(2026, 11, 2));
+      expect(copy.missions.first.city, isNull);
+    });
+
+    test('an unreadable start date does not refuse a version 1 record', () {
+      for (final start in ['2026-13-40', 20261102]) {
+        final v1 = trip()
+          ..['version'] = 1
+          ..['start_date'] = start;
+        expect(CourseMissionsEvent.tryParse(v1)!.startDate, isNull);
+      }
+    });
+
+    final invalid = <String, Map<String, dynamic> Function()>{
+      'a start date that is not a date': () =>
+          trip()..['start_date'] = '2026-11-02T00:00',
+      'a start date that is not a string': () =>
+          trip()..['start_date'] = 20261102,
+      'a start date with no such day': () =>
+          trip()..['start_date'] = '2026-13-40',
+      'a city with no name': () =>
+          trip()..['missions'][0]['city'] = {'lat_e6': 1, 'lng_e6': 1},
+      'a city off the globe': () => trip()
+        ..['missions'][0]['city'] = {
+          'name': 'X',
+          'lat_e6': 91000000,
+          'lng_e6': 0,
+        },
+      'a city with a string position': () => trip()
+        ..['missions'][0]['city'] = {'name': 'X', 'lat_e6': '1', 'lng_e6': 1},
+      'a city with a decimal position (Matrix has no floats)': () => trip()
+        ..['missions'][0]['city'] = {'name': 'X', 'lat_e6': 19.4, 'lng_e6': 1},
+      'a city that is not a map': () =>
+          trip()..['missions'][0]['city'] = 'Paris',
+    };
+    for (final entry in invalid.entries) {
+      test('refuses ${entry.key}', () {
+        expect(CourseMissionsEvent.tryParse(entry.value()), isNull);
+      });
+    }
   });
 
   group('room.courseMissions', () {
@@ -183,13 +280,24 @@ void main() {
       }
     });
 
+    test('a trip copy that cannot be read is damaged, not a newer format', () {
+      putState(room, PangeaEventTypes.courseMissions, {
+        ...copyContent({
+          'lo-a': ['a1'],
+        }),
+        'version': CourseMissionsEvent.tripVersion,
+        'start_date': 'soon',
+      });
+      expect(room.courseListRules.problem, CourseListProblem.damaged);
+    });
+
     test('a copy in a newer format is its own problem, never a damaged list '
         '(client#10346)', () {
       putState(room, PangeaEventTypes.courseMissions, {
         ...copyContent({
           'lo-a': ['a1'],
         }),
-        'version': CourseMissionsEvent.schemaVersion + 1,
+        'version': CourseMissionsEvent.tripVersion + 1,
       });
       expect(room.courseListRules.problem, CourseListProblem.newerFormat);
       expect(room.courseMissions, isNull);
@@ -409,6 +517,7 @@ void main() {
       await space(ownLevel: 100).addCourseToSpace('q1', targetLanguage: 'es');
       final writes = copyWrites();
       expect(writes, hasLength(1));
+      // Version 1: the homeserver slices it into cities as it lands.
       expect(jsonDecode(writes.single as String), {
         'version': 1,
         'revision': 1,
@@ -898,7 +1007,7 @@ void main() {
           'arrived since', () async {
         final room = await owedWithNoList();
         putState(room, PangeaEventTypes.courseMissions, const {
-          'version': 2,
+          'version': 3,
           'revision': 7,
         }, sender: self);
         await expectLater(
@@ -963,7 +1072,7 @@ void main() {
             ),
             (
               'a list in a newer format',
-              const {'version': 2, 'revision': 7},
+              const {'version': 3, 'revision': 7},
               CanDoListNotSavedReason.listNewerFormat,
             ),
           ]) {
@@ -993,7 +1102,7 @@ void main() {
       answer = (_) => shown();
       final room = space(ownLevel: 100, planId: 'old-quest');
       putState(room, PangeaEventTypes.courseMissions, const {
-        'version': 2,
+        'version': 3,
         'revision': 7,
       }, sender: self);
       await expectLater(
@@ -1744,7 +1853,7 @@ void main() {
             (CourseListProblem.damaged, const {'version': 1, 'revision': 0}),
             (
               CourseListProblem.newerFormat,
-              const {'version': 2, 'revision': 7},
+              const {'version': 3, 'revision': 7},
             ),
           ]) {
         test('a ${problem.name} list that arrives during the wait is shown '

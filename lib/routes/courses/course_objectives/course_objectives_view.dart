@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/token_params/room_subpage_token.d
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/course_reload_requests.dart';
+import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -36,6 +37,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
@@ -51,6 +53,7 @@ import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -575,9 +578,106 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
     context.go(WorkspaceNav.selectMission(Uri.parse(location), missionId));
   }
 
+  /// Whether [missionId]'s city is not open to the learner (org quests doc,
+  /// "Progression"), given [open] from [_openMissionIds], resolved once per
+  /// build or tap rather than per Mission. Null [open]: nothing is closed (a
+  /// preview, or a course that is not a trip).
+  static bool _isClosed(String missionId, Set<String>? open) =>
+      open != null && !open.contains(missionId);
+
+  /// The Missions open to the learner now; null when nothing is closed.
+  Set<String>? _openMissionIds() => widget.readOnly
+      ? null
+      : CourseObjectiveStars.openMissionIds(
+          widget.objectivesProvider,
+          widget.room,
+          DateTime.now(),
+        );
+
+  /// When the Mission's city opens: its date on a dated course, else after
+  /// the Mission before it.
+  String _opensLine(L10n l10n, QuestObjectiveGroup group) {
+    final trip = widget.objectivesProvider.trip;
+    final groups = widget.objectivesProvider.filteredObjectiveGroups;
+    final index = groups.indexWhere(
+      (g) => g.objective.id == group.objective.id,
+    );
+    if (trip?.isDated == true) {
+      // The city before this one closes on its date: this one opens then.
+      final before = index > 0 ? groups[index - 1].pacing?.dueAt : null;
+      if (before != null) {
+        return l10n.missionOpensOn(
+          missionDueLabel(context, before, groups[index - 1].pacing?.timeZone),
+        );
+      }
+      final start = trip?.startDate;
+      if (start != null) {
+        return l10n.missionOpensOn(
+          missionDueLabel(context, start, trip?.timeZone),
+        );
+      }
+    }
+    return l10n.missionOpensAfter(CanDoTerm.singular, index > 0 ? index : 1);
+  }
+
+  /// A tap on a closed Mission's activity: the explanation, and, when
+  /// entering a closed city at a cost is on, the way in.
+  Future<void> _explainClosed(QuestObjectiveGroup group) async {
+    final l10n = L10n.of(context);
+    if (!Environment.travelCostEnabled) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${l10n.missionNotYetOpen} · ${_opensLine(l10n, group)}',
+          ),
+        ),
+      );
+      return;
+    }
+    await _enterEarly(group);
+  }
+
+  /// Entering a closed city at a cost (org quests doc, "Progression";
+  /// behind [Environment.travelCostEnabled] until the resource is decided):
+  /// says what it costs, and on Continue opens the Mission's first activity.
+  /// Nothing is charged yet: the resource is an open question on
+  /// pangeachat/.github#780, so the dialog says so.
+  Future<void> _enterEarly(QuestObjectiveGroup group) async {
+    final l10n = L10n.of(context);
+    final city = group.pacing?.city?.name;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          city == null ? l10n.enterCityEarly : l10n.enterCityEarlyTitle(city),
+        ),
+        content: Text(l10n.enterCityEarlyBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.continueText),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    final first = group.activities.firstOrNull;
+    if (first != null) {
+      _openActivity(first, group.objective.id, force: true);
+    }
+  }
+
   /// Open [ref], listed under [missionId] on the Mission card or the full
   /// course plan.
-  void _openActivity(QuestActivity ref, String missionId) {
+  void _openActivity(
+    QuestActivity ref,
+    String missionId, {
+    bool force = false,
+  }) {
     if (widget.readOnly) return;
     if (ref.plan.activityMode.opensSharedRoom) {
       final own = Matrix.of(context).client
@@ -585,6 +685,20 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
           .room;
       if (own != null) {
         _openSession(own.id, missionId);
+        return;
+      }
+    }
+    if (!force) {
+      // A closed city explains instead of opening (org quests doc,
+      // "Progression"); an activity in two Missions opens if either is open.
+      final groups = widget.objectivesProvider.filteredObjectiveGroups;
+      final owners = groups
+          .where((g) => g.activities.any((a) => a.activityId == ref.activityId))
+          .toList();
+      final open = _openMissionIds();
+      if (owners.isNotEmpty &&
+          owners.every((g) => _isClosed(g.objective.id, open))) {
+        _explainClosed(owners.first);
         return;
       }
     }
@@ -669,6 +783,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
               // rides above this list on the course page.)
               final groups = widget.objectivesProvider.filteredObjectiveGroups;
               final anchorId = widget.objectivesProvider.anchorMissionId;
+              final open = _openMissionIds();
               if (groups.isEmpty) return const EmptyCoursePlanView();
 
               // Also on the XP cache, whose loading flag the Mission header
@@ -752,6 +867,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final switchTo = otherLanguage
                         ? CourseLanguageScope.courseSwitchLanguage(room)
                         : null;
+                    final closed = _isClosed(missionId, open);
                     final VoidCallback? onPractice = switchTo != null
                         ? _switchLanguageThen(
                             missionId,
@@ -762,7 +878,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                         ? null
                         : () => _practiceMission(missionId);
                     final suggestion = ActivityCarousel.suggestedStep(
-                      interactive: !widget.readOnly,
+                      // A closed city has no next step to point at.
+                      interactive: !widget.readOnly && !closed,
                       canPractice: onPractice != null,
                       leadActivityId: lead?.activityId,
                       leadPlayed: leadPlayed,
@@ -781,6 +898,16 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                           )
                           .length,
                       group: current,
+                      closed: closed,
+                      opensLine: closed
+                          ? _opensLine(L10n.of(context), current)
+                          : null,
+                      onEnterEarly: closed && Environment.travelCostEnabled
+                          ? () => _enterEarly(current)
+                          : null,
+                      onFocus: widget.room == null || widget.readOnly
+                          ? null
+                          : MapCameraFocusRequests.request,
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
                           : null,
@@ -883,6 +1010,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                   final classIndex = CourseObjectiveStars.classLocationIndex(
                     groups,
                     DateTime.now(),
+                    trip: widget.objectivesProvider.trip,
+                    course: widget.room,
                   );
                   final list = ListView.separated(
                     controller: widget.shrinkWrap ? null : _scrollController,
@@ -912,6 +1041,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                             : null,
                         isUpNext: group.objective.id == anchorId,
                         isClassLocation: i == classIndex,
+                        closed: _isClosed(group.objective.id, open),
                         index: i + 1,
                         missionCount: groups.length,
                         group: group,

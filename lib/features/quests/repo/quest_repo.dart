@@ -14,6 +14,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/payload_client/payload_client.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
@@ -140,11 +141,14 @@ class QuestActivity {
   });
 }
 
-/// A course's own note and soft due date for one Mission, from its copy
-/// (`pangea.course_missions`, content-studio.instructions.md). [timeZone] is
-/// the course's IANA zone the due date is shown in; null shows it in the
-/// viewer's own zone. A due date never blocks, hides or locks anything; it
-/// decides which Mission comes next (quests.instructions.md).
+/// A course's own note, due date and city for one Mission, from its copy
+/// (`pangea.course_missions`, content-studio.instructions.md; org quests doc,
+/// "A course is a trip"). [timeZone] is the course's IANA zone the due date is
+/// shown in; null shows it in the viewer's own zone. The due date decides
+/// which Mission comes next (quests.instructions.md); on a dated trip it is
+/// also the day the course moves on from the Mission's city. [city] is the
+/// listed city the Mission's pins fall under, null on a version 1 copy or when
+/// no pin falls under a listed city.
 class MissionPacing {
   final String? note;
   final DateTime? dueAt;
@@ -153,9 +157,27 @@ class MissionPacing {
   /// null when that is not known.
   final DateTime? startAt;
   final String? timeZone;
-  const MissionPacing({this.note, this.dueAt, this.startAt, this.timeZone});
+  final MissionCity? city;
+  const MissionPacing({
+    this.note,
+    this.dueAt,
+    this.startAt,
+    this.timeZone,
+    this.city,
+  });
 
-  bool get isEmpty => note == null && dueAt == null;
+  bool get isEmpty => note == null && dueAt == null && city == null;
+}
+
+/// What a version 2 copy says about the course as a trip (org quests doc,
+/// "Progression"): its first day when it runs by the calendar, else null for
+/// a course that runs by each student's progress.
+class CourseTrip {
+  final DateTime? startDate;
+  final String? timeZone;
+  const CourseTrip({this.startDate, this.timeZone});
+
+  bool get isDated => startDate != null;
 }
 
 /// A Learning Objective (Mission) with the activities that satisfy it, in
@@ -252,6 +274,10 @@ class QuestOutline {
   /// for the shared quest and for a course without a copy.
   final CourseCredit credit;
 
+  /// The course as a trip, from a version 2 copy; null for the shared quest
+  /// and for a course whose copy is version 1 (not yet sliced into cities).
+  final CourseTrip? trip;
+
   /// A map card for every activity in the listing, placed or not: what a
   /// course shows is decided over the whole listing
   /// ([restrictCardsForCourse]), and the map keeps the placed ones.
@@ -263,6 +289,7 @@ class QuestOutline {
     this.addedGroups = const [],
     this.familyIdsByActivity = const {},
     this.credit = CourseCredit.none,
+    this.trip,
     this.listedCards = const [],
   });
 
@@ -305,18 +332,21 @@ class QuestOutline {
     );
   }
 
-  /// This outline with [groups], [quest] and [credit] replaced and everything
-  /// else carried over — so a transform never silently drops listing data.
+  /// This outline with [groups], [quest], [credit] and [trip] replaced and
+  /// everything else carried over — so a transform never silently drops
+  /// listing data.
   QuestOutline withCourse({
     QuestPlan? quest,
     List<QuestObjectiveGroup>? groups,
     CourseCredit? credit,
+    CourseTrip? trip,
   }) => QuestOutline(
     quest: quest ?? this.quest,
     groups: groups ?? this.groups,
     addedGroups: addedGroups,
     familyIdsByActivity: familyIdsByActivity,
     credit: credit ?? this.credit,
+    trip: trip ?? this.trip,
     listedCards: listedCards,
   );
 

@@ -91,24 +91,14 @@ class PublicCourseSearchController
             (c) => _coursePlans[c.courseId]?.cefrLevel == level,
           );
 
-    // sort by
-    // 1) number of participants
-    // 2) join rule (public > knock)
-    final filtered = levelCourses.toList();
-    filtered.sort((a, b) {
-      final participantsDiff =
-          b.room.numJoinedMembers - a.room.numJoinedMembers;
-      if (participantsDiff != 0) return participantsDiff;
-
-      if (a.room.joinRule == JoinRules.public.name &&
-          b.room.joinRule == JoinRules.knock.name) {
-        return -1;
-      } else if (a.room.joinRule == JoinRules.knock.name &&
-          b.room.joinRule == JoinRules.public.name) {
-        return 1;
-      }
-      return 0;
-    });
+    // The shared order (public_course_extension.dart), with no name to match.
+    final filtered = rankCoursesByName(
+      levelCourses,
+      '',
+      name: (c) => c.room.name ?? '',
+      members: (c) => c.room.numJoinedMembers,
+      joinRule: (c) => c.room.joinRule,
+    );
 
     return filtered;
   }

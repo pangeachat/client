@@ -522,6 +522,9 @@ extension CoursePlanRoomExtension on Room {
   /// ([CourseMissionsEvent.snapshotOf]). A revision above the old list's lets
   /// open surfaces refresh. Callers write it only as an admin: a new course
   /// takes it from nobody else.
+  ///
+  /// The list is version 1; the homeserver slices it into cities as it lands
+  /// (synapse-pangea-chat course-trip doc).
   Future<void> _writeCanDoList(
     QuestOutline outline, {
     required String questId,

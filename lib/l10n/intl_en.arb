@@ -5254,7 +5254,7 @@
     "announcementsChatDetails": "A place for course admins to create announcements for course participants. While all may view this channel, only admins can type in it.",
     "introChatDesc": "Anyone in the course can post.",
     "announcementsChatDesc": "Only course admins can post.",
-    "mapSearchHint": "Search activities",
+    "mapSearchHint": "Search public courses",
     "coursePreview": "Course preview",
     "mapFilterAllLanguages": "All languages",
     "mapFilterNotStarted": "Not started",
@@ -6308,6 +6308,158 @@
     "classLocation": "Class location",
     "@classLocation": {
         "description": "Label after the statement of the Can-Do the class is on by the teacher's due dates, in the full course plan; also said in its star's accessible name on the course page."
+    },
+    "worldShipLabel": "{course}, a course at {city}",
+    "@worldShipLabel": {
+        "description": "World map: a ship marker, one course at the city its trip has reached; tapping opens the course.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            },
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "worldPublicShipLabel": "{course}, a public course at {city}, open to join",
+    "@worldPublicShipLabel": {
+        "placeholders": {
+            "course": {
+                "type": "String"
+            },
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "worldCardClose": "Close the {name} card",
+    "@worldCardClose": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "worldCardSlide": "{index} of {count}",
+    "@worldCardSlide": {
+        "placeholders": {
+            "index": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "worldCardPrevious": "Previous activity",
+    "worldCardNext": "Next activity",
+    "worldCityNothingHere": "Nothing here for this language yet.",
+    "worldExploreCity": "Explore",
+    "worldShipAtCity": "At {city}",
+    "@worldShipAtCity": {
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "worldShipRunBy": "Run by {admins}",
+    "@worldShipRunBy": {
+        "placeholders": {
+            "admins": {
+                "type": "String"
+            }
+        }
+    },
+    "worldShipMembers": "{count, plural, =1{1 member} other{{count} members}}",
+    "@worldShipMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "worldShipOpenCourse": "Open course",
+    "worldCityLockedLabel": "{city}, not open to you yet",
+    "@worldCityLockedLabel": {
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "worldCityNoCourseHere": "Join a course here to explore it",
+    "worldCityLabel": "{city}",
+    "@worldCityLabel": {
+        "description": "World map: a city marker on one of the learner's trips; tapping zooms into the city.",
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "worldCityVisitedLabel": "{city}, visited",
+    "@worldCityVisitedLabel": {
+        "description": "World map: a city marker wearing the gold stamp because the learner finished an activity there.",
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "focusMission": "Focus on this {canDo}'s activities",
+    "@focusMission": {
+        "description": "Tooltip of the Can-Do card's Focus button: the map fades to the Can-Do's pinned activities. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "missionNotYetOpen": "Not yet open",
+    "@missionNotYetOpen": {
+        "description": "A Mission whose city the course's itinerary has not reached: on the Mission card, the plan's section header and the circle's accessible name."
+    },
+    "objectiveCircleClosed": "{canDo} {index}, not yet open",
+    "@objectiveCircleClosed": {
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            },
+            "index": {}
+        },
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun."
+    },
+    "missionOpensOn": "Opens {date}",
+    "@missionOpensOn": {
+        "description": "When a closed Mission's city opens on a dated course.",
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "missionOpensAfter": "Opens after {canDo} {index}",
+    "@missionOpensAfter": {
+        "description": "When a closed Mission's city opens on an undated course: once the Mission before it is complete. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            },
+            "index": {}
+        }
+    },
+    "enterCityEarly": "Enter early",
+    "@enterCityEarly": {
+        "description": "Button on a closed Mission to travel ahead of the itinerary at a cost."
+    },
+    "enterCityEarlyTitle": "Enter {city} early?",
+    "@enterCityEarlyTitle": {
+        "placeholders": {
+            "city": {}
+        }
+    },
+    "enterCityEarlyBody": "This city is not open to you yet. Travelling ahead of the class has a cost; what it costs is still being decided, so for now nothing is charged.",
+    "@enterCityEarlyBody": {
+        "description": "The explanation shown when a learner enters a closed city ahead of the itinerary."
     },
     "xpThresholdSuffix": "/ {threshold} XP",
     "@xpThresholdSuffix": {

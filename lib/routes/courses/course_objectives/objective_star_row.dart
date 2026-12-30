@@ -35,6 +35,10 @@ class ObjectiveStarData {
   /// (#9420).
   final bool pinged;
 
+  /// The Mission's city is not open to the learner yet (org quests doc,
+  /// "Progression"): drawn faded, named "not yet open".
+  final bool closed;
+
   /// The course's progress is still on its way: the star shimmers.
   final bool loading;
 
@@ -46,6 +50,7 @@ class ObjectiveStarData {
     this.xp,
     this.selected = false,
     this.classLocation = false,
+    this.closed = false,
     this.pinged = false,
     this.loading = false,
   });

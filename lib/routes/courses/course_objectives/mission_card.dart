@@ -38,6 +38,21 @@ class MissionCard extends StatelessWidget {
   /// resolves (or in a preview), which draws an empty bar.
   final MissionProgress? progress;
 
+  /// Brings the world map to the Mission's pinned activities (a fade, never
+  /// a pan or zoom: org course-view doc); null hides Focus.
+  final VoidCallback? onFocus;
+
+  /// The Mission's city is not open to the learner yet (org quests doc,
+  /// "Progression"): the card says so over the activities, with [opensLine],
+  /// and [onEnterEarly], when entering a closed city at a cost is on, offers
+  /// the way in.
+  final bool closed;
+
+  /// When the city opens: its date on a dated course, or the Mission before
+  /// it on an undated one.
+  final String? opensLine;
+  final VoidCallback? onEnterEarly;
+
   /// Opens the Can-Do's detail page from its statement and from the XP
   /// dialog; null leaves the statement plain (a preview has no progress to
   /// drill into).
@@ -57,6 +72,10 @@ class MissionCard extends StatelessWidget {
   const MissionCard({
     required this.group,
     required this.progress,
+    this.onFocus,
+    this.closed = false,
+    this.opensLine,
+    this.onEnterEarly,
     this.onDetails,
     this.activities,
     this.languageTargetId,
@@ -137,13 +156,20 @@ class MissionCard extends StatelessWidget {
           )
         : lines;
     final activities = this.activities;
+    final city = pacing?.city?.name;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Not on the low panel or the collapsed bar, whose fixed height holds
+        // the statement's line and the bar.
+        if (city != null && !singleLineStatement)
+          _MissionCityLine(city: city, closed: closed, onFocus: onFocus),
         // While progress loads, the whole header is one shimmering block over
         // itself, drawn invisibly at its real size, so nothing jumps when it
         // lands.
         if (loading) ProgressShimmer(child: header) else header,
+        if (closed && !singleLineStatement)
+          _MissionClosedLine(opensLine: opensLine, onEnterEarly: onEnterEarly),
         if (activities != null) ...[const SizedBox(height: 8.0), activities],
       ],
     );
@@ -647,6 +673,101 @@ class _MissionLink extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(10.0)),
         ),
         child: content,
+      ),
+    );
+  }
+}
+
+/// The Mission's city (org quests doc, "A course is a trip"), a lock marking
+/// one not yet open, with Focus beside it: the map fades to the Mission's
+/// pinned activities, never pans or zooms (org course-view doc).
+class _MissionCityLine extends StatelessWidget {
+  final String city;
+  final bool closed;
+  final VoidCallback? onFocus;
+  const _MissionCityLine({
+    required this.city,
+    required this.closed,
+    required this.onFocus,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final onFocus = this.onFocus;
+    return Row(
+      spacing: 2.0,
+      children: [
+        Flexible(
+          child: Text(
+            city.toUpperCase(),
+            semanticsLabel: city,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: scheme.primary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.0,
+            ),
+          ),
+        ),
+        if (closed)
+          Icon(Icons.lock_outline, size: 14.0, color: scheme.onSurfaceVariant),
+        if (onFocus != null)
+          IconButton(
+            tooltip: L10n.of(context).focusMission(CanDoTerm.singular),
+            icon: const Icon(Icons.my_location, size: 18.0),
+            visualDensity: VisualDensity.compact,
+            onPressed: onFocus,
+          ),
+      ],
+    );
+  }
+}
+
+/// Over a closed city's activities: that it is not yet open, when it opens,
+/// and the way in early when that is on.
+class _MissionClosedLine extends StatelessWidget {
+  final String? opensLine;
+  final VoidCallback? onEnterEarly;
+  const _MissionClosedLine({
+    required this.opensLine,
+    required this.onEnterEarly,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = L10n.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0),
+      child: Row(
+        spacing: 8.0,
+        children: [
+          // The words beside it say the same.
+          ExcludeSemantics(
+            child: Icon(
+              Icons.lock_outline,
+              size: 16.0,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              [l10n.missionNotYetOpen, ?opensLine].join(' · '),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (onEnterEarly case final onEnterEarly?)
+            TextButton(
+              onPressed: onEnterEarly,
+              child: Text(l10n.enterCityEarly),
+            ),
+        ],
       ),
     );
   }

@@ -55,6 +55,10 @@ class ObjectiveStar extends StatelessWidget {
           CanDoTerm.singular,
           item.index,
         ),
+        ObjectiveStarState.later when item.closed => l10n.objectiveCircleClosed(
+          CanDoTerm.singular,
+          item.index,
+        ),
         ObjectiveStarState.later => l10n.canDoNofM(
           CanDoTerm.singular,
           item.index,
@@ -113,6 +117,11 @@ class ObjectiveStar extends StatelessWidget {
         highlightColor: scheme.surfaceContainerHighest,
         child: star,
       );
+    }
+    if (item.closed && item.state == ObjectiveStarState.later) {
+      // A city not yet open is faded; its name says so too, so the fade is
+      // never the only carrier.
+      star = Opacity(opacity: 0.45, child: star);
     }
     // One slot size for every star, so the row holds still as the pick moves.
     // Only the drawing is hidden from assistive tech: the tap target's focus

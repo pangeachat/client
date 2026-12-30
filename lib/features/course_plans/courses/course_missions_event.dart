@@ -1,3 +1,4 @@
+import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/quests/activity_family.dart';
@@ -7,9 +8,62 @@ import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
+/// The listed city a Mission's pinned activities fall under (org quests doc,
+/// "A course is a trip"): a write-through cache the writer recomputes from
+/// `activity_ids` on every publish, never edited on its own, there so a ship
+/// can be placed from room state alone. Absent when no pin falls under a
+/// listed city. Its position travels as integer microdegrees (`lat_e6`,
+/// `lng_e6`): Matrix event content is canonical JSON, which has no decimals.
+class MissionCity {
+  static const int e6 = 1000000;
+
+  final String name;
+  final int latE6;
+  final int lngE6;
+  const MissionCity({
+    required this.name,
+    required this.latE6,
+    required this.lngE6,
+  });
+
+  double get lat => latE6 / e6;
+  double get lng => lngE6 / e6;
+  LatLng get point => LatLng(lat, lng);
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'lat_e6': latE6,
+    'lng_e6': lngE6,
+  };
+
+  /// Strict: a name and an integer position on the globe, or null.
+  static MissionCity? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final name = raw['name'];
+    final lat = raw['lat_e6'];
+    final lng = raw['lng_e6'];
+    if (name is! String ||
+        name.isEmpty ||
+        lat is! int ||
+        lng is! int ||
+        lat < -90 * e6 ||
+        lat > 90 * e6 ||
+        lng < -180 * e6 ||
+        lng > 180 * e6) {
+      return null;
+    }
+    return MissionCity(name: name, latE6: lat, lngE6: lng);
+  }
+
+  /// The same city: by position, since the name alone repeats (two Suzhous).
+  bool sameAs(MissionCity other) =>
+      name == other.name && latE6 == other.latE6 && lngE6 == other.lngE6;
+}
+
 /// One Mission (Can-Do) in a course's own copy: which Learning Objective, the
-/// activity content ids that satisfy it in this course, and the teacher's
-/// optional note and soft due date.
+/// activity content ids that satisfy it in this course (its city slice), the
+/// listed city those pins fall under, and the teacher's optional note and due
+/// date.
 class CourseMission {
   final String loId;
   final List<String> activityIds;
@@ -20,8 +74,14 @@ class CourseMission {
   final List<String> removedActivityIds;
   final String? note;
 
-  /// A UTC instant. Shown, never enforced: nothing is blocked after it.
+  /// A UTC instant: the day the course moves on from this Mission's city. On
+  /// a dated course it closes the city (org quests doc, "Progression");
+  /// assigned activities stay playable after it. Null on an undated course.
   final DateTime? dueAt;
+
+  /// The listed city the pins fall under (version 2); null on a version 1
+  /// record and for a Mission whose pins fall under no listed city.
+  final MissionCity? city;
 
   const CourseMission({
     required this.loId,
@@ -29,6 +89,7 @@ class CourseMission {
     this.removedActivityIds = const [],
     this.note,
     this.dueAt,
+    this.city,
   });
 
   Map<String, dynamic> toJson() => {
@@ -38,6 +99,7 @@ class CourseMission {
       'removed_activity_ids': removedActivityIds,
     if (note != null) 'note': note,
     if (dueAt != null) 'due_at': dueAt!.toUtc().toIso8601String(),
+    if (city != null) 'city': city!.toJson(),
   };
 }
 
@@ -67,17 +129,28 @@ class RemovedMission {
 /// frozen copy of its Can-Do list (content-studio.instructions.md). The course
 /// reads only this list; a course with none it can read shows no Can-Dos
 /// ([CourseListRules]).
+///
+/// Version 1 is the list with notes and dates. Version 2 (pangeachat/.github#780)
+/// is the trip: the same list sliced to one city per Can-Do, each Mission
+/// carrying its [MissionCity], and a `start_date` when the course runs by
+/// dates. A reader of either version treats any other as absent.
 class CourseMissionsEvent {
   static const int schemaVersion = 1;
+  static const int tripVersion = 2;
+  static const Set<int> supportedVersions = {schemaVersion, tripVersion};
   static const int maxNoteLength = 280;
   static final RegExp _hasUtcOffset = RegExp(r'T.*(Z|[+-]\d{2}:?\d{2})$');
+  static final RegExp _isDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
+  final int version;
   final int revision;
   final String? timeZone;
 
-  /// The course's first day ("YYYY-MM-DD" in [timeZone]), where its first
-  /// Can-Do starts. Read only; null when the record has none.
-  final String? startDate;
+  /// The course's first day, a date in the course time zone, where its first
+  /// Can-Do starts; null when the record has none. On a trip (version 2) it
+  /// also decides that cities open by the calendar rather than by progress
+  /// ([isDated]; org quests doc, "Progression").
+  final DateTime? startDate;
   final List<CourseMission> missions;
 
   /// Can-Dos the teacher removed; empty on every v1 record. Readers that
@@ -87,10 +160,22 @@ class CourseMissionsEvent {
   const CourseMissionsEvent({
     required this.revision,
     required this.missions,
+    this.version = schemaVersion,
     this.removedMissions = const [],
     this.timeZone,
     this.startDate,
   });
+
+  /// Whether this copy is the trip (version 2): sliced into cities.
+  bool get isTrip => version == tripVersion;
+
+  /// Whether the trip runs by the calendar (a start date) rather than by each
+  /// student's progress. A version 1 record's start date only dates its first
+  /// Can-Do.
+  bool get isDated => isTrip && startDate != null;
+
+  /// [startDate] as the record writes it, "YYYY-MM-DD".
+  String? get _startDay => startDate == null ? null : _dateString(startDate!);
 
   /// Every Can-Do the record names: the shown ones and the removed ones.
   Set<String> get allLoIds => {
@@ -99,26 +184,49 @@ class CourseMissionsEvent {
   };
 
   Map<String, dynamic> toJson() => {
-    'version': schemaVersion,
+    'version': version,
     'revision': revision,
     if (timeZone != null) 'time_zone': timeZone,
+    'start_date': ?_startDay,
     'missions': [for (final m in missions) m.toJson()],
     if (removedMissions.isNotEmpty)
       'removed_missions': [for (final m in removedMissions) m.toJson()],
   };
 
-  /// Strict parse: any field of the wrong type, a version other than 1, a
-  /// revision below 1, a duplicate Can-Do, an over-long note or an unreadable
-  /// due date makes the whole record invalid (null), so a malformed copy can
-  /// never half-apply.
+  static String _dateString(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
+
+  /// Strict parse: any field of the wrong type, a version other than 1 or 2,
+  /// a revision below 1, a duplicate Can-Do, an over-long note, an unreadable
+  /// due date, start date or city makes the whole record invalid (null), so a
+  /// malformed copy can never half-apply. On a version 1 record an unreadable
+  /// `start_date` only leaves the start unknown, and a `city` is ignored.
   static CourseMissionsEvent? tryParse(Object? content) {
     if (content is! Map) return null;
-    if (content['version'] != schemaVersion) return null;
+    final version = content['version'];
+    if (version is! int || !supportedVersions.contains(version)) return null;
+    final trip = version == tripVersion;
     final revision = content['revision'];
     if (revision is! int || revision < 1) return null;
     final timeZone = content['time_zone'];
     if (timeZone != null && (timeZone is! String || timeZone.isEmpty)) {
       return null;
+    }
+    DateTime? startDate;
+    final rawStart = content['start_date'];
+    if (rawStart != null) {
+      final parsed = rawStart is String && _isDate.hasMatch(rawStart)
+          ? DateTime.tryParse(rawStart)
+          : null;
+      // Dart rolls a 13th month or a 40th day over into the next; a date
+      // that reads back as written is a real one.
+      if (parsed != null && _dateString(parsed) == rawStart) {
+        startDate = DateTime(parsed.year, parsed.month, parsed.day);
+      } else if (trip) {
+        return null;
+      }
     }
     final rawMissions = content['missions'];
     if (rawMissions is! List) return null;
@@ -149,6 +257,12 @@ class CourseMissionsEvent {
         dueAt = DateTime.tryParse(rawDue)?.toUtc();
         if (dueAt == null) return null;
       }
+      MissionCity? city;
+      final rawCity = trip ? raw['city'] : null;
+      if (rawCity != null) {
+        city = MissionCity.tryParse(rawCity);
+        if (city == null) return null;
+      }
       missions.add(
         CourseMission(
           loId: loId,
@@ -158,6 +272,7 @@ class CourseMissionsEvent {
               : (rawRemoved as List).cast<String>().toSet().toList(),
           note: note as String?,
           dueAt: dueAt,
+          city: city,
         ),
       );
     }
@@ -189,13 +304,10 @@ class CourseMissionsEvent {
       }
     }
     return CourseMissionsEvent(
+      version: version,
       revision: revision,
       timeZone: timeZone as String?,
-      startDate: switch (content['start_date']) {
-        final String day when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) =>
-          day,
-        _ => null,
-      },
+      startDate: startDate,
       missions: missions,
       removedMissions: removedMissions,
     );
@@ -211,6 +323,10 @@ class CourseMissionsEvent {
   /// [maxNoteLength] is left out, since it would make readers refuse the
   /// whole copy ([longNoteLoIds]). No time zone (dates show in the viewer's
   /// zone until the Studio's first publish sets one).
+  ///
+  /// It is version 1: the homeserver slices it into cities as it lands
+  /// (synapse-pangea-chat course-trip doc), so no app keeps a copy of the
+  /// city rule.
   static CourseMissionsEvent snapshotOf(
     QuestOutline outline, {
     Map<String, List<String>>? pins,
@@ -299,7 +415,7 @@ class CourseListRules {
     if (missions != null) return CourseListRules(missions: missions);
     final version = content is Map ? content['version'] : null;
     return CourseListRules.unreadable(
-      version is int && version > CourseMissionsEvent.schemaVersion
+      version is int && version > CourseMissionsEvent.tripVersion
           ? CourseListProblem.newerFormat
           : CourseListProblem.damaged,
     );
@@ -472,7 +588,7 @@ extension QuestOutlineForCourse on QuestOutline {
     final nextSteps = <QuestObjectiveStep>[];
     // Each Can-Do starts where the one before it ended, the first on the
     // course's start date.
-    DateTime? previousEnd = courseStartInstant(copy.startDate, copy.timeZone);
+    DateTime? previousEnd = courseStartInstant(copy._startDay, copy.timeZone);
     for (final mission in copy.missions) {
       final group = groupsById[mission.loId];
       if (group == null) continue;
@@ -506,6 +622,7 @@ extension QuestOutlineForCourse on QuestOutline {
         dueAt: mission.dueAt,
         startAt: mission.dueAt == null ? null : startAt,
         timeZone: copy.timeZone,
+        city: mission.city,
       );
       nextGroups.add(
         QuestObjectiveGroup(
@@ -534,6 +651,9 @@ extension QuestOutlineForCourse on QuestOutline {
       quest: quest.withSequence(nextSteps),
       groups: nextGroups,
       credit: credit,
+      trip: copy.isTrip
+          ? CourseTrip(startDate: copy.startDate, timeZone: copy.timeZone)
+          : null,
     );
   }
 

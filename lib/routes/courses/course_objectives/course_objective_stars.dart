@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/course_itinerary.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -33,18 +34,49 @@ class CourseObjectiveStars extends StatelessWidget {
     super.key,
   });
 
-  /// Where the class is, by the teacher's due dates: the first Mission in
-  /// plan order still due at [now], else — every dated Mission past — the
-  /// last dated one. Null when the course sets no due dates.
+  /// Where the class is: the itinerary's current city (org quests doc,
+  /// "Progression") — a dated trip's by its dates, an undated trip's ship
+  /// from the course space, and a course that is not a trip by the teacher's
+  /// due dates as before. Null when unknown.
   static int? classLocationIndex(
     List<QuestObjectiveGroup> groups,
+    DateTime now, {
+    CourseTrip? trip,
+    Room? course,
+  }) => CourseItinerary.classStop(
+    groups: groups,
+    trip: trip,
+    position: course?.coursePosition,
+    copy: course?.courseMissions,
+    now: now,
+  );
+
+  /// The Missions open to the learner on the course's trip, or null when
+  /// nothing is closed ([CourseItinerary.openMissionIds]).
+  static Set<String>? openMissionIds(
+    QuestObjectivesLoader objectivesProvider,
+    Room? course,
     DateTime now,
   ) {
-    final dueDates = [for (final group in groups) group.pacing?.dueAt];
-    final stillDue = CourseLoOutline.firstStillDue(dueDates, now);
-    if (stillDue != null) return stillDue;
-    final lastDated = dueDates.lastIndexWhere((dueAt) => dueAt != null);
-    return lastDated < 0 ? null : lastDated;
+    final groups = objectivesProvider.filteredObjectiveGroups;
+    final resolved = objectivesProvider.hasResolvedProgress;
+    final userId = course?.client.userID;
+    return CourseItinerary.openMissionIds(
+      groups: groups,
+      trip: objectivesProvider.trip,
+      now: now,
+      progressResolved: resolved && !objectivesProvider.progressLoading,
+      anchorId: objectivesProvider.currentObjectiveGroup?.objective.id,
+      completedIds: {
+        for (final g in groups)
+          if (objectivesProvider.missionProgress(g.objective.id)?.satisfied ==
+              true)
+            g.objective.id,
+      },
+      reopenedIds: course == null || userId == null
+          ? const {}
+          : course.missionsOpenedFor(userId),
+    );
   }
 
   /// Whether a coursemate pinged a session of [group] that is still open to
@@ -86,7 +118,14 @@ class CourseObjectiveStars extends StatelessWidget {
           objectivesProvider.objectiveGroup(selectedMissionId)?.objective.id ??
           (loading ? null : currentId);
       final pinged = WorldMapPinsManager.pingedActivityIds.value;
-      final classIndex = classLocationIndex(groups, DateTime.now());
+      final now = DateTime.now();
+      final classIndex = classLocationIndex(
+        groups,
+        now,
+        trip: objectivesProvider.trip,
+        course: course,
+      );
+      final open = openMissionIds(objectivesProvider, course, now);
       final onSelectMission = this.onSelectMission;
       return ObjectiveStarRow(
         onTap: onSelectMission == null
@@ -102,6 +141,7 @@ class CourseObjectiveStars extends StatelessWidget {
                 translating: group.translating,
                 selected: group.objective.id == shownId,
                 classLocation: i == classIndex,
+                closed: open != null && !open.contains(group.objective.id),
                 pinged:
                     course != null &&
                     group.objective.id != shownId &&

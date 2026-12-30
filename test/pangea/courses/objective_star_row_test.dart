@@ -76,6 +76,34 @@ void main() {
       ),
   ];
 
+  testWidgets('a city not yet open is faded and named so', (tester) async {
+    await pump(
+      tester,
+      items: const [
+        ObjectiveStarData(
+          index: 1,
+          statement: 'Can greet someone.',
+          state: ObjectiveStarState.complete,
+          closed: true,
+        ),
+        ObjectiveStarData(
+          index: 2,
+          statement: 'Can order a coffee.',
+          state: ObjectiveStarState.later,
+          closed: true,
+        ),
+      ],
+    );
+    Finder faded(int index) =>
+        find.descendant(of: star(index), matching: find.byType(Opacity));
+    expect(faded(1), findsNothing);
+    expect(faded(2), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('not yet open.*Can order a coffee')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('gold when complete, grey until then, and no numbers', (
     tester,
   ) async {
