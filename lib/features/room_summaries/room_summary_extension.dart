@@ -20,6 +20,7 @@ import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -33,9 +34,13 @@ extension RoomSummaryExtension on Api {
       path: '/_synapse/client/unstable/org.pangea/room_preview',
       queryParameters: {'rooms': roomIds.join(",")},
     );
+    // Sign-out can land before a read the open page or the map starts
+    // (CLIENT-FD1).
+    final token = bearerToken;
+    if (token == null) throw const NotLoggedInException();
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.headers['authorization'] = 'Bearer $token';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
     if (response.statusCode != 200) {
