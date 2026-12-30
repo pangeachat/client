@@ -175,7 +175,6 @@ class GrammarConstructsProvider {
     }
 
     await GrammarConstructsRepo.instance.setCached(request, updatedConstructs);
-    MorphFeaturesAndTags.clearLookupCache();
     return regen;
   }
 

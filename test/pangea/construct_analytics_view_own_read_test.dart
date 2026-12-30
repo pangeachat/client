@@ -1,6 +1,11 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart' show Client;
 import 'package:provider/provider.dart';
 
@@ -9,9 +14,15 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/morphs/default_grammar_constructs_response.dart';
+import 'package:fluffychat/pangea/morphs/grammar_constructs_repo.dart';
+import 'package:fluffychat/pangea/morphs/grammar_constructs_request.dart';
+import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/analytics_details_popup.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/vocab_analytics_details_view.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
 
@@ -19,8 +30,8 @@ import 'fake_pangea_controller.dart';
 /// before drawing a detail view that reads that one word itself, so every word
 /// opened waited for all of them. A page now reads only what it draws.
 ///
-/// The analytics service reports itself as still starting, so the page keeps
-/// its spinner and the test sees only the page's own reads.
+/// The analytics service starts out reporting itself as still starting, as it
+/// is just after the app opens.
 void main() {
   final word = ConstructIdentifier(
     lemma: 'casa',
@@ -29,6 +40,32 @@ void main() {
   );
 
   late _CountingAnalytics analytics;
+
+  // The page waits for the saved grammar labels to be readable, so the test
+  // saves some before any page is built: reading them is then a matter of
+  // microtasks, which a widget test's clock runs. The storage container
+  // reaches for path_provider when it is built.
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final tempDir = Directory.systemTemp.createTempSync('own_read_test');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (methodCall) async => tempDir.path,
+      );
+
+  setUpAll(() async {
+    MatrixState.pangeaController = FakePangeaController();
+    await GetStorage.init('grammar_constructs_storage');
+    // The pair the provider asks for under the shared test controller, which
+    // reports no target language code.
+    await GrammarConstructsRepo.instance.setCached(
+      GrammarConstructsRequest(
+        targetLanguage: LanguageKeys.defaultLanguage,
+        userL1: 'en',
+      ),
+      GrammarConstructsResponse.fromJson(defaultGrammarConstructsResponse),
+    );
+  });
 
   setUp(() {
     analytics = _CountingAnalytics();
@@ -43,6 +80,11 @@ void main() {
   }) async {
     await tester.pumpWidget(_app(analytics, construct));
     await tester.pump(_textLoad);
+    // The page's own read, which starts when it is first built. It waits on
+    // the label storage, which was opened outside the test's clock, so real
+    // time has to pass once before the next frame sees its answer.
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
   }
 
   ConstructAnalyticsViewState page(WidgetTester tester) =>
@@ -54,11 +96,27 @@ void main() {
     await pump(tester, construct: word);
 
     expect(analytics.vocabularyReads, 0);
-    expect(
-      page(tester).loadingAnalytics,
-      isFalse,
-      reason: 'the page has nothing of its own to wait for',
-    );
+    expect(page(tester).loadingAnalytics, isFalse);
+  });
+
+  testWidgets('a word opened while analytics start is shown when they finish', (
+    tester,
+  ) async {
+    await pump(tester, construct: word);
+    expect(find.byType(VocabDetailsView), findsNothing);
+
+    // What the service does when it finishes starting.
+    analytics.initializing = false;
+    analytics.updateDispatcher.sendEmptyAnalyticsUpdate();
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    // The detail view's own content needs the whole app behind it and fails
+    // to build here. Only that the page hands over to it is under test.
+    tester.takeException();
+
+    expect(find.byType(VocabDetailsView), findsOneWidget);
+    expect(analytics.vocabularyReads, 0);
   });
 }
 
@@ -112,8 +170,17 @@ class _CountingAnalytics implements AnalyticsDataService {
   late final AnalyticsUpdateDispatcher updateDispatcher =
       AnalyticsUpdateDispatcher(this);
 
+  bool initializing = true;
+
   @override
-  bool get isInitializing => true;
+  bool get isInitializing => initializing;
+
+  /// Never answers: the detail view's own read is not what is tested here.
+  @override
+  Future<ConstructUses> getConstructUse(
+    ConstructIdentifier id,
+    String language,
+  ) => Completer<ConstructUses>().future;
 
   @override
   int numConstructs(ConstructTypeEnum type) => 0;

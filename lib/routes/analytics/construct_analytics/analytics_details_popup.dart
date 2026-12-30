@@ -77,13 +77,7 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
   /// renders an empty list before the data lands and looks like "no data"
   /// rather than "loading" (#7078). Stays false across later stream-driven
   /// refreshes so they update in place instead of flashing a spinner.
-  ///
-  /// A single word starts loaded: its detail view reads that one word itself,
-  /// so the page has nothing of its own to wait for (#10363).
-  late bool loadingAnalytics = _waitsForOwnRead;
-
-  bool get _waitsForOwnRead =>
-      widget.construct == null || widget.view == ConstructTypeEnum.morph;
+  bool loadingAnalytics = true;
 
   bool isSearching = false;
   FocusNode searchFocusNode = FocusNode();
@@ -106,18 +100,6 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
         .constructUpdateStream
         .stream
         .listen(_onConstructUpdate);
-  }
-
-  @override
-  void didUpdateWidget(covariant ConstructAnalyticsView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Each page reads only what it draws, so a state handed another page has
-    // not read what that one needs.
-    if (oldWidget.view != widget.view ||
-        oldWidget.construct != widget.construct) {
-      loadingAnalytics = _waitsForOwnRead;
-      _setAnalyticsData();
-    }
   }
 
   @override
@@ -149,21 +131,21 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
       }
       return;
     }
-    // Each page waits only for what it draws (#10363). A list draws either
-    // the vocabulary or the grammar labels, never both. A detail view reads
-    // its one construct itself, so reading the whole vocabulary first made
-    // every word opened wait for all of them. The grammar detail reads the
-    // saved labels synchronously for its titles, so it waits for them to be
-    // readable, which is a disk read unless this device has none yet.
-    switch (widget.view) {
-      case ConstructTypeEnum.morph:
-        await _setMorphs();
-      case ConstructTypeEnum.vocab:
-        if (widget.construct == null) await _setVocab(l2.langCodeShort);
-    }
-    if (mounted && loadingAnalytics) {
-      setState(() => loadingAnalytics = false);
-    }
+    // Each page waits only for what it draws (#10363). Only the vocabulary
+    // list draws the whole vocabulary. A detail view reads its one construct
+    // itself, so reading the whole vocabulary first made every word opened
+    // wait for all of them. Every other page reads grammar labels
+    // synchronously as it builds (the grammar pages for their titles, a word
+    // for its part of speech), so it waits for them to be readable, which is
+    // a disk read unless this device has none yet.
+    final drawsVocabulary =
+        widget.view == ConstructTypeEnum.vocab && widget.construct == null;
+    await (drawsVocabulary ? _setVocab(l2.langCodeShort) : _setMorphs());
+
+    // Always rebuilds, not only on the first read: the update sent when the
+    // analytics service finishes starting arrives here, and the spinner that
+    // covers its start is cleared by this rebuild.
+    if (mounted) setState(() => loadingAnalytics = false);
   }
 
   void _onConstructUpdate(AnalyticsStreamUpdate update) {

@@ -94,6 +94,12 @@ void main() {
           .feature
           .title;
 
+  /// The same title through the per-feature lookup the pages read, which
+  /// remembers what it found.
+  String? lookedUpTitle() => GrammarConstructsProvider.getFeature(
+    feature: labels('').features.first.value,
+  )?.title;
+
   test('saved labels past a day old are returned without waiting for the '
       'server, and refreshed behind', () async {
     await save('saved', age: const Duration(days: 2));
@@ -105,12 +111,18 @@ void main() {
         // The server has not answered: a read that waited for it would hang
         // here until the test timed out.
         expect(await shownTitle(), 'saved');
+        expect(lookedUpTitle(), 'saved');
         await pumpEventQueue();
         expect(sent, 1, reason: 'the refresh still runs, behind the read');
 
         serverAnswer.complete(serverLabels());
         await pumpEventQueue();
         expect(await shownTitle(), 'server');
+        expect(
+          lookedUpTitle(),
+          'server',
+          reason: 'a title already looked up must not outlive the refresh',
+        );
       },
       () => MockClient((_) {
         sent++;
