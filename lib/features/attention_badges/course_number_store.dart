@@ -271,6 +271,10 @@ class CourseNumberStore extends ChangeNotifier {
         await read(room).timeout(readTimeout);
         _retryAt.remove(room.id);
       } catch (e, s) {
+        // silent-ok: sign-out landed while this room was being read, so the
+        // request went out with no token (CLIENT-F0R); nothing in code can
+        // fix it.
+        if (!_client.isLogged()) return;
         // Its part of the number stays as it was until then. A server that
         // is refusing requests is not asked again at once, and a room that
         // keeps failing is reported once.
