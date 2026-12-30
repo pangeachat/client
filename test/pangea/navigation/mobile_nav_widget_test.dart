@@ -1949,6 +1949,23 @@ void main() {
       expect(find.byKey(rider), findsOneWidget);
     });
 
+    testWidgets('a stepped drag of the sheet raises no error', (tester) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(handleFinder().first),
+      );
+      for (var i = 0; i < 5; i++) {
+        await gesture.moveBy(const Offset(0, -30));
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(tester.takeException(), isNull, reason: 'step $i');
+      }
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      await gesture.up();
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('the search bar\'s kind of attachment rides at every height', (
       tester,
     ) async {

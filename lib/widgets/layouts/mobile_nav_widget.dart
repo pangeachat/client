@@ -982,6 +982,21 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                 begin: 0.0,
                                 end: baseCavityPx,
                               ),
+                              // The attachment for the collapsed rest
+                              // waits for this ([_restsCollapsed]).
+                              // It is called before the last frame is
+                              // built, so the arrival is recorded here.
+                              // Not during a drag: its zero-length
+                              // steps end inside this build, and the builder
+                              // records the height then.
+                              onEnd: _dragging
+                                  ? null
+                                  : () {
+                                      if (!mounted) return;
+                                      setState(
+                                        () => _drawnCavityPx = baseCavityPx,
+                                      );
+                                    },
                               child: _NavCavity(
                                 onHandleTap: _toggleHandle,
                                 // A tap anywhere on the sheet (not claimed by an
@@ -1023,14 +1038,6 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                   ),
                                 ),
                               ),
-                              // The attachment for the collapsed rest
-                              // waits for this ([_restsCollapsed]).
-                              // It is called before the last frame is
-                              // built, so the arrival is recorded here.
-                              onEnd: () {
-                                if (!mounted) return;
-                                setState(() => _drawnCavityPx = baseCavityPx);
-                              },
                               builder: (context, animatedHeight, child) {
                                 _drawnCavityPx = animatedHeight;
                                 final trimmed =
