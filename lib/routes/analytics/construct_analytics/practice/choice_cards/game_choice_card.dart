@@ -228,15 +228,18 @@ class _CardContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(16),
-        // Outside the card, so focus never moves its content.
-        border: focused
-            ? Border.all(
+      ),
+      // Within the card's edge, where a scroll view cannot cut it off, and in
+      // the foreground, where it does not move the content.
+      foregroundDecoration: focused
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
                 color: Theme.of(context).colorScheme.primary,
                 width: 2.0,
-                strokeAlign: BorderSide.strokeAlignOutside,
-              )
-            : null,
-      ),
+              ),
+            )
+          : null,
       child: child,
     );
   }

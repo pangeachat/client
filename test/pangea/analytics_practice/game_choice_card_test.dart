@@ -87,18 +87,20 @@ void main() {
         final size = tester.getSize(find.text('choice'));
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
-        final card = tester.widget<Container>(
+        Container card() => tester.widget<Container>(
           find.descendant(
             of: find.byType(GameChoiceCard),
             matching: find.byType(Container),
           ),
         );
-        expect((card.decoration as BoxDecoration?)?.border, isNotNull);
+        final ring = card().foregroundDecoration as BoxDecoration?;
+        expect(ring?.border, isNotNull);
+        expect(ring?.color, isNull);
         expect(tester.getSize(find.text('choice')), size);
 
         await tester.sendKeyEvent(key);
         await tester.pump();
-        expect(fillOf(tester), wrongFill(tester));
+        expect((card().decoration as BoxDecoration?)?.color, wrongFill(tester));
         expect(
           tester.getSemantics(find.text('choice')),
           isSemantics(isButton: true, isSelected: true, hasTapAction: true),
