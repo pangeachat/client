@@ -150,6 +150,7 @@ class _GameChoiceCardState extends State<GameChoiceCard>
           height: widget.shrinkWrap ? null : widget.height,
           child: Semantics(
             button: true,
+            enabled: widget.isEnabled,
             selected: _clicked || _revealed,
             child: FocusableActionDetector(
               enabled: widget.isEnabled,

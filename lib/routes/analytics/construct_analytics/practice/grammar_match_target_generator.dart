@@ -1,4 +1,3 @@
-import 'package:fluffychat/features/analytics/construct_form.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
@@ -28,8 +27,6 @@ class GrammarMatchTargetGenerator {
     // consistent prioritization with message practice.
     final sortedConstructs = constructs.practiceSort(exerciseType);
 
-    final Set<String> seenForms = {};
-
     final morphs = offline
         ? await GrammarConstructsProvider.savedFeaturesAndTags()
         : await GrammarConstructsProvider.fetchFeaturesAndTags();
@@ -43,49 +40,38 @@ class GrammarMatchTargetGenerator {
         .map((f) => f.feature.value)
         .toList();
 
-    Future<List<AnalyticsPracticeTarget>> targetsOf(
+    // One word form often belongs to several grammar constructs; the
+    // best-ranked one that can use it does.
+    Future<AnalyticsPracticeTarget?> lookUp(
       ConstructUses construct,
+      String form,
     ) async {
+      final exampleMessage = await ExampleMessageUtil.getExampleMessage(
+        construct,
+        form: form,
+        savedOnly: offline,
+      );
+      if (exampleMessage == null) return null;
+
       final feature = MorphFeaturesEnum.fromString(construct.category);
-      final constructForms = construct.cappedUses
-          .where((u) => u.form != null)
-          .map((u) => ConstructForm(form: u.form!, cId: construct.id))
-          .toSet();
+      final token = PangeaToken(
+        lemma: Lemma(text: form, saveVocab: true, form: form),
+        text: PangeaTokenText.fromString(form),
+        pos: 'other',
+        morph: {feature: construct.id.lemma},
+      );
 
-      for (final form in constructForms) {
-        // Claimed before the look-up, so two looked up at once never share a
-        // form.
-        if (!seenForms.add(form.form)) continue;
-
-        final exampleMessage = await ExampleMessageUtil.getExampleMessage(
-          construct,
-          form: form.form,
-          savedOnly: offline,
-        );
-        if (exampleMessage == null) continue;
-
-        final token = PangeaToken(
-          lemma: Lemma(text: form.form, saveVocab: true, form: form.form),
-          text: PangeaTokenText.fromString(form.form),
-          pos: 'other',
-          morph: {feature: form.cId.lemma},
-        );
-
-        return [
-          AnalyticsPracticeTarget(
-            target: PracticeTarget(
-              tokens: [token],
-              exerciseType: exerciseType,
-              morphFeature: feature,
-            ),
-            exampleMessage: exampleMessage,
-          ),
-        ];
-      }
-      return const [];
+      return AnalyticsPracticeTarget(
+        target: PracticeTarget(
+          tokens: [token],
+          exerciseType: exerciseType,
+          morphFeature: feature,
+        ),
+        exampleMessage: exampleMessage,
+      );
     }
 
-    return lookUpPracticeTargets(
+    return lookUpRankedTargets(
       sortedConstructs.where((construct) {
         // Only include features that are in the valid list (have multiple tags)
         final feature = MorphFeaturesEnum.fromString(construct.category);
@@ -94,7 +80,9 @@ class GrammarMatchTargetGenerator {
             !construct.shouldSkipForRecentPractice(exerciseType);
       }).toList(),
       limit: AnalyticsPracticeConstants.targetsPerType,
-      targetsOf: targetsOf,
+      candidatesOf: (construct) =>
+          construct.cappedUses.map((u) => u.form).nonNulls.toSet(),
+      lookUp: lookUp,
     );
   }
 }
