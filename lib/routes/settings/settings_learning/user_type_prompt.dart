@@ -4,6 +4,7 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt_dialog.dart';
@@ -56,9 +57,13 @@ class _UserTypePromptState extends State<UserTypePrompt> {
     if (_orientationRunningOrAboutToStart) return;
     if (!await UserTypePromptRepo.canAsk(userId)) return;
     if (!mounted) return;
+    // One dialog at a time: another prompt of the shell's (notifications, a
+    // Protected course's notice) may already be open. That open is not
+    // counted, so a later one asks.
+    if (OpenDialogs.instance.any) return;
 
     await UserTypePromptRepo.markAsked(userId);
-    if (!mounted) return;
+    if (!mounted || OpenDialogs.instance.any) return;
     final type = await showDialog<UserType>(
       context: context,
       builder: (_) => const UserTypePromptDialog(),
