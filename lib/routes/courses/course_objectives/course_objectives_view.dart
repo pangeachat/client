@@ -767,19 +767,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       leadActivityId: lead?.activityId,
                       leadPlayed: leadPlayed,
                     );
-                    final allGroups =
-                        widget.objectivesProvider.filteredObjectiveGroups;
                     return MissionCard(
-                      starsTotal: allGroups.length,
-                      starsEarned: allGroups
-                          .where(
-                            (g) =>
-                                widget.objectivesProvider
-                                    .missionProgress(g.objective.id)
-                                    ?.satisfied ==
-                                true,
-                          )
-                          .length,
                       group: current,
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
