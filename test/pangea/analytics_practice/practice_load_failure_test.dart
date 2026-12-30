@@ -2,10 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
@@ -242,19 +244,41 @@ void main() {
       );
 
       expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.text('Oops, something went wrong…'), findsOneWidget);
+      expect(
+        tester.widget<BotFace>(find.byType(BotFace)).expression,
+        BotExpression.addled,
+      );
       await tester.tap(find.text('Try again'));
       expect(practice.starts, 1);
+    });
+
+    testWidgets('names the cause when it is known', (tester) async {
+      final practice = _FailedPractice(http.ClientException('unreachable'));
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        child: OngoingAnalyticsPracticeSessionView(practice),
+      );
+
+      expect(find.text('No connection to the server'), findsOneWidget);
+      expect(find.text('Oops, something went wrong…'), findsNothing);
+      expect(find.text('Try again'), findsOneWidget);
     });
   });
 }
 
 class _FailedPractice with Diagnosticable implements AnalyticsPracticeState {
+  _FailedPractice([Object? error])
+    : practiceExerciseState = ValueNotifier(
+        AsyncState.error(error ?? Exception('nothing loaded')),
+      );
+
   int starts = 0;
 
   @override
-  final ExerciseNotifier practiceExerciseState = ValueNotifier(
-    AsyncState.error(Exception('nothing loaded')),
-  );
+  final ExerciseNotifier practiceExerciseState;
 
   @override
   MultipleChoicePracticeExerciseModel? get practiceExercise => null;
