@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/pangea/common/utils/outline_path.dart';
 
 /// Where the XP progress starts and ends on the pill's border — the spot the
 /// level medal overhangs, so the gold grows out from under the badge and
@@ -64,7 +65,7 @@ class XpBorderPainter extends CustomPainter {
     this.anchor = XpBorderAnchor.bottomCenter,
   });
 
-  Path _border(Size size) {
+  OutlinePath _border(Size size) {
     // The path is the track's centreline: half the track's width in from the
     // edge, with a corner radius half the track's width out from the content
     // corner, so the track's inner edge lands on the content's rounded rect.
@@ -76,77 +77,45 @@ class XpBorderPainter extends CustomPainter {
       size.height - inset,
     );
     final rad = innerRadius + inset;
-    final arc = Radius.circular(rad);
     switch (anchor) {
       case XpBorderAnchor.bottomCenter:
         final cx = r.center.dx;
-        return Path()
-          ..moveTo(cx, r.bottom)
-          ..lineTo(r.left + rad, r.bottom)
-          ..arcToPoint(
-            Offset(r.left, r.bottom - rad),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.left, r.top + rad)
-          ..arcToPoint(
-            Offset(r.left + rad, r.top),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.right - rad, r.top)
-          ..arcToPoint(
-            Offset(r.right, r.top + rad),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.right, r.bottom - rad)
-          ..arcToPoint(
-            Offset(r.right - rad, r.bottom),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(cx, r.bottom);
+        return OutlinePath(Offset(cx, r.bottom))
+          ..lineTo(Offset(r.left + rad, r.bottom))
+          ..corner(OutlineCorner.bottomLeft, rad)
+          ..lineTo(Offset(r.left, r.top + rad))
+          ..corner(OutlineCorner.topLeft, rad)
+          ..lineTo(Offset(r.right - rad, r.top))
+          ..corner(OutlineCorner.topRight, rad)
+          ..lineTo(Offset(r.right, r.bottom - rad))
+          ..corner(OutlineCorner.bottomRight, rad)
+          ..lineTo(Offset(cx, r.bottom));
       case XpBorderAnchor.leftCenter:
         final cy = r.center.dy;
         // Visually clockwise from the left-center: up past the badge's top,
         // across the top edge, down the right end, back along the bottom —
         // meeting at the badge's bottom.
-        return Path()
-          ..moveTo(r.left, cy)
-          ..lineTo(r.left, r.top + rad)
-          ..arcToPoint(
-            Offset(r.left + rad, r.top),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.right - rad, r.top)
-          ..arcToPoint(
-            Offset(r.right, r.top + rad),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.right, r.bottom - rad)
-          ..arcToPoint(
-            Offset(r.right - rad, r.bottom),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.left + rad, r.bottom)
-          ..arcToPoint(
-            Offset(r.left, r.bottom - rad),
-            radius: arc,
-            clockwise: true,
-          )
-          ..lineTo(r.left, cy);
+        return OutlinePath(Offset(r.left, cy))
+          ..lineTo(Offset(r.left, r.top + rad))
+          ..corner(OutlineCorner.topLeft, rad)
+          ..lineTo(Offset(r.right - rad, r.top))
+          ..corner(OutlineCorner.topRight, rad)
+          ..lineTo(Offset(r.right, r.bottom - rad))
+          ..corner(OutlineCorner.bottomRight, rad)
+          ..lineTo(Offset(r.left + rad, r.bottom))
+          ..corner(OutlineCorner.bottomLeft, rad)
+          ..lineTo(Offset(r.left, cy));
     }
   }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = _border(size);
+    final border = _border(size);
+    final length = border.length;
+    final track = Path();
+    border.addStretch(track, 0, length);
     canvas.drawPath(
-      path,
+      track,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = stroke + trackExtra
@@ -155,9 +124,10 @@ class XpBorderPainter extends CustomPainter {
 
     final p = progress.clamp(0.0, 1.0);
     if (p <= 0) return;
-    final metric = path.computeMetrics().first;
+    final arc = Path();
+    border.addStretch(arc, 0, length * p);
     canvas.drawPath(
-      metric.extractPath(0, metric.length * p),
+      arc,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = stroke

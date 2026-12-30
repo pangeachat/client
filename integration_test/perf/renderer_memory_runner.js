@@ -9,8 +9,8 @@ const path = require('path');
 const root = path.resolve(process.argv[2] || 'build/web');
 const seconds = Number(process.argv[3] || 90);
 const mode = process.argv[4] || 'painter';
-if (!Number.isFinite(seconds) || seconds < 60 || !['painter', 'bot'].includes(mode)) {
-  throw new Error('Use a duration of at least 60 seconds and mode painter or bot.');
+if (!Number.isFinite(seconds) || seconds < 60 || !['painter', 'bot', 'outlines'].includes(mode)) {
+  throw new Error('Use a duration of at least 60 seconds and mode painter, bot or outlines.');
 }
 const mime = { '.js': 'text/javascript', '.wasm': 'application/wasm', '.html': 'text/html', '.json': 'application/json' };
 

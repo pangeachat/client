@@ -16,6 +16,7 @@ import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/deferred_part_reload.dart';
+import 'package:fluffychat/pangea/common/utils/renderer_crash_reload.dart';
 import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
 import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -169,6 +170,9 @@ class ErrorHandler {
     // Checked before counting, so an occurrence that is never reported does
     // not move a later one off its report.
     if (!shouldReport(e)) return;
+    // Before the repeat cap, so a crash that could not reload at first gets
+    // another try each time it throws. It is still reported.
+    RendererCrashReload.instance.handle(e, s);
     final occurrences = _unhandledErrorCounts.record(e, s);
     // silent-ok: a repeat between powers of ten is counted, not reported; the
     // next report carries the count.

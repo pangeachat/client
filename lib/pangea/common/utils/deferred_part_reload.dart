@@ -25,7 +25,7 @@ class DeferredPartReload {
   DeferredPartReload({
     this.isWeb = kIsWeb,
     this.build = Environment.buildCommitSha,
-    this.wouldLoseSomething = _wouldLoseSomething,
+    this.wouldLoseSomething = reloadWouldLoseSomething,
     this.sessionStorage = _browserSessionStorage,
     this.reloadPage = _browserReload,
   });
@@ -73,7 +73,7 @@ class DeferredPartReload {
 
   /// Whether a reload now would cost the user something: text they typed, a
   /// call or its unsent audio, or the page itself while the device is offline.
-  static bool _wouldLoseSomething() =>
+  static bool reloadWouldLoseSomething() =>
       hasTypedText() ||
       callLeaveGuarded ||
       html.window.navigator.onLine == false ||
