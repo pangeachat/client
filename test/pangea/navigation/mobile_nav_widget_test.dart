@@ -53,6 +53,7 @@ void main() {
     bool showCoursesItem = true,
     MobileCourseSlot? secondCourseSlot,
     Widget? topAttachment,
+    bool topAttachmentWhileCollapsedOnly = false,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -89,6 +90,7 @@ void main() {
             hideRail: hideRail,
             rememberHeight: rememberHeight,
             topAttachment: topAttachment,
+            topAttachmentWhileCollapsedOnly: topAttachmentWhileCollapsedOnly,
           ),
         ),
       ),
@@ -1868,6 +1870,109 @@ void main() {
       // bar renders at opacity 0 for the rest of the process.
       await pumpNav(tester, onCavityFullChanged: reports.add);
       expect(reports.last, isFalse);
+    });
+  });
+
+  // #10372: a course map's notice rides above the course sheet only while the
+  // sheet rests at its peek. A sheet drawn taller leaves too little map for
+  // the notice to be about, and at full height no room above for it.
+  group('an attachment for the collapsed rest only', () {
+    const rider = ValueKey('rider');
+
+    Future<void> pumpCourse(
+      WidgetTester tester, {
+      required bool whileCollapsedOnly,
+    }) => pumpNav(
+      tester,
+      activeSection: AppSection.courses,
+      cavityChild: const Text('Course card'),
+      cavityKey: 'course-a',
+      cavityContextId: 'course-a',
+      cavityDefaultsToPeek: true,
+      topAttachment: const SizedBox(key: rider, height: 48),
+      topAttachmentWhileCollapsedOnly: whileCollapsedOnly,
+    );
+
+    testWidgets('shows above a course at its peek, and over the bare rail', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      expect(find.byKey(rider), findsOneWidget);
+      await unmountNav(tester);
+
+      await pumpNav(
+        tester,
+        topAttachment: const SizedBox(key: rider, height: 48),
+        topAttachmentWhileCollapsedOnly: true,
+      );
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('leaves when the sheet is opened, and returns at the peek', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+
+      // Expand (tap-the-body, #7609).
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), greaterThan(peek));
+      expect(find.byKey(rider), findsNothing);
+
+      // Back down to the peek by the handle's drag.
+      await tester.drag(handleFinder(), const Offset(0, 600));
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('waits for a sheet closing from full to reach the peek', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(rider), findsNothing);
+
+      // The handle closes it: collapsed by name at once, still drawn tall.
+      await tester.tap(handleFinder());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
+    testWidgets('a stepped drag of the sheet raises no error', (tester) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(handleFinder().first),
+      );
+      for (var i = 0; i < 5; i++) {
+        await gesture.moveBy(const Offset(0, -30));
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(tester.takeException(), isNull, reason: 'step $i');
+      }
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      await gesture.up();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('the search bar\'s kind of attachment rides at every height', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: false);
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(rider), findsOneWidget);
     });
   });
 

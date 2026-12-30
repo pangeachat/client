@@ -123,7 +123,7 @@ One score ranks every activity. Score never hides or locks anything; it decides 
 
 - Text matches an activity's title, description and Can-Do as the learner types, in their display language, and narrows the pins. On a wide screen it also lists the top-ranked results, and choosing one flies there and opens it. On a phone the pins are the results.
 - Search covers everything loaded, not only what is in view, so a result can be off screen ([Scale boundary](#scale-boundary)).
-- Search and filters belong to the world map. A course or a preview has neither, because the search bar is part of what tells the world map from a scoped one ([#8736](https://github.com/pangeachat/client/issues/8736)). Filters set on the world map still apply there, so the empty-map card stays on a wide screen as the way out.
+- Search and filters belong to the world map. A course or a preview has neither, because the search bar is part of what tells the world map from a scoped one ([#8736](https://github.com/pangeachat/client/issues/8736)). Filters set on the world map still apply there, so the empty-map card stays as the way out, above a phone's course sheet.
 - While an activity is open on a wide screen the search hides: a playtester took the filters for the activity's settings. It also hides when panels leave too little map for a usable bar.
 - Touching the map closes the phone keyboard.
 
@@ -131,12 +131,12 @@ An empty map shows one card with one diagnosis and its remedy:
 
 | What is wrong | Remedy |
 | --- | --- |
-| Matches exist outside the view | Zoom out to the whole world |
+| Matches exist, off screen or covered | Zoom out to the whole world |
 | The filters exclude every match | Clear the filters |
 | The search matches nothing loaded | none |
 | Nothing here and no search | Zoom out |
 
-Zoom out greys at the zoom limit; it does not disappear. On a phone, where the whole world does not fit, it goes to the view that shows the most matching activities.
+Zoom out greys at the zoom limit; it does not disappear. On a phone or a course's map it goes to the view that shows the most matching activities.
 
 ## Filters
 

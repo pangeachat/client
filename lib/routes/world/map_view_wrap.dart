@@ -59,8 +59,7 @@ extension WrappedMapCamera on MapCamera {
   }
 }
 
-/// The cards whose place [view] shows: what the map ranks into pins, and what
-/// the empty-map card counts as a match in view.
+/// The cards whose place [view] shows: what the map ranks into pins.
 List<QuestActivityCard> cardsInView(
   Iterable<QuestActivityCard> cards,
   LatLngBounds view,
