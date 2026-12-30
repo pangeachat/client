@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:48.943517",
+    "@@last_modified": "2026-12-30 10:03:04.678647",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -2806,7 +2806,6 @@
     "deleteSpaceDesc": "Khóa học và bất kỳ cuộc trò chuyện nào đã chọn sẽ bị xóa cho tất cả các thành viên và tất cả các tin nhắn trong cuộc trò chuyện sẽ không còn khả dụng để thực hành hoặc phân tích học tập. Hành động này không thể hoàn tác.",
     "configureSpace": "Cấu hình khóa học",
     "changeTheNameOfTheSpace": "Thay đổi tên của khóa học",
-    "aUserIsKnocking": "Có 1 người dùng đang yêu cầu tham gia khóa học của bạn",
     "usersAreKnocking": "{users} người dùng đang yêu cầu tham gia khóa học của bạn",
     "deleteEmptySpaceDesc": "Khóa học sẽ bị xóa cho tất cả các thành viên. Hành động này không thể hoàn tác.",
     "inThisSpace": "Trong khóa học này",
@@ -2951,10 +2950,6 @@
         "placeholders": {}
     },
     "@changeTheNameOfTheSpace": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6941,7 +6936,6 @@
     "tutorialOpenSessions": "Đây là các hoạt động mà những người khác đang chơi. Tham gia một hoạt động để trò chuyện, nhưng hãy lưu ý rằng họ có thể không phản hồi ngay lập tức.",
     "tutorialActivityRoles": "Đây là các vai trò bạn có thể đóng trong hoạt động này. Chọn vai trò mà bạn quan tâm!",
     "unlockActivitySummaries": "Mở khóa tóm tắt hoạt động",
-    "upNext": "Tiếp theo",
     "writingAssistanceSuggestion": "Gợi ý",
     "errorFetchingWordInfo": "Không thể tìm nạp thông tin từ",
     "contentCreatedBy": "Được tạo bởi",
@@ -7175,7 +7169,6 @@
     "practiceCanDo": "Luyện tập {canDo} này",
     "canDoCircleComplete": "{canDo} {index}: hoàn thành",
     "canDoCircleUpNext": "{canDo} {index}: tiếp theo",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} này thuộc khóa học tiếng {language}. Tiến độ của bạn chỉ được tính khi bạn đang học tiếng {language}.",
     "canDoLanguageMismatchDesc": "{canDo} này thuộc khóa học tiếng {language}. Chuyển ngôn ngữ mục tiêu của bạn sang tiếng {language}?",
     "noCanDoActivitiesYet": "Bạn chưa hoàn thành hoạt động nào cho {canDo} này. Hãy bắt đầu một hoạt động từ khóa học của bạn.",
@@ -7437,7 +7430,7 @@
     "emailChangeAddress": "Thay đổi địa chỉ email",
     "emailLoadErrorTitle": "Chúng tôi không thể tải cài đặt email của bạn",
     "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại.",
-    "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
+    "writingAssistanceChoicesDescription": "Chọn một đáp án: một số đúng, một số sai và đôi khi có nhiều hơn một đáp án đúng.",
     "translatingLabel": "Đang dịch…",
     "contentByCreator": "Bởi {name}",
     "turnPhoneUpright": "Xoay điện thoại thẳng đứng để sử dụng Pangea Chat",
@@ -7453,5 +7446,22 @@
     "welcomePlaySlides": "Phát trang trình bày",
     "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem.",
     "goalStatusInProgress": "Mục tiêu đang tiến hành",
-    "goalStatusNotStarted": "Mục tiêu chưa bắt đầu"
+    "goalStatusNotStarted": "Mục tiêu chưa bắt đầu",
+    "courseNumberLabel": "Đang chờ bạn: {count}",
+    "missionConversation": "Cuộc hội thoại",
+    "xpToNextStar": "{xp} / {threshold} XP để lên sao tiếp theo",
+    "canDoCompletedActivities": "Hoạt động đã hoàn thành ({num})",
+    "canDoIncludedIn": "Được bao gồm trong",
+    "courseItinerary": "Lộ trình",
+    "changeCoursePlan": "Thay đổi kế hoạch khóa học",
+    "changeCoursePlanConfirmTitle": "Thay đổi kế hoạch khóa học?",
+    "changeCoursePlanConfirmMessage": "Học viên đã tham gia khóa học này và có thể đã có tiến độ trong đó. Việc thay đổi kế hoạch sẽ thay thế các {canDos} mà họ đang thực hiện.",
+    "editCurriculumInDashboard": "Bạn là nhà giáo dục? Bạn có thể chỉnh sửa chương trình học của mình trong {dashboard}.",
+    "xpKindGoals": "Mục tiêu giao tiếp",
+    "xpKindTextMessaging": "Nhắn tin văn bản",
+    "xpKindVoiceMessages": "Tin nhắn thoại",
+    "xpKindCalls": "Cuộc gọi thoại/video",
+    "xpKindPracticeExercises": "Bài tập thực hành",
+    "openCanDoPage": "Mở trang {canDo}",
+    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới."
 }

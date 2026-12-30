@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-29 15:47:42.812929",
+    "@@last_modified": "2026-12-30 10:02:57.645578",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -3411,7 +3411,6 @@
     "speakingExercisesTooltip": "Rääkimine",
     "duration": "Kestus",
     "transcriptionFailed": "Heli transkribeerimine ebaõnnestus",
-    "aUserIsKnocking": "1 kasutaja soovib liituda sinu ruumiga",
     "usersAreKnocking": "{users} kasutajat soovivad liituda sinu ruumiga",
     "failedToFetchTranscription": "Transkriptsiooni toomine ebaõnnestus",
     "deleteEmptySpaceDesc": "Ruum kustutatakse kõigilt osalejatelt. Seda toimingut ei saa tagasi võtta.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9587,7 +9582,6 @@
     "tutorialOpenSessions": "Need on tegevused, mida teised inimesed mängivad. Liitu ühega, et vestelda, kuid ole teadlik, et nad ei pruugi kohe vastata.",
     "tutorialActivityRoles": "Need on rollid, mida saad selles tegevuses mängida. Vali see, mis sind huvitab!",
     "unlockActivitySummaries": "Ava tegevuste kokkuvõtted",
-    "upNext": "Järgmisena",
     "writingAssistanceSuggestion": "Soovitus",
     "errorFetchingWordInfo": "Sõnateabe hankimine ebaõnnestus",
     "contentCreatedBy": "Looja",
@@ -9821,7 +9815,6 @@
     "practiceCanDo": "Harjuta seda {canDo}",
     "canDoCircleComplete": "{canDo} {index}: valmis",
     "canDoCircleUpNext": "{canDo} {index}: järgmine",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "See {canDo} on kursuselt keeles {language}. Teie edusammud sellel loetakse ainult siis, kui õpite keelt {language}.",
     "canDoLanguageMismatchDesc": "See {canDo} on kursuselt keeles {language}. Kas soovite vahetada sihtkeeleks {language}?",
     "noCanDoActivitiesYet": "Te pole selle {canDo} jaoks veel ühtegi tegevust lõpetanud. Alustage ühte oma kursuselt.",
@@ -10083,7 +10076,7 @@
     "emailChangeAddress": "Muuda e-posti aadressi",
     "emailLoadErrorTitle": "Me ei saanud teie e-posti seadeid laadida",
     "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
+    "writingAssistanceChoicesDescription": "Vali variant: mõned on õiged, mõned valed ja mõnikord on õigeid mitu.",
     "translatingLabel": "Tõlkimine…",
     "contentByCreator": "Autor: {name}",
     "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse",
@@ -10099,5 +10092,22 @@
     "welcomePlaySlides": "Esita slaidid",
     "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
     "goalStatusInProgress": "Eesmärk pooleli",
-    "goalStatusNotStarted": "Eesmärk alustamata"
+    "goalStatusNotStarted": "Eesmärk alustamata",
+    "courseNumberLabel": "Ootab sind: {count}",
+    "missionConversation": "Vestlus",
+    "xpToNextStar": "{xp} / {threshold} XP järgmise tärnini",
+    "canDoCompletedActivities": "Lõpetatud tegevused ({num})",
+    "canDoIncludedIn": "Kuulub koosseisu",
+    "courseItinerary": "Marsruut",
+    "changeCoursePlan": "Muuda kursuseplaani",
+    "changeCoursePlanConfirmTitle": "Muuta kursuseplaani?",
+    "changeCoursePlanConfirmMessage": "Õpilased on selle kursusega liitunud ja neil võib selles juba edusamme olla. Plaani muutmine asendab {canDos}, millega nad tegelevad.",
+    "editCurriculumInDashboard": "Oled õpetaja? Saate oma kursuse õppekava muuta {dashboard}.",
+    "xpKindGoals": "Suhtluseesmärgid",
+    "xpKindTextMessaging": "Tekstsõnumid",
+    "xpKindVoiceMessages": "Häälsõnumid",
+    "xpKindCalls": "Kõned/videokõned",
+    "xpKindPracticeExercises": "Harjutused",
+    "openCanDoPage": "Ava {canDo} leht",
+    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta."
 }

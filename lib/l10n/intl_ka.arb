@@ -1794,7 +1794,6 @@
     "speakingExercisesTooltip": "საუბარი",
     "duration": "ხანგრძლივობა",
     "transcriptionFailed": "აუდიო ტრანსკრიპტის მიღება ვერ მოხერხდა",
-    "aUserIsKnocking": "1 მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "usersAreKnocking": "{users} მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "failedToFetchTranscription": "ტრანსკრიპტის მიღება ვერ მოხერხდა",
     "deleteEmptySpaceDesc": "კურსი წაიშლება ყველა მონაწილისთვის. ეს მოქმედება ვერ იქნება გაუქმებული.",
@@ -1899,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-29 15:47:44.774168",
+    "@@last_modified": "2026-12-30 10:02:59.534886",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6453,10 +6452,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -10484,7 +10479,6 @@
     "tutorialOpenSessions": "ეს არის აქტივობები, რომლებსაც სხვა ადამიანები თამაშობენ. შეუერთდით ერთს სასაუბროდ, მაგრამ გაითვალისწინეთ, რომ მათ შესაძლოა მაშინვე არ გიპასუხონ.",
     "tutorialActivityRoles": "ეს არის როლები, რომელთა თამაშიც შეგიძლიათ ამ აქტივობაში. აირჩიეთ ის, რაც გაინტერესებთ!",
     "unlockActivitySummaries": "აქტივობის შეჯამებების განბლოკვა",
-    "upNext": "შემდეგი",
     "writingAssistanceSuggestion": "შემოთავაზება",
     "errorFetchingWordInfo": "სიტყვის ინფორმაციის მოძიება ვერ მოხერხდა",
     "contentCreatedBy": "შექმნილია",
@@ -10718,7 +10712,6 @@
     "practiceCanDo": "ივარჯიშეთ ეს {canDo}",
     "canDoCircleComplete": "{canDo} {index}: დასრულებულია",
     "canDoCircleUpNext": "{canDo} {index}: შემდეგი",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "ეს {canDo} არის კურსიდან {language} ენაზე. თქვენი პროგრესი მასზე მხოლოდ მაშინ ითვლება, როცა {language} ენას სწავლობთ.",
     "canDoLanguageMismatchDesc": "ეს {canDo} არის კურსიდან {language} ენაზე. გადართოთ თქვენი სამიზნე ენა {language}-ზე?",
     "noCanDoActivitiesYet": "თქვენ ჯერ არ დაგისრულებიათ აქტივობა ამ {canDo}-სთვის. დაიწყეთ ერთი თქვენი კურსიდან.",
@@ -10980,7 +10973,7 @@
     "emailChangeAddress": "ელფოსტის მისამართის შეცვლა",
     "emailLoadErrorTitle": "თქვენი ელფოსტის პარამეტრების ჩატვირთვა ვერ მოხერხდა",
     "emailLoadErrorBody": "შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
-    "writingAssistanceChoicesDescription": "Pangea Chat არამხოლოდ ასწორებს ან თარგმნის თქვენს შეტყობინებას. ის გაძლევთ არჩევანის საშუალებას. ზოგი სწორია, ზოგი არასწორი, ზოგჯერ კი ერთზე მეტია სწორი.",
+    "writingAssistanceChoicesDescription": "აირჩიეთ პასუხი: ზოგი სწორია, ზოგი არასწორი, ზოგჯერ კი ერთზე მეტია სწორი.",
     "translatingLabel": "ითარგმნება…",
     "contentByCreator": "ავტორი: {name}",
     "turnPhoneUpright": "გადაატრიალეთ ტელეფონი ვერტიკალურად Pangea Chat-ის გამოსაყენებლად",
@@ -10996,5 +10989,22 @@
     "welcomePlaySlides": "სლაიდების დაკვრა",
     "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად.",
     "goalStatusInProgress": "მიზანი მიმდინარეობს",
-    "goalStatusNotStarted": "მიზანი არ დაწყებულა"
+    "goalStatusNotStarted": "მიზანი არ დაწყებულა",
+    "courseNumberLabel": "გელოდებათ: {count}",
+    "missionConversation": "საუბარი",
+    "xpToNextStar": "{xp} / {threshold} XP შემდეგ ვარსკვლავამდე",
+    "canDoCompletedActivities": "დასრულებული აქტივობები ({num})",
+    "canDoIncludedIn": "შედის",
+    "courseItinerary": "მარშრუტი",
+    "changeCoursePlan": "შეცვალეთ კურსის გეგმა",
+    "changeCoursePlanConfirmTitle": "კურსის გეგმის შეცვლა?",
+    "changeCoursePlanConfirmMessage": "სტუდენტები შეუერთდნენ ამ კურსს და შესაძლოა უკვე ჰქონდეთ პროგრესი. გეგმის შეცვლა ჩაანაცვლებს {canDos}-ს, რომლებზეც ისინი მუშაობენ.",
+    "editCurriculumInDashboard": "ხართ მასწავლებელი? შეგიძლიათ შეცვალოთ თქვენი კურსის სასწავლო გეგმა {dashboard}-ში.",
+    "xpKindGoals": "კომუნიკაციური მიზნები",
+    "xpKindTextMessaging": "ტექსტური შეტყობინებები",
+    "xpKindVoiceMessages": "ხმოვანი შეტყობინებები",
+    "xpKindCalls": "ხმოვანი/ვიდეო ზარები",
+    "xpKindPracticeExercises": "სავარჯიშოები",
+    "openCanDoPage": "გახსენით {canDo} გვერდი",
+    "sessionClosedToNewPlayers": "ძალიან გვიანია! ამ სესიაზე ახალი მოთამაშეების მიღება შეუძლებელია."
 }

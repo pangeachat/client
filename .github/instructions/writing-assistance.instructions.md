@@ -35,7 +35,7 @@ The span card appears above the input field and shows the selected match: its ca
 
 Selecting a correct choice replaces the text in the input field. An incorrect choice stays out of the message; selecting one turns it red, and a line under the choices says it is wrong.
 
-A learner who expects a corrector or a translator does not know that some choices are wrong on purpose. So under the choices, a tip says that writing assistance turns a correction or translation into a choice: some choices are right and some are wrong, and where the answer is subjective more than one can be right. The tip shows on every card with choices until the learner closes it, then stays closed. Other tips wait for a card opened after it is closed.
+A learner who expects a corrector or a translator does not know that some choices are wrong on purpose. So under the choices, a short tip tells the learner to pick a choice: some choices are right and some are wrong, and where the answer is subjective more than one can be right. The tip shows on every card with choices until the learner closes it, then stays closed. Other tips wait for a card opened after it is closed.
 
 For an accepted match, the span card shows `original → replacement` with an undo, which restores the original text and the choices.
 

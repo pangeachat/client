@@ -307,7 +307,7 @@ void main() {
 
     final row = await finishedRow(tester, courseId: roomB);
 
-    expect(find.text('Finished (2)'), findsOneWidget);
+    expect(find.text('Completed activities (2)'), findsOneWidget);
     expect(idsIn(row), ['shared', 'a1']);
     expect(row.timesCompletedByActivity!('a1'), 3);
     expect(row.xpByActivity('a1'), 90);
@@ -320,7 +320,7 @@ void main() {
 
     final row = await finishedRow(tester, courseId: roomB);
 
-    expect(find.text('Finished (1)'), findsOneWidget);
+    expect(find.text('Completed activities (1)'), findsOneWidget);
     expect(idsIn(row), ['a1-copy']);
     expect(row.timesCompletedByActivity!('a1-copy'), 2);
     expect(row.xpByActivity('a1-copy'), 60);

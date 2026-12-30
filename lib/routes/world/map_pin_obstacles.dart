@@ -18,6 +18,10 @@ class MapPinObstacles extends ChangeNotifier {
 
   final Set<RenderBox> _boxes = {};
 
+  /// The obstacles that are part of the phone's bottom menu
+  /// ([MapPinObstacle.inBottomMenu]).
+  final Set<RenderBox> _bottomMenuBoxes = {};
+
   /// Each obstacle's rect on screen at the last comparison; one with no area
   /// is left out.
   Map<RenderBox, Rect> _comparedRects = const {};
@@ -25,16 +29,43 @@ class MapPinObstacles extends ChangeNotifier {
   /// A comparison after the next frame is pending.
   bool _compareScheduled = false;
 
-  /// Lists [box] as an obstacle; [MapPinObstacle] adds its box on attach.
-  void add(RenderBox box) {
+  /// Lists [box] as an obstacle; [MapPinObstacle] adds its box on attach, and
+  /// again when [inBottomMenu] changes.
+  void add(RenderBox box, {required bool inBottomMenu}) {
     _boxes.add(box);
+    final changed = inBottomMenu
+        ? _bottomMenuBoxes.add(box)
+        : _bottomMenuBoxes.remove(box);
+    // The box may sit where it sat, so the comparison would see no change.
+    if (changed) _bottomMenuChanged = true;
     _scheduleCompare();
   }
 
   /// Drops [box]; [MapPinObstacle] removes its box on detach.
   void remove(RenderBox box) {
     _boxes.remove(box);
+    _bottomMenuBoxes.remove(box);
     _scheduleCompare();
+  }
+
+  /// An obstacle joined or left the bottom menu since the last comparison.
+  bool _bottomMenuChanged = false;
+
+  /// The top edge of the phone's bottom menu in [box]'s own coordinates: the
+  /// highest of the obstacles marked [MapPinObstacle.inBottomMenu]. Null when
+  /// none is drawn, as on a wide screen. Read from the last layout, like
+  /// [rectsIn].
+  double? bottomMenuTopIn(RenderBox box) {
+    double? top;
+    for (final obstacle in _bottomMenuBoxes) {
+      if (!_hasArea(obstacle)) continue;
+      final obstacleTop = MatrixUtils.transformRect(
+        obstacle.getTransformTo(box),
+        Offset.zero & obstacle.size,
+      ).top;
+      if (top == null || obstacleTop < top) top = obstacleTop;
+    }
+    return top;
   }
 
   /// Every obstacle's rect in [box]'s own coordinates: the space the map's
@@ -71,7 +102,8 @@ class MapPinObstacles extends ChangeNotifier {
             Offset.zero & box.size,
           ),
     };
-    final changed = !mapEquals(rects, _comparedRects);
+    final changed = _bottomMenuChanged || !mapEquals(rects, _comparedRects);
+    _bottomMenuChanged = false;
     _comparedRects = rects;
     if (_boxes.isNotEmpty) _scheduleCompare();
     // After the frame, so a listener may rebuild.

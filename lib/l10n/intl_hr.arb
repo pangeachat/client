@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-29 15:47:43.827045",
+    "@@last_modified": "2026-12-30 10:02:58.490108",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -3117,7 +3117,6 @@
     "speakingExercisesTooltip": "Govor",
     "duration": "Trajanje",
     "transcriptionFailed": "Neuspješno pretvaranje zvuka u tekst",
-    "aUserIsKnocking": "1 korisnik traži da se pridruži vašem tečaju",
     "usersAreKnocking": "{users} korisnika traži da se pridruže vašem tečaju",
     "failedToFetchTranscription": "Neuspjelo dohvaćanje transkripcije",
     "deleteEmptySpaceDesc": "Tečaj će biti izbrisan za sve sudionike. Ova radnja se ne može poništiti.",
@@ -5989,10 +5988,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10023,7 +10018,6 @@
     "tutorialOpenSessions": "Ovo su aktivnosti koje igraju drugi ljudi. Pridruži se jednoj za razgovor, ali imaj na umu da možda neće odmah odgovoriti.",
     "tutorialActivityRoles": "Ovo su uloge koje možeš igrati u ovoj aktivnosti. Odaberi onu koja te zanima!",
     "unlockActivitySummaries": "Otključaj sažetke aktivnosti",
-    "upNext": "Slijedi",
     "writingAssistanceSuggestion": "Prijedlog",
     "errorFetchingWordInfo": "Dohvaćanje informacija o riječi nije uspjelo",
     "contentCreatedBy": "Izradio",
@@ -10257,7 +10251,6 @@
     "practiceCanDo": "Vježbajte ovaj {canDo}",
     "canDoCircleComplete": "{canDo} {index}: dovršeno",
     "canDoCircleUpNext": "{canDo} {index}: sljedeće",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ovaj {canDo} je iz tečaja na jeziku {language}. Vaš napredak na njemu računa se samo dok učite {language}.",
     "canDoLanguageMismatchDesc": "Ovaj {canDo} je iz tečaja na jeziku {language}. Želite li promijeniti ciljni jezik na {language}?",
     "noCanDoActivitiesYet": "Još niste dovršili aktivnost za ovaj {canDo}. Pokrenite je iz svog tečaja.",
@@ -10519,7 +10512,7 @@
     "emailChangeAddress": "Promijeni adresu e-pošte",
     "emailLoadErrorTitle": "Nismo mogli učitati vaše postavke e-pošte",
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam opcije. Neke su točne, neke netočne, a ponekad je više njih točno.",
+    "writingAssistanceChoicesDescription": "Odaberite opciju: neke su točne, neke su pogrešne, a ponekad je više njih točno.",
     "translatingLabel": "Prevođenje…",
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno za korištenje Pangea Chata",
@@ -10535,5 +10528,22 @@
     "welcomePlaySlides": "Pokreni slajdove",
     "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli.",
     "goalStatusInProgress": "Cilj u tijeku",
-    "goalStatusNotStarted": "Cilj nije započet"
+    "goalStatusNotStarted": "Cilj nije započet",
+    "courseNumberLabel": "Čeka te: {count}",
+    "missionConversation": "Razgovor",
+    "xpToNextStar": "{xp} / {threshold} XP do sljedeće zvjezdice",
+    "canDoCompletedActivities": "Dovršene aktivnosti ({num})",
+    "canDoIncludedIn": "Uključeno u",
+    "courseItinerary": "Plan puta",
+    "changeCoursePlan": "Promijeni plan tečaja",
+    "changeCoursePlanConfirmTitle": "Promijeniti plan tečaja?",
+    "changeCoursePlanConfirmMessage": "Učenici su se pridružili ovom tečaju i možda već imaju napredak u njemu. Promjenom plana zamjenjuju se {canDos} na kojima rade.",
+    "editCurriculumInDashboard": "Jeste li edukator? Nastavni plan tečaja možete urediti na {dashboard}.",
+    "xpKindGoals": "Komunikacijski ciljevi",
+    "xpKindTextMessaging": "Tekstualne poruke",
+    "xpKindVoiceMessages": "Glasovne poruke",
+    "xpKindCalls": "Glasovni/video pozivi",
+    "xpKindPracticeExercises": "Vježbe za praksu",
+    "openCanDoPage": "Otvori stranicu {canDo}",
+    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače."
 }

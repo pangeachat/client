@@ -138,19 +138,36 @@ class _CourseRead {
 /// [CourseMissions.load] for an open page: null until the courses are read,
 /// then read again while a Can-Do's translation is on its way.
 class CourseMissionsLoader extends ValueNotifier<List<CourseMissions>?> {
-  CourseMissionsLoader(Client client) : super(null) {
+  CourseMissionsLoader(Client client)
+    : super(_lastUserId == client.userID ? _last : null) {
+    _userId = client.userID;
     _load(client);
   }
+
+  /// What the last loader showed, so the next page opens on it at once (the
+  /// list, then a Can-Do's page, then the list again) and reads again behind
+  /// it. Kept per account.
+  static List<CourseMissions>? _last;
+  static String? _lastUserId;
+  String? _userId;
 
   List<_CourseRead> _reads = const [];
   final Map<_CourseRead, PendingTranslationReread<QuestOutline>> _rereads = {};
   bool _disposed = false;
 
   static Future<List<_CourseRead>> _readAll(Client client) async {
-    final reads = <_CourseRead>[];
-    for (final room in client.joinedCourseRooms) {
+    // Together, not one after another: a learner in several courses waited
+    // for each course's read in turn.
+    final reads = await Future.wait([
+      for (final room in client.joinedCourseRooms) _read(room),
+    ]);
+    return reads.nonNulls.toList();
+  }
+
+  static Future<_CourseRead?> _read(Room room) async {
+    {
       final questId = room.coursePlan?.uuid;
-      if (questId == null) continue;
+      if (questId == null) return null;
       // Read as the course page reads it, with the course's own copy: a
       // Can-Do a teacher added is only listed when asked for.
       final rules = room.courseListRules;
@@ -164,10 +181,9 @@ class CourseMissionsLoader extends ValueNotifier<List<CourseMissions>?> {
       // silent-ok: a course whose outline fails is reported where it loads
       // (reportCourseOutlineFailure, once per room per session); this page
       // lists what resolved and leaves that course's sessions to the tail.
-      if (listing == null) continue;
-      reads.add(_CourseRead(room, questId, rules, listing));
+      if (listing == null) return null;
+      return _CourseRead(room, questId, rules, listing);
     }
-    return reads;
   }
 
   Future<void> _load(Client client) async {
@@ -187,10 +203,14 @@ class CourseMissionsLoader extends ValueNotifier<List<CourseMissions>?> {
     _show();
   }
 
-  void _show() => value = [
-    for (final read in _reads)
-      read.shown(translating: _rereads[read]!.isActive),
-  ];
+  void _show() {
+    value = [
+      for (final read in _reads)
+        read.shown(translating: _rereads[read]!.isActive),
+    ];
+    _last = value;
+    _lastUserId = _userId;
+  }
 
   @override
   void dispose() {
@@ -276,7 +296,7 @@ class _ActivityArchiveState extends State<ActivityArchive> {
                   MaxWidthBody(
                     showBorder: false,
                     withScrolling: false,
-                    padding: .only(top: 48),
+                    padding: EdgeInsets.zero,
                     addVerticalPadding: false,
                     child: InstructionsInlineTooltip(
                       instructionsEnum: archive.isEmpty && !hasCourses
@@ -297,18 +317,43 @@ class _ActivityArchiveState extends State<ActivityArchive> {
                           addVerticalPadding: false,
                           child: ValueListenableBuilder(
                             valueListenable: _courses,
-                            builder: (context, courses, _) =>
-                                ValueListenableBuilder(
-                                  valueListenable:
-                                      QuestObjectivesLoader.sharedProgression,
-                                  builder: (context, progression, _) =>
-                                      _ObjectiveList(
-                                        courses: courses ?? const [],
-                                        progression: progression,
-                                        archive: archive,
-                                        selectedRoomId: selectedRoomId,
+                            // Not read yet is not "in no course": listing
+                            // now would put every session under "Other
+                            // activities" and move them once the Can-Dos
+                            // arrive.
+                            builder: (context, courses, _) => ValueListenableBuilder(
+                              valueListenable:
+                                  QuestObjectivesLoader.sharedProgression,
+                              builder: (context, progression, _) =>
+                                  // Progress not resolved yet is not zero XP
+                                  // either: a row would read "0 / 1,000 XP"
+                                  // for a learner whose XP is only unknown.
+                                  (courses == null ||
+                                          !QuestObjectivesLoader
+                                              .sharedProgressionReady) &&
+                                      hasCourses
+                                  ? Semantics(
+                                      label: L10n.of(context).loadingPleaseWait,
+                                      child: ListView(
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        children: [
+                                          for (
+                                            var i = 0;
+                                            i < MissionTileSkeleton.rows;
+                                            i++
+                                          )
+                                            const MissionTileSkeleton(),
+                                        ],
                                       ),
-                                ),
+                                    )
+                                  : _ObjectiveList(
+                                      courses: courses ?? const [],
+                                      progression: progression,
+                                      archive: archive,
+                                      selectedRoomId: selectedRoomId,
+                                    ),
+                            ),
                           ),
                         ),
                 ),
@@ -390,6 +435,7 @@ class _ObjectiveListState extends State<_ObjectiveList> {
             group: group,
             progress: quest?.rollup[missionId],
             stars: progression.stars.starsOf(missionId),
+            bestXp: progression.stars.bestXpOf(missionId),
             courseId: course.room.id,
             selected: missionId == selectedMissionId,
           ),

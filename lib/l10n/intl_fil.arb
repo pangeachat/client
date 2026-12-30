@@ -1926,7 +1926,6 @@
     "speakingExercisesTooltip": "Pagsasalita",
     "duration": "Tagal",
     "transcriptionFailed": "Nabigo sa pag-transcribe ng audio",
-    "aUserIsKnocking": "Isang user ang humihiling na sumali sa iyong kurso",
     "usersAreKnocking": "{users} na mga user ang humihiling na sumali sa iyong kurso",
     "failedToFetchTranscription": "Nabigong makuha ang transkripsyon",
     "deleteEmptySpaceDesc": "Ang kurso ay tatanggalin para sa lahat ng kalahok. Hindi maaaring baligtarin ang aksyong ito.",
@@ -2041,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-29 15:47:43.090473",
+    "@@last_modified": "2026-12-30 10:02:56.881314",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -6423,10 +6422,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -10444,7 +10439,6 @@
     "tutorialOpenSessions": "Ito ang mga activity na nilalaro ng ibang tao. Sumali sa isa para mag-chat, ngunit magkaroon ng kamalayan na maaaring hindi sila agad tumugon.",
     "tutorialActivityRoles": "Ito ang mga role na maaari mong gampanan sa activity na ito. Piliin ang isa na interesado ka!",
     "unlockActivitySummaries": "I-unlock ang mga buod ng aktibidad",
-    "upNext": "Susunod",
     "writingAssistanceSuggestion": "Mungkahi",
     "errorFetchingWordInfo": "Nabigong kunin ang impormasyon ng salita",
     "contentCreatedBy": "Ginawa ni",
@@ -10678,7 +10672,6 @@
     "practiceCanDo": "Sanayin ang {canDo} na ito",
     "canDoCircleComplete": "{canDo} {index}: kumpleto",
     "canDoCircleUpNext": "{canDo} {index}: susunod",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ang {canDo} na ito ay mula sa isang kurso sa {language}. Ang iyong pag-unlad dito ay mabibilang lamang habang ikaw ay nag-aaral ng {language}.",
     "canDoLanguageMismatchDesc": "Ang {canDo} na ito ay mula sa isang kurso sa {language}. Palitan ang iyong target na wika sa {language}?",
     "noCanDoActivitiesYet": "Hindi mo pa nakumpleto ang isang aktibidad para sa {canDo} na ito. Magsimula ng isa mula sa iyong kurso.",
@@ -10940,7 +10933,7 @@
     "emailChangeAddress": "Baguhin ang email address",
     "emailLoadErrorTitle": "Hindi namin ma-load ang iyong mga setting ng email",
     "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
-    "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama.",
+    "writingAssistanceChoicesDescription": "Pumili ng sagot: may tama, may mali, at minsan higit sa isa ang tama.",
     "translatingLabel": "Isinasalin…",
     "contentByCreator": "Ni {name}",
     "turnPhoneUpright": "Itayo nang patayo ang iyong telepono para magamit ang Pangea Chat",
@@ -10956,5 +10949,22 @@
     "welcomePlaySlides": "I-play ang mga slide",
     "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito.",
     "goalStatusInProgress": "Kasalukuyang ginagawa ang layunin",
-    "goalStatusNotStarted": "Hindi pa nasisimulan ang layunin"
+    "goalStatusNotStarted": "Hindi pa nasisimulan ang layunin",
+    "courseNumberLabel": "Naghihintay sa iyo: {count}",
+    "missionConversation": "Pag-uusap",
+    "xpToNextStar": "{xp} / {threshold} XP para sa susunod na bituin",
+    "canDoCompletedActivities": "Nakumpletong aktibidad ({num})",
+    "canDoIncludedIn": "Kasama sa",
+    "courseItinerary": "Itineraryo",
+    "changeCoursePlan": "Baguhin ang plano ng kurso",
+    "changeCoursePlanConfirmTitle": "Baguhin ang plano ng kurso?",
+    "changeCoursePlanConfirmMessage": "Sumali na ang mga mag-aaral sa kursong ito at maaaring mayroon nang progreso dito. Ang pagbabago ng plano ay papalit sa mga {canDos} na kanilang ginagawa.",
+    "editCurriculumInDashboard": "Ikaw ba ay isang tagapagturo? Maaari mong i-edit ang kurikulum ng iyong kurso sa {dashboard}.",
+    "xpKindGoals": "Mga layunin sa komunikasyon",
+    "xpKindTextMessaging": "Pagmemensahe ng text",
+    "xpKindVoiceMessages": "Mga voice message",
+    "xpKindCalls": "Mga tawag sa boses/video",
+    "xpKindPracticeExercises": "Mga pagsasanay",
+    "openCanDoPage": "Buksan ang pahina ng {canDo}",
+    "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-29 15:47:42.415042",
+    "@@last_modified": "2026-12-30 10:02:58.025448",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -3016,7 +3016,6 @@
     "speakingExercisesTooltip": "Mluvení",
     "duration": "Doba trvání",
     "transcriptionFailed": "Nepodařilo se přepsat zvuk",
-    "aUserIsKnocking": "1 uživatel žádá o připojení k vašemu kurzu",
     "usersAreKnocking": "{users} uživatelů žádá o připojení k vašemu kurzu",
     "failedToFetchTranscription": "Nepodařilo se načíst přepis",
     "deleteEmptySpaceDesc": "Kurz bude smazán pro všechny účastníky. Tato akce nelze vrátit zpět.",
@@ -6058,10 +6057,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10078,7 +10073,6 @@
     "tutorialOpenSessions": "Toto jsou aktivity, které hrají jiní lidé. Připoj se k jedné a chatuj, ale měj na paměti, že nemusí hned odpovědět.",
     "tutorialActivityRoles": "Toto jsou role, které můžeš v této aktivitě hrát. Vyber si tu, která tě zajímá!",
     "unlockActivitySummaries": "Odemknout souhrny aktivit",
-    "upNext": "Další",
     "writingAssistanceSuggestion": "Návrh",
     "errorFetchingWordInfo": "Nepodařilo se načíst informace o slově",
     "contentCreatedBy": "Vytvořil",
@@ -10312,7 +10306,6 @@
     "practiceCanDo": "Procvičte si toto {canDo}",
     "canDoCircleComplete": "{canDo} {index}: dokončeno",
     "canDoCircleUpNext": "{canDo} {index}: další na řadě",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Toto {canDo} je z kurzu v jazyce {language}. Váš pokrok se počítá pouze, když se učíte {language}.",
     "canDoLanguageMismatchDesc": "Toto {canDo} je z kurzu v jazyce {language}. Změnit cílový jazyk na {language}?",
     "noCanDoActivitiesYet": "Zatím jste pro toto {canDo} nedokončili žádnou aktivitu. Spusťte ji z vašeho kurzu.",
@@ -10574,7 +10567,7 @@
     "emailChangeAddress": "Změnit e-mailovou adresu",
     "emailLoadErrorTitle": "Nepodařilo se nám načíst vaše nastavení e-mailu",
     "emailLoadErrorBody": "Zkontrolujte připojení a zkuste to znovu.",
-    "writingAssistanceChoicesDescription": "Pangea Chat vaši zprávu nejen opraví nebo přeloží. Nabízí vám možnosti. Některé jsou správné a některé špatné, a někdy je správných více.",
+    "writingAssistanceChoicesDescription": "Vyberte si: některé jsou správné, některé špatné a někdy je správných více.",
     "translatingLabel": "Překládám…",
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Otočte telefon svisle, abyste mohli používat Pangea Chat",
@@ -10590,5 +10583,22 @@
     "welcomePlaySlides": "Přehrát snímky",
     "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli.",
     "goalStatusInProgress": "Cíl probíhá",
-    "goalStatusNotStarted": "Cíl nezapočat"
+    "goalStatusNotStarted": "Cíl nezapočat",
+    "courseNumberLabel": "Čeká na vás: {count}",
+    "missionConversation": "Konverzace",
+    "xpToNextStar": "{xp} / {threshold} XP k další hvězdě",
+    "canDoCompletedActivities": "Dokončené aktivity ({num})",
+    "canDoIncludedIn": "Zahrnuto v",
+    "courseItinerary": "Itinerář",
+    "changeCoursePlan": "Změnit plán kurzu",
+    "changeCoursePlanConfirmTitle": "Změnit plán kurzu?",
+    "changeCoursePlanConfirmMessage": "Studenti se připojili k tomuto kurzu a mohou v něm již mít pokrok. Změna plánu nahradí {canDos}, na kterých pracují.",
+    "editCurriculumInDashboard": "Jste pedagog? Osnovu kurzu můžete upravit v {dashboard}.",
+    "xpKindGoals": "Komunikativní cíle",
+    "xpKindTextMessaging": "Textové zprávy",
+    "xpKindVoiceMessages": "Hlasové zprávy",
+    "xpKindCalls": "Hlasové/video hovory",
+    "xpKindPracticeExercises": "Cvičení",
+    "openCanDoPage": "Otevřít stránku {canDo}",
+    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči."
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
-import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
+import 'package:fluffychat/routes/world/mobile_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_level_fallback_notice.dart';
 import 'package:fluffychat/widgets/pangea_search_bar.dart';
@@ -173,19 +173,11 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
           // web overlay, where the field leads and the filters/message pin
           // under it — so the diagnosis reads first, then the filters to act on.
           if (verdict != MapEmptyVerdict.none) ...[
-            // Right-aligned (content-width), so it sits above the filter button
-            // on the same right edge as the rest of the narrow chrome rather
-            // than spanning from the far left.
-            Align(
-              alignment: Alignment.centerRight,
-              child: MapPinObstacle(
-                child: WorldMapEmptyViewCard(
-                  verdict: verdict,
-                  canZoomOut: widget.canZoomOut?.call() ?? false,
-                  onWidenSearch: () => widget.onWidenSearch?.call(),
-                  onZoomOut: () => widget.onZoomOut?.call(),
-                ),
-              ),
+            MobileMapEmptyViewCard(
+              verdict: verdict,
+              canZoomOut: widget.canZoomOut?.call() ?? false,
+              onWidenSearch: () => widget.onWidenSearch?.call(),
+              onZoomOut: () => widget.onZoomOut?.call(),
             ),
             const SizedBox(height: 8),
           ],
@@ -209,6 +201,7 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
           // with the same elevation/radius/colour, so wrapping doubled the
           // floating bar's shadow.
           MapPinObstacle(
+            inBottomMenu: true,
             child: PangeaSearchBar(
               // The scope's hint, not a fixed one: the tooltip and Semantics
               // label above already read from it — a hardcoded label would

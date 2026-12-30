@@ -3391,7 +3391,6 @@
     "speakingExercisesTooltip": "Гаварэнне",
     "duration": "Тэрмін",
     "transcriptionFailed": "Не ўдалося транскрыбаваць аўдыё",
-    "aUserIsKnocking": "1 карыстальнік запытваецца далучыцца да вашага курса",
     "usersAreKnocking": "{users} карыстальнікаў запытваюцца далучыцца да вашага курса",
     "failedToFetchTranscription": "Не ўдалося атрымаць транскрыпцыю",
     "deleteEmptySpaceDesc": "Курс будзе выдалены для ўсіх удзельнікаў. Гэты дзеянне нельга адмяніць.",
@@ -3496,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-29 15:47:41.495355",
+    "@@last_modified": "2026-12-30 10:02:55.396701",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9604,7 +9599,6 @@
     "tutorialOpenSessions": "Гэта заданні, у якія гуляюць іншыя людзі. Далучайцеся да аднаго, каб пагутарыць, але майце на ўвазе, што яны могуць не адказаць адразу.",
     "tutorialActivityRoles": "Гэта ролі, якія вы можаце выконваць у гэтым заданні. Выберыце тую, якая вас цікавіць!",
     "unlockActivitySummaries": "Разблакіраваць зводкі актыўнасці",
-    "upNext": "Далей",
     "writingAssistanceSuggestion": "Прапанова",
     "errorFetchingWordInfo": "Не атрымалася атрымаць інфармацыю пра слова",
     "contentCreatedBy": "Створана",
@@ -9838,7 +9832,6 @@
     "practiceCanDo": "Практыкуйце гэты {canDo}",
     "canDoCircleComplete": "{canDo} {index}: завершана",
     "canDoCircleUpNext": "{canDo} {index}: наступны",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Гэты {canDo} з курса на {language}. Ваш прагрэс па ім залічваецца толькі падчас вывучэння {language}.",
     "canDoLanguageMismatchDesc": "Гэты {canDo} з курса на {language}. Пераключыць мэтавую мову на {language}?",
     "noCanDoActivitiesYet": "Вы яшчэ не выканалі заданне для гэтага {canDo}. Пачніце адно са свайго курса.",
@@ -10100,7 +10093,7 @@
     "emailChangeAddress": "Змяніць адрас электроннай пошты",
     "emailLoadErrorTitle": "Не ўдалося загрузіць вашыя налады электроннай пошты",
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
+    "writingAssistanceChoicesDescription": "Выберыце варыянт: некаторыя правільныя, некаторыя няправільныя, а часам правільных некалькі.",
     "translatingLabel": "Перакладаецца…",
     "contentByCreator": "Ад {name}",
     "turnPhoneUpright": "Павярніце тэлефон вертыкальна, каб выкарыстоўваць Pangea Chat",
@@ -10116,5 +10109,22 @@
     "welcomePlaySlides": "Прайграць слайды",
     "courseCanDoListNewerFormat": "Спіс {canDo} гэтага курса быў захаваны ў больш новай версіі праграмы. Абнавіце праграму, каб убачыць яго.",
     "goalStatusInProgress": "Мэта ў працэсе",
-    "goalStatusNotStarted": "Мэта не пачата"
+    "goalStatusNotStarted": "Мэта не пачата",
+    "courseNumberLabel": "Чакаюць вас: {count}",
+    "missionConversation": "Размова",
+    "xpToNextStar": "{xp} / {threshold} XP да наступнай зоркі",
+    "canDoCompletedActivities": "Выкананыя дзеянні ({num})",
+    "canDoIncludedIn": "Уключана ў",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Змяніць план курса",
+    "changeCoursePlanConfirmTitle": "Змяніць план курса?",
+    "changeCoursePlanConfirmMessage": "Студэнты далучыліся да гэтага курса і, магчыма, ужо маюць прагрэс у ім. Змена плана заменіць {canDos}, над якімі яны працуюць.",
+    "editCurriculumInDashboard": "Вы выкладчык? Вы можаце рэдагаваць праграму курса ў {dashboard}.",
+    "xpKindGoals": "Камунікатыўныя мэты",
+    "xpKindTextMessaging": "Тэкставыя паведамленні",
+    "xpKindVoiceMessages": "Галасавыя паведамленні",
+    "xpKindCalls": "Галасавыя/відэа званкі",
+    "xpKindPracticeExercises": "Практыкаванні",
+    "openCanDoPage": "Адкрыць старонку {canDo}",
+    "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў."
 }

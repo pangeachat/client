@@ -68,6 +68,9 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   final ValueNotifier<List<String>?> coursemateIds = ValueNotifier(null);
 
   StreamSubscription? _roomStateSub;
+  StreamSubscription? _memberChangeSub;
+  bool _rereadingSession = false;
+  bool _rereadSessionAgain = false;
   bool _openedChat = false;
 
   @override
@@ -82,6 +85,13 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     _roomStateSub = widget.room.client.onRoomState.stream
         .where((update) => update.roomId == widget.room.id)
         .listen((_) => _openChatOnceStarted());
+    // From the sync, not [Client.onRoomState]: that stream also carries each
+    // member [Room.requestParticipants] loads, which the ping button asks for
+    // on every build, and it leaves out a member who left a room whose
+    // members are not loaded yet.
+    _memberChangeSub = widget.room.client.onSync.stream
+        .where(_carriesMemberChange)
+        .listen((_) => _rereadSessionOnMemberChange());
     _openChatOnceStarted();
     OpenSessionNotice.offerBotIn.addListener(_offerBotIfOpenedFromNotice);
     WidgetsBinding.instance.addPostFrameCallback(
@@ -108,6 +118,7 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   @override
   void dispose() {
     _roomStateSub?.cancel();
+    _memberChangeSub?.cancel();
     OpenSessionNotice.offerBotIn.removeListener(_offerBotIfOpenedFromNotice);
     _pingCooldown?.cancel();
     _clockTimer?.cancel();
@@ -167,7 +178,8 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   /// can see which one this is.
   Room? get course => widget.room.sourceCourse;
 
-  bool get showPingCourse => course != null;
+  bool get showPingCourse =>
+      course != null && !widget.controller.sessionClosedToNewMembers;
 
   bool get showInviteOptions => widget.room.isRoomAdmin;
 
@@ -240,9 +252,43 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   @override
   Set<String> completedGoalIdsForRole(String id) => {};
 
+  /// Whether a new member can still join depends on who is in the room, and
+  /// only the server can say ([RoomSummaryResponse.closedToNewMembers]), so a
+  /// member coming or going re-reads the page's sessions. The page's last
+  /// read stands when this one fails.
+  /// One read at a time; changes that land during it share one more read.
+  Future<void> _rereadSessionOnMemberChange() async {
+    if (_rereadingSession) {
+      _rereadSessionAgain = true;
+      return;
+    }
+    _rereadingSession = true;
+    do {
+      _rereadSessionAgain = false;
+      try {
+        await widget.controller.refreshSummaries();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
+      }
+    } while (_rereadSessionAgain && mounted);
+    _rereadingSession = false;
+    if (mounted) setState(() {});
+  }
+
+  bool _carriesMemberChange(SyncUpdate sync) {
+    final update = sync.rooms?.join?[widget.room.id];
+    if (update == null) return false;
+    return [
+      ...?update.state,
+      ...?update.timeline?.events,
+    ].any((event) => event.type == EventTypes.RoomMember);
+  }
+
   Future<bool> get canPingParticipants async {
     final course = this.course;
     if (course == null) return false;
+    // A ping would call coursemates to a join that can only fail.
+    if (widget.controller.sessionClosedToNewMembers) return false;
     if (_pingCooldown != null && _pingCooldown!.isActive) return false;
 
     final courseParticipants = await course.requestParticipants(

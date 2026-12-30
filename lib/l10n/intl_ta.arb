@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:48.509371",
+    "@@last_modified": "2026-12-30 10:03:03.848911",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -3310,7 +3310,6 @@
     "speakingExercisesTooltip": "பேசுதல்",
     "duration": "காலம்",
     "transcriptionFailed": "ஒலி உரைமாற்றம் தோல்வியுற்றது",
-    "aUserIsKnocking": "1 பயனர் உங்கள் பாடத்திட்டத்தில் சேர விரும்புகிறார்",
     "usersAreKnocking": "{users} பயனர்கள் உங்கள் பாடத்துக்கு சேர வேண்டுமென கேட்டு வருகின்றனர்",
     "failedToFetchTranscription": "பதிவை பெற முடியவில்லை",
     "deleteEmptySpaceDesc": "பாடத்திலுள்ள அனைத்து பங்கேற்பாளர்களுக்கும் இது நீக்கப்படும். இந்த நடவடிக்கை திரும்ப முடியாது.",
@@ -5658,10 +5657,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9682,7 +9677,6 @@
     "tutorialOpenSessions": "இவை மற்றவர்கள் விளையாடும் செயல்பாடுகள். அரட்டையடிக்க ஒன்றில் சேரவும், ஆனால் அவர்கள் உடனடியாக பதிலளிக்காமல் இருக்கலாம் என்பதை நினைவில் கொள்ளவும்.",
     "tutorialActivityRoles": "இந்தச் செயல்பாட்டில் நீங்கள் விளையாடக்கூடிய பாத்திரங்கள் இவை. உங்களுக்கு விருப்பமானதைத் தேர்ந்தெடுங்கள்!",
     "unlockActivitySummaries": "செயல்பாட்டுச் சுருக்கங்களைத் திறக்கவும்",
-    "upNext": "அடுத்து",
     "writingAssistanceSuggestion": "பரிந்துரை",
     "errorFetchingWordInfo": "வார்த்தைத் தகவலைப் பெறத் தவறிவிட்டது",
     "contentCreatedBy": "உருவாக்கியவர்",
@@ -9916,7 +9910,6 @@
     "practiceCanDo": "இந்த {canDo}ஐப் பயிற்சி செய்யுங்கள்",
     "canDoCircleComplete": "{canDo} {index}: முடிந்தது",
     "canDoCircleUpNext": "{canDo} {index}: அடுத்து",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. நீங்கள் {language}ஐக் கற்கும்போது மட்டுமே இதில் உங்கள் முன்னேற்றம் கணக்கிடப்படும்.",
     "canDoLanguageMismatchDesc": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. உங்கள் இலக்கு மொழியை {language}க்கு மாற்றவா?",
     "noCanDoActivitiesYet": "இந்த {canDo}க்கான எந்தச் செயலையும் நீங்கள் இன்னும் முடிக்கவில்லை. உங்கள் பாடத்திட்டத்திலிருந்து ஒன்றைத் தொடங்குங்கள்.",
@@ -10178,7 +10171,7 @@
     "emailChangeAddress": "மின்னஞ்சல் முகவரியை மாற்று",
     "emailLoadErrorTitle": "உங்கள் மின்னஞ்சல் அமைப்புகளை எங்களால் ஏற்ற முடியவில்லை",
     "emailLoadErrorBody": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
-    "writingAssistanceChoicesDescription": "Pangea Chat உங்கள் செய்தியைத் திருத்துவது அல்லது மொழிபெயர்ப்பது மட்டுமல்ல. அது உங்களுக்குத் தேர்வுகளை வழங்குகிறது. சில சரியானவை, சில தவறானவை, சில சமயங்களில் ஒன்றுக்கு மேற்பட்டவை சரியானவை.",
+    "writingAssistanceChoicesDescription": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்: சில சரியானவை, சில தவறானவை, சில சமயங்களில் ஒன்றுக்கு மேற்பட்டவை சரியானவை.",
     "translatingLabel": "மொழிபெயர்க்கிறது…",
     "contentByCreator": "{name} மூலம்",
     "turnPhoneUpright": "Pangea Chatடைப் பயன்படுத்த உங்கள் மொபைலை நிமிர்ந்து பிடியுங்கள்",
@@ -10194,5 +10187,22 @@
     "welcomePlaySlides": "ஸ்லைடுகளை இயக்கு",
     "courseCanDoListNewerFormat": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல், பயன்பாட்டின் புதிய பதிப்பைக் கொண்டு சேமிக்கப்பட்டது. அதைப் பார்க்க பயன்பாட்டைப் புதுப்பிக்கவும்.",
     "goalStatusInProgress": "இலக்கு செயல்பாட்டில் உள்ளது",
-    "goalStatusNotStarted": "இலக்கு தொடங்கப்படவில்லை"
+    "goalStatusNotStarted": "இலக்கு தொடங்கப்படவில்லை",
+    "courseNumberLabel": "உங்களுக்காக காத்திருக்கிறது: {count}",
+    "missionConversation": "உரையாடல்",
+    "xpToNextStar": "அடுத்த நட்சத்திரத்திற்கு {xp} / {threshold} XP",
+    "canDoCompletedActivities": "முடிக்கப்பட்ட செயல்பாடுகள் ({num})",
+    "canDoIncludedIn": "இதில் சேர்க்கப்பட்டுள்ளது",
+    "courseItinerary": "பயணத்திட்டம்",
+    "changeCoursePlan": "பாடத்திட்டத்தை மாற்று",
+    "changeCoursePlanConfirmTitle": "பாடத்திட்டத்தை மாற்றவா?",
+    "changeCoursePlanConfirmMessage": "மாணவர்கள் இந்தப் பாடத்தில் சேர்ந்துள்ளனர், மேலும் அதில் ஏற்கனவே முன்னேற்றம் அடைந்திருக்கலாம். திட்டத்தை மாற்றுவது அவர்கள் செய்து வரும் {canDos} ஐ மாற்றும்.",
+    "editCurriculumInDashboard": "நீங்கள் ஒரு கல்வியாளரா? உங்கள் பாடத்திட்டத்தை {dashboard} இல் திருத்தலாம்.",
+    "xpKindGoals": "தொடர்பு இலக்குகள்",
+    "xpKindTextMessaging": "உரைச் செய்தியிடல்",
+    "xpKindVoiceMessages": "குரல் செய்திகள்",
+    "xpKindCalls": "குரல்/வீடியோ அழைப்புகள்",
+    "xpKindPracticeExercises": "பயிற்சிப் பயிற்சிகள்",
+    "openCanDoPage": "{canDo} பக்கத்தைத் திறக்கவும்",
+    "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது."
 }

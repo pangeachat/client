@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:47.180934",
+    "@@last_modified": "2026-12-30 10:03:02.374150",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2876,7 +2876,6 @@
     "speakingExercisesTooltip": "Vorbire",
     "duration": "Durată",
     "transcriptionFailed": "Nu s-a reușit transcrierea audio",
-    "aUserIsKnocking": "Un utilizator solicită să se alăture cursului tău",
     "usersAreKnocking": "{users} utilizatori solicită să se alăture cursului tău",
     "failedToFetchTranscription": "Nu s-a reușit preluarea transcrierii",
     "deleteEmptySpaceDesc": "Cursul va fi șters pentru toți participanții. Această acțiune nu poate fi anulată.",
@@ -6282,10 +6281,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10316,7 +10311,6 @@
     "tutorialOpenSessions": "Acestea sunt activități pe care le joacă alte persoane. Alătură-te uneia pentru a conversa, dar reține că s-ar putea să nu răspundă imediat.",
     "tutorialActivityRoles": "Acestea sunt rolurile pe care le poți juca în această activitate. Alege-l pe cel care te interesează!",
     "unlockActivitySummaries": "Deblocați rezumatele activităților",
-    "upNext": "Urmează",
     "writingAssistanceSuggestion": "Sugestie",
     "errorFetchingWordInfo": "Nu s-au putut prelua informațiile despre cuvânt",
     "contentCreatedBy": "Creat de",
@@ -10550,7 +10544,6 @@
     "practiceCanDo": "Exersează acest {canDo}",
     "canDoCircleComplete": "{canDo} {index}: complet",
     "canDoCircleUpNext": "{canDo} {index}: urmează",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Acest {canDo} provine dintr-un curs în {language}. Progresul tău la acesta contează doar în timp ce înveți {language}.",
     "canDoLanguageMismatchDesc": "Acest {canDo} provine dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
     "noCanDoActivitiesYet": "Nu ai finalizat încă nicio activitate pentru acest {canDo}. Începe una din cursul tău.",
@@ -10812,7 +10805,7 @@
     "emailChangeAddress": "Schimbă adresa de e-mail",
     "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
+    "writingAssistanceChoicesDescription": "Alege o variantă: unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
     "translatingLabel": "Se traduce...",
     "contentByCreator": "De {name}",
     "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat",
@@ -10828,5 +10821,22 @@
     "welcomePlaySlides": "Redă slide-urile",
     "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea.",
     "goalStatusInProgress": "Obiectiv în desfășurare",
-    "goalStatusNotStarted": "Obiectiv neînceput"
+    "goalStatusNotStarted": "Obiectiv neînceput",
+    "courseNumberLabel": "Te așteaptă: {count}",
+    "missionConversation": "Conversație",
+    "xpToNextStar": "{xp} / {threshold} XP până la următoarea stea",
+    "canDoCompletedActivities": "Activități finalizate ({num})",
+    "canDoIncludedIn": "Inclus în",
+    "courseItinerary": "Itinerar",
+    "changeCoursePlan": "Schimbă planul cursului",
+    "changeCoursePlanConfirmTitle": "Schimbi planul cursului?",
+    "changeCoursePlanConfirmMessage": "Elevii s-au înscris la acest curs și este posibil să fi progresat deja. Schimbarea planului înlocuiește {canDos} la care lucrează.",
+    "editCurriculumInDashboard": "Ești educator? Poți edita programa cursului tău în {dashboard}.",
+    "xpKindGoals": "Obiective comunicative",
+    "xpKindTextMessaging": "Mesaje text",
+    "xpKindVoiceMessages": "Mesaje vocale",
+    "xpKindCalls": "Apeluri voce/video",
+    "xpKindPracticeExercises": "Exerciții de practică",
+    "openCanDoPage": "Deschide pagina {canDo}",
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi."
 }

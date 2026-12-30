@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-29 15:47:42.437397",
+    "@@last_modified": "2026-12-30 10:02:56.225232",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -3422,7 +3422,6 @@
     "speakingExercisesTooltip": "Sprechen",
     "duration": "Dauer",
     "transcriptionFailed": "Transkription des Audios fehlgeschlagen",
-    "aUserIsKnocking": "Ein Benutzer bittet, deinem Kurs beizutreten",
     "usersAreKnocking": "{users} Benutzer bitten, deinem Kurs beizutreten",
     "failedToFetchTranscription": "Transkription konnte nicht abgerufen werden",
     "deleteEmptySpaceDesc": "Der Kurs wird für alle Teilnehmer gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -5757,10 +5756,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9577,7 +9572,6 @@
     "tutorialOpenSessions": "Das sind Aktivitäten, die andere Leute spielen. Nimm an einer teil, um zu chatten, aber sei dir bewusst, dass sie möglicherweise nicht sofort antworten.",
     "tutorialActivityRoles": "Das sind die Rollen, die du in dieser Aktivität spielen kannst. Wähle diejenige, die dich interessiert!",
     "unlockActivitySummaries": "Aktivitätsübersichten freischalten",
-    "upNext": "Als Nächstes",
     "writingAssistanceSuggestion": "Vorschlag",
     "errorFetchingWordInfo": "Fehler beim Abrufen der Wortinformationen",
     "contentCreatedBy": "Erstellt von",
@@ -9811,7 +9805,6 @@
     "practiceCanDo": "Dieses {canDo} üben",
     "canDoCircleComplete": "{canDo} {index}: abgeschlossen",
     "canDoCircleUpNext": "{canDo} {index}: als Nächstes",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dieses {canDo} stammt aus einem Kurs in {language}. Dein Fortschritt zählt nur, solange du {language} lernst.",
     "canDoLanguageMismatchDesc": "Dieses {canDo} stammt aus einem Kurs in {language}. Möchtest du deine Zielsprache auf {language} umstellen?",
     "noCanDoActivitiesYet": "Du hast noch keine Aktivität für dieses {canDo} abgeschlossen. Starte eine aus deinem Kurs.",
@@ -10073,7 +10066,7 @@
     "emailChangeAddress": "E-Mail-Adresse ändern",
     "emailLoadErrorTitle": "Wir konnten deine E-Mail-Einstellungen nicht laden",
     "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig.",
+    "writingAssistanceChoicesDescription": "Wähle eine Option: Manche sind richtig, manche falsch, und manchmal sind mehrere richtig.",
     "translatingLabel": "Übersetze…",
     "contentByCreator": "Von {name}",
     "turnPhoneUpright": "Halte dein Telefon aufrecht, um Pangea Chat zu nutzen",
@@ -10089,5 +10082,22 @@
     "welcomePlaySlides": "Folien abspielen",
     "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen.",
     "goalStatusInProgress": "Ziel läuft",
-    "goalStatusNotStarted": "Ziel nicht gestartet"
+    "goalStatusNotStarted": "Ziel nicht gestartet",
+    "courseNumberLabel": "Warten auf dich: {count}",
+    "missionConversation": "Unterhaltung",
+    "xpToNextStar": "{xp} / {threshold} XP bis zum nächsten Stern",
+    "canDoCompletedActivities": "Abgeschlossene Aktivitäten ({num})",
+    "canDoIncludedIn": "Enthalten in",
+    "courseItinerary": "Lehrplan",
+    "changeCoursePlan": "Kursplan ändern",
+    "changeCoursePlanConfirmTitle": "Kursplan ändern?",
+    "changeCoursePlanConfirmMessage": "Schüler haben an diesem Kurs teilgenommen und möglicherweise bereits Fortschritte gemacht. Das Ändern des Plans ersetzt die {canDos}, an denen sie arbeiten.",
+    "editCurriculumInDashboard": "Sind Sie Pädagoge? Sie können Ihren Kurslehrplan in {dashboard} bearbeiten.",
+    "xpKindGoals": "Kommunikative Ziele",
+    "xpKindTextMessaging": "Textnachrichten",
+    "xpKindVoiceMessages": "Sprachnachrichten",
+    "xpKindCalls": "Sprach-/Videoanrufe",
+    "xpKindPracticeExercises": "Übungsaufgaben",
+    "openCanDoPage": "{canDo}-Seite öffnen",
+    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen."
 }

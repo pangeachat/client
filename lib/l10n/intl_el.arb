@@ -3253,7 +3253,6 @@
     "speakingExercisesTooltip": "Ομιλία",
     "duration": "Διάρκεια",
     "transcriptionFailed": "Αποτυχία μεταγραφής ήχου",
-    "aUserIsKnocking": "Ένας χρήστης ζητά να συμμετάσχει στο μάθημά σας",
     "usersAreKnocking": "{users} χρήστες ζητούν να συμμετάσχουν στο μάθημά σας",
     "failedToFetchTranscription": "Αποτυχία λήψης μεταγραφής",
     "deleteEmptySpaceDesc": "Το μάθημα θα διαγραφεί για όλους τους συμμετέχοντες. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
@@ -3358,7 +3357,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-29 15:47:42.560240",
+    "@@last_modified": "2026-12-30 10:02:56.455814",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -6425,10 +6424,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10459,7 +10454,6 @@
     "tutorialOpenSessions": "Αυτές είναι δραστηριότητες που παίζουν άλλοι άνθρωποι. Συμμετέχετε σε μία για να συνομιλήσετε, αλλά να γνωρίζετε ότι ενδέχεται να μην απαντήσουν αμέσως.",
     "tutorialActivityRoles": "Αυτοί είναι οι ρόλοι που μπορείς να παίξεις σε αυτή τη δραστηριότητα. Διάλεξε αυτόν που σε ενδιαφέρει!",
     "unlockActivitySummaries": "Ξεκλείδωμα περιλήψεων δραστηριοτήτων",
-    "upNext": "Στη συνέχεια",
     "writingAssistanceSuggestion": "Πρόταση",
     "errorFetchingWordInfo": "Αποτυχία ανάκτησης πληροφοριών λέξης",
     "contentCreatedBy": "Δημιουργήθηκε από",
@@ -10693,7 +10687,6 @@
     "practiceCanDo": "Εξασκήσου σε αυτό το {canDo}",
     "canDoCircleComplete": "{canDo} {index}: ολοκληρώθηκε",
     "canDoCircleUpNext": "{canDo} {index}: επόμενο",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Αυτό το {canDo} προέρχεται από ένα μάθημα στα {language}. Η πρόοδός σου σε αυτό μετράει μόνο όσο μαθαίνεις {language}.",
     "canDoLanguageMismatchDesc": "Αυτό το {canDo} προέρχεται από ένα μάθημα στα {language}. Να αλλάξεις τη γλώσσα-στόχο σου σε {language};",
     "noCanDoActivitiesYet": "Δεν έχεις ολοκληρώσει ακόμα κάποια δραστηριότητα για αυτό το {canDo}. Ξεκίνησε μία από το μάθημά σου.",
@@ -10955,7 +10948,7 @@
     "emailChangeAddress": "Αλλαγή διεύθυνσης email",
     "emailLoadErrorTitle": "Δεν μπορέσαμε να φορτώσουμε τις ρυθμίσεις email σας",
     "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-    "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
+    "writingAssistanceChoicesDescription": "Επιλέξτε μία απάντηση: κάποιες είναι σωστές, κάποιες είναι λάθος, και μερικές φορές περισσότερες από μία είναι σωστές.",
     "translatingLabel": "Μεταφράζεται…",
     "contentByCreator": "Από τον/την {name}",
     "turnPhoneUpright": "Γυρίστε το τηλέφωνό σας κάθετα για να χρησιμοποιήσετε το Pangea Chat",
@@ -10971,5 +10964,22 @@
     "welcomePlaySlides": "Αναπαραγωγή διαφανειών",
     "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε.",
     "goalStatusInProgress": "Ο στόχος βρίσκεται σε εξέλιξη",
-    "goalStatusNotStarted": "Ο στόχος δεν έχει ξεκινήσει"
+    "goalStatusNotStarted": "Ο στόχος δεν έχει ξεκινήσει",
+    "courseNumberLabel": "Σε περιμένουν: {count}",
+    "missionConversation": "Συνομιλία",
+    "xpToNextStar": "{xp} / {threshold} XP για το επόμενο αστέρι",
+    "canDoCompletedActivities": "Ολοκληρωμένες δραστηριότητες ({num})",
+    "canDoIncludedIn": "Περιλαμβάνεται σε",
+    "courseItinerary": "Διαδρομή",
+    "changeCoursePlan": "Αλλαγή προγράμματος μαθήματος",
+    "changeCoursePlanConfirmTitle": "Αλλαγή προγράμματος μαθήματος;",
+    "changeCoursePlanConfirmMessage": "Μαθητές έχουν εγγραφεί σε αυτό το μάθημα και μπορεί να έχουν ήδη σημειώσει πρόοδο σε αυτό. Η αλλαγή του προγράμματος αντικαθιστά τα {canDos} στα οποία εργάζονται.",
+    "editCurriculumInDashboard": "Είστε εκπαιδευτικός; Μπορείτε να επεξεργαστείτε το πρόγραμμα σπουδών σας στο {dashboard}.",
+    "xpKindGoals": "Επικοινωνιακοί στόχοι",
+    "xpKindTextMessaging": "Μηνύματα κειμένου",
+    "xpKindVoiceMessages": "Φωνητικά μηνύματα",
+    "xpKindCalls": "Φωνητικές/βιντεοκλήσεις",
+    "xpKindPracticeExercises": "Ασκήσεις εξάσκησης",
+    "openCanDoPage": "Άνοιγμα σελίδας {canDo}",
+    "sessionClosedToNewPlayers": "Πολύ αργά! Αυτή η συνεδρία δεν μπορεί να δεχτεί νέους παίκτες."
 }

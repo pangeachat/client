@@ -1014,7 +1014,7 @@ class AnalyticsDataService {
     );
 
     if (newData.level > prevData.level) {
-      events.add(LevelUpEvent(prevData.level, newData.level));
+      events.add(LevelUpEvent(prevData.level, newData.level, language));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
       // Level protection (analytics-system.instructions.md, "Growth and
       // levels"): negative-XP uses are not meant to lower the level a learner
@@ -1144,6 +1144,24 @@ class AnalyticsDataService {
           complete: false,
           predatesRecord: await database.hasServerEvents(language),
         );
+  }
+
+  /// Records the time a failed read of newer events asked from
+  /// ([AnalyticsHistoryLoad.newerOwedSince]). An earlier time already
+  /// recorded stays: the read it stands for has not been made good either.
+  Future<void> oweNewerEvents(String language, DateTime since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince != null) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
+  /// Clears that time, after a read from it has been stored.
+  Future<void> settleNewerEvents(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored?.newerOwedSince == null) return;
+    await database.saveHistoryLoad(language, stored!.owingNewerSince(null));
   }
 
   /// Whether the store holds the language's whole history. Until it does, a

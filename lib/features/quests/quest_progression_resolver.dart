@@ -37,10 +37,17 @@ class MissionProgress {
   /// now.
   final int threshold;
 
+  /// Read from the record saved for a course in another language than the
+  /// learner's current one. Only [breakdown] is in that language: the finer
+  /// splits the app keeps are the current language's, so they are not shown
+  /// beside it.
+  final bool saved;
+
   const MissionProgress({
     required this.breakdown,
     required this.threshold,
     this.recordedBest = 0,
+    this.saved = false,
   });
 
   /// The most XP the learner has ever had on the Mission, which completes it.

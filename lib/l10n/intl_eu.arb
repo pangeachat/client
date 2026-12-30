@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-29 15:47:42.889539",
+    "@@last_modified": "2026-12-30 10:02:56.890316",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Hitz egitea",
     "duration": "Iraupena",
     "transcriptionFailed": "Audio transkribatzeko huts egin du",
-    "aUserIsKnocking": "1 erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "usersAreKnocking": "{users} erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "failedToFetchTranscription": "Ezin izan da transkripzioa lortu",
     "deleteEmptySpaceDesc": "Ikastaroa parte-hartzaile guztientzat ezabatuko da. Ekintza hau ezin da desegin.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9590,7 +9585,6 @@
     "tutorialOpenSessions": "Hauek beste pertsona batzuk jolasten ari diren jarduerak dira. Sartu batean txateatzeko, baina kontuan izan agian ez dutela berehala erantzungo.",
     "tutorialActivityRoles": "Hauek dira jarduera honetan jokatu ditzakezun rolak. Aukeratu gehien interesatzen zaizuna!",
     "unlockActivitySummaries": "Desblokeatu jardueren laburpenak",
-    "upNext": "Jarraian",
     "writingAssistanceSuggestion": "Iradokizuna",
     "errorFetchingWordInfo": "Ezin izan da hitzaren informazioa eskuratu",
     "contentCreatedBy": "Nork sortua",
@@ -9824,7 +9818,6 @@
     "practiceCanDo": "Praktikatu {canDo} hau",
     "canDoCircleComplete": "{canDo} {index}: osatuta",
     "canDoCircleUpNext": "{canDo} {index}: hurrengoa",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} hau {language} ikastaro batekoa da. Bertan egindako aurrerapena {language} ikasten ari zaren bitartean bakarrik zenbatzen da.",
     "canDoLanguageMismatchDesc": "{canDo} hau {language} ikastaro batekoa da. Aldatu zure xede-hizkuntza {language}ra?",
     "noCanDoActivitiesYet": "Oraindik ez duzu jarduerarik osatu {canDo} honetarako. Hasi bat zure ikastarotik.",
@@ -10086,7 +10079,7 @@
     "emailChangeAddress": "Aldatu helbide elektronikoa",
     "emailLoadErrorTitle": "Ezin izan ditugu zure posta elektronikoko ezarpenak kargatu",
     "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
-    "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da.",
+    "writingAssistanceChoicesDescription": "Aukeratu bat: batzuk zuzenak dira, beste batzuk okerrak, eta batzuetan bat baino gehiago zuzenak dira.",
     "translatingLabel": "Itzultzen…",
     "contentByCreator": "{name}ren eskutik",
     "turnPhoneUpright": "Jarri telefonoa zutik Pangea Chat erabiltzeko",
@@ -10102,5 +10095,22 @@
     "welcomePlaySlides": "Erreproduzitu diapositibak",
     "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko.",
     "goalStatusInProgress": "Helburua abian da",
-    "goalStatusNotStarted": "Helburua ez da hasi"
+    "goalStatusNotStarted": "Helburua ez da hasi",
+    "courseNumberLabel": "Zure zain: {count}",
+    "missionConversation": "Elkarrizketa",
+    "xpToNextStar": "{xp} / {threshold} XP hurrengo izarrera arte",
+    "canDoCompletedActivities": "Osatutako jarduerak ({num})",
+    "canDoIncludedIn": "Barne hartuta",
+    "courseItinerary": "Ibilbidea",
+    "changeCoursePlan": "Aldatu ikastaroaren plana",
+    "changeCoursePlanConfirmTitle": "Ikastaroaren plana aldatu?",
+    "changeCoursePlanConfirmMessage": "Ikasleak ikastaro honetan sartu dira eta baliteke dagoeneko aurrerapenak izatea. Plana aldatzeak lantzen ari diren {canDos} ordezkatzen ditu.",
+    "editCurriculumInDashboard": "Hezitzailea zara? Zure ikastaroaren curriculuma {dashboard} atalean edita dezakezu.",
+    "xpKindGoals": "Helburu komunikatiboak",
+    "xpKindTextMessaging": "Testu-mezuak",
+    "xpKindVoiceMessages": "Ahots-mezuak",
+    "xpKindCalls": "Ahots/bideo deiak",
+    "xpKindPracticeExercises": "Praktika-ariketak",
+    "openCanDoPage": "Ireki {canDo} orria",
+    "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu."
 }

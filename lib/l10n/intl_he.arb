@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:43.816619",
+    "@@last_modified": "2026-12-30 10:02:57.757179",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -2215,7 +2215,6 @@
     "speakingExercisesTooltip": "דיבור",
     "duration": "משך זמן",
     "transcriptionFailed": "ההמרה לקול נכשלה",
-    "aUserIsKnocking": "משתמש אחד מבקש להצטרף לקורס שלך",
     "usersAreKnocking": "{users} משתמשים מבקשים להצטרף לקורס שלך",
     "failedToFetchTranscription": "הטעינה של ההמרה נכשלה",
     "deleteEmptySpaceDesc": "הקורס יימחק לכל המשתתפים. פעולה זו אינה ניתנת לביטול.",
@@ -6467,10 +6466,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -10498,7 +10493,6 @@
     "tutorialOpenSessions": "אלו פעילויות שאנשים אחרים משחקים. הצטרף לאחת כדי לשוחח, אך שים לב שהם עשויים לא להגיב מיד.",
     "tutorialActivityRoles": "אלו התפקידים שתוכל לשחק בפעילות זו. בחר את זה שמעניין אותך!",
     "unlockActivitySummaries": "פתיחת סיכומי פעילות",
-    "upNext": "הבא בתור",
     "writingAssistanceSuggestion": "הצעה",
     "errorFetchingWordInfo": "אחזור פרטי המילה נכשל",
     "contentCreatedBy": "נוצר על ידי",
@@ -10732,7 +10726,6 @@
     "practiceCanDo": "תרגל {canDo} זה",
     "canDoCircleComplete": "{canDo} {index}: הושלם",
     "canDoCircleUpNext": "{canDo} {index}: הבא בתור",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} זה הוא מקורס ב-{language}. ההתקדמות שלך בו נספרת רק כשאתה לומד {language}.",
     "canDoLanguageMismatchDesc": "{canDo} זה הוא מקורס ב-{language}. לשנות את שפת היעד שלך ל-{language}?",
     "noCanDoActivitiesYet": "עדיין לא השלמת פעילות עבור {canDo} זה. התחל אחת מהקורס שלך.",
@@ -10994,7 +10987,7 @@
     "emailChangeAddress": "שנה כתובת אימייל",
     "emailLoadErrorTitle": "לא הצלחנו לטעון את הגדרות האימייל שלך",
     "emailLoadErrorBody": "בדוק את החיבור שלך ונסה שוב.",
-    "writingAssistanceChoicesDescription": "Pangea Chat לא רק מתקן או מתרגם את ההודעה שלך. הוא נותן לך אפשרויות. חלקן נכונות וחלקן שגויות, ולפעמים יותר מאחת נכונה.",
+    "writingAssistanceChoicesDescription": "בחר אפשרות: חלקן נכונות, חלקן שגויות, ולפעמים יותר מאחת נכונה.",
     "translatingLabel": "מתרגם…",
     "contentByCreator": "מאת {name}",
     "turnPhoneUpright": "החזיקו את הטלפון במצב אנכי כדי להשתמש ב-Pangea Chat",
@@ -11010,5 +11003,22 @@
     "welcomePlaySlides": "הפעל שקופיות",
     "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה.",
     "goalStatusInProgress": "היעד בתהליך",
-    "goalStatusNotStarted": "היעד לא התחיל"
+    "goalStatusNotStarted": "היעד לא התחיל",
+    "courseNumberLabel": "מחכה לך: {count}",
+    "missionConversation": "שיחה",
+    "xpToNextStar": "{xp} / {threshold} נקודות ניסיון לכוכב הבא",
+    "canDoCompletedActivities": "פעילויות שהושלמו ({num})",
+    "canDoIncludedIn": "כלול ב-",
+    "courseItinerary": "מסלול",
+    "changeCoursePlan": "שנה תוכנית קורס",
+    "changeCoursePlanConfirmTitle": "לשנות את תוכנית הקורס?",
+    "changeCoursePlanConfirmMessage": "סטודנטים הצטרפו לקורס זה וייתכן שכבר התקדמו בו. שינוי התוכנית יחליף את ה-{canDos} שהם עובדים עליהם.",
+    "editCurriculumInDashboard": "האם אתה מחנך? תוכל לערוך את תוכנית הלימודים שלך ב-{dashboard}.",
+    "xpKindGoals": "מטרות תקשורתיות",
+    "xpKindTextMessaging": "הודעות טקסט",
+    "xpKindVoiceMessages": "הודעות קוליות",
+    "xpKindCalls": "שיחות קול/וידאו",
+    "xpKindPracticeExercises": "תרגולי תרגול",
+    "openCanDoPage": "פתח את דף {canDo}",
+    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים."
 }

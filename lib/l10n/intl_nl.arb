@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:46.253962",
+    "@@last_modified": "2026-12-30 10:03:01.521047",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3400,7 +3400,6 @@
     "speakingExercisesTooltip": "Spreken",
     "duration": "Duur",
     "transcriptionFailed": "Transcriberen van audio mislukt",
-    "aUserIsKnocking": "1 gebruiker vraagt zich aan te sluiten bij je cursus",
     "usersAreKnocking": "{users} gebruikers vragen zich aan te sluiten bij je cursus",
     "failedToFetchTranscription": "Het ophalen van transcriptie is mislukt",
     "deleteEmptySpaceDesc": "De cursus wordt verwijderd voor alle deelnemers. Deze actie kan niet ongedaan worden gemaakt.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9590,7 +9585,6 @@
     "tutorialOpenSessions": "Dit zijn activiteiten die andere mensen spelen. Doe mee om te chatten, maar houd er rekening mee dat ze misschien niet meteen reageren.",
     "tutorialActivityRoles": "Dit zijn de rollen die je in deze activiteit kunt spelen. Kies degene die je interesseert!",
     "unlockActivitySummaries": "Ontgrendel activiteitsoverzichten",
-    "upNext": "Volgende",
     "writingAssistanceSuggestion": "Suggestie",
     "errorFetchingWordInfo": "Woordinformatie ophalen mislukt",
     "contentCreatedBy": "Gemaakt door",
@@ -9824,7 +9818,6 @@
     "practiceCanDo": "Oefen deze {canDo}",
     "canDoCircleComplete": "{canDo} {index}: voltooid",
     "canDoCircleUpNext": "{canDo} {index}: hierna",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Deze {canDo} komt uit een cursus in {language}. Je voortgang telt alleen mee als je {language} leert.",
     "canDoLanguageMismatchDesc": "Deze {canDo} komt uit een cursus in {language}. Je doeltaal wijzigen naar {language}?",
     "noCanDoActivitiesYet": "Je hebt nog geen activiteit voor deze {canDo} voltooid. Start er een vanuit je cursus.",
@@ -10086,7 +10079,7 @@
     "emailChangeAddress": "E-mailadres wijzigen",
     "emailLoadErrorTitle": "We konden je e-mailinstellingen niet laden",
     "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
-    "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
+    "writingAssistanceChoicesDescription": "Kies een optie: sommige zijn goed, sommige zijn fout, en soms zijn er meerdere goed.",
     "translatingLabel": "Vertalen…",
     "contentByCreator": "Door {name}",
     "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken",
@@ -10102,5 +10095,22 @@
     "welcomePlaySlides": "Dia's afspelen",
     "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken.",
     "goalStatusInProgress": "Doel bezig",
-    "goalStatusNotStarted": "Doel niet gestart"
+    "goalStatusNotStarted": "Doel niet gestart",
+    "courseNumberLabel": "Wachten op jou: {count}",
+    "missionConversation": "Gesprek",
+    "xpToNextStar": "{xp} / {threshold} XP tot volgende ster",
+    "canDoCompletedActivities": "Voltooide activiteiten ({num})",
+    "canDoIncludedIn": "Inbegrepen in",
+    "courseItinerary": "Route",
+    "changeCoursePlan": "Cursusplan wijzigen",
+    "changeCoursePlanConfirmTitle": "Cursusplan wijzigen?",
+    "changeCoursePlanConfirmMessage": "Studenten hebben zich bij deze cursus aangesloten en hebben er mogelijk al voortgang in geboekt. Het wijzigen van het plan vervangt de {canDos} waaraan ze werken.",
+    "editCurriculumInDashboard": "Bent u een docent? U kunt uw cursuscurriculum bewerken in {dashboard}.",
+    "xpKindGoals": "Communicatieve doelen",
+    "xpKindTextMessaging": "Tekstberichten",
+    "xpKindVoiceMessages": "Spraakberichten",
+    "xpKindCalls": "Spraak-/videogesprekken",
+    "xpKindPracticeExercises": "Oefeningen",
+    "openCanDoPage": "Open {canDo}-pagina",
+    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren."
 }

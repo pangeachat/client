@@ -17,11 +17,19 @@ class ChatTutorialTrigger {
 
   /// Null means "not yet": the message's language, its tokens and the
   /// analytics that say which words are new can each arrive after the message.
+  ///
+  /// A learner who [isWritingMessage] has text in the message box, or a send
+  /// on its way to the timeline. Writing assistance may be open over the very
+  /// bubble the first card lights (#10391), so the sequence waits until they
+  /// are done.
   static ChatTutorialTrigger? find(
     Timeline timeline, {
     required String targetLanguage,
     required String? userId,
+    required bool isWritingMessage,
   }) {
+    if (isWritingMessage) return null;
+
     final event = _newestMessage(timeline);
     if (event == null) return null;
     if (event.messageType != MessageTypes.Text) return null;

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-29 15:47:43.895580",
+    "@@last_modified": "2026-12-30 10:02:58.367268",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3304,7 +3304,6 @@
     "speakingExercisesTooltip": "Beszéd",
     "duration": "Időtartam",
     "transcriptionFailed": "A hang átirata nem sikerült",
-    "aUserIsKnocking": "1 felhasználó kér csatlakozást a kurzusodhoz",
     "usersAreKnocking": "{users} felhasználó kér csatlakozást a kurzusodhoz",
     "failedToFetchTranscription": "Nem sikerült letölteni a átírást",
     "deleteEmptySpaceDesc": "A kurzus minden résztvevő számára törlésre kerül. Ez a művelet nem vonható vissza.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9693,7 +9688,6 @@
     "tutorialOpenSessions": "Ezek olyan tevékenységek, amiket mások játszanak. Csatlakozz egyhez a csevegéshez, de vedd figyelembe, hogy nem biztos, hogy azonnal válaszolnak.",
     "tutorialActivityRoles": "Ezek a szerepek, amiket játszhatsz ebben a tevékenységben. Válaszd ki azt, amelyik érdekel!",
     "unlockActivitySummaries": "Tevékenység-összefoglalók feloldása",
-    "upNext": "Következő",
     "writingAssistanceSuggestion": "Javaslat",
     "errorFetchingWordInfo": "A szóadatok lekérése sikertelen",
     "contentCreatedBy": "Létrehozta",
@@ -9927,7 +9921,6 @@
     "practiceCanDo": "Gyakorold ezt a {canDo}-t",
     "canDoCircleComplete": "{canDo} {index}: kész",
     "canDoCircleUpNext": "{canDo} {index}: következik",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
     "canDoLanguageMismatchDesc": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
     "noCanDoActivitiesYet": "Még nem végeztél el tevékenységet ehhez a {canDo}-hoz. Kezdj egyet a kurzusodból.",
@@ -10189,7 +10182,7 @@
     "emailChangeAddress": "E-mail cím módosítása",
     "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
-    "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
+    "writingAssistanceChoicesDescription": "Válassz egy lehetőséget: némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
     "contentByCreator": "Írta: {name}",
     "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
@@ -10205,5 +10198,22 @@
     "welcomePlaySlides": "Diák lejátszása",
     "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
     "goalStatusInProgress": "Cél folyamatban",
-    "goalStatusNotStarted": "Cél nincs elkezdve"
+    "goalStatusNotStarted": "Cél nincs elkezdve",
+    "courseNumberLabel": "Vár rád: {count}",
+    "missionConversation": "Beszélgetés",
+    "xpToNextStar": "{xp} / {threshold} XP a következő csillagig",
+    "canDoCompletedActivities": "Befejezett tevékenységek ({num})",
+    "canDoIncludedIn": "Tartalmazza",
+    "courseItinerary": "Útvonal",
+    "changeCoursePlan": "Tanfolyamterv módosítása",
+    "changeCoursePlanConfirmTitle": "Módosítja a tanfolyamtervet?",
+    "changeCoursePlanConfirmMessage": "A diákok csatlakoztak ehhez a tanfolyamhoz, és már haladhatnak is benne. A terv módosítása felülírja azokat a {canDos} elemeket, amelyeken dolgoznak.",
+    "editCurriculumInDashboard": "Ön oktató? Szerkesztheti a tanfolyam tantervét a {dashboard} felületen.",
+    "xpKindGoals": "Kommunikációs célok",
+    "xpKindTextMessaging": "Szöveges üzenetek",
+    "xpKindVoiceMessages": "Hangüzenetek",
+    "xpKindCalls": "Hang-/videóhívások",
+    "xpKindPracticeExercises": "Gyakorló feladatok",
+    "openCanDoPage": "{canDo} oldal megnyitása",
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat."
 }

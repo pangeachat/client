@@ -7,6 +7,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'activity_session_fixtures.dart';
@@ -21,6 +22,11 @@ void main() {
     WidgetTester tester,
     ActivityPlanModel activity, {
     PlayLevel? playLevel,
+    double width = 150.0,
+    double height = 225.0,
+    double? fontSize,
+    double? fontSizeSmall,
+    double? iconSize,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -29,8 +35,11 @@ void main() {
         home: Scaffold(
           body: ActivitySuggestionCard(
             activity: activity,
-            width: 150.0,
-            height: 225.0,
+            width: width,
+            height: height,
+            fontSize: fontSize,
+            fontSizeSmall: fontSizeSmall,
+            iconSize: iconSize,
             playLevel: playLevel,
           ),
         ),
@@ -98,5 +107,91 @@ void main() {
 
     semantics.dispose();
     await dropCard(tester);
+  });
+
+  // The course page's phone row draws the card 120 wide and asks for 8px
+  // labels, which nobody could read: the level and the participant count
+  // never go below the theme's smallest label, their icons with them.
+  group('the level and participant count on a card drawn small', () {
+    Future<void> pumpSmall(WidgetTester tester) => pumpCard(
+      tester,
+      twoRoleActivityPlan(cefrLevel: LanguageLevelTypeEnum.b2),
+      width: 120.0,
+      fontSize: 12.0,
+      fontSizeSmall: 8.0,
+      iconSize: 8.0,
+    );
+
+    testWidgets('are at least the smallest label size, icons included, and '
+        'the title keeps its own size', (tester) async {
+      await pumpSmall(tester);
+      final context = tester.element(find.byType(ActivitySuggestionCard));
+      final smallest = Theme.of(context).textTheme.labelSmall!.fontSize!;
+      expect(smallest, ActivitySuggestionCard.minLabelFontSize);
+
+      for (final label in ['B2', '2']) {
+        expect(
+          tester.widget<Text>(find.text(label)).style!.fontSize,
+          greaterThanOrEqualTo(smallest),
+          reason: label,
+        );
+      }
+      for (final icon in [Icons.school_outlined, Icons.group_outlined]) {
+        expect(
+          tester.getSize(find.byIcon(icon)).shortestSide,
+          greaterThanOrEqualTo(smallest),
+          reason: '$icon',
+        );
+      }
+      expect(
+        tester
+            .widget<TranslatingTitle>(find.byType(TranslatingTitle))
+            .style!
+            .fontSize,
+        12.0,
+      );
+      await dropCard(tester);
+    });
+
+    testWidgets('a card that asks for larger labels keeps them', (
+      tester,
+    ) async {
+      await pumpCard(
+        tester,
+        twoRoleActivityPlan(cefrLevel: LanguageLevelTypeEnum.b2),
+        fontSizeSmall: 14.0,
+        iconSize: 16.0,
+      );
+      expect(tester.widget<Text>(find.text('B2')).style!.fontSize, 14.0);
+      expect(
+        tester.getSize(find.byIcon(Icons.school_outlined)),
+        const Size.square(16.0),
+      );
+      await dropCard(tester);
+    });
+
+    for (final textScale in [1.0, 2.0, 3.0]) {
+      testWidgets('fit on one line inside the card at ${textScale}x text', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpSmall(tester);
+        expect(tester.takeException(), isNull);
+
+        final card = tester.getRect(find.byType(ActivitySuggestionCard));
+        final level = tester.getRect(find.text('B2'));
+        final count = tester.getRect(find.text('2'));
+        // One line: the two overlap vertically, level first.
+        expect(level.right, lessThanOrEqualTo(count.left));
+        expect(level.center.dy, moreOrLessEquals(count.center.dy, epsilon: 1));
+        for (final rect in [level, count]) {
+          expect(rect.left, greaterThanOrEqualTo(card.left));
+          expect(rect.right, lessThanOrEqualTo(card.right));
+          expect(rect.bottom, lessThanOrEqualTo(card.bottom));
+        }
+        await dropCard(tester);
+      });
+    }
   });
 }

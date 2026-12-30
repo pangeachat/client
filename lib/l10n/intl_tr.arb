@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-29 15:47:48.472794",
+    "@@last_modified": "2026-12-30 10:03:04.128181",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -3220,7 +3220,6 @@
     "speakingExercisesTooltip": "Konuşma",
     "duration": "Süre",
     "transcriptionFailed": "Sesin yazıya dökülmesi başarısız oldu",
-    "aUserIsKnocking": "1 kullanıcı kursunuza katılmak istiyor",
     "usersAreKnocking": "{users} kullanıcı kursunuza katılmak istiyor",
     "failedToFetchTranscription": "Yazıya dökme alınamadı",
     "deleteEmptySpaceDesc": "Kurs tüm katılımcılar için silinecek. Bu işlem geri alınamaz.",
@@ -5854,10 +5853,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9888,7 +9883,6 @@
     "tutorialOpenSessions": "Bunlar, diğer insanların oynadığı etkinlikler. Sohbet etmek için birine katılın, ancak hemen yanıt vermeyebileceklerini unutmayın.",
     "tutorialActivityRoles": "Bu etkinlikte oynayabileceğiniz roller bunlar. İlginizi çekeni seçin!",
     "unlockActivitySummaries": "Etkinlik özetlerinin kilidini aç",
-    "upNext": "Sırada",
     "writingAssistanceSuggestion": "Öneri",
     "errorFetchingWordInfo": "Kelime bilgisi alınamadı",
     "contentCreatedBy": "Oluşturan",
@@ -10122,7 +10116,6 @@
     "practiceCanDo": "Bu {canDo} üzerinde pratik yapın",
     "canDoCircleComplete": "{canDo} {index}: tamamlandı",
     "canDoCircleUpNext": "{canDo} {index}: sırada",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Bu {canDo}, {language} dilindeki bir kurstan. Üzerindeki ilerlemeniz yalnızca {language} öğrenirken sayılır.",
     "canDoLanguageMismatchDesc": "Bu {canDo}, {language} dilindeki bir kurstan. Hedef dilinizi {language} olarak değiştireyim mi?",
     "noCanDoActivitiesYet": "Bu {canDo} için henüz bir etkinlik tamamlamadınız. Kursunuzdan bir tane başlatın.",
@@ -10384,7 +10377,7 @@
     "emailChangeAddress": "E-posta adresini değiştir",
     "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
+    "writingAssistanceChoicesDescription": "Bir seçim yapın: bazıları doğru, bazıları yanlış ve bazen birden fazlası doğru.",
     "translatingLabel": "Çevriliyor…",
     "contentByCreator": "Yazan: {name}",
     "turnPhoneUpright": "Pangea Chat'i kullanmak için telefonunuzu dik tutun",
@@ -10400,5 +10393,22 @@
     "welcomePlaySlides": "Slaytları oynat",
     "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin.",
     "goalStatusInProgress": "Hedef devam ediyor",
-    "goalStatusNotStarted": "Hedef başlamadı"
+    "goalStatusNotStarted": "Hedef başlamadı",
+    "courseNumberLabel": "Seni bekliyor: {count}",
+    "missionConversation": "Sohbet",
+    "xpToNextStar": "Sonraki yıldıza {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Tamamlanan etkinlikler ({num})",
+    "canDoIncludedIn": "Dahil olanlar",
+    "courseItinerary": "Güzergah",
+    "changeCoursePlan": "Ders planını değiştir",
+    "changeCoursePlanConfirmTitle": "Ders planı değiştirilsin mi?",
+    "changeCoursePlanConfirmMessage": "Öğrenciler bu derse katıldı ve halihazırda ilerleme kaydetmiş olabilirler. Planı değiştirmek, üzerinde çalıştıkları {canDos} öğesini değiştirir.",
+    "editCurriculumInDashboard": "Eğitmen misiniz? Ders müfredatınızı {dashboard} adresinden düzenleyebilirsiniz.",
+    "xpKindGoals": "İletişimsel hedefler",
+    "xpKindTextMessaging": "Metin mesajlaşma",
+    "xpKindVoiceMessages": "Sesli mesajlar",
+    "xpKindCalls": "Sesli/görüntülü aramalar",
+    "xpKindPracticeExercises": "Alıştırma egzersizleri",
+    "openCanDoPage": "{canDo} sayfasını aç",
+    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez."
 }

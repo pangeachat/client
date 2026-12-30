@@ -17,6 +17,9 @@ import 'package:fluffychat/widgets/matrix.dart';
 class _ExampleMessageResult {
   final List<InlineSpan> displaySpans;
   final List<PangeaToken> includedTokens;
+
+  /// Every token of the message, [includedTokens] and the ones cut around them.
+  final List<PangeaToken> messageTokens;
   final String text;
   final int adjustedTargetIndex;
 
@@ -30,6 +33,7 @@ class _ExampleMessageResult {
     required this.source,
     required this.displaySpans,
     required this.includedTokens,
+    required this.messageTokens,
     required this.text,
     required this.adjustedTargetIndex,
     required this.textOffset,
@@ -47,6 +51,7 @@ class _ExampleMessageResult {
   );
   AudioExampleMessage toAudioExampleMessage() => AudioExampleMessage(
     tokens: includedTokens,
+    spokenTokens: messageTokens,
     eventId: eventId,
     roomId: roomId,
     exampleMessage: toInfo(),
@@ -121,6 +126,12 @@ class ExampleMessageUtil {
   }
 
   static const int defaultMaxContextChars = 100;
+
+  @visibleForTesting
+  static AudioExampleMessage? audioExampleFromEvent(
+    String form,
+    PangeaMessageEvent event,
+  ) => _buildExampleMessage(form, event)?.toAudioExampleMessage();
 
   static Future<_ExampleMessageResult?> _getExampleMessageResult(
     ConstructUses construct, {
@@ -286,6 +297,7 @@ class ExampleMessageUtil {
     return _ExampleMessageResult(
       displaySpans: displaySpans,
       includedTokens: includedTokens,
+      messageTokens: tokens,
       text: text.characters
           .skip(beforeStartOffset)
           .take(afterEndOffset - beforeStartOffset)

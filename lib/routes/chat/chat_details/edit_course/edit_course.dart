@@ -12,6 +12,7 @@ import 'package:fluffychat/features/navigation/token_params/room_subpage_token.d
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_image_builder.dart';
+import 'package:fluffychat/routes/chat/chat_details/edit_course/educator_dashboard_line_widget.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/utils/file_selector.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
@@ -317,12 +318,7 @@ class EditCourseController extends State<EditCourse> {
                                       padding: const EdgeInsets.symmetric(
                                         vertical: 16.0,
                                       ),
-                                      child: Text(
-                                        L10n.of(context).editsComingSoon,
-                                        style: const TextStyle(
-                                          fontStyle: FontStyle.italic,
-                                        ),
-                                      ),
+                                      child: const EducatorDashboardLine(),
                                     ),
                                   ],
                                 ),

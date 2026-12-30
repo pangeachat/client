@@ -184,7 +184,10 @@ class WorkspaceLeftPanel extends StatelessWidget {
           // At its floor the panel rests at the bar's own height — the height
           // the card's reveal starts and ends at, so the two states hand over
           // without a jump (#8866).
-          ? PanelCard(height: CourseContextBar.height, child: surface)
+          ? PanelCard(
+              height: CourseContextBar.heightOf(context),
+              child: surface,
+            )
           : token is CoursePanelToken && isColumnMode
           ? CourseCardReveal(animateIn: revealFromBar, child: surface)
           : PanelCard(child: surface),

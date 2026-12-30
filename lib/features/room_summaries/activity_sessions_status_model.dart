@@ -22,10 +22,12 @@ class ActivitySessionsStatusModel {
         statuses[ActivitySummaryStatus.completed]![roomId] = summary;
       } else if (summary.isStarted) {
         statuses[ActivitySummaryStatus.inProgress]![roomId] = summary;
-      } else if (summary.hasPresentNonBotMember) {
+      } else if (summary.hasPresentNonBotMember &&
+          !summary.closedToNewMembers) {
         // Abandoned sessions (everyone left, never finished) land in no bucket:
         // with no joined member to authorize a knock_restricted join, offering
-        // them as "not started" dead-ends in a join error (#8150).
+        // them as "not started" dead-ends in a join error (#8150). So does a
+        // session whose remaining members may not let anyone in (#10330).
         statuses[ActivitySummaryStatus.notStarted]![roomId] = summary;
       }
     }

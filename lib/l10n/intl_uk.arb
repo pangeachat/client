@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-29 15:47:48.808752",
+    "@@last_modified": "2026-12-30 10:03:04.341885",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Говоріння",
     "duration": "Тривалість",
     "transcriptionFailed": "Не вдалося розпізнати аудіо",
-    "aUserIsKnocking": "1 користувач запитує приєднатися до вашого курсу",
     "usersAreKnocking": "{users} користувачів запитують приєднатися до вашого курсу",
     "failedToFetchTranscription": "Не вдалося отримати транскрипцію",
     "deleteEmptySpaceDesc": "Курс буде видалено для всіх учасників. Цю дію неможливо скасувати.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9590,7 +9585,6 @@
     "tutorialOpenSessions": "Це завдання, які грають інші люди. Приєднуйтесь до одного, щоб поспілкуватися, але майте на увазі, що вони можуть не відповісти відразу.",
     "tutorialActivityRoles": "Це ролі, які ви можете грати в цьому завданні. Виберіть ту, яка вас цікавить!",
     "unlockActivitySummaries": "Розблокувати підсумки активності",
-    "upNext": "Далі",
     "writingAssistanceSuggestion": "Пропозиція",
     "errorFetchingWordInfo": "Не вдалося отримати інформацію про слово",
     "contentCreatedBy": "Створено",
@@ -9824,7 +9818,6 @@
     "practiceCanDo": "Практикуйте цей {canDo}",
     "canDoCircleComplete": "{canDo} {index}: виконано",
     "canDoCircleUpNext": "{canDo} {index}: далі",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Цей {canDo} з курсу {language}. Ваш прогрес зараховується лише тоді, коли ви вивчаєте {language}.",
     "canDoLanguageMismatchDesc": "Цей {canDo} з курсу {language}. Змінити цільову мову на {language}?",
     "noCanDoActivitiesYet": "Ви ще не виконали жодної дії для цього {canDo}. Почніть одну зі свого курсу.",
@@ -10086,7 +10079,7 @@
     "emailChangeAddress": "Змінити електронну адресу",
     "emailLoadErrorTitle": "Не вдалося завантажити ваші налаштування електронної пошти",
     "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз.",
-    "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
+    "writingAssistanceChoicesDescription": "Виберіть варіант: деякі правильні, деякі неправильні, а іноді правильних кілька.",
     "translatingLabel": "Перекладаємо…",
     "contentByCreator": "Від {name}",
     "turnPhoneUpright": "Поверніть телефон вертикально, щоб використовувати Pangea Chat",
@@ -10102,5 +10095,22 @@
     "welcomePlaySlides": "Відтворити слайди",
     "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його.",
     "goalStatusInProgress": "Ціль виконується",
-    "goalStatusNotStarted": "Ціль не розпочато"
+    "goalStatusNotStarted": "Ціль не розпочато",
+    "courseNumberLabel": "Чекає на вас: {count}",
+    "missionConversation": "Розмова",
+    "xpToNextStar": "{xp} / {threshold} XP до наступної зірки",
+    "canDoCompletedActivities": "Виконані завдання ({num})",
+    "canDoIncludedIn": "Входить до",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Змінити план курсу",
+    "changeCoursePlanConfirmTitle": "Змінити план курсу?",
+    "changeCoursePlanConfirmMessage": "Студенти приєдналися до цього курсу і, можливо, вже досягли певного прогресу. Зміна плану замінить {canDos}, над якими вони працюють.",
+    "editCurriculumInDashboard": "Ви викладач? Ви можете редагувати навчальний план курсу на {dashboard}.",
+    "xpKindGoals": "Комунікативні цілі",
+    "xpKindTextMessaging": "Текстові повідомлення",
+    "xpKindVoiceMessages": "Голосові повідомлення",
+    "xpKindCalls": "Голосові/відеодзвінки",
+    "xpKindPracticeExercises": "Практичні вправи",
+    "openCanDoPage": "Відкрити сторінку {canDo}",
+    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців."
 }

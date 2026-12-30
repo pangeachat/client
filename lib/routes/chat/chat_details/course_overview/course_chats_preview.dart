@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -235,7 +234,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: SpaceDetailsContent.sectionPadding,
+              padding: SpaceDetailsContent.contentPadding,
               child: CourseSectionHeader(
                 title: title,
                 icon: Icons.forum_outlined,
@@ -263,12 +262,13 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
             ),
             // The chat rows carry their own 8px wrapper (ChatListItem /
             // DefaultChatCreationTile), so the section pads them by the
-            // difference — their content then sits at the same inset as
-            // every other section.
+            // difference: their surface then starts where the More
+            // section's tiles do, and their avatars at the edge every
+            // section's content shares.
             Padding(
               padding:
                   SpaceDetailsContent.sectionPadding -
-                  const EdgeInsets.symmetric(horizontal: 8.0),
+                  const EdgeInsetsDirectional.only(start: 8.0, end: 8.0),
               child: Column(
                 children: [
                   // The admin's create-introductions/announcements suggestions
@@ -285,9 +285,9 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
                   for (final chat in shownJoined)
                     ChatListItem(
                       chat,
-                      // An activity row stacks the course avatar on its
-                      // photo here as it does in the app-wide list.
-                      space: chat.isActivitySession ? _course : null,
+                      // No course avatar on an activity's photo, which the
+                      // app-wide list stacks there: every row here is this
+                      // course's.
                       titleFontSize: titleFontSize,
                       subtitleFontSize: subtitleFontSize,
                       onTap: () => context.go(
@@ -307,7 +307,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
                 ],
               ),
             ),
-            const Divider(),
+            const SizedBox(height: CourseSectionHeader.sectionGap),
           ],
         );
       },

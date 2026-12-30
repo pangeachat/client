@@ -5,6 +5,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/authentication/p_logout.dart';
+import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
+import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -135,5 +138,20 @@ void main() {
       ),
     );
     expect(saved, isNull);
+  });
+
+  test('a session read with no access token says the account is signed out '
+      '(CLIENT-FD1)', () async {
+    final client = await signedOutClient('sessions');
+    final signedOut = throwsA(isA<NotLoggedInException>());
+
+    await expectLater(
+      client.loadRoomSummaries(['!session:x'], l1Code: null),
+      signedOut,
+    );
+    await expectLater(
+      client.loadActivitySessionPreviews(['!course:x'], l1Code: null),
+      signedOut,
+    );
   });
 }

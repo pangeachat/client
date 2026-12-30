@@ -3391,7 +3391,6 @@
     "speakingExercisesTooltip": "Runāšana",
     "duration": "Ilgums",
     "transcriptionFailed": "Neizdevās pārveidot audio tekstā",
-    "aUserIsKnocking": "1 lietotājs pieprasa pievienoties jūsu kursam",
     "usersAreKnocking": "{users} lietotāji pieprasa pievienoties jūsu kursam",
     "failedToFetchTranscription": "Neizdevās iegūt pārveidojumu",
     "deleteEmptySpaceDesc": "Kurss tiks dzēsts visiem dalībniekiem. Šo darbību nevar atsaukt.",
@@ -3485,7 +3484,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-29 15:47:45.545150",
+    "@@last_modified": "2026-12-30 10:03:00.531450",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9590,7 +9585,6 @@
     "tutorialOpenSessions": "Šīs ir aktivitātes, ko spēlē citi cilvēki. Pievienojies, lai tērzētu, taču ņem vērā, ka viņi var neatbildēt uzreiz.",
     "tutorialActivityRoles": "Šīs ir lomas, ko vari spēlēt šajā aktivitātē. Izvēlies to, kas tevi interesē!",
     "unlockActivitySummaries": "Atbloķēt aktivitātes kopsavilkumus",
-    "upNext": "Nākamais",
     "writingAssistanceSuggestion": "Ieteikums",
     "errorFetchingWordInfo": "Neizdevās ielādēt vārda informāciju",
     "contentCreatedBy": "Izveidoja",
@@ -9824,7 +9818,6 @@
     "practiceCanDo": "Praktizēt šo {canDo}",
     "canDoCircleComplete": "{canDo} {index}: pabeigts",
     "canDoCircleUpNext": "{canDo} {index}: nākamais",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Šis {canDo} ir no kursa valodā {language}. Jūsu progress tajā tiek ieskaitīts tikai tad, ja mācāties valodu {language}.",
     "canDoLanguageMismatchDesc": "Šis {canDo} ir no kursa valodā {language}. Vai pārslēgt mērķa valodu uz {language}?",
     "noCanDoActivitiesYet": "Jūs vēl neesat pabeidzis nevienu aktivitāti šim {canDo}. Sāciet to no sava kursa.",
@@ -10086,7 +10079,7 @@
     "emailChangeAddress": "Mainīt e-pasta adresi",
     "emailLoadErrorTitle": "Mēs nevarējām ielādēt jūsu e-pasta iestatījumus",
     "emailLoadErrorBody": "Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne tikai izlabo vai iztulko jūsu ziņojumu. Tas piedāvā jums izvēles iespējas. Dažas ir pareizas, dažas ir nepareizas, un dažreiz vairākas ir pareizas.",
+    "writingAssistanceChoicesDescription": "Izvēlieties atbildi: dažas ir pareizas, dažas ir nepareizas, un dažreiz pareizas ir vairākas.",
     "translatingLabel": "Tulkojam…",
     "contentByCreator": "Autors: {name}",
     "turnPhoneUpright": "Pagrieziet tālruni vertikāli, lai izmantotu Pangea Chat",
@@ -10102,5 +10095,22 @@
     "welcomePlaySlides": "Atskaņot slaidus",
     "courseCanDoListNewerFormat": "Šī kursa {canDo} saraksts tika saglabāts ar jaunāku lietotnes versiju. Atjauniniet lietotni, lai to redzētu.",
     "goalStatusInProgress": "Mērķis tiek sasniegts",
-    "goalStatusNotStarted": "Mērķis nav sākts"
+    "goalStatusNotStarted": "Mērķis nav sākts",
+    "courseNumberLabel": "Gaida tevi: {count}",
+    "missionConversation": "Saruna",
+    "xpToNextStar": "{xp} / {threshold} XP līdz nākamajai zvaigznei",
+    "canDoCompletedActivities": "Pabeigtās aktivitātes ({num})",
+    "canDoIncludedIn": "Iekļauts",
+    "courseItinerary": "Maršruts",
+    "changeCoursePlan": "Mainīt kursa plānu",
+    "changeCoursePlanConfirmTitle": "Mainīt kursa plānu?",
+    "changeCoursePlanConfirmMessage": "Šim kursam ir pievienojušies studenti, un viņiem tajā jau var būt progress. Mainot plānu, tiek aizstāti {canDos}, pie kuriem viņi strādā.",
+    "editCurriculumInDashboard": "Vai esat pedagogs? Jūs varat rediģēt sava kursa mācību programmu {dashboard}.",
+    "xpKindGoals": "Komunikatīvie mērķi",
+    "xpKindTextMessaging": "Īsziņu sūtīšana",
+    "xpKindVoiceMessages": "Balss ziņas",
+    "xpKindCalls": "Balss/video zvani",
+    "xpKindPracticeExercises": "Praktiskie vingrinājumi",
+    "openCanDoPage": "Atvērt {canDo} lapu",
+    "sessionClosedToNewPlayers": "Par vēlu! Šai sesijai nevar pievienoties jauni spēlētāji."
 }

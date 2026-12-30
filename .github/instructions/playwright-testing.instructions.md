@@ -25,7 +25,7 @@ Every widget that participates in a tested flow must surface a stable, accessibl
 
 The choreographer supports a per-request `mock` field. When set, the handler runs its full path — auth, CMS, metering, audits, retries — but every paid third-party call (OpenAI, Anthropic, embeddings, image-gen, Google TTS, Whisper / Google STT, Deepgram) is swapped for a canned, schema-shaped response. This is what makes Playwright runs economically feasible against the real backend.
 
-Contract (full version at [`pangeachat/.github/instructions/testing.instructions.md` § Mocking paid third-party calls](https://github.com/pangeachat/.github/blob/main/.github/instructions/testing.instructions.md#mocking-paid-third-party-calls)):
+Contract (full version at [`pangeachat/.github/instructions/testing.instructions.md` § Mocking paid third-party calls](https://github.com/pangeachat/.github/blob/main/.github/instructions/testing-paid-and-manual-runs.instructions.md#mocking-paid-third-party-calls)):
 
 - **The Playwright fixture sets the flag.** [`e2e/fixtures.ts`](../../e2e/fixtures.ts) adds `mock: true` to the JSON body of every choreo POST a spec sends, where choreo reads it, so no request class has to. A GET carries no body and runs for real.
 - **Mock latency defaults to realistic, and Playwright zeroes it per request.** The default mock profile mimics real-LLM latency for load testing; the fixture also sends `mock_llm_latency_override_s: 0` in the body so Playwright runs aren't needlessly slow.

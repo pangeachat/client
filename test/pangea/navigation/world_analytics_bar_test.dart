@@ -206,7 +206,9 @@ void main() {
       final chipText = l10nOf(tester).levelUpChip(2);
 
       expect(find.text(chipText), findsNothing);
-      controller.add(const LevelUpdate(prevLevel: 1, newLevel: 2));
+      controller.add(
+        const LevelUpdate(prevLevel: 1, newLevel: 2, language: 'es'),
+      );
       await tester.pump();
       await tester.pump();
       expect(find.text(chipText), findsOneWidget);
@@ -239,7 +241,9 @@ void main() {
       await pumpBar(tester, viewModel: viewModel);
       final chipText = l10nOf(tester).levelUpChip(2);
 
-      controller.add(const LevelUpdate(prevLevel: 1, newLevel: 2));
+      controller.add(
+        const LevelUpdate(prevLevel: 1, newLevel: 2, language: 'es'),
+      );
       await tester.pump();
       await tester.pump();
 
@@ -688,7 +692,9 @@ void main() {
         final chipText = l10nOf(tester).levelUpChip(2);
 
         expect(find.text(chipText), findsNothing);
-        controller.add(const LevelUpdate(prevLevel: 1, newLevel: 2));
+        controller.add(
+          const LevelUpdate(prevLevel: 1, newLevel: 2, language: 'es'),
+        );
         await tester.pump();
         await tester.pump();
         expect(find.text(chipText), findsOneWidget);

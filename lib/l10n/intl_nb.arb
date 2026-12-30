@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:46.267983",
+    "@@last_modified": "2026-12-30 10:03:01.409025",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -3301,7 +3301,6 @@
     "speakingExercisesTooltip": "Tale",
     "duration": "Varighet",
     "transcriptionFailed": "Kunne ikke transkribere lyd",
-    "aUserIsKnocking": "1 bruker ønsker å bli med i kurset ditt",
     "usersAreKnocking": "{users} brukere ønsker å bli med i kurset ditt",
     "failedToFetchTranscription": "Kunne ikke hente transkripsjon",
     "deleteEmptySpaceDesc": "Kurset vil bli slettet for alle deltakere. Denne handlingen kan ikke angres.",
@@ -5792,10 +5791,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9647,7 +9642,6 @@
     "tutorialOpenSessions": "Dette er aktiviteter andre mennesker spiller. Bli med på en for å chatte, men vær oppmerksom på at de k kanskje ikke svarer med en gang.",
     "tutorialActivityRoles": "Dette er rollene du kan spille i denne aktiviteten. Velg den som interesserer deg!",
     "unlockActivitySummaries": "Lås opp aktivitetssammendrag",
-    "upNext": "Neste",
     "writingAssistanceSuggestion": "Forslag",
     "errorFetchingWordInfo": "Kunne ikke hente ordinformasjon",
     "contentCreatedBy": "Opprettet av",
@@ -9881,7 +9875,6 @@
     "practiceCanDo": "Øv på denne {canDo}",
     "canDoCircleComplete": "{canDo} {index}: fullført",
     "canDoCircleUpNext": "{canDo} {index}: neste",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Denne {canDo} er fra et kurs i {language}. Fremgangen din på den teller bare når du lærer {language}.",
     "canDoLanguageMismatchDesc": "Denne {canDo} er fra et kurs i {language}. Vil du bytte målspråk til {language}?",
     "noCanDoActivitiesYet": "Du har ikke fullført en aktivitet for denne {canDo} ennå. Start en fra kurset ditt.",
@@ -10143,7 +10136,7 @@
     "emailChangeAddress": "Endre e-postadresse",
     "emailLoadErrorTitle": "Vi kunne ikke laste inn e-postinnstillingene dine",
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
+    "writingAssistanceChoicesDescription": "Velg et alternativ: noen er riktige, noen er feil, og noen ganger er mer enn ett riktig.",
     "translatingLabel": "Oversetter…",
     "contentByCreator": "Av {name}",
     "turnPhoneUpright": "Hold telefonen loddrett for å bruke Pangea Chat",
@@ -10159,5 +10152,22 @@
     "welcomePlaySlides": "Spill av lysbilder",
     "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
     "goalStatusInProgress": "Mål pågår",
-    "goalStatusNotStarted": "Mål ikke startet"
+    "goalStatusNotStarted": "Mål ikke startet",
+    "courseNumberLabel": "Venter på deg: {count}",
+    "missionConversation": "Samtale",
+    "xpToNextStar": "{xp} / {threshold} XP til neste stjerne",
+    "canDoCompletedActivities": "Fullførte aktiviteter ({num})",
+    "canDoIncludedIn": "Inkludert i",
+    "courseItinerary": "Reiseplan",
+    "changeCoursePlan": "Endre kursplan",
+    "changeCoursePlanConfirmTitle": "Endre kursplan?",
+    "changeCoursePlanConfirmMessage": "Studenter har blitt med på dette kurset og kan allerede ha fremgang i det. Endring av planen erstatter {canDos} de jobber med.",
+    "editCurriculumInDashboard": "Er du en pedagog? Du kan redigere kursplanen din i {dashboard}.",
+    "xpKindGoals": "Kommunikative mål",
+    "xpKindTextMessaging": "Tekstmeldinger",
+    "xpKindVoiceMessages": "Talemeldinger",
+    "xpKindCalls": "Tale-/videoanrop",
+    "xpKindPracticeExercises": "Øvelser",
+    "openCanDoPage": "Åpne {canDo}-side",
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
 }

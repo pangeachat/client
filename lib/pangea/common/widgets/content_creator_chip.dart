@@ -57,7 +57,17 @@ class ContentCreatorChip extends StatelessWidget {
     this.textStyle,
     this.byline = false,
     this.onTap,
+    this.tileTitle,
   });
+
+  /// When set, the credit draws as a settings-style list tile, this as its
+  /// title and the owner's name as its subtitle: the form the course page's
+  /// More section uses, at [tileAvatarSize].
+  final String? tileTitle;
+
+  /// The avatar's diameter in the list-tile form: the size of the icons that
+  /// lead the settings rows beside it.
+  static const double tileAvatarSize = 30.0;
 
   /// The system user: content genuinely owned by Pangea itself.
   ///
@@ -103,6 +113,7 @@ class ContentCreatorChip extends StatelessWidget {
         label: _label(context, 'PangeaChat'),
         style: style,
         onTap: onTap,
+        tileTitle: tileTitle,
         avatar: Container(
           width: avatarSize,
           height: avatarSize,
@@ -137,6 +148,7 @@ class ContentCreatorChip extends StatelessWidget {
           label: _label(context, name),
           style: style,
           onTap: onTap,
+          tileTitle: tileTitle,
           // Avatar seeds a letter circle from `name` whenever it has no
           // image, so a nameless, pictureless owner would be initialled from
           // their handle. That one case draws the neutral contact icon.
@@ -178,6 +190,7 @@ class _CreatorRow extends StatelessWidget {
   final double avatarSize;
   final TextStyle? style;
   final VoidCallback? onTap;
+  final String? tileTitle;
 
   const _CreatorRow({
     required this.avatar,
@@ -185,27 +198,49 @@ class _CreatorRow extends StatelessWidget {
     required this.avatarSize,
     required this.style,
     required this.onTap,
+    this.tileTitle,
   });
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(avatarSize / 2),
-    child: Row(
-      children: [
-        avatar,
-        const SizedBox(width: 8.0),
-        Expanded(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: style,
-          ),
+  Widget build(BuildContext context) {
+    final title = tileTitle;
+    if (title != null) {
+      final textTheme = Theme.of(context).textTheme;
+      // The same tile the More section's settings rows use, so the avatar
+      // sits where their icons do and the text lines up with theirs.
+      return ListTile(
+        leading: avatar,
+        title: Text(title, style: textTheme.bodyMedium),
+        subtitle: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: textTheme.bodySmall,
         ),
-      ],
-    ),
-  );
+        onTap: onTap,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+        visualDensity: VisualDensity.compact,
+      );
+    }
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(avatarSize / 2),
+      child: Row(
+        children: [
+          avatar,
+          const SizedBox(width: 8.0),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// A **labelled** credit — "Created by" over the owner's avatar and name.
@@ -215,17 +250,12 @@ class _CreatorRow extends StatelessWidget {
 /// the title). It is wrong in a list of
 /// controls or beside a call to action, where an unlabelled avatar row reads
 /// as a person to contact or a setting to tap. This adds the one word that
-/// makes it attribution, and is the form both course surfaces use:
-///
-/// - **while the course is being made** — the create-course page, at
-///   [prominentAvatarSize], where who built the plan is part of deciding to
-///   use it; and
-/// - **after it exists** — the course page's More section, at
-///   [detailAvatarSize], as one of the course's details rather than a banner
-///   over a teacher's own description ([client#8819]).
-///
-/// Both draw from one widget so the two placements cannot drift into two
-/// different-looking credits for the same person.
+/// makes it attribution. The create-course page shows it at
+/// [prominentAvatarSize], where who built the plan is part of deciding to
+/// use it. Once the course exists, its page credits the same person in its
+/// More section as a list tile among the course's other details
+/// ([ContentCreatorChip.tileTitle]), not a banner over a teacher's own
+/// description ([client#8819]).
 ///
 /// Collapses to nothing when [ownerId] records no owner, for the reason
 /// [ContentCreatorChip] does: an absent owner is never rendered as Pangea.
@@ -241,7 +271,7 @@ class ContentCreatorCredit extends StatelessWidget {
   /// The create-course page: the credit is part of the decision being made.
   static const double prominentAvatarSize = 36.0;
 
-  /// The More section: the credit is one detail among the course's others.
+  /// A credit that is one detail among others.
   static const double detailAvatarSize = 28.0;
 
   const ContentCreatorCredit({

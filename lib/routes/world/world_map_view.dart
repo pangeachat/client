@@ -44,6 +44,7 @@ import 'package:fluffychat/routes/world/map_credits.dart';
 import 'package:fluffychat/routes/world/map_exit_tracker.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/pin_semantics_layer.dart';
 import 'package:fluffychat/routes/world/stamp_word_web.dart';
@@ -267,11 +268,6 @@ class WorldMapView extends StatefulWidget {
 
 class _WorldMapViewState extends State<WorldMapView>
     with WidgetsBindingObserver {
-  /// Height of the narrow-mode bottom chrome (the floating nav rail + the
-  /// search bar riding above it, with their gaps) that on-map overlays must
-  /// clear (#7218). Update alongside the chrome if its heights change.
-  static const double _narrowBottomChromeInset = 140.0;
-
   /// flutter_map's keyboard focus node, owned here so it can skip Tab
   /// traversal (#7219): the map's focus target is invisible, so a Tab stop on
   /// it reads as "nothing selected". Clicking the map still focuses it for
@@ -471,7 +467,7 @@ class _WorldMapViewState extends State<WorldMapView>
     }
     try {
       final local = pinRectAt(
-        widget.controller.mapController.camera.latLngToScreenOffset(point),
+        widget.controller.mapController.camera.wrappedScreenOffset(point),
         tier: tier,
         state: state,
         largeTailHeight: WorldMapLargeCard.tailHeight,
@@ -494,9 +490,8 @@ class _WorldMapViewState extends State<WorldMapView>
   bool _isOnScreen(LatLng? point) {
     if (point == null) return true;
     try {
-      return widget.controller.mapController.camera.visibleBounds.contains(
-        point,
-      );
+      return widget.controller.mapController.camera.visibleBounds
+          .containsWrapped(point);
     } catch (_) {
       return true;
     }
@@ -693,7 +688,7 @@ class _WorldMapViewState extends State<WorldMapView>
         focusedId: focusedId,
         screenOffsetOf: (id) {
           final p = pointById[id];
-          return p == null ? null : camera.latLngToScreenOffset(p);
+          return p == null ? null : camera.wrappedScreenOffset(p);
         },
         cardSize: Size(
           PinTier.large.dotWidth,
@@ -751,7 +746,7 @@ class _WorldMapViewState extends State<WorldMapView>
       final camera = widget.controller.mapController.camera;
       Offset? offsetOf(String id) {
         final p = pointById[id];
-        return p == null ? null : camera.latLngToScreenOffset(p);
+        return p == null ? null : camera.wrappedScreenOffset(p);
       }
 
       // The covered area and the placed large cards are obstacles: a mid pin
@@ -799,9 +794,7 @@ class _WorldMapViewState extends State<WorldMapView>
     List<QuestActivityCard> inView = visible;
     try {
       final bounds = widget.controller.mapController.camera.visibleBounds;
-      inView = visible
-          .where((c) => c.point != null && bounds.contains(c.point!))
-          .toList();
+      inView = cardsInView(visible, bounds);
     } catch (_) {
       // Camera not ready; rank the full filtered set.
     }
@@ -1231,7 +1224,7 @@ class _WorldMapViewState extends State<WorldMapView>
                   EvictErrorTileStrategy.notVisibleRespectMargin,
             );
             // Registered so the tutorial can turn a pin's LatLng into screen
-            // coordinates: `latLngToScreenOffset` answers in the map's own
+            // coordinates: `wrappedScreenOffset` answers in the map's own
             // space, and this box is what converts that to global.
             return TutorialTarget(
               targetId: TutorialTargetIds.worldMapViewport,
@@ -1315,16 +1308,13 @@ class _WorldMapViewState extends State<WorldMapView>
                   ).layer(),
                   // Large cards (always visible): the featured cards the width affords.
                   _ShimmerLayer(active: warming, child: largeLayer),
-                  Positioned(
-                    // On a narrow screen the bottom chrome (nav widget + the search bar
-                    // riding above it) owns the bottom edge, so lift the attribution
-                    // above it — otherwise it sits unreadable UNDER the floating rail
-                    // (#7218 on narrow).
-                    left: 0,
-                    bottom: FluffyThemes.isColumnMode(context)
+                  // On a phone the analytics bar's band ends the map at the
+                  // top, as it does for the notices under it.
+                  MapCreditsSlot(
+                    phoneLayout: !FluffyThemes.isColumnMode(context),
+                    topBandHeight: FluffyThemes.isColumnMode(context)
                         ? 0.0
-                        : _narrowBottomChromeInset,
-                    child: const MapCredits(),
+                        : WorldAnalyticsBar.expandedHeight + 24.0,
                   ),
                 ],
               ),
@@ -1589,7 +1579,7 @@ class _WorldMapViewState extends State<WorldMapView>
                                     canZoomOut: widget.controller.canZoomOut,
                                     onWidenSearch:
                                         widget.controller.widenFilters,
-                                    onZoomOut: widget.controller.resetToWorld,
+                                    onZoomOut: widget.controller.revealMatches,
                                   ),
                                 ),
                         )
@@ -1611,11 +1601,10 @@ class _WorldMapViewState extends State<WorldMapView>
                           onReset: widget.controller.resetFilters,
                           emptyVerdict: widget.controller.emptyVerdict,
                           canZoomOut: widget.controller.canZoomOut,
-                          // "Zoom out" resets to the whole-world view (all the way out,
-                          // centered over the fullest window of matching pins, #8121),
-                          // the same as the map's World control — one tap brings the
-                          // most matches a floor-zoomed viewport can show into view.
-                          onZoomOut: widget.controller.resetToWorld,
+                          // "Zoom out" goes all the way out, to the view
+                          // that shows the most matching pins in the map no
+                          // panel covers (#8121, #10372).
+                          onZoomOut: widget.controller.revealMatches,
                         ),
                 ),
               ),

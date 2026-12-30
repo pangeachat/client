@@ -26,9 +26,9 @@ The map is the canvas the whole app sits on; every other surface is a panel over
 
 ### The Can-Do on show
 
-A joined course's map shows only the Can-Do on show: the one the learner picked in the [Can-Do circles](course-page.instructions.md#the-can-do-circles), else the course's next Can-Do. Nothing from another Can-Do appears, not a coursemate's open session and not the learner's own unfinished one. A picked Can-Do the course no longer has falls back to the next one, so the map and the circles agree.
+A joined course's map shows only the Can-Do on show: the one the learner picked on the [course page](course-page.instructions.md#the-can-do-on-show), else the course's next Can-Do. Nothing from another Can-Do appears, not a coursemate's open session and not the learner's own unfinished one. A picked Can-Do the course no longer has falls back to the next one, so the map and the page agree.
 
-This trades some joinable sessions out of view for a map that matches what the learner is working on. A coursemate's ping in another Can-Do puts a bell on its circle, and the learner's own sessions stay in Chats and on that Can-Do's card. A preview and the world map are not narrowed this way.
+This trades some joinable sessions out of view for a map that matches what the learner is working on. A coursemate's ping in another Can-Do is signalled on the course page, and the learner's own sessions stay in Chats and on that Can-Do's card. A preview and the world map are not narrowed this way.
 
 ### Open sessions
 
@@ -123,7 +123,7 @@ One score ranks every activity. Score never hides or locks anything; it decides 
 
 - Text matches an activity's title, description and Can-Do as the learner types, in their display language, and narrows the pins. On a wide screen it also lists the top-ranked results, and choosing one flies there and opens it. On a phone the pins are the results.
 - Search covers everything loaded, not only what is in view, so a result can be off screen ([Scale boundary](#scale-boundary)).
-- Search and filters belong to the world map. A course or a preview has neither, because the search bar is part of what tells the world map from a scoped one ([#8736](https://github.com/pangeachat/client/issues/8736)). Filters set on the world map still apply there, so the empty-map card stays on a wide screen as the way out.
+- Search and filters belong to the world map. A course or a preview has neither, because the search bar is part of what tells the world map from a scoped one ([#8736](https://github.com/pangeachat/client/issues/8736)). Filters set on the world map still apply there, so the empty-map card stays as the way out, above a phone's course sheet.
 - While an activity is open on a wide screen the search hides: a playtester took the filters for the activity's settings. It also hides when panels leave too little map for a usable bar.
 - Touching the map closes the phone keyboard.
 
@@ -131,12 +131,12 @@ An empty map shows one card with one diagnosis and its remedy:
 
 | What is wrong | Remedy |
 | --- | --- |
-| Matches exist outside the view | Zoom out to the whole world |
+| Matches exist, off screen or covered | Zoom out to the whole world |
 | The filters exclude every match | Clear the filters |
 | The search matches nothing loaded | none |
 | Nothing here and no search | Zoom out |
 
-Zoom out greys at the zoom limit; it does not disappear. On a phone, where the whole world does not fit, it goes to the view that shows the most matching activities.
+Zoom out greys at the zoom limit; it does not disappear. On a phone or a course's map it goes to the view that shows the most matching activities.
 
 ## Filters
 
@@ -154,7 +154,7 @@ Zoom out greys at the zoom limit; it does not disappear. On a phone, where the w
 
 ## The course context bar
 
-On a wide screen a collapsed course panel is a bar: the course's name, its share and focus buttons, its Can-Do circles and a chevron. It exists so a scoped map always says which course scopes it; without it a learner started a course activity believing they were on the world map ([#8736](https://github.com/pangeachat/client/issues/8736)).
+On a wide screen a collapsed course panel is a bar. It exists so a scoped map always says which course scopes it; without it a learner started a course activity believing they were on the world map ([#8736](https://github.com/pangeachat/client/issues/8736)).
 
 - It cannot be closed. Only World ends the course scope ([routing](routing.instructions.md#the-course-context)).
 - Tapping the bar opens the card, and tapping the card's header collapses it. The card grows out of the bar and shrinks back, and the header does not move.

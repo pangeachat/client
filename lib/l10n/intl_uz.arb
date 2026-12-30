@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-29 15:47:49.002804",
+    "@@last_modified": "2026-12-30 10:03:05.055033",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -3405,7 +3405,6 @@
     "speakingExercisesTooltip": "So'zlash",
     "duration": "Davomiylik",
     "transcriptionFailed": "Audioni yozib olish muvaffaqiyatsiz bo'ldi",
-    "aUserIsKnocking": "1 foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "usersAreKnocking": "{users} foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "failedToFetchTranscription": "Yozib olishni olish muvaffaqiyatsiz bo'ldi",
     "deleteEmptySpaceDesc": "Kurs barcha ishtirokchilari uchun o'chiriladi. Bu harakatni bekor qilish mumkin emas.",
@@ -6105,10 +6104,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9594,7 +9589,6 @@
     "tutorialOpenSessions": "Bular boshqa odamlar oʻynayotgan faoliyatlar. Suhbatlashish uchun biriga qoʻshiling, lekin ular darhol javob bermasligi mumkinligini unutmang.",
     "tutorialActivityRoles": "Bular ushbu faoliyatda oʻynashingiz mumkin boʻlgan rollar. Sizni qiziqtirganini tanlang!",
     "unlockActivitySummaries": "Faoliyat xulosalarini ochish",
-    "upNext": "Keyingisi",
     "writingAssistanceSuggestion": "Taklif",
     "errorFetchingWordInfo": "So'z ma'lumotlarini olishda xatolik yuz berdi",
     "contentCreatedBy": "Yaratdi",
@@ -9828,7 +9822,6 @@
     "practiceCanDo": "Ushbu {canDo}ni mashq qiling",
     "canDoCircleComplete": "{canDo} {index}: yakunlandi",
     "canDoCircleUpNext": "{canDo} {index}: keyingisi",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ushbu {canDo} {language} tilidagi kursdan. Undagi taraqqiyotingiz faqat {language} tilini oʻrganayotganingizda hisobga olinadi.",
     "canDoLanguageMismatchDesc": "Ushbu {canDo} {language} tilidagi kursdan. Maqsadli tilingizni {language} tiliga oʻzgartirasizmi?",
     "noCanDoActivitiesYet": "Siz hali ushbu {canDo} uchun hech qanday mashgʻulotni yakunlamadingiz. Kursingizdan birini boshlang.",
@@ -10090,7 +10083,7 @@
     "emailChangeAddress": "Elektron pochta manzilini oʻzgartirish",
     "emailLoadErrorTitle": "Elektron pochta sozlamalaringizni yuklay olmadik",
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
-    "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
+    "writingAssistanceChoicesDescription": "Tanlovni tanlang: ba'zilari to'g'ri, ba'zilari noto'g'ri, ba'zan esa bir nechta to'g'ri bo'ladi.",
     "translatingLabel": "Tarjima qilinmoqda…",
     "contentByCreator": "{name} tomonidan",
     "turnPhoneUpright": "Pangea Chat'dan foydalanish uchun telefoningizni tik holatga keltiring",
@@ -10106,5 +10099,22 @@
     "welcomePlaySlides": "Slaydlarni ijro etish",
     "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang.",
     "goalStatusInProgress": "Maqsad davom etmoqda",
-    "goalStatusNotStarted": "Maqsad boshlanmagan"
+    "goalStatusNotStarted": "Maqsad boshlanmagan",
+    "courseNumberLabel": "Sizni kutmoqda: {count}",
+    "missionConversation": "Suhbat",
+    "xpToNextStar": "Keyingi yulduzgacha {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Tugallangan mashg'ulotlar ({num})",
+    "canDoIncludedIn": "Kiritilgan",
+    "courseItinerary": "Marshrut",
+    "changeCoursePlan": "Kurs rejasini o'zgartirish",
+    "changeCoursePlanConfirmTitle": "Kurs rejasini o'zgartirasizmi?",
+    "changeCoursePlanConfirmMessage": "Talabalar ushbu kursga qo'shilishgan va unda allaqachon muvaffaqiyatga erishgan bo'lishlari mumkin. Rejani o'zgartirish ular ustida ishlayotgan {canDos}ni almashtiradi.",
+    "editCurriculumInDashboard": "Siz o'qituvchimisiz? Kursingiz o'quv dasturini {dashboard}da tahrirlashingiz mumkin.",
+    "xpKindGoals": "Kommunikativ maqsadlar",
+    "xpKindTextMessaging": "Matnli xabarlar",
+    "xpKindVoiceMessages": "Ovozli xabarlar",
+    "xpKindCalls": "Ovozli/video qo'ng'iroqlar",
+    "xpKindPracticeExercises": "Amaliy mashqlar",
+    "openCanDoPage": "{canDo} sahifasini ochish",
+    "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi."
 }

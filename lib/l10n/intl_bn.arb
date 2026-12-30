@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:41.759958",
+    "@@last_modified": "2026-12-30 10:02:55.416911",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -2950,7 +2950,6 @@
     "speakingExercisesTooltip": "বলা",
     "duration": "সময়কাল",
     "transcriptionFailed": "অডিও ট্রান্সক্রিপশন ব্যর্থ হয়েছে",
-    "aUserIsKnocking": "1 ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "usersAreKnocking": "{users} ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "failedToFetchTranscription": "ট্রান্সক্রিপশন আনতে ব্যর্থ হয়েছে",
     "deleteEmptySpaceDesc": "কোর্সটি সব অংশগ্রহণকারীর জন্য মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।",
@@ -6178,10 +6177,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10212,7 +10207,6 @@
     "tutorialOpenSessions": "এগুলি এমন কার্যকলাপ যা অন্য লোকেরা খেলছে। চ্যাট করার জন্য একটিতে যোগ দিন, তবে সচেতন থাকুন যে তারা অবিলম্বে সাড়া নাও দিতে পারে।",
     "tutorialActivityRoles": "এগুলি এমন ভূমিকা যা আপনি এই কার্যকলাপে খেলতে পারেন। আপনার আগ্রহের একটি বেছে নিন!",
     "unlockActivitySummaries": "ক্রিয়াকলাপের সারাংশ আনলক করুন",
-    "upNext": "এরপর",
     "writingAssistanceSuggestion": "পরামর্শ",
     "errorFetchingWordInfo": "শব্দের তথ্য আনতে ব্যর্থ হয়েছে",
     "contentCreatedBy": "তৈরি করেছেন",
@@ -10446,7 +10440,6 @@
     "practiceCanDo": "এই {canDo} অনুশীলন করুন",
     "canDoCircleComplete": "{canDo} {index}: সম্পূর্ণ",
     "canDoCircleUpNext": "{canDo} {index}: এরপর",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। এটিতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
     "canDoLanguageMismatchDesc": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। আপনার লক্ষ্য ভাষা {language} এ পরিবর্তন করবেন?",
     "noCanDoActivitiesYet": "আপনি এখনও এই {canDo} এর জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
@@ -10708,7 +10701,7 @@
     "emailChangeAddress": "ইমেল ঠিকানা পরিবর্তন করুন",
     "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
+    "writingAssistanceChoicesDescription": "একটি বিকল্প বেছে নিন: কিছু সঠিক, কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক।",
     "translatingLabel": "অনুবাদ হচ্ছে...",
     "contentByCreator": "{name} দ্বারা",
     "turnPhoneUpright": "Pangea Chat ব্যবহার করতে আপনার ফোন সোজা করে ধরুন",
@@ -10724,5 +10717,22 @@
     "welcomePlaySlides": "স্লাইডগুলি চালান",
     "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
     "goalStatusInProgress": "লক্ষ্য প্রক্রিয়াধীন",
-    "goalStatusNotStarted": "লক্ষ্য শুরু হয়নি"
+    "goalStatusNotStarted": "লক্ষ্য শুরু হয়নি",
+    "courseNumberLabel": "আপনার জন্য অপেক্ষা করছে: {count}",
+    "missionConversation": "কথোপকথন",
+    "xpToNextStar": "পরবর্তী তারার জন্য {xp} / {threshold} XP",
+    "canDoCompletedActivities": "সম্পূর্ণ করা কার্যক্রম ({num})",
+    "canDoIncludedIn": "অন্তর্ভুক্ত",
+    "courseItinerary": "ভ্রমণসূচি",
+    "changeCoursePlan": "কোর্স পরিকল্পনা পরিবর্তন করুন",
+    "changeCoursePlanConfirmTitle": "কোর্স পরিকল্পনা পরিবর্তন করবেন?",
+    "changeCoursePlanConfirmMessage": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে এবং এতে তাদের অগ্রগতি থাকতে পারে। পরিকল্পনা পরিবর্তন করলে তারা যে {canDos} নিয়ে কাজ করছে তা প্রতিস্থাপিত হবে।",
+    "editCurriculumInDashboard": "আপনি কি একজন শিক্ষক? আপনি {dashboard}-এ আপনার কোর্সের পাঠ্যক্রম সম্পাদনা করতে পারেন।",
+    "xpKindGoals": "যোগাযোগমূলক লক্ষ্য",
+    "xpKindTextMessaging": "টেক্সট মেসেজিং",
+    "xpKindVoiceMessages": "ভয়েস মেসেজ",
+    "xpKindCalls": "ভয়েস/ভিডিও কল",
+    "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
+    "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
+    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।"
 }

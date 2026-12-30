@@ -348,6 +348,14 @@ void main() {
         isFalse,
         reason: 'the room left of the card shows the map',
       );
+      // The map's credits sit above the field, under the card beside them
+      // (#10375): the field is the part that spans the screen.
+      final menuTop = MapPinObstacles.instance.bottomMenuTopIn(
+        tester.renderObject<RenderBox>(find.byType(Scaffold)),
+      );
+      expect(menuTop, isNotNull);
+      expect(menuTop, lessThanOrEqualTo(field.top));
+      expect(menuTop, greaterThan(card.bottom));
     });
 
     testWidgets('the level notice is marked, the room left of it is not', (

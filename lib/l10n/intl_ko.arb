@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:44.961672",
+    "@@last_modified": "2026-12-30 10:02:59.527899",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -3254,7 +3254,6 @@
     "speakingExercisesTooltip": "말하기",
     "duration": "지속 시간",
     "transcriptionFailed": "오디오 전사 실패",
-    "aUserIsKnocking": "1명의 사용자가 강좌에 참여 요청을 하고 있어요",
     "usersAreKnocking": "{users}명의 사용자가 강좌에 참여 요청을 하고 있어요",
     "failedToFetchTranscription": "전사 정보를 가져오지 못했어요",
     "deleteEmptySpaceDesc": "이 과정은 모든 참가자에게 삭제됩니다. 이 작업은 취소할 수 없습니다.",
@@ -5749,10 +5748,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9783,7 +9778,6 @@
     "tutorialOpenSessions": "이것들은 다른 사람들이 하고 있는 활동입니다. 참여하여 채팅할 수 있지만, 즉시 응답하지 않을 수도 있다는 점을 알아두세요.",
     "tutorialActivityRoles": "이것들은 이 활동에서 할 수 있는 역할입니다. 관심 있는 것을 선택하세요!",
     "unlockActivitySummaries": "활동 요약 잠금 해제",
-    "upNext": "다음",
     "writingAssistanceSuggestion": "제안",
     "errorFetchingWordInfo": "단어 정보를 가져오지 못했습니다.",
     "contentCreatedBy": "제작자",
@@ -10017,7 +10011,6 @@
     "practiceCanDo": "이 {canDo} 연습하기",
     "canDoCircleComplete": "{canDo} {index}: 완료",
     "canDoCircleUpNext": "{canDo} {index}: 다음",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 이 {canDo}에 대한 진행 상황은 {language}를 학습하는 동안에만 계산됩니다.",
     "canDoLanguageMismatchDesc": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 목표 언어를 {language}로 전환하시겠습니까?",
     "noCanDoActivitiesYet": "이 {canDo}에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
@@ -10279,7 +10272,7 @@
     "emailChangeAddress": "이메일 주소 변경",
     "emailLoadErrorTitle": "이메일 설정을 로드할 수 없습니다.",
     "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요.",
-    "writingAssistanceChoicesDescription": "Pangea Chat은 메시지를 수정하거나 번역하는 데 그치지 않습니다. 여러 가지 선택지를 제공합니다. 어떤 것은 맞고 어떤 것은 틀리며, 때로는 두 가지 이상이 맞을 수도 있습니다.",
+    "writingAssistanceChoicesDescription": "선택지를 고르세요. 일부는 맞고, 일부는 틀리며, 때로는 두 개 이상이 맞을 수도 있습니다.",
     "translatingLabel": "번역 중…",
     "contentByCreator": "{name} 제작",
     "turnPhoneUpright": "Pangea Chat을 사용하려면 휴대폰을 똑바로 세우세요",
@@ -10295,5 +10288,22 @@
     "welcomePlaySlides": "슬라이드 재생",
     "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요.",
     "goalStatusInProgress": "목표 진행 중",
-    "goalStatusNotStarted": "목표 시작 안 됨"
+    "goalStatusNotStarted": "목표 시작 안 됨",
+    "courseNumberLabel": "기다리는 중: {count}",
+    "missionConversation": "대화",
+    "xpToNextStar": "다음 스타까지 {xp} / {threshold} XP",
+    "canDoCompletedActivities": "완료된 활동 ({num})",
+    "canDoIncludedIn": "포함된 항목",
+    "courseItinerary": "일정",
+    "changeCoursePlan": "코스 계획 변경",
+    "changeCoursePlanConfirmTitle": "코스 계획을 변경하시겠습니까?",
+    "changeCoursePlanConfirmMessage": "학생들이 이 코스에 참여했으며 이미 진행 중일 수 있습니다. 계획을 변경하면 학생들이 진행 중인 {canDos}가 대체됩니다.",
+    "editCurriculumInDashboard": "교육자이신가요? {dashboard}에서 코스 커리큘럼을 편집할 수 있습니다.",
+    "xpKindGoals": "의사소통 목표",
+    "xpKindTextMessaging": "문자 메시지",
+    "xpKindVoiceMessages": "음성 메시지",
+    "xpKindCalls": "음성/영상 통화",
+    "xpKindPracticeExercises": "연습 문제",
+    "openCanDoPage": "{canDo} 페이지 열기",
+    "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다."
 }

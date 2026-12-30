@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:47:44.285490",
+    "@@last_modified": "2026-12-30 10:02:58.804296",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -3319,7 +3319,6 @@
     "speakingExercisesTooltip": "Berbicara",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal menyalin audio",
-    "aUserIsKnocking": "1 pengguna meminta bergabung dengan kursus Anda",
     "usersAreKnocking": "{users} pengguna meminta bergabung dengan kursus Anda",
     "failedToFetchTranscription": "Gagal mengambil transkripsi",
     "deleteEmptySpaceDesc": "Kursus akan dihapus untuk semua peserta. Tindakan ini tidak dapat dibatalkan.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9663,7 +9658,6 @@
     "tutorialOpenSessions": "Ini adalah aktivitas yang dimainkan orang lain. Bergabunglah untuk mengobrol, tetapi perlu diingat mereka mungkin tidak langsung merespons.",
     "tutorialActivityRoles": "Ini adalah peran yang dapat Anda mainkan dalam aktivitas ini. Pilih yang menarik bagi Anda!",
     "unlockActivitySummaries": "Buka ringkasan aktivitas",
-    "upNext": "Berikutnya",
     "writingAssistanceSuggestion": "Saran",
     "errorFetchingWordInfo": "Gagal mengambil info kata",
     "contentCreatedBy": "Dibuat oleh",
@@ -9897,7 +9891,6 @@
     "practiceCanDo": "Latih {canDo} ini",
     "canDoCircleComplete": "{canDo} {index}: selesai",
     "canDoCircleUpNext": "{canDo} {index}: berikutnya",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} ini berasal dari kursus dalam bahasa {language}. Kemajuanmu hanya akan dihitung saat kamu belajar bahasa {language}.",
     "canDoLanguageMismatchDesc": "{canDo} ini berasal dari kursus dalam bahasa {language}. Ganti bahasa targetmu ke bahasa {language}?",
     "noCanDoActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk {canDo} ini. Mulai satu dari kursusmu.",
@@ -10159,7 +10152,7 @@
     "emailChangeAddress": "Ubah alamat email",
     "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
-    "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
+    "writingAssistanceChoicesDescription": "Pilih salah satu: beberapa benar, beberapa salah, dan terkadang lebih dari satu benar.",
     "translatingLabel": "Menerjemahkan…",
     "contentByCreator": "Oleh {name}",
     "turnPhoneUpright": "Posisikan ponsel Anda tegak untuk menggunakan Pangea Chat",
@@ -10175,5 +10168,22 @@
     "welcomePlaySlides": "Putar slide",
     "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
     "goalStatusInProgress": "Sasaran sedang berjalan",
-    "goalStatusNotStarted": "Sasaran belum dimulai"
+    "goalStatusNotStarted": "Sasaran belum dimulai",
+    "courseNumberLabel": "Menunggu Anda: {count}",
+    "missionConversation": "Percakapan",
+    "xpToNextStar": "{xp} / {threshold} XP menuju bintang berikutnya",
+    "canDoCompletedActivities": "Aktivitas selesai ({num})",
+    "canDoIncludedIn": "Termasuk dalam",
+    "courseItinerary": "Jadwal",
+    "changeCoursePlan": "Ubah rencana kursus",
+    "changeCoursePlanConfirmTitle": "Ubah rencana kursus?",
+    "changeCoursePlanConfirmMessage": "Siswa telah bergabung dengan kursus ini dan mungkin sudah memiliki kemajuan di dalamnya. Mengubah rencana akan mengganti {canDos} yang sedang mereka kerjakan.",
+    "editCurriculumInDashboard": "Apakah Anda seorang pendidik? Anda dapat mengedit kurikulum kursus Anda di {dashboard}.",
+    "xpKindGoals": "Tujuan komunikatif",
+    "xpKindTextMessaging": "Pesan teks",
+    "xpKindVoiceMessages": "Pesan suara",
+    "xpKindCalls": "Panggilan suara/video",
+    "xpKindPracticeExercises": "Latihan praktik",
+    "openCanDoPage": "Buka halaman {canDo}",
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru."
 }

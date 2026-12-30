@@ -143,13 +143,19 @@ class ExampleMessageInfo {
 /// An extended example message that includes both formatted display spans and tokens to generate audio analytics practice exercises.
 /// eventId/roomId are needed for audio playback.
 class AudioExampleMessage {
+  /// The words of the part of the message the example shows.
   final List<PangeaToken> tokens;
+
+  /// The words of the whole message. The audio plays all of it, however much
+  /// of it the example shows.
+  final List<PangeaToken> spokenTokens;
   final String? eventId;
   final String? roomId;
   final ExampleMessageInfo exampleMessage;
 
   const AudioExampleMessage({
     required this.tokens,
+    required this.spokenTokens,
     this.eventId,
     this.roomId,
     required this.exampleMessage,
@@ -162,6 +168,7 @@ class AudioExampleMessage {
   factory AudioExampleMessage.fromJson(Map<String, dynamic> json) {
     return AudioExampleMessage(
       tokens: const [],
+      spokenTokens: const [],
       eventId: json['eventId'] as String?,
       roomId: json['roomId'] as String?,
       exampleMessage: const ExampleMessageInfo(exampleMessage: []),

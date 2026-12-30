@@ -2947,7 +2947,6 @@
     "speakingExercisesTooltip": "การพูด",
     "duration": "ระยะเวลา",
     "transcriptionFailed": "ไม่สามารถถอดเสียงได้",
-    "aUserIsKnocking": "ผู้ใช้ 1 คนกำลังขอเข้าร่วมหลักสูตรของคุณ",
     "usersAreKnocking": "{users} ผู้ใช้กำลังขอเข้าร่วมหลักสูตรของคุณ",
     "failedToFetchTranscription": "ไม่สามารถดึงข้อมูลการถอดเสียงได้",
     "deleteEmptySpaceDesc": "หลักสูตรจะถูกลบสำหรับผู้เข้าร่วมทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้",
@@ -3051,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-29 15:47:48.440872",
+    "@@last_modified": "2026-12-30 10:03:03.975457",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10216,7 +10211,6 @@
     "tutorialOpenSessions": "นี่คือกิจกรรมที่คนอื่นกำลังเล่นอยู่ เข้าร่วมเพื่อแชท แต่โปรดทราบว่าพวกเขาอาจไม่ตอบกลับทันที",
     "tutorialActivityRoles": "นี่คือบทบาทที่คุณสามารถเล่นได้ในกิจกรรมนี้ เลือกบทบาทที่คุณสนใจ!",
     "unlockActivitySummaries": "ปลดล็อกสรุปกิจกรรม",
-    "upNext": "ถัดไป",
     "writingAssistanceSuggestion": "ข้อเสนอแนะ",
     "errorFetchingWordInfo": "ไม่สามารถดึงข้อมูลคำศัพท์ได้",
     "contentCreatedBy": "สร้างโดย",
@@ -10450,7 +10444,6 @@
     "practiceCanDo": "ฝึกฝน {canDo} นี้",
     "canDoCircleComplete": "{canDo} ที่ {index}: เสร็จสมบูรณ์",
     "canDoCircleUpNext": "{canDo} ที่ {index}: ถัดไป",
-    "canDoNumber": "{canDo} ที่ {index}",
     "canDoOtherLanguageNotice": "{canDo} นี้มาจากหลักสูตรในภาษา {language} ความคืบหน้าของคุณจะนับเฉพาะเมื่อคุณกำลังเรียนภาษา {language} เท่านั้น",
     "canDoLanguageMismatchDesc": "{canDo} นี้มาจากหลักสูตรในภาษา {language} ต้องการเปลี่ยนภาษาเป้าหมายของคุณเป็นภาษา {language} หรือไม่",
     "noCanDoActivitiesYet": "คุณยังไม่ได้ทำกิจกรรมสำหรับ {canDo} นี้เลย เริ่มต้นจากหลักสูตรของคุณ",
@@ -10712,7 +10705,7 @@
     "emailChangeAddress": "เปลี่ยนที่อยู่อีเมล",
     "emailLoadErrorTitle": "เราไม่สามารถโหลดการตั้งค่าอีเมลของคุณได้",
     "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
-    "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
+    "writingAssistanceChoicesDescription": "เลือกตัวเลือก: บางตัวเลือกถูกต้อง บางตัวเลือกไม่ถูกต้อง และบางครั้งมีตัวเลือกที่ถูกต้องมากกว่าหนึ่งตัวเลือก",
     "translatingLabel": "กำลังแปล…",
     "contentByCreator": "โดย {name}",
     "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat",
@@ -10728,5 +10721,22 @@
     "welcomePlaySlides": "เล่นสไลด์",
     "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ",
     "goalStatusInProgress": "เป้าหมายกำลังดำเนินการ",
-    "goalStatusNotStarted": "เป้าหมายยังไม่เริ่มต้น"
+    "goalStatusNotStarted": "เป้าหมายยังไม่เริ่มต้น",
+    "courseNumberLabel": "กำลังรอคุณอยู่: {count}",
+    "missionConversation": "บทสนทนา",
+    "xpToNextStar": "{xp} / {threshold} XP เพื่อดาวดวงถัดไป",
+    "canDoCompletedActivities": "กิจกรรมที่เสร็จสมบูรณ์แล้ว ({num})",
+    "canDoIncludedIn": "รวมอยู่ใน",
+    "courseItinerary": "แผนการเดินทาง",
+    "changeCoursePlan": "เปลี่ยนแผนการเรียน",
+    "changeCoursePlanConfirmTitle": "เปลี่ยนแผนการเรียนใช่หรือไม่",
+    "changeCoursePlanConfirmMessage": "นักเรียนได้เข้าร่วมหลักสูตรนี้และอาจมีความคืบหน้าแล้ว การเปลี่ยนแผนจะแทนที่ {canDos} ที่พวกเขากำลังดำเนินการอยู่",
+    "editCurriculumInDashboard": "คุณเป็นนักการศึกษาหรือไม่ คุณสามารถแก้ไขหลักสูตรของคุณได้ใน {dashboard}",
+    "xpKindGoals": "เป้าหมายการสื่อสาร",
+    "xpKindTextMessaging": "การส่งข้อความ",
+    "xpKindVoiceMessages": "ข้อความเสียง",
+    "xpKindCalls": "การโทรด้วยเสียง/วิดีโอ",
+    "xpKindPracticeExercises": "แบบฝึกหัด",
+    "openCanDoPage": "เปิดหน้า {canDo}",
+    "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้"
 }

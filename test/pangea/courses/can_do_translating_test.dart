@@ -12,9 +12,9 @@ import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/analytics/activities/mission_tile.dart';
 import 'package:fluffychat/routes/analytics/activities/objective_hero.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_circle.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import '../audio_players_stub.dart';
 
 /// A Can-Do whose statement is still the original shows it is being translated,
@@ -62,20 +62,14 @@ void main() {
   );
 
   final places = <String, Widget Function(bool translating)>{
-    'the Can-Do card': (t) => MissionCard(
-      group: group(t),
-      index: 1,
-      progress: progress,
-      onPlay: () {},
-      onPractice: () {},
-      playLabel: 'Next activity',
-    ),
+    'the Can-Do card': (t) => MissionCard(group: group(t), progress: progress),
     'the full course plan': section,
     'the full course plan, with its badges': (t) => section(t, badges: true),
     "the learner's Can-Do list": (t) => MissionTile(
       group: group(t),
       progress: progress,
       stars: 0,
+      bestXp: 0,
       courseId: '!a:test',
       selected: false,
     ),
@@ -84,6 +78,7 @@ void main() {
       translating: t,
       progress: progress,
       stars: 0,
+      bestXp: 0,
       skillXp: const {},
     ),
   };
@@ -131,6 +126,26 @@ void main() {
     }
   }
 
+  testWidgets('the Can-Do card keeps a pending statement where the settled '
+      'one sits: at the start of its line', (tester) async {
+    Future<List<TextAlign>> alignments(bool translating) async {
+      await pump(tester, places['the Can-Do card']!(translating));
+      final lines = tester
+          .widgetList<RichText>(
+            find.descendant(of: titled, matching: find.byType(RichText)),
+          )
+          .where((t) => t.text.toPlainText().startsWith('Can order'))
+          .toList();
+      expect(lines, isNotEmpty);
+      return [for (final line in lines) line.textAlign];
+    }
+
+    final settled = await alignments(false);
+    final pending = await alignments(true);
+    expect(settled, everyElement(TextAlign.start));
+    expect(pending, everyElement(TextAlign.start));
+  });
+
   testWidgets('the badges after a pending statement do not shimmer', (
     tester,
   ) async {
@@ -146,20 +161,18 @@ void main() {
     }
   });
 
-  testWidgets('a circle says it to a screen reader, and its tooltip is the '
+  testWidgets('a star says it to a screen reader, and its tooltip is the '
       'original', (tester) async {
     await pump(
       tester,
-      const ObjectiveCircle(
+      const ObjectiveStar(
         count: 1,
         onTap: null,
-        showClassStrip: false,
-        showSelectedLabel: false,
-        item: ObjectiveCircleData(
+        item: ObjectiveStarData(
           index: 1,
           statement: statement,
           translating: true,
-          state: ObjectiveCircleState.current,
+          state: ObjectiveStarState.current,
         ),
       ),
     );

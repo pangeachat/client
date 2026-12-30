@@ -3,6 +3,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -764,23 +766,25 @@ class AnalyticsDatabase with DatabaseFileStorage {
     UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
-      try {
-        await _collection.transaction(() async {
+      final deletedBatches = batchKeys.toList();
+      // Encoded before the transaction, as in [updateServerAnalytics].
+      final trimmed = {
+        for (final batch in trimmedBatches.entries)
+          batch.key: batch.value.map((u) => u.toJson()).toList(),
+      };
+      await _writeTogether(
+        () async {
           await _writeUnfinishedUpload(language, unfinishedUpload);
-          await _localConstructsBox.deleteAll(batchKeys.toList());
-          for (final batch in trimmedBatches.entries) {
-            await _localConstructsBox.put(
-              batch.key,
-              batch.value.map((u) => u.toJson()).toList(),
-            );
+          await _localConstructsBox.deleteAll(deletedBatches);
+          for (final batch in trimmed.entries) {
+            await _localConstructsBox.put(batch.key, batch.value);
           }
-        });
-      } catch (_) {
-        // The boxes' caches already hold the writes the store rolled back.
-        _lastEventTimestampBox.clearQuickAccessCache();
-        _localConstructsBox.clearQuickAccessCache();
-        rethrow;
-      }
+        },
+        written: {
+          _lastEventTimestampBox: [_langKey(_unfinishedUploadKey, language)],
+          _localConstructsBox: [...deletedBatches, ...trimmed.keys],
+        },
+      );
 
       final survivors = await _readLocalUses(language);
 
@@ -1119,13 +1123,46 @@ class AnalyticsDatabase with DatabaseFileStorage {
 
   /// Runs [writes] as one database transaction ([_transaction] is only a
   /// lock), so the app closing partway leaves all of them or none (#10364).
-  Future<void> _writeTogether(Future<void> Function() writes) async {
+  ///
+  /// [written] names every key [writes] puts or deletes, by box. On native,
+  /// a box caches a write inside a transaction before it is committed, and
+  /// reads take no lock, so a read already on its way can put the old value
+  /// back in the cache afterwards. The next write would then build on it: a
+  /// word's total would lose the uses of this one. Reading the written keys
+  /// again once committed settles the cache.
+  ///
+  /// The web store needs none of this, and is spared its cost on a long
+  /// history: each write there sets the cache again as its own request
+  /// succeeds, after any read that held the old value has been answered.
+  Future<void> _writeTogether(
+    Future<void> Function() writes, {
+    required Map<Box<dynamic>, Iterable<String>> written,
+  }) async {
+    if (!kIsWeb) {
+      // A box with no cached key list reads it from the database, and one
+      // read during the transaction would be cached without the new keys.
+      // Cached here, it is kept current by each write.
+      for (final box in written.keys) {
+        await box.getAllKeys();
+      }
+    }
     try {
       await _collection.transaction(writes);
     } catch (_) {
       // The boxes' caches already hold the writes the store rolled back.
       clearQuickAccessCaches();
       rethrow;
+    }
+    if (kIsWeb) return;
+    try {
+      for (final entry in written.entries) {
+        await entry.key.getAllFresh(entry.value.toList());
+      }
+    } catch (e) {
+      // silent-ok: the writes are stored, so the caller must not see them as
+      // failed. Empty caches are settled too: every read goes to the store.
+      Logs().w('Analytics store: re-read after a commit failed', e);
+      clearQuickAccessCaches();
     }
   }
 
@@ -1235,7 +1272,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
             await box.key.put(row.key, row.value);
           }
         }
-      });
+      }, written: {for (final box in writes.entries) box.key: box.value.keys});
     });
 
     await _updateLastUpdated(DateTime.now(), language);
@@ -1295,33 +1332,51 @@ class AnalyticsDatabase with DatabaseFileStorage {
         entry.key: entry.value.toJson(),
     };
 
-    await _writeTogether(() async {
-      // Only the rows no rebuilt total replaces, and one at a time: inside a
-      // transaction the web store's `deleteAll` runs its deletes after the
-      // puts that follow it, and would remove the rows just written.
-      for (final key in staleVocabKeys) {
-        if (!vocabTotals.containsKey(key)) {
+    final removedVocabKeys = [
+      for (final key in staleVocabKeys)
+        if (!vocabTotals.containsKey(key)) key,
+    ];
+    final removedMorphKeys = [
+      for (final key in staleMorphKeys)
+        if (!morphTotals.containsKey(key)) key,
+    ];
+    await _writeTogether(
+      () async {
+        // Only the rows no rebuilt total replaces, and one at a time: inside
+        // a transaction the web store's `deleteAll` runs its deletes after
+        // the puts that follow it, and would remove the rows just written.
+        for (final key in removedVocabKeys) {
           await _aggregatedServerVocabConstructsBox.delete(key);
         }
-      }
-      for (final key in staleMorphKeys) {
-        if (!morphTotals.containsKey(key)) {
+        for (final key in removedMorphKeys) {
           await _aggregatedServerMorphConstructsBox.delete(key);
         }
-      }
-      for (final entry in vocabTotals.entries) {
-        await _aggregatedServerVocabConstructsBox.put(entry.key, entry.value);
-      }
-      for (final entry in morphTotals.entries) {
-        await _aggregatedServerMorphConstructsBox.put(entry.key, entry.value);
-      }
-      if (markComplete) {
-        await _writeHistoryLoad(
-          language,
-          const AnalyticsHistoryLoad.finished(),
-        );
-      }
-    });
+        for (final entry in vocabTotals.entries) {
+          await _aggregatedServerVocabConstructsBox.put(entry.key, entry.value);
+        }
+        for (final entry in morphTotals.entries) {
+          await _aggregatedServerMorphConstructsBox.put(entry.key, entry.value);
+        }
+        if (markComplete) {
+          await _writeHistoryLoad(
+            language,
+            const AnalyticsHistoryLoad.finished(),
+          );
+        }
+      },
+      written: {
+        _aggregatedServerVocabConstructsBox: [
+          ...removedVocabKeys,
+          ...vocabTotals.keys,
+        ],
+        _aggregatedServerMorphConstructsBox: [
+          ...removedMorphKeys,
+          ...morphTotals.keys,
+        ],
+        if (markComplete)
+          _lastEventTimestampBox: [_langKey(_historyLoadKey, language)],
+      },
+    );
   });
 
   Future<void> updateLocalAnalytics(

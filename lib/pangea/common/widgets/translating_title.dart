@@ -16,6 +16,7 @@ class TranslatingTitle extends StatefulWidget {
   final String title;
   final bool translating;
   final TextStyle? style;
+  final TextAlign? textAlign;
 
   /// Null for as many lines as the title takes.
   final int? maxLines;
@@ -34,6 +35,7 @@ class TranslatingTitle extends StatefulWidget {
     this.maxLines,
     this.trailing = const [],
     this.style,
+    this.textAlign,
     this.announced = false,
     super.key,
   });
@@ -126,6 +128,7 @@ class _TranslatingTitleState extends State<TranslatingTitle>
       return Text.rich(
         TextSpan(text: widget.title, children: _trailing(shown: true)),
         style: widget.style,
+        textAlign: widget.textAlign,
         maxLines: widget.maxLines,
         overflow: widget.maxLines == null ? null : TextOverflow.ellipsis,
       );
@@ -160,6 +163,7 @@ class _TranslatingTitleState extends State<TranslatingTitle>
         ],
       ),
       style: (widget.style ?? const TextStyle()).copyWith(color: ink),
+      textAlign: widget.textAlign,
       maxLines: widget.trailing.isEmpty ? fitted.$2 : null,
     );
 

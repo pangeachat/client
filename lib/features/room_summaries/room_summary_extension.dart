@@ -20,6 +20,7 @@ import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -33,9 +34,13 @@ extension RoomSummaryExtension on Api {
       path: '/_synapse/client/unstable/org.pangea/room_preview',
       queryParameters: {'rooms': roomIds.join(",")},
     );
+    // Sign-out can land before a read the open page or the map starts
+    // (CLIENT-FD1).
+    final token = bearerToken;
+    if (token == null) throw const NotLoggedInException();
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.headers['authorization'] = 'Bearer $token';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
     if (response.statusCode != 200) {
@@ -72,6 +77,23 @@ extension RoomSummaryRequest on Client {
       for (var i = 0; i < roomIds.length; i += batchSize)
         roomIds.sublist(i, (i + batchSize).clamp(0, roomIds.length)),
     ];
+  }
+}
+
+extension SessionInviteeExtension on Client {
+  /// [summaries] as this learner can act on them: a session closed to new
+  /// members is still theirs to join while they hold an invite to it. The
+  /// server's mark does not depend on who asks.
+  Map<String, RoomSummaryResponse> openToInvitees(
+    Map<String, RoomSummaryResponse> summaries,
+  ) {
+    for (final entry in summaries.entries) {
+      if (entry.value.closedToNewMembers &&
+          getRoomById(entry.key)?.membership == Membership.invite) {
+        entry.value.closedToNewMembers = false;
+      }
+    }
+    return summaries;
   }
 }
 
@@ -140,8 +162,16 @@ class RoomSummaryResponse {
   final String? displayName;
   final String? avatarUrl;
 
+  /// No new member can join the room: nobody in it may let one in, so a join
+  /// can only fail. The server's call (`closed_to_new_members`,
+  /// synapse-pangea-chat room-preview.instructions.md): a preview names seat
+  /// holders only, so the app cannot tell. An invitee can still accept, so
+  /// [SessionInviteeExtension.openToInvitees] clears it for one.
+  bool closedToNewMembers;
+
   RoomSummaryResponse({
     required this.membershipSummary,
+    this.closedToNewMembers = false,
     this.activityId,
     this.playLevel = PlayLevel.easy,
     this.goalXp = kGoalXp,
@@ -276,6 +306,7 @@ class RoomSummaryResponse {
     // attempting it errors. The preview's membership summary keeps role-holders
     // who left (value "leave"), so presence — not map emptiness — is the test.
     if (!hasPresentNonBotMember) return false;
+    if (closedToNewMembers) return false;
     if (isDiscussionRoom) return false;
     if (resolvedActivityPlan?.activityMode.listsOpenSessions == false) {
       return false;
@@ -430,6 +461,7 @@ class RoomSummaryResponse {
       membershipSummary: Map<String, String>.from(
         json['membership_summary'] ?? {},
       ),
+      closedToNewMembers: json['closed_to_new_members'] == true,
       displayName: displayName,
       avatarUrl: avatarUrl,
     );
