@@ -932,6 +932,25 @@ void main() {
       );
     });
 
+    test('a record stored before the time owed was kept still reads', () {
+      final load = AnalyticsHistoryLoad.fromJsonString(
+        '{"complete":true,"resume_from":null,"predates_record":false}',
+      );
+
+      expect(load.complete, isTrue);
+      expect(load.newerOwedSince, isNull);
+    });
+
+    test('the time owed is stored as an instant', () {
+      final load = AnalyticsHistoryLoad.fromJsonString(
+        const AnalyticsHistoryLoad.finished()
+            .owingNewerSince(at(9).toLocal())
+            .toJsonString(),
+      );
+
+      expect(load.newerOwedSince, at(9));
+    });
+
     test('clearing the server data clears the record with it', () async {
       await db.saveHistoryLoad(testLang, const AnalyticsHistoryLoad.finished());
 

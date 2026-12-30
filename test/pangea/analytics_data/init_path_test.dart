@@ -1413,6 +1413,90 @@ void main() {
         expect(await storedLemmas(db), contains('nueva'));
       });
 
+      test('one held while the read of newer events fails is kept, and the '
+          'next start still gets what that read missed', () async {
+        // The store holds the oldest 10; the room holds 300 more.
+        history = _serverHistory(310);
+        final events = await ServerEventFactory.create();
+        addTearDown(events.dispose);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+            await db.updateServerAnalytics(
+              [
+                for (final event in history.reversed.take(10))
+                  events.event(
+                    ConstructAnalyticsModel.fromJson(
+                      event['content'] as Map<String, dynamic>,
+                    ).uses,
+                    ts: DateTime.fromMillisecondsSinceEpoch(
+                      event['origin_server_ts'] as int,
+                    ),
+                    eventId: event['event_id'] as String,
+                  ),
+              ],
+              testLang,
+              historyLoad: const AnalyticsHistoryLoad.finished(),
+            );
+          },
+        );
+        final live = upload('nueva', 400);
+        api.history = history;
+        api.refusedHistoryRead = 1;
+        api.onHistoryRead = (read) {
+          if (read == 1) sync(client, live);
+        };
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await storedLemmas(db), contains('nueva'));
+        expect(
+          (await db.getHistoryLoad(testLang))?.newerOwedSince?.toUtc(),
+          at(9),
+        );
+
+        api.history = [live, ...history];
+        api.refusedHistoryRead = null;
+        api.onHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(await db.getUses(testLang), hasLength(311));
+        expect((await db.getHistoryLoad(testLang))?.newerOwedSince, isNull);
+      });
+
+      test('a failed read of newer events on a store with no events yet is '
+          'made good from the start of the room', () async {
+        history = _serverHistory(300);
+        late Client client;
+        final (service, api, db) = await loggedInService(
+          seed: (c, db) async {
+            client = c;
+            await seedRoom(c, db);
+            await db.saveHistoryLoad(
+              testLang,
+              const AnalyticsHistoryLoad.finished(),
+            );
+          },
+        );
+        api.history = history;
+        api.refusedHistoryRead = 1;
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+        expect(service.initError, isNull);
+
+        sync(client, upload('nueva', 400));
+        for (var i = 0; i < 100; i++) {
+          if ((await storedLemmas(db)).contains('nueva')) break;
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+
+        api.refusedHistoryRead = null;
+        await service.reinitialize().timeout(const Duration(seconds: 30));
+
+        expect(await db.getUses(testLang), hasLength(301));
+      });
+
       test('after a failed read of newer events, the next start still gets '
           'the ones that read missed', () async {
         // The store holds the oldest 10. Another device then sent 300, more

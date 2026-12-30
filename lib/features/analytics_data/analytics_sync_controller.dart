@@ -45,9 +45,10 @@ class AnalyticsSyncController {
 
   StreamSubscription? _subscription;
 
-  /// The sync updates that arrive while [bulkUpdate] reads the room, kept
-  /// until it has stored what it read. Null when none is running.
-  List<SyncUpdate>? _held;
+  /// The analytics room's events that sync brings while [bulkUpdate] reads
+  /// the room, kept until it has stored what it read. Null when none is
+  /// running.
+  List<MatrixEvent>? _held;
 
   AnalyticsSyncController({required this.client, required this.dataService});
 
@@ -64,18 +65,24 @@ class AnalyticsSyncController {
   }
 
   Future<void> _onSync(SyncUpdate update) async {
-    final held = _held;
-    if (held != null) {
-      held.add(update);
-      return;
-    }
-
     final analyticsRoom = _getAnalyticsRoom();
     final l2 = _l2;
     if (analyticsRoom == null || l2 == null) return;
 
     final roomUpdates = update.rooms?.join?[analyticsRoom.id]?.timeline?.events;
     if (roomUpdates == null) return;
+
+    final held = _held;
+    if (held != null) {
+      held.addAll(
+        roomUpdates.where(
+          (e) =>
+              e.type == PangeaEventTypes.construct &&
+              e.senderId == client.userID,
+        ),
+      );
+      return;
+    }
 
     for (final type in _AnalyticsUpdateEvent.values) {
       await _dispatchSyncEvents(
@@ -273,29 +280,25 @@ class AnalyticsSyncController {
     }
   }
 
-  /// Stores the construct events of the sync updates held during the read,
-  /// and goes back to handling updates as they arrive. The store skips the
-  /// events the read already brought.
+  /// Stores the construct events held during the read, and goes back to
+  /// handling updates as they arrive. The store skips the events the read
+  /// already brought.
   Future<void> _storeHeld(Room analyticsRoom, String language) async {
-    final held = _held ?? const <SyncUpdate>[];
+    final events = _syncedConstructEvents(_held ?? const [], analyticsRoom);
     _held = null;
-    final events = _syncedConstructEvents([
-      for (final update in held)
-        ...?update.rooms?.join?[analyticsRoom.id]?.timeline?.events?.where(
-          (e) =>
-              e.type == PangeaEventTypes.construct &&
-              e.senderId == client.userID,
-        ),
-    ], analyticsRoom);
     if (events.isEmpty) return;
+    final newest = await dataService.getLastUpdatedAnalytics(language);
     try {
       await dataService.updateServerAnalytics(events, language);
     } catch (e, s) {
-      // Not stored, so the store's newest time has not moved, and the next
-      // start's read asks for them.
       _reportFailedRead(e, s, analyticsRoom, language);
+      // The next event sync brings moves the store's newest time past these.
+      await dataService.oweNewerEvents(language, newest ?? _roomStart);
     }
   }
+
+  /// Asked from, a read of newer events reads the whole room.
+  static final _roomStart = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
 
   void _reportFailedRead(
     Object error,
@@ -371,10 +374,10 @@ class AnalyticsSyncController {
         await dataService.updateServerAnalytics(events, language);
       }
     } catch (_) {
-      if (since != null) await dataService.setNewerEventsOwed(language, since);
+      await dataService.oweNewerEvents(language, since ?? _roomStart);
       rethrow;
     }
-    await dataService.setNewerEventsOwed(language, null);
+    await dataService.settleNewerEvents(language);
   }
 
   Room? _getAnalyticsRoom() {

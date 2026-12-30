@@ -67,6 +67,6 @@ class AnalyticsHistoryLoad {
     'resume_from': resumeFrom,
     'predates_record': predatesRecord,
     if (newerOwedSince != null)
-      'newer_owed_since': newerOwedSince!.toIso8601String(),
+      'newer_owed_since': newerOwedSince!.toUtc().toIso8601String(),
   });
 }
