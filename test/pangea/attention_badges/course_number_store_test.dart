@@ -20,6 +20,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.d
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import '../get_test_client.dart';
+import '../sentry_capture_harness.dart';
 
 /// #10323 — a course's picture carries one number: what waits in that course.
 /// Which pings are unread is covered in `unread_course_pings_test.dart`; here,
@@ -565,6 +566,77 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     await store.refresh();
     expect(store.numberOf(pinged), 1);
+  });
+
+  group('a course read that fails', () {
+    late SentryCaptureHarness sentry;
+
+    setUp(() async {
+      sentry = SentryCaptureHarness();
+      await sentry.init();
+    });
+    tearDown(() => sentry.close());
+
+    /// An admin course with an unread ping, some of whose members only the
+    /// server can give.
+    Future<void> courseMissingMembers(String id) async {
+      final room = course(id, ownPowerLevel: SpaceConstants.powerLevelOfAdmin);
+      room.summary.mJoinedMemberCount = 3;
+      await client.handleSync(
+        SyncUpdate(
+          nextBatch: 'missing$testCounter',
+          rooms: RoomsUpdate(
+            join: {
+              id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    MatrixEvent(
+                      eventId: '\$missing$testCounter:x',
+                      type: EventTypes.Message,
+                      content: {
+                        'msgtype': MessageTypes.Text,
+                        'body': 'join my activity!',
+                        CoursePingConstants.coursePingRoomId: '!session:x',
+                        CoursePingConstants.coursePingActivityId: 'activity-1',
+                      },
+                      senderId: '@other:example.com',
+                      originServerTs: DateTime.utc(2026, 1, 2),
+                    ),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+    }
+
+    test('is reported while the account is signed in', () async {
+      await courseMissingMembers('!failing$testCounter:x');
+
+      final event = await sentry.capture(() => unawaited(watch()));
+
+      expect(event.throwable, isA<MatrixException>());
+    });
+
+    test('is not reported when sign-out landed during it '
+        '(CLIENT-F0R)', () async {
+      await courseMissingMembers('!signedOut$testCounter:x');
+      // The course's pings are counted between its two reads, so the member
+      // list is asked for with the token already gone.
+      var signedOut = false;
+      void signOut() {
+        client.bearerToken = null;
+        signedOut = true;
+      }
+
+      store.addListener(signOut);
+      addTearDown(() => store.removeListener(signOut));
+
+      await sentry.expectNoReport(store.refresh);
+
+      expect(signedOut, isTrue, reason: 'the read had begun');
+    });
   });
 
   test('a cleared cache loads the returning course again', () async {
