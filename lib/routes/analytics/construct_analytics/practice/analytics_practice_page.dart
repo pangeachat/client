@@ -402,6 +402,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
   /// first exercise waits for [saveSize], or for Start.
   void setSize(int size) {
     if (size == session.session?.plannedSize) return;
+    _sizeMoved = true;
     PracticeSessionHolder.instance.markInteraction();
     session.resize(size);
     data.clear();
@@ -410,10 +411,16 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
     if (mounted) setState(() {});
   }
 
+  /// Whether the slider has moved since it was last let go.
+  bool _sizeMoved = false;
+
   /// The slider let go: keep the size on this device and generate the first
-  /// exercise.
+  /// exercise. A touch that moves nothing keeps nothing, since the slider may
+  /// show less than the learner chose where a session has fewer words.
   Future<void> saveSize(int size) async {
     setSize(size);
+    if (!_sizeMoved) return;
+    _sizeMoved = false;
     if (_holderState.firstExercise == null) _prefetchFirstExercise();
     await PracticeSkillsStore.saveSize(size);
   }
@@ -549,15 +556,23 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       final word = exercise.tokens.first.vocabConstructID;
       // A word's emoji earns once, so one given on its word card since the
       // session was picked has already earned.
-      if (!LemmaEmojiSetter.claimEmojiXP(
+      final pick = await LemmaEmojiSetter.saveEmojiPick(
         word,
         accountId: MatrixState.pangeaController.matrixState.client.userID ?? '',
         language: _l2!.langCodeShort,
         alreadySet: word.userSetEmoji != null,
-      )) {
-        uses = const [];
+        save: () => _analyticsController.saveEmoji(word, choiceContent),
+      );
+      // Flagged, or the session replaced, while the emoji was being saved.
+      if (!identical(practiceExercise, exercise)) return;
+      // Not saved: it earns nothing, and a spare takes its place, as for any
+      // exercise that fails.
+      if (!pick.saved) {
+        await skipExercise(exercise.practiceTarget);
+        await _continueSession();
+        return;
       }
-      _analyticsController.saveEmoji(word, choiceContent);
+      if (!pick.earns) uses = const [];
     }
     session.submitAnswer(uses);
     await _analyticsController.addCompletedExerciseAnalytics(

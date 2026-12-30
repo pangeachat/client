@@ -230,8 +230,13 @@ class AnalyticsPracticeSessionRepo {
             except: {for (final word in words) word.token.vocabConstructID},
           ),
         );
-        if (scope != null) addPlanWords(words, scope.vocab, except: withheld);
-        addPlanWords(words, targetWords, except: withheld);
+        // The words not used yet come behind the learner's own, in a new order
+        // each time so that sessions vary.
+        addPlanWords(
+          words,
+          [...?scope?.vocab, ...targetWords]..shuffle(),
+          except: withheld,
+        );
       }
 
       if (words.isEmpty) {

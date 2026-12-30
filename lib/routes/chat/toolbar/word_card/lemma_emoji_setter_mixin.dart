@@ -5,6 +5,8 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/vocab_analytics_list_tile.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -39,6 +41,37 @@ mixin LemmaEmojiSetter {
     return _claimedEmojiXP.add(
       '$accountId|$language|${constructId.storageKey}',
     );
+  }
+
+  /// Claims [constructId]'s emoji XP and runs [save], and returns whether the
+  /// emoji was saved and whether this pick earns the XP. A pick that is not
+  /// saved gives its claim back, so the word can be offered, and earn, again.
+  static Future<({bool saved, bool earns})> saveEmojiPick(
+    ConstructIdentifier constructId, {
+    required String accountId,
+    required String language,
+    required bool alreadySet,
+    required Future<bool> Function() save,
+  }) async {
+    final claimed = claimEmojiXP(
+      constructId,
+      accountId: accountId,
+      language: language,
+      alreadySet: alreadySet,
+    );
+    var saved = false;
+    try {
+      saved = await save().timeoutNamed(
+        const Duration(seconds: 10),
+        'save emoji pick',
+      );
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
+    if (claimed && !saved) {
+      _claimedEmojiXP.remove('$accountId|$language|${constructId.storageKey}');
+    }
+    return (saved: saved, earns: claimed && saved);
   }
 
   /// Whether the learner has given [constructId] an emoji, counting one chosen

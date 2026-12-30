@@ -48,6 +48,8 @@ class PracticeRepo {
       return Result.value(res.exercise);
     } on HttpException catch (e, s) {
       return Result.error(e, s);
+    } on NoExerciseContentException catch (e, s) {
+      return Result.error(e, s);
     } catch (e, s) {
       ErrorHandler.logError(
         e: e,

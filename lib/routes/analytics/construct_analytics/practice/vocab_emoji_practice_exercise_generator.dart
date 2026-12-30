@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/pangea/common/utils/strip_emojis.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+
+/// A word has too little content for its exercise. A normal state, so it is not
+/// reported.
+class NoExerciseContentException implements Exception {
+  const NoExerciseContentException();
+}
 
 /// Builds an emoji choice exercise: the word, and the emojis its word card
 /// offers. Any of them is a good answer; the learner is choosing their own.
@@ -17,13 +21,8 @@ class VocabEmojiPracticeExerciseGenerator {
     // The dictionary repo reports a failed fetch itself.
     final info = await word.getLemmaInfo(const {});
     final emojis = pictures(info.asValue?.value.emoji ?? const []);
-    // Nothing to choose between: ask for the word's meaning instead, so the
-    // word keeps its place in the session.
-    if (emojis.length < 2) {
-      return VocabMeaningPracticeExerciseGenerator.get(
-        VocabAudioPracticeExerciseGenerator.asMeaningRequest(req),
-      );
-    }
+    // Nothing to choose between, so a spare takes the word's place.
+    if (emojis.length < 2) throw const NoExerciseContentException();
 
     return MessagePracticeExerciseResponse(
       exercise: VocabEmojiPracticeExerciseModel(
