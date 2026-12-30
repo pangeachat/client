@@ -45,6 +45,9 @@ class _CourseServer extends http.BaseClient {
 
   _Listing listing = _Listing.accepted;
 
+  /// Whether a write of a session's parent link fails.
+  bool parentFailing = false;
+
   /// The session room ids written into the course's child list, in order.
   final List<String> listed = [];
 
@@ -89,6 +92,9 @@ class _CourseServer extends http.BaseClient {
       if (parentAt != -1) {
         parentLinked.add(path.substring(path.indexOf('/rooms/') + 7, parentAt));
         writes.add('parent ${parentLinked.last}');
+        if (parentFailing) {
+          return _json(500, {'errcode': 'M_UNKNOWN', 'error': 'Internal'});
+        }
         return _json(200, {'event_id': r'$parent'});
       }
     }
@@ -215,7 +221,6 @@ void main() {
     await GetStorage.init('env_override');
     dotenv.testLoad(mergeWith: {'BOT_NAME': 'pangeabot'});
 
-    SessionCourseListingClaims.resetForTest();
     server = _CourseServer();
     client = await getTestClient(
       // As the app preloads them (client_manager.dart).
@@ -329,6 +334,27 @@ void main() {
       );
       await settleUntil(() => server.parentLinked.isNotEmpty);
       expect(server.parentLinked, [sessionId]);
+    });
+
+    test('a listing whose link back failed is finished on a later sync '
+        'without rewriting the course', () async {
+      server.parentFailing = true;
+      final sessionId = await startWith(session: (_) => sessionState());
+      // One attempt is three tries of both writes, a second apart.
+      await settleUntil(() => server.parentLinked.length == 3);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(server.listed.length, 3);
+
+      // The course's half is back from sync; the session's is still missing.
+      server.parentFailing = false;
+      await serverSync(
+        join: {
+          _course: [link(EventTypes.SpaceChild, sessionId)],
+        },
+      );
+      await settleUntil(() => server.parentLinked.length == 4);
+      await settle();
+      expect(server.listed.length, 3);
     });
 
     test('a session someone removed from the course is not put back', () async {
@@ -472,6 +498,17 @@ void main() {
     });
   });
 
+  test("one account's claims and hand-backs are not another's", () async {
+    final other = await getTestClient(name: 'other', httpClient: server);
+    addTearDown(other.dispose);
+    final mine = SessionCourseListingClaims.of(client);
+    final theirs = SessionCourseListingClaims.of(other);
+    expect(mine.claim(_launched), isTrue);
+    expect(mine.claim(_launched), isFalse);
+    expect(theirs.claim(_launched), isTrue);
+    expect(SessionCourseListingClaims.of(client), same(mine));
+  });
+
   test('a session that arrives in a later sync is listed', () async {
     await serverSync(join: {_course: courseState()});
     repair.start();
@@ -534,15 +571,26 @@ void main() {
       expect(server.listed, [_launched]);
     });
 
-    test('is listed by the repair alone when its room reached a sync before '
-        'the server answered the launch', () async {
+    test('is left and forgotten when a control refuses it, even when its room '
+        'reached a sync before the server answered the launch', () async {
+      server.listing = _Listing.refusedByControl;
       await startRepair();
       await serverSync(join: {_launched: sessionState()});
-      await settleUntil(() => server.parentLinked.isNotEmpty);
-
-      await launch();
+      await settleUntil(() => server.listed.isNotEmpty);
       await settle();
-      expect(server.listed, [_launched]);
+      expect(server.left, isEmpty, reason: 'the repair keeps a session');
+
+      await expectLater(
+        launch(),
+        throwsA(
+          isA<MatrixException>().having(
+            (e) => ProtectedRefusal.fromError(e)?.control,
+            'control',
+            'outside.other_courses',
+          ),
+        ),
+      );
+      expect(server.left, [contains(_launched)]);
     });
 
     test('is listed by the repair when the launch could not list it', () async {

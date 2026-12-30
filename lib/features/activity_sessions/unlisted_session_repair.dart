@@ -10,50 +10,51 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 
-/// Which session rooms this app is writing, or has written, into the course
-/// they were started from, so a launch and [UnlistedSessionRepair] do not
-/// both write the same listing.
+/// Which of one account's session rooms this app is writing, or has written,
+/// into the course they were started from.
 ///
-/// A launch claims its new room when the server answers with the room's id,
-/// and the repair skips a claimed room. The room can still reach a sync
-/// before that answer does; then the repair holds the claim and the launch
-/// leaves the listing to it. A launch that could not list its session hands
-/// it back, and the repair takes it on the next server sync. A written
-/// listing stays claimed: the write is on the server before the course's
-/// child event is back from sync, and it must not be written again meanwhile.
+/// [UnlistedSessionRepair] skips a claimed room. A launch claims its new room
+/// when the server answers with the room's id, so the repair leaves a new
+/// session to it. A launch that could not list its session hands it back, and
+/// the repair takes it on the next server sync. A listing the repair wrote
+/// stays claimed: the write is on the server before its events are back from
+/// sync, and it must not be written again meanwhile.
 ///
-/// Claims are this app's own. A second device signed in to the account can
-/// write the same listing; the two writes are identical.
-abstract final class SessionCourseListingClaims {
-  static final Set<String> _claimed = {};
-  static final Set<String> _handedBack = {};
+/// A claim does not make the listing single. The room can reach a sync before
+/// the launch has its id, and then both write it; so can a second device
+/// signed in to the account. The writes are identical.
+class SessionCourseListingClaims {
+  SessionCourseListingClaims._();
+
+  static final Expando<SessionCourseListingClaims> _byClient = Expando();
+
+  static SessionCourseListingClaims of(Client client) =>
+      _byClient[client] ??= SessionCourseListingClaims._();
+
+  final Set<String> _claimed = {};
+  final Set<String> _handedBack = {};
 
   /// False when [sessionRoomId] is already claimed.
-  static bool claim(String sessionRoomId) => _claimed.add(sessionRoomId);
+  bool claim(String sessionRoomId) => _claimed.add(sessionRoomId);
 
   /// Gives up a claim after an attempt that will be made again.
-  static void release(String sessionRoomId) => _claimed.remove(sessionRoomId);
+  void release(String sessionRoomId) => _claimed.remove(sessionRoomId);
 
   /// A launch gives up its claim on a session it did not list, for the
   /// repair to list.
-  static void handBack(String sessionRoomId) {
+  void handBack(String sessionRoomId) {
     _claimed.remove(sessionRoomId);
     _handedBack.add(sessionRoomId);
   }
 
-  static Set<String> _takeHandedBack() {
+  Set<String> _takeHandedBack() {
     final handedBack = _handedBack.toSet();
     _handedBack.clear();
     return handedBack;
-  }
-
-  @visibleForTesting
-  static void resetForTest() {
-    _claimed.clear();
-    _handedBack.clear();
   }
 }
 
@@ -78,6 +79,14 @@ class UnlistedSessionRepair {
   final int maxAttempts;
 
   UnlistedSessionRepair({required this.client, this.maxAttempts = 5});
+
+  /// How long one attempt may take. The client's own request timeout is far
+  /// longer, and listings are written one at a time, so one request on a dead
+  /// connection would hold up every other session.
+  static const Duration attemptTimeout = Duration(seconds: 60);
+
+  SessionCourseListingClaims get _claims =>
+      SessionCourseListingClaims.of(client);
 
   StreamSubscription<SyncUpdate>? _syncSub;
   bool _disposed = false;
@@ -119,7 +128,7 @@ class UnlistedSessionRepair {
             .where((room) => courseOwedListing(room) != null)
             .map((room) => room.id),
       )
-      ..addAll(SessionCourseListingClaims._takeHandedBack());
+      ..addAll(_claims._takeHandedBack());
     if (_owed.isNotEmpty && !_listing) unawaited(_listOwed());
   }
 
@@ -156,8 +165,12 @@ class UnlistedSessionRepair {
     final child = course.getState(EventTypes.SpaceChild, session.id);
     if (child == null) return course;
     if (!_hasVia(child)) return null;
+    return _hasParentLink(session, course) ? null : course;
+  }
+
+  static bool _hasParentLink(Room session, Room course) {
     final parent = session.getState(EventTypes.SpaceParent, course.id);
-    return parent != null && _hasVia(parent) ? null : course;
+    return parent != null && _hasVia(parent);
   }
 
   /// Whether a space link event is in force: a removed link keeps its event
@@ -184,17 +197,30 @@ class UnlistedSessionRepair {
         }
         // Claimed: a launch is listing it and hands it back if it cannot, or
         // it was written here and its events are not back from sync yet.
-        if (!SessionCourseListingClaims.claim(sessionId)) continue;
-        await _list(sessionId, course);
+        if (!_claims.claim(sessionId)) continue;
+        await _list(session!, course);
       }
     } finally {
       _listing = false;
     }
   }
 
-  Future<void> _list(String sessionId, Room course) async {
+  Future<void> _list(Room session, Room course) async {
+    final sessionId = session.id;
     try {
-      await course.addSpaceChildKeepingParents(sessionId);
+      // A course that already lists the session keeps its child event as it
+      // is; only the session's link back is missing.
+      final write = course.getState(EventTypes.SpaceChild, sessionId) == null
+          ? course.addSpaceChildKeepingParents(sessionId)
+          : client.setRoomStateWithKey(
+              sessionId,
+              EventTypes.SpaceParent,
+              course.id,
+              {
+                'via': [client.userID!.domain!],
+              },
+            );
+      await write.timeoutNamed(attemptTimeout, 'list session in its course');
       _owed.remove(sessionId);
       _failedAttempts.remove(sessionId);
     } catch (e, s) {
@@ -212,7 +238,7 @@ class UnlistedSessionRepair {
         _failedAttempts.remove(sessionId);
       } else {
         _failedAttempts[sessionId] = attempts;
-        SessionCourseListingClaims.release(sessionId);
+        _claims.release(sessionId);
       }
       // The handler drops a control's decision and reports everything else.
       ErrorHandler.logError(

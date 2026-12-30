@@ -220,11 +220,11 @@ extension LaunchActivitySession on Client {
     final course = primarySpace;
     if (course != null) {
       // Claimed so [UnlistedSessionRepair] leaves this session's listing to
-      // the launch. When the room reached a sync before createRoom answered,
-      // the repair holds the claim and is already listing it.
-      final listsHere = SessionCourseListingClaims.claim(roomID);
+      // the launch. The launch lists it even when the repair got to the room
+      // first: only the launch abandons a session a control refuses.
+      SessionCourseListingClaims.of(this).claim(roomID);
       await sessionState;
-      if (listsHere) await _linkOrAbandon(roomID, course);
+      await _linkOrAbandon(roomID, course);
       spaces.remove(course.id);
     }
 
@@ -281,14 +281,14 @@ extension LaunchActivitySession on Client {
       // The wait for the room gave up, and reported it.
       // addSpaceChildKeepingParents writes nothing for a room this device
       // does not hold, so the repair lists it once it arrives.
-      SessionCourseListingClaims.handBack(roomID);
+      SessionCourseListingClaims.of(this).handBack(roomID);
       return;
     }
     try {
       await course.addSpaceChildKeepingParents(roomID);
     } catch (e, s) {
       if (ProtectedRefusal.fromError(e) == null) {
-        SessionCourseListingClaims.handBack(roomID);
+        SessionCourseListingClaims.of(this).handBack(roomID);
         ErrorHandler.logError(
           e: e,
           s: s,
