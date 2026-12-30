@@ -723,6 +723,8 @@ void main() {
       await tester.tap(find.text(l10n.close));
       await h.settle(tester);
       expect(find.byType(PlayLevelChoices), findsNothing);
+      // Nothing is chosen any more, so the line under the title is gone.
+      expect(find.textContaining(l10n.startChoiceWithOthers), findsNothing);
       await tester.ensureVisible(others);
       expect(others.hitTestable(), findsOneWidget);
 

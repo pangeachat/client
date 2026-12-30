@@ -24,6 +24,7 @@ typedef StartChoices = ({PlayChoice choice, PlayLevel? level, String? role});
 /// only, like `PlayLevelIntent`: every start sets it again.
 class PlayChoiceIntent {
   static final Map<String, PlayChoice> _choices = {};
+  static final Map<String, Uri> _launchedFrom = {};
   static String? _resume;
 
   static void set(String activityId, PlayChoice choice) =>
@@ -42,9 +43,28 @@ class PlayChoiceIntent {
     return _choices[activityId];
   }
 
+  /// Where [activityId]'s start page was when its role step opened, so back
+  /// returns to exactly that page: a launch can scope the location to a
+  /// course the page was not opened in.
+  static void launchedFrom(String activityId, Uri location) =>
+      _launchedFrom[activityId] = location;
+
+  /// Where the role step of [activityId] goes back to, once; null when the
+  /// step was not reached from the start page in this run.
+  static Uri? takeLaunchedFrom(String activityId) =>
+      _launchedFrom.remove(activityId);
+
+  /// Forget the choice for [activityId], once its session exists.
+  static void consume(String activityId) {
+    _choices.remove(activityId);
+    _launchedFrom.remove(activityId);
+    if (_resume == activityId) _resume = null;
+  }
+
   /// Forget every choice — on logout or account switch.
   static void clear() {
     _choices.clear();
+    _launchedFrom.clear();
     _resume = null;
   }
 }

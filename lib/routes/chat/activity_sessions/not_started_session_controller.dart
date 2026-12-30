@@ -378,10 +378,8 @@ class NotStartedSessionController extends State<NotStartedSession>
   final ValueNotifier<PlayLevel?> pickedPlayLevel = ValueNotifier(null);
   Completer<PlayLevel?>? _playLevelAnswer;
 
-  /// How the learner wants to play, asked before anything is matched, joined
-  /// or picked. Null when they go back. Every roleplay asks, offering Easy and
-  /// Medium (and Hard only to a two-seat one, while it is available). A discussion has no starter, so it never gets here and plays
-  /// at [PlayLevel.easy].
+  /// The line under the page's title: who the learner plays with, and
+  /// [level] once picked (#10149).
   void _showChoices(PlayLevel? level) {
     final choice = PlayChoiceIntent.peek(widget.activityId);
     widget.controller.showStartChoices(
@@ -390,6 +388,10 @@ class NotStartedSessionController extends State<NotStartedSession>
     );
   }
 
+  /// How the learner wants to play, asked before anything is matched, joined
+  /// or picked. Null when they go back. Every roleplay asks, offering Easy and
+  /// Medium (and Hard only to a two-seat one, while it is available). A discussion has no starter, so it never gets here and plays
+  /// at [PlayLevel.easy].
   Future<PlayLevel?> _askPlayLevel() async {
     final activity = widget.activity;
     if (activity == null || activity.activityMode.opensSharedRoom) {
@@ -454,6 +456,8 @@ class NotStartedSessionController extends State<NotStartedSession>
     } finally {
       if (!left && mounted && widget.activityId == activityId) {
         choosePlayLevel(null);
+        // The play tiles are back, so nothing is chosen any more.
+        widget.controller.clearStartChoices(this);
       }
     }
   }
@@ -658,6 +662,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     if (widget.scrollController.hasClients) widget.scrollController.jumpTo(0);
     final course = widget.course;
     final uri = GoRouterState.of(context).uri;
+    PlayChoiceIntent.launchedFrom(widget.activityId, uri);
     // With a course, launch scoped to it, keeping where the plan was opened
     // from and its Mission; otherwise launch the activity as a standalone
     // immersive panel over the map (no course context to clear — this session

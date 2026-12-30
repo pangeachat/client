@@ -111,13 +111,9 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     final page = widget.controller;
     if (!mounted || !page.mounted) return;
     final room = widget.room;
-    final withBot =
-        room.activityRoles?.roles.values.any(
-          (role) => role.userId == BotName.byEnvironment,
-        ) ??
-        false;
     page.showStartChoices(this, (
-      choice: withBot ? PlayChoice.bot : PlayChoice.others,
+      // The live seat: the roles keep the entry of a bot that left (#8099).
+      choice: room.botHasActivityRole ? PlayChoice.bot : PlayChoice.others,
       level: room.playLevel,
       // The seat's own record names the role when the plan cannot.
       role: room.ownRole?.name ?? room.ownRoleState?.role,

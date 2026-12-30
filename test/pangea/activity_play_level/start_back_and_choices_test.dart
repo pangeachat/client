@@ -5,6 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
@@ -56,6 +59,7 @@ void main() {
       'choice, and the level picked next is the one kept', (tester) async {
     await h.openStartPage(tester, twoSeatId);
     final l10n = h.l10n(tester);
+    final startedFrom = h.location;
 
     await tapText(tester, l10n.playWithOthers);
     await pick(tester, PlayLevel.medium);
@@ -63,6 +67,8 @@ void main() {
 
     await back(tester);
     expect(h.launching, isFalse);
+    // Exactly the page the start was made from.
+    expect(h.location, startedFrom);
     expect(find.byType(ActivitySessionStartPage), findsOneWidget);
     expect(find.byType(PlayLevelChoices), findsOneWidget);
     expect(h.api.createRoomBody(), isNull);
@@ -114,6 +120,76 @@ void main() {
     await tapText(tester, l10n.playWithBot);
     expect(find.text(l10n.startChoiceWithBot), findsOneWidget);
     await leave(tester);
+  });
+
+  testWidgets('the line says what Confirm will do: without a pending bot, '
+      'it does not name the bot', (tester) async {
+    await h.openStartPage(tester, twoSeatId);
+    final l10n = h.l10n(tester);
+    await tapText(tester, l10n.playWithBot);
+    await pick(tester, PlayLevel.easy);
+    final easy = PlayLevel.easy.title(l10n);
+    expect(find.text('${l10n.startChoiceWithBot} · $easy'), findsOneWidget);
+
+    // The bot's intent lapses or is dropped; the next look at the line is
+    // honest about it.
+    PlayWithBotIntent.set(twoSeatId, withBot: false);
+    await tapText(tester, 'Waiter');
+    expect(
+      find.text('${l10n.startChoiceWithOthers} · $easy · Waiter'),
+      findsOneWidget,
+    );
+    await leave(tester);
+  });
+
+  testWidgets('the role step of a session being joined says how that '
+      'session is played, and its back is not the level step\'s', (
+    tester,
+  ) async {
+    const mediumRoom = '!medium:fakeServer.notExisting';
+    h.seedOpenSessions(twoSeatId, {
+      mediumRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.medium),
+    });
+    await h.openStartPage(tester, twoSeatId);
+    final l10n = h.l10n(tester);
+
+    await tapText(tester, l10n.playWithOthers);
+    await pick(tester, PlayLevel.medium);
+    for (var i = 0; i < 100 && h.api.joinedRoomIds.isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await h.settle(tester);
+    expect(h.api.joinedRoomIds, [mediumRoom]);
+
+    expect(
+      find.text(
+        '${l10n.startChoiceWithOthers} · ${PlayLevel.medium.title(l10n)}',
+      ),
+      findsOneWidget,
+    );
+    final page = tester.state<ActivitySessionStartState>(
+      find.byType(ActivitySessionStartPage),
+    );
+    expect(page.stepBack.value, isNull);
+    await leave(tester);
+  });
+
+  test('backFromActivityLaunch drops only the launch flag', () {
+    final launched = WorkspaceNav.launchCourseActivity(
+      Uri.parse('/?c=abc&left=course'),
+      '!course:fakeServer.notExisting',
+      twoSeatId,
+    );
+    final back = Uri.parse(
+      WorkspaceNav.backFromActivityLaunch(Uri.parse(launched)),
+    );
+    expect(activityInfoFor(Uri.parse(launched))?.launch, isTrue);
+    expect(activityInfoFor(back)?.launch, isFalse);
+    expect(activityInfoFor(back)?.activityId, twoSeatId);
+    expect(back.queryParameters['c'], Uri.parse(launched).queryParameters['c']);
   });
 
   testWidgets('with no choice remembered, back from the role step lands on '
