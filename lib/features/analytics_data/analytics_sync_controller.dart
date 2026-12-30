@@ -50,6 +50,10 @@ class AnalyticsSyncController {
   /// running.
   List<MatrixEvent>? _held;
 
+  /// The room that read is of. The learner's target language can change
+  /// while it runs, and the events of that language's room are not its.
+  Room? _heldRoom;
+
   AnalyticsSyncController({required this.client, required this.dataService});
 
   LanguageModel? get _l2 => MatrixState.pangeaController.userController.userL2;
@@ -62,27 +66,29 @@ class AnalyticsSyncController {
     _subscription?.cancel();
     _subscription = null;
     _held = null;
+    _heldRoom = null;
   }
 
   Future<void> _onSync(SyncUpdate update) async {
+    final held = _held;
+    if (held != null) {
+      held.addAll(
+        update.rooms?.join?[_heldRoom?.id]?.timeline?.events?.where(
+              (e) =>
+                  e.type == PangeaEventTypes.construct &&
+                  e.senderId == client.userID,
+            ) ??
+            const [],
+      );
+      return;
+    }
+
     final analyticsRoom = _getAnalyticsRoom();
     final l2 = _l2;
     if (analyticsRoom == null || l2 == null) return;
 
     final roomUpdates = update.rooms?.join?[analyticsRoom.id]?.timeline?.events;
     if (roomUpdates == null) return;
-
-    final held = _held;
-    if (held != null) {
-      held.addAll(
-        roomUpdates.where(
-          (e) =>
-              e.type == PangeaEventTypes.construct &&
-              e.senderId == client.userID,
-        ),
-      );
-      return;
-    }
 
     for (final type in _AnalyticsUpdateEvent.values) {
       await _dispatchSyncEvents(
@@ -249,8 +255,10 @@ class AnalyticsSyncController {
     // is in neither the pages read nor a sync yet to come (#10394).
     start();
     _held = [];
+    _heldRoom = analyticsRoom;
     try {
       await _readRoom(analyticsRoom, language);
+      await _storeHeld(analyticsRoom, language);
     } catch (_) {
       // A new device that could not read its history keeps nothing from
       // sync: an event stored now would move the store's newest time past
@@ -258,7 +266,6 @@ class AnalyticsSyncController {
       dispose();
       rethrow;
     }
-    await _storeHeld(analyticsRoom, language);
   }
 
   Future<void> _readRoom(Room analyticsRoom, String language) async {
@@ -286,6 +293,7 @@ class AnalyticsSyncController {
   Future<void> _storeHeld(Room analyticsRoom, String language) async {
     final events = _syncedConstructEvents(_held ?? const [], analyticsRoom);
     _held = null;
+    _heldRoom = null;
     if (events.isEmpty) return;
     final newest = await dataService.getLastUpdatedAnalytics(language);
     try {

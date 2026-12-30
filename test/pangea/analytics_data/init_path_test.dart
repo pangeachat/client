@@ -1338,13 +1338,18 @@ void main() {
         ).toJson(),
       };
 
-      /// [event] reaching [client] in a sync of the analytics room.
-      void sync(Client client, Map<String, dynamic> event) => client.onSync.add(
+      /// [event] reaching [client] in a sync of the analytics room for
+      /// [lang].
+      void sync(
+        Client client,
+        Map<String, dynamic> event, {
+        String lang = testLang,
+      }) => client.onSync.add(
         SyncUpdate(
           nextBatch: 'live',
           rooms: RoomsUpdate(
             join: {
-              ownAnalyticsRoom(client).id: JoinedRoomUpdate(
+              ownAnalyticsRoom(client, lang: lang).id: JoinedRoomUpdate(
                 timeline: TimelineUpdate(events: [MatrixEvent.fromJson(event)]),
               ),
             },
@@ -1376,6 +1381,51 @@ void main() {
         expect(await storedLemmas(db), contains('nueva'));
         expect((await db.getLastEventTimestamp(testLang))?.toUtc(), at(400));
       });
+
+      test(
+        'one for another language, after the learner switches to it '
+        'during the read, is not filed under the language being read',
+        () async {
+          history = _serverHistory(300);
+          late Client client;
+          final (service, api, db) = await loggedInService(
+            seed: (c, db) async {
+              client = c;
+              await seedRoom(c, db);
+            },
+          );
+          api.history = history;
+          api.onHistoryRead = (read) {
+            if (read != 1) return;
+            client.rooms.add(ownAnalyticsRoom(client, lang: 'en'));
+            client.accountData[UserConstants.userProfile] = BasicEvent(
+              type: UserConstants.userProfile,
+              content: pangea.Profile(
+                userSettings: pangea.UserSettings(
+                  sourceLanguage: 'es',
+                  targetLanguage: 'en',
+                ),
+              ).toJson(),
+            );
+            // Dropping the cached profile makes the app read the new one.
+            MatrixState.pangeaController.userController.clear();
+            sync(client, upload('house', 400), lang: 'en');
+            sync(client, upload('nueva', 401));
+          };
+          await service.initCompleter.future.timeout(
+            const Duration(seconds: 30),
+          );
+
+          expect(
+            MatrixState.pangeaController.userController.userL2?.langCode,
+            'en',
+            reason: 'the switch reached the app',
+          );
+          final stored = await storedLemmas(db);
+          expect(stored, isNot(contains('house')));
+          expect(stored, contains('nueva'));
+        },
+      );
 
       test('a new device whose load fails keeps none, and the next start '
           'reads it from the room', () async {
