@@ -58,6 +58,18 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   /// must still be there, with why it stopped, when they come back.
   static final Map<String, RecordingController> _keptForReturn = {};
 
+  static String _keyOf(Room room) => '${room.client.clientName} ${room.id}';
+
+  /// An account signed out: what it recorded goes with it.
+  static void dropKept(Client account) {
+    final ofAccount = '${account.clientName} ';
+    _keptForReturn.removeWhere((key, kept) {
+      if (!key.startsWith(ofAccount)) return false;
+      kept.dispose();
+      return true;
+    });
+  }
+
   /// A call in the app is starting: it takes the microphone, so a recording
   /// ends as it does for a phone call.
   static void endForCall() {
@@ -66,7 +78,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     }
   }
 
-  late final RecordingController controller;
+  late RecordingController controller;
   late final AppLifecycleListener _lifecycle;
 
   final FocusNode micFocus = FocusNode();
@@ -94,14 +106,22 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   @override
   void initState() {
     super.initState();
-    controller =
-        _takeKept() ??
-        RecordingController(
-          onSend: widget.onSend,
-          onSent: _onSent,
-          onProblem: _onProblem,
-        );
-    controller
+    _own(
+      _takeKept() ??
+          RecordingController(
+            onSend: widget.onSend,
+            onSent: _onSent,
+            onProblem: _onProblem,
+          ),
+    );
+    _onScreen.add(this);
+    _lifecycle = AppLifecycleListener(onHide: () => controller.appHidden());
+  }
+
+  String get _keptKey => _keyOf(widget.room);
+
+  void _own(RecordingController recording) {
+    controller = recording
       ..onSend = widget.onSend
       ..onSent = _onSent
       ..onProblem = _onProblem
@@ -109,20 +129,36 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     // A recording that was kept is neither new nor news.
     _lastPhase = controller.phase;
     _lastBanner = controller.banner;
+    _wasHold = controller.isHold;
     isRecordingAnywhere = isRecordingAnywhere || controller.isActive;
-    _onScreen.add(this);
-    _lifecycle = AppLifecycleListener(onHide: controller.appHidden);
   }
 
-  String get _keptKey => '${widget.room.client.userID} ${widget.room.id}';
-
-  /// The recording kept for this chat, unless it turned out to be silent
-  /// while the learner was away.
+  /// The recording kept for this chat. One dropped while the learner was away
+  /// is not it, and they are told why it was dropped.
   RecordingController? _takeKept() {
     final kept = _keptForReturn.remove(_keptKey);
     if (kept == null || kept.isActive) return kept;
+    final problem = kept.problemWhileAside;
     kept.dispose();
+    if (problem != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onProblem(problem);
+      });
+    }
     return null;
+  }
+
+  /// Takes the recording kept for this chat, if it is not recording. The same
+  /// chat can open again before its old screen has closed, for example when
+  /// a call is answered in a chat that was open at one of its messages.
+  void _takeKeptLate() {
+    if (!mounted || isRecording) return;
+    final kept = _takeKept();
+    if (kept == null) return;
+    controller
+      ..removeListener(_onChanged)
+      ..dispose();
+    setState(() => _own(kept));
   }
 
   void _onSent() => _announce(L10n.of(context).recordingSent);
@@ -145,8 +181,14 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     controller.removeListener(_onChanged);
     if (controller.isKeptForReturn) {
       controller.setAside();
-      _keptForReturn.remove(_keptKey)?.dispose();
-      _keptForReturn[_keptKey] = controller;
+      final key = _keptKey;
+      _keptForReturn.remove(key)?.dispose();
+      _keptForReturn[key] = controller;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        for (final state in _onScreen.toList()) {
+          if (state._keptKey == key) state._takeKeptLate();
+        }
+      });
     } else {
       controller.dispose();
     }

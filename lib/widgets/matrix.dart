@@ -1336,6 +1336,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // itself starts (#8514).
       if (state == LoginState.loggedOut) {
         _clientsTearingDown.add(c.clientName);
+        RecordingViewModelState.dropKept(c);
       }
       // A failure reporting the state change (e.g. Firebase analytics) must NOT
       // skip the loggedOut teardown below — otherwise the account's services +
