@@ -10737,6 +10737,8 @@
     "xpKindCalls": "वॉयस/वीडियो कॉल",
     "xpKindPracticeExercises": "अभ्यास के लिए व्यायाम",
     "openCanDoPage": "{canDo} पेज खोलें",
+    "askToGraduate": "स्नातक होने के लिए पूछें",
+    "askToGraduateMessage": "मैं {course} से स्नातक होना चाहूँगा।",
     "sessionClosedToNewPlayers": "बहुत देर हो चुकी है! यह सत्र नए खिलाड़ियों को नहीं ले सकता।",
     "selectEmoji": "इस शब्द के लिए एक इमोजी चुनें",
     "practiceEmojiChoice": "इमोजी का चुनाव",

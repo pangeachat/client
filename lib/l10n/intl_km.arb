@@ -2765,6 +2765,8 @@
     "xpKindCalls": "ការហៅជាសំឡេង/វីដេអូ",
     "xpKindPracticeExercises": "លំហាត់អនុវត្ត",
     "openCanDoPage": "បើកទំព័រ {canDo}",
+    "askToGraduate": "ស្នើសុំបញ្ចប់ការសិក្សា",
+    "askToGraduateMessage": "ខ្ញុំចង់បញ្ចប់ការសិក្សាពី {course}។",
     "sessionClosedToNewPlayers": "យឺតពេលហើយ! វគ្គនេះមិនអាចទទួលអ្នកលេងថ្មីបានទេ",
     "selectEmoji": "ជ្រើសរើស​រូបអារម្មណ៍​សម្រាប់​ពាក្យ​នេះ",
     "practiceEmojiChoice": "ជម្រើស​រូបអារម្មណ៍",

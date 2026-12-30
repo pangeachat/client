@@ -2765,6 +2765,8 @@
     "xpKindCalls": "ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯧꯁꯤꯡ",
     "xpKindPracticeExercises": "ꯄ꯭ꯔꯦꯛꯇꯤꯁ ꯑꯦꯛꯁꯔꯁꯥꯏꯁꯁꯤꯡ",
     "openCanDoPage": "{canDo} ꯄꯦꯖ ꯍꯣꯡꯗꯣꯛꯎ",
+    "askToGraduate": "গ্ৰেজুয়েট তৌনবা হায়ব",
+    "askToGraduateMessage": "অইনা {course} দগী গ্ৰেজুয়েট তৌনবা পাম্মি.",
     "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।",
     "selectEmoji": "अदुम्वुगी वाहै असीदा इमोजी अम खन्निबियु",
     "practiceEmojiChoice": "इमोजी खन्निबा",

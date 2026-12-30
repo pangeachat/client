@@ -10098,6 +10098,8 @@
     "xpKindCalls": "Sprach-/Videoanrufe",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "{canDo}-Seite öffnen",
+    "askToGraduate": "Abschluss anfragen",
+    "askToGraduateMessage": "Ich möchte {course} abschließen.",
     "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen.",
     "selectEmoji": "Wähle ein Emoji für dieses Wort",
     "practiceEmojiChoice": "Emoji-Auswahl",

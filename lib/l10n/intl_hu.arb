@@ -10214,6 +10214,8 @@
     "xpKindCalls": "Hang-/videóhívások",
     "xpKindPracticeExercises": "Gyakorló feladatok",
     "openCanDoPage": "{canDo} oldal megnyitása",
+    "askToGraduate": "Kérjen diplomát",
+    "askToGraduateMessage": "Szeretnék diplomát szerezni a {course} képzésen.",
     "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
     "selectEmoji": "Válassz emojit ehhez a szóhoz",
     "practiceEmojiChoice": "Emoji választás",

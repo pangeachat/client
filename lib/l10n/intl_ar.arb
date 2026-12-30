@@ -10414,6 +10414,8 @@
     "xpKindCalls": "المكالمات الصوتية/المرئية",
     "xpKindPracticeExercises": "تمارين الممارسة",
     "openCanDoPage": "افتح صفحة {canDo}",
+    "askToGraduate": "طلب التخرج",
+    "askToGraduateMessage": "أود التخرج من {course}.",
     "sessionClosedToNewPlayers": "فات الأوان! لا يمكن لهذه الجلسة استقبال لاعبين جدد.",
     "selectEmoji": "اختر رمزًا تعبيريًا لهذه الكلمة",
     "practiceEmojiChoice": "اختيار الرمز التعبيري",

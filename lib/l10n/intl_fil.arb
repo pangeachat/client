@@ -10965,6 +10965,8 @@
     "xpKindCalls": "Mga tawag sa boses/video",
     "xpKindPracticeExercises": "Mga pagsasanay",
     "openCanDoPage": "Buksan ang pahina ng {canDo}",
+    "askToGraduate": "Humiling na magtapos",
+    "askToGraduateMessage": "Gusto kong magtapos sa {course}.",
     "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito.",
     "selectEmoji": "Pumili ng emoji para sa salitang ito",
     "practiceEmojiChoice": "Pagpili ng emoji",

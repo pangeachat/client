@@ -10111,6 +10111,8 @@
     "xpKindCalls": "语音/视频通话",
     "xpKindPracticeExercises": "练习",
     "openCanDoPage": "打开 {canDo} 页面",
+    "askToGraduate": "申请毕业",
+    "askToGraduateMessage": "我想从 {course} 毕业。",
     "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
     "selectEmoji": "为这个词选择一个表情符号",
     "practiceEmojiChoice": "表情符号选择",

@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Apèl vokal/videyo",
     "xpKindPracticeExercises": "Egzèsis pratik",
     "openCanDoPage": "Louvri paj {canDo}",
+    "askToGraduate": "Mande pou gradye",
+    "askToGraduateMessage": "Mwen ta renmen gradye nan {course}.",
     "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè.",
     "selectEmoji": "Chwazi yon emoji pou mo sa a",
     "practiceEmojiChoice": "Chwa emoji",

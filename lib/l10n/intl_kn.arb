@@ -2765,6 +2765,8 @@
     "xpKindCalls": "ಧ್ವನಿ/ವೀಡಿಯೊ ಕರೆಗಳು",
     "xpKindPracticeExercises": "ಅಭ್ಯಾಸ ವ್ಯಾಯಾಮಗಳು",
     "openCanDoPage": "{canDo} ಪುಟವನ್ನು ತೆರೆಯಿರಿ",
+    "askToGraduate": "ಪದವಿ ಪಡೆಯಲು ಕೇಳಿ",
+    "askToGraduateMessage": "ನಾನು {course} ನಿಂದ ಪದವಿ ಪಡೆಯಲು ಬಯಸುತ್ತೇನೆ.",
     "sessionClosedToNewPlayers": "ತುಂಬಾ ತಡವಾಯಿತು! ಈ ಸೆಷನ್ ಹೊಸ ಆಟಗಾರರನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ.",
     "selectEmoji": "ಈ ಪದಕ್ಕೆ ಎಮೋಜಿಯನ್ನು ಆರಿಸಿ",
     "practiceEmojiChoice": "ಎಮೋಜಿ ಆಯ್ಕೆ",

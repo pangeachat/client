@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Galwadau llais/fideo",
     "xpKindPracticeExercises": "Ymarferion ymarfer",
     "openCanDoPage": "Agor tudalen {canDo}",
+    "askToGraduate": "Gofyn i raddio",
+    "askToGraduateMessage": "Hoffwn i raddio o {course}.",
     "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd.",
     "selectEmoji": "Dewiswch emoji ar gyfer y gair hwn",
     "practiceEmojiChoice": "Dewis emoji",

@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Mehala ea lentsoe/video",
     "xpKindPracticeExercises": "Boikoetliso ba ho itloaetsa",
     "openCanDoPage": "Bula leqephe la {canDo}",
+    "askToGraduate": "Kopa ho fumana lengolo",
+    "askToGraduateMessage": "Ke kopa ho fumana lengolo ho tsoa ho {course}.",
     "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha.",
     "selectEmoji": "Khetha emoji bakeng sa lentswe lena",
     "practiceEmojiChoice": "Kgetho ya emoji",

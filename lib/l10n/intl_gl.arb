@@ -10111,6 +10111,8 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercicios de práctica",
     "openCanDoPage": "Abrir páxina de {canDo}",
+    "askToGraduate": "Pedir graduación",
+    "askToGraduateMessage": "Gustaríame graduarme de {course}.",
     "sessionClosedToNewPlayers": "Demasiado tarde! Esta sesión non pode aceptar novos xogadores.",
     "selectEmoji": "Escolle un emoji para esta palabra",
     "practiceEmojiChoice": "Elección de emoji",

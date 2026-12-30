@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Panggilan suara/video",
     "xpKindPracticeExercises": "Latihan amali",
     "openCanDoPage": "Buka halaman {canDo}",
+    "askToGraduate": "Minta untuk tamat belajar",
+    "askToGraduateMessage": "Saya ingin tamat belajar dari {course}.",
     "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu.",
     "selectEmoji": "Pilih emoji untuk perkataan ini",
     "practiceEmojiChoice": "Pilihan emoji",

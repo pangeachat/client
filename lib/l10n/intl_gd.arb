@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Glaodhan guth/bhidio",
     "xpKindPracticeExercises": "Eacarsaichean cleachdaidh",
     "openCanDoPage": "Fosgail duilleag {canDo}",
+    "askToGraduate": "Iarr ceumnachadh",
+    "askToGraduateMessage": "Bu mhath leam ceumnachadh bho {course}.",
     "sessionClosedToNewPlayers": "Ro fhadalach! Chan urrainn don t-seisean seo cluicheadairean ùra a ghabhail.",
     "selectEmoji": "Tagh emoji airson an fhacail seo",
     "practiceEmojiChoice": "Roghainn emoji",

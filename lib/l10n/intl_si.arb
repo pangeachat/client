@@ -2765,6 +2765,8 @@
     "xpKindCalls": "හඬ/වීඩියෝ ඇමතුම්",
     "xpKindPracticeExercises": "පුහුණු අභ්‍යාස",
     "openCanDoPage": "{canDo} පිටුව විවෘත කරන්න",
+    "askToGraduate": "උපාධිය ලබා ගැනීමට ඉල්ලන්න",
+    "askToGraduateMessage": "මට {course} වෙතින් උපාධිය ලබා ගැනීමට අවශ්‍යයි.",
     "sessionClosedToNewPlayers": "ප්‍රමාද වැඩියි! මෙම සැසියට නව ක්‍රීඩකයන් එක්විය නොහැක.",
     "selectEmoji": "මෙම වචනය සඳහා ඉමොජියක් තෝරන්න",
     "practiceEmojiChoice": "ඉමොජි තේරීම",

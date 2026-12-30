@@ -10115,6 +10115,8 @@
     "xpKindCalls": "Ovozli/video qo'ng'iroqlar",
     "xpKindPracticeExercises": "Amaliy mashqlar",
     "openCanDoPage": "{canDo} sahifasini ochish",
+    "askToGraduate": "Bitirishni so'rash",
+    "askToGraduateMessage": "Men {course} kursini bitirmoqchiman.",
     "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi.",
     "selectEmoji": "Bu soʻz uchun emojini tanlang",
     "practiceEmojiChoice": "Emoji tanlovi",

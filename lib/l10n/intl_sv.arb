@@ -10623,6 +10623,8 @@
     "xpKindCalls": "Röst-/videosamtal",
     "xpKindPracticeExercises": "Övningsuppgifter",
     "openCanDoPage": "Öppna {canDo}-sidan",
+    "askToGraduate": "Fråga om att ta examen",
+    "askToGraduateMessage": "Jag skulle vilja ta examen från {course}.",
     "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare.",
     "selectEmoji": "Välj en emoji för det här ordet",
     "practiceEmojiChoice": "Val av emoji",

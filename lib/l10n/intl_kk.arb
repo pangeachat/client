@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Дауыстық/бейне қоңыраулар",
     "xpKindPracticeExercises": "Тәжірибелік жаттығулар",
     "openCanDoPage": "{canDo} бетін ашу",
+    "askToGraduate": "Бітіруді сұрау",
+    "askToGraduateMessage": "Мен {course} курсын бітіргім келеді.",
     "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды.",
     "selectEmoji": "Бұл сөз үшін эмодзи таңдаңыз",
     "practiceEmojiChoice": "Эмодзи таңдау",

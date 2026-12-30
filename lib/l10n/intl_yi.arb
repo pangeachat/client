@@ -2765,6 +2765,8 @@
     "xpKindCalls": "קול/ווידעאָ רופן",
     "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
     "openCanDoPage": "עפֿן {canDo} בלאַט",
+    "askToGraduate": "פרעגן צו גראַדויִרן",
+    "askToGraduateMessage": "איך וואָלט וועלן צו גראַדויִרן פֿון {course}.",
     "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער.",
     "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
     "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",

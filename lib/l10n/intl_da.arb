@@ -11025,6 +11025,8 @@
     "xpKindCalls": "Tale-/videoopkald",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åbn {canDo}-side",
+    "askToGraduate": "Spørg om at bestå",
+    "askToGraduateMessage": "Jeg vil gerne bestå {course}.",
     "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere.",
     "selectEmoji": "Vælg en emoji til dette ord",
     "practiceEmojiChoice": "Emoji-valg",

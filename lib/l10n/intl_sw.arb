@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Simu za sauti/video",
     "xpKindPracticeExercises": "Mazoezi ya kufanya",
     "openCanDoPage": "Fungua ukurasa wa {canDo}",
+    "askToGraduate": "Omba kuhitimu",
+    "askToGraduateMessage": "Ningependa kuhitimu kutoka {course}.",
     "sessionClosedToNewPlayers": "Umechelewa! Kipindi hiki hakiwezi kupokea wachezaji wapya.",
     "selectEmoji": "Chagua emoji kwa neno hili",
     "practiceEmojiChoice": "Chaguo la emoji",

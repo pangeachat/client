@@ -2765,6 +2765,8 @@
     "xpKindCalls": "အသံ/ဗီဒီယိုခေါ်ဆိုမှုများ",
     "xpKindPracticeExercises": "လေ့ကျင့်ခန်းများ",
     "openCanDoPage": "{canDo} စာမျက်နှာဖွင့်ရန်",
+    "askToGraduate": "ဘွဲ့ရဖို့ တောင်းဆိုပါ",
+    "askToGraduateMessage": "{course} မှ ဘွဲ့ရလိုပါသည်။",
     "sessionClosedToNewPlayers": "နောက်ကျသွားပြီ။ ဒီစက်ရှင်က ကစားသမားအသစ်တွေ လက်ခံလို့မရတော့ဘူး။",
     "selectEmoji": "ဒီစကားလုံးအတွက် အီမိုဂျီတစ်ခု ရွေးပါ",
     "practiceEmojiChoice": "အီမိုဂျီ ရွေးချယ်မှု",

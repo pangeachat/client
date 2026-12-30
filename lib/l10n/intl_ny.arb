@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Maimidwe amawu/vidiyo",
     "xpKindPracticeExercises": "Zochita zolimbitsa thupi",
     "openCanDoPage": "Tsegulani tsamba la {canDo}",
+    "askToGraduate": "Funsani kuti mumalize maphunziro",
+    "askToGraduateMessage": "Ndikufuna kumaliza maphunziro a {course}.",
     "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano.",
     "selectEmoji": "Sankhani emoji ya mawu awa",
     "practiceEmojiChoice": "Kusankha emoji",

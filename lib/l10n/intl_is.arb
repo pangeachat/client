@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Radd-/myndsímtöl",
     "xpKindPracticeExercises": "Æfingar",
     "openCanDoPage": "Opna {canDo} síðu",
+    "askToGraduate": "Biðja um að útskrifast",
+    "askToGraduateMessage": "Ég vil gjarnan útskrifast úr {course}.",
     "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum.",
     "selectEmoji": "Veldu emoji fyrir þetta orð",
     "practiceEmojiChoice": "Emoji val",

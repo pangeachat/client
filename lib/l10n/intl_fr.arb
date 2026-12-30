@@ -10463,6 +10463,8 @@
     "xpKindCalls": "Appels vocaux/vidéo",
     "xpKindPracticeExercises": "Exercices pratiques",
     "openCanDoPage": "Ouvrir la page {canDo}",
+    "askToGraduate": "Demander à obtenir le diplôme",
+    "askToGraduateMessage": "J'aimerais obtenir le diplôme de {course}.",
     "sessionClosedToNewPlayers": "Trop tard ! Cette session ne peut pas accepter de nouveaux joueurs.",
     "selectEmoji": "Choisissez un émoji pour ce mot",
     "practiceEmojiChoice": "Choix d'émoji",

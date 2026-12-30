@@ -2765,6 +2765,8 @@
     "xpKindCalls": "ການໂທດ້ວຍສຽງ/ວິດີໂອ",
     "xpKindPracticeExercises": "ແບບຝຶກຫັດ",
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
+    "askToGraduate": "ຂໍຈົບການສຶກສາ",
+    "askToGraduateMessage": "ຂ້ອຍຢາກຈົບການສຶກສາຈາກ {course}.",
     "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
     "selectEmoji": "ເລືອກອີໂມຈິສຳລັບຄຳສັບນີ້",
     "practiceEmojiChoice": "ການເລືອກອີໂມຈິ",

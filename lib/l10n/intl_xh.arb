@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Iifowuni zelizwi/zevidiyo",
     "xpKindPracticeExercises": "Imithambo yokuziqhelanisa",
     "openCanDoPage": "Vula iphepha le-{canDo}",
+    "askToGraduate": "Cela ukuphumelela",
+    "askToGraduateMessage": "Ndingathanda ukuphumelela kwi-{course}.",
     "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha.",
     "selectEmoji": "Khetha i-emoji yeli gama",
     "practiceEmojiChoice": "Ukukhetha i-emoji",

@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Mga tawag sa tingog/video",
     "xpKindPracticeExercises": "Mga ehersisyo sa pagpraktis",
     "openCanDoPage": "Ablihi ang panid sa {canDo}",
+    "askToGraduate": "Pangayo og graduation",
+    "askToGraduateMessage": "Gusto ko nga mo-graduate gikan sa {course}.",
     "sessionClosedToNewPlayers": "Ulahi na! Kini nga sesyon dili na makadawat og bag-ong mga magdudula.",
     "selectEmoji": "Pagpili og emoji para ani nga pulong",
     "practiceEmojiChoice": "Pagpili og Emoji",

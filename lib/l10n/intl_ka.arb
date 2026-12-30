@@ -11005,6 +11005,8 @@
     "xpKindCalls": "ხმოვანი/ვიდეო ზარები",
     "xpKindPracticeExercises": "სავარჯიშოები",
     "openCanDoPage": "გახსენით {canDo} გვერდი",
+    "askToGraduate": "დამთავრების მოთხოვნა",
+    "askToGraduateMessage": "მსურს დავამთავრო {course}.",
     "sessionClosedToNewPlayers": "ძალიან გვიანია! ამ სესიაზე ახალი მოთამაშეების მიღება შეუძლებელია.",
     "selectEmoji": "აირჩიეთ ემოჯი ამ სიტყვისთვის",
     "practiceEmojiChoice": "ემოჯის არჩევანი",

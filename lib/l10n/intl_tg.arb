@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Зангҳои овозӣ/видеоӣ",
     "xpKindPracticeExercises": "Машқҳои амалӣ",
     "openCanDoPage": "Саҳифаи {canDo}-ро кушоед",
+    "askToGraduate": "Пурсидан барои хатм кардан",
+    "askToGraduateMessage": "Ман мехоҳам аз {course} хатм кунам.",
     "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад.",
     "selectEmoji": "Барои ин калима эмодзи интихоб кунед",
     "practiceEmojiChoice": "Интихоби эмодзи",

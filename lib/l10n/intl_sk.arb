@@ -11050,6 +11050,8 @@
     "xpKindCalls": "Hlasové/videohovory",
     "xpKindPracticeExercises": "Cvičné úlohy",
     "openCanDoPage": "Otvoriť stránku {canDo}",
+    "askToGraduate": "Požiadať o ukončenie",
+    "askToGraduateMessage": "Chcel(a) by som ukončiť kurz {course}.",
     "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov.",
     "selectEmoji": "Vyberte emoji pre toto slovo",
     "practiceEmojiChoice": "Výber emoji",

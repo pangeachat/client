@@ -7462,6 +7462,8 @@
     "xpKindCalls": "Cuộc gọi thoại/video",
     "xpKindPracticeExercises": "Bài tập thực hành",
     "openCanDoPage": "Mở trang {canDo}",
+    "askToGraduate": "Yêu cầu tốt nghiệp",
+    "askToGraduateMessage": "Tôi muốn tốt nghiệp khóa học {course}.",
     "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới.",
     "selectEmoji": "Chọn một biểu tượng cảm xúc cho từ này",
     "practiceEmojiChoice": "Lựa chọn biểu tượng cảm xúc",

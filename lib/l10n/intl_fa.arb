@@ -10199,6 +10199,8 @@
     "xpKindCalls": "تماس‌های صوتی/تصویری",
     "xpKindPracticeExercises": "تمرینات عملی",
     "openCanDoPage": "باز کردن صفحه {canDo}",
+    "askToGraduate": "درخواست فارغ‌التحصیلی",
+    "askToGraduateMessage": "من می‌خواهم از {course} فارغ‌التحصیل شوم.",
     "sessionClosedToNewPlayers": "دیر شد! این جلسه نمی‌تواند بازیکنان جدید بپذیرد.",
     "selectEmoji": "یک اموجی برای این کلمه انتخاب کنید",
     "practiceEmojiChoice": "انتخاب اموجی",

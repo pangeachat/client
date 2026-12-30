@@ -10111,6 +10111,8 @@
     "xpKindCalls": "Spraak-/videogesprekken",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Open {canDo}-pagina",
+    "askToGraduate": "Vragen om af te studeren",
+    "askToGraduateMessage": "Ik wil graag afstuderen van {course}.",
     "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren.",
     "selectEmoji": "Kies een emoji voor dit woord",
     "practiceEmojiChoice": "Emoji-keuze",

@@ -10733,6 +10733,8 @@
     "xpKindCalls": "ভয়েস/ভিডিও কল",
     "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
+    "askToGraduate": "স্নাতক হতে বলুন",
+    "askToGraduateMessage": "আমি {course} থেকে স্নাতক হতে চাই।",
     "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।",
     "selectEmoji": "এই শব্দের জন্য একটি ইমোজি বেছে নিন",
     "practiceEmojiChoice": "ইমোজি পছন্দ",

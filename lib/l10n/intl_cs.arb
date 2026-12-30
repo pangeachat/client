@@ -10599,6 +10599,8 @@
     "xpKindCalls": "Hlasové/video hovory",
     "xpKindPracticeExercises": "Cvičení",
     "openCanDoPage": "Otevřít stránku {canDo}",
+    "askToGraduate": "Požádat o dokončení",
+    "askToGraduateMessage": "Chtěl bych dokončit kurz {course}.",
     "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči.",
     "selectEmoji": "Vyberte emoji pro toto slovo",
     "practiceEmojiChoice": "Výběr emoji",

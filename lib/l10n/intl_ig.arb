@@ -2765,6 +2765,8 @@
     "xpKindCalls": "Oku olu/vidiyo",
     "xpKindPracticeExercises": "Mmega ahụ omume",
     "openCanDoPage": "Mepee ibe {canDo}",
+    "askToGraduate": "Jụọ ka ị gụchaa akwụkwọ",
+    "askToGraduateMessage": "Ọ ga-amasị m ịgụchaa akwụkwọ na {course}.",
     "sessionClosedToNewPlayers": "Oge agafeela! Nzukọ a enweghị ike ịnabata ndị egwuregwu ọhụrụ.",
     "selectEmoji": "Họrọ emoji maka okwu a",
     "practiceEmojiChoice": "Nhọrọ emoji",

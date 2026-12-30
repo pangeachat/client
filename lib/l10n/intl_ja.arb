@@ -10874,6 +10874,8 @@
     "xpKindCalls": "音声/ビデオ通話",
     "xpKindPracticeExercises": "練習問題",
     "openCanDoPage": "{canDo} ページを開く",
+    "askToGraduate": "卒業をリクエスト",
+    "askToGraduateMessage": "{course}を卒業したいです。",
     "sessionClosedToNewPlayers": "遅すぎます！このセッションは新しいプレイヤーを受け付けられません。",
     "selectEmoji": "この単語の絵文字を選択",
     "practiceEmojiChoice": "絵文字の選択",

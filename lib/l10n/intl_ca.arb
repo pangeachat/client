@@ -10238,6 +10238,8 @@
     "xpKindCalls": "Trucades de veu/vídeo",
     "xpKindPracticeExercises": "Exercicis de pràctica",
     "openCanDoPage": "Obre la pàgina {canDo}",
+    "askToGraduate": "Demana graduar-te",
+    "askToGraduateMessage": "M'agradaria graduar-me de {course}.",
     "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors.",
     "selectEmoji": "Tria un emoji per a aquesta paraula",
     "practiceEmojiChoice": "Elecció d'emoji",

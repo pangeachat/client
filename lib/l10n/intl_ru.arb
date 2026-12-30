@@ -11081,6 +11081,8 @@
     "xpKindCalls": "Голосовые/видеозвонки",
     "xpKindPracticeExercises": "Практические упражнения",
     "openCanDoPage": "Открыть страницу {canDo}",
+    "askToGraduate": "Попросить о выпуске",
+    "askToGraduateMessage": "Я хотел бы закончить курс «{course}».",
     "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
     "selectEmoji": "Выберите эмодзи для этого слова",
     "practiceEmojiChoice": "Выбор эмодзи",

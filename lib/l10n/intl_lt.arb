@@ -10886,6 +10886,8 @@
     "xpKindCalls": "Balso/vaizdo skambučiai",
     "xpKindPracticeExercises": "Praktikos pratimai",
     "openCanDoPage": "Atidaryti {canDo} puslapį",
+    "askToGraduate": "Prašyti baigti",
+    "askToGraduateMessage": "Norėčiau baigti kursą „{course}“.",
     "sessionClosedToNewPlayers": "Per vėlu! Ši sesija negali priimti naujų žaidėjų.",
     "selectEmoji": "Pasirinkite šiam žodžiui skirtą jaustuką",
     "practiceEmojiChoice": "Jaustuko pasirinkimas",

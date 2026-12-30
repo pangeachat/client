@@ -2765,6 +2765,8 @@
     "xpKindCalls": "غږیز/ویډیويي زنګونه",
     "xpKindPracticeExercises": "تمرینونه",
     "openCanDoPage": "{canDo} پاڼه پرانیزئ",
+    "askToGraduate": "د فراغت غوښتنه وکړئ",
+    "askToGraduateMessage": "زه غواړم له {course} څخه فارغ شم.",
     "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی.",
     "selectEmoji": "دې کلمې لپاره یو ایموجي وټاکئ",
     "practiceEmojiChoice": "د ایموجي انتخاب",

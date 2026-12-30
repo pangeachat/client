@@ -10217,6 +10217,8 @@
     "xpKindCalls": "語音/視訊通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "開啟 {canDo} 頁面",
+    "askToGraduate": "請求畢業",
+    "askToGraduateMessage": "我希望從 {course} 畢業。",
     "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。",
     "selectEmoji": "為這個單字挑選一個表情符號",
     "practiceEmojiChoice": "表情符號選擇",

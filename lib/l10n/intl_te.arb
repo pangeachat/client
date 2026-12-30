@@ -11055,6 +11055,8 @@
     "xpKindCalls": "వాయిస్/వీడియో కాల్స్",
     "xpKindPracticeExercises": "అభ్యాస వ్యాయామాలు",
     "openCanDoPage": "{canDo} పేజీని తెరవండి",
+    "askToGraduate": "గ్రాడ్యుయేట్ చేయడానికి అడగండి",
+    "askToGraduateMessage": "నేను {course} నుండి గ్రాడ్యుయేట్ చేయాలనుకుంటున్నాను.",
     "sessionClosedToNewPlayers": "చాలా ఆలస్యం! ఈ సెషన్‌లో కొత్త ఆటగాళ్లను తీసుకోలేము.",
     "selectEmoji": "ఈ పదానికి ఒక ఎమోజీని ఎంచుకోండి",
     "practiceEmojiChoice": "ఎమోజీ ఎంపిక",

@@ -10108,6 +10108,8 @@
     "xpKindCalls": "Kõned/videokõned",
     "xpKindPracticeExercises": "Harjutused",
     "openCanDoPage": "Ava {canDo} leht",
+    "askToGraduate": "Küsi lõpetamist",
+    "askToGraduateMessage": "Soovin lõpetada kursuse {course}.",
     "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta.",
     "selectEmoji": "Vali sellele sõnale emotikon",
     "practiceEmojiChoice": "Emotikoni valik",
