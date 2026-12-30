@@ -11,6 +11,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart'
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/activity_sessions/unlisted_session_repair.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
@@ -218,6 +219,10 @@ extension LaunchActivitySession on Client {
 
     final course = primarySpace;
     if (course != null) {
+      // Claimed so [UnlistedSessionRepair] leaves this session's listing to
+      // the launch. The launch lists it even when the repair got to the room
+      // first: only the launch abandons a session a control refuses.
+      SessionCourseListingClaims.of(this).claim(roomID);
       await sessionState;
       await _linkOrAbandon(roomID, course);
       spaces.remove(course.id);
@@ -269,12 +274,21 @@ extension LaunchActivitySession on Client {
 
   /// Lists [roomID] in [course]. A Protected course control refusing it
   /// leaves and forgets the session and rethrows the refusal; any other
-  /// failure is reported and the session goes on, as sharing always has.
+  /// failure is reported and the session goes on, as sharing always has, and
+  /// [UnlistedSessionRepair] is left to list it.
   Future<void> _linkOrAbandon(String roomID, Room course) async {
+    if (getRoomById(roomID) == null) {
+      // The wait for the room gave up, and reported it.
+      // addSpaceChildKeepingParents writes nothing for a room this device
+      // does not hold, so the repair lists it once it arrives.
+      SessionCourseListingClaims.of(this).handBack(roomID);
+      return;
+    }
     try {
       await course.addSpaceChildKeepingParents(roomID);
     } catch (e, s) {
       if (ProtectedRefusal.fromError(e) == null) {
+        SessionCourseListingClaims.of(this).handBack(roomID);
         ErrorHandler.logError(
           e: e,
           s: s,
