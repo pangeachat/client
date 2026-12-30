@@ -23,6 +23,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/notifications/notifications_prompt.dart';
 import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
@@ -487,6 +488,11 @@ class WorkspaceShell extends StatelessWidget {
                 /// Headless: asks an account with no role for one, once the
                 /// shell is up, so never during onboarding.
                 const UserTypePrompt(),
+
+                /// Headless: asks a learner whose notifications are off to
+                /// turn them on, once the shell is up, so never during
+                /// onboarding. Not in a browser.
+                const NotificationsPrompt(),
 
                 /// Headless: asks a teacher let in with no language for one,
                 /// over the app, so never during onboarding.
