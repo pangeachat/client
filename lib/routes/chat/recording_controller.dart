@@ -79,8 +79,8 @@ class RecordingController extends ChangeNotifier {
   );
 
   VoiceMessageSend onSend;
-  final VoidCallback onSent;
-  final ValueChanged<RecordingProblem> onProblem;
+  VoidCallback onSent;
+  ValueChanged<RecordingProblem> onProblem;
 
   /// How long the recording is. Changes with each piece of sound kept.
   final ValueNotifier<Duration> elapsed = ValueNotifier(Duration.zero);
@@ -97,6 +97,7 @@ class RecordingController extends ChangeNotifier {
   bool _isHold = false;
   bool _wasAllowed = false;
   bool _wasHidden = false;
+  bool _wasEndedByCall = false;
 
   RecordingPhase get phase => _phase;
 
@@ -109,6 +110,18 @@ class RecordingController extends ChangeNotifier {
     RecordingPhase.paused => true,
     _ => false,
   };
+
+  /// Whether this recording outlives its chat's screen. A call in the app
+  /// ended it, and answering one opens the caller's chat: what the learner
+  /// said waits for them to come back and send it.
+  bool get isKeptForReturn =>
+      _wasEndedByCall &&
+      switch (_phase) {
+        RecordingPhase.finishing ||
+        RecordingPhase.checking ||
+        RecordingPhase.ended => true,
+        _ => false,
+      };
 
   /// Whether the learner is holding the microphone, or let go to send.
   bool get isHold => _isHold;
@@ -284,6 +297,31 @@ class RecordingController extends ChangeNotifier {
     }
   }
 
+  /// A call in the app is starting, and it takes the microphone. Ends the
+  /// recording the way a phone call does: what was said is kept, with why.
+  void endForCall() {
+    if (_phase == RecordingPhase.starting) {
+      // Nothing was kept yet, so there is nothing to send.
+      cancel();
+      return;
+    }
+    if (!isCapturing) return;
+    _wasEndedByCall = true;
+    _take?.interrupt();
+  }
+
+  /// The chat's screen closed with the recording kept ([isKeptForReturn]).
+  /// Nobody is there to hear from it until [onSend], [onSent] and [onProblem]
+  /// are set again.
+  void setAside() {
+    // Unexpected, and a failed send keeps the recording.
+    onSend = (_, {streamedTranscript}) async =>
+        throw StateError('A voice message was sent with its chat closed');
+    onSent = () {};
+    onProblem = (_) {};
+    unawaited(_keepScreenOn(false));
+  }
+
   void _onEnded(RecordingEnd end) {
     if (_phase == RecordingPhase.starting) {
       _drop(RecordingProblem.microphoneUnavailable);
@@ -414,7 +452,7 @@ class RecordingController extends ChangeNotifier {
     if (!isActive) return;
     _release();
     _banner = _dismissedBanner = DegradationBannerKind.none;
-    _isHold = _wasAllowed = _wasHidden = false;
+    _isHold = _wasAllowed = _wasHidden = _wasEndedByCall = false;
     elapsed.value = Duration.zero;
     liveText.value = '';
     _setPhase(RecordingPhase.idle);

@@ -50,6 +50,22 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   /// read aloud into the microphone.
   static bool isRecordingAnywhere = false;
 
+  /// The chats' message boxes on screen, each of which may be recording.
+  static final Set<RecordingViewModelState> _onScreen = {};
+
+  /// Recordings a call ended whose chat has closed since, by account and
+  /// room. Answering a call opens the caller's chat, and what the learner said
+  /// must still be there, with why it stopped, when they come back.
+  static final Map<String, RecordingController> _keptForReturn = {};
+
+  /// A call in the app is starting: it takes the microphone, so a recording
+  /// ends as it does for a phone call.
+  static void endForCall() {
+    for (final state in _onScreen.toList()) {
+      state.controller.endForCall();
+    }
+  }
+
   late final RecordingController controller;
   late final AppLifecycleListener _lifecycle;
 
@@ -78,13 +94,41 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   @override
   void initState() {
     super.initState();
-    controller = RecordingController(
-      onSend: widget.onSend,
-      onSent: () => _announce(L10n.of(context).recordingSent),
-      onProblem: (problem) => RecordingProblemMessage.show(context, problem),
-    )..addListener(_onChanged);
+    controller =
+        _takeKept() ??
+        RecordingController(
+          onSend: widget.onSend,
+          onSent: _onSent,
+          onProblem: _onProblem,
+        );
+    controller
+      ..onSend = widget.onSend
+      ..onSent = _onSent
+      ..onProblem = _onProblem
+      ..addListener(_onChanged);
+    // A recording that was kept is neither new nor news.
+    _lastPhase = controller.phase;
+    _lastBanner = controller.banner;
+    isRecordingAnywhere = isRecordingAnywhere || controller.isActive;
+    _onScreen.add(this);
     _lifecycle = AppLifecycleListener(onHide: controller.appHidden);
   }
+
+  String get _keptKey => '${widget.room.client.userID} ${widget.room.id}';
+
+  /// The recording kept for this chat, unless it turned out to be silent
+  /// while the learner was away.
+  RecordingController? _takeKept() {
+    final kept = _keptForReturn.remove(_keptKey);
+    if (kept == null || kept.isActive) return kept;
+    kept.dispose();
+    return null;
+  }
+
+  void _onSent() => _announce(L10n.of(context).recordingSent);
+
+  void _onProblem(RecordingProblem problem) =>
+      RecordingProblemMessage.show(context, problem);
 
   @override
   void didUpdateWidget(RecordingViewModel oldWidget) {
@@ -97,7 +141,15 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     if (isRecording) isRecordingAnywhere = false;
     _lifecycle.dispose();
     _press?.dispose();
-    controller.dispose();
+    _onScreen.remove(this);
+    controller.removeListener(_onChanged);
+    if (controller.isKeptForReturn) {
+      controller.setAside();
+      _keptForReturn.remove(_keptKey)?.dispose();
+      _keptForReturn[_keptKey] = controller;
+    } else {
+      controller.dispose();
+    }
     micFocus.dispose();
     controlsFocus.dispose();
     rowFocus.dispose();

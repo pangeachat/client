@@ -249,6 +249,59 @@ void main() {
     });
   });
 
+  group('a call in the app', () {
+    test('ends the recording, keeps it and says why', () async {
+      await record(isHold: false);
+      expect(recording.isKeptForReturn, isFalse);
+      recording.endForCall();
+      expect(recording.isKeptForReturn, isTrue);
+      await reaches(RecordingPhase.ended);
+      expect(mic().isOn, isFalse);
+      expect(recording.banner, DegradationBannerKind.interrupted);
+      expect(recording.isKeptForReturn, isTrue);
+
+      // The chat closes and opens again: nobody hears from it in between.
+      recording.setAside();
+      await recording.send();
+      expect(recording.phase, RecordingPhase.ended);
+      expect(problems, isEmpty);
+      recording
+        ..onSend = phone.onSend
+        ..onSent = () => sentCount++;
+      await recording.send();
+      expect(phone.sent, hasLength(1));
+      expect(sentCount, 1);
+      expect(recording.isKeptForReturn, isFalse);
+    });
+
+    test('keeps the words to check', () async {
+      await record(isHold: false, isLive: true);
+      server.settle('hola');
+      await until(() => recording.liveText.value == 'hola');
+      recording.endForCall();
+      await reaches(RecordingPhase.checking);
+      expect(recording.isKeptForReturn, isTrue);
+    });
+
+    test('drops a recording that has kept no sound yet', () async {
+      unawaited(recording.start(isHold: false));
+      recording.endForCall();
+      expect(recording.phase, RecordingPhase.idle);
+      expect(recording.isKeptForReturn, isFalse);
+      expect(problems, isEmpty);
+    });
+
+    test('leaves alone a recording the learner ended', () async {
+      await record(isHold: false, isLive: true);
+      server.settle('hola');
+      await until(() => recording.liveText.value == 'hola');
+      await recording.stop();
+      recording.endForCall();
+      expect(recording.phase, RecordingPhase.checking);
+      expect(recording.isKeptForReturn, isFalse);
+    });
+  });
+
   test('live words that stop leave the recording going, and it is transcribed '
       'in full', () async {
     await record(isHold: false, isLive: true);
