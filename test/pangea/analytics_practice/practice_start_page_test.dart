@@ -25,6 +25,8 @@ void main() {
     ConstructTypeEnum type = ConstructTypeEnum.vocab,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
     Set<LearningSkillsEnum> available = PracticeSkillsStore.vocabSkills,
+    bool scoped = false,
+    bool offline = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -35,7 +37,8 @@ void main() {
             type: type,
             count: 8,
             emojiWords: const [],
-            offline: false,
+            offline: offline,
+            scoped: scoped,
             skills: skills,
             availableSkills: available,
             onSkillsChanged: changes.add,
@@ -124,6 +127,58 @@ void main() {
       tester.widget<PracticeSkillTile>(chip('Meaning')).onChanged,
       isNotNull,
     );
+  });
+
+  group("a goal's or an activity's practice says why Listening is off:", () {
+    const pausedToday =
+        'You practiced these words this way today. Try again tomorrow.';
+    const meaningOnly = 'This practice covers meanings only.';
+    const offlineReason = 'Needs an internet connection.';
+
+    Future<void> expectReason(
+      WidgetTester tester,
+      Set<LearningSkillsEnum> available,
+      String reason, {
+      bool offline = false,
+    }) async {
+      await pump(
+        tester,
+        skills: available,
+        available: available,
+        scoped: true,
+        offline: offline,
+      );
+      await tester.tap(chip('Listening'));
+      await tester.pumpAndSettle();
+      for (final text in [pausedToday, meaningOnly, offlineReason]) {
+        expect(find.text(text), text == reason ? findsOneWidget : findsNothing);
+      }
+      expect(changes, isEmpty);
+    }
+
+    testWidgets('its words were heard today', (tester) async {
+      await expectReason(tester, {
+        LearningSkillsEnum.reading,
+        LearningSkillsEnum.speaking,
+      }, pausedToday);
+    });
+
+    testWidgets('its words were heard and read today', (tester) async {
+      await expectReason(tester, {LearningSkillsEnum.speaking}, pausedToday);
+    });
+
+    testWidgets('the learner has used none of its words', (tester) async {
+      await expectReason(tester, {LearningSkillsEnum.reading}, meaningOnly);
+    });
+
+    testWidgets('it runs offline', (tester) async {
+      await expectReason(
+        tester,
+        {LearningSkillsEnum.reading},
+        offlineReason,
+        offline: true,
+      );
+    });
   });
 
   testWidgets('a dimmed type says why on a tap', (tester) async {
