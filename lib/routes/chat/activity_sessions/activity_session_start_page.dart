@@ -422,6 +422,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// seat, so the page can't offer one.
   bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
 
+  /// The preview hasn't said yet whether the session a ping, a push or a
+  /// link led to can still be joined, so the page can't offer a seat in it.
+  bool get awaitingLinkedSession =>
+      widget.roomId != null &&
+      activityRoom?.membership != Membership.join &&
+      !_sessionReadEnded;
+
   /// The session this learner is invited to has finished. Only the preview
   /// can say, because an invite's local state carries no roles. Finished is
   /// asked apart from full, since a finished session can still have a seat
@@ -444,11 +451,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   }
 
   /// Whether a ping, a push or a link led to a session this learner cannot
-  /// join: closed to new members, and they hold no invite to it.
+  /// join: closed to new members, and they hold no invite to it (the page's
+  /// read clears the mark for an invitee, [openToInvitees]).
   bool get linkedSessionClosed =>
-      sessionClosedToNewMembers &&
-      invitedRoom == null &&
-      activityRoom?.membership != Membership.join;
+      sessionClosedToNewMembers && activityRoom?.membership != Membership.join;
 
   Map<String, ActivityRoleModel> get assignedRoles {
     final roomId = widget.roomId;
@@ -643,10 +649,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       inScope: {...courseSessions.keys, ...results[1].keys},
       l1Code: l1Code,
     );
-    final summaries = ActivitySessionSummariesModel({
-      ...courseSessions,
-      ...results[1],
-    }, activityId: activityId);
+    final summaries = ActivitySessionSummariesModel(
+      client.openToInvitees({...courseSessions, ...results[1]}),
+      activityId: activityId,
+    );
     if (!_stillShows(activityId, roomId)) return summaries;
     setState(() {
       _roomSummariesModel = summaries;
@@ -1063,7 +1069,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     // empty or still-loading surface.
     final state = _sessionState;
     if (state == SessionState.selectRole &&
-        !awaitingInvitedSession &&
+        !awaitingLinkedSession &&
         _tutorials.isPending(TutorialEnum.activityRoles) &&
         _targetOnScreen(TutorialTargetIds.activityRolesList)) {
       _requestOrResume(TutorialSequences.activityRolesSequence);

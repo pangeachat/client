@@ -89,6 +89,27 @@ void main() {
     await leave(tester);
   });
 
+  testWidgets('Play with others stops with the error when a join fails for a '
+      'reason that is not about the session', (tester) async {
+    h.api.failedJoins.add(stuckRoom);
+    h.seedOpenSessions(twoSeatId, {
+      stuckRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
+      openRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
+    });
+    await h.openStartPage(tester, twoSeatId);
+
+    await playWithOthersAtEasy(tester);
+    await until(
+      tester,
+      () => find.text(h.l10n(tester).close).evaluate().isNotEmpty,
+    );
+
+    expect(find.text(h.l10n(tester).close), findsOneWidget);
+    expect(h.api.joinedRoomIds, [stuckRoom]);
+    expect(h.api.createRoomBody(), isNull);
+    await leave(tester);
+  });
+
   testWidgets('a session opened from a ping that is closed to new members '
       'says so and offers no role to take', (tester) async {
     h.seedOpenSessions(twoSeatId, {
@@ -121,11 +142,14 @@ void main() {
     final l10n = h.l10n(tester);
 
     await tapText(tester, 'Customer');
+    // Confirm is offered once the page has read the session.
+    await until(tester, () => find.text(l10n.confirm).evaluate().isNotEmpty);
     await tapText(tester, l10n.confirm);
     await until(tester, () => find.text(l10n.close).evaluate().isNotEmpty);
     expect(h.api.joinedRoomIds, [stuckRoom]);
 
     await tapText(tester, l10n.close);
+    await until(tester, () => find.text(l10n.confirm).evaluate().isNotEmpty);
     await tapText(tester, l10n.confirm);
     await until(tester, () => h.api.joinedRoomIds.length == 2);
 

@@ -244,7 +244,7 @@ class _SelectRoleSessionCTAButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // A seat may not be there, so the choice can't be offered yet.
-    if (controller.widget.controller.awaitingInvitedSession) {
+    if (controller.widget.controller.awaitingLinkedSession) {
       return const LinearProgressIndicator();
     }
 
@@ -286,12 +286,24 @@ class _FullSessionCTAButtons extends StatelessWidget {
       );
     }
 
-    return ActivitySessionCTAButton(
+    final returnButton = ActivitySessionCTAButton(
       controller.course != null
           ? L10n.of(context).returnToCourse
           : L10n.of(context).returnHome,
       controller.returnFromFullSession,
     );
+    // A ping or a push led here: the learner is told why there is nothing to
+    // join, and the phone sheet opens minimized.
+    if (compact && controller.widget.controller.linkedSessionClosed) {
+      return Column(
+        spacing: 16.0,
+        children: [
+          Text(controller.descriptionText, textAlign: TextAlign.center),
+          returnButton,
+        ],
+      );
+    }
+    return returnButton;
   }
 }
 

@@ -89,6 +89,9 @@ class RecordingMatrixApi extends http.BaseClient {
   /// in it may let a new member into.
   final Set<String> refusedJoins = {};
 
+  /// The rooms a join to fails for a reason that is not about the room.
+  final Set<String> failedJoins = {};
+
   /// The rooms a join request named, in order.
   List<String> get joinedRoomIds => [
     for (final request in requests)
@@ -144,18 +147,19 @@ class RecordingMatrixApi extends http.BaseClient {
     }
     if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
       final roomId = path.substring(_joinPrefix.length);
-      if (refusedJoins.contains(roomId)) {
+      if (refusedJoins.contains(roomId) || failedJoins.contains(roomId)) {
+        final refused = refusedJoins.contains(roomId);
         return Future.value(
           http.StreamedResponse(
             Stream.value(
               utf8.encode(
                 jsonEncode({
-                  'errcode': 'M_UNKNOWN',
-                  'error': 'No known servers',
+                  'errcode': refused ? 'M_UNKNOWN' : 'M_LIMIT_EXCEEDED',
+                  'error': refused ? 'No known servers' : 'Too many requests',
                 }),
               ),
             ),
-            404,
+            refused ? 404 : 429,
             headers: {'content-type': 'application/json'},
           ),
         );

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -223,7 +225,25 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         ),
       );
     } else if (widget.roomId != null) {
-      await showFutureLoadingDialog(context: context, future: _joinActivity);
+      final resp = await showFutureLoadingDialog(
+        context: context,
+        future: _joinActivity,
+      );
+      // The session may have closed since the page read it: the next look
+      // says so in place of another join that fails. Not awaited, so a slow
+      // read does not hold Confirm.
+      if (resp.isError && mounted) {
+        unawaited(
+          widget.controller.refreshSummaries().then<void>(
+            (_) {},
+            onError: (Object e, StackTrace s) => ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'roomId': widget.roomId},
+            ),
+          ),
+        );
+      }
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);

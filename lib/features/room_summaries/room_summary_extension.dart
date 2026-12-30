@@ -75,6 +75,23 @@ extension RoomSummaryRequest on Client {
   }
 }
 
+extension SessionInviteeExtension on Client {
+  /// [summaries] as this learner can act on them: a session closed to new
+  /// members is still theirs to join while they hold an invite to it. The
+  /// server's mark does not depend on who asks.
+  Map<String, RoomSummaryResponse> openToInvitees(
+    Map<String, RoomSummaryResponse> summaries,
+  ) {
+    for (final entry in summaries.entries) {
+      if (entry.value.closedToNewMembers &&
+          getRoomById(entry.key)?.membership == Membership.invite) {
+        entry.value.closedToNewMembers = false;
+      }
+    }
+    return summaries;
+  }
+}
+
 class RoomSummariesResponse {
   Map<String, RoomSummaryResponse> summaries;
 
@@ -143,8 +160,9 @@ class RoomSummaryResponse {
   /// No new member can join the room: nobody in it may let one in, so a join
   /// can only fail. The server's call (`closed_to_new_members`,
   /// synapse-pangea-chat room-preview.instructions.md): a preview names seat
-  /// holders only, so the app cannot tell. An invitee can still accept.
-  final bool closedToNewMembers;
+  /// holders only, so the app cannot tell. An invitee can still accept, so
+  /// [SessionInviteeExtension.openToInvitees] clears it for one.
+  bool closedToNewMembers;
 
   RoomSummaryResponse({
     required this.membershipSummary,
