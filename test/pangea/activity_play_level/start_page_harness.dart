@@ -11,7 +11,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Visibility;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
@@ -38,6 +38,20 @@ import '../activity_session_fixtures.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import 'ready_pangea_controller.dart';
+
+/// [text] where the learner can see it, not where only its space is held.
+Finder shownText(String text) => find.byElementPredicate((element) {
+  final widget = element.widget;
+  if (widget is! Text) return false;
+  if ((widget.data ?? widget.textSpan?.toPlainText()) != text) return false;
+  var shown = true;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    shown = widget is! Visibility || widget.visible;
+    return shown;
+  });
+  return shown;
+}, skipOffstage: false);
 
 const twoSeatId = 'two-seat-activity';
 const threeSeatId = 'three-seat-activity';

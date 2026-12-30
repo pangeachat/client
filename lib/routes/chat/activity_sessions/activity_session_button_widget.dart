@@ -113,16 +113,21 @@ class ActivitySessionButtons extends StatelessWidget {
                             ActivityMode.roleplay,
                       ),
                     if (description != null)
-                      Semantics(
-                        label: description,
-                        enabled: false,
-                        child: Text(
-                          description,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                      // Not said until a seat can be offered, but its line is
+                      // held so nothing moves when it is.
+                      _HeldSpace(
+                        visible: !controller.awaitingLinkedSession,
+                        child: Semantics(
+                          label: description,
+                          enabled: false,
+                          child: Text(
+                            description,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
                         ),
                       ),
                     _SessionCTAButtons(sessionController, compact: compact),
@@ -200,6 +205,48 @@ class ActivitySessionCTAButton extends StatelessWidget {
   }
 }
 
+/// [child], or while not [visible] only the space it takes: unseen, untappable
+/// and unread.
+class _HeldSpace extends StatelessWidget {
+  final bool visible;
+  final Widget child;
+
+  const _HeldSpace({required this.visible, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Visibility(
+    visible: visible,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: child,
+  );
+}
+
+/// The loading bar shown until buttons can be offered. It takes the space of
+/// [buttons], the ones expected, so what is above them doesn't move when they
+/// arrive, and a tap meant for it can't land on one.
+class _LoadingButtons extends StatelessWidget {
+  final Widget? buttons;
+  const _LoadingButtons({this.buttons});
+
+  @override
+  Widget build(BuildContext context) {
+    final bar = LinearProgressIndicator(
+      semanticsLabel: L10n.of(context).loadingPleaseWait,
+    );
+    final buttons = this.buttons;
+    if (buttons == null) return bar;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        _HeldSpace(visible: false, child: buttons),
+        Positioned(left: 0, right: 0, child: bar),
+      ],
+    );
+  }
+}
+
 class _SessionCTAButtons extends StatelessWidget {
   final ActivitySessionStateController controller;
 
@@ -246,14 +293,14 @@ class _SelectRoleSessionCTAButtons extends StatelessWidget {
     // A seat may not be there, or a new session not be ready to make, so the
     // choice can't be offered yet.
     final page = controller.widget.controller;
-    if (page.awaitingLinkedSession || page.awaitingLaunch) {
-      return const LinearProgressIndicator();
-    }
-
-    return ActivitySessionCTAButton(
+    final waiting = page.awaitingLinkedSession || page.awaitingLaunch;
+    final confirm = ActivitySessionCTAButton(
       L10n.of(context).confirm,
-      controller.canConfirmRole ? controller.confirmRoleSelection : null,
+      !waiting && controller.canConfirmRole
+          ? controller.confirmRoleSelection
+          : null,
     );
+    return waiting ? _LoadingButtons(buttons: confirm) : confirm;
   }
 }
 
@@ -269,7 +316,12 @@ class _FullSessionCTAButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     // Where these buttons lead depends on the course.
     if (controller.widget.controller.widget.parentPending) {
-      return const LinearProgressIndicator();
+      return _LoadingButtons(
+        buttons: ActivitySessionCTAButton(
+          L10n.of(context).returnToCourse,
+          null,
+        ),
+      );
     }
 
     if (controller.isInvited) {
@@ -321,7 +373,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (controller.awaitingCourse) return const LinearProgressIndicator();
+    if (controller.awaitingCourse) return _loadingChoices();
 
     final activity = controller.widget.activity;
     if (activity?.activityMode.opensSharedRoom ?? false) {
@@ -342,6 +394,20 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
     return _browseChoices(context);
   }
 
+  /// The minimized phone sheet sizes itself to its buttons
+  /// ([_ReportsCtaHeight]), so there the bar holds no space.
+  Widget _loadingChoices() => _LoadingButtons(
+    buttons: compact
+        ? null
+        : controller.offersBot
+        ? _PlayChoiceTiles(
+            playWithBot: () {},
+            playWithOthers: () {},
+            coursemates: const [],
+          )
+        : const ActivitySessionCTAButton('', null),
+  );
+
   Widget _browseChoices(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([
@@ -354,7 +420,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
         // join/start choice never flashes "Start" before the sessions land.
         if (availableParticipants is AsyncLoading<int> ||
             controller.summariesLoading) {
-          return const LinearProgressIndicator();
+          return _loadingChoices();
         }
 
         final int neededParticipants = controller.neededCourseParticipants;
@@ -568,13 +634,7 @@ class _PlayChoice extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Visibility(
-                visible: false,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: child,
-              ),
+              _HeldSpace(visible: false, child: child),
               PlayLevelChoices(
                 levels: levels,
                 picked: picked,

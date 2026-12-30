@@ -111,7 +111,6 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
   @override
   String? get descriptionText {
-    if (widget.controller.awaitingLinkedSession) return null;
     if (_selectedRoleId == null) {
       return activityRoom?.isRoomAdmin ?? false
           ? L10n.of(context).chooseRole

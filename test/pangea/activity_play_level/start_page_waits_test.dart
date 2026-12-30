@@ -193,7 +193,7 @@ void main() {
     matching: find.byType(LinearProgressIndicator),
   );
 
-  Finder label(String text) => find.text(text, skipOffstage: false);
+  Finder label(String text) => shownText(text);
 
   Future<void> leave(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
@@ -238,6 +238,8 @@ void main() {
           )
           .onPressed;
       expect(startOwn(), isNull);
+      await h.settle(tester);
+      final buttons = tester.getRect(find.byType(ActivitySessionButtons));
       // One control to leave by, as on the loaded page (#7115).
       expect(
         find.byIcon(Icons.close).evaluate().length +
@@ -254,6 +256,8 @@ void main() {
       expect(startOwn(), isNotNull);
       expect(opened.widget.parentId, courseId);
       expect(ctaLoading(), findsNothing);
+      await h.settle(tester);
+      expect(tester.getRect(find.byType(ActivitySessionButtons)), buttons);
 
       await tester.tap(find.text(l10n.playWithOthers));
       await h.settle(tester);
@@ -283,10 +287,22 @@ void main() {
       await tester.tap(find.text('Waiter').first);
       await tester.pump();
       expect(page(tester).pickedRoleNotifier.value, 'Waiter');
+      await h.settle(tester);
+      final buttons = tester.getRect(find.byType(ActivitySessionButtons));
+      final bar = tester.getCenter(ctaLoading());
+      // Where Confirm will be starts nothing yet, and the wait has a name.
+      await tester.tapAt(bar);
+      await tester.pump();
+      expect(find.bySemanticsLabel(l10n.loadingPleaseWait), findsOneWidget);
+      expect(find.bySemanticsLabel(l10n.confirm), findsNothing);
 
       courseLookup.complete();
       await until(tester, () => label(l10n.confirm).evaluate().isNotEmpty);
+      await h.settle(tester);
+      expect(tester.getRect(find.byType(ActivitySessionButtons)), buttons);
+      expect(tester.getCenter(label(l10n.confirm)).dy, bar.dy);
       expect(page(tester).pickedRoleNotifier.value, 'Waiter');
+      expect(find.byType(SelectRoleSession), findsOneWidget);
       final sent = await confirmRole(tester);
       expect(sent[ActivitySessionConstants.sourceCourseId], courseId);
       await leave(tester);
@@ -772,6 +788,8 @@ void main() {
     expect(label(l10n.chooseRoleToParticipate), findsNothing);
     expect(label(l10n.confirm), findsNothing);
     expect(ctaLoading(), findsOneWidget);
+    await h.settle(tester);
+    final buttons = tester.getRect(find.byType(ActivitySessionButtons));
 
     seatsArrive.complete();
     await until(tester, () => label(l10n.confirm).evaluate().isNotEmpty);
@@ -779,6 +797,8 @@ void main() {
     expect(roles.canSelectRole('Customer'), isTrue);
     expect(roles.roleCardOpacity, 1);
     expect(label(l10n.chooseRoleToParticipate), findsOneWidget);
+    await h.settle(tester);
+    expect(tester.getRect(find.byType(ActivitySessionButtons)), buttons);
     await leave(tester);
   });
 }

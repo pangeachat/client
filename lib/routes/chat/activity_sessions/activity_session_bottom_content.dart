@@ -203,9 +203,14 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
                 _sessionXpOf(client, saved[roomId], credited),
           ),
         if (controller.otherCompletedLoading)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-            child: LinearProgressIndicator(),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 16.0,
+            ),
+            child: LinearProgressIndicator(
+              semanticsLabel: l10n.loadingPleaseWait,
+            ),
           ),
       ],
     );
