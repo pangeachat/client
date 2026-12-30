@@ -10,6 +10,7 @@ import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/support/open_support_chat.dart';
 import 'package:fluffychat/features/support/support_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
@@ -118,21 +119,7 @@ class DMListTileState extends State<DMListTile> {
                         : () async {
                             setState(() => _loading = true);
                             try {
-                              final resp =
-                                  await showFutureLoadingDialog<String>(
-                                    context: context,
-                                    future: Matrix.of(
-                                      context,
-                                    ).client.startChatWithSupport,
-                                  );
-                              if (!mounted) return;
-                              if (resp.isError) return;
-                              context.go(
-                                WorkspaceNav.openRoomById(
-                                  GoRouterState.of(context).uri,
-                                  resp.result!,
-                                ),
-                              );
+                              await openSupportChat(context);
                             } finally {
                               if (mounted) setState(() => _loading = false);
                             }

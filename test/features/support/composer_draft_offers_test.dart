@@ -38,6 +38,13 @@ void main() {
       expect(ComposerDraftOffers.merge(typed, request), typed);
     });
 
+    test('a request for a course whose name only starts the same is added', () {
+      // No closing punctuation, as in Thai: "Spanish 1" is inside "Spanish 10".
+      const ten = 'I would like to graduate from Spanish 10';
+      const one = 'I would like to graduate from Spanish 1';
+      expect(ComposerDraftOffers.merge(ten, one), '$ten\n$one');
+    });
+
     test('a request for a second course is added', () {
       const second = 'I would like to graduate from French 1.';
       expect(ComposerDraftOffers.merge(request, second), '$request\n$second');

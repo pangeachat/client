@@ -20,10 +20,10 @@ class ComposerDraftOffers extends ChangeNotifier {
   String? take(String roomId) => _offers.remove(roomId);
 
   /// [current] with [offered] added on its own line, so nothing the learner
-  /// already typed is lost. Unchanged when it already holds [offered]: asking
-  /// twice writes the request once.
+  /// already typed is lost. Unchanged when [offered] is already one of its
+  /// lines: asking twice writes the request once.
   static String merge(String current, String offered) {
-    if (current.contains(offered)) return current;
+    if (current.split('\n').contains(offered)) return current;
     if (current.trim().isEmpty) return offered;
     return '$current\n$offered';
   }

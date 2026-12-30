@@ -46,7 +46,7 @@ class _ManagedByPageState extends State<ManagedByPage> {
   /// Fresh controls, and the name when the account no longer has the room.
   Future<void> _load() async {
     if (!mounted) return;
-    final names = protectedCourseNames(context, [widget.roomId]);
+    final names = protectedCourseKnownNames(context, [widget.roomId]);
     setState(() {
       _names = names;
     });
@@ -108,10 +108,12 @@ class _ManagedByPageState extends State<ManagedByPage> {
         return FutureBuilder<Map<String, String>>(
           future: _names,
           builder: (context, snapshot) {
-            final name =
+            // Unknown while the preview of a course the student has left is
+            // out, and when it fails.
+            final knownName =
                 snapshot.data?[widget.roomId] ??
-                course?.getLocalizedDisplayname() ??
-                l10n.course;
+                course?.getLocalizedDisplayname();
+            final name = knownName ?? l10n.course;
             return Scaffold(
               appBar: AppBar(
                 leading: Center(child: widget.closeButton),
@@ -134,7 +136,10 @@ class _ManagedByPageState extends State<ManagedByPage> {
                     ProtectedControls.outside,
                     l10n.protectedOtherCoursesControl,
                   ),
-                  if (managed) AskToGraduateButton(courseName: name),
+                  // The request has to say which course, so it waits for
+                  // the name.
+                  if (managed && knownName != null)
+                    AskToGraduateButton(courseName: knownName),
                 ],
               ),
             );

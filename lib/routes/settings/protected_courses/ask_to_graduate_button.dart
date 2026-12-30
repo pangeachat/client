@@ -23,6 +23,8 @@ class _AskToGraduateButtonState extends State<AskToGraduateButton> {
   bool _opening = false;
 
   Future<void> _ask() async {
+    // A second tap in the same frame arrives before the button is disabled.
+    if (_opening) return;
     setState(() => _opening = true);
     try {
       await openSupportChat(

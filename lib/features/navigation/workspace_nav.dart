@@ -957,6 +957,15 @@ abstract class WorkspaceNav {
     (tokens) => _remove(tokens, const SettingsPanelToken()),
   );
 
+  /// Close the settings menu and any settings page open with it.
+  static String closeSettingsPanels(Uri current) => _mutate(
+    current,
+    'right',
+    (tokens) => tokens
+        .where((t) => t is! SettingsPanelToken && t is! SettingsPagePanelToken)
+        .toList(),
+  );
+
   /// The settings panel's back: a leaf (`a/b`) pops to its parent page; a
   /// top-level page returns to the menu (drops the page detail, menu remains).
   static String settingsBack(Uri current, String page) {

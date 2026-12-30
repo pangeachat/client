@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/support/composer_draft_offers.dart';
 import 'package:fluffychat/features/support/support_client_extension.dart';
@@ -19,5 +20,14 @@ Future<void> openSupportChat(BuildContext context, {String? draft}) async {
   if (!context.mounted || resp.isError) return;
   final roomId = resp.result!;
   if (draft != null) ComposerDraftOffers.instance.offer(roomId, draft);
-  context.go(WorkspaceNav.openRoomById(GoRouterState.of(context).uri, roomId));
+  final uri = GoRouterState.of(context).uri;
+  final opened = WorkspaceNav.openRoomById(uri, roomId);
+  // One column shows the panel opened last, and a chat that is already open
+  // is not opened again: there, the settings it was opened from close, so
+  // the chat is what shows.
+  context.go(
+    FluffyThemes.isColumnMode(context)
+        ? opened
+        : WorkspaceNav.closeSettingsPanels(Uri.parse(opened)),
+  );
 }

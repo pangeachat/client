@@ -22,6 +22,7 @@ import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
@@ -1038,13 +1039,10 @@ void main() {
     };
     const ask = 'Ask to graduate';
 
-    testWidgets('opens the support chat with a request naming the course', (
-      tester,
-    ) async {
-      server.mine = managedByCourse;
-      // The chat with support exists already: starting one waits on a sync
-      // the fake homeserver never sends.
-      const supportChat = '!support:fakeServer.notExisting';
+    /// The support chat, already there: starting one waits on a sync the
+    /// fake homeserver never sends.
+    const supportChat = '!support:fakeServer.notExisting';
+    void haveSupportChat() {
       client.rooms.add(
         Room(id: supportChat, client: client, membership: Membership.join),
       );
@@ -1054,6 +1052,39 @@ void main() {
           Environment.supportUserId: [supportChat],
         },
       );
+    }
+
+    /// Settings open over the support chat, as after opening settings from
+    /// the chat's header: what [openRouted] leaves in the address after a tap.
+    Future<Uri> askOverOpenChat(WidgetTester tester, Size screen) async {
+      tester.view.physicalSize = screen;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      server.mine = managedByCourse;
+      haveSupportChat();
+      final router = await openRouted(
+        tester,
+        ManagedByPage(roomId: course, closeButton: const CloseButton()),
+      );
+      final chatOpen = WorkspaceNav.openRoomById(Uri.parse('/'), supportChat);
+      router.go(
+        WorkspaceNav.openSettings(
+          Uri.parse(chatOpen),
+          page: SettingsTokenParam.managedPage,
+          roomId: course,
+        ),
+      );
+      await settle(tester);
+      await tap(tester, ask);
+      ComposerDraftOffers.instance.take(supportChat);
+      return router.routeInformationProvider.value.uri;
+    }
+
+    testWidgets('opens the support chat with a request naming the course', (
+      tester,
+    ) async {
+      server.mine = managedByCourse;
+      haveSupportChat();
       final router = await openRouted(
         tester,
         ManagedByPage(roomId: course, closeButton: const CloseButton()),
@@ -1071,6 +1102,45 @@ void main() {
         ComposerDraftOffers.instance.take(supportChat),
         'I would like to graduate from Spanish 2.',
       );
+    });
+
+    testWidgets('on a phone, settings close so the open chat shows', (
+      tester,
+    ) async {
+      final panels = parseOpenPanels(
+        await askOverOpenChat(tester, const Size(390, 844)),
+      );
+      expect(panels.left.whereType<RoomPanelToken>(), hasLength(1));
+      expect(panels.right, isEmpty);
+    });
+
+    testWidgets('on a wide screen, settings stay beside the chat', (
+      tester,
+    ) async {
+      final panels = parseOpenPanels(
+        await askOverOpenChat(tester, const Size(1400, 900)),
+      );
+      expect(panels.left.whereType<RoomPanelToken>(), hasLength(1));
+      expect(panels.right.whereType<SettingsPagePanelToken>(), hasLength(1));
+    });
+
+    testWidgets('waits for a name: the request has to say which course', (
+      tester,
+    ) async {
+      // A course the student was removed from still manages them, and its
+      // preview fails here.
+      const left = '!left:fakeServer.notExisting';
+      server.mine = {
+        'courses': [
+          {'room_id': left, 'admin': false},
+        ],
+      };
+      await openRouted(
+        tester,
+        ManagedByPage(roomId: left, closeButton: const CloseButton()),
+      );
+      expect(find.text('Managed by Course'), findsOneWidget);
+      expect(find.text(ask), findsNothing);
     });
 
     testWidgets('is not offered by a course that does not manage the account', (
