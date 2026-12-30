@@ -1146,6 +1146,15 @@ class AnalyticsDataService {
         );
   }
 
+  /// Records, or with null clears, the time a failed read of newer events
+  /// asked from ([AnalyticsHistoryLoad.newerOwedSince]).
+  Future<void> setNewerEventsOwed(String language, DateTime? since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince == since) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
   /// Whether the store holds the language's whole history. Until it does, a
   /// word's early uses may be missing and its XP limit counts from too late,
   /// so a figure that is kept for good must not be taken from it (#10367).
