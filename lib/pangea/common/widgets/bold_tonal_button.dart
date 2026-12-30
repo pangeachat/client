@@ -4,7 +4,7 @@ import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 
 /// The course page's secondary action (#9420): a light-purple
 /// (secondary container) pill on a pressable lip with a bold label, so it
-/// reads as a button beside the Mission card's solid Play rather than as a
+/// reads as a button beside the Mission card's solid Conversation rather than as a
 /// flat tonal chip. With no [label] it draws a circle around [icon] alone.
 class BoldTonalButton extends StatelessWidget {
   final IconData? icon;

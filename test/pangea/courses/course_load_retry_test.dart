@@ -21,6 +21,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -190,7 +191,9 @@ void main() {
       };
       await tester.tap(find.text('Try again'));
       await tester.pump();
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      // Loading shows the peek's own pieces, empty, not a spinner.
+      expect(find.byType(MissionCardSkeleton), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
       answer.complete();
       await tester.idle();
@@ -202,10 +205,11 @@ void main() {
   const upright = Size(390, 664);
   const sideways = Size(667, 320);
   for (final (size, textScale, bodyHeight) in [
-    (upright, 1.0, 92.0),
-    (const Size(320, 568), 2.0, 92.0),
-    // The title grows with the text, which leaves the body less.
-    (upright, 3.0, 68.0),
+    (upright, 1.0, 124.0),
+    // The panel grows with the Can-Do's name at large text sizes.
+    (const Size(320, 568), 2.0, 138.0),
+    // The title grows with the text too, which leaves the body less.
+    (upright, 3.0, 134.0),
     (sideways, 1.0, 37.0),
   ]) {
     testWidgets('a longer message and its button both show at $size with '
@@ -253,6 +257,34 @@ void main() {
       await tester.tap(find.text('Use this course plan').hitTestable());
       expect(confirmed, 1);
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final textScale in [1.0, 2.0, 3.0]) {
+    testWidgets('a short phone shows the stars alone in the low panel and the '
+        'whole page once open, at ${textScale}x text', (tester) async {
+      const body = Key('body');
+      await pumpLowPanel(
+        tester,
+        const SizedBox.expand(key: body),
+        const Size(360, 470),
+        textScale: textScale,
+      );
+      await tester.pumpAndSettle();
+      double bodyHeight() => tester.getSize(find.byKey(body)).height;
+      expect(
+        bodyHeight(),
+        lessThan(SpaceDetailsContent.compactCardMaxHeight),
+        reason: 'collapsed',
+      );
+
+      await tester.tap(find.byKey(body));
+      await tester.pumpAndSettle();
+      expect(
+        bodyHeight(),
+        greaterThanOrEqualTo(SpaceDetailsContent.compactCardMaxHeight),
+        reason: 'fully open',
+      );
     });
   }
 

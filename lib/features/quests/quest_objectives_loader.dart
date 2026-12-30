@@ -6,10 +6,13 @@ import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
+import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/course_progress_event.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -27,7 +30,14 @@ import 'package:fluffychat/utils/stream_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-typedef QuestLoader = ValueNotifier<AsyncState<QuestOutline>>;
+class QuestLoader extends ValueNotifier<AsyncState<QuestOutline>> {
+  QuestLoader(super.value);
+
+  /// Rebuilds the outline's listeners for progress they read beside it and
+  /// that no notifier of its own carries: the progress saved for a course in
+  /// another language.
+  void notifySavedProgress() => notifyListeners();
+}
 
 /// The objective groups that should render: those with at least one activity.
 /// An activity-less objective would otherwise show a header over a fixed-height
@@ -99,6 +109,18 @@ class QuestObjectivesLoader {
         .where((u) => u.state.type == PangeaEventTypes.coursePlan)
         .listen((u) => _reloadOnCoursePlanChange(u.roomId));
 
+    // The progress saved for a course in another language moves when another
+    // device plays it, or when its analytics room arrives after this loaded.
+    // The map reads the record as the client holds it, so the page re-reads
+    // it on the same event and the two keep opening on the same Can-Do.
+    _savedProgressSub = client.onRoomState.stream
+        .where(
+          (u) =>
+              u.state.type == PangeaEventTypes.courseProgress &&
+              u.state.stateKey == _courseId,
+        )
+        .listen((_) => unawaited(_loadStoredRecord(_loadGeneration)));
+
     if (MatrixState.isPangeaControllerInitialized) {
       final user = MatrixState.pangeaController.userController;
       _displayLanguageSub =
@@ -108,7 +130,11 @@ class QuestObjectivesLoader {
           ]).listen((_) {
             _refetchOnDisplayLanguageChange();
             // Which courses' progress counts follows the target language
-            // (#9559), so a switch re-scopes even when no XP moved.
+            // (#9559), so a switch re-scopes even when no XP moved. A course
+            // the switch leaves in another language shows its saved progress
+            // from then on, and one it brings into the learner's language
+            // stops showing it.
+            unawaited(_loadStoredRecord(_loadGeneration));
             _resolveProgression(_loadGeneration);
           });
     }
@@ -146,6 +172,7 @@ class QuestObjectivesLoader {
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
   StreamSubscription? _coursePlanSub;
+  StreamSubscription? _savedProgressSub;
 
   /// Ends the wait for a joined course's plan state, or for its own Can-Do
   /// list ([planArrivalWait]).
@@ -203,6 +230,7 @@ class QuestObjectivesLoader {
     _progression.removeListener(_restoreOwnCourse);
     _courseMissionsSub?.cancel();
     _coursePlanSub?.cancel();
+    _savedProgressSub?.cancel();
     _planArrivalTimer?.cancel();
     _planRecheck?.cancel();
     _translationReread?.cancel();
@@ -276,6 +304,11 @@ class QuestObjectivesLoader {
   /// the star display at all.
   bool get hasResolvedProgress => _scopedQuest != null;
 
+  /// Whether [missionProgress] has anything to answer from: this course's
+  /// resolved progress, or for a course in another language the progress
+  /// last saved for it.
+  bool get hasProgressToShow => hasResolvedProgress || _storedRecord != null;
+
   /// This course's progress is on its way (#9559): a joined course in the
   /// learner's language whose resolution hasn't landed, whose language's XP
   /// is still being read (start-up, a language switch), or whose resolution
@@ -348,9 +381,14 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      return groups[CourseLoOutline.openingIndexWithoutProgress([
-        for (final group in groups) group.pacing?.dueAt,
-      ], DateTime.now())];
+      // The map reads the same rule from the same saved record
+      // ([CourseMapContext.selectedMissionIn]), so the two agree.
+      final opening = CourseLoOutline.openingIndexWithoutProgress(
+        [for (final group in groups) group.pacing?.dueAt],
+        DateTime.now(),
+        completed: _savedCompletion(groups),
+      );
+      return opening == null ? null : groups[opening];
     }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;
@@ -360,10 +398,24 @@ class QuestObjectivesLoader {
 
   /// Every Mission with an activity is complete — the course page shows its
   /// finished state instead of a current Mission (#9437).
-  bool get isCourseComplete =>
-      hasResolvedProgress &&
-      anchorMissionId == null &&
-      filteredObjectiveGroups.isNotEmpty;
+  bool get isCourseComplete {
+    final groups = filteredObjectiveGroups;
+    if (groups.isEmpty) return false;
+    if (hasResolvedProgress) return anchorMissionId == null;
+    // A course in another language: finished when its saved progress leaves
+    // every Mission complete.
+    return _savedCompletion(groups)?.every((done) => done) ?? false;
+  }
+
+  /// Whether the saved progress leaves each of [groups] complete, in order.
+  /// Null without a saved record.
+  List<bool>? _savedCompletion(List<QuestObjectiveGroup> groups) =>
+      _storedRecord == null
+      ? null
+      : [
+          for (final group in groups)
+            _storedProgress(group.objective.id)?.satisfied ?? false,
+        ];
 
   /// The current Mission's XP meter, or null before it resolves.
   MissionProgress? get currentObjectiveProgress => _scopedQuest?.anchorProgress;
@@ -395,7 +447,61 @@ class QuestObjectivesLoader {
   /// This course's rollup for [missionId]. Null means "not resolved", never
   /// "zero" — the caller renders no star display rather than a false 0.
   MissionProgress? missionProgress(String missionId) =>
-      _scopedQuest?.rollup[missionId];
+      _scopedQuest?.rollup[missionId] ?? _storedProgress(missionId);
+
+  /// A course in another language than the learner's current one shows the
+  /// progress last saved for it, read from that language's analytics room, so
+  /// its page needs no language switch to show progress. Null in the
+  /// learner's language, and until the record is read.
+  CourseProgressEvent? _storedRecord;
+
+  MissionProgress? _storedProgress(String missionId) {
+    final record = _storedRecord;
+    final entry = record?.canDos[missionId];
+    if (record == null || entry == null) return null;
+    final courseId = _courseId;
+    final course = courseId == null ? null : client.getRoomById(courseId);
+    return MissionProgress(
+      breakdown: entry.breakdown,
+      recordedBest: entry.bestXpIn(record.xpToComplete),
+      // What the course asks for now, not what it asked when the record was
+      // saved: a teacher's new number decides completion again.
+      threshold: course?.xpToCompleteMission ?? record.xpToComplete,
+      saved: true,
+    );
+  }
+
+  Future<void> _loadStoredRecord(int loadGen) async {
+    _storedRecord = null;
+    final courseId = _courseId;
+    final course = courseId == null ? null : client.getRoomById(courseId);
+    if (courseId == null ||
+        course == null ||
+        course.membership != Membership.join ||
+        CourseLanguageScope.courseInTargetLanguage(course)) {
+      return;
+    }
+    final language = CourseLanguageScope.courseLanguage(course);
+    if (language == null) return;
+    final analyticsRoom = client.ownAnalyticsRoomLocal(lang: language);
+    if (analyticsRoom == null) return;
+    if (analyticsRoom.partial) {
+      try {
+        await analyticsRoom.postLoad();
+      } catch (e, s) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'analyticsRoomId': analyticsRoom.id},
+          level: SentryLevel.warning,
+        );
+        return;
+      }
+    }
+    if (_disposed || loadGen != _loadGeneration) return;
+    _storedRecord = analyticsRoom.courseProgress(courseId);
+    _questLoader.notifySavedProgress();
+  }
 
   List<QuestObjectiveGroup> get filteredObjectiveGroups =>
       switch (_questLoader.value) {
@@ -728,6 +834,7 @@ class QuestObjectivesLoader {
     _courseId = courseRoomId ?? questId;
     _rebuildSettled = false;
     _plansAwaited = null;
+    unawaited(_loadStoredRecord(loadGen));
     final rules = courseRoomId == null
         ? previewRules ?? CourseListRules.none
         : client.getRoomById(courseRoomId)?.courseListRules ??

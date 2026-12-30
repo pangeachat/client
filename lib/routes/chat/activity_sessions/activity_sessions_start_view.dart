@@ -58,7 +58,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// clears it.
 ///
 /// Dropping the content, as the course card's compact peek does
-/// (`_kCompactCardMaxHeight`), is what spares the sheet any scroll-versus-grow
+/// (`compactCardMaxHeight`), is what spares the sheet any scroll-versus-grow
 /// coordination: with nothing to scroll at the minimized rest, an upward drag
 /// can only grow the sheet, and the content mounts and scrolls once it is
 /// full. See activity-start-page.instructions.md, "The sheet and its

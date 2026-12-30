@@ -643,10 +643,10 @@ class WorldMapController extends State<WorldMap>
     final mission = selectedMissionId;
     if (mission == null) return filtered;
     // The Mission scope: a joined course's map shows only the Mission on
-    // show — the one picked in the circles, else the current
+    // show — the one picked in the stars, else the current
     // one. Nothing from another Mission, live sessions and the learner's own
     // included; a coursemate's ping elsewhere shows as a bell on that
-    // Mission's circle instead.
+    // Mission's star instead.
     return [
       for (final c in filtered)
         if (c.learningObjectiveRefs.contains(mission)) c,

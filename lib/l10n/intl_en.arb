@@ -4196,10 +4196,6 @@
         }
     },
     "coursePlan": "Course Plan",
-    "upNext": "Up next",
-    "@upNext": {
-        "description": "Label on the course plan's next Can-Do header — the one the learner should work on next — and above the activity the Can-Do card's main button opens."
-    },
     "missionDueDate": "Due {date}, {time}",
     "@missionDueDate": {
         "description": "Soft due date a teacher set on a Can-Do, shown under its title on the course page, e.g. 'Due Oct 20, 5:00 PM'. Nothing is blocked after it.",
@@ -6140,26 +6136,16 @@
     "@newCourseChat": {
         "description": "Label of the button in the course page's Chats section header that creates a new group chat in the course. Shown to course admins."
     },
-    "canDoNumber": "{canDo} {index}",
-    "@canDoNumber": {
-        "description": "Pill at the top of the course page's Can-Do card naming which Can-Do it shows. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            },
-            "index": {}
-        }
-    },
     "xpToYourStar": "{xp} XP to your star",
     "@xpToYourStar": {
-        "description": "Beside the Can-Do card's ring: how much more XP completes the Can-Do and earns its star.",
+        "description": "Beside the ring on the Can-Do's detail page: how much more XP completes the Can-Do and earns its star.",
         "placeholders": {
             "xp": {}
         }
     },
     "missionStarEarned": "Star earned!",
     "@missionStarEarned": {
-        "description": "Beside the Can-Do card's ring once the Can-Do is complete."
+        "description": "Beside the ring on the Can-Do's detail page once the Can-Do is complete."
     },
     "xpFromConversation": "Conversation {xp}",
     "@xpFromConversation": {
@@ -6320,7 +6306,7 @@
     },
     "classLocation": "Class location",
     "@classLocation": {
-        "description": "Above the Can-Do circle the teacher's due dates say the class is on now."
+        "description": "Label after the statement of the Can-Do the class is on by the teacher's due dates, in the full course plan; also said in its star's accessible name on the course page."
     },
     "xpThresholdSuffix": "/ {threshold} XP",
     "@xpThresholdSuffix": {
@@ -7533,6 +7519,98 @@
         "description": "Screen reader label for the numbered badge on a course's picture. count is how many things in that course wait for the learner's answer: pings to join a session, an invitation, and requests.",
         "placeholders": {
             "count": {
+                "type": "String"
+            }
+        }
+    },
+    "xpToNextStar": "{xp} / {threshold} XP to next star",
+    "@xpToNextStar": {
+        "description": "Under a Can-Do in the Can-Dos list: the XP earned toward its next star, out of the XP a star takes.",
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            },
+            "threshold": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "canDoCompletedActivities": "Completed activities ({num})",
+    "@canDoCompletedActivities": {
+        "description": "Section title on a Can-Do's page, above the activities for this Can-Do that the learner has completed. num is how many.",
+        "type": "String",
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "canDoIncludedIn": "Included in",
+    "@canDoIncludedIn": {
+        "description": "Section title on a Can-Do's page, above the learner's courses that include this Can-Do."
+    },
+    "missionConversation": "Conversation",
+    "@missionConversation": {
+        "type": "String",
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned in conversation activities, as opposed to practice. A noun."
+    },
+    "courseItinerary": "Itinerary",
+    "@courseItinerary": {
+        "description": "Heading of the course page's section that shows the course's Can-Dos in order with the dates the class is on each."
+    },
+    "changeCoursePlan": "Change course plan",
+    "@changeCoursePlan": {
+        "description": "Page title and button for a course admin picking a different plan for a course that already has one. Also the confirm button of the dialog that asks before changing."
+    },
+    "changeCoursePlanConfirmTitle": "Change course plan?",
+    "@changeCoursePlanConfirmTitle": {
+        "description": "Title of the dialog that asks a course admin to confirm changing the plan of a course students have joined."
+    },
+    "changeCoursePlanConfirmMessage": "Students have joined this course and may already have progress in it. Changing the plan replaces the {canDos} they are working through.",
+    "@changeCoursePlanConfirmMessage": {
+        "description": "Body of the dialog that asks a course admin to confirm changing the plan of a course students have joined. canDos is the product term Can-Dos, inserted in English in every language; keep it as one plural noun in the sentence.",
+        "placeholders": {
+            "canDos": {
+                "type": "String"
+            }
+        }
+    },
+    "editCurriculumInDashboard": "Are you an educator? You can edit your course curriculum in {dashboard}.",
+    "@editCurriculumInDashboard": {
+        "description": "Line on the edit-course page pointing a teacher to the educator dashboard. dashboard is the dashboard's product name, shown as a link; keep the placeholder as is.",
+        "placeholders": {
+            "dashboard": {
+                "type": "String"
+            }
+        }
+    },
+    "xpKindGoals": "Communicative goals",
+    "@xpKindGoals": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by meeting an activity's goals in conversation."
+    },
+    "xpKindTextMessaging": "Text messaging",
+    "@xpKindTextMessaging": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from typed messages."
+    },
+    "xpKindVoiceMessages": "Voice messages",
+    "@xpKindVoiceMessages": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from recorded voice messages."
+    },
+    "xpKindCalls": "Voice/video calls",
+    "@xpKindCalls": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by speaking in voice or video calls."
+    },
+    "xpKindPracticeExercises": "Practice exercises",
+    "@xpKindPracticeExercises": {
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned from practice exercises, as opposed to conversation."
+    },
+    "openCanDoPage": "Open {canDo} page",
+    "@openCanDoPage": {
+        "description": "Button in a Can-Do's XP breakdown dialog that opens that Can-Do's own page. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun.",
+        "placeholders": {
+            "canDo": {
                 "type": "String"
             }
         }

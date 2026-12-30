@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
@@ -468,12 +469,13 @@ void main() {
 
       final maxHeightPx = 800.0 * 0.75;
       final height = cavityHeightOf(tester);
-      // The designed 172px peek — the compact course header (title + the
-      // labelled Mission circles, #9420), sections below the fold (#7597): above 0 (rail-only) and clearly
+      // The designed 204px peek — the compact course header (title, the
+      // Can-Do stars, the Can-Do on show and its bar), sections below the
+      // fold (#7597): above 0 (rail-only) and clearly
       // short of half. Before the rest state was derived per-build, a cold
       // mount resolved against a zero max height and rendered the 0.2 fallback
       // (120px) instead.
-      expect(height, closeTo(172.0, 1.0));
+      expect(height, closeTo(204.0, 1.0));
       expect(height, lessThan(maxHeightPx * 0.5));
     });
 
@@ -783,6 +785,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(cavityHeightOf(tester), closeTo(maxHeightPx * 0.5, 1.0));
     });
+
+    // Half of the first sheet is under the 204px small course. The second is
+    // shorter than the small course, which stops at nine tenths of it.
+    for (final (fraction, full) in [(0.4, 320.0), (0.25, 200.0)]) {
+      testWidgets('in a ${full}px sheet the course handle toggles full and the '
+          'small course, which still opens', (tester) async {
+        Future<void> tapHandle() async {
+          // The small course's body opens it too; the handle comes first.
+          await tester.tap(handleFinder().first);
+          await tester.pumpAndSettle();
+        }
+
+        await pumpNav(
+          tester,
+          activeSection: AppSection.courses,
+          cavityChild: const Text('Course card'),
+          cavityKey: 'course-a',
+          cavityDefaultsToPeek: true,
+          maxHeightFraction: fraction,
+        );
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(min(204.0, full * 0.9), 1.0));
+
+        // It is the small course, not a half one: a tap on its body opens it.
+        await tester.tap(find.text('Course card'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+      });
+    }
 
     testWidgets('drag up grows the cavity, drag down shrinks it', (
       tester,
@@ -1394,7 +1427,7 @@ void main() {
       await pumpExpandedCourse(tester, 'course-a');
 
       await pumpCourse(tester, 'course-b');
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
       expect(chevronIsExpanded(tester), isFalse);
     });
 
@@ -1492,7 +1525,7 @@ void main() {
       final height = cavityHeightOf(tester);
       expect(
         height,
-        closeTo(172.0, 1.0), // the course peek, NOT the chats key's full
+        closeTo(204.0, 1.0), // the course peek, NOT the chats key's full
         reason: 'a different key must not inherit the previous key\'s height',
       );
       expect(height, lessThan(maxHeightPx));
@@ -1643,7 +1676,7 @@ void main() {
       tester,
     ) async {
       await pumpCourseCavity(tester);
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
 
       // Tap the field, then let the keyboard the tap summoned arrive.
       await tester.tap(find.byType(TextField));
@@ -1695,7 +1728,7 @@ void main() {
       // not the full the keyboard forced (#7332, #7609).
       await unmountNav(tester);
       await pumpCourseCavity(tester);
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(cavityHeightOf(tester), closeTo(204.0, 1.0));
     });
 
     testWidgets('holds the floor — but does not grow — without cavity focus', (

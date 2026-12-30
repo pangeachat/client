@@ -262,7 +262,7 @@ enum ConstructUseTypeEnum {
   IconData get icon {
     switch (this) {
       case ConstructUseTypeEnum.wa:
-        return Icons.thumb_up_sharp;
+        return Icons.chat_outlined;
       case ConstructUseTypeEnum.corIt:
       case ConstructUseTypeEnum.incIt:
       case ConstructUseTypeEnum.ignIt:
@@ -311,8 +311,9 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.ignMM:
         return PracticeExerciseTypeEnum.messageMeaning.icon;
       case ConstructUseTypeEnum.pvm:
-      case ConstructUseTypeEnum.pvc:
         return Icons.mic;
+      case ConstructUseTypeEnum.pvc:
+        return Icons.call;
       case ConstructUseTypeEnum.unk:
       case ConstructUseTypeEnum.nan:
       case ConstructUseTypeEnum.aud:

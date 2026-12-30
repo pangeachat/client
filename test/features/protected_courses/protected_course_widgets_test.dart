@@ -775,11 +775,12 @@ void main() {
     );
   });
 
-  // The server forces analytics access on for a Protected course and refuses
-  // turning it off, so its settings list offers no switch for it.
-  testWidgets('the require-analytics row is only for a regular course', (
-    tester,
-  ) async {
+  // Whether students must share analytics to join is set when the course is
+  // created and changed in the admin dashboard (admin-dash#652), so the
+  // course page's settings list offers no switch for it: not for a regular
+  // course, and not for a Protected one, where the server forces it on.
+  testWidgets('the course page has no require-analytics row, for a regular '
+      'course or a Protected one', (tester) async {
     client
         .getRoomById(adminCourse)!
         .setState(
@@ -793,8 +794,8 @@ void main() {
             room: client.getRoomById(adminCourse)!,
           ),
         );
-    // Read as not managed by it, so Leave stays and only the analytics row
-    // differs (a course that manages the student hides Leave too).
+    // Read as not managed by it, so Leave stays and the two lists can be
+    // compared (a course that manages the student hides Leave too).
     ProtectedCourseStatusStore.instance.debugSet(
       client.userID!,
       const ProtectedCourseStatus(),
@@ -816,9 +817,11 @@ void main() {
       ),
     );
     const row = 'Require analytics access to join';
-    expect(regular, contains(row));
+    expect(regular, isNot(contains(row)));
     expect(protected, isNot(contains(row)));
-    expect(protected.length, regular.length - 1);
+    // The rest of the list is there, the same rows for both.
+    expect(regular, isNotEmpty);
+    expect(protected, regular);
   });
 
   // admin-dash#584: only the course's highest power level deletes it (the

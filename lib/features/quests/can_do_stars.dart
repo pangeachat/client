@@ -121,9 +121,7 @@ class CanDoStars {
     ]) {
       bestXp = max(bestXp, entry.bestXp ?? 0);
       if (kept != null) continue;
-      final completedAt =
-          entry.xpToCompleteAtFirstCompletion ??
-          (entry.completed ? record.xpToComplete : null);
+      final completedAt = entry.xpAtCompletion(record.xpToComplete);
       bestXp = max(bestXp, max(entry.xp, completedAt ?? 0));
       completed |= completedAt != null;
     }
