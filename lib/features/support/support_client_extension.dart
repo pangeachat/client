@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:matrix/matrix.dart';
@@ -6,8 +5,10 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/support/report/support_report_details.dart';
 import 'package:fluffychat/features/support/support_event_keys.dart';
+import 'package:fluffychat/features/support/support_message_not_sent_exception.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 
 extension SupportClientExtension on Client {
   bool get hasSupportDM => rooms.any((r) => r.isSupportDM);
@@ -89,9 +90,13 @@ extension SupportRoomExtension on Room {
   ) async {
     final txid = client.generateUniqueTransactionId();
     try {
-      // The SDK answers null when it gave up without a server error.
+      // The SDK answers null for most failures and keeps the cause.
       if (await send(txid) == null) {
-        throw TimeoutException('The message to support was not sent');
+        final failure = lastSendEventFailure;
+        throw SupportMessageNotSentException(
+          cause: failure?.txid == txid ? failure?.error : null,
+          reportData: sendFailureData(txid),
+        );
       }
     } catch (_) {
       final unsent = await client.database.getEventById(txid, this);

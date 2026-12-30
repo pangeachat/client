@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
@@ -20,10 +21,12 @@ import 'package:fluffychat/features/support/report/support_report_details.dart';
 import 'package:fluffychat/features/support/support_client_extension.dart';
 import 'package:fluffychat/features/support/support_event_extension.dart';
 import 'package:fluffychat/features/support/support_event_keys.dart';
+import 'package:fluffychat/features/support/support_message_not_sent_exception.dart';
 import 'package:fluffychat/features/support/support_screen_title.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
 import 'package:fluffychat/routes/chat/support_answer_button.dart';
+import 'package:fluffychat/utils/localized_exception_extension.dart';
 import '../get_test_client.dart';
 import '../sentry_capture_harness.dart';
 
@@ -54,6 +57,7 @@ void main() {
   late SentryCaptureHarness sentry;
   late List<Map<String, Object?>> sent;
   late bool refuses;
+  Object? refusal;
 
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('support_messages');
@@ -251,7 +255,9 @@ void main() {
   group('sending', () {
     // Recorded in place of the server, by room and transaction.
     late Room room;
-    setUp(() => room = _RecordingRoom(client, sent, () => refuses));
+    setUp(
+      () => room = _RecordingRoom(client, sent, () => refuses, () => refusal),
+    );
 
     test(
       'a report with a picture is one image, the words its caption',
@@ -288,12 +294,71 @@ void main() {
       });
     });
 
-    test('a message that did not go is an error, not a silence', () async {
-      refuses = true;
-      await expectLater(
-        room.sendSupportReport(details: details, words: 'Stuck here'),
-        throwsA(isA<Exception>()),
-      );
+    group('a message that did not go', () {
+      Future<Object> failWith(Object? cause) async {
+        refuses = true;
+        refusal = cause;
+        try {
+          await room.sendSupportReport(details: details, words: 'Stuck here');
+        } catch (e) {
+          return e;
+        }
+        fail('The failed send looked like a success');
+      }
+
+      test('is reported with its cause, never the text of it', () async {
+        final error = await failWith(
+          MatrixException.fromJson({
+            'errcode': 'M_LIMIT_EXCEEDED',
+            'error': 'Stuck here',
+          }),
+        );
+        expect((error as SupportMessageNotSentException).reportData, {
+          'sendError': 'MatrixException',
+          'errcode': 'M_LIMIT_EXCEEDED',
+        });
+        expect('$error', isNot(contains('Stuck here')));
+
+        final offline = await failWith(http.ClientException('No connection'));
+        offline as SupportMessageNotSentException;
+        expect(offline.reportData, {'sendError': 'ClientException'});
+        expect(offline.reportLevel, SentryLevel.warning);
+
+        final unknown = await failWith(null);
+        unknown as SupportMessageNotSentException;
+        expect(unknown.reportData, {'sendError': 'unrecorded'});
+      });
+
+      testWidgets('tells the user what stopped it', (tester) async {
+        final l10n = L10nEn();
+        late BuildContext context;
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Builder(
+              builder: (c) {
+                context = c;
+                return const SizedBox();
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        String shown(Object? cause) => SupportMessageNotSentException(
+          cause: cause,
+          reportData: const {},
+        ).toLocalizedString(context);
+        expect(
+          shown(MatrixException.fromJson({'errcode': 'M_LIMIT_EXCEEDED'})),
+          l10n.tooManyRequestsWarning,
+        );
+        expect(
+          shown(http.ClientException('No connection')),
+          l10n.noConnectionToTheServer,
+        );
+        expect(shown(null), l10n.oopsSomethingWentWrong);
+      });
     });
   });
 }
@@ -303,7 +368,10 @@ class _RecordingRoom extends Room {
   final List<Map<String, Object?>> sent;
   final bool Function() refuses;
 
-  _RecordingRoom(Client client, this.sent, this.refuses)
+  /// What the SDK keeps as the cause, if anything.
+  final Object? Function() refusal;
+
+  _RecordingRoom(Client client, this.sent, this.refuses, this.refusal)
     : super(id: '!support:fakeServer.notExisting', client: client);
 
   @override
@@ -317,7 +385,11 @@ class _RecordingRoom extends Room {
     String? threadLastEventId,
     bool displayPendingEvent = true,
   }) async {
-    if (refuses()) return null;
+    if (refuses()) {
+      final error = refusal();
+      if (error != null) lastSendEventFailure = (txid: txid!, error: error);
+      return null;
+    }
     sent.add(content);
     return '\$sent';
   }
