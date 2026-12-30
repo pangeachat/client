@@ -15,6 +15,7 @@ import 'package:fluffychat/features/tutorials/tutorial_overlay_widget.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_tooltip_container_widget.dart';
+import 'package:fluffychat/features/tutorials/tutorial_tooltip_widget.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -256,6 +257,56 @@ void main() {
       );
       await pumpFrames(tester);
       expect(find.text(l10n.next), findsOneWidget);
+    });
+  });
+
+  group('progress', () {
+    testWidgets('a run of several steps shows its bar and count', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.playLevels)),
+      );
+      await pumpFrames(tester);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text('1 / 4'), findsOneWidget);
+    });
+
+    // #10148: there is nothing to progress through.
+    testWidgets('a one-step run shows neither, and keeps its Next', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.coursePlan),
+          kind: TutorialSequenceKind.courseOrientation,
+          totalSteps: 1,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.text('1 / 1'), findsNothing);
+      expect(find.text(l10n.next), findsOneWidget);
+    });
+
+    // #10107: a one-step card with no button under its message was as tall
+    // as a card with rows, the message floating in the middle of it.
+    testWidgets('a card with only its message is as tall as the message and '
+        'sits against what it lit', (tester) async {
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.readingAssistance), totalSteps: 1),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final message = tester.getRect(find.byKey(messageKey));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      // The same space above and below the message, and nothing else.
+      expect(message.top - card.top, card.bottom - message.bottom);
+      expect(card.height, lessThan(room.height - 8.0));
+      // Above the target (top: 300), at the usual distance from it.
+      expect(card.bottom, 300.0 - 16.0);
     });
   });
 

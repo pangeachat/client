@@ -54,6 +54,15 @@ class TutorialTooltipWidget extends StatefulWidget {
     super.key,
   });
 
+  /// The height of the progress row. A one-step run has no row
+  /// ([showsProgress]), and its card is this much shorter, so the room the row
+  /// took does not become a gap around the message.
+  static const double progressRowHeight = 20.0;
+
+  /// A one-step run has nothing to progress through (#10148): its card shows
+  /// no bar and no count.
+  static bool showsProgress(int totalSteps) => totalSteps > 1;
+
   /// The bot face is the card's speaker; at the old 32px it read as an icon
   /// rather than a sender avatar.
   static const double _botFaceSize = 44.0;
@@ -122,13 +131,24 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
 
     final style = theme.textTheme.bodyMedium;
 
-    final progress = widget.totalSteps > 0
-        ? widget.currentStep / widget.totalSteps
-        : 0.0;
+    final showsProgress = TutorialTooltipWidget.showsProgress(
+      widget.totalSteps,
+    );
+    final progress = widget.currentStep / widget.totalSteps;
 
     final onActivate = widget.onActivate;
     final wordBubble = widget.wordBubble;
     final choices = widget.choices;
+
+    // A card with nothing under its message: a one-step run whose way on is a
+    // tap on what it lit. It takes the height of its message rather than the
+    // step's full height, which was sized for the rows it does not have and
+    // left the message floating in a tall empty card (#10107).
+    final messageOnly =
+        !showsProgress &&
+        choices.isEmpty &&
+        widget.onSkip == null &&
+        widget.onNext == null;
 
     // One node — name, role, focus, action — so a screen reader hears the
     // message and can act on it in place, and the keyboard's Enter or Space
@@ -195,8 +215,9 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
       // Tighter on top than elsewhere: the message block centers itself in the
       // card's slack, so top padding stacks onto that slack. Sides and bottom
       // match, so the bottom row (buttons, Skip) sits at the same
-      // distance from every edge it touches.
-      padding: const EdgeInsets.fromLTRB(14.0, 4.0, 14.0, 14.0),
+      // distance from every edge it touches. A message-only card has no slack
+      // and no bottom row, so its message sits evenly inside all four edges.
+      padding: EdgeInsets.fromLTRB(14.0, messageOnly ? 14.0 : 4.0, 14.0, 14.0),
       // Styled like a message from the bot, not a generic tooltip: the same
       // surface and corner radius other-party chat bubbles use, no border.
       decoration: BoxDecoration(
@@ -206,19 +227,24 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
         ),
       ),
       child: Column(
+        mainAxisSize: messageOnly ? MainAxisSize.min : MainAxisSize.max,
         children: [
           // The greeting and the message are ONE vertically centered block, so
           // the slack above and below it is equal. Held apart before — the
           // greeting a fixed-height child at the top, the message given all the
           // slack — every spare pixel pooled under the greeting: it sat tight
           // against the card's top edge with a gap beneath it.
-          Expanded(
+          //
+          // One Flexible for both fits, so a card keeps its element (and the
+          // focus it holds) whichever way it is sized.
+          Flexible(
+            fit: messageOnly ? FlexFit.loose : FlexFit.tight,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
+                      minHeight: messageOnly ? 0.0 : constraints.maxHeight,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -238,36 +264,40 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
               },
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-            child: Row(
-              children: [
-                Text(
-                  "${widget.currentStep} / ${widget.totalSteps}",
-                  style: theme.textTheme.labelSmall,
-                ),
-                const SizedBox(width: 8.0),
-                Expanded(
-                  // Silent: the text beside it says what the bar shows, and a
-                  // progress role merging into the card would misname it.
-                  child: ExcludeSemantics(
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 8.0,
-                      borderRadius: BorderRadius.circular(
-                        AppConfig.borderRadius,
+          if (showsProgress)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 4.0,
+                vertical: 2.0,
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    "${widget.currentStep} / ${widget.totalSteps}",
+                    style: theme.textTheme.labelSmall,
+                  ),
+                  const SizedBox(width: 8.0),
+                  Expanded(
+                    // Silent: the text beside it says what the bar shows, and a
+                    // progress role merging into the card would misname it.
+                    child: ExcludeSemantics(
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 8.0,
+                        borderRadius: BorderRadius.circular(
+                          AppConfig.borderRadius,
+                        ),
+                        // Green from the first step: the bar reports progress
+                        // made, and a color that only arrives at the end read as
+                        // the earlier steps not counting. The mark tone, so the
+                        // fill clears 3:1 on the card in both themes.
+                        color: theme.pangea.successGraphic,
                       ),
-                      // Green from the first step: the bar reports progress
-                      // made, and a color that only arrives at the end read as
-                      // the earlier steps not counting. The mark tone, so the
-                      // fill clears 3:1 on the card in both themes.
-                      color: theme.pangea.successGraphic,
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
           // Under the progress bar, the card's bottom line. A branch step's
           // two answers take the same places, in the same styles. Keyed apart:
           // as one row, the offer's "no" became the next card's Skip and took

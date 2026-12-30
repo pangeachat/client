@@ -37,6 +37,11 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
   final VoidCallback? onActivate;
   final String? activateHint;
 
+  /// Where a card shorter than [height] sits in the room kept for it: against
+  /// the edge nearest what it describes. Only a message-only card is shorter
+  /// (see [TutorialTooltipWidget]).
+  final Alignment alignment;
+
   const TutorialTooltipContainerWidget({
     super.key,
     required this.width,
@@ -52,6 +57,7 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
     this.wordBubble,
     this.onActivate,
     this.activateHint,
+    this.alignment = Alignment.topCenter,
   });
 
   @override
@@ -67,17 +73,24 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
           child: SizedBox(
             width: width,
             height: height,
-            child: TutorialTooltipWidget(
-              text: text,
-              currentStep: currentStep,
-              totalSteps: totalSteps,
-              onSkip: onSkip,
-              onNext: onNext,
-              choices: choices,
-              onChoice: onChoice,
-              wordBubble: wordBubble,
-              onActivate: onActivate,
-              activateHint: activateHint,
+            child: Align(
+              alignment: alignment,
+              // The width stays the step's; only the height can be less.
+              child: SizedBox(
+                width: width,
+                child: TutorialTooltipWidget(
+                  text: text,
+                  currentStep: currentStep,
+                  totalSteps: totalSteps,
+                  onSkip: onSkip,
+                  onNext: onNext,
+                  choices: choices,
+                  onChoice: onChoice,
+                  wordBubble: wordBubble,
+                  onActivate: onActivate,
+                  activateHint: activateHint,
+                ),
+              ),
             ),
           ),
         ),
