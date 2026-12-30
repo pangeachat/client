@@ -776,12 +776,22 @@ class _TutorialStepCard extends StatelessWidget {
     _cardHeight + _tooltipPadding,
   );
 
-  /// The step's height, less the progress row on a run that has none.
-  double get _cardHeight =>
-      step.style.tooltipSize.height -
-      (TutorialTooltipWidget.showsProgress(totalSteps)
-          ? 0.0
-          : TutorialTooltipWidget.progressRowHeight);
+  /// The step's height, less the progress row on a run that has none. A
+  /// message-only card keeps the whole height as its limit: it takes only
+  /// what its message needs, and a long translation at a large text size
+  /// needs the room.
+  double get _cardHeight {
+    final keepsHeight =
+        TutorialTooltipWidget.showsProgress(totalSteps) ||
+        TutorialTooltipWidget.isMessageOnly(
+          totalSteps: totalSteps,
+          hasSkip: showsSkip,
+          hasNext: showsNext,
+          hasChoices: step.style.choices.isNotEmpty,
+        );
+    return step.style.tooltipSize.height -
+        (keepsHeight ? 0.0 : TutorialTooltipWidget.progressRowHeight);
+  }
 
   /// The vertical room one placement needs: the card plus the breathing space
   /// on both sides of it.
@@ -897,18 +907,7 @@ class _TutorialStepCard extends StatelessWidget {
         child: Opacity(
           opacity: visible ? 1.0 : 0.0,
           alwaysIncludeSemantics: true,
-          child: MouseRegion(
-            cursor: onCardTap != null
-                ? SystemMouseCursors.click
-                : SystemMouseCursors.basic,
-            // Pointer only: the card's accessible tap is the message's.
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              excludeFromSemantics: true,
-              onTap: onCardTap,
-              child: card,
-            ),
-          ),
+          child: card,
         ),
       ),
     );

@@ -308,6 +308,82 @@ void main() {
       // Above the target (top: 300), at the usual distance from it.
       expect(card.bottom, 300.0 - 16.0);
     });
+
+    testWidgets('the room a short card leaves empty takes no taps and draws '
+        'nothing, armed or not', (tester) async {
+      // The two ways a one-step card has no button: it lights something to
+      // tap, or it is armed and the tap is the learner's own choice.
+      for (final tutorial in [
+        model(TutorialEnum.readingAssistance),
+        model(
+          TutorialEnum.activityRoles,
+          arming: TutorialStepArming(
+            signal: ValueNotifier(0),
+            isSatisfied: () => false,
+          ),
+        ),
+      ]) {
+        await tester.pumpWidget(harness(tutorial: tutorial, totalSteps: 1));
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull);
+
+        final card = tester.getRect(find.byType(TutorialTooltipWidget));
+        final room = tester.getRect(
+          find.byType(TutorialTooltipContainerWidget),
+        );
+        expect(room.top, lessThan(card.top - 20.0));
+
+        // The shadow's box is the card's, not the room's.
+        final shadow = tester.getRect(
+          find.descendant(
+            of: find.byType(TutorialTooltipContainerWidget),
+            matching: find.byType(Material),
+          ),
+        );
+        expect(shadow.top, card.top);
+
+        // A point in the empty room above the card lands on nothing of the
+        // card's.
+        final cardBox = tester.renderObject(
+          find.byType(TutorialTooltipContainerWidget),
+        );
+        final hit = tester.hitTestOnBinding(
+          Offset(card.center.dx, room.top + 10.0),
+        );
+        expect(hit.path.map((entry) => entry.target), isNot(contains(cardBox)));
+        expect(
+          tester
+              .hitTestOnBinding(card.center)
+              .path
+              .map((entry) => entry.target),
+          contains(cardBox),
+        );
+      }
+    });
+
+    testWidgets('a message-only card at a large text size stays inside its '
+        'room', (tester) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(
+            TutorialEnum.activityRoles,
+            arming: TutorialStepArming(
+              signal: ValueNotifier(0),
+              isSatisfied: () => false,
+            ),
+          ),
+          totalSteps: 1,
+          textScale: 2.0,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      // The whole of the step's height, with no row's worth held back.
+      expect(card.height, lessThanOrEqualTo(190.0));
+      expect(room.height, 190.0 + 8.0);
+    });
   });
 
   group('a tap step', () {

@@ -63,6 +63,17 @@ class TutorialTooltipWidget extends StatefulWidget {
   /// no bar and no count.
   static bool showsProgress(int totalSteps) => totalSteps > 1;
 
+  /// A card with nothing under its message: a one-step run whose way on is a
+  /// tap on what it lit. It takes the height of its message rather than the
+  /// step's full height, which was sized for the rows it does not have and
+  /// left the message floating in a tall empty card (#10107).
+  static bool isMessageOnly({
+    required int totalSteps,
+    required bool hasSkip,
+    required bool hasNext,
+    required bool hasChoices,
+  }) => !showsProgress(totalSteps) && !hasSkip && !hasNext && !hasChoices;
+
   /// The bot face is the card's speaker; at the old 32px it read as an icon
   /// rather than a sender avatar.
   static const double _botFaceSize = 44.0;
@@ -140,15 +151,12 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
     final wordBubble = widget.wordBubble;
     final choices = widget.choices;
 
-    // A card with nothing under its message: a one-step run whose way on is a
-    // tap on what it lit. It takes the height of its message rather than the
-    // step's full height, which was sized for the rows it does not have and
-    // left the message floating in a tall empty card (#10107).
-    final messageOnly =
-        !showsProgress &&
-        choices.isEmpty &&
-        widget.onSkip == null &&
-        widget.onNext == null;
+    final messageOnly = TutorialTooltipWidget.isMessageOnly(
+      totalSteps: widget.totalSteps,
+      hasSkip: widget.onSkip != null,
+      hasNext: widget.onNext != null,
+      hasChoices: choices.isNotEmpty,
+    );
 
     // One node — name, role, focus, action — so a screen reader hears the
     // message and can act on it in place, and the keyboard's Enter or Space
