@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 10:03:00.978966",
+    "@@last_modified": "2026-12-30 13:46:46.662558",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Antso am-peo/video",
     "xpKindPracticeExercises": "Fanazaran-tena",
     "openCanDoPage": "Sokafy ny pejy {canDo}",
-    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!"
+    "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!",
+    "reportIssue": "Mitatitra olana",
+    "reportHoldHint": "Tohizo ny fihazonana mba hitaterana olana",
+    "reportIssuePrompt": "Nahita bibikely ve ianao, sa te hanome soso-kevitra fanatsarana?",
+    "reportIssueHint": "Lazao anay izany",
+    "reportIssuePicture": "Sarin'ny efijery miaraka amin'ny tatitra",
+    "reportIssueRemovePicture": "Esory ny sary",
+    "reportIssuePictureFailed": "Tsy afaka naka sary ny efijery izahay. Mbola afaka mandefa ny tatitrao ianao.",
+    "reportIssueSend": "Alefaso any amin'ny fanohanana",
+    "reportIssueSent": "Nalefa tany amin'ny fanohanana ny tatitrao",
+    "askForPerson": "Mangataha olona",
+    "askForPersonMessage": "Te hiresaka amin'olona aho."
 }

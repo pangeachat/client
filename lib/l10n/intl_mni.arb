@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-30 10:03:01.262251",
+    "@@last_modified": "2026-12-30 13:46:48.319212",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯧꯁꯤꯡ",
     "xpKindPracticeExercises": "ꯄ꯭ꯔꯦꯛꯇꯤꯁ ꯑꯦꯛꯁꯔꯁꯥꯏꯁꯁꯤꯡ",
     "openCanDoPage": "{canDo} ꯄꯦꯖ ꯍꯣꯡꯗꯣꯛꯎ",
-    "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।"
+    "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।",
+    "reportIssue": "समस्या रिपोर्ट तौ",
+    "reportHoldHint": "समस्या रिपोर्ट तौनबा नट्रे होल्ड तौ",
+    "reportIssuePrompt": "नंगना बग अम फंगब्रो, नत्रगा इम्प्रूवमेंट अम सजेस्ट तौनिंङब्रो?",
+    "reportIssueHint": "अदुगी मताबौदा ईंगोंदा हैयू",
+    "reportIssuePicture": "नंगगी स्क्रीनगी पिकचर अदु रिपोर्ट अदुगा लोइनना",
+    "reportIssueRemovePicture": "पिकचर लोंथोकू",
+    "reportIssuePictureFailed": "ईंगोंना नंगगी स्क्रीनगी पिकचर अम लाउथोकपा ङमद्रे. नंगना अदुम रिपोर्ट थजुई.",
+    "reportIssueSend": "सपोर्टता थजुई",
+    "reportIssueSent": "नंगगी रिपोर्ट अदु सपोर्टता थजुई",
+    "askForPerson": "मी अम हैयू",
+    "askForPersonMessage": "ईंगोंना मी अमगा वारी सानिंगी."
 }

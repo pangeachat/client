@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:02.374150",
+    "@@last_modified": "2026-12-30 13:46:49.905873",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10837,5 +10837,16 @@
     "xpKindCalls": "Apeluri voce/video",
     "xpKindPracticeExercises": "Exerciții de practică",
     "openCanDoPage": "Deschide pagina {canDo}",
-    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi."
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
+    "reportIssue": "Raportează o problemă",
+    "reportHoldHint": "Ține apăsat pentru a raporta o problemă",
+    "reportIssuePrompt": "Ai găsit o eroare sau vrei să sugerezi o îmbunătățire?",
+    "reportIssueHint": "Spune-ne despre asta",
+    "reportIssuePicture": "Imagine a ecranului tău care însoțește raportul",
+    "reportIssueRemovePicture": "Elimină imaginea",
+    "reportIssuePictureFailed": "Nu am putut face o captură de ecran. Poți totuși trimite raportul tău.",
+    "reportIssueSend": "Trimite la asistență",
+    "reportIssueSent": "Raportul tău a fost trimis la asistență",
+    "askForPerson": "Cere o persoană",
+    "askForPersonMessage": "Aș dori să vorbesc cu o persoană."
 }

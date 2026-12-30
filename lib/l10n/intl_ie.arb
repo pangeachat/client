@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-30 10:02:58.881953",
+    "@@last_modified": "2026-12-30 13:46:42.831639",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10737,5 +10737,16 @@
     "xpKindCalls": "Voice/video calls",
     "xpKindPracticeExercises": "Practice exercises",
     "openCanDoPage": "Open {canDo} page",
-    "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir leis an seisiún seo glacadh le himreoirí nua."
+    "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir leis an seisiún seo glacadh le himreoirí nua.",
+    "reportIssue": "Tuairiscigh fadhb",
+    "reportHoldHint": "Coinnigh ort chun fadhb a thuairisciú",
+    "reportIssuePrompt": "Ar aimsigh tú fabht, nó an bhfuil tú ag iarraidh feabhas a mholadh?",
+    "reportIssueHint": "Inis dúinn faoi",
+    "reportIssuePicture": "Pictiúr de do scáileán a ghabhann leis an tuairisc",
+    "reportIssueRemovePicture": "Bain pictiúr",
+    "reportIssuePictureFailed": "Níorbh fhéidir linn pictiúr de do scáileán a ghlacadh. Is féidir leat do thuairisc a sheoladh fós.",
+    "reportIssueSend": "Seol chuig tacaíocht",
+    "reportIssueSent": "Seoladh do thuairisc chuig tacaíocht",
+    "askForPerson": "Iarr duine",
+    "askForPersonMessage": "Ba mhaith liom labhairt le duine."
 }

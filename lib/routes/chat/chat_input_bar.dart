@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/mode_tips/mode_tip_room_extension.dart';
+import 'package:fluffychat/features/support/support_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
+import 'package:fluffychat/routes/chat/ask_for_person_button.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/chat_emoji_picker.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_hint_bar.dart';
@@ -47,6 +49,9 @@ class ChatInputBar extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (controller.room.isSupportDM &&
+            controller.room.isAbandonedDMRoom != true)
+          AskForPersonButton(room: controller.room),
         Container(
           margin: EdgeInsets.all(
             FluffyThemes.isColumnMode(context) ? 16.0 : 8.0,

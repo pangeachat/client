@@ -7627,5 +7627,49 @@
                 "type": "String"
             }
         }
+    },
+    "reportIssue": "Report an issue",
+    "@reportIssue": {
+        "description": "Settings entry and dialog title. The user reports something wrong in the app, or suggests an improvement, to the support team."
+    },
+    "reportHoldHint": "Keep holding to report an issue",
+    "@reportHoldHint": {
+        "description": "Shown while the user holds a finger on the screen, before a report to support starts. Lifting the finger cancels."
+    },
+    "reportIssuePrompt": "Did you find a bug, or do you want to suggest an improvement?",
+    "@reportIssuePrompt": {
+        "description": "Question above the text field in the Report an issue dialog. A bug is a software fault, not an insect."
+    },
+    "reportIssueHint": "Tell us about it",
+    "@reportIssueHint": {
+        "description": "Label of the text field in the Report an issue dialog."
+    },
+    "reportIssuePicture": "Picture of your screen that goes with the report",
+    "@reportIssuePicture": {
+        "description": "Read by a screen reader for the screenshot in the Report an issue dialog."
+    },
+    "reportIssueRemovePicture": "Remove picture",
+    "@reportIssueRemovePicture": {
+        "description": "Button in the Report an issue dialog. The report is then sent without the screenshot."
+    },
+    "reportIssuePictureFailed": "We could not take a picture of your screen. You can still send your report.",
+    "@reportIssuePictureFailed": {
+        "description": "Shown in the Report an issue dialog in place of the screenshot."
+    },
+    "reportIssueSend": "Send to support",
+    "@reportIssueSend": {
+        "description": "Button that sends the report to the support team."
+    },
+    "reportIssueSent": "Your report was sent to support",
+    "@reportIssueSent": {
+        "description": "Confirmation shown when the support chat cannot open yet because the user is still setting up their account."
+    },
+    "askForPerson": "Ask for a person",
+    "@askForPerson": {
+        "description": "Button in the support chat, where an automated assistant answers first. It asks for a person from the support team instead."
+    },
+    "askForPersonMessage": "I would like to talk to a person.",
+    "@askForPersonMessage": {
+        "description": "The chat message sent in the user's name when they press Ask for a person in the support chat."
     }
 }

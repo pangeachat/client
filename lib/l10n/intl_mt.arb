@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-30 10:03:01.601319",
+    "@@last_modified": "2026-12-30 13:46:48.149643",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Sejħiet bil-vuċi/video",
     "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
     "openCanDoPage": "Iftaħ il-paġna {canDo}",
-    "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda."
+    "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda.",
+    "reportIssue": "Irrapporta problema",
+    "reportHoldHint": "Kompli żomm biex tirrapporta problema",
+    "reportIssuePrompt": "Sibt bug, jew tixtieq tissuġġerixxi titjib?",
+    "reportIssueHint": "Għidilna dwarha",
+    "reportIssuePicture": "Stampa tal-iskrin tiegħek li tmur mar-rapport",
+    "reportIssueRemovePicture": "Neħħi l-istampa",
+    "reportIssuePictureFailed": "Ma stajniex nieħdu stampa tal-iskrin tiegħek. Xorta tista' tibgħat ir-rapport tiegħek.",
+    "reportIssueSend": "Ibgħat lill-appoġġ",
+    "reportIssueSent": "Ir-rapport tiegħek intbagħat lill-appoġġ",
+    "askForPerson": "Staqsi għal persuna",
+    "askForPersonMessage": "Nixtieq nitkellem ma' persuna."
 }

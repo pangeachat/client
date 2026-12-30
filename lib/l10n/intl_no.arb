@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-30 10:03:01.626381",
+    "@@last_modified": "2026-12-30 13:46:48.135822",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Tale-/videosamtaler",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åpne {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere.",
+    "reportIssue": "Rapporter et problem",
+    "reportHoldHint": "Fortsett å holde for å rapportere et problem",
+    "reportIssuePrompt": "Fant du en feil, eller vil du foreslå en forbedring?",
+    "reportIssueHint": "Fortell oss om det",
+    "reportIssuePicture": "Bilde av skjermen din som følger med rapporten",
+    "reportIssueRemovePicture": "Fjern bilde",
+    "reportIssuePictureFailed": "Vi kunne ikke ta et bilde av skjermen din. Du kan fortsatt sende rapporten din.",
+    "reportIssueSend": "Send til kundestøtte",
+    "reportIssueSent": "Rapporten din ble sendt til kundestøtte",
+    "askForPerson": "Spør etter en person",
+    "askForPersonMessage": "Jeg vil gjerne snakke med en person."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-30 10:03:04.616050",
+    "@@last_modified": "2026-12-30 13:46:54.181858",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,16 @@
     "xpKindCalls": "语音/视频通话",
     "xpKindPracticeExercises": "练习",
     "openCanDoPage": "打开 {canDo} 页面",
-    "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。"
+    "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
+    "reportIssue": "报告问题",
+    "reportHoldHint": "继续按住以报告问题",
+    "reportIssuePrompt": "您是发现了错误，还是想提出改进建议？",
+    "reportIssueHint": "告诉我们详情",
+    "reportIssuePicture": "随报告附带的屏幕截图",
+    "reportIssueRemovePicture": "移除图片",
+    "reportIssuePictureFailed": "我们无法截取您的屏幕。您仍然可以发送报告。",
+    "reportIssueSend": "发送给支持人员",
+    "reportIssueSent": "您的报告已发送给支持人员",
+    "askForPerson": "联系人工客服",
+    "askForPersonMessage": "我想和人工客服交流。"
 }

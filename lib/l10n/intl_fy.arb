@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 10:02:57.094601",
+    "@@last_modified": "2026-12-30 13:46:40.268476",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Stim-/fideoproppen",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Iepenje {canDo}-side",
-    "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme."
+    "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme.",
+    "reportIssue": "Meld in probleem",
+    "reportHoldHint": "Bliuw fêsthâlde om in probleem te melden",
+    "reportIssuePrompt": "Hawwe jo in flater fûn, of wolle jo in ferbettering foarstelle?",
+    "reportIssueHint": "Fertel it ús",
+    "reportIssuePicture": "Ofbylding fan jo skerm dy't by it rapport heart",
+    "reportIssueRemovePicture": "Ofbylding fuortsmite",
+    "reportIssuePictureFailed": "Wy koene gjin foto meitsje fan jo skerm. Jo kinne jo rapport noch altyd ferstjoere.",
+    "reportIssueSend": "Ferstjoere nei stipe",
+    "reportIssueSent": "Jo rapport is ferstjoerd nei stipe",
+    "askForPerson": "Freegje om in persoan",
+    "askForPersonMessage": "Ik wol graach mei in persoan prate."
 }

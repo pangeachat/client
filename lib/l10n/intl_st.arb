@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-30 10:03:03.623328",
+    "@@last_modified": "2026-12-30 13:46:52.773209",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Mehala ea lentsoe/video",
     "xpKindPracticeExercises": "Boikoetliso ba ho itloaetsa",
     "openCanDoPage": "Bula leqephe la {canDo}",
-    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha."
+    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha.",
+    "reportIssue": "Tlaleha bothata",
+    "reportHoldHint": "Tsoela pele ho tšoara ho tlaleha bothata",
+    "reportIssuePrompt": "Na u fumane phoso, kapa u batla ho fana ka tlhahiso ea ntlafatso?",
+    "reportIssueHint": "Re bolelle ka eona",
+    "reportIssuePicture": "Setšoantšo sa skrine sa hau se tsamaeang le tlaleho",
+    "reportIssueRemovePicture": "Tlosa setšoantšo",
+    "reportIssuePictureFailed": "Ha rea ​​khona ho nka setšoantšo sa skrine sa hau. U ntse u ka romella tlaleho ea hau.",
+    "reportIssueSend": "Romella ho tšehetso",
+    "reportIssueSent": "Tlaleho ea hau e rometsoe ho tšehetso",
+    "askForPerson": "Kopa motho",
+    "askForPersonMessage": "Ke kopa ho bua le motho."
 }

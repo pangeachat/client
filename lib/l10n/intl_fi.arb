@@ -3483,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-30 10:02:57.043509",
+    "@@last_modified": "2026-12-30 13:46:39.829381",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10148,5 +10148,16 @@
     "xpKindCalls": "Ääni-/videopuhelut",
     "xpKindPracticeExercises": "Harjoitustehtävät",
     "openCanDoPage": "Avaa {canDo}-sivu",
-    "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia."
+    "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia.",
+    "reportIssue": "Ilmoita ongelmasta",
+    "reportHoldHint": "Pidä pohjassa ilmoittaaksesi ongelmasta",
+    "reportIssuePrompt": "Löysitkö virheen vai haluatko ehdottaa parannusta?",
+    "reportIssueHint": "Kerro meille siitä",
+    "reportIssuePicture": "Kuva näytöstäsi, joka liittyy ilmoitukseen",
+    "reportIssueRemovePicture": "Poista kuva",
+    "reportIssuePictureFailed": "Emme voineet ottaa kuvaa näytöstäsi. Voit silti lähettää ilmoituksesi.",
+    "reportIssueSend": "Lähetä tukeen",
+    "reportIssueSent": "Ilmoituksesi lähetettiin tukeen",
+    "askForPerson": "Pyydä henkilöä",
+    "askForPersonMessage": "Haluaisin puhua henkilön kanssa."
 }

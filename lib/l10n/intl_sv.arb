@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:03.926083",
+    "@@last_modified": "2026-12-30 13:46:51.793698",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10623,5 +10623,16 @@
     "xpKindCalls": "Röst-/videosamtal",
     "xpKindPracticeExercises": "Övningsuppgifter",
     "openCanDoPage": "Öppna {canDo}-sidan",
-    "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare."
+    "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare.",
+    "reportIssue": "Rapportera ett problem",
+    "reportHoldHint": "Fortsätt hålla för att rapportera ett problem",
+    "reportIssuePrompt": "Hittade du en bugg, eller vill du föreslå en förbättring?",
+    "reportIssueHint": "Berätta för oss",
+    "reportIssuePicture": "Bild av din skärm som följer med rapporten",
+    "reportIssueRemovePicture": "Ta bort bild",
+    "reportIssuePictureFailed": "Vi kunde inte ta en bild av din skärm. Du kan fortfarande skicka din rapport.",
+    "reportIssueSend": "Skicka till support",
+    "reportIssueSent": "Din rapport skickades till support",
+    "askForPerson": "Be om en person",
+    "askForPersonMessage": "Jag skulle vilja prata med en person."
 }

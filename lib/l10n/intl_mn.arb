@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-30 10:03:01.230419",
+    "@@last_modified": "2026-12-30 13:46:47.500599",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Дуут/видео дуудлага",
     "xpKindPracticeExercises": "Дасгал ажил",
     "openCanDoPage": "{canDo} хуудсыг нээх",
-    "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй."
+    "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй.",
+    "reportIssue": "Асуудал мэдээлэх",
+    "reportHoldHint": "Асуудал мэдээлэхийн тулд барьсаар байгаарай",
+    "reportIssuePrompt": "Та алдаа олсон уу, эсвэл сайжруулах санал өгөхийг хүсэж байна уу?",
+    "reportIssueHint": "Бидэнд энэ тухай хэлээрэй",
+    "reportIssuePicture": "Тайлантай хамт ирэх дэлгэцийн зураг",
+    "reportIssueRemovePicture": "Зургийг устгах",
+    "reportIssuePictureFailed": "Бид таны дэлгэцийн зургийг авч чадсангүй. Та тайлангаа илгээх боломжтой хэвээр байна.",
+    "reportIssueSend": "Дэмжлэгт илгээх",
+    "reportIssueSent": "Таны тайланг дэмжлэгт илгээсэн",
+    "askForPerson": "Хүнтэй ярихыг хүсэх",
+    "askForPersonMessage": "Би хүнтэй ярихыг хүсэж байна."
 }

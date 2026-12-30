@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-30 10:02:58.781370",
+    "@@last_modified": "2026-12-30 13:46:36.864781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Səsli/video zənglər",
     "xpKindPracticeExercises": "Təcrübə tapşırıqları",
     "openCanDoPage": "{canDo} səhifəsini açın",
-    "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz."
+    "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz.",
+    "reportIssue": "Problem barədə məlumat verin",
+    "reportHoldHint": "Problem barədə məlumat vermək üçün tutmağa davam edin",
+    "reportIssuePrompt": "Bir səhv tapdınız, yoxsa təkmilləşdirmə təklif etmək istəyirsiniz?",
+    "reportIssueHint": "Bizə bu barədə danışın",
+    "reportIssuePicture": "Hesabatla birlikdə ekranınızın şəkli",
+    "reportIssueRemovePicture": "Şəkli silin",
+    "reportIssuePictureFailed": "Ekranınızın şəklini çəkə bilmədik. Hesabatınızı hələ də göndərə bilərsiniz.",
+    "reportIssueSend": "Dəstəyə göndərin",
+    "reportIssueSent": "Hesabatınız dəstəyə göndərildi",
+    "askForPerson": "Bir şəxs istəyin",
+    "askForPersonMessage": "Bir şəxslə danışmaq istərdim."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-30 10:03:05.215186",
+    "@@last_modified": "2026-12-30 13:46:55.393239",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Àwọn ìpe ohùn/fídíò",
     "xpKindPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́",
     "openCanDoPage": "Ṣí ojúewé {canDo}",
-    "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun."
+    "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun.",
+    "reportIssue": "Jábọ̀ ìṣòro kan",
+    "reportHoldHint": "Tẹ̀síwájú láti jábọ̀ ìṣòro kan",
+    "reportIssuePrompt": "Ṣé o rí àṣìṣe kan, tàbí o fẹ́ dábàá àtúnṣe kan?",
+    "reportIssueHint": "Sọ fún wa nípa rẹ̀",
+    "reportIssuePicture": "Àwòrán ojú-ìwé rẹ tó bá ìròyìn náà lọ",
+    "reportIssueRemovePicture": "Yọ àwòrán kúrò",
+    "reportIssuePictureFailed": "A kò lè ya àwòrán ojú-ìwé rẹ. O ṣì lè fi ìròyìn rẹ ránṣẹ́.",
+    "reportIssueSend": "Fi ránṣẹ́ sí atilẹ́yìn",
+    "reportIssueSent": "A ti fi ìròyìn rẹ ránṣẹ́ sí atilẹ́yìn",
+    "askForPerson": "Béèrè fún ènìyàn kan",
+    "askForPersonMessage": "Mo fẹ́ bá ènìyàn kan sọ̀rọ̀."
 }

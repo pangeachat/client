@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-30 10:02:56.881314",
+    "@@last_modified": "2026-12-30 13:46:39.911358",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10965,5 +10965,16 @@
     "xpKindCalls": "Mga tawag sa boses/video",
     "xpKindPracticeExercises": "Mga pagsasanay",
     "openCanDoPage": "Buksan ang pahina ng {canDo}",
-    "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito."
+    "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito.",
+    "reportIssue": "Mag-ulat ng isyu",
+    "reportHoldHint": "Patuloy na hawakan upang mag-ulat ng isyu",
+    "reportIssuePrompt": "Nakakita ka ba ng bug, o gusto mong magmungkahi ng pagpapabuti?",
+    "reportIssueHint": "Sabihin sa amin ang tungkol dito",
+    "reportIssuePicture": "Larawan ng iyong screen na kasama ng ulat",
+    "reportIssueRemovePicture": "Alisin ang larawan",
+    "reportIssuePictureFailed": "Hindi kami makakuha ng larawan ng iyong screen. Maaari mo pa ring ipadala ang iyong ulat.",
+    "reportIssueSend": "Ipadala sa suporta",
+    "reportIssueSent": "Naipadala ang iyong ulat sa suporta",
+    "askForPerson": "Magtanong para sa isang tao",
+    "askForPersonMessage": "Gusto kong makipag-usap sa isang tao."
 }

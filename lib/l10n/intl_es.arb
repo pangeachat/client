@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-30 10:02:56.627514",
+    "@@last_modified": "2026-12-30 13:46:39.121734",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8384,5 +8384,16 @@
     "xpKindCalls": "Llamadas de voz/video",
     "xpKindPracticeExercises": "Ejercicios de práctica",
     "openCanDoPage": "Abrir página de {canDo}",
-    "sessionClosedToNewPlayers": "¡Demasiado tarde! Esta sesión no puede aceptar nuevos jugadores."
+    "sessionClosedToNewPlayers": "¡Demasiado tarde! Esta sesión no puede aceptar nuevos jugadores.",
+    "reportIssue": "Reportar un problema",
+    "reportHoldHint": "Sigue presionando para reportar un problema",
+    "reportIssuePrompt": "¿Encontraste un error o quieres sugerir una mejora?",
+    "reportIssueHint": "Cuéntanos",
+    "reportIssuePicture": "Imagen de tu pantalla que acompaña el informe",
+    "reportIssueRemovePicture": "Eliminar imagen",
+    "reportIssuePictureFailed": "No pudimos tomar una foto de tu pantalla. Aún puedes enviar tu informe.",
+    "reportIssueSend": "Enviar a soporte",
+    "reportIssueSent": "Tu informe fue enviado a soporte",
+    "askForPerson": "Pedir hablar con una persona",
+    "askForPersonMessage": "Me gustaría hablar con una persona."
 }

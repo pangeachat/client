@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-30 10:02:56.070734",
+    "@@last_modified": "2026-12-30 13:46:38.115178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Chjame vucali/video",
     "xpKindPracticeExercises": "Esercizii di pratica",
     "openCanDoPage": "Apre a pagina {canDo}",
-    "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori."
+    "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori.",
+    "reportIssue": "Signalà un prublema",
+    "reportHoldHint": "Mantene premutu per signalà un prublema",
+    "reportIssuePrompt": "Avete trovu un bug, o vulete suggerisce un migliuramentu?",
+    "reportIssueHint": "Diteci tuttu",
+    "reportIssuePicture": "Foto di u vostru screnu chì accumpagna u rapportu",
+    "reportIssueRemovePicture": "Caccià a foto",
+    "reportIssuePictureFailed": "Ùn pudemu micca piglià una foto di u vostru screnu. Pudete sempre mandà u vostru rapportu.",
+    "reportIssueSend": "Mandà à u supportu",
+    "reportIssueSent": "U vostru rapportu hè statu mandatu à u supportu",
+    "askForPerson": "Dumandà una persona",
+    "askForPersonMessage": "Mi piacerebbe parlà cun una persona."
 }

@@ -1223,7 +1223,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-30 10:03:05.510067",
+    "@@last_modified": "2026-12-30 13:46:54.485387",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11062,5 +11062,16 @@
     "xpKindCalls": "語音/視像通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "打開 {canDo} 頁面",
-    "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。"
+    "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。",
+    "reportIssue": "回報問題",
+    "reportHoldHint": "長按以回報問題",
+    "reportIssuePrompt": "你係咪發現咗錯誤，或者想提出改進建議？",
+    "reportIssueHint": "話我哋知",
+    "reportIssuePicture": "隨報告附上嘅螢幕截圖",
+    "reportIssueRemovePicture": "移除圖片",
+    "reportIssuePictureFailed": "我哋無法截取你嘅螢幕。你仍然可以發送報告。",
+    "reportIssueSend": "發送俾支援團隊",
+    "reportIssueSent": "你嘅報告已發送俾支援團隊",
+    "askForPerson": "搵人幫手",
+    "askForPersonMessage": "我想同真人傾吓。"
 }

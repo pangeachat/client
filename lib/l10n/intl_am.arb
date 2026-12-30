@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-30 10:02:55.622688",
+    "@@last_modified": "2026-12-30 13:46:37.068280",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "የድምጽ/የቪዲዮ ጥሪዎች",
     "xpKindPracticeExercises": "የልምምድ ልምምዶች",
     "openCanDoPage": "የ{canDo} ገጽ ክፈት",
-    "sessionClosedToNewPlayers": "በጣም ዘግይቷል! ይህ ክፍለ ጊዜ አዲስ ተጫዋቾችን መቀበል አይችልም።"
+    "sessionClosedToNewPlayers": "በጣም ዘግይቷል! ይህ ክፍለ ጊዜ አዲስ ተጫዋቾችን መቀበል አይችልም።",
+    "reportIssue": "ችግር ሪፖርት ያድርጉ",
+    "reportHoldHint": "ችግር ሪፖርት ለማድረግ መያዝዎን ይቀጥሉ",
+    "reportIssuePrompt": "ስህተት አግኝተዋል ወይስ ማሻሻያ መጠቆም ይፈልጋሉ?",
+    "reportIssueHint": "ስለእሱ ይንገሩን",
+    "reportIssuePicture": "ከሪፖርቱ ጋር የሚሄድ የስክሪንዎ ምስል",
+    "reportIssueRemovePicture": "ምስሉን ያስወግዱ",
+    "reportIssuePictureFailed": "የስክሪንዎን ምስል ማንሳት አልቻልንም። አሁንም ሪፖርትዎን መላክ ይችላሉ።",
+    "reportIssueSend": "ለድጋፍ ይላኩ",
+    "reportIssueSent": "ሪፖርትዎ ለድጋፍ ተልኳል",
+    "askForPerson": "ሰው ይጠይቁ",
+    "askForPersonMessage": "ከአንድ ሰው ጋር ማውራት እፈልጋለሁ።"
 }

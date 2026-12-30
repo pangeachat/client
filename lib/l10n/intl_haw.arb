@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-30 10:02:58.146895",
+    "@@last_modified": "2026-12-30 13:46:41.268902",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Nā kelepona leo/wikiō",
     "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
     "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}",
-    "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou."
+    "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou.",
+    "reportIssue": "Hōʻike i kahi pilikia",
+    "reportHoldHint": "E hoʻomau i ka paʻa ʻana e hōʻike i kahi pilikia",
+    "reportIssuePrompt": "Ua loaʻa anei iā ʻoe kahi hewa, a makemake paha ʻoe e hāʻawi i kahi manaʻo hoʻomaikaʻi?",
+    "reportIssueHint": "E haʻi mai iā mākou",
+    "reportIssuePicture": "Kiʻi o kāu pale e pili ana i ka hōʻike",
+    "reportIssueRemovePicture": "Wehe i ke kiʻi",
+    "reportIssuePictureFailed": "ʻAʻole hiki iā mākou ke kiʻi i kāu pale. Hiki nō iā ʻoe ke hoʻouna i kāu hōʻike.",
+    "reportIssueSend": "Hoʻouna i ke kākoʻo",
+    "reportIssueSent": "Ua hoʻouna ʻia kāu hōʻike i ke kākoʻo",
+    "askForPerson": "E noi i kanaka",
+    "askForPersonMessage": "Makemake au e kamaʻilio me kekahi kanaka."
 }

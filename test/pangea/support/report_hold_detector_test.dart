@@ -1,0 +1,270 @@
+import 'dart:typed_data';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:fluffychat/features/support/report/report_hold_detector.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/recording_mic_button.dart';
+import 'package:fluffychat/routes/chat/recording_press.dart';
+
+/// Holding still for three seconds anywhere starts a report, and nothing the
+/// app already does with a press changes (report-an-issue.instructions.md).
+void main() {
+  const wait = Duration(milliseconds: 100);
+
+  late List<Uint8List?> reports;
+  late bool isEnabled;
+
+  setUp(() {
+    reports = [];
+    isEnabled = true;
+  });
+
+  Future<void> pumpApp(WidgetTester tester, Widget child) async {
+    final router = GoRouter(
+      routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Material(
+          child: ReportHoldDetector(
+            router: router,
+            isEnabled: () => isEnabled,
+            onReport: (_, picture) async => reports.add(picture),
+            child: Center(child: child),
+          ),
+        ),
+      ),
+    );
+    // The strings load after the first frame.
+    await tester.pumpAndSettle();
+  }
+
+  /// Lets the picture, which the engine draws outside the test's fake time,
+  /// finish.
+  Future<void> settlePicture(WidgetTester tester) async {
+    for (var i = 0; i < 50 && reports.isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+  }
+
+  final hint = find.text('Keep holding to report an issue');
+
+  testWidgets('a three second hold starts one report with a picture', (
+    tester,
+  ) async {
+    await pumpApp(tester, const Text('Broken'));
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Broken')),
+    );
+    await tester.pump(ReportHoldDetector.holdTime - wait);
+    expect(reports, isEmpty);
+    await tester.pump(wait);
+    await settlePicture(tester);
+
+    expect(reports, hasLength(1));
+    expect(reports.single, isNotEmpty);
+    expect(hint, findsNothing);
+    await hold.up();
+    await tester.pump(ReportHoldDetector.holdTime);
+    expect(reports, hasLength(1));
+  });
+
+  testWidgets('a second report can be started after the first', (tester) async {
+    await pumpApp(tester, const Text('Broken'));
+    final center = tester.getCenter(find.text('Broken'));
+    // Each touch is its own device, as a browser reports it.
+    for (final device in [11, 12]) {
+      reports.clear();
+      final down = PointerDownEvent(
+        pointer: device,
+        device: device,
+        position: center,
+      );
+      await tester.sendEventToBinding(down);
+      await tester.pump(ReportHoldDetector.showCountAfter);
+      await tester.pump(ReportHoldDetector.holdTime);
+      await settlePicture(tester);
+      expect(reports, hasLength(1), reason: 'touch $device');
+      await tester.sendEventToBinding(
+        PointerUpEvent(pointer: device, device: device, position: center),
+      );
+      await tester.pump();
+    }
+  });
+
+  testWidgets('the count shows after a second and goes on lifting', (
+    tester,
+  ) async {
+    await pumpApp(tester, const Text('Broken'));
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Broken')),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter - wait);
+    expect(hint, findsNothing);
+    await tester.pump(wait);
+    await tester.pump();
+    expect(hint, findsOneWidget);
+
+    await hold.up();
+    await tester.pump();
+    expect(hint, findsNothing);
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    expect(reports, isEmpty);
+  });
+
+  testWidgets('moving cancels, a small tremble does not', (tester) async {
+    await pumpApp(tester, const Text('Broken'));
+    final center = tester.getCenter(find.text('Broken'));
+    final drag = await tester.startGesture(center);
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await drag.moveBy(const Offset(0, kTouchSlop + 1));
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    expect(reports, isEmpty);
+    await drag.up();
+
+    final tremble = await tester.startGesture(center);
+    await tremble.moveBy(const Offset(3, 3));
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    expect(reports, hasLength(1));
+    await tremble.up();
+  });
+
+  testWidgets('a second finger cancels', (tester) async {
+    await pumpApp(tester, const Text('Broken'));
+    final center = tester.getCenter(find.text('Broken'));
+    final one = await tester.createGesture(pointer: 1);
+    await one.down(center);
+    // The second finger is its own device, as a phone reports it.
+    await tester.sendEventToBinding(
+      PointerDownEvent(pointer: 2, device: 1, position: center),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    expect(reports, isEmpty);
+    await one.up();
+    await tester.sendEventToBinding(
+      PointerUpEvent(pointer: 2, device: 1, position: center),
+    );
+  });
+
+  testWidgets('a long press and a tap still work, and start nothing', (
+    tester,
+  ) async {
+    var taps = 0;
+    var longPresses = 0;
+    await pumpApp(
+      tester,
+      InkWell(
+        onTap: () => taps++,
+        onLongPress: () => longPresses++,
+        child: const Text('Row'),
+      ),
+    );
+    await tester.tap(find.text('Row'));
+    await tester.longPress(find.text('Row'));
+    await tester.pump(ReportHoldDetector.holdTime);
+    expect(taps, 1);
+    expect(longPresses, 1);
+    expect(reports, isEmpty);
+  });
+
+  testWidgets('lifting after the report does not tap the held button', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pumpApp(
+      tester,
+      FilledButton(onPressed: () => taps++, child: const Text('Delete')),
+    );
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Delete')),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    await hold.up();
+    await tester.pump();
+    expect(reports, hasLength(1));
+    expect(taps, 0);
+  });
+
+  testWidgets('holding the microphone to record starts no report', (
+    tester,
+  ) async {
+    RecordingPress? press;
+    final ends = <RecordingPressEnd>[];
+    final focus = FocusNode();
+    addTearDown(focus.dispose);
+    addTearDown(() => press?.dispose());
+    await pumpApp(
+      tester,
+      RecordingMicButton(
+        focusNode: focus,
+        onPointerDown: (down) =>
+            press = RecordingPress(down, onEnded: ends.add),
+        onPressed: () {},
+      ),
+    );
+    final hold = await tester.startGesture(
+      tester.getCenter(find.byType(RecordingMicButton)),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump();
+    expect(hint, findsNothing);
+    await tester.pump(ReportHoldDetector.holdTime * 2);
+    await settlePicture(tester);
+    expect(reports, isEmpty);
+    expect(ends, isEmpty, reason: 'the recording is still going');
+
+    await hold.up(timeStamp: ReportHoldDetector.holdTime * 2);
+    expect(ends, [RecordingPressEnd.released]);
+  });
+
+  testWidgets('nothing starts where reports are off', (tester) async {
+    isEnabled = false;
+    await pumpApp(tester, const Text('Broken'));
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Broken')),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump(ReportHoldDetector.holdTime);
+    await settlePicture(tester);
+    expect(reports, isEmpty);
+    await hold.up();
+  });
+
+  testWidgets('reduced motion does not shorten the hold', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pumpApp(tester, const Text('Broken'));
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Broken')),
+    );
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump(const Duration(seconds: 1));
+    final ring = tester.widget<CircularProgressIndicator>(
+      find.byType(CircularProgressIndicator),
+    );
+    expect(ring.value, closeTo(0.5, 0.05));
+    expect(reports, isEmpty);
+    await hold.up();
+    await tester.pump();
+  });
+}

@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-30 10:03:04.859020",
+    "@@last_modified": "2026-12-30 13:46:53.675901",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "صوتی/ویڈیو کالز",
     "xpKindPracticeExercises": "مشقیں",
     "openCanDoPage": "{canDo} صفحہ کھولیں",
-    "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔"
+    "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔",
+    "reportIssue": "کسی مسئلے کی اطلاع دیں",
+    "reportHoldHint": "کسی مسئلے کی اطلاع دینے کے لیے دبا کر رکھیں",
+    "reportIssuePrompt": "کیا آپ کو کوئی خرابی ملی ہے، یا آپ کوئی بہتری تجویز کرنا چاہتے ہیں؟",
+    "reportIssueHint": "ہمیں اس کے بارے میں بتائیں",
+    "reportIssuePicture": "آپ کی اسکرین کی تصویر جو رپورٹ کے ساتھ جاتی ہے",
+    "reportIssueRemovePicture": "تصویر ہٹائیں",
+    "reportIssuePictureFailed": "ہم آپ کی اسکرین کی تصویر نہیں لے سکے۔ آپ اب بھی اپنی رپورٹ بھیج سکتے ہیں۔",
+    "reportIssueSend": "سپورٹ کو بھیجیں",
+    "reportIssueSent": "آپ کی رپورٹ سپورٹ کو بھیج دی گئی ہے",
+    "askForPerson": "کسی شخص کے لیے پوچھیں",
+    "askForPersonMessage": "میں کسی شخص سے بات کرنا چاہوں گا۔"
 }

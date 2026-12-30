@@ -17,6 +17,8 @@ import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/notifications/open_session_notice.dart';
+import 'package:fluffychat/features/support/support_client_extension.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
@@ -172,6 +174,12 @@ class NotificationTapUtil {
   ) {
     final path = notification?[_destinationPathKey];
     if (path is! String || path.isEmpty) return null;
+    // A support answer is read first: its push opens the chat, where the
+    // answer's own button follows the path (SupportAnswerButton).
+    if (room.isSupportDM &&
+        notification?['sender'] == Environment.supportUserId) {
+      return null;
+    }
     final fromBot =
         room.isBotDM && notification?['sender'] == BotName.byEnvironment;
     if (fromBot && PRoutes.isAppPath(path)) return path;

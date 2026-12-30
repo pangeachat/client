@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:59.527899",
+    "@@last_modified": "2026-12-30 13:46:44.441221",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10304,5 +10304,16 @@
     "xpKindCalls": "음성/영상 통화",
     "xpKindPracticeExercises": "연습 문제",
     "openCanDoPage": "{canDo} 페이지 열기",
-    "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다."
+    "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다.",
+    "reportIssue": "문제 신고",
+    "reportHoldHint": "길게 눌러서 문제 신고",
+    "reportIssuePrompt": "버그를 찾으셨거나 개선 사항을 제안하고 싶으신가요?",
+    "reportIssueHint": "저희에게 알려주세요",
+    "reportIssuePicture": "신고와 함께 전송될 화면 사진",
+    "reportIssueRemovePicture": "사진 제거",
+    "reportIssuePictureFailed": "화면 사진을 찍을 수 없습니다. 그래도 신고를 보낼 수 있습니다.",
+    "reportIssueSend": "지원팀에 보내기",
+    "reportIssueSent": "신고가 지원팀에 전송되었습니다",
+    "askForPerson": "담당자 요청",
+    "askForPersonMessage": "담당자와 대화하고 싶습니다."
 }

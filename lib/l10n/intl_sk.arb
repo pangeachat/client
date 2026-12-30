@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 10:03:03.034851",
+    "@@last_modified": "2026-12-30 13:46:50.843646",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11050,5 +11050,16 @@
     "xpKindCalls": "Hlasové/videohovory",
     "xpKindPracticeExercises": "Cvičné úlohy",
     "openCanDoPage": "Otvoriť stránku {canDo}",
-    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov."
+    "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov.",
+    "reportIssue": "Nahlásiť problém",
+    "reportHoldHint": "Podržaním nahlásite problém",
+    "reportIssuePrompt": "Našli ste chybu alebo chcete navrhnúť zlepšenie?",
+    "reportIssueHint": "Povedzte nám o tom",
+    "reportIssuePicture": "Obrázok obrazovky, ktorý sa pripojí k hláseniu",
+    "reportIssueRemovePicture": "Odstrániť obrázok",
+    "reportIssuePictureFailed": "Nepodarilo sa nám odfotiť vašu obrazovku. Stále môžete odoslať svoje hlásenie.",
+    "reportIssueSend": "Odoslať podpore",
+    "reportIssueSent": "Vaše hlásenie bolo odoslané podpore",
+    "askForPerson": "Požiadať o osobu",
+    "askForPersonMessage": "Chcel by som hovoriť s osobou."
 }

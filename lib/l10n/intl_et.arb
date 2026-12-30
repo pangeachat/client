@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-30 10:02:57.645578",
+    "@@last_modified": "2026-12-30 13:46:39.311950",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10108,5 +10108,16 @@
     "xpKindCalls": "Kõned/videokõned",
     "xpKindPracticeExercises": "Harjutused",
     "openCanDoPage": "Ava {canDo} leht",
-    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta."
+    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta.",
+    "reportIssue": "Teata probleemist",
+    "reportHoldHint": "Hoia all, et probleemist teatada",
+    "reportIssuePrompt": "Kas leidsid vea või soovid parendust pakkuda?",
+    "reportIssueHint": "Räägi meile sellest",
+    "reportIssuePicture": "Ekraanipilt, mis käib teatega kaasas",
+    "reportIssueRemovePicture": "Eemalda pilt",
+    "reportIssuePictureFailed": "Me ei saanud teie ekraanist pilti teha. Saate siiski oma teate saata.",
+    "reportIssueSend": "Saada toele",
+    "reportIssueSent": "Teie teade saadeti toele",
+    "askForPerson": "Küsi inimest",
+    "askForPersonMessage": "Sooviksin rääkida inimesega."
 }

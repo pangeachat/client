@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 10:02:58.367268",
+    "@@last_modified": "2026-12-30 13:46:42.110238",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10214,5 +10214,16 @@
     "xpKindCalls": "Hang-/videóhívások",
     "xpKindPracticeExercises": "Gyakorló feladatok",
     "openCanDoPage": "{canDo} oldal megnyitása",
-    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat."
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
+    "reportIssue": "Probléma jelentése",
+    "reportHoldHint": "Tartsa nyomva a probléma jelentéséhez",
+    "reportIssuePrompt": "Hibát talált, vagy javasolna egy fejlesztést?",
+    "reportIssueHint": "Meséljen róla",
+    "reportIssuePicture": "Képernyőfelvétel a jelentéshez",
+    "reportIssueRemovePicture": "Kép eltávolítása",
+    "reportIssuePictureFailed": "Nem sikerült képernyőfelvételt készíteni. A jelentést továbbra is elküldheti.",
+    "reportIssueSend": "Küldés a támogatásnak",
+    "reportIssueSent": "Jelentése elküldve a támogatásnak",
+    "askForPerson": "Kérjen egy személyt",
+    "askForPersonMessage": "Szeretnék egy személlyel beszélni."
 }

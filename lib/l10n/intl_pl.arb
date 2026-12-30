@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-30 10:03:02.475373",
+    "@@last_modified": "2026-12-30 13:46:49.177161",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10196,5 +10196,16 @@
     "xpKindCalls": "Rozmowy głosowe/wideo",
     "xpKindPracticeExercises": "Ćwiczenia praktyczne",
     "openCanDoPage": "Otwórz stronę {canDo}",
-    "sessionClosedToNewPlayers": "Za późno! Ta sesja nie może przyjmować nowych graczy."
+    "sessionClosedToNewPlayers": "Za późno! Ta sesja nie może przyjmować nowych graczy.",
+    "reportIssue": "Zgłoś problem",
+    "reportHoldHint": "Przytrzymaj, aby zgłosić problem",
+    "reportIssuePrompt": "Znalazłeś(-aś) błąd lub chcesz zasugerować ulepszenie?",
+    "reportIssueHint": "Opowiedz nam o tym",
+    "reportIssuePicture": "Zdjęcie ekranu, które dołączysz do zgłoszenia",
+    "reportIssueRemovePicture": "Usuń zdjęcie",
+    "reportIssuePictureFailed": "Nie udało nam się zrobić zdjęcia ekranu. Nadal możesz wysłać swoje zgłoszenie.",
+    "reportIssueSend": "Wyślij do pomocy technicznej",
+    "reportIssueSent": "Twoje zgłoszenie zostało wysłane do pomocy technicznej",
+    "askForPerson": "Poproś o rozmowę z osobą",
+    "askForPersonMessage": "Chciałbym/Chciałabym porozmawiać z osobą."
 }

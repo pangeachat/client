@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-30 10:02:56.151433",
+    "@@last_modified": "2026-12-30 13:46:38.361301",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Mga tawag sa tingog/video",
     "xpKindPracticeExercises": "Mga ehersisyo sa pagpraktis",
     "openCanDoPage": "Ablihi ang panid sa {canDo}",
-    "sessionClosedToNewPlayers": "Ulahi na! Kini nga sesyon dili na makadawat og bag-ong mga magdudula."
+    "sessionClosedToNewPlayers": "Ulahi na! Kini nga sesyon dili na makadawat og bag-ong mga magdudula.",
+    "reportIssue": "I-report ang isyu",
+    "reportHoldHint": "Padayon sa pagpugong aron i-report ang isyu",
+    "reportIssuePrompt": "Nakakita ka ba og bug, o gusto ka ba mosugyot og kalamboan?",
+    "reportIssueHint": "Sultihi kami bahin niini",
+    "reportIssuePicture": "Hulagway sa imong screen nga kauban sa report",
+    "reportIssueRemovePicture": "Kuhaa ang hulagway",
+    "reportIssuePictureFailed": "Dili kami makakuha og hulagway sa imong screen. Mahimo gihapon nimo ipadala ang imong report.",
+    "reportIssueSend": "Ipadala sa suporta",
+    "reportIssueSent": "Ang imong report gipadala sa suporta",
+    "askForPerson": "Pangayo og tawo",
+    "askForPersonMessage": "Gusto ko makig-istorya sa usa ka tawo."
 }

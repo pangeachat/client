@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-30 10:02:56.196052",
+    "@@last_modified": "2026-12-30 13:46:38.710057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Galwadau llais/fideo",
     "xpKindPracticeExercises": "Ymarferion ymarfer",
     "openCanDoPage": "Agor tudalen {canDo}",
-    "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd."
+    "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd.",
+    "reportIssue": "Adrodd am broblem",
+    "reportHoldHint": "Daliwch i ddal i adrodd am broblem",
+    "reportIssuePrompt": "A wnaethoch chi ddod o hyd i nam, neu a ydych chi eisiau awgrymu gwelliant?",
+    "reportIssueHint": "Dywedwch wrthym amdano",
+    "reportIssuePicture": "Llun o'ch sgrin sy'n cyd-fynd â'r adroddiad",
+    "reportIssueRemovePicture": "Tynnu llun",
+    "reportIssuePictureFailed": "Ni allem dynnu llun o'ch sgrin. Gallwch barhau i anfon eich adroddiad.",
+    "reportIssueSend": "Anfon at gymorth",
+    "reportIssueSent": "Anfonwyd eich adroddiad at gymorth",
+    "askForPerson": "Gofyn am berson",
+    "askForPersonMessage": "Hoffwn siarad â pherson."
 }

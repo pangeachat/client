@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:57.757179",
+    "@@last_modified": "2026-12-30 13:46:41.267312",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11019,5 +11019,16 @@
     "xpKindCalls": "שיחות קול/וידאו",
     "xpKindPracticeExercises": "תרגולי תרגול",
     "openCanDoPage": "פתח את דף {canDo}",
-    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים."
+    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים.",
+    "reportIssue": "דווח על בעיה",
+    "reportHoldHint": "המשך להחזיק כדי לדווח על בעיה",
+    "reportIssuePrompt": "מצאת באג, או שברצונך להציע שיפור?",
+    "reportIssueHint": "ספר לנו על כך",
+    "reportIssuePicture": "תמונה של המסך שלך שתצורף לדיווח",
+    "reportIssueRemovePicture": "הסר תמונה",
+    "reportIssuePictureFailed": "לא הצלחנו לצלם את המסך שלך. עדיין תוכל לשלוח את הדיווח שלך.",
+    "reportIssueSend": "שלח לתמיכה",
+    "reportIssueSent": "הדיווח שלך נשלח לתמיכה",
+    "askForPerson": "בקש נציג אנושי",
+    "askForPersonMessage": "אני רוצה לדבר עם נציג אנושי."
 }

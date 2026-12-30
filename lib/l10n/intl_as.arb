@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-30 10:02:55.507261",
+    "@@last_modified": "2026-12-30 13:46:37.803914",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "ভইচ/ভিডিঅ' কল",
     "xpKindPracticeExercises": "অনুশীলনৰ ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খোলক",
-    "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।"
+    "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।",
+    "reportIssue": "এটা সমস্যাৰ বিষয়ে জনাওক",
+    "reportHoldHint": "এটা সমস্যাৰ বিষয়ে জনাবলৈ টিপি ধৰি থাকক",
+    "reportIssuePrompt": "আপুনি কিবা ভুল পালে নেকি, বা আপুনি কিবা উন্নতিৰ পৰামৰ্শ দিব বিচাৰে নেকি?",
+    "reportIssueHint": "আমাৰ সৈতে এই বিষয়ে কথা পাতক",
+    "reportIssuePicture": "আপোনাৰ স্ক্ৰীণৰ ছবি যিটো ৰিপ'ৰ্টৰ সৈতে যায়",
+    "reportIssueRemovePicture": "ছবি আঁতৰাওক",
+    "reportIssuePictureFailed": "আমি আপোনাৰ স্ক্ৰীণৰ ছবি ল'ব নোৱাৰিলোঁ। আপুনি এতিয়াও আপোনাৰ ৰিপ'ৰ্ট পঠিয়াব পাৰে।",
+    "reportIssueSend": "সমৰ্থনলৈ পঠিয়াওক",
+    "reportIssueSent": "আপোনাৰ ৰিপ'ৰ্ট সমৰ্থনলৈ পঠিওৱা হ'ল",
+    "askForPerson": "এজন ব্যক্তি বিচাৰক",
+    "askForPersonMessage": "মই এজন ব্যক্তিৰ সৈতে কথা পাতিব বিচাৰোঁ।"
 }

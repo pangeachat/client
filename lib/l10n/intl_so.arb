@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-30 10:03:04.045036",
+    "@@last_modified": "2026-12-30 13:46:51.642066",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Wicitaanada codka/fiidiyowga",
     "xpKindPracticeExercises": "Layliyada tababarka",
     "openCanDoPage": "Fur bogga {canDo}",
-    "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub."
+    "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub.",
+    "reportIssue": "Ka warbixi arrin",
+    "reportHoldHint": "Sii wad haynta si aad uga warbixiso arrin",
+    "reportIssuePrompt": "Ma heshay cilad, mise waxaad doonaysaa inaad soo jeediso horumarin?",
+    "reportIssueHint": "Noo sheeg",
+    "reportIssuePicture": "Sawirka shaashaddaada ee la socda warbixinta",
+    "reportIssueRemovePicture": "Ka saar sawirka",
+    "reportIssuePictureFailed": "Kama qaadi karin sawir shaashaddaada. Wali waad soo diri kartaa warbixintaada.",
+    "reportIssueSend": "U dir taageerada",
+    "reportIssueSent": "Warbixintaada waxaa loo diray taageerada",
+    "askForPerson": "Weydii qof",
+    "askForPersonMessage": "Waxaan jeclaan lahaa inaan la hadlo qof."
 }

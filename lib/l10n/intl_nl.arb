@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:01.521047",
+    "@@last_modified": "2026-12-30 13:46:48.261065",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,16 @@
     "xpKindCalls": "Spraak-/videogesprekken",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Open {canDo}-pagina",
-    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren."
+    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren.",
+    "reportIssue": "Meld een probleem",
+    "reportHoldHint": "Blijf vasthouden om een probleem te melden",
+    "reportIssuePrompt": "Heb je een bug gevonden, of wil je een verbetering voorstellen?",
+    "reportIssueHint": "Vertel het ons",
+    "reportIssuePicture": "Schermafbeelding die bij het rapport hoort",
+    "reportIssueRemovePicture": "Afbeelding verwijderen",
+    "reportIssuePictureFailed": "We konden geen schermafbeelding maken. Je kunt je rapport nog steeds versturen.",
+    "reportIssueSend": "Verstuur naar support",
+    "reportIssueSent": "Je rapport is naar support verstuurd",
+    "askForPerson": "Vraag om een persoon",
+    "askForPersonMessage": "Ik wil graag met een persoon spreken."
 }

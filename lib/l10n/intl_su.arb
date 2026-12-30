@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-30 10:03:03.609509",
+    "@@last_modified": "2026-12-30 13:46:53.088529",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Telepon sora/video",
     "xpKindPracticeExercises": "Latihan prakték",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Kacida telat! Sési ieu teu tiasa nampi pamaén énggal."
+    "sessionClosedToNewPlayers": "Kacida telat! Sési ieu teu tiasa nampi pamaén énggal.",
+    "reportIssue": "Laporkeun masalah",
+    "reportHoldHint": "Tahan terus pikeun ngalaporkeun masalah",
+    "reportIssuePrompt": "Naha anjeun mendakan bug, atanapi anjeun hoyong nyarankeun perbaikan?",
+    "reportIssueHint": "Caritakeun ka kami",
+    "reportIssuePicture": "Gambar layar anjeun anu ngiringan laporan",
+    "reportIssueRemovePicture": "Hapus gambar",
+    "reportIssuePictureFailed": "Kami henteu tiasa nyandak gambar layar anjeun. Anjeun masih tiasa ngirim laporan anjeun.",
+    "reportIssueSend": "Kirim ka dukungan",
+    "reportIssueSent": "Laporan anjeun parantos dikirim ka dukungan",
+    "askForPerson": "Tanya ka jalma",
+    "askForPersonMessage": "Abdi hoyong ngobrol sareng jalma."
 }

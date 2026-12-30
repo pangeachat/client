@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-30 10:02:59.741250",
+    "@@last_modified": "2026-12-30 13:46:44.451989",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Дауыстық/бейне қоңыраулар",
     "xpKindPracticeExercises": "Тәжірибелік жаттығулар",
     "openCanDoPage": "{canDo} бетін ашу",
-    "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды."
+    "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды.",
+    "reportIssue": "Мәселе туралы хабарлау",
+    "reportHoldHint": "Мәселе туралы хабарлау үшін ұстап тұрыңыз",
+    "reportIssuePrompt": "Қате таптыңыз ба немесе жақсартуды ұсынғыңыз келе ме?",
+    "reportIssueHint": "Бізге айтыңыз",
+    "reportIssuePicture": "Есеппен бірге экранның суреті",
+    "reportIssueRemovePicture": "Суретті жою",
+    "reportIssuePictureFailed": "Экранның суретін түсіре алмадық. Есебіңізді әлі де жібере аласыз.",
+    "reportIssueSend": "Қолдау қызметіне жіберу",
+    "reportIssueSent": "Есебіңіз қолдау қызметіне жіберілді",
+    "askForPerson": "Адамды сұрау",
+    "askForPersonMessage": "Мен адаммен сөйлескім келеді."
 }

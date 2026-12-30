@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-30 10:02:56.188477",
+    "@@last_modified": "2026-12-30 13:46:38.628402",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11025,5 +11025,16 @@
     "xpKindCalls": "Tale-/videoopkald",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åbn {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere.",
+    "reportIssue": "Rapportér et problem",
+    "reportHoldHint": "Bliv ved med at holde for at rapportere et problem",
+    "reportIssuePrompt": "Fandt du en fejl, eller vil du foreslå en forbedring?",
+    "reportIssueHint": "Fortæl os om det",
+    "reportIssuePicture": "Billede af din skærm, der følger med rapporten",
+    "reportIssueRemovePicture": "Fjern billede",
+    "reportIssuePictureFailed": "Vi kunne ikke tage et billede af din skærm. Du kan stadig sende din rapport.",
+    "reportIssueSend": "Send til support",
+    "reportIssueSent": "Din rapport blev sendt til support",
+    "askForPerson": "Spørg efter en person",
+    "askForPersonMessage": "Jeg vil gerne tale med en person."
 }

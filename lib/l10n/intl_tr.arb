@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-30 10:03:04.128181",
+    "@@last_modified": "2026-12-30 13:46:52.888907",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10409,5 +10409,16 @@
     "xpKindCalls": "Sesli/görüntülü aramalar",
     "xpKindPracticeExercises": "Alıştırma egzersizleri",
     "openCanDoPage": "{canDo} sayfasını aç",
-    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez."
+    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez.",
+    "reportIssue": "Bir sorun bildir",
+    "reportHoldHint": "Bir sorun bildirmek için basılı tutmaya devam edin",
+    "reportIssuePrompt": "Bir hata mı buldunuz yoksa bir iyileştirme mi önermek istiyorsunuz?",
+    "reportIssueHint": "Bize bundan bahsedin",
+    "reportIssuePicture": "Raporla birlikte ekranınızın resmi",
+    "reportIssueRemovePicture": "Resmi kaldır",
+    "reportIssuePictureFailed": "Ekranınızın resmini çekemedik. Raporunuzu yine de gönderebilirsiniz.",
+    "reportIssueSend": "Desteğe gönder",
+    "reportIssueSent": "Raporunuz desteğe gönderildi",
+    "askForPerson": "Bir kişi isteyin",
+    "askForPersonMessage": "Bir kişiyle konuşmak istiyorum."
 }

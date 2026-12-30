@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 10:02:58.480638",
+    "@@last_modified": "2026-12-30 13:46:42.269343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Apèl vokal/videyo",
     "xpKindPracticeExercises": "Egzèsis pratik",
     "openCanDoPage": "Louvri paj {canDo}",
-    "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè."
+    "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè.",
+    "reportIssue": "Rapòte yon pwoblèm",
+    "reportHoldHint": "Kontinye kenbe pou rapòte yon pwoblèm",
+    "reportIssuePrompt": "Èske w jwenn yon ensèk, oswa ou vle sijere yon amelyorasyon?",
+    "reportIssueHint": "Di nou sa",
+    "reportIssuePicture": "Foto ekran ou ki akonpaye rapò a",
+    "reportIssueRemovePicture": "Retire foto",
+    "reportIssuePictureFailed": "Nou pa t ka pran yon foto ekran ou. Ou ka toujou voye rapò w la.",
+    "reportIssueSend": "Voye bay sipò",
+    "reportIssueSent": "Rapò w la te voye bay sipò",
+    "askForPerson": "Mande pou yon moun",
+    "askForPersonMessage": "Mwen ta renmen pale ak yon moun."
 }

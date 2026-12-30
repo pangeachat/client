@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-30 10:03:04.964016",
+    "@@last_modified": "2026-12-30 13:46:54.540943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "ئاۋازلىق/سىنلىق تېلېفونلار",
     "xpKindPracticeExercises": "مەشقىي كۆنۈكمىلەر",
     "openCanDoPage": "{canDo} بېتىنى ئېچىڭ",
-    "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ."
+    "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ.",
+    "reportIssue": "بىر مەسىلە دوكلات قىلىڭ",
+    "reportHoldHint": "بىر مەسىلە دوكلات قىلىش ئۈچۈن تۇتۇپ تۇرۇڭ",
+    "reportIssuePrompt": "سىز بىر خاتالىق بايقىدىڭىزمۇ ياكى بىر ياخشىلاشنى تەكلىپ قىلماقچىمۇ؟",
+    "reportIssueHint": "بىزگە بۇ ھەقتە سۆزلەپ بېرىڭ",
+    "reportIssuePicture": "دوكلات بىلەن بىللە كېتىدىغان ئېكرانىڭىزنىڭ رەسىمى",
+    "reportIssueRemovePicture": "رەسىمنى ئۆچۈرۈڭ",
+    "reportIssuePictureFailed": "بىز ئېكرانىڭىزنىڭ رەسىمىنى تارتالمىدۇق. سىز يەنىلا دوكلاتىڭىزنى ئەۋەتەلەيسىز.",
+    "reportIssueSend": "ياردەمگە ئەۋەتىڭ",
+    "reportIssueSent": "دوكلاتىڭىز ياردەمگە ئەۋەتىلدى",
+    "askForPerson": "بىر ئادەمنى تەلەپ قىلىڭ",
+    "askForPersonMessage": "مەن بىر ئادەم بىلەن پاراڭلاشماقچى."
 }

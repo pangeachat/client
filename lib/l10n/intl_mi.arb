@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-30 10:03:00.944586",
+    "@@last_modified": "2026-12-30 13:46:47.546257",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Waea reo/ataata",
     "xpKindPracticeExercises": "Ngā mahi whakaharatau",
     "openCanDoPage": "Whakatuwheratia te whārangi {canDo}",
-    "sessionClosedToNewPlayers": "Kua roa rawa! Kāore e taea e tēnei hui te tango i ngā kaitākaro hōu."
+    "sessionClosedToNewPlayers": "Kua roa rawa! Kāore e taea e tēnei hui te tango i ngā kaitākaro hōu.",
+    "reportIssue": "Ripoata he take",
+    "reportHoldHint": "Kia mau ki te pupuri ki te ripoata i tētahi take",
+    "reportIssuePrompt": "I kitea e koe he pūngāwerewere, kei te hiahia rānei koe ki te kī mai i tētahi whakapainga?",
+    "reportIssueHint": "Kōrerohia mai ki a mātou",
+    "reportIssuePicture": "He pikitia o tō mata e hāngai ana ki te ripoata",
+    "reportIssueRemovePicture": "Tangohia te pikitia",
+    "reportIssuePictureFailed": "Kāore i taea e mātou te tango pikitia o tō mata. Ka taea tonu e koe te tuku i tō ripoata.",
+    "reportIssueSend": "Tukua ki te tautoko",
+    "reportIssueSent": "Kua tukuna tō ripoata ki te tautoko",
+    "askForPerson": "Pātai mō tētahi tangata",
+    "askForPersonMessage": "Kei te pirangi au ki te kōrero ki tētahi tangata."
 }

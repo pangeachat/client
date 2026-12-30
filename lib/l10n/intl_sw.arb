@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-30 10:03:04.190701",
+    "@@last_modified": "2026-12-30 13:46:52.353418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Simu za sauti/video",
     "xpKindPracticeExercises": "Mazoezi ya kufanya",
     "openCanDoPage": "Fungua ukurasa wa {canDo}",
-    "sessionClosedToNewPlayers": "Umechelewa! Kipindi hiki hakiwezi kupokea wachezaji wapya."
+    "sessionClosedToNewPlayers": "Umechelewa! Kipindi hiki hakiwezi kupokea wachezaji wapya.",
+    "reportIssue": "Ripoti tatizo",
+    "reportHoldHint": "Endelea kushikilia ili kuripoti tatizo",
+    "reportIssuePrompt": "Je, umepata hitilafu, au unataka kupendekeza uboreshaji?",
+    "reportIssueHint": "Tuambie kuhusu hilo",
+    "reportIssuePicture": "Picha ya skrini yako inayoambatana na ripoti",
+    "reportIssueRemovePicture": "Ondoa picha",
+    "reportIssuePictureFailed": "Hatukuweza kupiga picha ya skrini yako. Bado unaweza kutuma ripoti yako.",
+    "reportIssueSend": "Tuma kwa usaidizi",
+    "reportIssueSent": "Ripoti yako imetumwa kwa usaidizi",
+    "askForPerson": "Omba mtu",
+    "askForPersonMessage": "Ningependa kuzungumza na mtu."
 }

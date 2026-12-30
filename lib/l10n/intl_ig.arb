@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-30 10:02:59.306145",
+    "@@last_modified": "2026-12-30 13:46:43.632533",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Oku olu/vidiyo",
     "xpKindPracticeExercises": "Mmega ahụ omume",
     "openCanDoPage": "Mepee ibe {canDo}",
-    "sessionClosedToNewPlayers": "Oge agafeela! Nzukọ a enweghị ike ịnabata ndị egwuregwu ọhụrụ."
+    "sessionClosedToNewPlayers": "Oge agafeela! Nzukọ a enweghị ike ịnabata ndị egwuregwu ọhụrụ.",
+    "reportIssue": "Kọọ nsogbu",
+    "reportHoldHint": "Jide ka ị kọọ nsogbu",
+    "reportIssuePrompt": "Ị hụrụ ahụhụ, ka ị chọrọ ịtụ aro mmezi?",
+    "reportIssueHint": "Gwa anyị maka ya",
+    "reportIssuePicture": "Foto ihuenyo gị na-eso akụkọ ahụ",
+    "reportIssueRemovePicture": "Wepụ foto",
+    "reportIssuePictureFailed": "Anyị enweghị ike ịse foto ihuenyo gị. Ị ka nwere ike izipu akụkọ gị.",
+    "reportIssueSend": "Zipụ na nkwado",
+    "reportIssueSent": "Ezigara akụkọ gị na nkwado",
+    "askForPerson": "Jụọ maka mmadụ",
+    "askForPersonMessage": "Ọ ga-amasị m ịgwa mmadụ okwu."
 }

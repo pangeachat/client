@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-30 10:03:00.771085",
+    "@@last_modified": "2026-12-30 13:46:46.557217",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Гласовни/видео повици",
     "xpKindPracticeExercises": "Вежби за пракса",
     "openCanDoPage": "Отвори ја страницата {canDo}",
-    "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи."
+    "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи.",
+    "reportIssue": "Пријави проблем",
+    "reportHoldHint": "Продолжете да држите за да пријавите проблем",
+    "reportIssuePrompt": "Дали најдовте грешка или сакате да предложите подобрување?",
+    "reportIssueHint": "Кажете ни за тоа",
+    "reportIssuePicture": "Слика од вашиот екран што оди со извештајот",
+    "reportIssueRemovePicture": "Отстрани слика",
+    "reportIssuePictureFailed": "Не можевме да направиме слика од вашиот екран. Сепак можете да го испратите вашиот извештај.",
+    "reportIssueSend": "Испрати до поддршка",
+    "reportIssueSent": "Вашиот извештај е испратен до поддршка",
+    "askForPerson": "Побарајте лице",
+    "askForPersonMessage": "Би сакал да разговарам со некое лице."
 }

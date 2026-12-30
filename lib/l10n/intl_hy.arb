@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 10:02:58.797344",
+    "@@last_modified": "2026-12-30 13:46:43.326116",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Ձայնային/տեսազանգեր",
     "xpKindPracticeExercises": "Գործնական վարժություններ",
     "openCanDoPage": "Բացել {canDo} էջը",
-    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:"
+    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:",
+    "reportIssue": "Խնդիրի մասին հայտնել",
+    "reportHoldHint": "Շարունակեք պահել՝ խնդրի մասին հայտնելու համար",
+    "reportIssuePrompt": "Սխալ եք գտել, թե՞ ցանկանում եք բարելավում առաջարկել։",
+    "reportIssueHint": "Պատմեք մեզ այդ մասին",
+    "reportIssuePicture": "Ձեր էկրանի նկարը, որը կցվում է հաշվետվությանը",
+    "reportIssueRemovePicture": "Հեռացնել նկարը",
+    "reportIssuePictureFailed": "Մենք չկարողացանք նկարել ձեր էկրանը։ Դուք դեռ կարող եք ուղարկել ձեր հաշվետվությունը։",
+    "reportIssueSend": "Ուղարկել աջակցությանը",
+    "reportIssueSent": "Ձեր հաշվետվությունն ուղարկվել է աջակցությանը",
+    "askForPerson": "Խնդրել անձնակազմի անդամի",
+    "askForPersonMessage": "Ես կցանկանայի խոսել անձնակազմի անդամի հետ։"
 }

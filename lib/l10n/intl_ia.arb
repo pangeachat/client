@@ -1323,7 +1323,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-30 10:02:58.915747",
+    "@@last_modified": "2026-12-30 13:46:42.446027",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11041,5 +11041,16 @@
     "xpKindCalls": "Appellos vocal/video",
     "xpKindPracticeExercises": "Exercitios de practica",
     "openCanDoPage": "Aperir pagina de {canDo}",
-    "sessionClosedToNewPlayers": "Troppo tarde! Iste session non pote prender nove jocatores."
+    "sessionClosedToNewPlayers": "Troppo tarde! Iste session non pote prender nove jocatores.",
+    "reportIssue": "Reportar un problema",
+    "reportHoldHint": "Continua a tener premite pro reportar un problema",
+    "reportIssuePrompt": "Ha tu trovate un error, o vole tu suggerer un melioration?",
+    "reportIssueHint": "Dice nos de illo",
+    "reportIssuePicture": "Imagine de tu schermo que accompania le reporto",
+    "reportIssueRemovePicture": "Remover imagine",
+    "reportIssuePictureFailed": "Nos non poteva prender un imagine de tu schermo. Tu pote ancora inviar tu reporto.",
+    "reportIssueSend": "Inviar al supporto",
+    "reportIssueSent": "Tu reporto esseva inviate al supporto",
+    "askForPerson": "Demandar un persona",
+    "askForPersonMessage": "Io volerea parlar con un persona."
 }

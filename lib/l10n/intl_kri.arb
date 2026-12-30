@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 10:03:00.180726",
+    "@@last_modified": "2026-12-30 13:46:45.037325",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Voys/vidio kɔl dɛn",
     "xpKindPracticeExercises": "Pratkis ɛksasayz dɛn",
     "openCanDoPage": "Ɔpen {canDo} pej",
-    "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas."
+    "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas.",
+    "reportIssue": "Report wan problem",
+    "reportHoldHint": "Kip de hol fɔ report wan problem",
+    "reportIssuePrompt": "Yu fɛn wan bug, ɔ yu want fɔ gi wan advays fɔ bɛtɛ?",
+    "reportIssueHint": "Tɛl wi bɔt am",
+    "reportIssuePicture": "Pikchɔ pan yu skrin we de wit di report",
+    "reportIssueRemovePicture": "Pul pikchɔ",
+    "reportIssuePictureFailed": "Wi nɔ ebul tek pikchɔ pan yu skrin. Yu stil ebul sɛn yu report.",
+    "reportIssueSend": "Sɛn to sɔpɔt",
+    "reportIssueSent": "Yu report dɔn go to sɔpɔt",
+    "askForPerson": "Aks fɔ pɔsin",
+    "askForPersonMessage": "A want fɔ tɔk to wan pɔsin."
 }

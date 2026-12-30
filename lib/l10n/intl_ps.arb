@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-30 10:03:02.349400",
+    "@@last_modified": "2026-12-30 13:46:50.499803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "غږیز/ویډیويي زنګونه",
     "xpKindPracticeExercises": "تمرینونه",
     "openCanDoPage": "{canDo} پاڼه پرانیزئ",
-    "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی."
+    "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی.",
+    "reportIssue": "د یوې ستونزې راپور ورکړئ",
+    "reportHoldHint": "د یوې ستونزې راپور ورکولو لپاره نیول دوام ورکړئ",
+    "reportIssuePrompt": "ایا تاسو کومه تېروتنه وموندله، یا غواړئ چې کومه ښه والی وړاندیز کړئ؟",
+    "reportIssueHint": "موږ ته یې ووایاست",
+    "reportIssuePicture": "ستاسو د سکرین عکس چې د راپور سره ځي",
+    "reportIssueRemovePicture": "عکس لرې کړئ",
+    "reportIssuePictureFailed": "موږ ونه شو کړای ستاسو د سکرین عکس واخلو. تاسو بیا هم کولی شئ خپل راپور واستوئ.",
+    "reportIssueSend": "ملاتړ ته واستوئ",
+    "reportIssueSent": "ستاسو راپور ملاتړ ته واستول شو",
+    "askForPerson": "د یو شخص غوښتنه وکړئ",
+    "askForPersonMessage": "زه غواړم له یو شخص سره خبرې وکړم."
 }

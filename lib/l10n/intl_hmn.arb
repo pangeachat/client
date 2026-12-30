@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-30 10:02:58.573186",
+    "@@last_modified": "2026-12-30 13:46:42.444985",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Kev hu xov tooj/video",
     "xpKindPracticeExercises": "Cov kev tawm dag zog",
     "openCanDoPage": "Qhib {canDo} nplooj ntawv",
-    "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab."
+    "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab.",
+    "reportIssue": "Qhia teeb meem",
+    "reportHoldHint": "Tuav ntxiv mus qhia teeb meem",
+    "reportIssuePrompt": "Koj puas pom ib qho yuam kev, lossis koj puas xav qhia ib qho kev txhim kho?",
+    "reportIssueHint": "Qhia rau peb paub",
+    "reportIssuePicture": "Daim duab ntawm koj lub vijtsam uas mus nrog daim ntawv qhia",
+    "reportIssueRemovePicture": "Tshem daim duab",
+    "reportIssuePictureFailed": "Peb tsis tuaj yeem thaij duab ntawm koj lub vijtsam. Koj tseem tuaj yeem xa koj daim ntawv qhia.",
+    "reportIssueSend": "Xa mus rau kev txhawb nqa",
+    "reportIssueSent": "Koj daim ntawv qhia tau raug xa mus rau kev txhawb nqa",
+    "askForPerson": "Thov ib tug neeg",
+    "askForPersonMessage": "Kuv xav tham nrog ib tug neeg."
 }

@@ -3495,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-30 10:02:55.396701",
+    "@@last_modified": "2026-12-30 13:46:36.835230",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10125,5 +10125,16 @@
     "xpKindCalls": "Галасавыя/відэа званкі",
     "xpKindPracticeExercises": "Практыкаванні",
     "openCanDoPage": "Адкрыць старонку {canDo}",
-    "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў."
+    "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў.",
+    "reportIssue": "Паведаміць пра праблему",
+    "reportHoldHint": "Працягвайце ўтрымліваць, каб паведаміць пра праблему",
+    "reportIssuePrompt": "Вы знайшлі памылку ці хочаце прапанаваць паляпшэнне?",
+    "reportIssueHint": "Раскажыце нам пра гэта",
+    "reportIssuePicture": "Здымак экрана, які дадаецца да справаздачы",
+    "reportIssueRemovePicture": "Выдаліць здымак",
+    "reportIssuePictureFailed": "Не ўдалося зрабіць здымак экрана. Вы ўсё яшчэ можаце адправіць справаздачу.",
+    "reportIssueSend": "Адправіць у службу падтрымкі",
+    "reportIssueSent": "Ваша справаздача адпраўлена ў службу падтрымкі",
+    "askForPerson": "Папрасіць чалавека",
+    "askForPersonMessage": "Я хацеў бы паразмаўляць з чалавекам."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 10:03:00.062167",
+    "@@last_modified": "2026-12-30 13:46:43.704841",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Telpon swara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Bukak kaca {canDo}",
-    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar."
+    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar.",
+    "reportIssue": "Laporake masalah",
+    "reportHoldHint": "Terus pencet kanggo nglaporake masalah",
+    "reportIssuePrompt": "Apa sampeyan nemokake bug, utawa pengin menehi saran perbaikan?",
+    "reportIssueHint": "Critakake marang kita",
+    "reportIssuePicture": "Gambar layar sampeyan sing ana gandhengane karo laporan",
+    "reportIssueRemovePicture": "Busak gambar",
+    "reportIssuePictureFailed": "Kita ora bisa njupuk gambar layar sampeyan. Sampeyan isih bisa ngirim laporan sampeyan.",
+    "reportIssueSend": "Kirim menyang dhukungan",
+    "reportIssueSent": "Laporan sampeyan wis dikirim menyang dhukungan",
+    "askForPerson": "Nyuwun wong",
+    "askForPersonMessage": "Aku pengin ngomong karo wong."
 }

@@ -52,6 +52,11 @@ class SettingsTokenParam extends TokenParam {
           subpage.startsWith('$_ignoreListPage/'),
   };
 
+  /// The page without the person it may name: the ignore list opened to block
+  /// someone carries their user id.
+  String get pageName =>
+      subpage.startsWith('$_ignoreListPage/') ? _ignoreListPage : subpage;
+
   final String subpage;
   final String? planId;
 

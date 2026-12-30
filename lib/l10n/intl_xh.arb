@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-30 10:03:05.203286",
+    "@@last_modified": "2026-12-30 13:46:54.705187",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Iifowuni zelizwi/zevidiyo",
     "xpKindPracticeExercises": "Imithambo yokuziqhelanisa",
     "openCanDoPage": "Vula iphepha le-{canDo}",
-    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha."
+    "sessionClosedToNewPlayers": "Kushiywe ixesha! Le seshoni ayinakwamkela abadlali abatsha.",
+    "reportIssue": "Bika ingxaki",
+    "reportHoldHint": "Qhubeka ubambe ukuze ubike ingxaki",
+    "reportIssuePrompt": "Ngaba ufumene isiphoso, okanye ufuna ukucebisa ngophuculo?",
+    "reportIssueHint": "Sixelele ngayo",
+    "reportIssuePicture": "Umfanekiso wesikrini sakho ohamba nengxelo",
+    "reportIssueRemovePicture": "Susa umfanekiso",
+    "reportIssuePictureFailed": "Asikwazanga ukuthatha umfanekiso wesikrini sakho. Usengayithumela ingxelo yakho.",
+    "reportIssueSend": "Thumela kwinkxaso",
+    "reportIssueSent": "Ingxelo yakho ithunyelwe kwinkxaso",
+    "askForPerson": "Cela umntu",
+    "askForPersonMessage": "Ndingathanda ukuthetha nomntu."
 }

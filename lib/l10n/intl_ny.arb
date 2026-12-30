@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 10:03:02.192014",
+    "@@last_modified": "2026-12-30 13:46:48.826240",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Maimidwe amawu/vidiyo",
     "xpKindPracticeExercises": "Zochita zolimbitsa thupi",
     "openCanDoPage": "Tsegulani tsamba la {canDo}",
-    "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano."
+    "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano.",
+    "reportIssue": "Fotokozani vuto",
+    "reportHoldHint": "Pitirizani kugwira kuti mufotokoze vuto",
+    "reportIssuePrompt": "Kodi mwapeza cholakwika, kapena mukufuna kupereka malingaliro?",
+    "reportIssueHint": "Tiuzeni za izi",
+    "reportIssuePicture": "Chithunzi cha chophimba chanu chomwe chikugwirizana ndi lipoti",
+    "reportIssueRemovePicture": "Chotsani chithunzi",
+    "reportIssuePictureFailed": "Sitikwanitsa kujambula chithunzi cha chophimba chanu. Mukhoza kutumizabe lipoti lanu.",
+    "reportIssueSend": "Tumizani ku thandizo",
+    "reportIssueSent": "Lipoti lanu latumizidwa ku thandizo",
+    "askForPerson": "Funsani munthu",
+    "askForPersonMessage": "Ndikufuna kulankhula ndi munthu."
 }

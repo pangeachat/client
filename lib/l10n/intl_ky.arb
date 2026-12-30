@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-30 10:03:00.104587",
+    "@@last_modified": "2026-12-30 13:46:45.725339",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Үн/видео чалуулар",
     "xpKindPracticeExercises": "Практикалык көнүгүүлөр",
     "openCanDoPage": "{canDo} барагын ачуу",
-    "sessionClosedToNewPlayers": "Кеч болуп калды! Бул сессияга жаңы оюнчулар кошула албайт."
+    "sessionClosedToNewPlayers": "Кеч болуп калды! Бул сессияга жаңы оюнчулар кошула албайт.",
+    "reportIssue": "Маселе тууралуу билдирүү",
+    "reportHoldHint": "Маселе тууралуу билдирүү үчүн кармап туруңуз",
+    "reportIssuePrompt": "Ката таптыңызбы же жакшыртууну сунуштагыңыз келеби?",
+    "reportIssueHint": "Бизге айтып бериңиз",
+    "reportIssuePicture": "Отчет менен кошо экрандын сүрөтү",
+    "reportIssueRemovePicture": "Сүрөттү алып салуу",
+    "reportIssuePictureFailed": "Экраныңыздын сүрөтүн тарта алган жокпуз. Отчетуңузду дагы деле жөнөтсөңүз болот.",
+    "reportIssueSend": "Колдоо кызматына жөнөтүү",
+    "reportIssueSent": "Отчетуңуз колдоо кызматына жөнөтүлдү",
+    "askForPerson": "Адамды сураңыз",
+    "askForPersonMessage": "Мен бир адам менен сүйлөшкүм келет."
 }

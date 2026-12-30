@@ -1898,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-30 10:02:59.534886",
+    "@@last_modified": "2026-12-30 13:46:44.689168",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11005,5 +11005,16 @@
     "xpKindCalls": "ხმოვანი/ვიდეო ზარები",
     "xpKindPracticeExercises": "სავარჯიშოები",
     "openCanDoPage": "გახსენით {canDo} გვერდი",
-    "sessionClosedToNewPlayers": "ძალიან გვიანია! ამ სესიაზე ახალი მოთამაშეების მიღება შეუძლებელია."
+    "sessionClosedToNewPlayers": "ძალიან გვიანია! ამ სესიაზე ახალი მოთამაშეების მიღება შეუძლებელია.",
+    "reportIssue": "პრობლემის შეტყობინება",
+    "reportHoldHint": "გააგრძელეთ დაჭერა პრობლემის შესატყობინებლად",
+    "reportIssuePrompt": "იპოვეთ შეცდომა, თუ გსურთ გაუმჯობესების შემოთავაზება?",
+    "reportIssueHint": "მოგვიყევით ამის შესახებ",
+    "reportIssuePicture": "თქვენი ეკრანის სურათი, რომელიც მოჰყვება მოხსენებას",
+    "reportIssueRemovePicture": "სურათის წაშლა",
+    "reportIssuePictureFailed": "ვერ შევძელით თქვენი ეკრანის სურათის გადაღება. თქვენ მაინც შეგიძლიათ გაგზავნოთ თქვენი მოხსენება.",
+    "reportIssueSend": "მხარდაჭერისთვის გაგზავნა",
+    "reportIssueSent": "თქვენი მოხსენება გაიგზავნა მხარდაჭერისთვის",
+    "askForPerson": "ადამიანის მოთხოვნა",
+    "askForPersonMessage": "მსურს ადამიანთან საუბარი."
 }

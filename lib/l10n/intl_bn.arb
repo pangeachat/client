@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:55.416911",
+    "@@last_modified": "2026-12-30 13:46:36.884892",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10733,5 +10733,16 @@
     "xpKindCalls": "ভয়েস/ভিডিও কল",
     "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
-    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।"
+    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।",
+    "reportIssue": "একটি সমস্যা রিপোর্ট করুন",
+    "reportHoldHint": "একটি সমস্যা রিপোর্ট করতে ধরে রাখুন",
+    "reportIssuePrompt": "আপনি কি কোনো বাগ খুঁজে পেয়েছেন, নাকি কোনো উন্নতির পরামর্শ দিতে চান?",
+    "reportIssueHint": "আমাদেরকে এটি সম্পর্কে বলুন",
+    "reportIssuePicture": "আপনার স্ক্রিনের ছবি যা রিপোর্টের সাথে যাবে",
+    "reportIssueRemovePicture": "ছবি সরান",
+    "reportIssuePictureFailed": "আমরা আপনার স্ক্রিনের ছবি নিতে পারিনি। আপনি এখনও আপনার রিপোর্ট পাঠাতে পারেন।",
+    "reportIssueSend": "সহায়তায় পাঠান",
+    "reportIssueSent": "আপনার রিপোর্ট সহায়তায় পাঠানো হয়েছে",
+    "askForPerson": "একজন ব্যক্তির জন্য জিজ্ঞাসা করুন",
+    "askForPersonMessage": "আমি একজন ব্যক্তির সাথে কথা বলতে চাই।"
 }

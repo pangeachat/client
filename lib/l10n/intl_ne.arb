@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-30 10:03:01.612640",
+    "@@last_modified": "2026-12-30 13:46:48.142237",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "भ्वाइस/भिडियो कलहरू",
     "xpKindPracticeExercises": "अभ्यास अभ्यासहरू",
     "openCanDoPage": "{canDo} पृष्ठ खोल्नुहोस्",
-    "sessionClosedToNewPlayers": "धेरै ढिलो भयो! यो सत्रले नयाँ खेलाडीहरू लिन सक्दैन।"
+    "sessionClosedToNewPlayers": "धेरै ढिलो भयो! यो सत्रले नयाँ खेलाडीहरू लिन सक्दैन।",
+    "reportIssue": "समस्या रिपोर्ट गर्नुहोस्",
+    "reportHoldHint": "समस्या रिपोर्ट गर्न होल्ड गरिरहनुहोस्",
+    "reportIssuePrompt": "के तपाईंले कुनै बग फेला पार्नुभयो, वा सुधारको सुझाव दिन चाहनुहुन्छ?",
+    "reportIssueHint": "हामीलाई यसको बारेमा बताउनुहोस्",
+    "reportIssuePicture": "तपाईंको स्क्रिनको तस्बिर जुन रिपोर्टसँग जान्छ",
+    "reportIssueRemovePicture": "तस्बिर हटाउनुहोस्",
+    "reportIssuePictureFailed": "हामीले तपाईंको स्क्रिनको तस्बिर लिन सकेनौं। तपाईं अझै पनि आफ्नो रिपोर्ट पठाउन सक्नुहुन्छ।",
+    "reportIssueSend": "समर्थनमा पठाउनुहोस्",
+    "reportIssueSent": "तपाईंको रिपोर्ट समर्थनमा पठाइएको छ",
+    "askForPerson": "एक व्यक्तिलाई सोध्नुहोस्",
+    "askForPersonMessage": "म एक व्यक्तिसँग कुरा गर्न चाहन्छु।"
 }

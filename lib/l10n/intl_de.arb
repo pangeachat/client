@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-30 10:02:56.225232",
+    "@@last_modified": "2026-12-30 13:46:37.824405",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10098,5 +10098,16 @@
     "xpKindCalls": "Sprach-/Videoanrufe",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "{canDo}-Seite öffnen",
-    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen."
+    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen.",
+    "reportIssue": "Problem melden",
+    "reportHoldHint": "Halten, um ein Problem zu melden",
+    "reportIssuePrompt": "Hast du einen Fehler gefunden oder möchtest du eine Verbesserung vorschlagen?",
+    "reportIssueHint": "Erzähl uns davon",
+    "reportIssuePicture": "Bildschirmfoto, das zum Bericht gehört",
+    "reportIssueRemovePicture": "Bild entfernen",
+    "reportIssuePictureFailed": "Wir konnten kein Bildschirmfoto aufnehmen. Du kannst deinen Bericht trotzdem senden.",
+    "reportIssueSend": "An den Support senden",
+    "reportIssueSent": "Dein Bericht wurde an den Support gesendet",
+    "askForPerson": "Eine Person anfragen",
+    "askForPersonMessage": "Ich möchte mit einer Person sprechen."
 }

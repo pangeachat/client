@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-30 10:03:05.055033",
+    "@@last_modified": "2026-12-30 13:46:54.851801",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10115,5 +10115,16 @@
     "xpKindCalls": "Ovozli/video qo'ng'iroqlar",
     "xpKindPracticeExercises": "Amaliy mashqlar",
     "openCanDoPage": "{canDo} sahifasini ochish",
-    "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi."
+    "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi.",
+    "reportIssue": "Muammo haqida xabar berish",
+    "reportHoldHint": "Muammo haqida xabar berish uchun ushlab turing",
+    "reportIssuePrompt": "Xato topdingizmi yoki yaxshilashni taklif qilasizmi?",
+    "reportIssueHint": "Bizga bu haqda ayting",
+    "reportIssuePicture": "Hisobot bilan birga yuboriladigan ekranning rasmi",
+    "reportIssueRemovePicture": "Rasmni olib tashlash",
+    "reportIssuePictureFailed": "Ekraningiz rasmini ololmadik. Hisobotingizni baribir yuborishingiz mumkin.",
+    "reportIssueSend": "Qo'llab-quvvatlash xizmatiga yuborish",
+    "reportIssueSent": "Hisobotingiz qo'llab-quvvatlash xizmatiga yuborildi",
+    "askForPerson": "Odamni so'rash",
+    "askForPersonMessage": "Men bir kishi bilan gaplashmoqchiman."
 }

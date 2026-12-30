@@ -250,14 +250,15 @@ class SettingsPagePanelToken extends PanelToken<SettingsTokenParam> {
     : super(PanelTypesEnum.settingspage, param);
 
   /// The page and its plan id are navigational; a gift link's promo code
-  /// names one person's gift, so it stays out of the name like any identity
-  /// field (google-analytics.instructions.md).
+  /// names one person's gift, and the ignore list's user id one person, so
+  /// both stay out of the name like any identity field
+  /// (google-analytics.instructions.md).
   @override
   String get screenName {
     final param = this.param;
     if (param == null) return type.name;
     final named = SettingsTokenParam(
-      subpage: param.subpage,
+      subpage: param.pageName,
       planId: param.planId,
     ).build();
     return '${type.name}:$named';

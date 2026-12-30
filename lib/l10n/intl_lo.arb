@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 10:03:00.703567",
+    "@@last_modified": "2026-12-30 13:46:45.988878",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "ການໂທດ້ວຍສຽງ/ວິດີໂອ",
     "xpKindPracticeExercises": "ແບບຝຶກຫັດ",
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
-    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ."
+    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
+    "reportIssue": "ລາຍງານບັນຫາ",
+    "reportHoldHint": "ກົດຄ້າງໄວ້ເພື່ອລາຍງານບັນຫາ",
+    "reportIssuePrompt": "ເຈົ້າພົບບັນຫາ ຫຼື ຕ້ອງການແນະນຳການປັບປຸງບໍ່?",
+    "reportIssueHint": "ບອກພວກເຮົາກ່ຽວກັບມັນ",
+    "reportIssuePicture": "ຮູບພາບໜ້າຈໍຂອງທ່ານທີ່ມາພ້ອມກັບລາຍງານ",
+    "reportIssueRemovePicture": "ລຶບຮູບພາບ",
+    "reportIssuePictureFailed": "ພວກເຮົາບໍ່ສາມາດຖ່າຍຮູບໜ້າຈໍຂອງທ່ານໄດ້. ທ່ານຍັງສາມາດສົ່ງລາຍງານຂອງທ່ານໄດ້.",
+    "reportIssueSend": "ສົ່ງຫາຝ່າຍຊ່ວຍເຫຼືອ",
+    "reportIssueSent": "ລາຍງານຂອງທ່ານຖືກສົ່ງໄປຫາຝ່າຍຊ່ວຍເຫຼືອແລ້ວ",
+    "askForPerson": "ຂໍຄົນ",
+    "askForPersonMessage": "ຂ້ອຍຢາກລົມກັບຄົນ."
 }

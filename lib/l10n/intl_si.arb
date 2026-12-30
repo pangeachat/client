@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-30 10:03:03.291347",
+    "@@last_modified": "2026-12-30 13:46:50.954449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "හඬ/වීඩියෝ ඇමතුම්",
     "xpKindPracticeExercises": "පුහුණු අභ්‍යාස",
     "openCanDoPage": "{canDo} පිටුව විවෘත කරන්න",
-    "sessionClosedToNewPlayers": "ප්‍රමාද වැඩියි! මෙම සැසියට නව ක්‍රීඩකයන් එක්විය නොහැක."
+    "sessionClosedToNewPlayers": "ප්‍රමාද වැඩියි! මෙම සැසියට නව ක්‍රීඩකයන් එක්විය නොහැක.",
+    "reportIssue": "ගැටලුවක් වාර්තා කරන්න",
+    "reportHoldHint": "ගැටලුවක් වාර්තා කිරීමට අල්ලාගෙන සිටින්න",
+    "reportIssuePrompt": "ඔබ දෝෂයක් සොයා ගත්තාද, නැතහොත් වැඩිදියුණු කිරීමක් යෝජනා කිරීමට අවශ්‍යද?",
+    "reportIssueHint": "ඒ ගැන අපට කියන්න",
+    "reportIssuePicture": "ඔබගේ තිරයේ වාර්තාව සමඟ යන පින්තූරය",
+    "reportIssueRemovePicture": "පින්තූරය ඉවත් කරන්න",
+    "reportIssuePictureFailed": "අපට ඔබගේ තිරයේ පින්තූරයක් ගැනීමට නොහැකි විය. ඔබට තවමත් ඔබගේ වාර්තාව යැවිය හැක.",
+    "reportIssueSend": "සහාය වෙත යවන්න",
+    "reportIssueSent": "ඔබගේ වාර්තාව සහාය වෙත යවන ලදී",
+    "askForPerson": "පුද්ගලයෙකු ඉල්ලන්න",
+    "askForPersonMessage": "මට පුද්ගලයෙකු සමඟ කතා කිරීමට අවශ්‍යයි."
 }

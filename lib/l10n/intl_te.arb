@@ -1285,7 +1285,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-30 10:03:03.998659",
+    "@@last_modified": "2026-12-30 13:46:52.193814",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11055,5 +11055,16 @@
     "xpKindCalls": "వాయిస్/వీడియో కాల్స్",
     "xpKindPracticeExercises": "అభ్యాస వ్యాయామాలు",
     "openCanDoPage": "{canDo} పేజీని తెరవండి",
-    "sessionClosedToNewPlayers": "చాలా ఆలస్యం! ఈ సెషన్‌లో కొత్త ఆటగాళ్లను తీసుకోలేము."
+    "sessionClosedToNewPlayers": "చాలా ఆలస్యం! ఈ సెషన్‌లో కొత్త ఆటగాళ్లను తీసుకోలేము.",
+    "reportIssue": "సమస్యను నివేదించండి",
+    "reportHoldHint": "సమస్యను నివేదించడానికి పట్టుకొని ఉండండి",
+    "reportIssuePrompt": "మీరు బగ్‌ను కనుగొన్నారా లేదా మెరుగుదలని సూచించాలనుకుంటున్నారా?",
+    "reportIssueHint": "దాని గురించి మాకు చెప్పండి",
+    "reportIssuePicture": "నివేదికతో పాటు మీ స్క్రీన్ చిత్రం",
+    "reportIssueRemovePicture": "చిత్రాన్ని తీసివేయండి",
+    "reportIssuePictureFailed": "మేము మీ స్క్రీన్ చిత్రాన్ని తీయలేకపోయాము. మీరు ఇప్పటికీ మీ నివేదికను పంపవచ్చు.",
+    "reportIssueSend": "మద్దతుకు పంపండి",
+    "reportIssueSent": "మీ నివేదిక మద్దతుకు పంపబడింది",
+    "askForPerson": "ఒక వ్యక్తిని అడగండి",
+    "askForPersonMessage": "నేను ఒక వ్యక్తితో మాట్లాడాలనుకుంటున్నాను."
 }

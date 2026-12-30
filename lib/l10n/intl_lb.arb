@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-30 10:03:00.229366",
+    "@@last_modified": "2026-12-30 13:46:46.049731",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Stëmm-/Video-Uriff",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "Säit {canDo} opmaachen",
-    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen."
+    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen.",
+    "reportIssue": "Problem mellen",
+    "reportHoldHint": "Weider drécken fir e Problem ze mellen",
+    "reportIssuePrompt": "Hues du e Feeler fonnt, oder wëlls du eng Verbesserung virschloen?",
+    "reportIssueHint": "Ziels eis doriwwer",
+    "reportIssuePicture": "Bild vun dengem Écran, dat mam Bericht geschéckt gëtt",
+    "reportIssueRemovePicture": "Bild ewechhuelen",
+    "reportIssuePictureFailed": "Mir konnten kee Bild vun dengem Écran maachen. Du kanns däi Bericht awer nach ëmmer schécken.",
+    "reportIssueSend": "Un de Support schécken",
+    "reportIssueSent": "Däi Bericht gouf un de Support geschéckt",
+    "askForPerson": "No enger Persoun froen",
+    "askForPersonMessage": "Ech hätt gär mat enger Persoun geschwat."
 }

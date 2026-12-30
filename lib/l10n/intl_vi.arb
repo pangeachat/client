@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:04.678647",
+    "@@last_modified": "2026-12-30 13:46:54.096029",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7462,5 +7462,16 @@
     "xpKindCalls": "Cuộc gọi thoại/video",
     "xpKindPracticeExercises": "Bài tập thực hành",
     "openCanDoPage": "Mở trang {canDo}",
-    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới."
+    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới.",
+    "reportIssue": "Báo cáo sự cố",
+    "reportHoldHint": "Giữ để báo cáo sự cố",
+    "reportIssuePrompt": "Bạn tìm thấy lỗi hay muốn đề xuất cải tiến?",
+    "reportIssueHint": "Hãy cho chúng tôi biết",
+    "reportIssuePicture": "Ảnh màn hình của bạn kèm theo báo cáo",
+    "reportIssueRemovePicture": "Xóa ảnh",
+    "reportIssuePictureFailed": "Chúng tôi không thể chụp ảnh màn hình của bạn. Bạn vẫn có thể gửi báo cáo.",
+    "reportIssueSend": "Gửi đến bộ phận hỗ trợ",
+    "reportIssueSent": "Báo cáo của bạn đã được gửi đến bộ phận hỗ trợ",
+    "askForPerson": "Yêu cầu hỗ trợ trực tiếp",
+    "askForPersonMessage": "Tôi muốn nói chuyện với một người."
 }

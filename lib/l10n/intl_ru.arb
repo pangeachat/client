@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-30 10:03:02.382530",
+    "@@last_modified": "2026-12-30 13:46:49.916433",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11081,5 +11081,16 @@
     "xpKindCalls": "Голосовые/видеозвонки",
     "xpKindPracticeExercises": "Практические упражнения",
     "openCanDoPage": "Открыть страницу {canDo}",
-    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков."
+    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
+    "reportIssue": "Сообщить о проблеме",
+    "reportHoldHint": "Удерживайте, чтобы сообщить о проблеме",
+    "reportIssuePrompt": "Вы нашли ошибку или хотите предложить улучшение?",
+    "reportIssueHint": "Расскажите нам об этом",
+    "reportIssuePicture": "Скриншот вашего экрана, который будет приложен к отчету",
+    "reportIssueRemovePicture": "Удалить изображение",
+    "reportIssuePictureFailed": "Не удалось сделать скриншот вашего экрана. Вы все равно можете отправить свой отчет.",
+    "reportIssueSend": "Отправить в поддержку",
+    "reportIssueSent": "Ваш отчет был отправлен в поддержку",
+    "askForPerson": "Попросить оператора",
+    "askForPersonMessage": "Я хотел бы поговорить с оператором."
 }

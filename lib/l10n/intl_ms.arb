@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-30 10:03:01.468602",
+    "@@last_modified": "2026-12-30 13:46:47.032330",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Panggilan suara/video",
     "xpKindPracticeExercises": "Latihan amali",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu."
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu.",
+    "reportIssue": "Laporkan masalah",
+    "reportHoldHint": "Terus pegang untuk melaporkan masalah",
+    "reportIssuePrompt": "Adakah anda menemui pepijat, atau adakah anda ingin mencadangkan penambahbaikan?",
+    "reportIssueHint": "Beritahu kami mengenainya",
+    "reportIssuePicture": "Gambar skrin anda yang disertakan dengan laporan",
+    "reportIssueRemovePicture": "Buang gambar",
+    "reportIssuePictureFailed": "Kami tidak dapat mengambil gambar skrin anda. Anda masih boleh menghantar laporan anda.",
+    "reportIssueSend": "Hantar kepada sokongan",
+    "reportIssueSent": "Laporan anda telah dihantar kepada sokongan",
+    "askForPerson": "Minta seseorang",
+    "askForPersonMessage": "Saya ingin bercakap dengan seseorang."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-30 10:02:55.529812",
+    "@@last_modified": "2026-12-30 13:46:36.905419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Гласови/видео разговори",
     "xpKindPracticeExercises": "Упражнения за практика",
     "openCanDoPage": "Отваряне на страницата {canDo}",
-    "sessionClosedToNewPlayers": "Твърде късно! Тази сесия не може да приема нови играчи."
+    "sessionClosedToNewPlayers": "Твърде късно! Тази сесия не може да приема нови играчи.",
+    "reportIssue": "Докладване на проблем",
+    "reportHoldHint": "Задръжте, за да докладвате проблем",
+    "reportIssuePrompt": "Открихте ли грешка или искате да предложите подобрение?",
+    "reportIssueHint": "Разкажете ни за това",
+    "reportIssuePicture": "Снимка на екрана, която придружава доклада",
+    "reportIssueRemovePicture": "Премахване на снимка",
+    "reportIssuePictureFailed": "Не успяхме да направим снимка на екрана ви. Все още можете да изпратите доклада си.",
+    "reportIssueSend": "Изпращане до поддръжката",
+    "reportIssueSent": "Докладът ви беше изпратен до поддръжката",
+    "askForPerson": "Поискайте да говорите с човек",
+    "askForPersonMessage": "Бих искал да говоря с човек."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:56.020834",
+    "@@last_modified": "2026-12-30 13:46:37.839022",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10238,5 +10238,16 @@
     "xpKindCalls": "Trucades de veu/vídeo",
     "xpKindPracticeExercises": "Exercicis de pràctica",
     "openCanDoPage": "Obre la pàgina {canDo}",
-    "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors."
+    "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors.",
+    "reportIssue": "Informar d'un problema",
+    "reportHoldHint": "Mantén premut per informar d'un problema",
+    "reportIssuePrompt": "Has trobat un error o vols suggerir una millora?",
+    "reportIssueHint": "Explica'ns-ho",
+    "reportIssuePicture": "Imatge de la pantalla que acompanya l'informe",
+    "reportIssueRemovePicture": "Eliminar imatge",
+    "reportIssuePictureFailed": "No hem pogut fer una captura de pantalla. Encara pots enviar el teu informe.",
+    "reportIssueSend": "Enviar a suport",
+    "reportIssueSent": "El teu informe s'ha enviat a suport",
+    "askForPerson": "Preguntar per una persona",
+    "askForPersonMessage": "M'agradaria parlar amb una persona."
 }

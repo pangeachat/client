@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-30 10:02:57.763823",
+    "@@last_modified": "2026-12-30 13:46:40.717862",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "વોઇસ/વિડિયો કૉલ્સ",
     "xpKindPracticeExercises": "પ્રેક્ટિસ કસરતો",
     "openCanDoPage": "{canDo} પેજ ખોલો",
-    "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી."
+    "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી.",
+    "reportIssue": "સમસ્યાની જાણ કરો",
+    "reportHoldHint": "સમસ્યાની જાણ કરવા માટે પકડી રાખો",
+    "reportIssuePrompt": "શું તમને કોઈ ભૂલ મળી, અથવા તમે કોઈ સુધારાનું સૂચન કરવા માંગો છો?",
+    "reportIssueHint": "અમને તેના વિશે કહો",
+    "reportIssuePicture": "તમારી સ્ક્રીનનું ચિત્ર જે રિપોર્ટ સાથે જાય છે",
+    "reportIssueRemovePicture": "ચિત્ર દૂર કરો",
+    "reportIssuePictureFailed": "અમે તમારી સ્ક્રીનનું ચિત્ર લઈ શક્યા નથી. તમે હજી પણ તમારો રિપોર્ટ મોકલી શકો છો.",
+    "reportIssueSend": "સપોર્ટને મોકલો",
+    "reportIssueSent": "તમારો રિપોર્ટ સપોર્ટને મોકલવામાં આવ્યો હતો",
+    "askForPerson": "વ્યક્તિ માટે પૂછો",
+    "askForPersonMessage": "હું કોઈ વ્યક્તિ સાથે વાત કરવા માંગુ છું."
 }

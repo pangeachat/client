@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-30 10:03:02.227416",
+    "@@last_modified": "2026-12-30 13:46:49.644324",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "ଭଏସ୍/ଭିଡିଓ କଲ୍",
     "xpKindPracticeExercises": "ଅଭ୍ୟାସ ଅଭ୍ୟାସ",
     "openCanDoPage": "{canDo} ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
-    "sessionClosedToNewPlayers": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି ସେସନ୍ ନୂଆ ଖେଳାଳିଙ୍କୁ ନେଇପାରିବ ନାହିଁ।"
+    "sessionClosedToNewPlayers": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି ସେସନ୍ ନୂଆ ଖେଳାଳିଙ୍କୁ ନେଇପାରିବ ନାହିଁ।",
+    "reportIssue": "ଏକ ସମସ୍ୟା ଜଣାନ୍ତୁ",
+    "reportHoldHint": "ଏକ ସମସ୍ୟା ଜଣାଇବା ପାଇଁ ଧରି ରଖନ୍ତୁ",
+    "reportIssuePrompt": "ଆପଣ କୌଣସି ତ୍ରୁଟି ପାଇଲେ କିମ୍ବା ଉନ୍ନତି ପାଇଁ କିଛି ପରାମର୍ଶ ଦେବାକୁ ଚାହୁଁଛନ୍ତି କି?",
+    "reportIssueHint": "ଆମକୁ ଏ ବିଷୟରେ କୁହନ୍ତୁ",
+    "reportIssuePicture": "ଆପଣଙ୍କ ସ୍କ୍ରିନର ଚିତ୍ର ଯାହା ରିପୋର୍ଟ ସହିତ ଯିବ",
+    "reportIssueRemovePicture": "ଚିତ୍ର ହଟାନ୍ତୁ",
+    "reportIssuePictureFailed": "ଆମେ ଆପଣଙ୍କ ସ୍କ୍ରିନର ଚିତ୍ର ନେଇପାରିଲୁ ନାହିଁ। ଆପଣ ତଥାପି ଆପଣଙ୍କ ରିପୋର୍ଟ ପଠାଇପାରିବେ।",
+    "reportIssueSend": "ସମର୍ଥନକୁ ପଠାନ୍ତୁ",
+    "reportIssueSent": "ଆପଣଙ୍କ ରିପୋର୍ଟ ସମର୍ଥନକୁ ପଠାଯାଇଛି",
+    "askForPerson": "ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ପଚାରନ୍ତୁ",
+    "askForPersonMessage": "ମୁଁ ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ସହିତ କଥା ହେବାକୁ ଚାହୁଁଛି।"
 }

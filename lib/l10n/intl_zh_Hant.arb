@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:04.991036",
+    "@@last_modified": "2026-12-30 13:46:54.511875",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10217,5 +10217,16 @@
     "xpKindCalls": "語音/視訊通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "開啟 {canDo} 頁面",
-    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。"
+    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。",
+    "reportIssue": "回報問題",
+    "reportHoldHint": "持續按住以回報問題",
+    "reportIssuePrompt": "您是否發現錯誤，或想提出改進建議？",
+    "reportIssueHint": "告訴我們詳情",
+    "reportIssuePicture": "隨報告附上的螢幕截圖",
+    "reportIssueRemovePicture": "移除圖片",
+    "reportIssuePictureFailed": "我們無法截取您的螢幕畫面。您仍然可以傳送報告。",
+    "reportIssueSend": "傳送給支援團隊",
+    "reportIssueSent": "您的報告已傳送給支援團隊",
+    "askForPerson": "尋求真人協助",
+    "askForPersonMessage": "我想與真人對話。"
 }

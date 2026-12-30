@@ -2519,7 +2519,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-30 10:03:02.426182",
+    "@@last_modified": "2026-12-30 13:46:49.617870",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11022,5 +11022,16 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercícios práticos",
     "openCanDoPage": "Abrir página {canDo}",
-    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sessão não pode aceitar novos jogadores."
+    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sessão não pode aceitar novos jogadores.",
+    "reportIssue": "Comunicar um problema",
+    "reportHoldHint": "Continue a segurar para comunicar um problema",
+    "reportIssuePrompt": "Encontrou um erro ou quer sugerir uma melhoria?",
+    "reportIssueHint": "Conte-nos",
+    "reportIssuePicture": "Imagem do seu ecrã que acompanha o relatório",
+    "reportIssueRemovePicture": "Remover imagem",
+    "reportIssuePictureFailed": "Não foi possível tirar uma imagem do seu ecrã. Pode enviar o seu relatório na mesma.",
+    "reportIssueSend": "Enviar para o suporte",
+    "reportIssueSent": "O seu relatório foi enviado para o suporte",
+    "askForPerson": "Pedir para falar com uma pessoa",
+    "askForPersonMessage": "Gostaria de falar com uma pessoa."
 }

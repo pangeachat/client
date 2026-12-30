@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 10:02:59.153819",
+    "@@last_modified": "2026-12-30 13:46:43.072952",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Radd-/myndsímtöl",
     "xpKindPracticeExercises": "Æfingar",
     "openCanDoPage": "Opna {canDo} síðu",
-    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum."
+    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum.",
+    "reportIssue": "Tilkynna vandamál",
+    "reportHoldHint": "Haltu inni til að tilkynna vandamál",
+    "reportIssuePrompt": "Fannst þér villa eða viltu stinga upp á endurbót?",
+    "reportIssueHint": "Segðu okkur frá því",
+    "reportIssuePicture": "Skjámynd sem fylgir tilkynningunni",
+    "reportIssueRemovePicture": "Fjarlægja mynd",
+    "reportIssuePictureFailed": "Við gátum ekki tekið mynd af skjánum þínum. Þú getur samt sent tilkynninguna þína.",
+    "reportIssueSend": "Senda á þjónustuver",
+    "reportIssueSent": "Tilkynningin þín var send á þjónustuver",
+    "askForPerson": "Biðja um að tala við mann",
+    "askForPersonMessage": "Ég vil gjarnan tala við mann."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-30 10:03:03.287259",
+    "@@last_modified": "2026-12-30 13:46:51.715481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Thirrje zanore/video",
     "xpKindPracticeExercises": "Ushtrime praktike",
     "openCanDoPage": "Hap faqen {canDo}",
-    "sessionClosedToNewPlayers": "Shumë vonë! Kjo seancë nuk mund të pranojë lojtarë të rinj."
+    "sessionClosedToNewPlayers": "Shumë vonë! Kjo seancë nuk mund të pranojë lojtarë të rinj.",
+    "reportIssue": "Raporto një problem",
+    "reportHoldHint": "Vazhdoni të mbani për të raportuar një problem",
+    "reportIssuePrompt": "Gjetët një gabim, apo dëshironi të sugjeroni një përmirësim?",
+    "reportIssueHint": "Na tregoni për të",
+    "reportIssuePicture": "Foto e ekranit tuaj që shoqëron raportin",
+    "reportIssueRemovePicture": "Hiq foton",
+    "reportIssuePictureFailed": "Nuk mundëm të bënim një foto të ekranit tuaj. Mund ta dërgoni ende raportin tuaj.",
+    "reportIssueSend": "Dërgo te mbështetja",
+    "reportIssueSent": "Raporti juaj u dërgua te mbështetja",
+    "askForPerson": "Kërko një person",
+    "askForPersonMessage": "Do të doja të flisja me një person."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-30 10:03:00.445316",
+    "@@last_modified": "2026-12-30 13:46:45.190610",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Voces/video vocat",
     "xpKindPracticeExercises": "Exercitationes practicae",
     "openCanDoPage": "Aperi paginam {canDo}",
-    "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest."
+    "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest.",
+    "reportIssue": "Refer difficultatem",
+    "reportHoldHint": "Tene ut difficultatem referas",
+    "reportIssuePrompt": "Num errorem invenisti, an emendationem suggerere vis?",
+    "reportIssueHint": "Dic nobis de eo",
+    "reportIssuePicture": "Imago scrinii tui quae cum relatione est",
+    "reportIssueRemovePicture": "Remove imaginem",
+    "reportIssuePictureFailed": "Imaginem scrinii tui capere non potuimus. Relationem tuam adhuc mittere potes.",
+    "reportIssueSend": "Mitte ad auxilium",
+    "reportIssueSent": "Relatio tua ad auxilium missa est",
+    "askForPerson": "Pete hominem",
+    "askForPersonMessage": "Vellem cum homine loqui."
 }

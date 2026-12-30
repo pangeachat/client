@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-30 10:02:55.520212",
+    "@@last_modified": "2026-12-30 13:46:36.578567",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10414,5 +10414,16 @@
     "xpKindCalls": "المكالمات الصوتية/المرئية",
     "xpKindPracticeExercises": "تمارين الممارسة",
     "openCanDoPage": "افتح صفحة {canDo}",
-    "sessionClosedToNewPlayers": "فات الأوان! لا يمكن لهذه الجلسة استقبال لاعبين جدد."
+    "sessionClosedToNewPlayers": "فات الأوان! لا يمكن لهذه الجلسة استقبال لاعبين جدد.",
+    "reportIssue": "الإبلاغ عن مشكلة",
+    "reportHoldHint": "استمر في الضغط للإبلاغ عن مشكلة",
+    "reportIssuePrompt": "هل وجدت خطأً، أم تريد اقتراح تحسين؟",
+    "reportIssueHint": "أخبرنا بذلك",
+    "reportIssuePicture": "صورة شاشتك التي ترفق مع التقرير",
+    "reportIssueRemovePicture": "إزالة الصورة",
+    "reportIssuePictureFailed": "لم نتمكن من التقاط صورة لشاشتك. لا يزال بإمكانك إرسال تقريرك.",
+    "reportIssueSend": "إرسال إلى الدعم",
+    "reportIssueSent": "تم إرسال تقريرك إلى الدعم",
+    "askForPerson": "اطلب التحدث مع شخص",
+    "askForPersonMessage": "أود التحدث مع شخص."
 }

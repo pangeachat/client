@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-30 10:03:03.436197",
+    "@@last_modified": "2026-12-30 13:46:51.106027",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Kufona/kufona kwevhidhiyo",
     "xpKindPracticeExercises": "Zviitwa zvekuita",
     "openCanDoPage": "Vhura peji re{canDo}",
-    "sessionClosedToNewPlayers": "Wanona! Chikamu ichi hachigone kutora vatambi vatsva."
+    "sessionClosedToNewPlayers": "Wanona! Chikamu ichi hachigone kutora vatambi vatsva.",
+    "reportIssue": "Taura dambudziko",
+    "reportHoldHint": "Ramba wakabata kuti utaure dambudziko",
+    "reportIssuePrompt": "Wawana bug here, kana kuti unoda kupa zano rekuvandudza?",
+    "reportIssueHint": "Tiudze nezvazvo",
+    "reportIssuePicture": "Mufananidzo wechidzitiro chako unoenderana nemushumo",
+    "reportIssueRemovePicture": "Bvisa mufananidzo",
+    "reportIssuePictureFailed": "Hatina kukwanisa kutora mufananidzo wechidzitiro chako. Unogona kuramba uchitumira mushumo wako.",
+    "reportIssueSend": "Tumira kune rutsigiro",
+    "reportIssueSent": "Mushumo wako watumirwa kune rutsigiro",
+    "askForPerson": "Kumbira munhu",
+    "askForPersonMessage": "Ndinoda kutaura nemunhu."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-30 10:02:58.025448",
+    "@@last_modified": "2026-12-30 13:46:38.383447",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10599,5 +10599,16 @@
     "xpKindCalls": "Hlasové/video hovory",
     "xpKindPracticeExercises": "Cvičení",
     "openCanDoPage": "Otevřít stránku {canDo}",
-    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči."
+    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči.",
+    "reportIssue": "Nahlásit problém",
+    "reportHoldHint": "Držte pro nahlášení problému",
+    "reportIssuePrompt": "Našli jste chybu, nebo chcete navrhnout vylepšení?",
+    "reportIssueHint": "Řekněte nám o tom",
+    "reportIssuePicture": "Obrázek vaší obrazovky, který se připojí k hlášení",
+    "reportIssueRemovePicture": "Odebrat obrázek",
+    "reportIssuePictureFailed": "Nepodařilo se nám pořídit snímek vaší obrazovky. Hlášení můžete odeslat i tak.",
+    "reportIssueSend": "Odeslat podpoře",
+    "reportIssueSent": "Vaše hlášení bylo odesláno podpoře",
+    "askForPerson": "Požádat o spojení s osobou",
+    "askForPersonMessage": "Rád/a bych si promluvil/a s osobou."
 }

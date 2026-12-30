@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:58.804296",
+    "@@last_modified": "2026-12-30 13:46:42.910253",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10184,5 +10184,16 @@
     "xpKindCalls": "Panggilan suara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru."
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru.",
+    "reportIssue": "Laporkan masalah",
+    "reportHoldHint": "Terus tahan untuk melaporkan masalah",
+    "reportIssuePrompt": "Apakah Anda menemukan bug, atau ingin menyarankan perbaikan?",
+    "reportIssueHint": "Beritahu kami tentang hal itu",
+    "reportIssuePicture": "Gambar layar Anda yang menyertai laporan",
+    "reportIssueRemovePicture": "Hapus gambar",
+    "reportIssuePictureFailed": "Kami tidak dapat mengambil gambar layar Anda. Anda masih dapat mengirim laporan Anda.",
+    "reportIssueSend": "Kirim ke dukungan",
+    "reportIssueSent": "Laporan Anda telah dikirim ke dukungan",
+    "askForPerson": "Minta seseorang",
+    "askForPersonMessage": "Saya ingin berbicara dengan seseorang."
 }

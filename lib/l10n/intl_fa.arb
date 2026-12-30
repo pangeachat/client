@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:56.936516",
+    "@@last_modified": "2026-12-30 13:46:39.482741",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10199,5 +10199,16 @@
     "xpKindCalls": "تماس‌های صوتی/تصویری",
     "xpKindPracticeExercises": "تمرینات عملی",
     "openCanDoPage": "باز کردن صفحه {canDo}",
-    "sessionClosedToNewPlayers": "دیر شد! این جلسه نمی‌تواند بازیکنان جدید بپذیرد."
+    "sessionClosedToNewPlayers": "دیر شد! این جلسه نمی‌تواند بازیکنان جدید بپذیرد.",
+    "reportIssue": "گزارش مشکل",
+    "reportHoldHint": "برای گزارش مشکل نگه دارید",
+    "reportIssuePrompt": "آیا اشکالی پیدا کردید یا می‌خواهید پیشنهادی برای بهبود ارائه دهید؟",
+    "reportIssueHint": "به ما بگویید",
+    "reportIssuePicture": "تصویری از صفحه نمایش شما که همراه با گزارش ارسال می‌شود",
+    "reportIssueRemovePicture": "حذف تصویر",
+    "reportIssuePictureFailed": "نتوانستیم از صفحه نمایش شما عکس بگیریم. همچنان می‌توانید گزارش خود را ارسال کنید.",
+    "reportIssueSend": "ارسال به پشتیبانی",
+    "reportIssueSent": "گزارش شما به پشتیبانی ارسال شد",
+    "askForPerson": "درخواست صحبت با یک شخص",
+    "askForPersonMessage": "مایلم با یک شخص صحبت کنم."
 }

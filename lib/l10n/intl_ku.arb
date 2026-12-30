@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-30 10:03:00.193481",
+    "@@last_modified": "2026-12-30 13:46:45.492552",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "پەیوەندییە دەنگی/ڤیدیۆییەکان",
     "xpKindPracticeExercises": "ڕاهێنانە پراکتیکییەکان",
     "openCanDoPage": "پەڕەی {canDo} بکەرەوە",
-    "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت."
+    "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت.",
+    "reportIssue": "کێشەیەک ڕاپۆرت بکە",
+    "reportHoldHint": "بەردەوام بە لە گرتن بۆ ڕاپۆرتکردنی کێشەیەک",
+    "reportIssuePrompt": "کێشەیەکت دۆزییەوە، یان دەتەوێت پێشنیاری باشترکردنێک بکەیت؟",
+    "reportIssueHint": "پێمان بڵێ",
+    "reportIssuePicture": "وێنەی شاشەکەت کە لەگەڵ ڕاپۆرتەکە دەڕوات",
+    "reportIssueRemovePicture": "وێنەکە لابەرە",
+    "reportIssuePictureFailed": "نەمانتوانی وێنەی شاشەکەت بگرین. هێشتا دەتوانیت ڕاپۆرتەکەت بنێریت.",
+    "reportIssueSend": "بۆ پشتگیری بنێرە",
+    "reportIssueSent": "ڕاپۆرتەکەت بۆ پشتگیری نێردرا",
+    "askForPerson": "داوای کەسێک بکە",
+    "askForPersonMessage": "حەزدەکەم قسە لەگەڵ کەسێک بکەم."
 }

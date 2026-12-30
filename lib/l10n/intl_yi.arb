@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 10:03:04.853926",
+    "@@last_modified": "2026-12-30 13:46:55.637237",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "קול/ווידעאָ רופן",
     "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
     "openCanDoPage": "עפֿן {canDo} בלאַט",
-    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער."
+    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער.",
+    "reportIssue": "מעלדן אַן אישו",
+    "reportHoldHint": "האַלטן ווייטער צו מעלדן אַן אישו",
+    "reportIssuePrompt": "האָט איר געפֿונען אַ באַג, אָדער ווילט איר פֿאָרשלאָגן אַ פֿאַרבעסערונג?",
+    "reportIssueHint": "דערצייל אונדז וועגן דעם",
+    "reportIssuePicture": "בילד פֿון דיין עקראַן וואָס גייט מיט דעם באַריכט",
+    "reportIssueRemovePicture": "אַראָפּנעמען בילד",
+    "reportIssuePictureFailed": "מיר האָבן ניט געקענט נעמען אַ בילד פֿון דיין עקראַן. איר קענט נאָך שיקן דיין באַריכט.",
+    "reportIssueSend": "שיקן צו שטיצע",
+    "reportIssueSent": "דיין באַריכט איז געשיקט געוואָרן צו שטיצע",
+    "askForPerson": "בעטן אַ מענטש",
+    "askForPersonMessage": "איך וואָלט וועלן רעדן מיט אַ מענטש."
 }

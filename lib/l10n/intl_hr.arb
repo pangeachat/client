@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 10:02:58.490108",
+    "@@last_modified": "2026-12-30 13:46:41.442859",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10544,5 +10544,16 @@
     "xpKindCalls": "Glasovni/video pozivi",
     "xpKindPracticeExercises": "Vježbe za praksu",
     "openCanDoPage": "Otvori stranicu {canDo}",
-    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače."
+    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače.",
+    "reportIssue": "Prijavi problem",
+    "reportHoldHint": "Nastavite držati za prijavu problema",
+    "reportIssuePrompt": "Jeste li pronašli grešku ili želite predložiti poboljšanje?",
+    "reportIssueHint": "Recite nam nešto o tome",
+    "reportIssuePicture": "Slika zaslona koja ide uz izvješće",
+    "reportIssueRemovePicture": "Ukloni sliku",
+    "reportIssuePictureFailed": "Nismo mogli snimiti sliku vašeg zaslona. I dalje možete poslati svoje izvješće.",
+    "reportIssueSend": "Pošalji podršci",
+    "reportIssueSent": "Vaše izvješće je poslano podršci",
+    "askForPerson": "Zatraži osobu",
+    "askForPersonMessage": "Želio/željela bih razgovarati s osobom."
 }

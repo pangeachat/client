@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-30 10:02:55.324231",
+    "@@last_modified": "2026-12-30 13:46:36.599299",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "Stem-/video-oproepe",
     "xpKindPracticeExercises": "Oefeninge",
     "openCanDoPage": "Maak {canDo}-bladsy oop",
-    "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie."
+    "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie.",
+    "reportIssue": "Rapporteer 'n probleem",
+    "reportHoldHint": "Hou aan om vas te hou om 'n probleem te rapporteer",
+    "reportIssuePrompt": "Het jy 'n fout gevind, of wil jy 'n verbetering voorstel?",
+    "reportIssueHint": "Vertel ons daarvan",
+    "reportIssuePicture": "Prent van jou skerm wat saam met die verslag gaan",
+    "reportIssueRemovePicture": "Verwyder prent",
+    "reportIssuePictureFailed": "Ons kon nie 'n prent van jou skerm neem nie. Jy kan steeds jou verslag stuur.",
+    "reportIssueSend": "Stuur na ondersteuning",
+    "reportIssueSent": "Jou verslag is na ondersteuning gestuur",
+    "askForPerson": "Vra vir 'n persoon",
+    "askForPersonMessage": "Ek wil graag met 'n persoon praat."
 }

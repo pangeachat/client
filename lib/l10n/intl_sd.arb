@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-30 10:03:03.318968",
+    "@@last_modified": "2026-12-30 13:46:50.690680",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2765,5 +2765,16 @@
     "xpKindCalls": "وائس/ويڊيو ڪالز",
     "xpKindPracticeExercises": "مشقون",
     "openCanDoPage": "{canDo} صفحو کوليو",
-    "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي."
+    "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي.",
+    "reportIssue": "ڪنهن مسئلي جي رپورٽ ڪريو",
+    "reportHoldHint": "مسئلي جي رپورٽ ڪرڻ لاءِ دٻائي رکو",
+    "reportIssuePrompt": "ڇا توهان کي ڪا خرابي ملي، يا توهان ڪنهن بهتري جي صلاح ڏيڻ چاهيو ٿا؟",
+    "reportIssueHint": "اسان کي ان بابت ٻڌايو",
+    "reportIssuePicture": "توهان جي اسڪرين جي تصوير جيڪا رپورٽ سان گڏ ويندي",
+    "reportIssueRemovePicture": "تصوير هٽايو",
+    "reportIssuePictureFailed": "اسان توهان جي اسڪرين جي تصوير نه وٺي سگهياسين. توهان اڃا به پنهنجي رپورٽ موڪلي سگهو ٿا.",
+    "reportIssueSend": "سپورٽ ڏانهن موڪليو",
+    "reportIssueSent": "توهان جي رپورٽ سپورٽ ڏانهن موڪلي وئي",
+    "askForPerson": "ڪنهن شخص لاءِ پڇو",
+    "askForPersonMessage": "مان هڪ شخص سان ڳالهائڻ چاهيان ٿو."
 }
