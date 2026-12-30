@@ -151,18 +151,22 @@ class CoursePingStore extends ChangeNotifier {
   final Set<String> _missingOnce = {};
 
   /// Sessions whose page the learner opened, and when. A ping for one that
-  /// is read within [openedSessionWindow] is acted on: a tapped push opens
-  /// the session before the ping's own message has synced.
+  /// was sent before then and is read within [openedSessionWindow] is acted
+  /// on, once: a tapped push opens the session before the ping's own message
+  /// has synced. A ping sent after the opening is a new one and waits.
   final Map<String, DateTime> _openedSessions = {};
 
   @visibleForTesting
   static Duration openedSessionWindow = const Duration(minutes: 2);
 
+  /// How far ahead of the device's clock the server's may be for a ping
+  /// still to count as sent before its session was opened.
+  static const Duration _clockAllowance = Duration(seconds: 30);
+
   Map<String, List<CoursePing>> _waiting = const {};
 
-  /// Courses to read at the next refresh: those changed since the last one
-  /// and those whose read failed in it. Null until the first refresh, which
-  /// reads every course.
+  /// Courses to read at the next refresh: those changed since the last one.
+  /// Null until the first refresh, which reads every course.
   Set<String>? _courseIdsToRead;
 
   StreamSubscription? _changesSubscription;
@@ -271,11 +275,26 @@ class CoursePingStore extends ChangeNotifier {
     String? sessionRoomId,
   }) async {
     if (sessionRoomId != null) _openedSessions[sessionRoomId] = DateTime.now();
-    // Always a turn later, since a page calls this as it is being built; and
-    // after the first read, or one under way, so its pings are known.
-    await (_courseIdsToRead == null
-        ? refresh()
-        : (_refreshing ?? Future<void>.value()));
+    // A turn later, since a page calls this as it is being built.
+    await null;
+    // What is known is acted on at once: a read under way can wait on
+    // another session's seats for as long as [readTimeout].
+    var newest = _actOnKnown(activityId, courseId);
+    // Then again after the first read, or one under way, so pings not yet
+    // known are too. Twice: the first may be a read that a stop ended early.
+    for (var i = 0; i < 2; i++) {
+      if (_courseIdsToRead != null && _refreshing == null) break;
+      await (_refreshing ?? refresh());
+      final later = _actOnKnown(activityId, courseId);
+      if (later != null &&
+          (newest == null || later.sentAt.isAfter(newest.sentAt))) {
+        newest = later;
+      }
+    }
+    return newest;
+  }
+
+  CoursePing? _actOnKnown(String activityId, String? courseId) {
     CoursePing? newest;
     for (final MapEntry(key: course, value: pings) in _unread.entries) {
       if (courseId != null && course != courseId) continue;
@@ -286,7 +305,7 @@ class CoursePingStore extends ChangeNotifier {
       _act(ping);
       if (newest == null || ping.sentAt.isAfter(newest.sentAt)) newest = ping;
     }
-    _publish();
+    if (newest != null) _publish();
     return newest;
   }
 
@@ -320,6 +339,9 @@ class CoursePingStore extends ChangeNotifier {
       if (checkEverySeat) {
         _seatCheckFailed = false;
         for (final ping in _markRetry.values.toList()) {
+          // Out of the list while its request is out, so that the next
+          // check does not send a second one alongside it.
+          _markRetry.remove(ping.eventId);
           _markedReadEventIds.remove(ping.eventId);
           unawaited(_markRead(ping));
         }
@@ -332,6 +354,7 @@ class CoursePingStore extends ChangeNotifier {
       _unread.removeWhere((id, _) => !joinedIds.contains(id));
       _actedUpTo.removeWhere((id, _) => !joinedIds.contains(id));
       _readFailed.removeWhere((id) => !joinedIds.contains(id));
+      _markRetry.removeWhere((_, ping) => !joinedIds.contains(ping.courseId));
 
       for (final course in joined) {
         // A course whose read failed is read again when it changes, and
@@ -450,7 +473,8 @@ class CoursePingStore extends ChangeNotifier {
         final summary = summaries[id];
         if (summary != null) {
           _missingOnce.remove(id);
-          _previews[id] = summary;
+          // Not asked for again until the next seat check.
+          if (!_keepPreview(id, summary)) _seatCheckFailed = true;
         } else if (!_missingOnce.add(id)) {
           // Left out twice: the server no longer has it.
           _previews[id] = null;
@@ -473,6 +497,24 @@ class CoursePingStore extends ChangeNotifier {
     }
   }
 
+  /// A preview that names no member at all is the server failing to read the
+  /// room, not an empty session: an abandoned one still lists who left. What
+  /// was known is kept, and false is returned.
+  bool _keepPreview(String sessionRoomId, RoomSummaryResponse preview) {
+    if (preview.membershipSummary.isNotEmpty) {
+      _previews[sessionRoomId] = preview;
+      return true;
+    }
+    unawaited(
+      ErrorHandler.logErrorOnce(
+        key: 'course-ping-preview-no-members',
+        e: StateError('A pinged session\'s preview names no member'),
+        data: {'sessionRoomId': sessionRoomId},
+      ),
+    );
+    return false;
+  }
+
   /// The map's discovery pass previews every open session it finds, which
   /// often includes a pinged one: its seats are then known without a request.
   void _onSessionsDiscovered() {
@@ -480,7 +522,7 @@ class CoursePingStore extends ChangeNotifier {
     for (final pings in _unread.values) {
       for (final ping in pings) {
         final preview = discovered[ping.activityId]?[ping.sessionRoomId];
-        if (preview != null) _previews[ping.sessionRoomId] = preview;
+        if (preview != null) _keepPreview(ping.sessionRoomId, preview);
       }
     }
     _publish();
@@ -539,13 +581,17 @@ class CoursePingStore extends ChangeNotifier {
     );
     final waiting = <String, List<CoursePing>>{};
     for (final MapEntry(key: course, value: pings) in _unread.entries) {
-      final opened = pings.firstWhereOrNull(
-        (ping) =>
-            _openedSessions.containsKey(ping.sessionRoomId) &&
+      final opened = pings.firstWhereOrNull((ping) {
+        final openedAt = _openedSessions[ping.sessionRoomId];
+        return openedAt != null &&
+            !ping.sentAt.isAfter(openedAt.add(_clockAllowance)) &&
             !_actedOn(ping) &&
-            _hasSeat(ping),
-      );
-      if (opened != null) _act(opened);
+            _hasSeat(ping);
+      });
+      if (opened != null) {
+        _openedSessions.remove(opened.sessionRoomId);
+        _act(opened);
+      }
 
       final stillWaiting = [
         for (final ping in pings)
@@ -569,7 +615,10 @@ class CoursePingStore extends ChangeNotifier {
   Future<void> _markRead(CoursePing ping) async {
     if (!_markedReadEventIds.add(ping.eventId)) return;
     final course = _client.getRoomById(ping.courseId);
-    if (course == null) return;
+    if (course == null) {
+      _markRetry.remove(ping.eventId);
+      return;
+    }
     try {
       await course.setReadMarker(ping.eventId);
       _markRetry.remove(ping.eventId);

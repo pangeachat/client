@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -45,6 +47,15 @@ class CourseCatchUp extends StatelessWidget {
   /// fresh session of the same activity. Immersive in-course open, the same
   /// producer the course plan's cards use.
   void _openPingedActivity(BuildContext context, CoursePing ping) {
+    // Acted on here as well as by the page it opens: with that page already
+    // open on this session, going to it again builds nothing.
+    unawaited(
+      CoursePingStore.of(room.client).actOn(
+        ping.activityId,
+        courseId: room.id,
+        sessionRoomId: ping.sessionRoomId,
+      ),
+    );
     context.go(
       WorkspaceNav.openCourseActivity(
         room.id,

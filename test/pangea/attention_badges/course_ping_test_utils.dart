@@ -14,13 +14,14 @@ import 'package:fluffychat/routes/settings/settings_learning/language_level_type
 const pingHost = '@host:example.com';
 const pingBot = '@bot:example.org';
 
-/// A coursemate's ping for [session], sent on January [day].
+/// A coursemate's ping for [session], sent on January [day], or at [sentAt].
 MatrixEvent pingEvent(
   String eventId, {
   required String session,
   required int day,
   String activityId = 'activity-1',
   String senderId = pingHost,
+  DateTime? sentAt,
 }) => MatrixEvent(
   eventId: eventId,
   type: EventTypes.Message,
@@ -31,7 +32,7 @@ MatrixEvent pingEvent(
     CoursePingConstants.coursePingActivityId: activityId,
   },
   senderId: senderId,
-  originServerTs: DateTime.utc(2026, 1, day),
+  originServerTs: sentAt ?? DateTime.utc(2026, 1, day),
 );
 
 ActivityPlanModel twoSeatPlan({String activityId = 'activity-1'}) =>

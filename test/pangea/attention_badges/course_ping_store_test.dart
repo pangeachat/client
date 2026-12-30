@@ -7,11 +7,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
+import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import '../get_test_client.dart';
 import 'course_ping_test_utils.dart';
 
@@ -29,6 +31,7 @@ void main() {
 
   // sqflite's ':memory:' database is shared process-wide, so rows outlive a
   // client. Fresh ids per test keep one test's pings out of the next.
+  late _CountedRequests requests;
   var testCounter = 0;
   String id(String name) => '$name$testCounter:example.com';
 
@@ -46,7 +49,8 @@ void main() {
   });
 
   setUp(() async {
-    client = await getTestClient();
+    requests = _CountedRequests(FakeMatrixApi());
+    client = await getTestClient(httpClient: requests);
     FakeMatrixApi.client = client;
     store = CoursePingStore.of(client);
     sessions = FakeSessionPreviews();
@@ -283,6 +287,90 @@ void main() {
       expect(await markedRead(course), id('\$a'));
     });
 
+    test('a ping sent after its session was opened is a new one: it waits, '
+        'and so do the older pings', () async {
+      sessions
+        ..previews[id('!a')] = sessionPreview()
+        ..previews[id('!old')] = sessionPreview(activityId: 'activity-2');
+      final course = await courseWith([
+        pingEvent(
+          id('\$old'),
+          session: id('!old'),
+          day: 2,
+          activityId: 'activity-2',
+        ),
+      ]);
+
+      // The learner opens the session from the join list, with no ping yet.
+      await store.actOn(
+        'activity-1',
+        courseId: course,
+        sessionRoomId: id('!a'),
+      );
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [
+              pingEvent(
+                id('\$a'),
+                session: id('!a'),
+                day: 0,
+                sentAt: DateTime.now().add(const Duration(minutes: 1)),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      expect(store.countOf(course), 2);
+      expect(await markedRead(course), isNull);
+    });
+
+    test('acts at once on a ping it knows, without waiting for a read under '
+        'way', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      // Another session's seats are being asked for, and not answered.
+      final answer = Completer<void>();
+      sessions
+        ..previews[id('!b')] = sessionPreview(activityId: 'activity-2')
+        ..holdUntil = answer.future;
+      final update = JoinedRoomUpdate(
+        timeline: TimelineUpdate(
+          events: [
+            pingEvent(
+              id('\$b'),
+              session: id('!b'),
+              day: 3,
+              activityId: 'activity-2',
+            ),
+          ],
+        ),
+      );
+      final syncUpdate = SyncUpdate(
+        nextBatch: 'held',
+        rooms: RoomsUpdate(join: {course: update}),
+      );
+      await client.handleSync(syncUpdate);
+      client.onSync.add(syncUpdate);
+      await Future<void>.delayed(Duration.zero);
+      unawaited(store.refresh());
+      await pumpEventQueue();
+
+      final acting = store.actOn('activity-1', courseId: course);
+      await pumpEventQueue();
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), id('\$a'));
+
+      answer.complete();
+      await acting;
+      expect(store.pingOf(course)?.sessionRoomId, id('!b'));
+    });
+
     test('a ping long after its session was opened waits', () async {
       CoursePingStore.openedSessionWindow = Duration.zero;
       addTearDown(
@@ -400,6 +488,29 @@ void main() {
       expect(await markedRead(course), id('\$a'));
     });
 
+    test('a preview that names no member is the server failing to read the '
+        'room: the ping is kept and asked for again', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = RoomSummaryResponse(
+        membershipSummary: const {},
+        activityId: 'activity-1',
+      );
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), isNull);
+      final requests = sessions.requests;
+      await sync(course, JoinedRoomUpdate());
+      expect(sessions.requests, requests, reason: 'not asked at each sync');
+
+      sessions.previews[id('!a')] = sessionPreview();
+      await nextSeatCheck();
+
+      expect(store.countOf(course), 1);
+      expect(await markedRead(course), isNull);
+    });
+
     test(
       'closed to new members, it still has a seat for its invitee',
       () async {
@@ -495,6 +606,66 @@ void main() {
     });
   });
 
+  group('a request the server refuses', () {
+    test('a refused marker move is tried again at the next seat check, not '
+        'at each sync', () async {
+      shortSeatChecks();
+      requests.refuseMarkerMoves = true;
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      await store.actOn('activity-1', courseId: course);
+      await pumpEventQueue();
+      expect(store.countOf(course), 0, reason: 'cleared on this device');
+      expect(requests.markerMoves, 1);
+      for (var i = 0; i < 3; i++) {
+        await sync(course, JoinedRoomUpdate());
+      }
+      expect(requests.markerMoves, 1);
+
+      requests.refuseMarkerMoves = false;
+      await nextSeatCheck();
+
+      expect(await markedRead(course), id('\$a'));
+      expect(requests.markerMoves, 2);
+    });
+
+    test('a course that fails to read is read again at the next seat check, '
+        'not at each sync', () async {
+      shortSeatChecks();
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      // The read marker names an event the device does not hold and the
+      // fake server cannot give.
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          accountData: [
+            BasicEvent(
+              type: 'm.fully_read',
+              content: {'event_id': id('\$notOnDevice')},
+            ),
+          ],
+        ),
+      );
+      expect(store.countOf(course), 1, reason: 'kept as it was');
+      final reads = requests.eventReads;
+      expect(reads, greaterThan(0));
+
+      // Something changes elsewhere on the account.
+      await sync(id('!elsewhere'), JoinedRoomUpdate());
+      expect(requests.eventReads, reads);
+
+      await nextSeatCheck();
+      expect(requests.eventReads, greaterThan(reads));
+    });
+  });
+
   group('seats are asked for', () {
     test('once per new ping, and not again at each sync', () async {
       sessions.previews[id('!a')] = sessionPreview();
@@ -566,4 +737,36 @@ void main() {
 
     expect(store.countOf(course), 0);
   });
+}
+
+/// Counts the requests a test asks about, and refuses read marker moves
+/// while told to.
+class _CountedRequests extends http.BaseClient {
+  _CountedRequests(this._inner);
+
+  final http.Client _inner;
+  bool refuseMarkerMoves = false;
+  int markerMoves = 0;
+  int eventReads = 0;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final path = request.url.path;
+    if (path.contains('/event/')) eventReads++;
+    if (path.endsWith('/read_markers')) {
+      markerMoves++;
+      if (refuseMarkerMoves) {
+        return http.StreamedResponse(
+          Stream.value(
+            utf8.encode('{"errcode":"M_UNKNOWN","error":"refused"}'),
+          ),
+          500,
+        );
+      }
+      // The fake server records the move but has no answer for it.
+      await _inner.send(request);
+      return http.StreamedResponse(Stream.value(utf8.encode('{}')), 200);
+    }
+    return _inner.send(request);
+  }
 }

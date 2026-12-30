@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
 import 'package:fluffychat/features/bot/bot_target_event_name_enum.dart';
@@ -285,6 +286,17 @@ class NotificationTapUtil {
       if (notification?[_checkInTypeKey] == OpenSessionNotice.checkInType) {
         OpenSessionNotice.offerBotIn.value = sessionRoomId;
       }
+      // Tapping a ping's push acts on it, here as well as in the page it
+      // opens: with that page already open on this session, going to it
+      // again builds nothing.
+      unawaited(
+        CoursePingStore.of(room.client).actOn(
+          activityId,
+          // A notice in the bot's chat names no course.
+          courseId: room.isSpace ? room.id : null,
+          sessionRoomId: sessionRoomId,
+        ),
+      );
       _navigateToActivitySession(
         router: router,
         room: room,
