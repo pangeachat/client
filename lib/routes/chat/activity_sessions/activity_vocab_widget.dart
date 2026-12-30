@@ -41,8 +41,9 @@ class ActivityVocabWidget extends StatelessWidget {
   ///
   /// Required despite being nullable, because this widget renders on two
   /// surfaces that differ on exactly this point: the in-chat activity summary
-  /// has a room, and a Can-Do's page has none. Null is an answer each caller must give rather than fall into, and
-  /// a room borrowed from the other surface would be fabricated.
+  /// has a room, and a Can-Do's page has none. Null is an answer each caller
+  /// must give rather than fall into, and a room borrowed from the other
+  /// surface would be fabricated.
   final String? roomId;
 
   const ActivityVocabWidget({

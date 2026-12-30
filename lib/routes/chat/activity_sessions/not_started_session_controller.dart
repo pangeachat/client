@@ -662,16 +662,15 @@ class NotStartedSessionController extends State<NotStartedSession>
     if (widget.scrollController.hasClients) widget.scrollController.jumpTo(0);
     final course = widget.course;
     final uri = GoRouterState.of(context).uri;
-    PlayChoiceIntent.launchedFrom(widget.activityId, uri);
     // With a course, launch scoped to it, keeping where the plan was opened
     // from and its Mission; otherwise launch the activity as a standalone
     // immersive panel over the map (no course context to clear — this session
     // already has none). See routing.instructions.md.
-    context.go(
-      course != null
-          ? WorkspaceNav.launchCourseActivity(uri, course.id, widget.activityId)
-          : WorkspaceNav.openActivity(uri, widget.activityId, launch: true),
-    );
+    final launch = course != null
+        ? WorkspaceNav.launchCourseActivity(uri, course.id, widget.activityId)
+        : WorkspaceNav.openActivity(uri, widget.activityId, launch: true);
+    PlayChoiceIntent.launched(widget.activityId, from: uri, to: launch);
+    context.go(launch);
     return true;
   }
 

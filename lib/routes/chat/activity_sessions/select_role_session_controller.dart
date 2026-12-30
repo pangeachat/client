@@ -70,6 +70,12 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
   }
 
+  /// Whether Confirm brings the bot, read once when this step opens: the
+  /// bot's intent expires, and the line must go on saying what Confirm does.
+  late final bool _startWithBot =
+      widget.roomId == null &&
+      PlayWithBotIntent.isPending(widget.controller.widget.activityId);
+
   /// The bar says what was chosen so far (#10149). A start of the learner's
   /// own has no session yet (it launches on Confirm), so its back returns to
   /// the level step and loses nothing. A session being viewed keeps its own
@@ -82,8 +88,16 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     final roomId = widget.roomId;
     if (roomId != null) {
       if (page.stepBack.value == _backToLevelStep) page.stepBack.value = null;
-      // Said from the session itself: its level is the one it was started at.
+      // Said from the session itself, once it is known: its room's plan, or
+      // else its preview. Until then the line says nothing.
       final room = Matrix.of(context).client.getRoomById(roomId);
+      final known =
+          room?.getState(PangeaEventTypes.activityPlan) != null ||
+          widget.summary != null;
+      if (!known) {
+        page.clearStartChoices(this);
+        return;
+      }
       final withBot = page.assignedRoles.values.any(
         (seat) => seat.userId == BotName.byEnvironment,
       );
@@ -102,11 +116,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       return;
     }
     page.showStartChoices(this, (
-      // What Confirm will do, not what was tapped: the bot comes along only
-      // while its intent is still pending.
-      choice: PlayWithBotIntent.isPending(activityId)
-          ? PlayChoice.bot
-          : PlayChoice.others,
+      // What Confirm will do, not what was tapped.
+      choice: _startWithBot ? PlayChoice.bot : PlayChoice.others,
       level: PlayLevelIntent.peek(activityId),
       role: role,
     ));
@@ -117,10 +128,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     if (!mounted) return;
     final activityId = widget.controller.widget.activityId;
     PlayChoiceIntent.resumeLevelStep(activityId);
-    final from = PlayChoiceIntent.takeLaunchedFrom(activityId);
+    final current = GoRouterState.of(context).uri;
+    final from = PlayChoiceIntent.takeLaunchedFrom(activityId, current);
     context.go(
-      from?.toString() ??
-          WorkspaceNav.backFromActivityLaunch(GoRouterState.of(context).uri),
+      from?.toString() ?? WorkspaceNav.backFromActivityLaunch(current),
     );
   }
 
@@ -163,6 +174,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         _goalsHandler.clearCache();
       });
       widget.controller.pickedRoleNotifier.value = null;
+    }
+    // A session's preview can land after this step opens, and the session
+    // shown can change; the line follows either.
+    if (widget.roomId != null || oldWidget.roomId != widget.roomId) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
     }
   }
@@ -324,6 +339,11 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       final level = PlayLevelIntent.peek(activity.activityId);
       // Read once, so the bot's seat below matches the launch even if the
       // intent expires during it.
+      // The choice this step opened with still stands, however long the
+      // learner took to pick a role.
+      if (_startWithBot) {
+        PlayWithBotIntent.set(activity.activityId, withBot: true);
+      }
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
       // The Can-Do on show in the course the activity was opened from.
       final openedFromCanDoId = selectedMissionIdFor(
@@ -345,7 +365,6 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         // bot included; the intent's own expiry keeps it out of a later
         // launch.
         PlayWithBotIntent.set(activity.activityId, withBot: withBot);
-        _showStartStep();
       }
 
       if (!resp.isError && resp.result != null) {

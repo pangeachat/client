@@ -24,7 +24,7 @@ typedef StartChoices = ({PlayChoice choice, PlayLevel? level, String? role});
 /// only, like `PlayLevelIntent`: every start sets it again.
 class PlayChoiceIntent {
   static final Map<String, PlayChoice> _choices = {};
-  static final Map<String, Uri> _launchedFrom = {};
+  static final Map<String, ({Uri from, String to})> _launchedFrom = {};
   static String? _resume;
 
   static void set(String activityId, PlayChoice choice) =>
@@ -43,16 +43,25 @@ class PlayChoiceIntent {
     return _choices[activityId];
   }
 
-  /// Where [activityId]'s start page was when its role step opened, so back
-  /// returns to exactly that page: a launch can scope the location to a
-  /// course the page was not opened in.
-  static void launchedFrom(String activityId, Uri location) =>
-      _launchedFrom[activityId] = location;
+  /// Where [activityId]'s start page was ([from]) when its role step opened
+  /// at [to], so back returns to exactly that page: a launch can scope the
+  /// location to a course the page was not opened in.
+  static void launched(
+    String activityId, {
+    required Uri from,
+    required String to,
+  }) => _launchedFrom[activityId] = (from: from, to: to);
 
-  /// Where the role step of [activityId] goes back to, once; null when the
-  /// step was not reached from the start page in this run.
-  static Uri? takeLaunchedFrom(String activityId) =>
-      _launchedFrom.remove(activityId);
+  /// Where the role step of [activityId], now at [current], goes back to,
+  /// once. Null when the step was not reached from the start page in this
+  /// run, or the location has changed since (a panel opened, say): then only
+  /// the launch itself is undone.
+  static Uri? takeLaunchedFrom(String activityId, Uri current) {
+    final launch = _launchedFrom.remove(activityId);
+    return launch != null && launch.to == current.toString()
+        ? launch.from
+        : null;
+  }
 
   /// Forget the choice for [activityId], once its session exists.
   static void consume(String activityId) {

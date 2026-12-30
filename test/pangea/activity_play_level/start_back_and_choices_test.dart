@@ -12,6 +12,8 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
 import '../activity_session_fixtures.dart';
+import '../activity_session_launch_wait_test.dart' show seedActivityPlanState;
+import '../launch_activity_session_harness.dart';
 import 'start_page_harness.dart';
 
 /// The way back through a start, and the line under the title that says what
@@ -142,21 +144,54 @@ void main() {
     await leave(tester);
   });
 
-  testWidgets('the line says what Confirm will do: without a pending bot, '
-      'it does not name the bot', (tester) async {
+  testWidgets('the line says what Confirm will do: a remembered bot choice '
+      'whose intent is gone is not named', (tester) async {
+    // Left behind by an earlier start of this activity in the same run.
+    PlayChoiceIntent.set(twoSeatId, PlayChoice.bot);
+    await h.openStartPage(tester, twoSeatId, launch: true);
+    await h.settle(tester);
+    final l10n = h.l10n(tester);
+
+    expect(find.textContaining(l10n.startChoiceWithBot), findsNothing);
+    expect(
+      find.text(
+        '${l10n.startChoiceWithOthers} · ${PlayLevel.easy.title(l10n)}',
+      ),
+      findsOneWidget,
+    );
+    await leave(tester);
+  });
+
+  testWidgets('a bot start that fails on Confirm keeps the bot for the '
+      'retry, and the line still names it', (tester) async {
+    h.api.failCreateRoom = true;
     await h.openStartPage(tester, twoSeatId);
     final l10n = h.l10n(tester);
     await tapText(tester, l10n.playWithBot);
     await pick(tester, PlayLevel.easy);
-    final easy = PlayLevel.easy.title(l10n);
-    expect(find.text('${l10n.startChoiceWithBot} · $easy'), findsOneWidget);
-
-    // The bot's intent lapses or is dropped; the next look at the line is
-    // honest about it.
-    PlayWithBotIntent.set(twoSeatId, withBot: false);
+    await tester.runAsync(
+      () =>
+          seedActivityPlanState(h.client, LaunchActivitySessionHarness.roomId),
+    );
     await tapText(tester, 'Waiter');
+    // The bot's intent has lapsed by the time the learner confirms.
+    PlayWithBotIntent.set(twoSeatId, withBot: false);
+    await tester.tap(find.text(l10n.confirm));
+    for (var i = 0; i < 100 && find.text(l10n.close).evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.tap(find.text(l10n.close));
+    await h.settle(tester);
+
+    expect(h.launching, isTrue);
+    expect(PlayWithBotIntent.isPending(twoSeatId), isTrue);
     expect(
-      find.text('${l10n.startChoiceWithOthers} · $easy · Waiter'),
+      find.text(
+        '${l10n.startChoiceWithBot} · ${PlayLevel.easy.title(l10n)} · Waiter',
+      ),
       findsOneWidget,
     );
     await leave(tester);
@@ -194,6 +229,23 @@ void main() {
       find.byType(ActivitySessionStartPage),
     );
     expect(page.stepBack.value, isNull);
+    await leave(tester);
+  });
+
+  testWidgets('a session whose preview has not arrived claims no level', (
+    tester,
+  ) async {
+    // Opened from a link: nothing about the session is on the device yet.
+    await h.openStartPage(
+      tester,
+      twoSeatId,
+      roomId: '!unseen:fakeServer.notExisting',
+    );
+    await h.settle(tester);
+    final l10n = h.l10n(tester);
+
+    expect(find.textContaining(l10n.startChoiceWithOthers), findsNothing);
+    expect(find.textContaining(l10n.startChoiceWithBot), findsNothing);
     await leave(tester);
   });
 
