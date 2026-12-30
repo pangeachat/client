@@ -246,8 +246,14 @@ void main() {
                   room: medium,
                   hintWaiting: () => hint.value.isNotEmpty,
                   hintChanges: hint,
-                  builder: (_) =>
-                      TextButton(onPressed: () {}, child: const Text('ring')),
+                  // As the real ring: a button with no node of its own,
+                  // which merges into the nearest node above it.
+                  builder: (_) => Semantics(
+                    button: true,
+                    label: 'ring',
+                    onTap: () {},
+                    child: const SizedBox(width: 40, height: 40),
+                  ),
                 ),
               ],
             ),
@@ -255,17 +261,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // The ring's own node: the outermost one the gate marks as a container.
-      SemanticsNode ring() => tester.getSemantics(
-        find
-            .descendant(
-              of: find.byType(WritingAssistanceRingGate),
-              matching: find.byWidgetPredicate(
-                (w) => w is Semantics && w.container,
-              ),
-            )
-            .first,
-      );
+      SemanticsNode ring() => tester.getSemantics(_ringContainer);
       int ringId() => ring().id;
       List<int> rowIds() {
         final ids = <int>[];
@@ -276,19 +272,86 @@ void main() {
         return ids;
       }
 
+      // The container stays a plain group; the button is a node inside it.
+      void expectPlainGroup() {
+        expect(ring().flagsCollection.isButton, isFalse);
+        expect(ring().childrenCount, 1);
+      }
+
       final live = ringId();
       final liveRow = rowIds();
       expect(liveRow, contains(live));
+      expectPlainGroup();
 
       hint.value = '';
       await tester.pumpAndSettle();
       expect(ringId(), live);
       expect(rowIds(), liveRow);
+      expectPlainGroup();
 
       hint.value = 'Ask a question.';
       await tester.pumpAndSettle();
       expect(ringId(), live);
       expect(rowIds(), liveRow);
+      expectPlainGroup();
+      handle.dispose();
+    });
+
+    testWidgets('a disabled medium ring is one button named by the notice, '
+        'and the keyboard never reaches the ring under it', (tester) async {
+      final handle = tester.ensureSemantics();
+      final ringFocus = FocusNode();
+      addTearDown(ringFocus.dispose);
+      final medium =
+          await tester.runAsync(() => room(PlayLevel.medium)) as Room;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: WritingAssistanceRingGate(
+              room: medium,
+              builder: (_) => TextButton(
+                focusNode: ringFocus,
+                onPressed: () {},
+                child: const Text('ring'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // A screen reader finds the notice button and nothing of the ring.
+      expect(
+        find.semantics.byLabel('Writing help is off in Medium.'),
+        findsOne,
+      );
+      expect(find.semantics.byLabel('ring'), findsNothing);
+      final container = tester.getSemantics(_ringContainer);
+      final buttons = <SemanticsNode>[];
+      void collect(SemanticsNode n) {
+        if (n.flagsCollection.isButton) buttons.add(n);
+        n.visitChildren((c) {
+          collect(c);
+          return true;
+        });
+      }
+
+      collect(container);
+      expect(buttons, hasLength(1));
+
+      // Tab lands on the notice target; a second Tab does not move on to the
+      // ring, and the ring cannot be given focus at all.
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(ringFocus.hasFocus, isFalse);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(ringFocus.hasFocus, isFalse);
+      ringFocus.requestFocus();
+      await tester.pump();
+      expect(ringFocus.hasFocus, isFalse);
       handle.dispose();
     });
 
@@ -339,3 +402,12 @@ void main() {
     });
   });
 }
+
+/// The ring's own semantics node: the outermost one the gate marks as a
+/// container.
+Finder get _ringContainer => find
+    .descendant(
+      of: find.byType(WritingAssistanceRingGate),
+      matching: find.byWidgetPredicate((w) => w is Semantics && w.container),
+    )
+    .first;

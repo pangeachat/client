@@ -79,9 +79,11 @@ class _RingGate extends StatelessWidget {
     // faded ring.
     //
     // The container is the ring's one fixed place among the message row's
-    // semantics nodes: what changes between the two states changes inside it.
+    // semantics nodes, and stays a plain group: the button of either state is
+    // a node of its own inside it, never merged up into it.
     return Semantics(
       container: true,
+      explicitChildNodes: true,
       child: Stack(
         alignment: Alignment.center,
         children: [
