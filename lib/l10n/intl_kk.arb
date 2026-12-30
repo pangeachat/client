@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-30 10:02:59.741250",
+    "@@last_modified": "2026-12-30 17:33:30.157586",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Дауыстық/бейне қоңыраулар",
     "xpKindPracticeExercises": "Тәжірибелік жаттығулар",
     "openCanDoPage": "{canDo} бетін ашу",
-    "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды."
+    "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды.",
+    "startChoiceWithBot": "Pangea Bot-пен",
+    "startChoiceWithOthers": "Басқалармен"
 }

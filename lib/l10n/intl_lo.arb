@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 10:03:00.703567",
+    "@@last_modified": "2026-12-30 17:33:30.639657",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "ການໂທດ້ວຍສຽງ/ວິດີໂອ",
     "xpKindPracticeExercises": "ແບບຝຶກຫັດ",
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
-    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ."
+    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
+    "startChoiceWithBot": "ກັບ Pangea Bot",
+    "startChoiceWithOthers": "ກັບຄົນອື່ນ"
 }

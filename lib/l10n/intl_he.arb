@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:57.757179",
+    "@@last_modified": "2026-12-30 17:33:28.935554",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11019,5 +11019,7 @@
     "xpKindCalls": "שיחות קול/וידאו",
     "xpKindPracticeExercises": "תרגולי תרגול",
     "openCanDoPage": "פתח את דף {canDo}",
-    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים."
+    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים.",
+    "startChoiceWithBot": "עם בוט פנגיאה",
+    "startChoiceWithOthers": "עם אחרים"
 }

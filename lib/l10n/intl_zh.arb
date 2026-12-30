@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-30 10:03:04.616050",
+    "@@last_modified": "2026-12-30 17:33:34.266259",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,7 @@
     "xpKindCalls": "语音/视频通话",
     "xpKindPracticeExercises": "练习",
     "openCanDoPage": "打开 {canDo} 页面",
-    "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。"
+    "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
+    "startChoiceWithBot": "与 Pangea 机器人",
+    "startChoiceWithOthers": "与其他人"
 }

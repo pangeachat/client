@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 10:02:58.797344",
+    "@@last_modified": "2026-12-30 17:33:29.412869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Ձայնային/տեսազանգեր",
     "xpKindPracticeExercises": "Գործնական վարժություններ",
     "openCanDoPage": "Բացել {canDo} էջը",
-    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:"
+    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:",
+    "startChoiceWithBot": "Pangea Բոտի հետ",
+    "startChoiceWithOthers": "Ուրիշների հետ"
 }

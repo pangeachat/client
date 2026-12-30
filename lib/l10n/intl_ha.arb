@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-30 10:02:57.807047",
+    "@@last_modified": "2026-12-30 17:33:28.746774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Kiran murya/bidiyo",
     "xpKindPracticeExercises": "Ayyukan motsa jiki",
     "openCanDoPage": "Bude shafin {canDo}",
-    "sessionClosedToNewPlayers": "Ya yi latti! Wannan zaman ba zai iya ɗaukar sabbin 'yan wasa ba."
+    "sessionClosedToNewPlayers": "Ya yi latti! Wannan zaman ba zai iya ɗaukar sabbin 'yan wasa ba.",
+    "startChoiceWithBot": "Da Pangea Bot",
+    "startChoiceWithOthers": "Da wasu"
 }

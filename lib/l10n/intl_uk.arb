@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 10:03:04.341885",
+    "@@last_modified": "2026-12-30 17:33:33.572268",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,7 @@
     "xpKindCalls": "Голосові/відеодзвінки",
     "xpKindPracticeExercises": "Практичні вправи",
     "openCanDoPage": "Відкрити сторінку {canDo}",
-    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців."
+    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців.",
+    "startChoiceWithBot": "З Pangea Ботом",
+    "startChoiceWithOthers": "З іншими"
 }

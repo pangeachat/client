@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-30 10:02:57.763823",
+    "@@last_modified": "2026-12-30 17:33:28.622006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "વોઇસ/વિડિયો કૉલ્સ",
     "xpKindPracticeExercises": "પ્રેક્ટિસ કસરતો",
     "openCanDoPage": "{canDo} પેજ ખોલો",
-    "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી."
+    "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી.",
+    "startChoiceWithBot": "પેંગિયા બોટ સાથે",
+    "startChoiceWithOthers": "અન્ય લોકો સાથે"
 }

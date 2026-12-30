@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-30 10:03:04.045036",
+    "@@last_modified": "2026-12-30 17:33:33.012283",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Wicitaanada codka/fiidiyowga",
     "xpKindPracticeExercises": "Layliyada tababarka",
     "openCanDoPage": "Fur bogga {canDo}",
-    "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub."
+    "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub.",
+    "startChoiceWithBot": "Pangea Bot-ka",
+    "startChoiceWithOthers": "Dad kale"
 }

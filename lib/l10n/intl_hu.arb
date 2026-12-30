@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 10:02:58.367268",
+    "@@last_modified": "2026-12-30 17:33:29.289409",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10214,5 +10214,7 @@
     "xpKindCalls": "Hang-/videóhívások",
     "xpKindPracticeExercises": "Gyakorló feladatok",
     "openCanDoPage": "{canDo} oldal megnyitása",
-    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat."
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
+    "startChoiceWithBot": "A Pangea Bottal",
+    "startChoiceWithOthers": "Másokkal"
 }

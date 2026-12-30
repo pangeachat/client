@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 10:03:00.062167",
+    "@@last_modified": "2026-12-30 17:33:30.018847",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Telpon swara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Bukak kaca {canDo}",
-    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar."
+    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar.",
+    "startChoiceWithBot": "Karo Pangea Bot",
+    "startChoiceWithOthers": "Karo wong liya"
 }

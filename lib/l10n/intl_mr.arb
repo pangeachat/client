@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-30 10:03:01.362285",
+    "@@last_modified": "2026-12-30 17:33:31.452258",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "व्हॉइस/व्हिडिओ कॉल",
     "xpKindPracticeExercises": "सराव व्यायाम",
     "openCanDoPage": "{canDo} पृष्ठ उघडा",
-    "sessionClosedToNewPlayers": "खूप उशीर झाला! या सत्रात नवीन खेळाडू येऊ शकत नाहीत."
+    "sessionClosedToNewPlayers": "खूप उशीर झाला! या सत्रात नवीन खेळाडू येऊ शकत नाहीत.",
+    "startChoiceWithBot": "पँजिया बॉटसोबत",
+    "startChoiceWithOthers": "इतरांसोबत"
 }

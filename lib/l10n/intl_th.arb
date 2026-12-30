@@ -3050,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-30 10:03:03.975457",
+    "@@last_modified": "2026-12-30 17:33:33.647850",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10737,5 +10737,7 @@
     "xpKindCalls": "การโทรด้วยเสียง/วิดีโอ",
     "xpKindPracticeExercises": "แบบฝึกหัด",
     "openCanDoPage": "เปิดหน้า {canDo}",
-    "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้"
+    "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้",
+    "startChoiceWithBot": "กับ Pangea Bot",
+    "startChoiceWithOthers": "กับคนอื่น"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-30 10:02:58.573186",
+    "@@last_modified": "2026-12-30 17:33:29.098930",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Kev hu xov tooj/video",
     "xpKindPracticeExercises": "Cov kev tawm dag zog",
     "openCanDoPage": "Qhib {canDo} nplooj ntawv",
-    "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab."
+    "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab.",
+    "startChoiceWithBot": "Nrog Pangea Bot",
+    "startChoiceWithOthers": "Nrog lwm tus"
 }

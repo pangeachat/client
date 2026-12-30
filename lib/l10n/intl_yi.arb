@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 10:03:04.853926",
+    "@@last_modified": "2026-12-30 17:33:34.229046",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "קול/ווידעאָ רופן",
     "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
     "openCanDoPage": "עפֿן {canDo} בלאַט",
-    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער."
+    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער.",
+    "startChoiceWithBot": "מיט פּאַנגעאַ באָט",
+    "startChoiceWithOthers": "מיט אַנדערע"
 }

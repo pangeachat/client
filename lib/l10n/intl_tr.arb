@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-30 10:03:04.128181",
+    "@@last_modified": "2026-12-30 17:33:33.602616",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10409,5 +10409,7 @@
     "xpKindCalls": "Sesli/görüntülü aramalar",
     "xpKindPracticeExercises": "Alıştırma egzersizleri",
     "openCanDoPage": "{canDo} sayfasını aç",
-    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez."
+    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez.",
+    "startChoiceWithBot": "Pangea Bot ile",
+    "startChoiceWithOthers": "Diğerleriyle"
 }

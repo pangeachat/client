@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-30 10:02:57.994904",
+    "@@last_modified": "2026-12-30 17:33:28.764796",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,7 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercicios de práctica",
     "openCanDoPage": "Abrir páxina de {canDo}",
-    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sesión non pode aceptar novos xogadores."
+    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sesión non pode aceptar novos xogadores.",
+    "startChoiceWithBot": "Co bot de Pangea",
+    "startChoiceWithOthers": "Con outras persoas"
 }

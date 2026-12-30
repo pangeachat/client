@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:55.416911",
+    "@@last_modified": "2026-12-30 17:33:26.845581",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10733,5 +10733,7 @@
     "xpKindCalls": "ভয়েস/ভিডিও কল",
     "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
-    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।"
+    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।",
+    "startChoiceWithBot": "প্যানজিয়া বটের সাথে",
+    "startChoiceWithOthers": "অন্যদের সাথে"
 }

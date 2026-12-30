@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-30 10:02:55.622688",
+    "@@last_modified": "2026-12-30 17:33:29.603353",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "የድምጽ/የቪዲዮ ጥሪዎች",
     "xpKindPracticeExercises": "የልምምድ ልምምዶች",
     "openCanDoPage": "የ{canDo} ገጽ ክፈት",
-    "sessionClosedToNewPlayers": "በጣም ዘግይቷል! ይህ ክፍለ ጊዜ አዲስ ተጫዋቾችን መቀበል አይችልም።"
+    "sessionClosedToNewPlayers": "በጣም ዘግይቷል! ይህ ክፍለ ጊዜ አዲስ ተጫዋቾችን መቀበል አይችልም።",
+    "startChoiceWithBot": "ከፓንጋያ ቦት ጋር",
+    "startChoiceWithOthers": "ከሌሎች ጋር"
 }

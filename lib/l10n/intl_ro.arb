@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:02.374150",
+    "@@last_modified": "2026-12-30 17:33:32.380798",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10837,5 +10837,7 @@
     "xpKindCalls": "Apeluri voce/video",
     "xpKindPracticeExercises": "Exerciții de practică",
     "openCanDoPage": "Deschide pagina {canDo}",
-    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi."
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
+    "startChoiceWithBot": "Cu Pangea Bot",
+    "startChoiceWithOthers": "Cu alții"
 }

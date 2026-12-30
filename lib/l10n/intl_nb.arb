@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:01.409025",
+    "@@last_modified": "2026-12-30 17:33:31.753613",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10168,5 +10168,7 @@
     "xpKindCalls": "Tale-/videoanrop",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åpne {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere.",
+    "startChoiceWithBot": "Med Pangea-roboten",
+    "startChoiceWithOthers": "Med andre"
 }

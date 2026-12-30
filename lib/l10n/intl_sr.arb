@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:03.209524",
+    "@@last_modified": "2026-12-30 17:33:33.063156",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11054,5 +11054,7 @@
     "xpKindCalls": "Glasovni/video pozivi",
     "xpKindPracticeExercises": "Vežbe za praksu",
     "openCanDoPage": "Otvori stranicu {canDo}",
-    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može da primi nove igrače."
+    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može da primi nove igrače.",
+    "startChoiceWithBot": "Sa Pangea Botom",
+    "startChoiceWithOthers": "Sa drugima"
 }

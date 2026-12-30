@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-30 10:03:02.382530",
+    "@@last_modified": "2026-12-30 17:33:32.410481",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11081,5 +11081,7 @@
     "xpKindCalls": "Голосовые/видеозвонки",
     "xpKindPracticeExercises": "Практические упражнения",
     "openCanDoPage": "Открыть страницу {canDo}",
-    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков."
+    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
+    "startChoiceWithBot": "С Pangea Bot",
+    "startChoiceWithOthers": "С другими"
 }

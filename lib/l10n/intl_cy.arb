@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-30 10:02:56.196052",
+    "@@last_modified": "2026-12-30 17:33:27.476272",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Galwadau llais/fideo",
     "xpKindPracticeExercises": "Ymarferion ymarfer",
     "openCanDoPage": "Agor tudalen {canDo}",
-    "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd."
+    "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd.",
+    "startChoiceWithBot": "Gyda Bot Pangea",
+    "startChoiceWithOthers": "Gyda eraill"
 }

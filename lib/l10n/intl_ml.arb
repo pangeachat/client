@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-30 10:03:01.032133",
+    "@@last_modified": "2026-12-30 17:33:31.140347",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "വോയിസ്/വീഡിയോ കോളുകൾ",
     "xpKindPracticeExercises": "പരിശീലന വ്യായാമങ്ങൾ",
     "openCanDoPage": "{canDo} പേജ് തുറക്കുക",
-    "sessionClosedToNewPlayers": "വളരെ വൈകി! ഈ സെഷനിൽ പുതിയ കളിക്കാരെ ഉൾപ്പെടുത്താൻ കഴിയില്ല."
+    "sessionClosedToNewPlayers": "വളരെ വൈകി! ഈ സെഷനിൽ പുതിയ കളിക്കാരെ ഉൾപ്പെടുത്താൻ കഴിയില്ല.",
+    "startChoiceWithBot": "പാഞ്ചിയ ബോട്ടിനൊപ്പം",
+    "startChoiceWithOthers": "മറ്റുള്ളവരുമായി"
 }

@@ -1223,7 +1223,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-30 10:03:05.510067",
+    "@@last_modified": "2026-12-30 17:33:34.332247",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11062,5 +11062,7 @@
     "xpKindCalls": "語音/視像通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "打開 {canDo} 頁面",
-    "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。"
+    "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。",
+    "startChoiceWithBot": "同 Pangea 機械人",
+    "startChoiceWithOthers": "同其他人"
 }

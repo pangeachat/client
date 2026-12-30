@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-30 10:03:02.349400",
+    "@@last_modified": "2026-12-30 17:33:32.120765",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "غږیز/ویډیويي زنګونه",
     "xpKindPracticeExercises": "تمرینونه",
     "openCanDoPage": "{canDo} پاڼه پرانیزئ",
-    "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی."
+    "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی.",
+    "startChoiceWithBot": "د پانګیا بوټ سره",
+    "startChoiceWithOthers": "د نورو سره"
 }

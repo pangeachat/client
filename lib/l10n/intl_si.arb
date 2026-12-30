@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-30 10:03:03.291347",
+    "@@last_modified": "2026-12-30 17:33:32.560847",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "හඬ/වීඩියෝ ඇමතුම්",
     "xpKindPracticeExercises": "පුහුණු අභ්‍යාස",
     "openCanDoPage": "{canDo} පිටුව විවෘත කරන්න",
-    "sessionClosedToNewPlayers": "ප්‍රමාද වැඩියි! මෙම සැසියට නව ක්‍රීඩකයන් එක්විය නොහැක."
+    "sessionClosedToNewPlayers": "ප්‍රමාද වැඩියි! මෙම සැසියට නව ක්‍රීඩකයන් එක්විය නොහැක.",
+    "startChoiceWithBot": "Pangea Bot සමඟ",
+    "startChoiceWithOthers": "අන් අය සමඟ"
 }

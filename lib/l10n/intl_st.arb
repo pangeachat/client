@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-30 10:03:03.623328",
+    "@@last_modified": "2026-12-30 17:33:32.958301",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Mehala ea lentsoe/video",
     "xpKindPracticeExercises": "Boikoetliso ba ho itloaetsa",
     "openCanDoPage": "Bula leqephe la {canDo}",
-    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha."
+    "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha.",
+    "startChoiceWithBot": "Le Pangea Bot",
+    "startChoiceWithOthers": "Le ba bang"
 }

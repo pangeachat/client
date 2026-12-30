@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:01.521047",
+    "@@last_modified": "2026-12-30 17:33:31.743321",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,7 @@
     "xpKindCalls": "Spraak-/videogesprekken",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Open {canDo}-pagina",
-    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren."
+    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren.",
+    "startChoiceWithBot": "Met Pangea Bot",
+    "startChoiceWithOthers": "Met anderen"
 }

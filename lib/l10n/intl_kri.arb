@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 10:03:00.180726",
+    "@@last_modified": "2026-12-30 17:33:30.527343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2765,5 +2765,7 @@
     "xpKindCalls": "Voys/vidio kɔl dɛn",
     "xpKindPracticeExercises": "Pratkis ɛksasayz dɛn",
     "openCanDoPage": "Ɔpen {canDo} pej",
-    "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas."
+    "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas.",
+    "startChoiceWithBot": "Witi Pangea Bot",
+    "startChoiceWithOthers": "Witi ɔda pipul dɛn"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:04.991036",
+    "@@last_modified": "2026-12-30 17:33:34.276325",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10217,5 +10217,7 @@
     "xpKindCalls": "語音/視訊通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "開啟 {canDo} 頁面",
-    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。"
+    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。",
+    "startChoiceWithBot": "與 Pangea 機器人",
+    "startChoiceWithOthers": "與其他人"
 }
