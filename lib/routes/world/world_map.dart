@@ -46,7 +46,6 @@ import 'package:fluffychat/routes/settings/settings_learning/language_level_type
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/map_cover.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
-import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_constants.dart';
 import 'package:fluffychat/routes/world/world_map_dismissals.dart';
