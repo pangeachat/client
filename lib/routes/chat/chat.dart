@@ -56,6 +56,7 @@ import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
+import 'package:fluffychat/features/support/composer_draft_offers.dart';
 import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
@@ -525,6 +526,18 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  // #Pangea
+  /// Puts a message another screen wrote for this chat in the message box,
+  /// after anything already there, for the learner to send.
+  void _takeDraftOffer() {
+    final offered = ComposerDraftOffers.instance.take(roomId);
+    if (offered == null) return;
+    final text = ComposerDraftOffers.merge(sendController.text, offered);
+    if (text == sendController.text) return;
+    sendController.setSystemText(text, EditTypeEnum.other);
+  }
+  // Pangea#
+
   void _shareItems([dynamic _]) {
     final shareItems = widget.shareItems;
     if (shareItems == null || shareItems.isEmpty) return;
@@ -677,6 +690,8 @@ class ChatController extends State<ChatPageWithRoom>
     // #Pangea
     _pangeaInit();
     _loadDraft();
+    ComposerDraftOffers.instance.addListener(_takeDraftOffer);
+    _takeDraftOffer();
     // Pangea#
   }
 
@@ -1535,6 +1550,7 @@ class ChatController extends State<ChatPageWithRoom>
     _tokensSubscription?.cancel();
     _readingAssistanceTutorialSubscription?.cancel();
     PanelFocusController.instance.removeListener(_onFocusChanged);
+    ComposerDraftOffers.instance.removeListener(_takeDraftOffer);
     _router.routeInformationProvider.removeListener(_onRouteChanged);
     scrollController.dispose();
     inputFocus.dispose();
