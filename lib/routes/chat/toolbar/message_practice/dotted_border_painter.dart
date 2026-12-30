@@ -29,10 +29,11 @@ class DottedBorderPainter extends CustomPainter {
     // is meant to outline. Inset by half the stroke, and tighten the radius
     // by the same amount so the corners still follow the fill.
     final inset = strokeWidth / 2;
+    final box = (Offset.zero & size).deflate(inset);
+    // Smaller than the stroke: there is no outline to follow.
+    if (box.isEmpty) return;
     final outline = OutlinePath.rrect(
-      (borderRadius - BorderRadius.circular(inset)).toRRect(
-        Rect.fromLTWH(0, 0, size.width, size.height).deflate(inset),
-      ),
+      (borderRadius - BorderRadius.circular(inset)).toRRect(box),
     );
 
     final dashPath = Path();

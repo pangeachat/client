@@ -104,6 +104,9 @@ void main() {
     crash();
     loadPage(sessionStorage: () => throw StateError('denied'));
     crash();
+    // Readable but full.
+    loadPage(sessionStorage: () => const {});
+    crash();
     expect(reloads, 0);
   });
 

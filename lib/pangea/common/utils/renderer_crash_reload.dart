@@ -62,8 +62,7 @@ class RendererCrashReload {
     Timer(reportGrace, () {
       _pending = false;
       // Asked again: the user can have started typing since.
-      if (!_mayReload()) return;
-      sessionStorage()[marker] = '${now().millisecondsSinceEpoch}';
+      if (!_mayReload() || !_markReload()) return;
       _pending = true;
       reloadPage();
     });
@@ -78,6 +77,16 @@ class RendererCrashReload {
     } catch (_) {
       // silent-ok: without session storage a loop could not be stopped, so
       // there is no reload. The crash itself is reported by the caller.
+      return false;
+    }
+  }
+
+  bool _markReload() {
+    try {
+      sessionStorage()[marker] = '${now().millisecondsSinceEpoch}';
+      return true;
+    } catch (_) {
+      // silent-ok: as in [_mayReload], no storage means no reload.
       return false;
     }
   }

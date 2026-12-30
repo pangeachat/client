@@ -123,6 +123,23 @@ void main() {
     }
   });
 
+  testWidgets('a box smaller than the dotted stroke draws nothing', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      Center(
+        child: CustomPaint(
+          size: const Size(100, 0),
+          painter: DottedBorderPainter(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   group('the XP border fills the same stretch', () {
     const line = 4.0;
     const track = line + XpBorderPainter.trackExtra;
