@@ -8,6 +8,7 @@ import 'package:fluffychat/pangea/common/utils/base_repo.dart';
 import 'package:fluffychat/pangea/common/utils/persistent_repo_cache.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_request.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
+import 'package:fluffychat/pangea/morphs/morph_features_and_tags.dart';
 
 /// Grammar labels, refreshed once a day. The last labels fetched for each
 /// language pair are kept after that day, for when a fetch cannot happen, and
@@ -69,6 +70,17 @@ class GrammarConstructsRepo
       _failed[key] = _FailedFetch(error);
     }
     return result;
+  }
+
+  /// Saving new labels drops the per-tag lookups made from the old ones, so
+  /// a title or meaning already looked up does not outlive a refresh.
+  @override
+  Future<void> setCached(
+    GrammarConstructsRequest request,
+    GrammarConstructsResponse response,
+  ) async {
+    await super.setCached(request, response);
+    MorphFeaturesAndTags.clearLookupCache();
   }
 
   @override
