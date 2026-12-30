@@ -11,6 +11,7 @@ import 'package:fluffychat/features/bot/widgets/bot_settings_language_icon.dart'
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -26,6 +27,10 @@ class ActivityParticipantIndicator extends StatelessWidget {
   /// whose holder is still being read): it is then no keyboard stop, and a
   /// click opens [user]'s menu if the seat has one.
   final VoidCallback? onTap;
+
+  /// This card's id in the [RovingFocusGroup] around it, or null when it is a
+  /// Tab stop of its own. Read only while [onTap] is set.
+  final String? rovingId;
   final bool selected;
   final bool selectable;
   final bool shimmer;
@@ -59,6 +64,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
     this.selectable = true,
     this.shimmer = false,
     this.onTap,
+    this.rovingId,
     this.opacity = 1.0,
     this.padding,
     this.borderRadius,
@@ -190,6 +196,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
           );
 
     final pick = onTap;
+    final rovingId = this.rovingId;
     // The name line says who holds the seat, after the role. Read from the
     // avatar too, it would come first and twice.
     final avatar = ExcludeSemantics(
@@ -315,6 +322,9 @@ class ActivityParticipantIndicator extends StatelessWidget {
               selected: selected,
               child: FocusRingTapTarget(
                 onTap: pick,
+                focusNode: rovingId == null
+                    ? null
+                    : RovingFocusGroup.nodeOf(context, rovingId),
                 shape: RoundedRectangleBorder(borderRadius: borderRadius),
                 child: card,
               ),

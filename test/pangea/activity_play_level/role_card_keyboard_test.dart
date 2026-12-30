@@ -13,8 +13,9 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_in
 import 'start_page_harness.dart';
 
 /// The start page's role cards from the keyboard and to a screen reader: a
-/// role on offer is a button Tab reaches and Enter or Space picks; a taken
-/// one, or one whose seat is still being read, is not.
+/// role on offer is a button Enter or Space picks; a taken one, or one whose
+/// seat is still being read, is not. The roles on offer are one Tab stop, with
+/// the arrow keys moving between them.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -62,10 +63,17 @@ void main() {
     return roles;
   }
 
-  Future<void> tabTo(WidgetTester tester, String role) async {
-    for (var i = 0; i < 60 && focusedRole() != role; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
+  Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+    await tester.sendKeyEvent(key);
+    await tester.pump();
+  }
+
+  Future<void> focus(WidgetTester tester, String role) async {
+    for (var i = 0; i < 60 && focusedRole() == null; i++) {
+      await press(tester, LogicalKeyboardKey.tab);
+    }
+    for (var i = 0; i < 3 && focusedRole() != role; i++) {
+      await press(tester, LogicalKeyboardKey.arrowRight);
     }
     expect(focusedRole(), role);
   }
@@ -76,14 +84,22 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   }
 
-  testWidgets('Tab stops on each role on offer, with a ring on that one only', (
-    tester,
-  ) async {
+  testWidgets('the roles are one Tab stop, and the arrow keys move the focus '
+      'and its ring between them', (tester) async {
     await h.openStartPage(tester, threeSeatId, launch: true, wide: true);
 
-    expect(await tabRound(tester), ['A', 'B', 'C']);
+    expect(await tabRound(tester), ['A']);
 
-    await tabTo(tester, 'B');
+    await focus(tester, 'A');
+    await press(tester, LogicalKeyboardKey.arrowLeft);
+    expect(focusedRole(), 'A', reason: 'stops at the ends');
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(focusedRole(), 'B');
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(focusedRole(), 'C');
+    await press(tester, LogicalKeyboardKey.arrowUp);
+    expect(focusedRole(), 'B');
+    expect(picked(tester, 'B'), isFalse, reason: 'moving picks nothing');
     expect(ringShown(tester, 'A'), isFalse);
     expect(ringShown(tester, 'B'), isTrue);
     expect(ringShown(tester, 'C'), isFalse);
@@ -96,7 +112,7 @@ void main() {
       tester,
     ) async {
       await h.openStartPage(tester, threeSeatId, launch: true, wide: true);
-      await tabTo(tester, 'B');
+      await focus(tester, 'B');
 
       await tester.sendKeyEvent(key);
       await h.settle(tester);
@@ -111,6 +127,15 @@ void main() {
       await leave(tester);
     });
   }
+
+  testWidgets('Tab lands on the picked role', (tester) async {
+    await h.openStartPage(tester, threeSeatId, launch: true, wide: true);
+    await tester.tap(card('C'), kind: PointerDeviceKind.mouse);
+    await h.settle(tester);
+
+    expect(await tabRound(tester), ['C']);
+    await leave(tester);
+  });
 
   testWidgets('a click picks a role and shows no ring', (tester) async {
     await h.openStartPage(tester, threeSeatId, launch: true, wide: true);
