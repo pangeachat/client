@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-29 12:25:11.922178",
+    "@@last_modified": "2026-12-30 10:03:00.944586",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Karere reo",
     "xpKindCalls": "Waea reo/ataata",
     "xpKindPracticeExercises": "Ngā mahi whakaharatau",
-    "openCanDoPage": "Whakatuwheratia te whārangi {canDo}"
+    "openCanDoPage": "Whakatuwheratia te whārangi {canDo}",
+    "sessionClosedToNewPlayers": "Kua roa rawa! Kāore e taea e tēnei hui te tango i ngā kaitākaro hōu."
 }

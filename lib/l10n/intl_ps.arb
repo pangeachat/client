@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-29 12:25:13.056708",
+    "@@last_modified": "2026-12-30 10:03:02.349400",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "غږیز پیغامونه",
     "xpKindCalls": "غږیز/ویډیويي زنګونه",
     "xpKindPracticeExercises": "تمرینونه",
-    "openCanDoPage": "{canDo} پاڼه پرانیزئ"
+    "openCanDoPage": "{canDo} پاڼه پرانیزئ",
+    "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی."
 }

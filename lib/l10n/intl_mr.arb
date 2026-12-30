@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-29 12:25:11.894169",
+    "@@last_modified": "2026-12-30 10:03:01.362285",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "व्हॉइस संदेश",
     "xpKindCalls": "व्हॉइस/व्हिडिओ कॉल",
     "xpKindPracticeExercises": "सराव व्यायाम",
-    "openCanDoPage": "{canDo} पृष्ठ उघडा"
+    "openCanDoPage": "{canDo} पृष्ठ उघडा",
+    "sessionClosedToNewPlayers": "खूप उशीर झाला! या सत्रात नवीन खेळाडू येऊ शकत नाहीत."
 }

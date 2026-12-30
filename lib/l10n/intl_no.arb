@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-29 12:25:12.493601",
+    "@@last_modified": "2026-12-30 10:03:01.626381",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Talemeldinger",
     "xpKindCalls": "Tale-/videosamtaler",
     "xpKindPracticeExercises": "Øvelser",
-    "openCanDoPage": "Åpne {canDo}-side"
+    "openCanDoPage": "Åpne {canDo}-side",
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
 }

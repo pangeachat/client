@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-29 12:25:12.492030",
+    "@@last_modified": "2026-12-30 10:03:01.724666",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "အသံမက်ဆေ့ချ်များ",
     "xpKindCalls": "အသံ/ဗီဒီယိုခေါ်ဆိုမှုများ",
     "xpKindPracticeExercises": "လေ့ကျင့်ခန်းများ",
-    "openCanDoPage": "{canDo} စာမျက်နှာဖွင့်ရန်"
+    "openCanDoPage": "{canDo} စာမျက်နှာဖွင့်ရန်",
+    "sessionClosedToNewPlayers": "နောက်ကျသွားပြီ။ ဒီစက်ရှင်က ကစားသမားအသစ်တွေ လက်ခံလို့မရတော့ဘူး။"
 }

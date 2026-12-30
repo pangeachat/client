@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-29 12:25:09.347053",
+    "@@last_modified": "2026-12-30 10:02:58.367268",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10210,5 +10210,6 @@
     "xpKindVoiceMessages": "Hangüzenetek",
     "xpKindCalls": "Hang-/videóhívások",
     "xpKindPracticeExercises": "Gyakorló feladatok",
-    "openCanDoPage": "{canDo} oldal megnyitása"
+    "openCanDoPage": "{canDo} oldal megnyitása",
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat."
 }

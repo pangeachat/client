@@ -140,8 +140,15 @@ class RoomSummaryResponse {
   final String? displayName;
   final String? avatarUrl;
 
+  /// No new member can join the room: nobody in it may let one in, so a join
+  /// can only fail. The server's call (`closed_to_new_members`,
+  /// synapse-pangea-chat room-preview.instructions.md): a preview names seat
+  /// holders only, so the app cannot tell. An invitee can still accept.
+  final bool closedToNewMembers;
+
   RoomSummaryResponse({
     required this.membershipSummary,
+    this.closedToNewMembers = false,
     this.activityId,
     this.playLevel = PlayLevel.easy,
     this.goalXp = kGoalXp,
@@ -276,6 +283,7 @@ class RoomSummaryResponse {
     // attempting it errors. The preview's membership summary keeps role-holders
     // who left (value "leave"), so presence — not map emptiness — is the test.
     if (!hasPresentNonBotMember) return false;
+    if (closedToNewMembers) return false;
     if (isDiscussionRoom) return false;
     if (resolvedActivityPlan?.activityMode.listsOpenSessions == false) {
       return false;
@@ -430,6 +438,7 @@ class RoomSummaryResponse {
       membershipSummary: Map<String, String>.from(
         json['membership_summary'] ?? {},
       ),
+      closedToNewMembers: json['closed_to_new_members'] == true,
       displayName: displayName,
       avatarUrl: avatarUrl,
     );

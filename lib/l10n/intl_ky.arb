@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-29 12:25:11.077054",
+    "@@last_modified": "2026-12-30 10:03:00.104587",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Үн билдирүүлөрү",
     "xpKindCalls": "Үн/видео чалуулар",
     "xpKindPracticeExercises": "Практикалык көнүгүүлөр",
-    "openCanDoPage": "{canDo} барагын ачуу"
+    "openCanDoPage": "{canDo} барагын ачуу",
+    "sessionClosedToNewPlayers": "Кеч болуп калды! Бул сессияга жаңы оюнчулар кошула албайт."
 }

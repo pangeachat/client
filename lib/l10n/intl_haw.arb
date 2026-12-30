@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-29 12:25:09.249981",
+    "@@last_modified": "2026-12-30 10:02:58.146895",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Nā leka leo",
     "xpKindCalls": "Nā kelepona leo/wikiō",
     "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
-    "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}"
+    "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}",
+    "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou."
 }

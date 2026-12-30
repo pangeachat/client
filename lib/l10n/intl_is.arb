@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-29 12:25:25.760265",
+    "@@last_modified": "2026-12-30 10:02:59.153819",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Raddskilaboð",
     "xpKindCalls": "Radd-/myndsímtöl",
     "xpKindPracticeExercises": "Æfingar",
-    "openCanDoPage": "Opna {canDo} síðu"
+    "openCanDoPage": "Opna {canDo} síðu",
+    "sessionClosedToNewPlayers": "Of seint! Þessi lota getur ekki tekið við nýjum spilurum."
 }

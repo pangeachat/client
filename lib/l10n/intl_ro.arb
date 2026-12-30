@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:13.348314",
+    "@@last_modified": "2026-12-30 10:03:02.374150",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10833,5 +10833,6 @@
     "xpKindVoiceMessages": "Mesaje vocale",
     "xpKindCalls": "Apeluri voce/video",
     "xpKindPracticeExercises": "Exerciții de practică",
-    "openCanDoPage": "Deschide pagina {canDo}"
+    "openCanDoPage": "Deschide pagina {canDo}",
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi."
 }

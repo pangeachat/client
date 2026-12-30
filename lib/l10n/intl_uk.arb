@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-29 12:25:14.764771",
+    "@@last_modified": "2026-12-30 10:03:04.341885",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10107,5 +10107,6 @@
     "xpKindVoiceMessages": "Голосові повідомлення",
     "xpKindCalls": "Голосові/відеодзвінки",
     "xpKindPracticeExercises": "Практичні вправи",
-    "openCanDoPage": "Відкрити сторінку {canDo}"
+    "openCanDoPage": "Відкрити сторінку {canDo}",
+    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців."
 }

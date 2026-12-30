@@ -435,6 +435,21 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// its session here, never a green pin that dead-ends at Start (#9026).
   Room? get _sessionScope => widget.scopeSessionsToCourse ? courseParent : null;
 
+  /// Whether nobody new can join the session on show
+  /// ([RoomSummaryResponse.closedToNewMembers]), as of the page's last read.
+  bool get sessionClosedToNewMembers {
+    final roomId = widget.roomId;
+    return roomId != null &&
+        _roomSummariesModel.getRoomSummary(roomId)?.closedToNewMembers == true;
+  }
+
+  /// Whether a ping, a push or a link led to a session this learner cannot
+  /// join: closed to new members, and they hold no invite to it.
+  bool get linkedSessionClosed =>
+      sessionClosedToNewMembers &&
+      invitedRoom == null &&
+      activityRoom?.membership != Membership.join;
+
   Map<String, ActivityRoleModel> get assignedRoles {
     final roomId = widget.roomId;
     if (roomId == null) return {};
@@ -881,7 +896,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       final total = activity?.roles.length ?? 0;
       final canSelectRole = assigned < total;
 
-      if (!canSelectRole || invitedSessionFinished) {
+      if (!canSelectRole || invitedSessionFinished || linkedSessionClosed) {
         return SessionState.selectedSessionFull;
       }
 

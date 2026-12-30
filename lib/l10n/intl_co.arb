@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-29 12:25:07.511369",
+    "@@last_modified": "2026-12-30 10:02:56.070734",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Missaghji vucali",
     "xpKindCalls": "Chjame vucali/video",
     "xpKindPracticeExercises": "Esercizii di pratica",
-    "openCanDoPage": "Apre a pagina {canDo}"
+    "openCanDoPage": "Apre a pagina {canDo}",
+    "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori."
 }

@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-29 12:25:07.882636",
+    "@@last_modified": "2026-12-30 10:02:56.188477",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11021,5 +11021,6 @@
     "xpKindVoiceMessages": "Talebeskeder",
     "xpKindCalls": "Tale-/videoopkald",
     "xpKindPracticeExercises": "Øvelser",
-    "openCanDoPage": "Åbn {canDo}-side"
+    "openCanDoPage": "Åbn {canDo}-side",
+    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere."
 }

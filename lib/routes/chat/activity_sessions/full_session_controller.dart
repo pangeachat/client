@@ -29,9 +29,16 @@ class FullSession extends StatefulWidget {
 class FullSessionController extends State<FullSession>
     implements ActivitySessionStateController {
   @override
-  String get descriptionText => widget.controller.invitedSessionFinished
-      ? L10n.of(context).sessionFinished
-      : L10n.of(context).sessionFull;
+  String get descriptionText {
+    if (widget.controller.invitedSessionFinished) {
+      return L10n.of(context).sessionFinished;
+    }
+    // Seats can still be open in a session nobody new can join.
+    if (widget.controller.linkedSessionClosed) {
+      return L10n.of(context).sessionClosedToNewPlayers;
+    }
+    return L10n.of(context).sessionFull;
+  }
 
   Room? get course => widget.course;
 

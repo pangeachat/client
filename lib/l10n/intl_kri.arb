@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-29 12:25:11.118423",
+    "@@last_modified": "2026-12-30 10:03:00.180726",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Voys mɛsej dɛn",
     "xpKindCalls": "Voys/vidio kɔl dɛn",
     "xpKindPracticeExercises": "Pratkis ɛksasayz dɛn",
-    "openCanDoPage": "Ɔpen {canDo} pej"
+    "openCanDoPage": "Ɔpen {canDo} pej",
+    "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas."
 }

@@ -3483,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-29 12:25:08.528213",
+    "@@last_modified": "2026-12-30 10:02:57.043509",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10144,5 +10144,6 @@
     "xpKindVoiceMessages": "Ääniviestit",
     "xpKindCalls": "Ääni-/videopuhelut",
     "xpKindPracticeExercises": "Harjoitustehtävät",
-    "openCanDoPage": "Avaa {canDo}-sivu"
+    "openCanDoPage": "Avaa {canDo}-sivu",
+    "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia."
 }

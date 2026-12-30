@@ -471,7 +471,16 @@ class NotStartedSessionController extends State<NotStartedSession>
             exclude: tried,
           );
           if (roomId == null) return null;
-          final outcome = await _joinAndClaimSeat(roomId);
+          final _SeatOutcome outcome;
+          try {
+            outcome = await _joinAndClaimSeat(roomId);
+          } on MatrixException catch (e, s) {
+            // The server refused the join: the session closed or changed
+            // since the read. The next one is still worth trying; logged.
+            ErrorHandler.logError(e: e, s: s, data: {'roomId': roomId});
+            tried.add(roomId);
+            continue;
+          }
           switch (outcome) {
             case _SeatOutcome.seated:
               return (roomId: roomId, seated: true);

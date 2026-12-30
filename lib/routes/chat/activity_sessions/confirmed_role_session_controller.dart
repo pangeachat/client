@@ -81,7 +81,12 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     _loadCoursemates();
     _roomStateSub = widget.room.client.onRoomState.stream
         .where((update) => update.roomId == widget.room.id)
-        .listen((_) => _openChatOnceStarted());
+        .listen((update) {
+          _openChatOnceStarted();
+          if (update.state.type == EventTypes.RoomMember) {
+            _rereadSessionOnMemberChange();
+          }
+        });
     _openChatOnceStarted();
     OpenSessionNotice.offerBotIn.addListener(_offerBotIfOpenedFromNotice);
     WidgetsBinding.instance.addPostFrameCallback(
@@ -240,9 +245,24 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   @override
   Set<String> completedGoalIdsForRole(String id) => {};
 
+  /// Whether a new member can still join depends on who is in the room, and
+  /// only the server can say ([RoomSummaryResponse.closedToNewMembers]), so a
+  /// member coming or going re-reads the page's sessions. The page's last
+  /// read stands when this one fails.
+  Future<void> _rereadSessionOnMemberChange() async {
+    try {
+      await widget.controller.refreshSummaries();
+      if (mounted) setState(() {});
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
+    }
+  }
+
   Future<bool> get canPingParticipants async {
     final course = this.course;
     if (course == null) return false;
+    // A ping would call coursemates to a join that can only fail.
+    if (widget.controller.sessionClosedToNewMembers) return false;
     if (_pingCooldown != null && _pingCooldown!.isActive) return false;
 
     final courseParticipants = await course.requestParticipants(

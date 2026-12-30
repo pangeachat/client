@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-29 12:25:06.937965",
+    "@@last_modified": "2026-12-30 10:02:55.520212",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10410,5 +10410,6 @@
     "xpKindVoiceMessages": "الرسائل الصوتية",
     "xpKindCalls": "المكالمات الصوتية/المرئية",
     "xpKindPracticeExercises": "تمارين الممارسة",
-    "openCanDoPage": "افتح صفحة {canDo}"
+    "openCanDoPage": "افتح صفحة {canDo}",
+    "sessionClosedToNewPlayers": "فات الأوان! لا يمكن لهذه الجلسة استقبال لاعبين جدد."
 }

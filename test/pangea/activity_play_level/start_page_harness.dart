@@ -85,6 +85,10 @@ class RecordingMatrixApi extends http.BaseClient {
 
   static const _joinPrefix = '/_matrix/client/v3/join/';
 
+  /// The rooms the server refuses a join to, as it does for a session nobody
+  /// in it may let a new member into.
+  final Set<String> refusedJoins = {};
+
   /// The rooms a join request named, in order.
   List<String> get joinedRoomIds => [
     for (final request in requests)
@@ -140,6 +144,22 @@ class RecordingMatrixApi extends http.BaseClient {
     }
     if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
       final roomId = path.substring(_joinPrefix.length);
+      if (refusedJoins.contains(roomId)) {
+        return Future.value(
+          http.StreamedResponse(
+            Stream.value(
+              utf8.encode(
+                jsonEncode({
+                  'errcode': 'M_UNKNOWN',
+                  'error': 'No known servers',
+                }),
+              ),
+            ),
+            404,
+            headers: {'content-type': 'application/json'},
+          ),
+        );
+      }
       final client = this.client!;
       final room = Room(
         id: roomId,
@@ -304,12 +324,15 @@ class StartPageHarness {
   }
 
   /// An open session of [activityId] played at [level]: one learner seated,
-  /// one seat free.
-  static RoomSummaryResponse openSession(String activityId, PlayLevel level) =>
-      RoomSummaryResponse.fromJson(
-        openSessionJson(activityId, level),
-        l1Code: 'en',
-      );
+  /// one seat free. [closed] is one the server says no new member can join.
+  static RoomSummaryResponse openSession(
+    String activityId,
+    PlayLevel level, {
+    bool closed = false,
+  }) => RoomSummaryResponse.fromJson({
+    ...openSessionJson(activityId, level),
+    if (closed) 'closed_to_new_members': true,
+  }, l1Code: 'en');
 
   /// [openSession] as the server sends it.
   static Map<String, dynamic> openSessionJson(
@@ -346,11 +369,13 @@ class StartPageHarness {
   /// [parentId] opens it in that course, as the course plan does. [wide] opens
   /// it in the wide layout's left panel. [launch] opens it on the role picker,
   /// as a launch link does. [wrap] puts the narrow page inside a widget of the
-  /// test's own.
+  /// test's own. [roomId] opens it on that session, as a ping, a push or a
+  /// link does.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
+    String? roomId,
     bool wide = false,
     bool launch = false,
     Widget Function(Widget page)? wrap,
@@ -375,7 +400,7 @@ class StartPageHarness {
                   ActivitySessionStartPage(
                     activityId: activityId,
                     parentId: parentId,
-                    roomId: activityFor(state)?.roomId,
+                    roomId: roomId ?? activityFor(state)?.roomId,
                     launch: activityFor(state)?.launch ?? false,
                   ),
                 ),

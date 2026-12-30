@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-29 12:25:08.681564",
+    "@@last_modified": "2026-12-30 10:02:57.094601",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Stimberjochten",
     "xpKindCalls": "Stim-/fideoproppen",
     "xpKindPracticeExercises": "Oefeningen",
-    "openCanDoPage": "Iepenje {canDo}-side"
+    "openCanDoPage": "Iepenje {canDo}-side",
+    "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme."
 }

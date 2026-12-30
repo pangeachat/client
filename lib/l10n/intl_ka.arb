@@ -1898,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-29 12:25:10.355558",
+    "@@last_modified": "2026-12-30 10:02:59.534886",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11001,5 +11001,6 @@
     "xpKindVoiceMessages": "ხმოვანი შეტყობინებები",
     "xpKindCalls": "ხმოვანი/ვიდეო ზარები",
     "xpKindPracticeExercises": "სავარჯიშოები",
-    "openCanDoPage": "გახსენით {canDo} გვერდი"
+    "openCanDoPage": "გახსენით {canDo} გვერდი",
+    "sessionClosedToNewPlayers": "ძალიან გვიანია! ამ სესიაზე ახალი მოთამაშეების მიღება შეუძლებელია."
 }

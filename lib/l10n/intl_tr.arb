@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-29 12:25:14.661864",
+    "@@last_modified": "2026-12-30 10:03:04.128181",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10405,5 +10405,6 @@
     "xpKindVoiceMessages": "Sesli mesajlar",
     "xpKindCalls": "Sesli/görüntülü aramalar",
     "xpKindPracticeExercises": "Alıştırma egzersizleri",
-    "openCanDoPage": "{canDo} sayfasını aç"
+    "openCanDoPage": "{canDo} sayfasını aç",
+    "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez."
 }

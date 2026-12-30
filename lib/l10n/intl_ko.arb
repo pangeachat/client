@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:10.497091",
+    "@@last_modified": "2026-12-30 10:02:59.527899",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10300,5 +10300,6 @@
     "xpKindVoiceMessages": "음성 메시지",
     "xpKindCalls": "음성/영상 통화",
     "xpKindPracticeExercises": "연습 문제",
-    "openCanDoPage": "{canDo} 페이지 열기"
+    "openCanDoPage": "{canDo} 페이지 열기",
+    "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다."
 }

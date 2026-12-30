@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-29 12:25:14.756242",
+    "@@last_modified": "2026-12-30 10:03:04.035897",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Паёмҳои овозӣ",
     "xpKindCalls": "Зангҳои овозӣ/видеоӣ",
     "xpKindPracticeExercises": "Машқҳои амалӣ",
-    "openCanDoPage": "Саҳифаи {canDo}-ро кушоед"
+    "openCanDoPage": "Саҳифаи {canDo}-ро кушоед",
+    "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад."
 }

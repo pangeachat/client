@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-29 12:25:13.818461",
+    "@@last_modified": "2026-12-30 10:03:04.045036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Fariimaha codka",
     "xpKindCalls": "Wicitaanada codka/fiidiyowga",
     "xpKindPracticeExercises": "Layliyada tababarka",
-    "openCanDoPage": "Fur bogga {canDo}"
+    "openCanDoPage": "Fur bogga {canDo}",
+    "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub."
 }

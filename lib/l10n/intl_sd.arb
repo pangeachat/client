@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-29 12:25:13.790109",
+    "@@last_modified": "2026-12-30 10:03:03.318968",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "وائس پيغام",
     "xpKindCalls": "وائس/ويڊيو ڪالز",
     "xpKindPracticeExercises": "مشقون",
-    "openCanDoPage": "{canDo} صفحو کوليو"
+    "openCanDoPage": "{canDo} صفحو کوليو",
+    "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي."
 }

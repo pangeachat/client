@@ -3510,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-29 12:25:08.651317",
+    "@@last_modified": "2026-12-30 10:02:57.492909",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10118,5 +10118,6 @@
     "xpKindVoiceMessages": "Teachtaireachtaí gutha",
     "xpKindCalls": "Glaonna gutha/físe",
     "xpKindPracticeExercises": "Cleachtaí cleachtaidh",
-    "openCanDoPage": "Oscail leathanach {canDo}"
+    "openCanDoPage": "Oscail leathanach {canDo}",
+    "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir le himreoirí nua a bheith páirteach sa seisiún seo."
 }
