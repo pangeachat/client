@@ -6,9 +6,10 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
+import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/dotted_border_painter.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
@@ -20,8 +21,12 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_targe
 import 'package:fluffychat/widgets/hover_builder.dart';
 
 const double tokenButtonHeight = 40.0;
+
+/// The blanks' height on a short screen. A row of blanks sits above every
+/// line of the message, so at full height they took most of a short laptop
+/// window or phone (#10024).
+const double shortScreenTokenButtonHeight = 30.0;
 const double tokenButtonDefaultFontSize = 10;
-const int maxEmojisPerLemma = 1;
 
 class TokenPracticeButton extends StatelessWidget {
   final PracticeController controller;
@@ -58,12 +63,26 @@ class TokenPracticeButton extends StatelessWidget {
 
   void _onMatch(PracticeExerciseChoice form) => controller.onMatch(token, form);
 
+  /// The learner's own messages and activity plans glow in the message's text
+  /// colour, which shows on their bubbles. Those bubbles are primary (an
+  /// activity plan's in light mode only; see OverlayMessage), where a primary
+  /// glow did not show. Other messages glow in primary.
+  Color? get _glowColor {
+    final message = controller.pangeaMessageEvent;
+    return message.ownMessage || message.event.isActivityMessage
+        ? textColor
+        : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
         final practiceMode = controller.practiceMode;
+        final buttonHeight = FluffyThemes.isShortScreen(context)
+            ? shortScreenTokenButtonHeight
+            : tokenButtonHeight;
 
         Widget child;
         if (isActivityCompleteOrNullForToken || _activity == null) {
@@ -72,13 +91,14 @@ class TokenPracticeButton extends StatelessWidget {
             token: token,
             target: _activity,
             emojiStyle: _emojiStyle,
-            width: tokenButtonHeight,
+            width: buttonHeight,
           );
         } else if (practiceMode == MessagePracticeMode.wordMorph) {
           child = _MorphMatchButton(
             active: _isSelected,
             textColor: textColor,
-            width: tokenButtonHeight,
+            glowColor: _glowColor,
+            width: buttonHeight,
             onTap: () => controller.updatePracticeMorph(
               MorphSelection(token, _activity!.morphFeature!),
             ),
@@ -93,6 +113,7 @@ class TokenPracticeButton extends StatelessWidget {
             isSelected: selectedSlotToken == token,
             isDimmed: selectedSlotToken != null && selectedSlotToken != token,
             shimmer: controller.showSlotShimmer,
+            glowColor: _glowColor,
             width: width,
             borderColor: textColor,
             onSelect: () => controller.onSlotSelect(token),
@@ -112,13 +133,47 @@ class TokenPracticeButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 4.0),
-                    SizedBox(height: tokenButtonHeight, child: child),
+                    PracticeButtonBox(
+                      height: buttonHeight,
+                      // A finished word's emoji is text. On a laptop it is
+                      // taller than a short screen's blank, so its box grows
+                      // instead of cutting the emoji off.
+                      growsWithText:
+                          practiceMode == MessagePracticeMode.wordEmoji &&
+                          (isActivityCompleteOrNullForToken ||
+                              _activity == null),
+                      child: child,
+                    ),
                   ],
                 ),
         );
       },
     );
   }
+}
+
+/// The box above one word, at the blanks' height. Text in it, such as a
+/// finished word's emoji, makes it taller rather than being cut off: fixed
+/// boxes around text grow with the text (#10024).
+class PracticeButtonBox extends StatelessWidget {
+  final double height;
+  final bool growsWithText;
+  final Widget child;
+
+  const PracticeButtonBox({
+    required this.height,
+    required this.growsWithText,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => growsWithText
+      ? ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height),
+          child: child,
+        )
+      : SizedBox(height: height, child: child);
 }
 
 /// A blank under one word. Tapping it makes that word the exercise's target,
@@ -128,6 +183,7 @@ class _StandardMatchButton extends StatelessWidget {
   final bool isSelected;
   final bool isDimmed;
   final bool shimmer;
+  final Color? glowColor;
   final double width;
   final Color borderColor;
   final VoidCallback onSelect;
@@ -137,6 +193,7 @@ class _StandardMatchButton extends StatelessWidget {
     required this.isSelected,
     required this.isDimmed,
     required this.shimmer,
+    required this.glowColor,
     required this.width,
     required this.borderColor,
     required this.onSelect,
@@ -171,8 +228,9 @@ class _StandardMatchButton extends StatelessWidget {
                     .withAlpha((colorAlpha * 255).toInt()),
                 borderRadius: borderRadius,
               ),
-              child: ShimmerBackground(
+              child: PulsingGlow(
                 enabled: shimmer,
+                color: glowColor,
                 // Without this the pulse defaults to the standard corner
                 // radius and bulges past the blank's own, tighter outline.
                 borderRadius: borderRadius,
@@ -201,12 +259,14 @@ class _MorphMatchButton extends StatelessWidget {
   final Function()? onTap;
   final bool active;
   final Color textColor;
+  final Color? glowColor;
   final bool shimmer;
   final double width;
 
   const _MorphMatchButton({
     required this.active,
     required this.textColor,
+    required this.glowColor,
     required this.width,
     this.shimmer = false,
     this.onTap,
@@ -221,8 +281,9 @@ class _MorphMatchButton extends StatelessWidget {
           return InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
-            child: ShimmerBackground(
+            child: PulsingGlow(
               enabled: shimmer,
+              color: glowColor,
               borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
               child: SizedBox(
                 width: width,

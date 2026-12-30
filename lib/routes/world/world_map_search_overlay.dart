@@ -5,6 +5,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_filter_bar.dart';
@@ -143,6 +144,10 @@ class _WorldMapSearchOverlayState extends State<WorldMapSearchOverlay> {
       child: SafeArea(
         child: FocusTraversalGroup(
           policy: OrderedTraversalPolicy(),
+          // Each piece marks itself as drawn over the map, not the column:
+          // the chips, the card and the notice are only as wide as their
+          // content, and the room right of them shows the map and lets taps
+          // through, so the map's cards and mid pins may sit there (#10319).
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -153,29 +158,33 @@ class _WorldMapSearchOverlayState extends State<WorldMapSearchOverlay> {
                 // itself stays the Tab stop.
                 canRequestFocus: false,
                 skipTraversal: true,
-                child: PangeaSearchBar(
-                  controller: _controller,
-                  onChanged: widget.updateQuery,
-                  labelText: l10n.mapSearchHint,
-                  suffixIcon: searching
-                      ? IconButton(
-                          icon: const Icon(Icons.close),
-                          tooltip: l10n.clearSearch,
-                          onPressed: () => widget.updateQuery(''),
-                        )
-                      : null,
+                child: MapPinObstacle(
+                  child: PangeaSearchBar(
+                    controller: _controller,
+                    onChanged: widget.updateQuery,
+                    labelText: l10n.mapSearchHint,
+                    suffixIcon: searching
+                        ? IconButton(
+                            icon: const Icon(Icons.close),
+                            tooltip: l10n.clearSearch,
+                            onPressed: () => widget.updateQuery(''),
+                          )
+                        : null,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
-              Semantics(
-                label: l10n.activityFilterButtonsLabel,
-                container: true,
-                child: WorldMapFilterBar(
-                  filter: widget.filter,
-                  onSetLevel: widget.setCefrLevel,
-                  onSetPartySize: widget.setPartySize,
-                  onSetStatus: widget.setStatus,
-                  onReset: widget.onReset,
+              MapPinObstacle(
+                child: Semantics(
+                  label: l10n.activityFilterButtonsLabel,
+                  container: true,
+                  child: WorldMapFilterBar(
+                    filter: widget.filter,
+                    onSetLevel: widget.setCefrLevel,
+                    onSetPartySize: widget.setPartySize,
+                    onSetStatus: widget.setStatus,
+                    onReset: widget.onReset,
+                  ),
                 ),
               ),
               // The results dropdown renders only when it has rows; an empty
@@ -223,67 +232,73 @@ class _WorldMapSearchOverlayState extends State<WorldMapSearchOverlay> {
                 ),
               ] else if (searching && widget.results.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Material(
-                  elevation: 4,
-                  borderRadius: BorderRadius.circular(12),
-                  color: theme.colorScheme.surface,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 320),
-                    child: Semantics(
-                      label: l10n.filteredActivitiesLabel,
-                      container: true,
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        itemCount: widget.results.length > _maxResults
-                            ? _maxResults
-                            : widget.results.length,
-                        itemBuilder: (context, i) {
-                          final card = widget.results[i];
-                          return ListTile(
-                            focusNode: i == 0 ? _firstResultFocus : null,
-                            dense: true,
-                            leading: const Icon(Icons.star, size: 18),
-                            title: Text(
-                              card.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Semantics(
-                              label:
-                                  "${PLanguageStore.byLangCode(card.l2)?.displayName ?? card.l2}, ${card.cefr}",
-                              child: ExcludeSemantics(
-                                child: Text(
-                                  [card.l2, card.cefr]
-                                      .where((s) => s != null && s.isNotEmpty)
-                                      .join(' · '),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                MapPinObstacle(
+                  child: Material(
+                    elevation: 4,
+                    borderRadius: BorderRadius.circular(12),
+                    color: theme.colorScheme.surface,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 320),
+                      child: Semantics(
+                        label: l10n.filteredActivitiesLabel,
+                        container: true,
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          itemCount: widget.results.length > _maxResults
+                              ? _maxResults
+                              : widget.results.length,
+                          itemBuilder: (context, i) {
+                            final card = widget.results[i];
+                            return ListTile(
+                              focusNode: i == 0 ? _firstResultFocus : null,
+                              dense: true,
+                              leading: const Icon(Icons.star, size: 18),
+                              title: Text(
+                                card.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              subtitle: Semantics(
+                                label:
+                                    "${PLanguageStore.byLangCode(card.l2)?.displayName ?? card.l2}, ${card.cefr}",
+                                child: ExcludeSemantics(
+                                  child: Text(
+                                    [card.l2, card.cefr]
+                                        .where((s) => s != null && s.isNotEmpty)
+                                        .join(' · '),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ),
-                            ),
-                            onTap: () => widget.onResultTap(card),
-                          );
-                        },
+                              onTap: () => widget.onResultTap(card),
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
                 ),
               ] else if (widget.emptyVerdict != MapEmptyVerdict.none) ...[
                 const SizedBox(height: 8),
-                WorldMapEmptyViewCard(
-                  verdict: widget.emptyVerdict,
-                  canZoomOut: widget.canZoomOut,
-                  onWidenSearch: widget.onWidenSearch,
-                  onZoomOut: widget.onZoomOut,
+                MapPinObstacle(
+                  child: WorldMapEmptyViewCard(
+                    verdict: widget.emptyVerdict,
+                    canZoomOut: widget.canZoomOut,
+                    onWidenSearch: widget.onWidenSearch,
+                    onZoomOut: widget.onZoomOut,
+                  ),
                 ),
               ] else if (widget.filter.cefrFallback != null) ...[
                 // Only once the map has something on it: an empty view is the
                 // more urgent message and owns the slot when both apply.
                 const SizedBox(height: 8),
-                WorldMapLevelFallbackNotice(
-                  selected: widget.filter.cefrLevel,
-                  fallback: widget.filter.cefrFallback,
+                MapPinObstacle(
+                  child: WorldMapLevelFallbackNotice(
+                    selected: widget.filter.cefrLevel,
+                    fallback: widget.filter.cefrFallback,
+                  ),
                 ),
               ],
             ],

@@ -113,7 +113,13 @@ jobs:
         # BUILD_COMMIT_SHA is the only part of the version display that says
         # which code is in the build — the Play Store owns the build code, so
         # it orders builds without identifying them. See ci.instructions.md.
-        run: flutter build appbundle --target-platform android-arm,android-arm64,android-x64 --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8}
+        # The Sentry SDK reads SENTRY_RELEASE by itself. Sentry orders web and
+        # mobile releases together, so its build number is the UTC stamp web
+        # uses, not the store's, which would sort below every web build.
+        run: |
+          VERSION=$(yq '.version' pubspec.yaml | cut -d'+' -f1)
+          flutter build appbundle --target-platform android-arm,android-arm64,android-x64 --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8} \
+            --dart-define=SENTRY_RELEASE=com.talktolearn.chat@$VERSION+$(date -u +%y%m%d%H%M)
       - name: Deploy Android Release
         env:
           RELEASE_NOTES: ${{ inputs.new_release_notes }}
@@ -144,7 +150,10 @@ jobs:
 
   notify_failure:
     needs: deploy_playstore_internal
-    if: failure()
+    # Not failure(): a build GitHub cancels itself (no runner, or a timeout)
+    # ends `cancelled`, which failure() skips. !cancelled() keeps a run
+    # someone cancelled by hand quiet.
+    if: ${{ !cancelled() && needs.deploy_playstore_internal.result != 'success' }}
     permissions:
       id-token: write
       contents: read
@@ -154,7 +163,7 @@ jobs:
     with:
       service_name: "Pangea Chat Android"
       version: ${{ needs.deploy_playstore_internal.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) Play Store build FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      headline: "(${{ inputs.environment }}) Play Store build ${{ needs.deploy_playstore_internal.result == 'cancelled' && 'CANCELLED BY GITHUB (no runner or timeout)' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}

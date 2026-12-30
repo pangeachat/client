@@ -4,7 +4,9 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 extension KnockWithCodeApiExtension on Api {
   Future<KnockSpaceResponse> knockSpace(String code) async {
@@ -18,7 +20,6 @@ extension KnockWithCodeApiExtension on Api {
     // error path needs it too (the banned-403 body, the typed failure's
     // errcode).
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       // A valid code where the user is banned from every matched room comes
       // back as 403 ORG.PANGEA.BANNED_FROM_ROOM: surface it as a typed
@@ -30,8 +31,14 @@ extension KnockWithCodeApiExtension on Api {
       // ORG.PANGEA.CODE_NOT_FOUND for a code matching no room, 400
       // M_INVALID_PARAM is text that is not a code at all, and 429 drives the
       // retry dialog.
-      final banned = BannedFromRoomException.fromErrorBody(responseString);
+      // Malformed bytes are let through: an error body that is not text is
+      // not the banned shape, and falls to the typed failure below.
+      final errorBody = utf8.decode(responseBody, allowMalformed: true);
+      final banned = BannedFromRoomException.fromErrorBody(errorBody);
       if (banned != null) throw banned;
+      // Refused by a Protected course: the refusal, so the join says why.
+      final refused = ProtectedRefusal.exceptionFromBody(errorBody);
+      if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,
         response,
@@ -39,7 +46,9 @@ extension KnockWithCodeApiExtension on Api {
       );
     }
 
-    return KnockSpaceResponse.fromJson(jsonDecode(responseString));
+    return KnockSpaceResponse.fromJson(
+      UndecodableResponseException.decodeJson(request, response, responseBody),
+    );
   }
 }
 

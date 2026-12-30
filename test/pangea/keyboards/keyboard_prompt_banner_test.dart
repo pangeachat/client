@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,11 +23,11 @@ void main() {
       'Tap the globe icon on your keyboard to switch to your target language.';
 
   /// [enabledTags] backs getEnabledLanguageTags (the has-a-keyboard check);
-  /// [currentInputMode] backs getCurrentInputModeLanguage (the live-poll
-  /// check for the switch-keyboard step).
+  /// [currentInputMode] backs getCurrentInputModeLanguage (the live check
+  /// for the switch-keyboard step); pass a future to hold the read open.
   void mockChannel({
     List<String> enabledTags = const [],
-    String? currentInputMode,
+    FutureOr<String?> currentInputMode,
   }) {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
@@ -245,6 +247,47 @@ void main() {
     },
   );
 
+  testWidgets('never prompts on iOS when the live keyboard already matches', (
+    tester,
+  ) async {
+    await onPlatform(TargetPlatform.iOS, () async {
+      mockChannel(enabledTags: ['en-US', 'es-MX'], currentInputMode: 'es-MX');
+      // Ends at the moment the step resolves, before any poll tick: the
+      // prompt clearing itself on a later tick would not pass this.
+      await pumpBanner(tester, targetLanguageCode: 'es', hasFocus: true);
+
+      expect(find.text(switchKeyboardMessage), findsNothing);
+      expect(ObservedKeyboardStore.hasObservedKeyboard('es'), isTrue);
+      // No unmount: a poll left running would fail the test as a pending
+      // timer.
+    });
+  });
+
+  // The read is suspended at the platform channel when the learner leaves the
+  // composer, so what it reports may be another field's keyboard.
+  testWidgets('a live read that outlives composer focus records nothing', (
+    tester,
+  ) async {
+    await onPlatform(TargetPlatform.iOS, () async {
+      final liveRead = Completer<String?>();
+      mockChannel(enabledTags: ['es-MX'], currentInputMode: liveRead.future);
+      final (focusNode, _) = await pumpBanner(
+        tester,
+        targetLanguageCode: 'es',
+        hasFocus: true,
+      );
+      expect(find.text(switchKeyboardMessage), findsNothing);
+
+      focusNode.unfocus();
+      await drain(tester);
+      liveRead.complete('es-MX');
+      await settle(tester);
+
+      expect(find.text(switchKeyboardMessage), findsNothing);
+      expect(ObservedKeyboardStore.hasObservedKeyboard('es'), isFalse);
+    });
+  });
+
   testWidgets('shows nothing on iOS once the language has been observed', (
     tester,
   ) async {
@@ -407,10 +450,9 @@ void main() {
     tester,
   ) async {
     await onPlatform(TargetPlatform.iOS, () async {
-      // Spanish is equipped-but-unobserved, so the switch step shows and
-      // polls; the live keyboard already reads as Spanish, so the Spanish
-      // tick would resolve if it were allowed to finish.
-      mockChannel(enabledTags: ['es-MX', 'fr-FR'], currentInputMode: 'es-MX');
+      // Spanish is equipped-but-unobserved and the live keyboard is English,
+      // so the switch step shows and polls.
+      mockChannel(enabledTags: ['es-MX', 'fr-FR'], currentInputMode: 'en-US');
       final (_, language) = await pumpBanner(
         tester,
         targetLanguageCode: 'es',
@@ -418,21 +460,28 @@ void main() {
       );
       expect(find.text(switchKeyboardMessage), findsOneWidget);
 
-      // Fire the Spanish tick but do NOT settle: its callback is now
-      // suspended at the platform-channel await, which is exactly the state
-      // cancelling the timer cannot undo.
+      // The next tick's read is held open, so its callback is suspended at
+      // the platform-channel await: the state cancelling the timer cannot
+      // undo.
+      final spanishTick = Completer<String?>();
+      mockChannel(
+        enabledTags: ['es-MX', 'fr-FR'],
+        currentInputMode: spanishTick.future,
+      );
       await tester.pump(const Duration(seconds: 2));
 
       // Switch to French while that callback is parked. Resolving French
-      // replaces the poll; the Spanish continuation must then do nothing.
+      // replaces the poll.
+      mockChannel(enabledTags: ['es-MX', 'fr-FR'], currentInputMode: 'en-US');
       language.value = 'fr';
       await settle(tester);
+      expect(find.text(switchKeyboardMessage), findsOneWidget);
 
-      // French is still unobserved, so its step must stand. The Spanish
-      // callback may legitimately have recorded Spanish as observed — the
-      // tick was taken while Spanish really was the target — but it must not
-      // clear the step that now belongs to French, which is what cancelling
-      // the timer alone cannot prevent.
+      // Now the Spanish read reports a match. It must not clear the step that
+      // belongs to French.
+      spanishTick.complete('es-MX');
+      await drain(tester);
+
       expect(find.text(switchKeyboardMessage), findsOneWidget);
       expect(ObservedKeyboardStore.hasObservedKeyboard('fr'), isFalse);
       await tester.pumpWidget(const SizedBox.shrink());

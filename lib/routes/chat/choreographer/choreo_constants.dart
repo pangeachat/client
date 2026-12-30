@@ -11,7 +11,6 @@ class ChoreoConstants {
   static const String allDetections = 'all_detections';
   static const String confidence = 'confidence';
   static const String text = 'text';
-  static const String tokenFeedbackEdit = 'edit_word_info';
   static const String feedback = 'feedback';
   static const String content = 'content';
   static const String score = 'score';

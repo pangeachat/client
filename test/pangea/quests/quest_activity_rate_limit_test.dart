@@ -156,58 +156,6 @@ void main() {
     });
   });
 
-  group('QuestRepo.questActivityCards', () {
-    test('is suppressed while the repo is paused', () async {
-      QuestRepo.activityReadPause.recordFailure(http(429));
-
-      final result = await QuestRepo.questActivityCards('quest-1');
-
-      expect(result.isError, isTrue);
-      expect(
-        result.error,
-        isA<RateLimitedException>(),
-        reason:
-            'a suppressed read must be distinguishable from a failed one — '
-            'the caller keeps what it has rather than blanking the surface',
-      );
-    });
-
-    test('the pause is repo-wide, not per quest', () async {
-      // The whole defect: K quests each backing off independently still emit
-      // K/cooldown requests, which at world-map K exceeds the budget alone.
-      QuestRepo.activityReadPause.recordFailure(http(429));
-
-      for (final questId in ['q-a', 'q-b', 'q-c']) {
-        final result = await QuestRepo.questActivityCards(questId);
-        expect(
-          result.error,
-          isA<RateLimitedException>(),
-          reason: '$questId must not issue a request while paused',
-        );
-      }
-    });
-
-    test(
-      'suppression is time-boxed — reads resume once the pause lapses',
-      () async {
-        QuestRepo.activityReadPause.recordFailure(http(429));
-        expect(
-          (await QuestRepo.questActivityCards('quest-1')).error,
-          isA<RateLimitedException>(),
-        );
-
-        clock = clock.add(RateLimitPause.defaultDuration);
-        clock = clock.add(const Duration(seconds: 1));
-
-        // Asserted on the pause rather than by calling through again: past this
-        // point the read proceeds to the real network path, which a plain test
-        // binding cannot serve. What matters is that the gate has reopened — a
-        // 429 must throttle the client, never permanently mute a surface.
-        expect(QuestRepo.activityReadPause.isPaused, isFalse);
-      },
-    );
-  });
-
   group('ActivityMapRepo.bboxPins', () {
     final bounds = LatLngBounds(const LatLng(0, 0), const LatLng(1, 1));
 

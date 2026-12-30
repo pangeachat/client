@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -13,6 +14,7 @@ import 'package:fluffychat/features/tutorials/tutorial_overlay_state_machine.dar
 import 'package:fluffychat/features/tutorials/tutorial_overlay_widget.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
+import 'package:fluffychat/features/tutorials/tutorial_tooltip_container_widget.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -54,6 +56,8 @@ void main() {
         targetKey: targetId,
         canShowNextStep: () => true,
         arming: arming,
+        // For the copy that names a course or a language.
+        tooltipArgs: () => const ['Spanish 1'],
       );
 
   /// A [type] tutorial whose every step lights the harness target.
@@ -72,12 +76,19 @@ void main() {
     TutorialSequenceKind? kind = TutorialSequenceKind.chat,
     int totalSteps = 4,
     FocusNode? behindFocus,
+    double textScale = 1.0,
   }) {
     final target = MatrixState.pAnyState.layerLinkAndKey(targetId);
     return MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: L10n.localizationsDelegates,
       supportedLocales: L10n.supportedLocales,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: Scaffold(
         body: Stack(
           children: [
@@ -133,6 +144,10 @@ void main() {
   Future<void> pumpTransition(WidgetTester tester) =>
       tester.pump(const Duration(milliseconds: 400));
 
+  /// A card answers nothing in its first moment on screen (#9872).
+  Future<void> pumpPastFirstMoment(WidgetTester tester) =>
+      tester.pump(TutorialConstants.minimumCardTime);
+
   SemanticsNode messageNode(WidgetTester tester) =>
       tester.getSemantics(find.byKey(messageKey));
 
@@ -145,6 +160,105 @@ void main() {
   String focusedLabel() =>
       FocusManager.instance.primaryFocus?.debugLabel ?? '<none>';
 
+  bool nextHasFocus(WidgetTester tester) =>
+      Focus.of(tester.element(find.text(l10n.next))).hasPrimaryFocus;
+
+  group('Next', () {
+    testWidgets('advances, at the far end of the row from Skip', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.playLevels)),
+      );
+      await pumpFrames(tester);
+      await pumpPastFirstMoment(tester);
+
+      expect(
+        tester.getCenter(find.text(l10n.skip)).dx,
+        lessThan(tester.getCenter(find.text(l10n.next)).dx),
+      );
+      await tester.tap(find.text(l10n.next));
+      await pumpTransition(tester);
+      expect(forwards, 1);
+      expect(skips, 0);
+    });
+
+    testWidgets('shows without Skip on a one-card run, at the card\'s end', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.coursePlan),
+          kind: TutorialSequenceKind.courseOrientation,
+          totalSteps: 1,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(find.text(l10n.skip), findsNothing);
+      expect(
+        tester.getCenter(find.text(l10n.next)).dx,
+        greaterThan(
+          tester.getCenter(find.byType(TutorialTooltipContainerWidget)).dx,
+        ),
+      );
+    });
+
+    testWidgets('is absent on the map\'s pin, and focus on it returns to the '
+        'message there', (tester) async {
+      final tutorial = TutorialModel(
+        tutorialType: TutorialEnum.worldMap,
+        stepsData: [
+          stepData(),
+          TutorialStepData(
+            spotlightRects: () => const [Rect.fromLTWH(100, 300, 40, 40)],
+            canShowNextStep: () => true,
+          ),
+        ],
+      );
+      await tester.pumpWidget(harness(tutorial: tutorial));
+      await pumpFrames(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await pumpFrames(tester, 2);
+      expect(nextHasFocus(tester), isTrue);
+
+      await tester.pumpWidget(harness(tutorial: tutorial, stepIndex: 1));
+      await pumpFrames(tester);
+      expect(find.text(l10n.next), findsNothing);
+      expect(find.text(l10n.skip), findsOneWidget);
+      expect(focusedLabel(), 'tutorial message');
+    });
+
+    testWidgets('keeps half the row when large text makes Skip long', (
+      tester,
+    ) async {
+      // The test font's square glyphs at 3x stand in for a long translation:
+      // Skip alone would take most of the row.
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.playLevels), textScale: 3),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+      final next = find.byKey(const ValueKey('tutorial-next'));
+      final row = find.ancestor(of: next, matching: find.byType(Row)).first;
+      expect(
+        tester.getSize(next).width,
+        greaterThanOrEqualTo((tester.getSize(row).width - 8) / 2),
+      );
+    });
+
+    testWidgets('is on the greeting', (tester) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: TutorialModel.welcome(const TutorialGreeting('Hello')),
+          kind: TutorialSequenceKind.worldOrientation,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(find.text(l10n.next), findsOneWidget);
+    });
+  });
+
   group('a tap step', () {
     testWidgets(
       'the message is one focused, announced button named by its copy, and '
@@ -152,13 +266,13 @@ void main() {
       (tester) async {
         final handle = tester.ensureSemantics();
         await tester.pumpWidget(
-          harness(tutorial: model(TutorialEnum.selectModeButtons)),
+          harness(tutorial: model(TutorialEnum.playLevels)),
         );
         await pumpFrames(tester);
 
         final node = messageNode(tester);
         final data = node.getSemanticsData();
-        expect(node.label, l10n.readingAssistanceTutorialCollectToken);
+        expect(node.label, l10n.tutorialPlayLevels);
         expect(node.flagsCollection.isButton, isTrue);
         expect(node.flagsCollection.isLiveRegion, isTrue);
         expect(node.flagsCollection.isFocused, Tristate.isTrue);
@@ -166,6 +280,7 @@ void main() {
         expect(data.hasAction(SemanticsAction.tap), isTrue);
         expect(focusedLabel(), 'tutorial message');
 
+        await pumpPastFirstMoment(tester);
         node.owner!.performAction(node.id, SemanticsAction.tap);
         await pumpTransition(tester);
         expect(forwards, 1);
@@ -200,13 +315,15 @@ void main() {
     });
 
     testWidgets(
-      'Enter advances on the message and skips on Skip; Tab cycles the card',
+      'Enter advances on the message and on Next, and skips on Skip; Tab '
+      'cycles the card',
       (tester) async {
         await tester.pumpWidget(
-          harness(tutorial: model(TutorialEnum.selectModeButtons)),
+          harness(tutorial: model(TutorialEnum.playLevels)),
         );
         await pumpFrames(tester);
         expect(focusedLabel(), 'tutorial message');
+        await pumpPastFirstMoment(tester);
 
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await pumpFrames(tester, 2);
@@ -216,13 +333,22 @@ void main() {
         expect(skips, 1);
         expect(forwards, 0);
 
-        // Only two controls on this card, so the cycle is back at the message.
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await pumpFrames(tester, 2);
+        expect(nextHasFocus(tester), isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await pumpTransition(tester);
+        expect(forwards, 1);
+        expect(skips, 1);
+
+        // Three controls on this card, so the cycle is back at the message.
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await pumpFrames(tester, 2);
         expect(focusedLabel(), 'tutorial message');
+        await pumpPastFirstMoment(tester);
         await tester.sendKeyEvent(LogicalKeyboardKey.space);
         await pumpTransition(tester);
-        expect(forwards, 1);
+        expect(forwards, 2);
         expect(skips, 1);
       },
     );
@@ -268,8 +394,19 @@ void main() {
     testWidgets('Tab is consumed on a card with one control', (tester) async {
       // With nowhere to move, the default focus action reports Tab
       // unhandled, and on web the browser then parks focus outside the card.
+      final signal = ValueNotifier(false);
+      addTearDown(signal.dispose);
       await tester.pumpWidget(
-        harness(tutorial: model(TutorialEnum.readingAssistance), totalSteps: 1),
+        harness(
+          tutorial: model(
+            TutorialEnum.activityRoles,
+            arming: TutorialStepArming(
+              signal: signal,
+              isSatisfied: () => signal.value,
+            ),
+          ),
+          totalSteps: 1,
+        ),
       );
       await pumpFrames(tester);
       expect(await tester.sendKeyEvent(LogicalKeyboardKey.tab), isTrue);
@@ -308,6 +445,56 @@ void main() {
   });
 
   group('a branch step', () {
+    testWidgets('gives its longer answer the width the shorter one leaves', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.appTour),
+          kind: TutorialSequenceKind.appTour,
+          totalSteps: 6,
+        ),
+      );
+      await pumpFrames(tester);
+      final accept = find.byKey(const ValueKey('tutorial-next'));
+      final row = find.ancestor(of: accept, matching: find.byType(Row)).first;
+      expect(
+        tester.getSize(accept).width,
+        greaterThan(tester.getSize(row).width / 2),
+      );
+    });
+
+    testWidgets(
+      'accepted by keyboard, hands focus to the next card\'s message, '
+      'so Enter goes on rather than skipping',
+      (tester) async {
+        final tour = model(TutorialEnum.appTour);
+        Widget card(int stepIndex) => harness(
+          tutorial: tour,
+          stepIndex: stepIndex,
+          kind: TutorialSequenceKind.appTour,
+          totalSteps: 6,
+        );
+        await tester.pumpWidget(card(0));
+        await pumpFrames(tester);
+        await pumpPastFirstMoment(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await pumpFrames(tester, 2);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await pumpTransition(tester);
+        expect((forwards, skips), (1, 0));
+
+        await tester.pumpWidget(card(1));
+        await pumpFrames(tester);
+        expect(focusedLabel(), 'tutorial message');
+        await pumpPastFirstMoment(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await pumpTransition(tester);
+        expect((forwards, skips), (2, 0));
+      },
+    );
+
     testWidgets(
       'the message is a focused group, not a button; Enter does nothing; '
       'Escape declines',
@@ -329,6 +516,7 @@ void main() {
         expect(data.hasAction(SemanticsAction.tap), isFalse);
         expect(node.flagsCollection.isFocused, Tristate.isTrue);
         expect(allLabels(tester), contains(l10n.tutorialAppTourAccept));
+        expect(find.text(l10n.next), findsNothing);
 
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await pumpTransition(tester);
@@ -367,10 +555,12 @@ void main() {
         await pumpFrames(tester);
 
         expect(allLabels(tester), contains(behindLabel));
+        expect(find.text(l10n.next), findsNothing);
 
         final node = messageNode(tester);
         expect(node.hint, l10n.dismiss);
         expect(node.flagsCollection.isButton, isTrue);
+        await pumpPastFirstMoment(tester);
         node.owner!.performAction(node.id, SemanticsAction.tap);
         await pumpFrames(tester, 2);
         expect(forwards, 1);

@@ -11,8 +11,8 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
-/// The switcher every language chip opens (profile.instructions.md,
-/// "Switching from context", point 7): one list of every target language —
+/// The switcher every language chip opens (language-switching.instructions.md,
+/// point 2): one list of every target language —
 /// the same dropdown learning settings uses — with the languages the
 /// learner already has analytics in sorted to the top. Picking one switches
 /// immediately and closes the sheet.

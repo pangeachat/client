@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -42,6 +43,9 @@ class UnjoinedChatListItem extends StatelessWidget {
       via: course.spaceChildren
           .firstWhereOrNull((child) => child.roomId == chunk.roomId)
           ?.via,
+      // Course chats this account's teacher has turned off: the sheet says
+      // so instead of offering a Join the server refuses.
+      refusal: () => course.joinChildRefusal(chunk.roomId),
     );
     if (joinResp == null || !context.mounted) return null;
 

@@ -10,7 +10,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// It is a mirror, never a source. The source of truth is the per-language
 /// local analytics partition and Matrix analytics room, neither of which other
 /// users can read — this exists so classmates and instructors can see a level
-/// at all (profile.instructions.md, "Ownership and mirroring").
+/// at all (public-profile.instructions.md, "How it stays in sync").
 ///
 /// **Keyed per language, by short code** (`fr`, not `fr-CA`). Analytics rooms
 /// and local partitions are per language, so every regional variant of a
@@ -82,6 +82,7 @@ class AnalyticsProfileModel {
       var level = 0;
       var xpOffset = 0;
       var stars = 0;
+      var canDoStars = 0;
       String? analyticsRoomId;
       for (final variant in variants) {
         final v = variant.value;
@@ -89,7 +90,7 @@ class AnalyticsProfileModel {
         final variantOffset = v[AnalyticsConstants.xpOffset];
         if (variantLevel is int && variantLevel > level) level = variantLevel;
         // Largest, not sum. The offset exists so a level never visibly drops
-        // (analytics-system.instructions.md, "Level Protection"); the largest
+        // (analytics-system.instructions.md, "Growth and levels"); the largest
         // any variant recorded is the highest level this learner was ever
         // protected at, which is the guarantee being preserved. Summing would
         // publish a level higher than any they actually saw.
@@ -100,6 +101,10 @@ class AnalyticsProfileModel {
         // a smaller number is never evidence the larger one is wrong.
         final variantStars = v[AnalyticsConstants.stars];
         if (variantStars is int && variantStars > stars) stars = variantStars;
+        final variantCanDoStars = v[AnalyticsConstants.canDoStars];
+        if (variantCanDoStars is int && variantCanDoStars > canDoStars) {
+          canDoStars = variantCanDoStars;
+        }
         // The exact short-code key wins; otherwise the first variant to name a
         // room, in sorted key order. Any id is provisional anyway —
         // [clearForeignAnalyticsRoomIds] drops one this user does not own and
@@ -117,6 +122,7 @@ class AnalyticsProfileModel {
         xpOffset,
         analyticsRoomId: analyticsRoomId,
         stars: stars,
+        canDoStars: canDoStars,
       );
     }
 
@@ -150,6 +156,8 @@ class AnalyticsProfileModel {
           AnalyticsConstants.xpOffset: entry.value.xpOffset,
           if (entry.value.stars > 0)
             AnalyticsConstants.stars: entry.value.stars,
+          if (entry.value.canDoStars > 0)
+            AnalyticsConstants.canDoStars: entry.value.canDoStars,
           if (entry.value.analyticsRoomId != null)
             AnalyticsConstants.analyticsRoomId: entry.value.analyticsRoomId,
         };
@@ -220,7 +228,7 @@ class AnalyticsProfileModel {
   int? xpOffsetByLanguage(String langCode) =>
       languageAnalytics?[_shortCode(langCode)]?.xpOffset;
 
-  /// Raises [langCode]'s banked star total to [stars], reporting whether that
+  /// Raises [langCode]'s banked goal total to [stars], reporting whether that
   /// changed anything (nothing is published when it did not).
   ///
   /// Raised, never set. Unlike a level, which legitimately falls when a learner
@@ -228,7 +236,7 @@ class AnalyticsProfileModel {
   /// a device part-way through its first sync is missing rooms, and a session's
   /// language only arrives once its activity plan has been fetched — so a
   /// smaller number is never evidence the published one is wrong. See
-  /// profile.instructions.md.
+  /// public-profile.instructions.md.
   bool raiseStars(String langCode, int stars) {
     final key = _shortCode(langCode);
     final current = languageAnalytics?[key];
@@ -246,6 +254,22 @@ class AnalyticsProfileModel {
     return true;
   }
 
+  /// Raises [langCode]'s Can-Do stars to [canDoStars], reporting whether that
+  /// changed anything. Only ever raised, as a star is never lost.
+  bool raiseCanDoStars(String langCode, int canDoStars) {
+    final key = _shortCode(langCode);
+    final current = languageAnalytics?[key];
+    if (canDoStars <= (current?.canDoStars ?? 0)) return false;
+
+    final entry =
+        current ??
+        ((languageAnalytics ??= {})[key] = LanguageAnalyticsProfileEntry(0, 0));
+    entry.canDoStars = canDoStars;
+    return true;
+  }
+
+  /// The learner's banked goals in [langCode]: not their stars, which are
+  /// [LanguageAnalyticsProfileEntry.canDoStars].
   int? starsByLanguage(String langCode) =>
       languageAnalytics?[_shortCode(langCode)]?.stars;
 
@@ -280,13 +304,19 @@ class LanguageAnalyticsProfileEntry {
   int xpOffset = 0;
   String? analyticsRoomId;
 
-  /// Banked stars in this language — see [AnalyticsProfileModel.raiseStars].
+  /// Banked goals in this language — see [AnalyticsProfileModel.raiseStars].
+  /// Called stars before goals became diamonds (#9420); never shown as stars.
   int stars;
+
+  /// The learner's Can-Do stars in this language, published from their own
+  /// record (`CanDoStars.total`).
+  int canDoStars;
 
   LanguageAnalyticsProfileEntry(
     this.level,
     this.xpOffset, {
     this.analyticsRoomId,
     this.stars = 0,
+    this.canDoStars = 0,
   });
 }

@@ -11,6 +11,7 @@ import 'package:fluffychat/features/dosage/dosage_call_time.dart';
 import 'package:fluffychat/features/dosage/dosage_signal_identity.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
 import 'package:fluffychat/features/dosage/dosage_voice_message.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// One undelivered POST: the playback events observed in a period, together
 /// with that period's coverage declarations.
@@ -153,14 +154,15 @@ class DosageAudioBuffer {
 
   /// The longest interval one seal may declare as CONTINUOUS OBSERVATION.
   ///
-  /// A flush fires on the analytics heartbeat every five minutes, on any move off
-  /// `resumed`, and at teardown — so while this buffer is genuinely running, the
-  /// stretch between two seals is minutes. A far longer one means no flush
-  /// happened, which means the timer was not ticking, which means the process was
-  /// suspended: a mobile app the OS froze, a laptop closed, a browser tab
-  /// discarded. Nothing was observed then, and coverage says the instrument was
-  /// RUNNING, so such a stretch is declared not in part but NOT AT ALL — the
-  /// counter withholds for it and the next seal opens a fresh period after it.
+  /// A flush fires on the analytics heartbeat every five minutes while the OS
+  /// cannot suspend the app, on the moves off `resumed`, on the return to the
+  /// foreground, and at teardown — so while this buffer is genuinely running,
+  /// the stretch between two seals is minutes. A far longer one means no flush
+  /// happened, which means the process was suspended or could be: a mobile app
+  /// in the background, a laptop closed, a browser tab discarded. Nothing was
+  /// observed then, and coverage says the instrument was RUNNING, so such a
+  /// stretch is declared not in part but NOT AT ALL — the counter withholds for
+  /// it and the next seal opens a fresh period after it.
   ///
   /// Six heartbeats: generous against timer drift, a slow drain and a brief
   /// device sleep, and far under any real suspension.
@@ -252,6 +254,17 @@ class DosageAudioBuffer {
           drainAll: true,
           accessToken: accessToken,
         );
+      } catch (e, s) {
+        // Rethrown unchanged, but the caller before logout swallows it, so this
+        // is the one frame that records it.
+        unawaited(
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: const {"signal": "audio-flush-logout"},
+          ),
+        );
+        rethrow;
       } finally {
         _closing.remove(userId);
       }
@@ -269,7 +282,9 @@ class DosageAudioBuffer {
     if (inFlight != null) {
       try {
         await inFlight;
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: whoever started that flush receives its failure.
+      }
     }
     await (_closing[userId] ??= () async {
       try {
@@ -728,12 +743,13 @@ class DosageAudioBuffer {
     if (!DosageSignalsRepo.isEnabled) return Future.value();
 
     final bool alreadyOpen = _observedFrom != null;
-    // A flush only happens on the analytics heartbeat, on backgrounding, or at
-    // teardown — all of which mean this buffer is live and reachable by every
-    // emit site, so the instrument IS running from here whether or not [start]
-    // was reached. Opening the period explicitly here also self-heals the case
-    // where [start] ran while the flags were still dark, which would otherwise
-    // leave the counters withheld for the whole session.
+    // A flush only happens on the analytics heartbeat, on backgrounding and the
+    // way back, or at teardown — all of which mean this buffer is live and
+    // reachable by every emit site, so the instrument IS running from here
+    // whether or not [start] was reached. Opening the period explicitly here
+    // also self-heals the case where [start] ran while the flags were still
+    // dark, which would otherwise leave the counters withheld for the whole
+    // session.
     start();
     // Seal SYNCHRONOUSLY, at the moment the flush was asked for, never inside
     // the drain. A drain can run seconds later — chained behind another pass, or
@@ -774,8 +790,17 @@ class DosageAudioBuffer {
   Future<void> _guardedDrain(bool drainAll) async {
     try {
       await _drain(drainAll: drainAll);
-    } catch (_) {
-      // Best-effort: a flush can never surface to the learner.
+    } catch (e, s) {
+      // Best-effort: a flush can never surface to the learner. Reported once
+      // per session, because a drain runs on every heartbeat.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-audio-drain',
+          e: e,
+          s: s,
+          data: {"signal": "audio-drain", "drainAll": drainAll},
+        ),
+      );
     }
   }
 

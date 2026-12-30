@@ -39,8 +39,8 @@ Learners use panels that open over one world map, on any screen size. Outside li
 ### Closing a panel: X or back arrow
 
 - A back arrow goes up one level; an X closes to reveal what is underneath. Will.
-- Closing or leaving a session started from an activity on the course card's Mission card or full plan reopens the card on that activity's Mission, because the activity took the card's place and the session took the activity's. A session opened any other way just reveals what is underneath.
-- The course never closes: a chevron moves it between card and bar without moving its neighbor, so the map always names its course. Gabby.
+- Closing or leaving a session started from an activity on the course card's Can-Do card or full plan, or reopened from them, reopens the card on that activity's Can-Do, because the activity took the card's place and the session took the activity's. A session opened any other way just reveals what is underneath.
+- The course never closes: a chevron moves it between card and bar without moving its neighbor. The bar names the course on the map; with another panel open the collapsed course has no bar ([world-map](world-map.instructions.md#the-course-context-bar)). Gabby.
 - On a phone the chevron points where the sheet slides; on a wide screen, where nothing slides, down opens and up closes. Gabby.
 
 ### Every panel is a named group to assistive tech
@@ -58,6 +58,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 - Only the most recently opened panel shows, so a live chat never hides a new one. Gabby.
 - A live chat fills the phone edge to edge, because every pixel of a chat matters. Gabby.
+- A phone held sideways shows only a full-screen message asking the learner to turn it upright, because a page's content does not fit; a call or recording carries on underneath. Will.
 
 ### Single-column bottom nav
 
@@ -65,7 +66,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 ### Single-column analytics nav bar
 
-- In a chat the analytics bar becomes an avatar in the chat's header, because floating controls caused bugs and failed accessibility. Ava.
+- In a chat the analytics bar becomes an avatar in the chat's header, because floating controls caused bugs and failed accessibility. An activity chat shows none, so its header stays the activity's. Ava.
 - On a phone, opening analytics or settings closes an open list, course card or activity plan, and the reverse, so closing one shows the map. Ava.
 
 ### Single-column search bar
@@ -83,7 +84,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 ## Open questions
 
 - Does a pushed page show X or back arrow (this doc) or both (the code)?
-- Pin taps: this doc opened the plan on any tap and cleared focus on an empty-map tap; [world-map](world-map.instructions.md) disagrees on both.
+- Empty-map taps: this doc cleared focus on one; [world-map](world-map.instructions.md) keeps it.
 - This doc counted four outside link shapes; is the gift link a fifth?
 - This doc derived the two-column breakpoint from panel widths; the code fixes it.
 - Does the phone's search bar shrink while the map scrolls? Only its filter bar does in the code.

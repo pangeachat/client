@@ -3,10 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_card.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_view.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_view.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// The other side of a 1:1 conversation, or null when it cannot be told.
 ///
@@ -497,58 +502,66 @@ class CallTimelineEvent extends StatelessWidget {
         (button ? theme.textTheme.labelLarge : theme.textTheme.bodySmall)
             ?.copyWith(color: color, fontWeight: FontWeight.w500);
 
+    // Where the XP the caller earned by speaking animates: the call's words
+    // are credited to this event.
+    final xpAnchor = MatrixState.pAnyState.layerLinkAndKey(event.eventId);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Center(
-        child: Material(
-          color: button
-              ? scheme.secondaryContainer
-              : scheme.surface.withAlpha(128),
-          borderRadius: radius,
-          // The whole card is the tap target, so the whole card is what has to
-          // announce itself. The visible "Transcript" below is for sighted
-          // users; a screen reader needs the button role and the full label.
-          child: Semantics(
-            button: button,
-            label: button ? l10n.callTranscriptOpen : null,
-            child: InkWell(
-              borderRadius: radius,
-              // Null when there is nothing to open, which also removes the
-              // ripple.
-              onTap: button ? () => _openTranscript(context) : null,
-              child: Padding(
-                padding: button
-                    ? const EdgeInsets.symmetric(horizontal: 16, vertical: 10)
-                    : const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(_icon(missed), size: button ? 18 : 16, color: color),
-                    SizedBox(width: button ? 8 : 7),
-                    Flexible(
-                      child: Text(
-                        _label(l10n, missed),
-                        style: labelStyle,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (connected && _duration != null) ...[
+        child: CompositedTransformTarget(
+          key: xpAnchor.key,
+          link: xpAnchor.link,
+          child: Material(
+            color: button
+                ? scheme.secondaryContainer
+                : scheme.surface.withAlpha(128),
+            borderRadius: radius,
+            // The whole card is the tap target, so the whole card is what has to
+            // announce itself. The visible "Transcript" below is for sighted
+            // users; a screen reader needs the button role and the full label.
+            child: Semantics(
+              button: button,
+              label: button ? l10n.callTranscriptOpen : null,
+              child: InkWell(
+                borderRadius: radius,
+                // Null when there is nothing to open, which also removes the
+                // ripple.
+                onTap: button ? () => _openTranscript(context) : null,
+                child: Padding(
+                  padding: button
+                      ? const EdgeInsets.symmetric(horizontal: 16, vertical: 10)
+                      : const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(_icon(missed), size: button ? 18 : 16, color: color),
                       SizedBox(width: button ? 8 : 7),
-                      Text(
-                        formatDuration(_duration!),
-                        style: labelStyle?.copyWith(
-                          color: button ? color : scheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w400,
+                      Flexible(
+                        child: Text(
+                          _label(l10n, missed),
+                          style: labelStyle,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      if (connected && _duration != null) ...[
+                        SizedBox(width: button ? 8 : 7),
+                        Text(
+                          formatDuration(_duration!),
+                          style: labelStyle?.copyWith(
+                            color: button ? color : scheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                      if (button) ...[
+                        const SizedBox(width: 14),
+                        Icon(Icons.notes, size: 18, color: color),
+                        const SizedBox(width: 6),
+                        Text(l10n.callHistoryTranscript, style: labelStyle),
+                      ],
                     ],
-                    if (button) ...[
-                      const SizedBox(width: 14),
-                      Icon(Icons.notes, size: 18, color: color),
-                      const SizedBox(width: 6),
-                      Text(l10n.callHistoryTranscript, style: labelStyle),
-                    ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -564,7 +577,33 @@ class CallTimelineEvent extends StatelessWidget {
   void _openTranscript(BuildContext context) {
     final key = _callKey;
     if (key == null) return;
-    showCallTranscript(context, room: event.room, callKey: key);
+    // In an activity session the call opens where it was recorded, the
+    // participants' direct chat, as its DM card opens it.
+    final room = !event.room.isActivitySession
+        ? event.room
+        : sessionCallDm(event.room, key, timeline?.events ?? const []);
+    if (room == null) {
+      // Someone not on the call (a teacher), and every call with Pangea Bot:
+      // the call read from its copies in the session.
+      showSessionCall(
+        context,
+        session: event.room,
+        callKey: key,
+        events: timeline?.events ?? const [],
+      );
+      return;
+    }
+    showCallTranscript(
+      context,
+      room: room,
+      callKey: key,
+      // A call played as an activity -- its card read in the session, or its
+      // DM card naming the session -- is transcribed held to the L2, as it was
+      // during the call.
+      allowSpeakerL1:
+          !event.room.isActivitySession &&
+          CallNotification.activityRoomIdOf(event.content) == null,
+    );
   }
 
   IconData _icon(bool missed) {

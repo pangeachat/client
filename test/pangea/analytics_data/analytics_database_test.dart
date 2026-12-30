@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
 import 'analytics_fixtures.dart';
 
@@ -114,7 +118,9 @@ void main() {
       expect(vocab.single.numTotalUses, 2);
     });
 
-    test('an event older than the last event timestamp is skipped', () async {
+    // client#10367: history is read newest first, a page at a time.
+    test('an event older than the last event timestamp is stored, and the '
+        'timestamp stays at the newest', () async {
       await db.updateServerAnalytics([
         events.event(usesFor('casa', count: 1), ts: at(10)),
       ], testLang);
@@ -125,7 +131,8 @@ void main() {
         ConstructTypeEnum.vocab,
         testLang,
       );
-      expect(vocab.map((c) => c.lemma), ['casa']);
+      expect(vocab.map((c) => c.lemma), unorderedEquals(['casa', 'perro']));
+      expect(await db.getLastEventTimestamp(testLang), at(10));
     });
 
     test('languages are isolated', () async {
@@ -306,6 +313,52 @@ void main() {
         await db.getAggregatedConstructs(ConstructTypeEnum.vocab, testLang),
         isEmpty,
       );
+    });
+
+    test('an unfinished upload is kept per language, through a refill from '
+        'the server, until a clear removes it', () async {
+      expect(await db.hasUnfinishedUpload(), isFalse);
+
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1), {'\$a'}));
+      await db.clearServerData();
+
+      final stored = await db.getUnfinishedUpload(testLang);
+      expect(stored?.startedAt, at(1));
+      expect(stored?.settledEventIds, {'\$a'});
+      expect(await db.getUnfinishedUpload('fr'), isNull);
+      expect(await db.hasUnfinishedUpload(), isTrue);
+
+      await db.clearLocalConstructData(
+        testLang,
+        batchKeys: [],
+        unfinishedUpload: stored!.settling(['\$b']),
+      );
+      expect((await db.getUnfinishedUpload(testLang))?.settledEventIds, {
+        '\$a',
+        '\$b',
+      });
+
+      await db.clearLocalConstructData(testLang, batchKeys: []);
+      expect(await db.hasUnfinishedUpload(), isFalse);
+    });
+
+    test('a clear that fails keeps the batches and the record of their upload, '
+        'so the next upload still checks them', () async {
+      await db.updateLocalAnalytics(usesFor('perro', count: 1), testLang);
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1)));
+      final keys = (await db.getLocalUseBatches(testLang)).keys;
+      await db.database!.execute(
+        'CREATE TRIGGER refuse BEFORE DELETE ON box_local_constructs '
+        "BEGIN SELECT RAISE(ABORT, 'refused'); END",
+      );
+
+      await expectLater(
+        db.clearLocalConstructData(testLang, batchKeys: keys),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await db.getLocalUseBatches(testLang), hasLength(1));
+      expect((await db.getUnfinishedUpload(testLang))?.startedAt, at(1));
     });
 
     test('batches written back-to-back never share a storage key', () async {
@@ -702,6 +755,43 @@ void main() {
       )).where((r) => r.id.storageKey == vocabId('casa').storageKey);
       expect(casaRows.length, 2);
     });
+
+    test('matches full deserialization for uses stored without xp', () async {
+      await db.updateServerAnalytics([
+        events.event([
+          for (final useType in ConstructUseTypeEnum.values)
+            use(lemma: useType.name, useType: useType, ts: at(1)),
+        ], ts: at(60)),
+      ], testLang);
+      // The app fills in a missing xp before it stores a use, so take it out
+      // of the stored rows.
+      const table = 'box_aggregated_server_vocab_constructs';
+      final sqlite = db.database!;
+      for (final row in await sqlite.query(table)) {
+        final value = jsonDecode(row['v'] as String);
+        for (final use in value['uses']) {
+          use.remove('xp');
+        }
+        await sqlite.update(
+          table,
+          {'v': jsonEncode(value)},
+          where: 'k = ?',
+          whereArgs: [row['k']],
+        );
+      }
+      db = await AnalyticsDatabase.init(
+        'analytics_test',
+        database: sqlite,
+        sqfliteFactory: databaseFactoryFfi,
+      );
+
+      final sums = byKey(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+      );
+      expect(sums, await referenceSums(ConstructTypeEnum.vocab));
+      expect(sums[vocabId('incWL').storageKey], -2);
+      expect(sums[vocabId('wa').storageKey], 3);
+    });
   });
 
   group('getAggregateIds', () {
@@ -786,7 +876,172 @@ void main() {
         testLang,
       );
       final total = [...vocab, ...morph].fold(0, (t, c) => t + c.points);
-      expect(total, AnalyticsConstants.xpForFlower + 15 + 20);
+      expect(total, kXpForFlower + 15 + 20);
+    });
+  });
+
+  group('history load (client#10367, client#10364)', () {
+    Future<List<String>> lemmas(AnalyticsDatabase db) async => [
+      for (final construct in await db.getAggregatedConstructs(
+        ConstructTypeEnum.vocab,
+        testLang,
+      ))
+        construct.lemma,
+    ];
+
+    test('a page and the place to read on from are stored together', () async {
+      expect(await db.getHistoryLoad(testLang), isNull);
+
+      await db.updateServerAnalytics(
+        [events.event(usesFor('casa', count: 1), ts: at(10))],
+        testLang,
+        historyLoad: const AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: false,
+          resumeFrom: 'older',
+        ),
+      );
+
+      final load = await db.getHistoryLoad(testLang);
+      expect(load?.complete, isFalse);
+      expect(load?.resumeFrom, 'older');
+    });
+
+    test('a page of events the store already holds still moves the place to '
+        'read on from', () async {
+      final event = events.event(usesFor('casa', count: 1), ts: at(10));
+      await db.updateServerAnalytics([event], testLang);
+
+      await db.updateServerAnalytics(
+        [event],
+        testLang,
+        historyLoad: const AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: true,
+          resumeFrom: 'older',
+        ),
+      );
+
+      expect((await db.getHistoryLoad(testLang))?.resumeFrom, 'older');
+      expect(
+        (await db.getAggregatedConstructs(
+          ConstructTypeEnum.vocab,
+          testLang,
+        )).single.numTotalUses,
+        1,
+      );
+    });
+
+    test('a record stored before the time owed was kept still reads', () {
+      final load = AnalyticsHistoryLoad.fromJsonString(
+        '{"complete":true,"resume_from":null,"predates_record":false}',
+      );
+
+      expect(load.complete, isTrue);
+      expect(load.newerOwedSince, isNull);
+    });
+
+    test('the time owed is stored as an instant', () {
+      final load = AnalyticsHistoryLoad.fromJsonString(
+        const AnalyticsHistoryLoad.finished()
+            .owingNewerSince(at(9).toLocal())
+            .toJsonString(),
+      );
+
+      expect(load.newerOwedSince, at(9));
+    });
+
+    test('clearing the server data clears the record with it', () async {
+      await db.saveHistoryLoad(testLang, const AnalyticsHistoryLoad.finished());
+
+      await db.clearServerData();
+
+      expect(await db.getHistoryLoad(testLang), isNull);
+    });
+
+    test('a write that fails partway stores none of its events, and the '
+        'retry gives what an uninterrupted load gives', () async {
+      final first = events.event(usesFor('casa', count: 1), ts: at(10));
+      final second = events.event(usesFor('perro', count: 30), ts: at(20));
+      await db.updateServerAnalytics([first], testLang);
+
+      // The last table written: the events and totals go in before it fails.
+      await db.database!.execute('DROP TABLE box_last_event_timestamp');
+      await expectLater(
+        db.updateServerAnalytics([second], testLang),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await lemmas(db), ['casa']);
+      expect((await db.getUses(testLang)).map((use) => use.lemma).toSet(), {
+        'casa',
+      }, reason: 'uses stored without their totals would have no XP limit');
+
+      await db.database!.execute(
+        'CREATE TABLE box_last_event_timestamp '
+        '(k TEXT PRIMARY KEY NOT NULL, v TEXT)',
+      );
+      await db.updateServerAnalytics([second], testLang);
+
+      final uninterrupted = await freshDatabase(name: 'uninterrupted');
+      addTearDown(() => uninterrupted.database?.close());
+      await uninterrupted.updateServerAnalytics([first, second], testLang);
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        unorderedEquals(
+          await uninterrupted.getAggregateXPSums(
+            ConstructTypeEnum.vocab,
+            testLang,
+          ),
+        ),
+      );
+    });
+
+    test('a store with uses and no per-word totals is repaired, and keeps the '
+        'uses that have not uploaded', () async {
+      await db.updateServerAnalytics([
+        events.event([
+          ...usesFor('casa', count: 30),
+          ...usesFor(
+            'Tense',
+            count: 2,
+            type: ConstructTypeEnum.morph,
+            category: 'tense',
+          ),
+        ], ts: at(40)),
+      ], testLang);
+      await db.updateLocalAnalytics(
+        usesFor('gato', count: 1, startMinute: 50),
+        testLang,
+      );
+      final vocabBefore = await db.getAggregateXPSums(
+        ConstructTypeEnum.vocab,
+        testLang,
+      );
+      final morphBefore = await db.getAggregateXPSums(
+        ConstructTypeEnum.morph,
+        testLang,
+      );
+      // What a load cut short left behind before client#10364.
+      await db.database!.delete('box_aggregated_server_vocab_constructs');
+      await db.database!.delete('box_aggregated_server_morph_constructs');
+      db.clearQuickAccessCaches();
+      expect(await lemmas(db), ['gato']);
+
+      await db.rebuildServerAggregates(testLang);
+
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        unorderedEquals(vocabBefore),
+      );
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.morph, testLang),
+        unorderedEquals(morphBefore),
+      );
+      expect((await db.getLocalUses(testLang)).map((use) => use.lemma), [
+        'gato',
+      ]);
+      expect((await db.getHistoryLoad(testLang))?.complete, isTrue);
     });
   });
 
@@ -823,5 +1078,145 @@ void main() {
         throwsA(isA<DatabaseException>()),
       );
     });
+  });
+
+  test('a read that overlaps a load of server events never leaves the old '
+      'totals for the next load to build on', () async {
+    final words = [for (var i = 0; i < 30; i++) 'w$i'];
+    load(int minute, String id) => [
+      events.event(
+        [for (final w in words) ...usesFor(w, count: 1, startMinute: minute)],
+        ts: at(minute + 5),
+        eventId: id,
+      ),
+    ];
+    final ids = {
+      for (final w in [...words, 'missing']) vocabId(w): [vocabId(w)],
+    };
+
+    // The read starts a different number of turns into the load each run.
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_$run');
+      await store.updateServerAnalytics(load(0, '\$a_$run'), testLang);
+      store.clearQuickAccessCaches();
+
+      final loading = store.updateServerAnalytics(
+        load(20, '\$b_$run'),
+        testLang,
+      );
+      for (var turn = 0; turn < run % 20; turn++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      await store.getConstructUses(ids, testLang);
+      await loading;
+
+      await store.updateServerAnalytics(load(40, '\$c_$run'), testLang);
+      store.clearQuickAccessCaches();
+      final stored = await store.getConstructUse([vocabId('w0')], testLang);
+      expect(stored.numTotalUses, 3, reason: 'run $run');
+      await store.database?.close();
+    }
+  });
+
+  /// Lets a read start a different number of turns into [write] each run.
+  Future<void> overlap(
+    int run,
+    Future<void> write,
+    Future<void> Function() read,
+  ) async {
+    for (var turn = 0; turn < run % 20; turn++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    await read();
+    await write;
+  }
+
+  test('a read of the word list that overlaps a load of server events '
+      'never leaves the list without the new words', () async {
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_keys_$run');
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1), ts: at(5)),
+      ], testLang);
+      store.clearQuickAccessCaches();
+
+      await overlap(
+        run,
+        store.updateServerAnalytics([
+          events.event([
+            for (var i = 0; i < 30; i++) ...usesFor('w$i', count: 1),
+          ], ts: at(25)),
+        ], testLang),
+        () => store.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+      );
+
+      expect(
+        await store.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        hasLength(31),
+        reason: 'run $run',
+      );
+      await store.database?.close();
+    }
+  });
+
+  test('a read that overlaps a rebuild of the totals never leaves the old '
+      'totals for the next load to build on', () async {
+    final ids = {
+      vocabId('casa'): [vocabId('casa')],
+    };
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_rebuild_$run');
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1), ts: at(5)),
+      ], testLang);
+      // A page of a history load: stored without its totals.
+      await store.updateServerAnalytics(
+        [events.event(usesFor('casa', count: 1, startMinute: 20), ts: at(25))],
+        testLang,
+        buildTotals: false,
+      );
+      store.clearQuickAccessCaches();
+
+      await overlap(
+        run,
+        store.rebuildServerAggregates(testLang),
+        () => store.getConstructUses(ids, testLang),
+      );
+
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1, startMinute: 40), ts: at(45)),
+      ], testLang);
+      store.clearQuickAccessCaches();
+      final stored = await store.getConstructUse([vocabId('casa')], testLang);
+      expect(stored.numTotalUses, 3, reason: 'run $run');
+      await store.database?.close();
+    }
+  });
+
+  test('a read that overlaps a clear never brings back the uses the clear '
+      'trimmed from a batch', () async {
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_clear_$run');
+      await store.updateLocalAnalytics(usesFor('perro', count: 3), testLang);
+      final batch = (await store.getLocalUseBatches(testLang)).entries.single;
+      store.clearQuickAccessCaches();
+      // The key list cached, so the overlapping read goes straight to the
+      // batch.
+      await store.getLocalUseLanguages();
+
+      await overlap(
+        run,
+        store.clearLocalConstructData(
+          testLang,
+          batchKeys: const [],
+          trimmedBatches: {batch.key: batch.value.sublist(2)},
+        ),
+        () => store.getLocalUseBatches(testLang),
+      );
+
+      final remaining = await store.getLocalUseBatches(testLang);
+      expect(remaining[batch.key], hasLength(1), reason: 'run $run');
+      await store.database?.close();
+    }
   });
 }

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -159,6 +161,8 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   void initState() {
     super.initState();
     _listenForSync();
+    ProtectedCourseStatusStore.instance.addListener(_onControls);
+    ProtectedRoomControls.membersLoaded.addListener(_onControls);
   }
 
   @override
@@ -173,6 +177,13 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
     }
   }
 
+  /// The account's Protected course controls, which [ProtectedRoomControls.callRefusal]
+  /// reads, change on their own read of `/mine`, not on a sync; the course
+  /// members it reads them against load on their own too.
+  void _onControls() {
+    if (mounted) setState(() {});
+  }
+
   void _listenForSync() {
     _sync?.cancel();
     _sync = widget.room.client.onSync.stream.listen((_) {
@@ -183,6 +194,8 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   @override
   void dispose() {
     _sync?.cancel();
+    ProtectedCourseStatusStore.instance.removeListener(_onControls);
+    ProtectedRoomControls.membersLoaded.removeListener(_onControls);
     super.dispose();
   }
 
@@ -190,6 +203,11 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   Widget build(BuildContext context) {
     final room = widget.room;
     if (!_offersCalls(room)) return const SizedBox.shrink();
+    // Hidden, not greyed: a call a teacher has turned off is not one that
+    // becomes possible by waiting. Either person's Protected course controls,
+    // as far as this account can see them ([ProtectedRoomControls.callRefusal]);
+    // the server stays the authority.
+    if (room.callRefusal != null) return const SizedBox.shrink();
 
     // Only where the homeserver advertises an RTC focus -- offering a button
     // that cannot work is worse than not offering one. Group calls are the same

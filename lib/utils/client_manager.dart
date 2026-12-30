@@ -6,11 +6,14 @@ import 'package:collection/collection.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
 import 'package:matrix/encryption/utils/key_verification.dart';
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/authentication/client_startup.dart';
+import 'package:fluffychat/features/authentication/device_storage_exception.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
+import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -23,9 +26,15 @@ import 'matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
 abstract class ClientManager {
   static const String clientNamespace = 'im.fluffychat.store.clients';
 
+  /// The stored accounts' clients, started with [initialize].
+  ///
+  /// [restoreFromBackup] and the [DeviceStorageException] this throws when
+  /// the device's storage stops an account from starting are
+  /// [ClientStartup.startAll]'s.
   static Future<List<Client>> getClients({
     bool initialize = true,
     required SharedPreferences store,
+    Set<String> restoreFromBackup = const {},
   }) async {
     final clientNames = <String>{};
     try {
@@ -34,6 +43,11 @@ abstract class ClientManager {
       clientNames.addAll(clientNamesList);
     } catch (e, s) {
       Logs().w('Client names in store are corrupted', e, s);
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'reason': 'client_names_corrupted'},
+      );
       await store.remove(clientNamespace);
     }
     if (clientNames.isEmpty) {
@@ -43,31 +57,29 @@ abstract class ClientManager {
       clientNames.add(PlatformInfos.clientName);
       await store.setStringList(clientNamespace, clientNames.toList());
     }
-    final clients = await Future.wait(
-      clientNames.map((name) => createClient(name, store)),
-    );
+    final List<Client> clients;
     if (initialize) {
+      clients = await ClientStartup(
+        createClient: (name, onDatabaseDeleted) =>
+            createClient(name, store, onDatabaseDeleted: onDatabaseDeleted),
+      ).startAll(clientNames, restoreFromBackup: restoreFromBackup);
       await Future.wait(
         clients.map(
-          (client) => client
-              .initWithRestore(
-                onMigration: () async {
-                  // #Pangea
-                  // final l10n = await lookupL10n(
-                  //   PlatformDispatcher.instance.locale,
-                  // );
-                  // sendInitNotification(
-                  //   l10n.databaseMigrationTitle,
-                  //   l10n.databaseMigrationBody,
-                  // );
-                  // Pangea#
-                },
-              )
-              .then((_) => renewExpiredToken(client))
-              .catchError(
-                (e, s) => Logs().e('Unable to initialize client', e, s),
-              ),
+          (client) => renewExpiredToken(client)
+              .then((_) => client.loadStoredCourseManagement(store))
+              .catchError((e, s) {
+                Logs().e('Unable to initialize client', e, s);
+                ErrorHandler.logError(
+                  e: e,
+                  s: s,
+                  data: {'client_name': client.clientName},
+                );
+              }),
         ),
+      );
+    } else {
+      clients = await Future.wait(
+        clientNames.map((name) => createClient(name, store)),
       );
     }
     if (clients.length > 1 && clients.any((c) => !c.isLogged())) {
@@ -106,15 +118,11 @@ abstract class ClientManager {
     } on TimeoutException {
       // silent-ok: offline or slow network; the SDK retries on the next sync.
       Logs().w('Token renewal took over ${wait.inSeconds}s; starting without');
-    } on MatrixException catch (e, s) {
-      // The homeserver rejected the session and the SDK has signed out, so
-      // the app starts on the signed-out screen.
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {'client_name': client.clientName},
-        level: SentryLevel.warning,
-      );
+    } on MatrixException {
+      // silent-ok: the homeserver rejected the session and the SDK has signed
+      // out, so the app starts on the signed-out screen. The sign-out is
+      // reported where it happens (watchServerSignOut).
+      Logs().w('The homeserver rejected the session at startup');
     }
   }
 
@@ -168,10 +176,55 @@ abstract class ClientManager {
           vodozemacInit: () => vod.init(wasmPath: './assets/assets/vodozemac/'),
         );
 
+  /// The state types the SDK loads for every room at startup and keeps from
+  /// every sync, whether or not the room has been opened. A new set on each
+  /// read, because the SDK adds its own types to the set it is given.
+  ///
+  /// Adding a type here hides the copies a device stored before: startup
+  /// reads only copies stored while the type was listed, and `Room.postLoad`
+  /// skips listed types. [StoredCourseManagementExtension] shows how to load
+  /// the earlier copies once.
+  static Set<String> get importantStateEvents => <String>{
+    // To make room emotes work
+    'im.ponies.room_emotes',
+    // #Pangea
+    // The things in this list will be loaded in the first sync, without having
+    // to postLoad to confirm that these state events are completely loaded
+    EventTypes.RoomPowerLevels,
+    EventTypes.RoomJoinRules,
+    PangeaEventTypes.botOptions,
+    PangeaEventTypes.capacity,
+    PangeaEventTypes.userSetLemmaInfo,
+    PangeaEventTypes.activityPlan,
+    PangeaEventTypes.activityRole,
+    PangeaEventTypes.activitySummary,
+    PangeaEventTypes.activityRoomIds,
+    PangeaEventTypes.analyticsStatus,
+    PangeaEventTypes.coursePlan,
+    PangeaEventTypes.teacherMode,
+    PangeaEventTypes.courseMissions,
+    PangeaEventTypes.courseChatList,
+    PangeaEventTypes.analyticsSettings,
+    PangeaEventTypes.courseSettings,
+    PangeaEventTypes.orchestratorAwardedGoals,
+    PangeaEventTypes.botParticipant,
+    // Who is in a call. An incoming call can be for ANY room, so this has
+    // to be known without that room having been opened — a ring is decided
+    // against it, and a room left partial would read as nobody being in
+    // the call at all.
+    EventTypes.GroupCallMember,
+    // Whether a course is Protected, and its controls: read for every course,
+    // opened or not. Copies stored before the type was listed here are loaded
+    // by [StoredCourseManagementExtension].
+    PangeaEventTypes.courseManagement,
+    // Pangea#
+  };
+
   static Future<Client> createClient(
     String clientName,
-    SharedPreferences store,
-  ) async {
+    SharedPreferences store, {
+    void Function()? onDatabaseDeleted,
+  }) async {
     final shareKeysWith = AppSettings.shareKeysWith.value;
     final enableSoftLogout = AppSettings.enableSoftLogout.value;
 
@@ -185,39 +238,12 @@ abstract class ClientManager {
         if (kIsWeb || PlatformInfos.isMobile || PlatformInfos.isLinux)
           KeyVerificationMethod.emoji,
       },
-      importantStateEvents: <String>{
-        // To make room emotes work
-        'im.ponies.room_emotes',
-        // #Pangea
-        // The things in this list will be loaded in the first sync, without having
-        // to postLoad to confirm that these state events are completely loaded
-        EventTypes.RoomPowerLevels,
-        EventTypes.RoomJoinRules,
-        PangeaEventTypes.botOptions,
-        PangeaEventTypes.capacity,
-        PangeaEventTypes.userSetLemmaInfo,
-        PangeaEventTypes.activityPlan,
-        PangeaEventTypes.activityRole,
-        PangeaEventTypes.activitySummary,
-        PangeaEventTypes.activityRoomIds,
-        PangeaEventTypes.analyticsStatus,
-        PangeaEventTypes.coursePlan,
-        PangeaEventTypes.teacherMode,
-        PangeaEventTypes.courseMissions,
-        PangeaEventTypes.courseChatList,
-        PangeaEventTypes.analyticsSettings,
-        PangeaEventTypes.courseSettings,
-        PangeaEventTypes.orchestratorAwardedGoals,
-        PangeaEventTypes.botParticipant,
-        // Who is in a call. An incoming call can be for ANY room, so this has
-        // to be known without that room having been opened — a ring is decided
-        // against it, and a room left partial would read as nobody being in
-        // the call at all.
-        EventTypes.GroupCallMember,
-        // Pangea#
-      },
+      importantStateEvents: importantStateEvents,
       logLevel: kReleaseMode ? Level.warning : Level.verbose,
-      database: await flutterMatrixSdkDatabaseBuilder(clientName),
+      database: await flutterMatrixSdkDatabaseBuilder(
+        clientName,
+        onDeleted: onDatabaseDeleted,
+      ),
       supportedLoginTypes: {
         AuthenticationTypes.password,
         AuthenticationTypes.sso,
@@ -232,7 +258,7 @@ abstract class ClientManager {
           ShareKeysWith.all,
       convertLinebreaksInFormatting: false,
       onSoftLogout: enableSoftLogout
-          ? (client) => client.refreshAccessToken()
+          ? (client) => client.refreshAccessTokenReportingRefusal()
           : null,
       // #Pangea
       shouldReplaceRoomLastEvent: (current, event) =>
@@ -260,7 +286,13 @@ abstract class ClientManager {
     // in loggedIn. See [InitWithRestoreExtension.storeSessionBackup].
     client.onLoginStateChanged.stream
         .where((state) => state == LoginState.loggedIn)
-        .listen((_) => client.storeSessionBackup());
+        .listen(
+          (_) => client.storeSessionBackup(),
+          // silent-ok: a failed start's error; ClientStartup reports it.
+          onError: (_) {},
+        );
+    // The homeserver ending the session leaves no other trace (#10070).
+    client.watchServerSignOut();
     return client;
   }
 }

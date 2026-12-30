@@ -5,7 +5,14 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
+import 'package:fluffychat/features/subscription/repo_v2/claim_promo_code_repo.dart';
+import 'package:fluffychat/pangea/common/network/room_gone.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
+
+import 'package:fluffychat/features/connection_status/tls_failure/tls_failure_stub.dart'
+    if (dart.library.io) 'package:fluffychat/features/connection_status/tls_failure/tls_failure_io.dart';
 
 /// A failed HTTP call, typed. Thrown by [Requests] (and [PayloadClient]) for
 /// any response ≥ 400 — never the raw [http.Response], whose missing
@@ -157,8 +164,16 @@ class PangeaHttpException implements Exception {
   static int? statusCodeOf(Object? error) {
     if (error is PangeaHttpException) return error.statusCode;
     if (error is http.Response) return error.statusCode;
+    if (error is ClaimPromoCodeException) return error.statusCode;
     return null;
   }
+
+  /// Whether [error] is a request that got no answer at all: it timed out, or
+  /// never reached a server.
+  static bool gotNoAnswer(Object? error) =>
+      error is TimeoutException ||
+      error is http.ClientException ||
+      (error != null && isTlsFailure(error));
 
   /// `detail` is the choreo (FastAPI) shape; `errcode` is the Matrix shape the
   /// Synapse modules answer with. Both are short, server-generated identifiers.
@@ -186,8 +201,9 @@ class PangeaHttpException implements Exception {
 
   /// The Sentry grouping key for [error]: status, method, and normalized path
   /// for a [PangeaHttpException]; the operation for a [TimeoutException] that
-  /// names one (`timeoutNamed`); null for anything else, which keeps Sentry's
-  /// default grouping.
+  /// names one (`timeoutNamed`); method and path for an
+  /// [UndecodableResponseException]; null for anything else, which keeps
+  /// Sentry's default grouping.
   ///
   /// Sentry groups by stack trace, and every [PangeaHttpException] is raised
   /// through the same frame in `Requests`, so grouping collapsed every failure
@@ -215,6 +231,7 @@ class PangeaHttpException implements Exception {
           ? null
           : [timeoutFingerprintNamespace, operation];
     }
+    if (error is UndecodableResponseException) return error.fingerprint;
     if (error is! PangeaHttpException) return null;
     return [
       fingerprintNamespace,
@@ -238,7 +255,8 @@ class PangeaHttpException implements Exception {
   /// The one severity table for a repo-layer fetch failure
   /// (repos-and-error-handling.instructions.md § Severity policy). Severity is
   /// a property of the failure, not of the author's judgment at the call site:
-  /// input the homeserver refused ([_rejectedInputErrors]) and a checkout
+  /// input the homeserver refused ([_rejectedInputErrors]), a message its
+  /// moderation refused ([ModerationRefusal]) and a checkout
   /// refused because the account already has a subscription
   /// ([ConflictCheckoutException], a 409) are info; timeouts
   /// are transient, a request that never reached a server (offline, DNS,
@@ -251,10 +269,18 @@ class PangeaHttpException implements Exception {
     if (error is TimeoutException) return SentryLevel.warning;
     if (error is http.ClientException) return SentryLevel.warning;
     if (error is MatrixException &&
-        _rejectedInputErrors.contains(error.error)) {
+        (_rejectedInputErrors.contains(error.error) ||
+            ModerationRefusal.fromError(error) != null)) {
       return SentryLevel.info;
     }
+    // Synapse's 404 for a room nobody is left in; the SDK drops the status.
+    if (error is MatrixException && error.isRoomGone) {
+      return SentryLevel.warning;
+    }
     if (error is ConflictCheckoutException) return SentryLevel.info;
+    if (error is ClaimPromoCodeException && error.isExpected) {
+      return SentryLevel.info;
+    }
     switch (statusCodeOf(error)) {
       case 401:
       case 404:

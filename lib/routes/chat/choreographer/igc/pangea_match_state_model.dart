@@ -50,18 +50,7 @@ class PangeaMatchState {
     if (_match.choices == null) {
       throw Exception('No choices available to reset.');
     }
-    final resetChoices = _match.choices!
-        .map(
-          (c) => SpanChoice(
-            value: c.value,
-            type: c.type,
-            feedback: c.feedback,
-            selected: false,
-            timestamp: null,
-          ),
-        )
-        .toList();
-    setMatch(_match.copyWith(choices: resetChoices));
+    setMatch(_match.withoutSelection);
   }
 
   Map<String, dynamic> toJson() {

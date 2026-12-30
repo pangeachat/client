@@ -1,11 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
+import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -16,6 +22,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_
 import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_join_error_dialog.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -43,8 +50,11 @@ class SelectRoleSession extends StatefulWidget {
 class SelectRoleSessionController extends State<SelectRoleSession>
     implements ActivitySessionStateController {
   String? _selectedRoleId;
-  bool _confirmed = false;
+  bool _confirming = false;
   final _goalsHandler = GoalsSubscriptionHandler();
+
+  /// Whether the role cards have had their one scroll into view.
+  bool _revealedRoleCards = false;
 
   @override
   void initState() {
@@ -52,6 +62,18 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     // A fresh role selection starts unpicked — a stale pick from an earlier
     // visit would satisfy the roles tutorial's armed step instantly.
     widget.controller.pickedRoleNotifier.value = null;
+    _revealRoleCardsOnceLoaded();
+  }
+
+  /// On a short screen the role names sit below the picture, out of view. A
+  /// launch opened from its link gets here before the plan, and so the cards,
+  /// have loaded.
+  void _revealRoleCardsOnceLoaded() {
+    if (_revealedRoleCards || widget.controller.loading) return;
+    _revealedRoleCards = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.controller.revealRoleCards();
+    });
   }
 
   @override
@@ -69,10 +91,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   void didUpdateWidget(covariant SelectRoleSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _revealRoleCardsOnceLoaded();
     if (oldWidget.roomId != widget.roomId) {
       setState(() {
         _selectedRoleId = null;
-        _confirmed = false;
         _goalsHandler.clearCache();
       });
       widget.controller.pickedRoleNotifier.value = null;
@@ -119,20 +141,13 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   @override
-  bool showStarsCard(String id) {
-    if (_confirmed || isRoleSelected(id)) return false;
-    final assigned =
-        activityRoom?.assignedRoles ??
-        widget.summary?.joinedUsersWithRoles ??
-        {};
-    return !assigned.containsKey(id);
-  }
+  bool showStarsCard(String id) => false;
 
+  /// Faded, as on the page before a session is chosen, until the taken seats
+  /// are known: at full strength an unnamed card reads as an open seat.
   @override
-  double get roleCardOpacity => 1.0;
-
-  @override
-  bool get goalsStartCollapsed => false;
+  double get roleCardOpacity =>
+      widget.controller.awaitingLinkedSession ? 0.7 : 1.0;
 
   @override
   bool get showRoleCards => true;
@@ -149,7 +164,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
   @override
   bool canSelectRole(String id) {
-    if (widget.activity == null) return false;
+    if (widget.activity == null || widget.controller.awaitingLinkedSession) {
+      return false;
+    }
     return !widget.controller.assignedRoles.containsKey(id);
   }
 
@@ -166,12 +183,20 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   Future<void> confirmRoleSelection() async {
-    // Idempotency guard: a fast double-tap (before the loading dialog mounts)
-    // would otherwise create two session rooms with two independent version
-    // pins. The `_confirmed` flag was set here but never read.
-    if (_confirmed) return;
-    _confirmed = true;
+    // One confirm at a time: a fast double-tap (before the loading dialog
+    // mounts) would otherwise create two session rooms with two independent
+    // version pins. Whatever the outcome, Confirm works again afterwards, so a
+    // failed launch or join can be retried.
+    if (_confirming) return;
+    _confirming = true;
+    try {
+      await _confirmRoleSelection();
+    } finally {
+      _confirming = false;
+    }
+  }
 
+  Future<void> _confirmRoleSelection() async {
     final activity = widget.activity;
     if (activity == null) {
       ErrorHandler.logError(
@@ -192,42 +217,81 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
     final activityRoom = this.activityRoom;
     String? roomId = widget.roomId;
+    // A session joined here keeps the level its starter chose; one launched
+    // here takes the level picked on the play screen.
+    PlayLevel? launchedLevel;
+    final sessionClient = Matrix.of(context).client;
     if (activityRoom != null && activityRoom.membership == Membership.join) {
       await showFutureLoadingDialog(
         context: context,
-        future: () =>
-            activityRoom.joinActivity(activity.roles[selectedRoleId]!),
+        future: () => activityRoom.joinActivity(
+          activity.roles[selectedRoleId]!,
+          plan: activity,
+        ),
       );
     } else if (widget.roomId != null) {
-      await showFutureLoadingDialog(context: context, future: _joinActivity);
+      final resp = await showFutureLoadingDialog(
+        context: context,
+        future: _joinActivity,
+      );
+      // The session may have closed since the page read it: the next look
+      // says so in place of another join that fails. Not awaited, so a slow
+      // read does not hold Confirm.
+      if (resp.isError && mounted) {
+        unawaited(
+          widget.controller.refreshSummaries().then<void>(
+            (_) {},
+            onError: (Object e, StackTrace s) => ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'roomId': widget.roomId},
+            ),
+          ),
+        );
+      }
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);
+      // Peeked, not taken: a failed launch leaves Confirm retryable with the
+      // same choice.
+      final level = PlayLevelIntent.peek(activity.activityId);
+      // Read once, so the bot's seat below matches the launch even if the
+      // intent expires during it.
+      final withBot = PlayWithBotIntent.isPending(activity.activityId);
+      // The Can-Do on show in the course the activity was opened from.
+      final openedFromCanDoId = selectedMissionIdFor(
+        GoRouterState.of(context).uri,
+      );
       final resp = await showFutureLoadingDialog(
         context: context,
         futureWithStatus: (setStatus) => client.launchActivitySession(
           activity,
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
+          playLevel: level,
+          openedFromCanDoId: openedFromCanDoId,
           onStage: (stage) => setStatus(stage.label(l10n)),
         ),
       );
       if (resp.isError || resp.result == null) {
         // No session was made: drop any bot choice so it can't carry into a
-        // later launch, and let Confirm work again.
+        // later launch.
         PlayWithBotIntent.consume(activity.activityId);
-        _confirmed = false;
       }
 
       if (!resp.isError && resp.result != null) {
+        PlayLevelIntent.consume(activity.activityId);
+        launchedLevel = PlayLevel.storedFor(
+          level,
+          seats: activity.req.numberOfParticipants,
+        );
         roomId = resp.result;
         final room = client.getRoomById(roomId!);
         // The page can swap this picker for the waiting room before the launch
         // returns, so continue from the page, which outlives the swap.
         final page = widget.controller;
-        if (PlayWithBotIntent.consume(activity.activityId) &&
-            room != null &&
-            page.mounted) {
+        PlayWithBotIntent.consume(activity.activityId);
+        if (withBot && room != null && page.mounted) {
           await showDialog(
             context: page.context,
             builder: (_) => PlayWithBotLoadingDialog(room: room),
@@ -241,10 +305,26 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     GoogleAnalytics.startActivity(
       activity.activityId,
       roomId ?? '',
+      // A failed launch has no room yet, and a failed join may not have the
+      // room's plan in the store; the event still says how the session is
+      // played.
+      playLevel:
+          launchedLevel ??
+          (roomId == null
+              ? PlayLevelIntent.peek(activity.activityId)
+              : _joinedPlayLevel(sessionClient.getRoomById(roomId))),
       versionPinHonored: !activity.usedFallbackVersion,
       fallbackCause: activity.fallbackCause,
     );
   }
+
+  /// How the session being joined is played: its room's own plan reference
+  /// when that has synced, else what its preview said, else easy (absent
+  /// reads as easy).
+  PlayLevel _joinedPlayLevel(Room? room) =>
+      room?.getState(PangeaEventTypes.activityPlan) != null
+      ? room!.playLevel
+      : widget.summary?.playLevel ?? PlayLevel.easy;
 
   Future<void> _joinActivity() async {
     if (widget.roomId == null) {
@@ -296,7 +376,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         true,
       );
 
-      await room()!.joinActivity(activity.roles[_selectedRoleId]!);
+      await room()!.joinActivity(
+        activity.roles[_selectedRoleId]!,
+        plan: activity,
+      );
     } catch (e) {
       if (e is! RoleException) {
         rethrow;

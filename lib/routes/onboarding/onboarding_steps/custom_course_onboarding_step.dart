@@ -1,5 +1,5 @@
 import 'package:fluffychat/routes/onboarding/custom_course_request_model.dart';
-import 'package:fluffychat/routes/onboarding/onboarding_steps/free_trial_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/closing_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/onboarding_step.dart';
 
 class CustomCourseOnboardingStep extends OnboardingStep {
@@ -63,24 +63,10 @@ class CustomCourseOnboardingStep extends OnboardingStep {
       state.setSentCourseRequestKey(request.storageKey);
     }
 
-    if (state.trialInfoProvider.shouldShowTrialPage) {
-      return FreeTrialOnboardingStep(
-        client: client,
-        state: state,
-        maxRemainingSteps: 0,
-      );
-    }
-
-    return null;
+    return closingOnboardingStep(client: client, state: state);
   }
 
-  /// Skipping the request still leads to the trial page, as submitting does.
+  /// Skipping the request still leads to the closing page, as submitting does.
   @override
-  OnboardingStep? skip() => state.trialInfoProvider.shouldShowTrialPage
-      ? FreeTrialOnboardingStep(
-          client: client,
-          state: state,
-          maxRemainingSteps: 0,
-        )
-      : null;
+  OnboardingStep? skip() => closingOnboardingStep(client: client, state: state);
 }

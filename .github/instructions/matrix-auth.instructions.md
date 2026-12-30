@@ -6,14 +6,19 @@ applyTo: "**/.env*"
 
 How to obtain a Matrix access token for staging API testing (choreo endpoints, Synapse admin API, Playwright login, etc.).
 
-## Credentials
+## Shared staging accounts
 
-The shared staging test account is `staging_automated_tests`. Credentials live in `client/.env` (gitignored):
+These accounts exist so that anyone testing on staging, person or agent, can sign in with a known role that tests and walkthroughs can count on, without setting up courses first. Their logins are kept in AWS Secrets Manager, and the client's `sync-dev-secrets.sh` copies them into the staging profile, `client/.env.staging` (gitignored). Staging credentials are unrestricted ([access controls](../../../.github/.github/instructions/access-controls.instructions.md)). Read them from that file rather than copying them, so a changed password reaches everyone.
 
-- `TEST_MATRIX_USERNAME` — Matrix username (localpart, no `@` or domain)
-- `TEST_MATRIX_PASSWORD` — password
+| Account (env vars) | Role on staging |
+|---|---|
+| `staging_automated_tests` (`TEST_MATRIX_*`) | Teacher of many test courses, and a learner. CI's end-to-end tests sign in as it. |
+| `PROMO_TEACHER_*` | Teacher of one course, Spanish 101, Section B. |
+| `PROMO_MAYA_*`, `PROMO_SAM_*`, `PROMO_LUCIA_*`, `PROMO_NOAH_*` | Students in Spanish 101, Section B. They teach no course. |
+| `PROMO_CATHERINE_*` | Teacher of one course, Spanish for a Study Trip to Havana, and a student in some of the test account's courses. |
+| `PROMO_DIEGO_*` | Student in two of the test account's courses. Teaches no course, so it is the account for a teacher who signs in to the dashboard before creating a class. |
 
-Read these values from the file at runtime. **Never hardcode credentials in skills, scripts, or chat output.** If `client/.env` is missing them, see [`e2e/README.md` § Credentials](../../e2e/README.md#credentials) for the AWS Secrets Manager / mirrored-env fetch.
+Each account keeps its role only while its courses stay as listed. A test that gives one of them a course, such as Create my class on the dashboard, deletes or leaves that course when it is done.
 
 ## Environment profiles — `.env` is generated, not edited
 
@@ -23,7 +28,7 @@ Read these values from the file at runtime. **Never hardcode credentials in skil
 
 The web client renders its login form on a canvas, so a password manager can't fill it and browser-driving agents struggle to type into it — reaching a logged-in state is the slowest part of local QA. A debug-only shortcut signs the local build straight into the test account.
 
-Append `?devlogin=1` to the URL: `http://localhost:8090/?devlogin=1` (or inside a hash route, `http://localhost:8090/#/world?devlogin=1`).
+Append `?devlogin=1` to the URL: `http://localhost:8090/?devlogin=1`. A legacy hash-form URL (`http://localhost:8090/#/world?devlogin=1`) still opts in.
 
 - **Intentional, per load.** A normal load (`http://localhost:8090/`) shows the real login flow untouched, so that flow stays testable in debug. The bypass fires only when the param is present.
 - **Uses `TEST_MATRIX_USERNAME` / `TEST_MATRIX_PASSWORD` from `.env`** via the SDK's own password login, so the session is always valid (no stale-token problem a saved Playwright `storageState` has).
@@ -46,22 +51,6 @@ curl -s -X POST 'https://matrix.staging.pangea.chat/_matrix/client/v3/login' \
 ```
 
 The response contains `access_token`, `user_id`, `device_id`, and `home_server`.
-
-### Extracting the token programmatically
-
-```sh
-# Read creds from client/.env
-TEST_USER=$(grep TEST_MATRIX_USERNAME client/.env | sed 's/.*= *"//;s/".*//')
-TEST_PASS=$(grep TEST_MATRIX_PASSWORD client/.env | sed 's/.*= *"//;s/".*//')
-
-# Login and extract token
-MATRIX_TOKEN=$(curl -s -X POST 'https://matrix.staging.pangea.chat/_matrix/client/v3/login' \
-  -H 'Content-Type: application/json' \
-  -d "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"$TEST_USER\"},\"password\":\"$TEST_PASS\"}" \
-  | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
-
-echo "$MATRIX_TOKEN"
-```
 
 ## Use the Token
 

@@ -137,13 +137,4 @@ class PangeaAnyState {
           (regex?.hasMatch(element.key!) == true || element.key == overlayKey),
     );
   }
-
-  List<String> getMatchingOverlayKeys(RegExp regex) {
-    return _entries
-        .where((e) => e.key != null)
-        .where((element) => regex.hasMatch(element.key!))
-        .map((e) => e.key)
-        .whereType<String>()
-        .toList();
-  }
 }

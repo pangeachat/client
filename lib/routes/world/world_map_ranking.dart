@@ -195,43 +195,128 @@ class PinSignals {
 }
 
 /// The ranking outcome for the pins currently in view: [ordered] is the
-/// score-ranked, diversity-capped, trail-reserved candidate list — highest first,
-/// truncated to the total on-screen cap `N` (large + mid + small). The geometric
-/// placement pass ([placeLargeCards]) consumes [ordered] to decide which large
-/// cards actually fit on screen; where placement can't run (unit tests, or the
-/// non-column fallback) the [largeIds] / [midIds] getters give the static top-N
-/// split by the budgets. No rotation — a static ranking.
+/// prioritised, trail-reserved candidate list, truncated to the total on-screen
+/// cap `N` (large + mid + small). The geometric placement passes
+/// ([placeLargeCards], [placeMidPins]) consume [heavyCandidates] through
+/// [splitTiers] to decide which large cards and mid pins actually fit on
+/// screen; the [largeIds] / [midIds] getters give the static split by the
+/// budgets alone. No rotation — a static ranking.
 ///
-/// Ranking carries **no tier eligibility gate**: `mid` fills purely by score,
-/// and the sole large-tier rule left — the completed trail star is never a large
-/// card (`available`/`joinable`/`ongoing` all are) — needs each pin's resolved
-/// display state, which only the view holds, so it is applied downstream in
-/// [placeLargeCards] via the `largeEligibleIds` the view computes
+/// Ranking's one tier rule is the per-objective diversity cap
+/// ([heavyEligibleIds]). Otherwise `mid` fills by score after the focused pin,
+/// and the sole large-tier rule left — the completed trail star is never a
+/// large card (`available`/`joinable`/`ongoing` all are) — needs each pin's
+/// resolved display state, which only the view holds, so it is applied
+/// downstream in [placeLargeCards] via the `largeEligibleIds` the view computes
 /// (world-map.instructions.md, "Priority matrix").
 class RankingResult {
-  /// Candidate ids highest-score-first, after the per-objective diversity cap and
-  /// trail reservation, truncated to the total cap `N` (large + mid + small).
+  /// The pins that draw, after the trail reservation, truncated to the total
+  /// cap `N` (large + mid + small): the focused pin first, then the
+  /// highest-scored pins within the per-objective diversity cap, enough to fill
+  /// the card and mid slots ([largeBudget] + [midBudget]), then every other pin
+  /// by score. So a pin past the cap never pushes a would-be card or mid pin
+  /// off the map. The view also draws the tutorial's pin, which may fall
+  /// outside this list.
   final List<String> ordered;
+
+  /// The ids within the per-objective diversity cap, the focused pin counted
+  /// first: the ones that may take a heavy tier (large or mid). A pin in
+  /// [ordered] past the cap draws as a dot.
+  final Set<String> heavyEligibleIds;
   final int largeBudget;
   final int midBudget;
   final int smallBudget;
 
   const RankingResult({
     required this.ordered,
+    required this.heavyEligibleIds,
     this.largeBudget = 3,
     this.midBudget = 10,
     this.smallBudget = 0,
   });
 
-  /// The static top-[largeBudget] slice, budget-split only (used where geometric
-  /// placement can't run — unit tests / the non-column fallback). Large-tier
-  /// eligibility (the completed trail star is never large) is applied by the
-  /// view, which alone resolves each pin's display state — see [placeLargeCards].
-  List<String> get largeIds => ordered.take(largeBudget).toList();
+  /// [ordered] narrowed to the pins that may take a heavy tier, in the same
+  /// order: the candidates for the large and mid placement passes.
+  List<String> get heavyCandidates => [
+    for (final id in ordered)
+      if (heavyEligibleIds.contains(id)) id,
+  ];
+
+  /// Splits [ordered] into tiers. [placeLarge] picks the large cards from the
+  /// heavy candidates, and [placeMid] picks the mid pins from the heavy
+  /// candidates the cards left, given the cards it must stay clear of (the
+  /// view's geometric passes, [placeLargeCards] and [placeMidPins]). Every
+  /// other pin in [ordered] is a dot, so a pin placement rejects, or one past
+  /// the diversity cap, is demoted and never hidden (#10315).
+  PinTierSplit splitTiers({
+    required List<String> Function(List<String> candidates) placeLarge,
+    required Set<String> Function(List<String> candidates, Set<String> largeIds)
+    placeMid,
+  }) {
+    final heavy = heavyCandidates;
+    final largeIds = placeLarge(heavy).toSet();
+    final midIds = placeMid([
+      for (final id in heavy)
+        if (!largeIds.contains(id)) id,
+    ], largeIds);
+    return PinTierSplit(
+      largeIds: largeIds,
+      midIds: midIds,
+      smallIds: {
+        for (final id in ordered)
+          if (!largeIds.contains(id) && !midIds.contains(id)) id,
+      },
+    );
+  }
+
+  /// The static top-[largeBudget] slice, budget-split only, with no geometry.
+  /// Large-tier eligibility (the completed trail star is never large) is
+  /// applied by the view, which alone resolves each pin's display state — see
+  /// [placeLargeCards].
+  List<String> get largeIds => heavyCandidates.take(largeBudget).toList();
 
   /// The [midBudget] candidates after the large slice. Mid has no eligibility
-  /// gate — it fills purely by score.
-  Set<String> get midIds => ordered.skip(largeBudget).take(midBudget).toSet();
+  /// gate beyond the diversity cap: it fills by score, after the focused pin.
+  Set<String> get midIds =>
+      heavyCandidates.skip(largeBudget).take(midBudget).toSet();
+}
+
+/// The drawn pins of one view split into tiers ([RankingResult.splitTiers]).
+class PinTierSplit {
+  final Set<String> largeIds;
+  final Set<String> midIds;
+  final Set<String> smallIds;
+
+  const PinTierSplit({
+    required this.largeIds,
+    required this.midIds,
+    required this.smallIds,
+  });
+}
+
+/// The drawn pins in keyboard and screen-reader order: cards, mid pins, then
+/// dots, each tier in the ranking's order ([rankedIds])
+/// (world-map.instructions.md, "Keyboard access"). A drawn pin missing from
+/// the ranking, such as the tutorial's pin, goes last in its tier.
+List<QuestActivityCard> keyboardPinOrder({
+  required Iterable<QuestActivityCard> drawn,
+  required Map<String, PinTier> tierOf,
+  required List<String> rankedIds,
+}) {
+  final rankOf = {for (var i = 0; i < rankedIds.length; i++) rankedIds[i]: i};
+  int weight(QuestActivityCard c) => switch (tierOf[c.activityId]) {
+    PinTier.large => 0,
+    PinTier.mid => 1,
+    _ => 2,
+  };
+  int rank(QuestActivityCard c) => rankOf[c.activityId] ?? rankOf.length;
+  return drawn.toList()..sort((a, b) {
+    final byWeight = weight(a).compareTo(weight(b));
+    if (byWeight != 0) return byWeight;
+    final byRank = rank(a).compareTo(rank(b));
+    // activityId tiebreaker: List.sort is unstable.
+    return byRank != 0 ? byRank : a.activityId.compareTo(b.activityId);
+  });
 }
 
 /// The one activity the world tutorial points the learner at, or null when
@@ -328,6 +413,10 @@ const double kMultiPersonFirstMapPenalty = 2.0;
 /// cannot keep a competition-free top scorer out of the large tier, so
 /// dismissal is *also* a large-tier eligibility rule in the placement pass
 /// ([placeLargeCards]'s `dismissedIds`), like the live-session heavy-tier gate.
+/// The eligibility rule alone would not do either: it keeps the pin out of the
+/// large tier but would not sink it within the mid/small ordering. With no
+/// memory of the X at all, the next re-rank would promote the card straight
+/// back and the X would do nothing.
 const double kDismissedPenalty = 0.5;
 
 /// Rating-count threshold below which an activity counts as NEW (#7993): it
@@ -371,7 +460,11 @@ const double kOngoingPendingWeight = 1.6;
 /// activity needs **3+ roles** (unstartable solo — the bot fills exactly one),
 /// and it is **not** itself a live session (a joinable/ongoing 3+ session has
 /// humans present, so the rationale does not apply). See
-/// world-map.instructions.md (#7435).
+/// world-map.instructions.md (#7435). Separate from the understaffed dimming
+/// (world-map.instructions.md#understaffed-pins): this term only demotes a
+/// first-timer's ranking on the world map and clears after their first
+/// finished activity, while the dimming is course-scoped and lasts for as long
+/// as the course is short-handed.
 bool isMultiPersonFirstMap({
   required int? roleCount,
   required bool isNewLearner,
@@ -426,16 +519,36 @@ class _Scored {
   const _Scored(this.pin, this.score);
 }
 
-/// Rank the in-view pins into a single score-ordered, diversity-capped candidate
-/// list ([RankingResult.ordered]), truncated to the total cap `N`
-/// ([largeBudget] + [midBudget] + [smallBudget]), with a per-objective diversity
-/// cap so one objective can't monopolise the heavy tiers, and a trail reservation
+/// The most of one objective's pins that may take a heavy tier (large or mid),
+/// so one objective can't monopolise the cards and mid pins
+/// (world-map.instructions.md, "Priority matrix"). Its other pins draw as dots.
+const int kMaxHeavyPinsPerObjective = 2;
+
+/// The per-objective heavy-pin cap for a map: [kMaxHeavyPinsPerObjective], or
+/// none on a map that [showsOneObjective] (a joined course's map, narrowed to
+/// the Can-Do on show), where a cap would only leave heavy slots empty, so its
+/// cards and mid pins fill by score (world-map.instructions.md, "Priority
+/// matrix").
+int? heavyPinCapFor({required bool showsOneObjective}) =>
+    showsOneObjective ? null : kMaxHeavyPinsPerObjective;
+
+/// Rank the in-view pins into a single candidate list
+/// ([RankingResult.ordered]), truncated to the total cap `N`
+/// ([largeBudget] + [midBudget] + [smallBudget]), with a trail reservation
 /// ([trailBudget]) that guarantees up to that many of the `N` slots to the
 /// highest-ranked in-view *progressed* activities ([progressedIds]) so a
 /// learner's trail is never crowded out. Every pin competes — no state/lock gate.
-/// The caller filters to the active viewport and re-runs on pan/zoom, so the
-/// budgets are per-view. The large/mid/small split (and which large cards
-/// actually fit on screen) is decided downstream by [placeLargeCards].
+///
+/// [maxPerDiversityKey] caps how many of one objective's pins may take a heavy
+/// tier ([RankingResult.heavyEligibleIds]); null lifts the cap. The cap demotes
+/// a pin and never hides it (#10315): the first [largeBudget] + [midBudget]
+/// places go to pins within the cap, and every other place of `N` fills by
+/// score. The [focusedId] pin is always drawn and
+/// always a heavy candidate, since a tapped pin takes a card; it counts first
+/// toward its objective's cap. The caller filters to the active viewport and
+/// re-runs on pan/zoom, so the budgets are per-view. The large/mid/small split
+/// (and which large cards actually fit on screen) is decided downstream by
+/// [RankingResult.splitTiers].
 RankingResult rankPins({
   required List<QuestActivityCard> inViewPins,
   required String? userL2,
@@ -447,7 +560,8 @@ RankingResult rankPins({
   int smallBudget = 0,
   int trailBudget = 0,
   Set<String> progressedIds = const {},
-  int maxPerDiversityKey = 2,
+  int? maxPerDiversityKey = kMaxHeavyPinsPerObjective,
+  String? focusedId,
   bool isNewLearner = false,
   Set<String> dismissedIds = const {},
 }) {
@@ -482,48 +596,81 @@ RankingResult rankPins({
             : a.pin.activityId.compareTo(b.pin.activityId);
       });
 
-  // The full score-ranked list with the per-objective diversity cap applied (not
-  // yet truncated to N — the trail reservation needs the tail). Splitting it into
-  // large vs mid vs small — and, for large, which actually fit on screen — is the
-  // placement pass's job ([placeLargeCards]); ranking stays pure (no geometry).
-  final ranked = <String>[];
+  // The focused pin first, then the rest by score.
+  final focusedIndex = focusedId == null
+      ? -1
+      : scored.indexWhere((e) => e.pin.activityId == focusedId);
+  final byPriority = [
+    if (focusedIndex >= 0) scored[focusedIndex],
+    for (var i = 0; i < scored.length; i++)
+      if (i != focusedIndex) scored[i],
+  ];
+
+  // The per-objective diversity cap: an objective's first [maxPerDiversityKey]
+  // pins may take a heavy tier, the focused pin counted first, so a tapped pin
+  // past the cap takes the place of its objective's lowest-scored one. The rest
+  // stay in the ranking and draw as dots, since score never hides a pin
+  // (world-map.instructions.md, "Priority matrix"). Splitting the heavy
+  // candidates into large vs mid — and which actually fit on screen — is the
+  // placement passes' job ([RankingResult.splitTiers]); ranking stays pure.
+  final heavyEligibleIds = <String>{};
   final perKey = <String, int>{};
-  for (final e in scored) {
+  for (final e in byPriority) {
     final refs = e.pin.learningObjectiveRefs;
     final key = refs.isNotEmpty ? refs.first : null;
-    if (key != null && (perKey[key] ?? 0) >= maxPerDiversityKey) continue;
-    ranked.add(e.pin.activityId);
-    if (key != null) perKey[key] = (perKey[key] ?? 0) + 1;
+    if (key != null && maxPerDiversityKey != null) {
+      final count = perKey[key] ?? 0;
+      if (count >= maxPerDiversityKey) continue;
+      perKey[key] = count + 1;
+    }
+    heavyEligibleIds.add(e.pin.activityId);
   }
 
+  // The card and mid slots are kept for capped pins: the focused pin, then the
+  // highest-scored capped pins, take the first `largeBudget + midBudget`
+  // places, so a pin past the cap never pushes a would-be card or mid pin off
+  // the map. Every other place of `N` fills by score, capped or not
+  // (world-map.instructions.md, "Priority matrix"). With no heavy slots the
+  // focused pin still leads, as the head of [byPriority]. The list is not yet
+  // truncated to N — the trail reservation needs the tail.
+  final heavySlotIds = byPriority
+      .map((e) => e.pin.activityId)
+      .where(heavyEligibleIds.contains)
+      .take(largeBudget + midBudget)
+      .toSet();
   final ordered = _applyTrailReservation(
-    ranked: ranked,
+    ranked: [
+      ...heavySlotIds,
+      for (final e in byPriority)
+        if (!heavySlotIds.contains(e.pin.activityId)) e.pin.activityId,
+    ],
     n: largeBudget + midBudget + smallBudget,
     trailBudget: trailBudget,
     progressedIds: progressedIds,
   );
 
-  // No tier eligibility gate lives here any more: `mid` fills purely by score,
-  // and the one surviving large-tier rule — the completed trail star is never a
-  // large card — needs each pin's resolved display state (which distinguishes a
-  // plain `available` pin from a completed one), so the view applies it when it
-  // computes `largeEligibleIds` for [placeLargeCards]. See
-  // world-map.instructions.md ("Priority matrix").
+  // Beyond the diversity cap, no tier eligibility gate lives here: `mid` fills
+  // by score after the focused pin, and the one surviving large-tier rule — the
+  // completed trail star is never a large card — needs each pin's resolved
+  // display state (which distinguishes a plain `available` pin from a completed
+  // one), so the view applies it when it computes `largeEligibleIds` for
+  // [placeLargeCards]. See world-map.instructions.md ("Priority matrix").
   return RankingResult(
     ordered: ordered,
+    heavyEligibleIds: heavyEligibleIds,
     largeBudget: largeBudget,
     midBudget: midBudget,
     smallBudget: smallBudget,
   );
 }
 
-/// Cap [ranked] (score-desc) to [n] slots, reserving up to [trailBudget] of them
-/// for the highest-ranked progressed activities ([progressedIds]) so the
-/// learner's trail is never crowded out by fresher content. The reservation is
-/// *within* `N`: a reserved progressed id that falls beyond `N` by score
-/// displaces the lowest-ranked chosen id that is not itself progressed, keeping
-/// the on-screen count at `N`. The result stays in score order. See
-/// world-map.instructions.md ("Goal Progress").
+/// Cap [ranked] (highest priority first) to [n] slots, reserving up to
+/// [trailBudget] of them for the highest-ranked progressed activities
+/// ([progressedIds]) so the learner's trail is never crowded out by fresher
+/// content. The reservation is *within* `N`: a reserved progressed id that
+/// falls beyond `N` displaces the lowest-ranked chosen id that is not itself
+/// progressed, keeping the on-screen count at `N`. The result keeps [ranked]'s
+/// order. See world-map.instructions.md ("Goal Progress").
 List<String> _applyTrailReservation({
   required List<String> ranked,
   required int n,
@@ -553,7 +700,7 @@ List<String> _applyTrailReservation({
     chosenSet.add(id);
   }
 
-  // Re-order the kept ids by the original score ranking.
+  // Re-order the kept ids by [ranked]'s order.
   return ranked.where(chosenSet.contains).toList();
 }
 
@@ -570,8 +717,11 @@ class PlacementResult {
 /// large card is a *box*, not a point (world-map.instructions.md, pipeline step
 /// 4). Walks [orderedCandidates] top-down and admits one as large only if its
 /// card footprint fits the unclaimed [safeArea] (on-screen, not under a panel)
-/// and overlaps neither an [obstacleRects] chrome footprint inside it (the
-/// course context bar, #9291) nor a card already placed this pass. The [focusedId] (its
+/// and overlaps no [obstacleRects] footprint inside it (the course context bar,
+/// #9291, and the controls drawn over the map, #10319), no card already placed
+/// this pass, and no spot a higher-ranked pin keeps. The open pin and a live
+/// session left without a card keep the spot of the lighter pin they draw as,
+/// where it shows, so no lower-ranked card buries them (#10319). The [focusedId] (its
 /// detail panel is open) is placed **first** when it is itself a candidate, so
 /// its footprint is claimed before the rest and the others yield around it —
 /// priority Focused → by score. Focus does not *force* a card: a focused pin that
@@ -584,6 +734,11 @@ class PlacementResult {
 /// without a live map camera. [cardSize] is the large card's footprint; it sits
 /// above the pin (the point is the card's bottom-center), matching how
 /// flutter_map places an `Alignment.topCenter` marker above its point.
+/// [liveSessionIds] are the candidates that are live sessions, joinable or
+/// ongoing, which the caller resolves like [largeEligibleIds]. [midBudget] is
+/// the budget of the mid pass ([placeMidPins]), which walks the pins the
+/// cards leave in this same order, so this pass knows which mid pins it may
+/// place ahead of a pin left without a card.
 PlacementResult placeLargeCards({
   required List<String> orderedCandidates,
   required String? focusedId,
@@ -592,8 +747,10 @@ PlacementResult placeLargeCards({
   required Rect safeArea,
   List<Rect> obstacleRects = const [],
   int largeBudget = 3,
+  required int midBudget,
   Set<String> largeEligibleIds = const {},
   Set<String> dismissedIds = const {},
+  Set<String> liveSessionIds = const {},
 }) {
   // The card sits ABOVE its pin: flutter_map places an Alignment.topCenter
   // marker so its box is above the point (the point is the box's bottom-center,
@@ -613,30 +770,87 @@ PlacementResult placeLargeCards({
   // The caller (the view) resolves it, since display state — a plain `available`
   // pin vs a completed one — isn't visible to pure ranking. An X-dismissed pin
   // (#7207) is likewise never large — it falls through to the mid/small pass, so
-  // the dismissal demotes rather than removes.
-  final candidates = orderedCandidates
-      .where((id) => !dismissedIds.contains(id))
-      .where(largeEligibleIds.contains)
-      .toList();
+  // the dismissal demotes rather than removes. Both still take their ranked
+  // place in the walk below, so the ones that keep a spot keep it there.
+  bool mayBeCard(String id) =>
+      largeEligibleIds.contains(id) && !dismissedIds.contains(id);
 
   // Focused pin goes first when it is a candidate this view, so it claims its
-  // footprint and the featured set yields around it. It is not force-added: a
-  // focused pin that isn't a candidate never becomes a card here.
+  // spot, as a card when it may be one, and the rest yield around it. It is not
+  // force-added: a focused pin that isn't a candidate is not walked.
   final ordered = <String>[
-    if (focusedId != null && candidates.contains(focusedId)) focusedId,
-    ...candidates.where((id) => id != focusedId),
+    if (focusedId != null && orderedCandidates.contains(focusedId)) focusedId,
+    ...orderedCandidates.where((id) => id != focusedId),
   ];
+
+  // Where a pin that is not a card this pass draws instead: a finished pin's
+  // star centred on its point (PinTier.isDot), any other pin's mid teardrop
+  // above the point.
+  Rect lighterPinRectAt(String id, Offset o) => largeEligibleIds.contains(id)
+      ? midPinRect(o)
+      : Rect.fromCenter(
+          center: o,
+          width: PinSize.starDotDiameter,
+          height: PinSize.starDotDiameter,
+        );
 
   final largeIds = <String>[];
   final placedRects = <Rect>[];
+  // The spots kept by the open pin and the higher-ranked live sessions, which
+  // no lower-ranked card may cover.
+  final keptRects = <Rect>[];
+  // The mid spots of the higher-ranked pins left without a card that the mid
+  // pass may place. It reaches each of them before any pin below.
+  final midSpotsAhead = <Rect>[];
+
+  // Inside the safe area and clear of the controls and the cards placed so far.
+  bool isClearSpot(Rect rect) =>
+      _fitsWithin(safeArea, rect) &&
+      !obstacleRects.any(rect.overlaps) &&
+      !placedRects.any(rect.overlaps);
+
+  // The open pin and a live session left without a card keep the spot of the
+  // lighter pin they draw as, so the card that takes the slot cannot bury
+  // them, but only where that pin will show: on a clear spot, off the spots
+  // already kept, with a mid pin to spare and no mid spot ahead that the mid
+  // pass may give a higher-ranked pin first. One that would be a dot keeps
+  // nothing, and no other pin keeps a spot, so a crowded view still fills its
+  // cards: live sessions take the cards first (world-map.instructions.md,
+  // "Small, mid and large pins").
+  void leaveWithoutCard(String id, Offset o) {
+    final midSpot = midPinRect(o);
+    final rect = lighterPinRectAt(id, o);
+    if ((id == focusedId || liveSessionIds.contains(id)) &&
+        midSpotsAhead.length < midBudget &&
+        !midSpotsAhead.any(midSpot.overlaps) &&
+        isClearSpot(rect) &&
+        !keptRects.any(rect.overlaps)) {
+      keptRects.add(rect);
+    }
+    if (isClearSpot(midSpot)) midSpotsAhead.add(midSpot);
+  }
+
   for (final id in ordered) {
     if (largeIds.length >= largeBudget) break;
     final o = screenOffsetOf(id);
     if (o == null) continue;
+    if (!mayBeCard(id)) {
+      // A closed card keeps a spot only as a live session or the open pin, and
+      // at its ranked place: its X lowers its rank for ten minutes, so a card
+      // that now outranks it may still draw over it. The open pin is walked
+      // first, so it keeps its spot from every card and the learner can tell
+      // which activity is open. A finished pin that is not open keeps none, so
+      // finished work never takes the next thing's place
+      // (world-map.instructions.md, "Closing a card", "Tapping a pin" and
+      // "Priority matrix").
+      leaveWithoutCard(id, o);
+      continue;
+    }
     final rect = cardRectAt(o);
-    if (!_fitsWithin(safeArea, rect)) continue;
-    if (obstacleRects.any(rect.overlaps)) continue;
-    if (placedRects.any(rect.overlaps)) continue;
+    if (!isClearSpot(rect) || keptRects.any(rect.overlaps)) {
+      leaveWithoutCard(id, o);
+      continue;
+    }
     largeIds.add(id);
     placedRects.add(rect);
   }
@@ -710,9 +924,10 @@ Rect pinRectAt(
 
 /// The outcome of the mid-pin placement pass ([placeMidPins]): which candidates
 /// render as `mid`. A candidate absent from [midIds] was demoted to a small dot
-/// — either its footprint overlapped a placed large card (large draws above, so
-/// the mid would sit under it) or it overlapped a higher-scored mid pin already
-/// placed this pass (world-map.instructions.md, pipeline step 4).
+/// — its footprint ran off the safe area, sat under a placed large card (large
+/// draws above) or a control drawn over the map, or overlapped a higher-scored
+/// mid pin already placed this pass (world-map.instructions.md, pipeline step
+/// 4).
 class MidPlacementResult {
   final Set<String> midIds;
   const MidPlacementResult({this.midIds = const {}});
@@ -720,10 +935,12 @@ class MidPlacementResult {
 
 /// Lay the score-ordered mid candidates onto real screen positions, mirroring
 /// [placeLargeCards]: a candidate earns `mid` only if its teardrop footprint
-/// ([midPinRect]) overlaps neither a placed large card ([obstacleRects]) nor a
-/// mid pin already placed this pass. One that can't is demoted to a small dot
-/// (it falls through to the small tier), so two mid pins never stack and a mid
-/// pin never sits under a large card (the two overlaps this pass prevents).
+/// ([midPinRect]) fits the unclaimed [safeArea] (on-screen, not under a panel)
+/// and overlaps neither an [obstacleRects] footprint (the placed large cards,
+/// the course context bar and the controls drawn over the map) nor a mid pin
+/// already placed this pass. One that can't is demoted to a small dot (it
+/// falls through to the small tier), so a mid pin never stacks on another,
+/// hides under a card or a control, or runs off the screen.
 ///
 /// [focusedId] is placed **first** when it is a candidate, so an open pin keeps
 /// its mid spot and lower-scored neighbours yield around it (priority Focused →
@@ -736,6 +953,7 @@ MidPlacementResult placeMidPins({
   required List<String> orderedCandidates,
   required String? focusedId,
   required Offset? Function(String id) screenOffsetOf,
+  required Rect safeArea,
   int midBudget = 10,
   List<Rect> obstacleRects = const [],
   double headDiameter = PinSize.midDiameter,
@@ -759,8 +977,10 @@ MidPlacementResult placeMidPins({
       headDiameter: headDiameter,
       pointHeight: pointHeight,
     );
-    // Under a placed large card, or over a higher-scored mid pin: demote to a
-    // dot (skip — it isn't added to midIds, so it falls to the small tier).
+    // Off the safe area, under a placed large card or a control, or over a
+    // higher-scored mid pin: demote to a dot (skip — it isn't added to midIds,
+    // so it falls to the small tier).
+    if (!_fitsWithin(safeArea, rect)) continue;
     if (obstacleRects.any(rect.overlaps)) continue;
     if (placedRects.any(rect.overlaps)) continue;
     midIds.add(id);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
@@ -7,17 +9,19 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
@@ -44,6 +48,7 @@ void main() {
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
     MissionXpCache.instance.seed();
+    QuestObjectivesLoader.resetSharedForTest();
   });
 
   tearDown(() async {
@@ -108,12 +113,8 @@ void main() {
 
   /// The joined course space the panel is showing, carrying the quest uuid the
   /// outline resolves from.
-  void registerCourseSpace() {
-    final space = Room(
-      id: courseRoomId,
-      client: client,
-      membership: Membership.join,
-    );
+  void registerCourseSpace({String roomId = courseRoomId}) {
+    final space = Room(id: roomId, client: client, membership: Membership.join);
     space.setState(
       stateEvent(
         space,
@@ -128,6 +129,7 @@ void main() {
         content: CoursePlanEvent(uuid: questId, l2: 'de').toJson(),
       ),
     );
+    giveCourseItsList(space, {missionId: []});
     client.rooms.add(space);
   }
 
@@ -222,6 +224,117 @@ void main() {
     );
   }
 
+  test('a course shows its progress while another is still loading, and the '
+      'star count across courses waits for both', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    final otherRead = Completer<void>();
+    const otherRoomId = '!other:fakeServer.notExisting';
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      if (courseRoomId == otherRoomId) await otherRead.future;
+      return stubbed(id, courseRoomId: courseRoomId);
+    };
+    registerCourseSpace();
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+    MissionXpCache.instance.seed(
+      xpByRoom: {sessionId: kDefaultXpToCompleteObjective},
+    );
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    final load = loader.loadOutline(questId, courseRoomId: courseRoomId);
+    await pumpEventQueue();
+
+    expect(loader.progressLoading, isFalse);
+    expect(loader.missionProgress(missionId)?.satisfied, isTrue);
+    expect(loader.progression.value.forCourse(otherRoomId), isNull);
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    // An XP change meanwhile still reaches the course, and only it.
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 10});
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 10);
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    otherRead.complete();
+    await load;
+    expect(loader.progression.value.forCourse(otherRoomId), isNotNull);
+    expect(loader.progression.value.quests, hasLength(2));
+    expect(QuestObjectivesLoader.sharedProgressionReady, isTrue);
+  });
+
+  test('a slow read of the previous course leaves the open course updating '
+      'while the others load', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    const previousRoomId = '!previous:fakeServer.notExisting';
+    const otherRoomId = '!other:fakeServer.notExisting';
+    final previousRead = Completer<void>();
+    final otherRead = Completer<void>();
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      if (courseRoomId == previousRoomId) await previousRead.future;
+      if (courseRoomId == otherRoomId) await otherRead.future;
+      return stubbed(id, courseRoomId: courseRoomId);
+    };
+    registerCourseSpace();
+    registerCourseSpace(roomId: previousRoomId);
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    final left = loader.loadOutline(questId, courseRoomId: previousRoomId);
+    final open = loader.loadOutline(questId, courseRoomId: courseRoomId);
+    await pumpEventQueue();
+    previousRead.complete();
+    await pumpEventQueue();
+
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 50});
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 50);
+
+    otherRead.complete();
+    await Future.wait([left, open]);
+  });
+
+  test('an open course keeps its progress through a map update that could not '
+      'read it, and none of it outlasts the page', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    const otherRoomId = '!other:fakeServer.notExisting';
+    registerCourseSpace();
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+
+    // The map's read of the course fails; the learner then opens it.
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        courseRoomId == otherRoomId
+        ? stubbed(id, courseRoomId: courseRoomId)
+        : Result.error(Exception('503'));
+    final map = WorldMapPinsManager();
+    map.recomputeProgress(client);
+    await map.rebuildObjectiveCache(client);
+    await pumpEventQueue();
+    expect(map.progression.forCourse(courseRoomId), isNull);
+
+    QuestRepo.debugBuildOutline = stubbed;
+    final loader = QuestObjectivesLoader(client: client);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 10});
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 10);
+
+    loader.dispose();
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.progression.value.forCourse(courseRoomId), isNull);
+    expect(loader.progression.value.forCourse(otherRoomId), isNotNull);
+  });
+
   test('a goal awarded while the panel is open updates its Mission XP '
       'without a reload', () async {
     stubOutline();
@@ -257,6 +370,49 @@ void main() {
     expect(loader.missionProgress(missionId)?.xp, seeded + 2 * kGoalXp);
     expect(loader.missionProgress(missionId)?.satisfied, isTrue);
     expect(loader.progression.value.questStars(courseRoomId)?.earned, 1);
+  });
+
+  /// #10260: the amount a teacher sets reached an open app only on a reload.
+  /// The map publishes from outlines of its own, so an amount fixed when they
+  /// were read came back over the course page's newer one.
+  test('a new XP amount from the teacher decides completion again without a '
+      'reload, whichever surface resolves', () async {
+    stubOutline();
+    registerCourseSpace();
+    registerSession();
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 2500});
+    final space = client.getRoomById(courseRoomId)!;
+    void setAmount(int xp) => space.setState(
+      stateEvent(
+        space,
+        type: PangeaEventTypes.teacherMode,
+        content: TeacherModeModel(
+          enabled: false,
+          xpToCompleteObjective: xp,
+        ).toJson(),
+      ),
+    );
+    setAmount(2000);
+
+    final map = WorldMapPinsManager();
+    map.recomputeProgress(client);
+    await map.rebuildObjectiveCache(client);
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+    expect(loader.missionProgress(missionId)?.threshold, 2000);
+    expect(loader.missionProgress(missionId)?.satisfied, isTrue);
+
+    setAmount(3000);
+    emitRoomSync();
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.threshold, 3000);
+    expect(loader.missionProgress(missionId)?.satisfied, isFalse);
+
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.threshold, 3000);
+    expect(loader.missionProgress(missionId)?.satisfied, isFalse);
   });
 
   test(
@@ -332,11 +488,11 @@ void main() {
     expect(swapped.missionProgress(missionId)?.xp, 200);
   });
 
-  /// Content Studio — a teacher publishing the course's own copy changes its
+  /// Content Studio — a teacher publishing the course's Can-Do list changes its
   /// Missions while the course page (or the context bar) is open. The loader
-  /// re-reads when the copy's revision moves, so the list and the star totals
+  /// re-reads when its revision moves, so the list and the star totals
   /// follow without a reload.
-  group('course copy refresh', () {
+  group('course Can-Do list refresh', () {
     void stubTwoMissions() {
       LearningObjective lo(String id) =>
           LearningObjective(id: id, objective: id);

@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 
 /// Captures what the wrapper hands to firebase_analytics. Only [logEvent] is
@@ -71,4 +72,22 @@ void main() {
     expectFirebaseSafe(params);
     expect(params, {'activity_id': 'act', 'room_id': 'room'});
   });
+
+  for (final level in [PlayLevel.easy, PlayLevel.medium]) {
+    test('start_activity carries play_level ${level.name}', () {
+      GoogleAnalytics.startActivity('act', 'room', playLevel: level);
+      final params = analytics.events['start_activity'];
+      expectFirebaseSafe(params);
+      expect(params!['play_level'], level.value);
+      expect(params.keys, contains('play_level'));
+    });
+
+    test('complete_activity carries play_level ${level.name}', () {
+      GoogleAnalytics.completeActivity('act', 'room', playLevel: level);
+      final params = analytics.events['complete_activity'];
+      expectFirebaseSafe(params);
+      expect(params!['play_level'], level.value);
+      expect(params.keys, contains('play_level'));
+    });
+  }
 }

@@ -105,7 +105,8 @@ class CourseCredit {
   final Map<String, String> family;
 
   /// Per Can-Do: the activity ids it credits that students do not see — its
-  /// `removed_activity_ids`. Shown ids come from the outline itself.
+  /// `removed_activity_ids`, and a capped fallback's activities past the
+  /// shown few. Shown ids come from the outline itself.
   final Map<String, List<String>> removedByLo;
 
   /// Every activity of the Can-Dos the teacher removed. Credited to the
@@ -129,8 +130,14 @@ class CourseCredit {
   /// The canonical id [id] is credited to.
   String canonicalOf(String id) => family[id] ?? id;
 
+  /// Every id of [id]'s family; empty when it has none here.
+  List<String> familyOf(String id) => [
+    for (final member in family.entries)
+      if (member.value == family[id]) member.key,
+  ];
+
   /// [perMember] (one value per activity, already reduced per member) summed
-  /// onto canonical ids. A no-op without a course copy.
+  /// onto canonical ids. A no-op without a course Can-Do list.
   ///
   /// The hook for XP: the per-Can-Do XP reader (client#9450) sums each
   /// member's sessions, then calls this.
@@ -186,7 +193,7 @@ num creditedForMission({
 
 /// The whole course's credited value: every distinct canonical id the course
 /// credits (shown, hidden, removed, and removed Can-Dos), once each. Without a
-/// course copy, just the [shownIds].
+/// course Can-Do list, just the [shownIds].
 num creditedForCourse({
   required Iterable<String> shownIds,
   required CourseCredit credit,

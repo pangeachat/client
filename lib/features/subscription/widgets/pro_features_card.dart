@@ -14,13 +14,16 @@ class _ProFeatureInfo {
   static List<_ProFeatureInfo> entries(L10n l10n) => [
     _ProFeatureInfo(
       icon: Icons.volume_up_outlined,
-      text: l10n.pronunciationTools,
+      text: l10n.proFeatureListening,
     ),
-    _ProFeatureInfo(icon: Icons.mic_outlined, text: l10n.audioTranscription),
-    _ProFeatureInfo(icon: Icons.mood, text: l10n.visualLearnerSupport),
+    _ProFeatureInfo(icon: Icons.mic_outlined, text: l10n.proFeatureSpeaking),
     _ProFeatureInfo(
-      icon: Icons.edit_outlined,
-      text: l10n.instantWritingTranslation,
+      icon: Icons.phone_in_talk_outlined,
+      text: l10n.proFeatureVoiceCalls,
+    ),
+    _ProFeatureInfo(
+      icon: Icons.translate,
+      text: l10n.proFeatureTranslationGrammar,
     ),
     _ProFeatureInfo(
       icon: Icons.lightbulb_outline,

@@ -10,6 +10,7 @@ import livekit_client
   /// Already declared on both Runner and the Notification Service Extension.
   private static let appGroupId = "group.com.talktolearn.chat"
   private static let sessionFileName = "nse_session.json"
+  private static let pictureFolder = "Library/Caches/nse_pictures"
 
   /// Rings for incoming calls on the iOS call screen. Created at launch,
   /// because a VoIP push can be what launched the app.
@@ -45,8 +46,19 @@ import livekit_client
           return
         }
         result(Self.writeSession(json))
+      case "savePicture":
+        guard let args = call.arguments as? [String: Any],
+              let mxc = args["mxc"] as? String,
+              let bytes = args["bytes"] as? FlutterStandardTypedData else {
+          result(false)
+          return
+        }
+        result(Self.savePicture(bytes.data, mxc: mxc))
       case "clear":
-        result(Self.writeSession(nil))
+        // The session goes first: the extension saves nothing without it.
+        let cleared = Self.writeSession(nil)
+        Self.clearPictures()
+        result(cleared)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -79,6 +91,30 @@ import livekit_client
         result(FlutterMethodNotImplemented)
       }
     }
+  }
+
+  /// Saved under the name the extension's `PictureStore` looks for.
+  private static func savePicture(_ data: Data, mxc: String) -> Bool {
+    guard let folder = FileManager.default
+      .containerURL(forSecurityApplicationGroupIdentifier: appGroupId)?
+      .appendingPathComponent(pictureFolder, isDirectory: true),
+      let name = mxc.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+    else { return false }
+    do {
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      try data.write(
+        to: folder.appendingPathComponent(name),
+        options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  private static func clearPictures() {
+    guard let container = FileManager.default
+      .containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else { return }
+    try? FileManager.default.removeItem(at: container.appendingPathComponent(pictureFolder))
   }
 
   private static func writeSession(_ json: String?) -> Bool {
@@ -122,6 +158,12 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
   /// What the app needs to find each call on the screen, by CallKit id.
   private var calls: [UUID: [String: Any]] = [:]
   private var answered: Set<UUID> = []
+
+  /// Whether the app has given the audio engine back since the last answer:
+  /// it does once no call from that answer has media left. iOS turns the
+  /// session off on its own schedule after the call screen ends, so this is
+  /// what keeps that from gating the engine off again after the app opened it.
+  private var audioReturned = false
 
   /// Events from before the app was listening. The app is usually launched BY
   /// the push, so it starts listening well after the call screen went up.
@@ -167,6 +209,9 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         answered.remove(uuid)
         provider.reportCall(with: uuid, endedAt: Date(), reason: Self.reason(args["reason"]))
       }
+      result(nil)
+    case "audioReturned":
+      audioReturned = true
       result(nil)
     case "update":
       if let uuid = (args["uuid"] as? String).flatMap(UUID.init) {
@@ -281,7 +326,23 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
       action.fail()
       return
     }
+    // iOS asks for the microphone at its first use and cannot ask with the
+    // app out of sight, as on a locked phone: the call would wait on a
+    // question nobody sees. The answer is refused here, before the audio
+    // session or the engine gate below is touched, so nothing is left for the
+    // app to give back. The app tells the learner how to allow the microphone
+    // and keeps the ring up in the app.
+    if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined,
+      UIApplication.shared.applicationState != .active
+    {
+      calls[action.callUUID] = nil
+      action.fail()
+      provider.reportCall(with: action.callUUID, endedAt: Date(), reason: .failed)
+      send("answerWithoutMicrophone", info)
+      return
+    }
     answered.insert(action.callUUID)
+    audioReturned = false
     // CallKit owns the audio session for this call, so the audio engine runs
     // only while CallKit has it active: gated off here, before the call
     // connects, and opened in didActivate below. Without the gate the engine
@@ -318,7 +379,8 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
 
   func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
     // The app opens the engine again for calls made inside it, once this
-    // call has released its media.
+    // call has released its media. If it already has, the engine stays open.
+    if audioReturned { return }
     LiveKitPlugin.setEngineAvailability(isInputAvailable: false, isOutputAvailable: false)
   }
 }

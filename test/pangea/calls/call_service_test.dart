@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
@@ -233,6 +235,80 @@ void main() {
       service.retryFocusNow();
       expect(await service.resolveFocus(), isNull);
       expect(requests, 2, reason: 'a 504 is not an answer about MatrixRTC');
+    });
+
+    group('a failed lookup is reported', () {
+      setUp(ErrorHandler.resetReportedOnceKeysForTest);
+      tearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      CallService failing(Client client) => CallService(
+        client,
+        focusDiscovery: RtcFocusDiscovery(
+          httpClient: MockClient(
+            (_) async => http.Response('gateway timeout', 504),
+          ),
+        ),
+      );
+
+      test('once per session, however often it is retried', () async {
+        // The call buttons stay hidden until a retry answers, so the failure
+        // is the team's to see. The retry repeats while it lasts, so the
+        // first event carries the signal and the rest would be volume.
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        final service = failing(client);
+
+        await service.resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(CallService.focusLookupFailedKey),
+        );
+        service.retryFocusNow();
+        await service.resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest
+              .where((k) => k == CallService.focusLookupFailedKey)
+              .length,
+          1,
+        );
+      });
+
+      test('a homeserver with no focus (404) is not reported', () async {
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        await CallService(
+          client,
+          focusDiscovery: RtcFocusDiscovery(
+            httpClient: MockClient(
+              (_) async => http.Response('{"errcode":"M_NOT_FOUND"}', 404),
+            ),
+          ),
+        ).resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(CallService.focusLookupFailedKey)),
+        );
+      });
+
+      test('a lookup finishing after logout is not reported', () async {
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        final answer = Completer<http.Response>();
+        final service = CallService(
+          client,
+          focusDiscovery: RtcFocusDiscovery(
+            httpClient: MockClient((_) => answer.future),
+          ),
+        );
+        final lookup = service.resolveFocus();
+        await service.dispose();
+        answer.complete(http.Response('gateway timeout', 504));
+        await lookup;
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(CallService.focusLookupFailedKey)),
+        );
+      });
     });
   });
 
@@ -1005,11 +1081,9 @@ void main() {
       // rather than fetch the session out from under it.
       final redial = calls.join(room);
       await pumpEventQueue();
-      expect(
-        calls.steps,
-        ['session'],
-        reason: 'the second join must not reach the session mid-leave',
-      );
+      expect(calls.steps, [
+        'session',
+      ], reason: 'the second join must not reach the session mid-leave');
 
       held.complete();
       await expectLater(redial, completion(isA<CallToken>()));
@@ -3910,6 +3984,109 @@ void main() {
       expect(service.flushEvery, Duration.zero);
     });
   });
+
+  group('the merged recording upload (client#9825)', () {
+    setUp(() async {
+      // The merge coordinator's index is a GetStorage box, which asks
+      // path_provider where to live.
+      final dir = await Directory.systemTemp.createTemp('call_service_merge');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/path_provider'),
+            (call) async => dir.path,
+          );
+    });
+
+    // The homeserver reads the token once the whole body has arrived, so a
+    // slow merged upload needs one that outlasts it.
+    test('goes out on a token that will outlast it', () async {
+      var refreshed = 0;
+      final client = _ExpiringClient(
+        expiresIn: const Duration(minutes: 3),
+        database: (await bareClient()).database,
+        onRefresh: () => refreshed++,
+      );
+      final service = CallService(client);
+      final upload = service.mergeCoordinator.upload;
+
+      final uri = await upload(
+        Uint8List(1),
+        filename: 'call_audio_merged.wav',
+        contentType: 'audio/wav',
+      );
+      expect(refreshed, 1, reason: 'a token about to run out is refreshed');
+      expect(uri.toString(), 'mxc://server/audio');
+
+      client.expiresIn = const Duration(minutes: 5);
+      await upload(
+        Uint8List(1),
+        filename: 'call_audio_merged.wav',
+        contentType: 'audio/wav',
+      );
+      expect(refreshed, 1, reason: 'a fresh token is left alone');
+      await service.dispose();
+    });
+
+    test('waits for the refresh before the upload starts', () async {
+      final refreshGate = Completer<void>();
+      final client = _ExpiringClient(
+        expiresIn: const Duration(minutes: 3),
+        database: (await bareClient()).database,
+        onRefresh: () {},
+        refreshGate: refreshGate.future,
+      );
+      final service = CallService(client);
+
+      final upload = service.mergeCoordinator.upload(
+        Uint8List(1),
+        filename: 'call_audio_merged.wav',
+        contentType: 'audio/wav',
+      );
+      await pumpEventQueue();
+      expect(
+        client.uploads,
+        0,
+        reason: 'the upload must not start on the old token',
+      );
+
+      refreshGate.complete();
+      expect((await upload).toString(), 'mxc://server/audio');
+      expect(client.uploads, 1);
+      await service.dispose();
+    });
+  });
+}
+
+/// A client whose token runs out when a test says, uploading nothing.
+class _ExpiringClient extends Client {
+  _ExpiringClient({
+    required this.expiresIn,
+    required super.database,
+    required void Function() onRefresh,
+    Future<void>? refreshGate,
+  }) : super(
+         'expiring',
+         onSoftLogout: (_) async {
+           onRefresh();
+           await refreshGate;
+         },
+       );
+
+  Duration expiresIn;
+  int uploads = 0;
+
+  @override
+  DateTime? get accessTokenExpiresAt => DateTime.now().add(expiresIn);
+
+  @override
+  Future<Uri> uploadContent(
+    Uint8List file, {
+    String? filename,
+    String? contentType,
+  }) async {
+    uploads++;
+    return Uri.parse('mxc://server/audio');
+  }
 }
 
 SpeechToTextRequestModel _sttRequest() => SpeechToTextRequestModel(
@@ -3921,27 +4098,6 @@ SpeechToTextRequestModel _sttRequest() => SpeechToTextRequestModel(
     userL2: 'es',
   ),
 );
-
-/// A client whose token runs out when a test says, uploading nothing.
-class _ExpiringClient extends Client {
-  _ExpiringClient({
-    required this.expiresIn,
-    required super.database,
-    required void Function() onRefresh,
-  }) : super('expiring', onSoftLogout: (_) async => onRefresh());
-
-  Duration expiresIn;
-
-  @override
-  DateTime? get accessTokenExpiresAt => DateTime.now().add(expiresIn);
-
-  @override
-  Future<Uri> uploadContent(
-    Uint8List file, {
-    String? filename,
-    String? contentType,
-  }) async => Uri.parse('mxc://server/audio');
-}
 
 /// A room that accepts any send and remembers the transaction ids used.
 class _TxidRoom extends Room {

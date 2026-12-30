@@ -43,8 +43,18 @@ class DosageAudioSignals {
     try {
       buffer = DosageAudioBuffer.forAccount(userId ?? "");
       buffer?.noteVoiceSendPending();
-    } catch (_) {
+    } catch (e, s) {
       buffer = null;
+      // Once per session: this runs on every voice send, so a fault here would
+      // otherwise repeat for each one.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-voice-send-pending',
+          e: e,
+          s: s,
+          data: const {"signal": "voice-send-pending"},
+        ),
+      );
     }
     var settled = false;
     return (delivered) {
@@ -52,7 +62,16 @@ class DosageAudioSignals {
       settled = true;
       try {
         buffer?.noteVoiceSendSettled(delivered: delivered);
-      } catch (_) {}
+      } catch (e, s) {
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'dosage-voice-send-settled',
+            e: e,
+            s: s,
+            data: {"signal": "voice-send-settled", "delivered": delivered},
+          ),
+        );
+      }
     };
   }
 
@@ -118,6 +137,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: const {"signal": "voice-message"},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
@@ -125,9 +145,9 @@ class DosageAudioSignals {
 
   /// Records a finished call's connected time, so speaking minutes can count it.
   ///
-  /// Synchronous and allocation-only, like [recordVoiceMessage]: the call's
-  /// teardown waits on none of it, and delivery rides the analytics heartbeat.
-  /// Never throws.
+  /// Synchronous, like [recordVoiceMessage]: the call's teardown waits on
+  /// none of it. Delivery starts at once with one flush of the buffer, fired
+  /// and not awaited. Never throws.
   static void recordCall({
     required String roomId,
     required String? callKey,
@@ -161,6 +181,11 @@ class DosageAudioSignals {
       final target = buffer ?? DosageAudioBuffer.forAccount(userId ?? "");
       if (target == null) return;
       target.recordCall(call, accessToken: accessToken);
+      // Sent now, not at the next heartbeat: a learner usually closes the app
+      // right after hanging up, and the buffer is in memory, so waiting lost
+      // the call's minutes. The existing flush, not awaited; it never throws
+      // and a failed send keeps the batch for the next flush.
+      unawaited(target.flush(accessToken: accessToken));
     } catch (e, s) {
       unawaited(
         ErrorHandler.logError(
@@ -168,6 +193,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: const {"signal": "call-time"},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
@@ -216,12 +242,17 @@ class DosageAudioSignals {
     required String? accessToken,
     DateTime? endedAt,
     DosageAudioBuffer? buffer,
+
+    /// A fixed id for a playback that may be recorded more than once for one
+    /// source (see [DosageSignalIdentity.uuidV4From]); a fresh random id when
+    /// null, which is every live playback.
+    String? playbackId,
   }) {
     try {
       if (roomId != null && roomId.isEmpty) return;
       if (elapsed <= Duration.zero) return;
       final event = DosageAudioEvent.fromPlayback(
-        playbackId: DosageSignalIdentity.uuidV4(),
+        playbackId: playbackId ?? DosageSignalIdentity.uuidV4(),
         roomId: roomId,
         category: category,
         elapsed: elapsed,
@@ -252,6 +283,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: {"category": category.wireName},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }

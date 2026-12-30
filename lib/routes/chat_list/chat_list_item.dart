@@ -25,8 +25,6 @@ import '../../config/themes.dart';
 import '../../utils/date_time_extension.dart';
 import '../../widgets/avatar.dart';
 
-enum ArchivedRoomAction { delete, rejoin }
-
 class ChatListItem extends StatelessWidget {
   final Room room;
   final Room? space;
@@ -157,7 +155,8 @@ class ChatListItem extends StatelessWidget {
             // tile — a semantic sibling of the row button — while an
             // invisible same-size copy holds its layout slot.
             // An activity session's row wears the room's avatar — the
-            // activity's first image, set at launch — as a rounded square in
+            // activity's first image, else its video's poster, set at launch
+            // (ActivityPlanModel.sessionAvatarURL) — as a rounded square in
             // the session's state frame, with the completed stamp on its
             // corner when the learner is replaying an activity they've
             // saved. The course avatar on it is whatever [space] the caller
@@ -206,7 +205,7 @@ class ChatListItem extends StatelessWidget {
                             name: space.getLocalizedDisplayname(),
                             // #Pangea
                             userId: space.directChatMatrixID,
-                            useRive: true,
+                            animate: true,
                             // Pangea#
                           ),
                         ),

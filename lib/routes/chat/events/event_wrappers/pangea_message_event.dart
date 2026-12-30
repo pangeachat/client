@@ -9,10 +9,14 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
+import 'package:fluffychat/pangea/common/utils/shared_requests.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
@@ -26,6 +30,7 @@ import 'package:fluffychat/routes/chat/events/repo/language_detection_repo.dart'
 import 'package:fluffychat/routes/chat/events/repo/language_detection_request.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_response.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/audio_encoding_enum.dart';
+import 'package:fluffychat/routes/chat/events/speech_to_text/no_transcript_exception.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_repo.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_request_model.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
@@ -34,11 +39,13 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart'
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_request_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
-import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import '../../../../features/languages/language_constants.dart';
 import '../../../../pangea/common/utils/error_handler.dart';
@@ -61,7 +68,7 @@ class PangeaMessageEvent {
         e: Exception(
           "${event.type} should not be used to make a PangeaMessageEvent",
         ),
-        data: {"event": event.toJson()},
+        data: {"event": ReportData.scrub(event.toJson())},
       );
     }
     _event = event;
@@ -83,8 +90,6 @@ class PangeaMessageEvent {
   Room get room => _event.room;
 
   bool get isAudioMessage => _event.messageType == MessageTypes.Audio;
-
-  bool get isTextMessage => _event.messageType == MessageTypes.Text;
 
   String? get _l2Code => MatrixState.pangeaController.userController.userL2Code;
 
@@ -111,16 +116,29 @@ class PangeaMessageEvent {
       .aggregatedEvents(timeline, PangeaEventTypes.representation)
       .map((e) {
         try {
-          return RepresentationEvent(
+          final representation = RepresentationEvent(
             event: e,
             parentMessageEvent: _latestEdit,
             timeline: timeline,
           );
-        } catch (_) {
+          // Parsed here, once, so content that cannot be read (no language or
+          // no text) is skipped below instead of throwing in every reader.
+          representation.content;
+          return representation;
+        } catch (err, s) {
           // A malformed relation (e.g. a wrong-type event aggregated under the
           // representation relation) throws in RepresentationEvent's
           // constructor. Skip it so a single bad relation can never abort the
           // whole representation-list build and hide valid persisted tokens.
+          reportMalformedRepresentation(
+            err,
+            s,
+            reason: e.type == PangeaEventTypes.representation
+                ? 'unreadable_content'
+                : 'wrong_relation_type',
+            representationEventId: e.eventId,
+            parentEventId: _latestEdit.eventId,
+          );
           return null;
         }
       })
@@ -143,7 +161,11 @@ class PangeaMessageEvent {
         originalWrittenContent,
       );
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: _latestEdit.content);
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: ReportData.scrub(_latestEdit.content),
+      );
       return null;
     }
   }
@@ -154,7 +176,7 @@ class PangeaMessageEvent {
       return PangeaMessageTokens.fromJson(content);
     } catch (e, s) {
       debugger(when: kDebugMode);
-      ErrorHandler.logError(e: e, s: s, data: content ?? {});
+      ErrorHandler.logError(e: e, s: s, data: ReportData.scrub(content ?? {}));
       return null;
     }
   }
@@ -177,9 +199,18 @@ class PangeaMessageEvent {
   );
 
   List<RepresentationEvent>? _representations;
+
+  /// Representations this learner could not post, kept for them alone,
+  /// newest first. [_representations] is reset on several paths, so they are
+  /// held apart from it (#9833).
+  final List<RepresentationEvent> _localRepresentations = [];
+
   List<RepresentationEvent> get representations {
     if (_representations != null) return _representations!;
-    _representations = [];
+    _representations = _localRepresentations
+        .where((rep) => rep.parentMessageEvent.eventId == eventId)
+        .toList();
+    final related = _repEvents;
     try {
       final tokens = _tokensSafe(
         _latestEdit.content[MessageConstants.tokensSent]
@@ -209,7 +240,15 @@ class PangeaMessageEvent {
           RepresentationEvent(
             parentMessageEvent: _latestEdit,
             content: original,
-            tokens: tokens,
+            tokens: hasUsableRepresentationTokens(tokens.tokens)
+                ? tokens
+                : _lateSentTokens(
+                        related,
+                        senderId: _latestEdit.senderId,
+                        langCode: original.langCode,
+                        text: original.text,
+                      ) ??
+                      tokens,
             choreo: _embeddedChoreo,
             timeline: timeline,
           ),
@@ -219,7 +258,7 @@ class PangeaMessageEvent {
       ErrorHandler.logError(
         e: err,
         s: s,
-        data: {"event": _latestEdit.toJson()},
+        data: {"event": ReportData.scrub(_latestEdit.toJson())},
       );
     }
 
@@ -243,13 +282,46 @@ class PangeaMessageEvent {
         ErrorHandler.logError(
           e: err,
           s: s,
-          data: {"event": _latestEdit.toJson()},
+          data: {"event": ReportData.scrub(_latestEdit.toJson())},
         );
       }
     }
 
-    _representations!.addAll(_repEvents);
+    _representations!.addAll(related);
     return _representations!;
+  }
+
+  /// The tokens a sender posted after sending its message with an empty token
+  /// list, so the message went out without waiting for them (#10012): those
+  /// embedded in the newest of [related] that is the sender's own sent text,
+  /// in the message's language. Embedded only, because the chat redraws a
+  /// message when a representation of it arrives, and not when a tokens event
+  /// under one does. [related] is newest first. An edited message reads them
+  /// from its latest edit, like its other representations.
+  static PangeaMessageTokens? _lateSentTokens(
+    List<RepresentationEvent> related, {
+    required String senderId,
+    required String langCode,
+    required String text,
+  }) {
+    for (final rep in related) {
+      try {
+        final content = rep.content;
+        final matches =
+            rep.event?.senderId == senderId &&
+            content.originalSent &&
+            !content.isCorrection &&
+            content.text == text &&
+            content.langCode.split('-').first == langCode.split('-').first;
+        if (matches && hasUsableRepresentationTokens(content.tokens?.tokens)) {
+          return content.tokens;
+        }
+      } catch (_) {
+        // silent-ok: a malformed representation supplies no tokens, and an
+        // older one may.
+      }
+    }
+    return null;
   }
 
   RepresentationEvent? get originalSent => representations.firstWhereOrNull(
@@ -268,10 +340,53 @@ class PangeaMessageEvent {
     try {
       return rep.content.isCorrection &&
           hasUsableRepresentationTokens(rep.tokens);
-    } catch (_) {
+    } catch (e, s) {
+      reportMalformedRepresentation(
+        e,
+        s,
+        reason: 'unreadable_correction',
+        representationEventId: rep.event?.eventId,
+        parentEventId: rep.parentMessageEvent.eventId,
+      );
       return false;
     }
   }
+
+  /// Reports a related representation that could not be read. The display
+  /// path treats it as absent, so this report is the only record of it. It
+  /// runs on every build of every message, so each [reason] reports once per
+  /// session, with ids only: a representation holds the learner's words.
+  @visibleForTesting
+  static void reportMalformedRepresentation(
+    Object e,
+    StackTrace s, {
+    required String reason,
+    required String? representationEventId,
+    required String? parentEventId,
+  }) {
+    ErrorHandler.logErrorOnce(
+      key: '$malformedRepresentationKeyPrefix$reason',
+      e: malformedRepresentationError(reason),
+      s: s,
+      data: {
+        'reason': reason,
+        'errorType': e.runtimeType.toString(),
+        'representationEventId': representationEventId,
+        'parentEventId': parentEventId,
+      },
+    );
+  }
+
+  /// What [reportMalformedRepresentation] sends in place of the parse error.
+  /// The parse error itself is never sent: a [FormatException] quotes its
+  /// source, and the source is the learner's text.
+  @visibleForTesting
+  static Exception malformedRepresentationError(String reason) =>
+      Exception('Unreadable related representation: $reason');
+
+  /// The [ErrorHandler.logErrorOnce] key prefix for an unreadable
+  /// representation; the reason code follows it.
+  static const malformedRepresentationKeyPrefix = 'malformed-representation:';
 
   /// The sent representation with any correction applied. Language-identity
   /// and interactive-token consumers read this; provenance, choreo, and
@@ -324,13 +439,7 @@ class PangeaMessageEvent {
       return stt.langCode;
     }
 
-    final bool immersionMode = MatrixState.pangeaController.userController
-        .isToolEnabled(ToolSetting.immersionMode);
-
-    final String? sentLangCode = correctedSent?.langCode;
-
-    final String? langCode = immersionMode ? _l2Code : sentLangCode;
-    return langCode ?? LanguageKeys.unknownLanguage;
+    return correctedSent?.langCode ?? LanguageKeys.unknownLanguage;
   }
 
   RepresentationEvent? get messageDisplayRepresentation =>
@@ -412,8 +521,15 @@ class PangeaMessageEvent {
       try {
         final stt = rep.content.speechToText;
         if (stt != null) sttReps.add((rep, stt));
-      } catch (_) {
+      } catch (e, s) {
         // Malformed representation -> treat as absent; continue the scan.
+        reportMalformedRepresentation(
+          e,
+          s,
+          reason: 'unreadable_stt',
+          representationEventId: rep.event?.eventId,
+          parentEventId: rep.parentMessageEvent.eventId,
+        );
       }
     }
     if (sttReps.isEmpty) return null;
@@ -490,7 +606,11 @@ class PangeaMessageEvent {
         }
       } catch (e, s) {
         debugger(when: kDebugMode);
-        ErrorHandler.logError(e: e, s: s, data: {"event": audio.toJson()});
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {"event": ReportData.scrub(audio.toJson())},
+        );
       }
     }
     return null;
@@ -559,7 +679,11 @@ class PangeaMessageEvent {
       } catch (err, s) {
         // A parse error on the embed is not fatal: fall through to a
         // representation that may hold a valid transcript.
-        ErrorHandler.logError(e: err, s: s, data: {"event": _event.toJson()});
+        ErrorHandler.logError(
+          e: err,
+          s: s,
+          data: {"event": ReportData.scrub(_event.toJson())},
+        );
       }
     }
 
@@ -578,7 +702,11 @@ class PangeaMessageEvent {
             matchEmbed: embedded,
           )?.content.speechToText;
         } catch (err, s) {
-          ErrorHandler.logError(e: err, s: s, data: {"event": _event.toJson()});
+          ErrorHandler.logError(
+            e: err,
+            s: s,
+            data: {"event": ReportData.scrub(_event.toJson())},
+          );
           return null;
         }
       },
@@ -621,7 +749,7 @@ class PangeaMessageEvent {
             message: "Failed to parse STT translation",
             data: {
               "eventID": event.eventId,
-              "content": event.content,
+              "content": ReportData.scrub(event.content),
               "error": e.toString(),
             },
           ),
@@ -634,24 +762,109 @@ class PangeaMessageEvent {
     );
   }
 
-  Future<PangeaAudioFile> requestTextToSpeech(
+  // Shared across instances: each practice exercise on a message makes its own.
+  static final _audioRequests = SharedRequests<PangeaAudioFile>();
+  static final _l1TranslationRequests =
+      SharedRequests<FullTextTranslationResponseModel>();
+
+  static final _relatedEventRequests = SharedRequests<List<MatrixEvent>>();
+
+  Future<void>? _olderRelatedEvents;
+
+  /// Adds what the server has attached to this message, such as its saved
+  /// audio and translations, to [timeline]. Needed only for a message older
+  /// than the loaded events, as in practice.
+  Future<void> _loadOlderRelatedEvents() async {
+    final id = eventId;
+    if (timeline.events.any((e) => e.eventId == id)) return;
+    await (_olderRelatedEvents ??= _fetchRelatedEvents(id));
+  }
+
+  Future<void> _fetchRelatedEvents(String id) async {
+    try {
+      final related = await _relatedEventRequests.run(
+        '${room.id} $id',
+        (_) async => (await room.client.getRelatingEvents(
+          room.id,
+          id,
+          // The server's default is 5. The newest come first.
+          limit: 100,
+        )).chunk,
+      );
+      for (final matrixEvent in related) {
+        final event = Event.fromMatrixEvent(matrixEvent, room);
+        // An exercise has already picked its words from this version, so its
+        // audio and translation must not switch to an edit's.
+        if (event.relationshipType == RelationshipTypes.edit) continue;
+        timeline.addAggregatedEvent(event);
+        _representations = null;
+      }
+    } catch (e, s) {
+      // The caller makes a new copy, as it does when none is saved.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'roomId': room.id, 'eventId': id},
+      );
+    }
+  }
+
+  Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
+    // Saved audio is kept per accent: a learner whose target language is a
+    // regional version (es-MX), or who is in an activity set in a country
+    // with one, finds and saves audio in that accent instead of reusing
+    // another member's (#10025). The text still comes from [langCode]'s
+    // representation. A server voice the learner picked gets audio of its
+    // own too; a device voice the learner picked does not play here, where
+    // the audio comes from the server so each word can be highlighted.
+    final playback = TtsVoicePicks.forPlayback(
+      langCode,
+      activityCountry: room.activityPlan?.country,
+      hasDeviceVoice: TtsController.hasDeviceVoice,
+    );
+    final audioLangCode = playback.langCode;
+    final voice = playback.pick.serverVoice;
+    if (_getTextToSpeechLocal(audioLangCode, messageDisplayText, voice) ==
+        null) {
+      await _loadOlderRelatedEvents();
+    }
+    return _audioRequests.run(
+      '$eventId $audioLangCode $voice',
+      (saving) => _requestTextToSpeech(langCode, audioLangCode, voice, saving),
+    );
+  }
+
+  Future<PangeaAudioFile> _requestTextToSpeech(
     String langCode,
+    String audioLangCode,
     String? voice,
+    void Function(Future<void>) saving,
   ) async {
-    final local = _getTextToSpeechLocal(langCode, messageDisplayText, voice);
+    final local = _getTextToSpeechLocal(
+      audioLangCode,
+      messageDisplayText,
+      voice,
+    );
     if (local != null) {
       final file = await local.getPangeaAudioFile();
       if (file != null) return file;
     }
 
+    // Read together, before the wait: an edit that arrives meanwhile must not
+    // get this text's audio.
+    final parentEventId = eventId;
     final rep = _representationByLanguage(langCode);
+    final text = rep?.text ?? body;
     final tokensResp = await rep?.requestTokens();
     final request = TextToSpeechRequestModel(
-      text: rep?.content.text ?? body,
+      text: text,
       tokens: tokensResp?.result?.map((t) => t.text).toList() ?? [],
-      langCode: langCode,
+      langCode: audioLangCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
-      userL2: _l2Code ?? LanguageKeys.unknownLanguage,
+      userL2: TtsRouting.requestTargetLanguage(
+        audioLangCode,
+        targetLanguage: _l2Code,
+      ),
       voice: voice,
     );
 
@@ -670,7 +883,7 @@ class PangeaMessageEvent {
     final response = result.result!;
     final audioBytes = base64.decode(response.audioContent);
     final fileName =
-        "audio_for_${_event.eventId}_$langCode.${response.fileExtension}";
+        "audio_for_${_event.eventId}_$audioLangCode${voice == null ? '' : '_$voice'}.${response.fileExtension}";
 
     final file = PangeaAudioFile(
       bytes: audioBytes,
@@ -681,26 +894,31 @@ class PangeaMessageEvent {
       tokens: response.ttsTokens,
     );
 
-    room.sendFileEvent(
-      file,
-      extraContent: {
-        'info': {
-          ...file.info,
-          MessageConstants.duration: response.durationMillis,
+    // Shared with the room only where the learner may post (#9833).
+    if (!room.canSendDefaultMessages) return file;
+    saving(
+      room.sendFileEvent(
+        file,
+        extraContent: {
+          'info': {
+            ...file.info,
+            MessageConstants.duration: response.durationMillis,
+          },
+          'org.matrix.msc3245.voice': {},
+          'org.matrix.msc1767.audio': {
+            MessageConstants.duration: response.durationMillis,
+            'waveform': response.waveform,
+          },
+          MessageConstants.transcription: response
+              .toPangeaAudioEventData(text, audioLangCode, voice: voice)
+              .toJson(),
+          "m.relates_to": {
+            "rel_type": PangeaEventTypes.textToSpeech,
+            // The latest edit, where [ttsEvents] looks for it.
+            "event_id": parentEventId,
+          },
         },
-        'org.matrix.msc3245.voice': {},
-        'org.matrix.msc1767.audio': {
-          MessageConstants.duration: response.durationMillis,
-          'waveform': response.waveform,
-        },
-        MessageConstants.transcription: response
-            .toPangeaAudioEventData(rep?.text ?? body, langCode, voice)
-            .toJson(),
-        "m.relates_to": {
-          "rel_type": PangeaEventTypes.textToSpeech,
-          "event_id": _event.eventId,
-        },
-      },
+      ),
     );
 
     return file;
@@ -748,13 +966,27 @@ class PangeaMessageEvent {
   /// The toolbar loader passes `requireTokens: true`; text-only callers
   /// (e.g. [requestSttTranslation]) leave the default `false` so a usable
   /// token-less embed is served fast, never dragged through the tokenizer.
+  /// [allowNoResults] returns a transcription with no results, the
+  /// choreographer's answer to silence, instead of throwing.
   Future<SpeechToTextResponseModel> requestSpeechToText(
     String l1Code,
     String l2Code, {
     bool requireTokens = false,
+    bool allowNoResults = false,
   }) async {
     if (!isAudioMessage) {
       throw 'Calling getSpeechToText on non-audio message';
+    }
+    // A bot call's recording: its words are already in the session as turn
+    // and bot-line messages (and in its own copy), so it is never sent for
+    // transcription.
+    if (ActivityCallCopy.isSpokenInTurns(_event.content)) {
+      return SpeechToTextResponseModel(results: const []);
+    }
+    // A call's merged full-call recording: its words are in the learners'
+    // own copies, so it is never sent for transcription.
+    if (ActivityCallCopy.isMergedCopy(_event.content)) {
+      return SpeechToTextResponseModel(results: const []);
     }
 
     final speechToTextLocal = getSpeechToTextLocal(preferTokens: requireTokens);
@@ -800,12 +1032,13 @@ class PangeaMessageEvent {
 
     final stt = result.result!;
     if (stt.results.isEmpty) {
+      if (allowNoResults) return stt;
       // Exhausted-fallback: fromJson no longer throws for `results: []`
       // (R0-2), but this on-demand request has nothing usable to hand back.
       // Throw here so the existing AsyncLoader/AsyncError "transcription
       // failed" UX (select_mode_controller.dart, overlay_message.dart) keeps
       // working instead of receiving an empty model it doesn't guard for.
-      throw Exception('SpeechToText: no transcript available for audio');
+      throw NoTranscriptException();
     }
 
     _sendSttRepresentationEvent(stt);
@@ -814,6 +1047,8 @@ class PangeaMessageEvent {
 
   /// Translates the transcript into [langCode], the reader's full L1 code.
   /// [l1Code] and [l2Code] are only the transcription's language hints.
+  /// Empty when the recording has no words: there is nothing to translate, and
+  /// the choreographer answers an empty text with a 500.
   Future<String> requestSttTranslation({
     required String langCode,
     required String l1Code,
@@ -823,7 +1058,9 @@ class PangeaMessageEvent {
     final local = _getSttTranslationLocal(langCode);
     if (local != null) return local.translation;
 
-    final stt = await requestSpeechToText(l1Code, l2Code);
+    final stt = await requestSpeechToText(l1Code, l2Code, allowNoResults: true);
+    if (!stt.hasUsableTranscript) return '';
+
     final res = await FullTextTranslationRepo.instance.get(
       FullTextTranslationRequestModel(
         text: stt.transcript.text,
@@ -846,7 +1083,24 @@ class PangeaMessageEvent {
     return translation.translation;
   }
 
-  Future<String?> requestRepresentationByDetectedLanguage() async {
+  /// Gets tokens for the toolbar: for [messageDisplayRepresentation], or for
+  /// a new representation in the message's detected language when it has none.
+  /// Any it gets can be read from [messageDisplayRepresentation] once it ends.
+  /// Null when no representation could be made.
+  Future<Result<List<PangeaToken>>?> requestDisplayTokens() async {
+    var representation = messageDisplayRepresentation;
+    if (representation == null) {
+      final created = await _requestRepresentationByDetectedLanguage();
+      // A rebuild while the representation was being made re-caches the list
+      // without it, so drop that list before looking again.
+      _representations = null;
+      representation = messageDisplayRepresentation ?? created;
+    }
+    return representation?.requestTokens();
+  }
+
+  Future<RepresentationEvent?>
+  _requestRepresentationByDetectedLanguage() async {
     LanguageDetectionResponse? resp;
     final result = await LanguageDetectionRepo.instance.get(
       LanguageDetectionRequest(
@@ -861,9 +1115,7 @@ class PangeaMessageEvent {
 
     final langCode = resp.detections.firstOrNull?.langCode;
     if (langCode == null) return null;
-    if (langCode == correctedSent?.langCode) {
-      return correctedSent?.event?.eventId;
-    }
+    if (langCode == correctedSent?.langCode) return correctedSent;
 
     final res = await _requestRepresentation(
       correctedSent?.content.text ?? _latestEdit.body,
@@ -873,39 +1125,52 @@ class PangeaMessageEvent {
     );
 
     if (res.isError) return null;
-    return _sendRepresentationEvent(res.result!);
+    return _saveRepresentation(res.result!);
   }
 
+  /// A request with [feedback] asks for a new translation, so it is not shared.
   Future<FullTextTranslationResponseModel> requestTranslationByL1({
     List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
+  }) async {
+    if (feedback != null) return _requestTranslationByL1(feedback: feedback);
+    if (_savedL1Translation == null) await _loadOlderRelatedEvents();
+    return _l1TranslationRequests.run(
+      '$eventId $_l1Code',
+      (saving) => _requestTranslationByL1(saving: saving),
+    );
+  }
+
+  RepresentationEvent? get _savedL1Translation {
+    final l1Code = _l1Code;
+    if (l1Code == null) return null;
+    // The cached list may lack a translation saved through another instance.
+    // It stays, because it can hold tokens kept only on this device.
+    final known = [...representations, ..._repEvents];
+    // If the message went through translation, get the non-original l1 rep,
+    // since originalWritten could contain some l2 words
+    // (https://github.com/pangeachat/client/issues/3591).
+    final includedIT =
+        originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
+    return pickRepresentationByLanguage(
+      known,
+      l1Code,
+      // A same-base rep in another script (zh for a zh-TW reader) is not L1.
+      filter: (rep) =>
+          !(includedIT && rep.content.originalWritten) &&
+          PLanguageStore.sameWrittenLanguage(rep.langCode, l1Code),
+    );
+  }
+
+  Future<FullTextTranslationResponseModel> _requestTranslationByL1({
+    List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
+    void Function(Future<void>)? saving,
   }) async {
     if (_l1Code == null || _l2Code == null) {
       throw Exception("Missing language codes");
     }
 
     if (feedback == null) {
-      final includedIT =
-          originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
-      // A same-base rep in another script (zh for a zh-TW reader) is not L1.
-      RepresentationEvent? rep;
-      if (!includedIT) {
-        // if the message didn't go through translation, get any l1 rep
-        rep = _representationByLanguage(
-          _l1Code!,
-          filter: (rep) =>
-              PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
-        );
-      } else {
-        // if the message went through translation, get the non-original
-        // l1 rep since originalWritten could contain some l2 words
-        // (https://github.com/pangeachat/client/issues/3591)
-        rep = _representationByLanguage(
-          _l1Code!,
-          filter: (rep) =>
-              !rep.content.originalWritten &&
-              PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
-        );
-      }
+      final rep = _savedL1Translation;
       if (rep != null) {
         return FullTextTranslationResponseModel(
           translation: rep.text,
@@ -924,6 +1189,9 @@ class PangeaMessageEvent {
         ? (originalWritten?.langCode ?? _l1Code!)
         : (correctedSent?.langCode ?? _l2Code!);
 
+    // Read with the text, before the wait: an edit that arrives meanwhile must
+    // not get this text's translation.
+    final parent = _latestEdit;
     final text = includedIT ? originalWrittenContent : messageDisplayText;
     final resp = await FullTextTranslationRepo.instance.get(
       FullTextTranslationRequestModel(
@@ -939,14 +1207,16 @@ class PangeaMessageEvent {
     );
 
     if (resp.isError) throw resp.error!;
-    _sendRepresentationEvent(
+    final save = _saveRepresentation(
       PangeaRepresentation(
         langCode: _l1Code!,
         text: resp.result!.bestTranslation,
         originalSent: false,
         originalWritten: false,
       ),
+      parent: parent,
     );
+    saving?.call(save);
     return resp.result!;
   }
 
@@ -988,7 +1258,7 @@ class PangeaMessageEvent {
   /// a third party cannot edit someone else's message (the read path discards
   /// such edits, spec-correctly), but anyone may relate a correction event,
   /// so this works on received messages too.
-  Future<Event?> sendTokenCorrection(
+  Future<RepresentationEvent?> sendTokenCorrection(
     String fullText,
     PangeaMessageTokens tokensSent,
   ) async {
@@ -999,11 +1269,7 @@ class PangeaMessageEvent {
     );
 
     _representations = null;
-    return room.sendPangeaEvent(
-      content: representation.toJson(),
-      parentEventId: _latestEdit.eventId,
-      type: PangeaEventTypes.representation,
-    );
+    return _saveRepresentation(representation);
   }
 
   /// Pure builder behind [sendTokenCorrection]: the correction's language
@@ -1027,15 +1293,45 @@ class PangeaMessageEvent {
     tokens: tokensSent,
   );
 
-  Future<String?> _sendRepresentationEvent(
-    PangeaRepresentation representation,
-  ) async {
-    final repEvent = await room.sendPangeaEvent(
+  /// Posts [representation] for everyone in the room. Where the learner may not
+  /// post one, as in a course's Announcements chat, it is kept for them alone.
+  /// [parent] is the version of the message it was made from, by default the
+  /// latest.
+  Future<RepresentationEvent?> _saveRepresentation(
+    PangeaRepresentation representation, {
+    Event? parent,
+  }) async {
+    parent ??= _latestEdit;
+    // A request that started before sign-out can return after it. The
+    // permission read needs the user ID, which sign-out clears (CLIENT-FAV),
+    // and a signed-out account has no chat to save a translation in.
+    if (!room.client.isLogged()) return null;
+    if (!room.canSendEvent(PangeaEventTypes.representation)) {
+      final local = RepresentationEvent(
+        parentMessageEvent: parent,
+        content: representation,
+        timeline: timeline,
+      );
+      _localRepresentations.insert(0, local);
+      if (_representations != null && parent.eventId == eventId) {
+        _representations = [local, ..._representations!];
+      }
+      return local;
+    }
+
+    final event = await room.sendPangeaEvent(
       content: representation.toJson(),
-      parentEventId: _latestEdit.eventId,
+      parentEventId: parent.eventId,
       type: PangeaEventTypes.representation,
     );
-    return repEvent?.eventId;
+    if (event == null) return null;
+    // After a jump to an older message, the timeline takes in no new events.
+    timeline.addAggregatedEvent(event);
+    return RepresentationEvent(
+      event: event,
+      parentMessageEvent: parent,
+      timeline: timeline,
+    );
   }
 
   Future<Event?> _sendSttRepresentationEvent(

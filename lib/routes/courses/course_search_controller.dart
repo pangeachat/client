@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -8,6 +9,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/search_text.dart';
 import 'package:fluffychat/pangea/common/utils/web_search_focus_keeper.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 typedef CoursesLoader<T> = ValueNotifier<AsyncState<List<T>>>;
 
@@ -21,6 +23,16 @@ abstract class CourseSearchController<T> {
   final ValueNotifier<LanguageModel?> _targetLanguageFilter = ValueNotifier(
     null,
   );
+
+  /// The one language this search is held to, or null when the language
+  /// filter is the user's to change. While it is set the view shows it in
+  /// place of the filter, and [setTargetLanguageFilter] changes nothing.
+  final ValueNotifier<LanguageModel?> _lockedTargetLanguage = ValueNotifier(
+    null,
+  );
+
+  /// The level the list is narrowed to; null shows every level (#9409).
+  final ValueNotifier<LanguageLevelTypeEnum?> levelFilter = ValueNotifier(null);
 
   final TextEditingController _searchController = TextEditingController();
   final ValueNotifier<bool> _searchingNotifier = ValueNotifier(false);
@@ -55,6 +67,8 @@ abstract class CourseSearchController<T> {
     _focusNode.dispose();
     _debounce?.cancel();
     _targetLanguageFilter.dispose();
+    _lockedTargetLanguage.dispose();
+    levelFilter.dispose();
     _loadingMore.dispose();
   }
 
@@ -66,6 +80,17 @@ abstract class CourseSearchController<T> {
   ValueNotifier<LanguageModel?> get targetLanguageFilter =>
       _targetLanguageFilter;
 
+  ValueListenable<LanguageModel?> get lockedTargetLanguage =>
+      _lockedTargetLanguage;
+
+  /// Holds the search to [language]. A load already running reads the filter
+  /// after this, so it needs no reload.
+  void lockTargetLanguage(LanguageModel language) {
+    if (_disposed) return;
+    _targetLanguageFilter.value = language;
+    _lockedTargetLanguage.value = language;
+  }
+
   ValueNotifier<AsyncState<List<T>>> get filteredCoursesLoader =>
       _filteredCoursesLoader;
 
@@ -76,14 +101,22 @@ abstract class CourseSearchController<T> {
   int get loadGeneration => _loadGeneration;
   bool get disposed => _disposed;
 
+  String get _searchQuery =>
+      SearchTextUtil.normalize(_searchController.text.trim());
+
+  /// Whether [course] is shown under the name search as it stands now. Every
+  /// course is when nothing is typed.
+  bool matchesSearch(T course) {
+    final query = _searchQuery;
+    return query.isEmpty ||
+        SearchTextUtil.normalize(getCourseName(course)).contains(query);
+  }
+
   List<T> get filteredCourses {
-    final query = SearchTextUtil.normalize(_searchController.text.trim());
+    final query = _searchQuery;
     if (query.isEmpty) return [..._loadedCourses];
 
-    final filtered = _loadedCourses.where((c) {
-      final normalizedTitle = SearchTextUtil.normalize(getCourseName(c));
-      return normalizedTitle.contains(query);
-    }).toList();
+    final filtered = _loadedCourses.where(matchesSearch).toList();
 
     filtered.sort((a, b) {
       final normalizedA = SearchTextUtil.normalize(getCourseName(a));
@@ -103,8 +136,15 @@ abstract class CourseSearchController<T> {
   void setFullyLoaded(bool value) => _fullyLoaded = value;
 
   void setTargetLanguageFilter(LanguageModel? language) {
+    if (_lockedTargetLanguage.value != null) return;
     if (_targetLanguageFilter.value == language) return;
     _targetLanguageFilter.value = language;
+    reload();
+  }
+
+  void setLevelFilter(LanguageLevelTypeEnum? level) {
+    if (levelFilter.value == level) return;
+    levelFilter.value = level;
     reload();
   }
 
@@ -191,7 +231,10 @@ abstract class CourseSearchController<T> {
         _filteredCoursesLoader.value is AsyncLoaded) {
       ErrorHandler.logError(
         e: "No courses found",
-        data: {'filter': _targetLanguageFilter.value?.toJson()},
+        data: {
+          'filter': _targetLanguageFilter.value?.toJson(),
+          'level': levelFilter.value?.string,
+        },
       );
     }
   }
@@ -200,5 +243,10 @@ abstract class CourseSearchController<T> {
 
   /// Whether a load that finds no courses is reported. A filter that is
   /// expected to match few or no courses turns this off.
-  bool get emptyResultIsUnexpected => true;
+  bool get emptyResultIsUnexpected => levelFilter.value == null;
+
+  /// Whether the picked level is the only thing narrowing the list beyond
+  /// its language, so an empty list can truthfully be blamed on the level.
+  bool get levelAloneNarrows =>
+      levelFilter.value != null && _searchController.text.trim().isEmpty;
 }

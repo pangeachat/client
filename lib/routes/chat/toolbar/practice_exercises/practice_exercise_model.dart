@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
@@ -64,14 +65,14 @@ sealed class PracticeExerciseModel {
 
   factory PracticeExerciseModel.fromJson(Map<String, dynamic> json) {
     if (json[ModelKey.langCode] is! String) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw ("lang_code is not a string in PracticeExerciseModel.fromJson");
     }
 
     final targetConstructsEntry =
         json['tgt_constructs'] ?? json['target_constructs'];
     if (targetConstructsEntry is! List) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw ("tgt_constructs is not a list in PracticeExerciseModel.fromJson");
     }
 
@@ -212,6 +213,7 @@ sealed class PracticeExerciseModel {
           errorLength: json['error_length'] as int,
           eventID: json['event_id'] as String,
           translation: json['translation'] as String?,
+          source: ExampleMessageSource.fromJson(json['source']),
         );
       case PracticeExerciseTypeEnum.readAloud:
         return ReadAloudPracticeExerciseModel(
@@ -390,6 +392,11 @@ class VocabAudioPracticeExerciseModel
   final String? eventId;
   final ExampleMessageInfo exampleMessage;
 
+  /// The part of speech of each wrong choice, by its lemma: the wrong choices
+  /// are words from the learner's own vocabulary, and a pick of one is charged
+  /// to that word (Will, 2026-12-13).
+  final Map<String, String> wrongChoiceCategories;
+
   VocabAudioPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
@@ -397,6 +404,7 @@ class VocabAudioPracticeExerciseModel
     this.roomId,
     this.eventId,
     required this.exampleMessage,
+    this.wrongChoiceCategories = const {},
   });
 
   @override
@@ -405,6 +413,28 @@ class VocabAudioPracticeExerciseModel
     final useType = correct
         ? exerciseType.correctUse
         : exerciseType.incorrectUse;
+
+    // A wrong pick costs the word the learner picked, not the one they
+    // missed: it is the word they took for what they heard. An exercise
+    // built without the wrong choices' categories (one read from JSON)
+    // charges the target, as every wrong pick did before.
+    final wrongCategory = correct ? null : wrongChoiceCategories[choiceContent];
+    if (wrongCategory != null) {
+      return [
+        OneConstructUse(
+          useType: useType,
+          constructType: exerciseType.constructUsesType,
+          metadata: ConstructUseMetaData(
+            roomId: null,
+            timeStamp: DateTime.now(),
+          ),
+          category: wrongCategory,
+          lemma: choiceContent,
+          form: choiceContent,
+          xp: useType.pointValue,
+        ),
+      ];
+    }
 
     // For audio activities, find the token that matches the clicked word
     final matchingToken = tokens.firstWhere(
@@ -436,8 +466,7 @@ class VocabAudioPracticeExerciseModel
 }
 
 /// The read-aloud exercise: the learner reads [exampleTokens] aloud and the
-/// target word must be heard (practice-exercises.instructions.md, "Speaking
-/// practice").
+/// target word must be heard (speaking-practice.instructions.md).
 ///
 /// A multiple-choice model with one hidden choice, the target's surface form,
 /// which the learner's voice picks. That keeps the exercise inside the session
@@ -488,7 +517,7 @@ class ReadAloudPracticeExerciseModel
   /// The uses one recorded take earns. The target's read-aloud use, correct
   /// or not, decides the item; every other word heard earns the use a spoken
   /// word in a voice message earns, vocabulary only, and a word not heard
-  /// earns nothing and is never a miss (practice-exercises.instructions.md,
+  /// earns nothing and is never a miss (speaking-practice.instructions.md,
   /// "What counts"). [heard] is per [referenceTokens].
   List<OneConstructUse> takeUses({
     required bool targetHeard,
@@ -589,6 +618,9 @@ class GrammarErrorPracticeExerciseModel
   /// session, because the translation needs the network.
   final String? translation;
 
+  /// The message's chat, sender and time, shown above the example.
+  final ExampleMessageSource? source;
+
   GrammarErrorPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
@@ -598,6 +630,7 @@ class GrammarErrorPracticeExerciseModel
     required this.errorLength,
     required this.eventID,
     this.translation,
+    this.source,
   });
 
   /// Stamp the source message's [eventID] onto each recorded practice use so
@@ -620,6 +653,7 @@ class GrammarErrorPracticeExerciseModel
     json['error_length'] = errorLength;
     json['event_id'] = eventID;
     json['translation'] = translation;
+    json['source'] = source?.toJson();
     return json;
   }
 }

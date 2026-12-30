@@ -1,13 +1,11 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
-import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_role_filter.dart';
 import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 
 abstract class AddCourseTileContent {
   String title(L10n l10n);
@@ -22,9 +20,13 @@ abstract class AddCourseTileContent {
   /// chips read the same quest outline the course itself does.
   String? get courseRoomId => null;
 
+  /// The list of a course the learner has not joined, from its room preview,
+  /// so the info chips count what the course shows (client#9848).
+  CourseListRules? get courseListRules => null;
+
   /// The course space behind this tile, for the tile chrome that needs the
-  /// live room rather than a snapshot of it — currently the knock badge, which
-  /// watches the member list. Null for tiles with no room yet (public-course
+  /// live room rather than a snapshot of it — currently the course's number,
+  /// which watches the room. Null for tiles with no room yet (public-course
   /// previews, course-plan suggestions), which skip that chrome entirely.
   Room? get space => null;
 
@@ -36,10 +38,6 @@ abstract class AddCourseTileContent {
   /// label (#9207).
   bool get isAdmin => false;
 
-  Future<Event?>? get unreadCoursePingEvent => null;
-
-  List<Room>? get unreadRooms => null;
-
   String? get expandedContent => null;
 }
 
@@ -47,11 +45,7 @@ class RoomAddCourseTileContent extends AddCourseTileContent {
   @override
   final Room space;
 
-  /// The client-wide [UnreadRoomsClientExtension.unreadRooms], read once for
-  /// the whole list.
-  final List<Room> clientUnreadRooms;
-
-  RoomAddCourseTileContent(this.space, this.clientUnreadRooms);
+  RoomAddCourseTileContent(this.space);
 
   @override
   String title(_) => space.getLocalizedDisplayname();
@@ -67,12 +61,6 @@ class RoomAddCourseTileContent extends AddCourseTileContent {
 
   @override
   bool get isAdmin => CourseRoleFilter.teaching.includes(space);
-
-  @override
-  Future<Event?>? get unreadCoursePingEvent => space.unreadCoursePingEvent;
-
-  @override
-  List<Room> get unreadRooms => space.spaceChildrenAmong(clientUnreadRooms);
 
   @override
   String? get courseId => space.coursePlan?.uuid;
@@ -127,6 +115,7 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
   final Uri? _imageUrl;
   final int? _members;
   final String? _courseId;
+  final CourseListRules? _courseListRules;
   final bool _isKnock;
   final String? _expandedContent;
 
@@ -135,12 +124,14 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
     Uri? imageUrl,
     int? members,
     String? courseId,
+    CourseListRules? courseListRules,
     bool isKnock = false,
     String? expandedContent,
   }) : _title = title,
        _imageUrl = imageUrl,
        _members = members,
        _courseId = courseId,
+       _courseListRules = courseListRules,
        _isKnock = isKnock,
        _expandedContent = expandedContent;
 
@@ -155,6 +146,9 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
 
   @override
   String? get courseId => _courseId;
+
+  @override
+  CourseListRules? get courseListRules => _courseListRules;
 
   @override
   bool get isKnock => _isKnock;

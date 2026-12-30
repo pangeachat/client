@@ -30,24 +30,27 @@ void main() {
     });
   });
 
-  group('highlightBox', () {
-    testWidgets('draws a 12px-radius box tinted with color at alpha 50', (
+  group('HighlightBox', () {
+    testWidgets('paints past the word on each side and takes no room', (
       tester,
     ) async {
+      const word = SizedBox(width: 40, height: 20);
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: highlightBox(color: c, child: const Text('hi')),
+        const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: HighlightBox(color: c, child: word),
           ),
         ),
       );
-      expect(find.text('hi'), findsOneWidget);
-      final box = tester.widget<DecoratedBox>(
-        find.ancestor(of: find.text('hi'), matching: find.byType(DecoratedBox)),
+      expect(tester.getSize(find.byType(HighlightBox)), const Size(40, 20));
+      expect(
+        tester.renderObject(find.byType(HighlightBox)),
+        paints..rrect(
+          rrect: RRect.fromLTRBR(-2, 0, 42, 20, const Radius.circular(12)),
+          color: c.withAlpha(50),
+        ),
       );
-      final d = box.decoration as BoxDecoration;
-      expect(d.color, c.withAlpha(50));
-      expect(d.borderRadius, BorderRadius.circular(12));
     });
   });
 }

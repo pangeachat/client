@@ -24,6 +24,10 @@ extension type _IdbDatabase._(JSObject _) implements JSObject {
   external _IdbTransaction transaction(JSArray<JSString> stores, String mode);
 }
 
+/// `IDBKeyRange.bound`, for every piece of one recording at or past an offset.
+@JS('IDBKeyRange.bound')
+external JSAny _keyRangeBound(JSString lower, JSString upper);
+
 extension type _IdbTransaction._(JSObject _) implements JSObject {
   external _IdbObjectStore objectStore(String name);
   external JSAny? get error;
@@ -36,16 +40,33 @@ extension type _IdbObjectStore._(JSObject _) implements JSObject {
   external _IdbRequest put(JSAny? value, JSAny? key);
   external _IdbRequest get(JSAny? key);
   external _IdbRequest delete(JSAny? key);
-  external _IdbRequest getAllKeys();
+  external _IdbRequest getAllKeys([JSAny? query]);
+  external _IdbRequest getAll([JSAny? query]);
 }
 
 const _dbName = 'pangea_call_audio_pending';
 const _records = 'records';
 const _wavs = 'wavs';
 
+/// The pieces of recordings still in progress live in the WAV store too,
+/// keyed `<id>#<offset>` with the offset zero-padded so key order is offset
+/// order. Kept in an existing store rather than a new one, so the database
+/// version does not change: an upgrade would wait on every older tab still
+/// holding the database open. Never listed as items: [_IndexedDbRows.ids]
+/// reads the record store only.
+const _pieces = _wavs;
+const _offsetDigits = 12;
+
+String _pieceKey(String id, int offset) =>
+    '$id#${offset.toString().padLeft(_offsetDigits, '0')}';
+
+/// Every piece key of [id] at or past [from].
+JSAny _piecesFrom(String id, int from) =>
+    _keyRangeBound(_pieceKey(id, from).toJS, '$id#\uffff'.toJS);
+
 /// Pending call recordings in this browser's IndexedDB, so a tab that dies
 /// before its recording is sent still has it on the next load.
-class _IndexedDbRows implements PendingCallAudioRows {
+class _IndexedDbRows implements PendingCallAudioRows, PendingCallAudioPieces {
   Future<_IdbDatabase>? _opened;
 
   Future<_IdbDatabase> _db() => _opened ??= _open();
@@ -136,10 +157,88 @@ class _IndexedDbRows implements PendingCallAudioRows {
 
   @override
   Future<void> remove(String id) => _run([_records, _wavs], 'readwrite', (tx) {
-    // The WAV first, the record last, as on disk.
+    // The audio first, the record last, as on disk.
+    tx.objectStore(_pieces).delete(_piecesFrom(id, 0));
     tx.objectStore(_wavs).delete(id.toJS);
     return tx.objectStore(_records).delete(id.toJS);
   });
+
+  @override
+  Future<void> putPiece(String id, int offset, Uint8List bytes, String json) =>
+      _run([_records, _wavs], 'readwrite', (tx) {
+        final pieces = tx.objectStore(_pieces);
+        // Anything at or past this offset was trimmed off the recording.
+        pieces.delete(_piecesFrom(id, offset));
+        if (bytes.isNotEmpty) {
+          pieces.put(bytes.toJS, _pieceKey(id, offset).toJS);
+        }
+        return tx.objectStore(_records).put(json.toJS, id.toJS);
+      });
+
+  @override
+  Future<List<(int, Uint8List)>> pieces(String id) async {
+    final keys = await _run(
+      [_pieces],
+      'readonly',
+      (tx) => tx.objectStore(_pieces).getAllKeys(_piecesFrom(id, 0)),
+    );
+    final values = await _run(
+      [_pieces],
+      'readonly',
+      (tx) => tx.objectStore(_pieces).getAll(_piecesFrom(id, 0)),
+    );
+    final keyList = (keys as JSArray<JSString>).toDart;
+    final valueList = (values as JSArray<JSUint8Array>).toDart;
+    // Read only when no tab is writing this recording any more; the shorter
+    // of the two lists is still all that is paired.
+    final n = keyList.length < valueList.length
+        ? keyList.length
+        : valueList.length;
+    return [
+      for (var i = 0; i < n; i++)
+        (
+          int.parse(keyList[i].toDart.substring(id.length + 1)),
+          valueList[i].toDart,
+        ),
+    ];
+  }
+
+  @override
+  Future<bool> settleRecordingIf(
+    String id,
+    String expected, {
+    String? json,
+    Uint8List? wav,
+  }) async {
+    var settled = false;
+    await _run([_records, _wavs], 'readwrite', (tx) {
+      final records = tx.objectStore(_records);
+      final current = records.get(id.toJS);
+      // Decided and written from the read's own success, which keeps the
+      // transaction open: nothing another tab does can land in between.
+      current.onsuccess = (JSAny? _) {
+        if ((current.result as JSString?)?.toDart != expected) return;
+        settled = true;
+        tx.objectStore(_pieces).delete(_piecesFrom(id, 0));
+        if (json != null && wav != null) {
+          tx.objectStore(_wavs).put(wav.toJS, id.toJS);
+          records.put(json.toJS, id.toJS);
+        } else {
+          tx.objectStore(_wavs).delete(id.toJS);
+          records.delete(id.toJS);
+        }
+      }.toJS;
+      return current;
+    });
+    return settled;
+  }
+
+  @override
+  Future<void> removePieces(String id) => _run(
+    [_pieces],
+    'readwrite',
+    (tx) => tx.objectStore(_pieces).delete(_piecesFrom(id, 0)),
+  );
 
   @override
   Future<List<String>> ids() async {

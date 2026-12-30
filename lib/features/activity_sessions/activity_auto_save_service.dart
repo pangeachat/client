@@ -3,17 +3,23 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/discussions/discussion_record.dart';
 import 'package:fluffychat/features/dosage/dosage_session_outcome.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_client_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -73,6 +79,7 @@ class ActivityAutoSaveService {
   }) : _loRefsResolver = loRefsResolver ?? defaultLoRefsResolver;
 
   StreamSubscription? _roleStateSub;
+  StreamSubscription? _analyticsLoadedSub;
   final Set<String> _saving = {};
 
   /// DURABLE idempotency (across process restarts) is NOT in-memory state — it
@@ -99,6 +106,26 @@ class ActivityAutoSaveService {
   /// intra-run outcome guard; a restart can't double-emit because the synced
   /// `archived_at` closes the gate before the sweep runs).
   final Set<String> _emittedOutcomes = {};
+
+  /// Discussion rooms whose completion this run reported, so ending one again
+  /// after "Wait, I'm not done" reports it once.
+  final Set<String> _completedThisRun = {};
+
+  /// The goal records this run has written, is writing, or found written.
+  final Set<String> _recordedGoals = {};
+
+  /// The rooms a write of goal records is under way for.
+  final Set<String> _recordingGoalsIn = {};
+
+  /// The rooms whose awards or progress changed while such a write ran.
+  final Set<String> _goalsChangedDuringWrite = {};
+
+  /// Files and unfiles the learner's discussion seats ([DiscussionRecord]).
+  late final DiscussionRecord _discussionRecord = DiscussionRecord(
+    file: analyticsService.updateService.sendActivityAnalytics,
+    unfile: analyticsService.updateService.removeActivityAnalytics,
+    onCompleted: _reportDiscussionCompleted,
+  );
   bool _disposed = false;
 
   Future<void> start() async {
@@ -113,16 +140,59 @@ class ActivityAutoSaveService {
     if (_disposed) return;
 
     _roleStateSub = client.onRoomState.stream
-        .where((event) => event.state.type == PangeaEventTypes.activityRole)
+        .where(
+          (event) =>
+              event.state.type == PangeaEventTypes.activityRole ||
+              event.state.type == PangeaEventTypes.orchestratorAwardedGoals ||
+              event.state.type == PangeaEventTypes.canDoStars,
+        )
         .listen((event) {
           final room = client.getRoomById(event.roomId);
+          if (event.state.type == PangeaEventTypes.canDoStars) {
+            // Another device may have written less than this one holds, which
+            // is then written again; and the stars go on the profile once they
+            // are stored. A teacher also sees their students' records.
+            if (room?.isAnalyticsRoomOfUser(client.userID ?? '') ?? false) {
+              unawaited(
+                analyticsService.updateService.updateCourseProgress(
+                  newCompletionsOnly: true,
+                ),
+              );
+            }
+            return;
+          }
+          if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            if (room != null) unawaited(_recordGoals(room));
+            // A goal's XP counts toward its Missions as it is awarded, saved
+            // or not (quests.instructions.md, "What fills a Can-Do").
+            if (room?.hasPickedRole ?? false) {
+              unawaited(analyticsService.updateService.updateCourseProgress());
+            }
+            // Stars bank only from a saved session, and a call is scored
+            // after hang-up, so its goals land on a session already saved.
+            if (room?.hasArchivedActivity ?? false) _publishStarTotal();
+            return;
+          }
           _maybeSave(room);
           // Stars bank when the role archives, so the published total is
           // recounted on the same signal that banks them.
           _publishStarTotal();
-          // So does a saved session's XP, toward its Missions.
+          // Its Missions are recounted on the save too, which files the
+          // session under a language (CourseLanguageScope).
           if (room?.hasArchivedActivity ?? false) {
             unawaited(analyticsService.updateService.updateCourseProgress());
+          }
+        });
+
+    // A goal met on another language is recorded once the store has loaded the
+    // goal's own, which it says here.
+    _analyticsLoadedSub = analyticsService
+        .updateDispatcher
+        .activityAnalyticsStream
+        .stream
+        .listen((_) {
+          for (final room in client.rooms) {
+            if (room.isActivitySession) unawaited(_recordGoals(room));
           }
         });
 
@@ -135,6 +205,7 @@ class ActivityAutoSaveService {
   void dispose() {
     _disposed = true;
     _roleStateSub?.cancel();
+    _analyticsLoadedSub?.cancel();
     ActivityPlanRepo.instance.removeListener(_sweep);
   }
 
@@ -153,7 +224,7 @@ class ActivityAutoSaveService {
   /// language by their plan, so a total counted before those plans land is too
   /// low and the recount is what corrects it. Nothing awaits this: the publish
   /// only ever raises the number, so a run that counted an incomplete set is
-  /// ignored rather than believed. See profile.instructions.md.
+  /// ignored rather than believed. See public-profile.instructions.md.
   void _publishStarTotal() {
     // `initState` runs `initMatrix()` — which starts this service — BEFORE it
     // assigns `MatrixState.pangeaController`, and a restored, already-synced
@@ -189,8 +260,77 @@ class ActivityAutoSaveService {
         );
   }
 
+  /// Records what the learner's goals in [room] have paid beyond what their
+  /// records hold: a part as a goal fills, the rest when it is earned
+  /// (client#10088, .github#1098). Called as the orchestrator's awards or
+  /// progress change, and again on every check of the sessions for what was
+  /// not recorded then: its plan had not loaded, the learner was on another
+  /// language, or a write for the room was under way.
+  Future<void> _recordGoals(Room room) async {
+    if (_disposed) return;
+    if (_recordingGoalsIn.contains(room.id)) {
+      // What changed during the write is paid once it settles.
+      _goalsChangedDuringWrite.add(room.id);
+      return;
+    }
+    final language = room.activityPlan?.req.targetLanguage.split('-').first;
+    if (language == null) return;
+    // What the room could owe with nothing held. A record's id does not
+    // depend on what is held, so when every one of these is already recorded
+    // there is nothing to pay, and the store is not read: this runs for every
+    // session each time a plan loads.
+    final seenAt = DateTime.now();
+    final possible = room.ownGoalRecords(seenAt: seenAt);
+    if (possible.every((record) => _recordedGoals.contains(record.id))) {
+      return;
+    }
+    // Before the first await: a part is what is owed less what is held, so a
+    // second write for the room started during this one would pay it twice.
+    _recordingGoalsIn.add(room.id);
+    final ids = <String>{};
+    var recorded = false;
+    try {
+      final paid = GoalRecord.paidByGoal(
+        await analyticsService.getGoalRecords(language),
+        room.id,
+      );
+      final owed = room.ownGoalRecords(seenAt: seenAt, paid: paid);
+      // What the store already holds in full is found written: without this
+      // a session paid in an earlier run would read the store on every check.
+      final owedIds = {for (final record in owed) record.id};
+      _recordedGoals.addAll([
+        for (final record in possible)
+          if (!owedIds.contains(record.id)) ?record.id,
+      ]);
+      final records = [
+        for (final record in owed)
+          if (!_recordedGoals.contains(record.id)) record,
+      ];
+      if (records.isEmpty) return;
+      ids.addAll({for (final record in records) ?record.id});
+      _recordedGoals.addAll(ids);
+      recorded = await analyticsService.updateService.addGoalRecords(
+        records,
+        language,
+      );
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
+    } finally {
+      if (!recorded) _recordedGoals.removeAll(ids);
+      _recordingGoalsIn.remove(room.id);
+      if (_goalsChangedDuringWrite.remove(room.id)) {
+        unawaited(_recordGoals(room));
+      }
+    }
+  }
+
   Future<void> _maybeSave(Room? room) async {
     if (_disposed || room == null || !room.isActivitySession) return;
+    unawaited(_recordGoals(room));
+    if (room.activityMode?.endsPerSeat ?? false) {
+      await _discussionRecord.sync(room);
+      return;
+    }
     if (!activityAutoSaveGate(
       isActivityFinished: room.isActivityFinished,
       hasCompletedRole: room.hasCompletedRole,
@@ -246,7 +386,7 @@ class ActivityAutoSaveService {
 
       // Best-effort dosage session outcome at the archive moment (stars bank
       // here). Fire-and-forget + fully guarded; never blocks or fails the save.
-      _emitDosageSessionOutcome(room, archivedAt);
+      emitDosageSessionOutcome(room, archivedAt);
 
       if (!isRepair) {
         GoogleAnalytics.completeActivity(
@@ -254,6 +394,7 @@ class ActivityAutoSaveService {
           room.id,
           versionPinHonored: !plan.usedFallbackVersion,
           fallbackCause: plan.fallbackCause,
+          playLevel: room.playLevel,
         );
       }
     } catch (e, s) {
@@ -261,6 +402,24 @@ class ActivityAutoSaveService {
     } finally {
       _saving.remove(room.id);
     }
+  }
+
+  /// A discussion's completion, once its record is filed: the dosage outcome
+  /// and the GA completion, each once per room this run.
+  void _reportDiscussionCompleted(
+    Room room,
+    ActivityPlanModel plan,
+    DateTime archivedAt,
+  ) {
+    emitDosageSessionOutcome(room, archivedAt);
+    if (!_completedThisRun.add(room.id)) return;
+    GoogleAnalytics.completeActivity(
+      plan.activityId,
+      room.id,
+      versionPinHonored: !plan.usedFallbackVersion,
+      fallbackCause: plan.fallbackCause,
+      playLevel: room.playLevel,
+    );
   }
 
   /// Fire-and-forget the best-effort dosage session-outcome signal at the
@@ -271,7 +430,8 @@ class ActivityAutoSaveService {
   /// [archivedAt] is the canonical marker archiveActivity persisted (never a
   /// re-read of racy room state); a null means the archive did not happen, so
   /// there is nothing to emit.
-  void _emitDosageSessionOutcome(Room room, DateTime? archivedAt) {
+  @visibleForTesting
+  void emitDosageSessionOutcome(Room room, DateTime? archivedAt) {
     // WHOLE body guarded: this is best-effort telemetry invoked from the save
     // path AFTER the archive is marked, so even its synchronous setup (room
     // field reads, dedupe) must never throw into the save flow.
@@ -294,7 +454,15 @@ class ActivityAutoSaveService {
             outcomes: [outcome],
             accessToken: client.accessToken,
           );
-        }().catchError((_) {}),
+        }().catchError((Object e, StackTrace s) {
+          // The repo reports a failed post; this is a failure to resolve one.
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            level: SentryLevel.warning,
+            data: {'roomId': room.id, 'signal': 'session-outcomes'},
+          );
+        }),
       );
     } catch (e, s) {
       // Best-effort telemetry — never disturb the save that already committed.

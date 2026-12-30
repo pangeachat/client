@@ -133,6 +133,11 @@ class CourseChatsController extends State<CourseChats> with CoursePlanProvider {
         continue;
       }
 
+      // Nobody in it may let a new member in: a join could only fail.
+      if (summary.closedToNewMembers) {
+        continue;
+      }
+
       if (activity.req.numberOfParticipants <= users.length) {
         // Don't show full activities
         continue;

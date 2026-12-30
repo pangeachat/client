@@ -5,6 +5,7 @@ import 'package:http/http.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'sentry_capture_harness.dart';
@@ -187,6 +188,30 @@ void main() {
         );
       }
     });
+
+    test('a message moderation refused is info', () async {
+      final refusal = MatrixException.fromJson({
+        'errcode': 'M_FORBIDDEN',
+        'error': 'refused',
+        ModerationRefusal.ruleField: ModerationRefusal.contactDetails,
+      });
+      expect(
+        await levelOf(() => ErrorHandler.logError(e: refusal, data: {})),
+        SentryLevel.info,
+      );
+    });
+
+    test(
+      'a permission failure, M_FORBIDDEN without a rule, stays an error',
+      () async {
+        expect(
+          await levelOf(
+            () => ErrorHandler.logError(e: matrix('M_FORBIDDEN'), data: {}),
+          ),
+          SentryLevel.error,
+        );
+      },
+    );
 
     test('any other Matrix errcode keeps the default', () async {
       expect(

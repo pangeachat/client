@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge_decision.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_repo.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_assembly.dart';
 
@@ -265,24 +266,40 @@ void main() {
       expect(verdict, const TerminallyIneligible('unplaceable-half'));
     });
 
-    test(
-      "TerminallyIneligible('unplaceable-half') for a non-pcm16 codec half",
-      () {
-        final verdict = decideCallAudioMerge(
-          halves: [
-            _half(_alice, 'A1', codec: 'opus'),
-            _half(_bob, 'B1'),
-          ],
-          isDmRoom: true,
-          myUserId: _alice,
-          myDeviceId: 'A1',
-          merged: const [],
-          participants: _dm,
-          callKey: _callKey,
-        );
-        expect(verdict, const TerminallyIneligible('unplaceable-half'));
-      },
-    );
+    // Opus halves are mergeable now (the download decodes them): an
+    // unknown codec is what stays unplaceable.
+    test('an Opus half merges with a WAV half', () {
+      final verdict = decideCallAudioMerge(
+        halves: [
+          _half(_alice, 'A1', codec: kCallAudioOpusCodec),
+          _half(_bob, 'B1'),
+        ],
+        isDmRoom: true,
+        myUserId: _alice,
+        myDeviceId: 'A1',
+        merged: const [],
+        participants: _dm,
+        callKey: _callKey,
+      );
+      expect(verdict, isA<Mergeable>());
+    });
+
+    test("TerminallyIneligible('unplaceable-half') for a codec this app does "
+        'not read', () {
+      final verdict = decideCallAudioMerge(
+        halves: [
+          _half(_alice, 'A1', codec: 'aac'),
+          _half(_bob, 'B1'),
+        ],
+        isDmRoom: true,
+        myUserId: _alice,
+        myDeviceId: 'A1',
+        merged: const [],
+        participants: _dm,
+        callKey: _callKey,
+      );
+      expect(verdict, const TerminallyIneligible('unplaceable-half'));
+    });
 
     test("TerminallyIneligible('unplaceable-half') for a non-mono "
         '(channels != 1) half', () {

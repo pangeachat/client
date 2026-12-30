@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_storage/get_storage.dart';
@@ -7,10 +8,12 @@ import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/bot/bot_client_extension.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
+import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/keyboards/keyboard_prompt_local_store.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
@@ -21,9 +24,11 @@ import 'package:fluffychat/features/user/pangea_push_rules_extension.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/pangea/extensions/local_store_check_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/firebase_analytics.dart';
@@ -59,9 +64,23 @@ class PangeaController {
     _initAnalytics();
     subscriptionController.initialize(userID);
     matrixState.client.setPangeaPushRules();
+    _reloadIfLocalStoreIncomplete();
     TtsController.setAvailableLanguages();
     ObservedKeyboardStore.initialize();
     KeyboardPromptDismissalStore.initialize();
+  }
+
+  /// See [LocalStoreCheckExtension.reloadIfLocalStoreIncomplete] (#10070).
+  ///
+  /// Web only: there every tab shares one copy of the account, which is how
+  /// it loses parts. Elsewhere the reload would only cost a full sync.
+  Future<void> _reloadIfLocalStoreIncomplete() async {
+    if (!kIsWeb) return;
+    try {
+      await matrixState.client.reloadIfLocalStoreIncomplete();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   Future<void> _onLogin(BuildContext context, String? userID) async {
@@ -125,9 +144,14 @@ class PangeaController {
     // one's XP and records, and its progress record would be written from them
     // (#9681).
     MissionXpCache.instance.clear();
+    // And the activity plans it was still waiting for.
+    ActivityPlanRepo.instance.onSignOut();
     // And the help-request limit is one a day per account, so the next
     // account can ask for help with a filtered network (#9592).
     unawaited(NetworkHelpRepo.onSignOut());
+    // A seat approval the account logging out was waiting on would otherwise
+    // hide the next account's trial offer until it expires.
+    SpaceCodeRepo.setSeatApprovalPending(false);
     _languageSubscription?.cancel();
     _settingsSubscription?.cancel();
     _joinSpaceSubscription?.cancel();
@@ -166,6 +190,8 @@ class PangeaController {
     );
   }
 
+  /// Profile side effects (the bot's options, the public profile) are run from
+  /// here rather than from [UserController], which stays about the data.
   void _registerSubscriptions() {
     _languageSubscription?.cancel();
     _languageSubscription = userController.languageStream.stream.listen(
@@ -221,10 +247,6 @@ class PangeaController {
     matrixState.client.addAnalyticsRoomsToSpaces();
   }
 
-  Future<void> resetAnalytics() async {
-    await _initAnalytics();
-  }
-
   Future<void> _onLanguageUpdate(LanguageUpdate update) async {
     // Both languages come off the update, which carries them already resolved.
     // `baseLang` is the L1 and `targetLang` the L2 (see [LanguageUpdate]) — this
@@ -256,6 +278,13 @@ class PangeaController {
       // can serve a stale plan. Erasing it blanked every saved session's
       // goals until its plan was fetched again (#9683).
       'activity_plan_storage',
+      // The learner's own choice of exercise types, kept until logout.
+      PracticeSkillsStore.storageKey,
+      // A checkout in progress, and prompts the learner has already answered
+      // (the paywall, notifications, an app update): no language's content.
+      'subscription_storage',
+      'notifications_request_storage',
+      'version_storage',
     ];
 
     // only clear course data if the base language has changed
@@ -304,6 +333,6 @@ class PangeaController {
     'notifications_request_storage',
     'subscription_app_ids_storage',
     'all_products_storage',
-    'practice_skills_storage',
+    PracticeSkillsStore.storageKey,
   ];
 }

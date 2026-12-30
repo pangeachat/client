@@ -11,7 +11,6 @@ import 'package:fluffychat/features/activity_sessions/activity_media_block.dart'
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goals_dropdown.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_start_hero.dart';
@@ -32,8 +31,6 @@ class _BareSession implements ActivitySessionStateController {
   List<ActivityRoleGoal>? get selectedRoleGoals => null;
   @override
   Set<String> get selectedRoleCompletedGoalIds => const {};
-  @override
-  bool get goalsStartCollapsed => false;
   @override
   bool get showDescriptionSection => false;
   @override
@@ -57,6 +54,10 @@ class _BareSession implements ActivitySessionStateController {
 /// The start page with no session room, course or tutorial: what the role
 /// cards read from it, without a mounted page or Matrix client.
 class _RoomlessStartState extends ActivitySessionStartState {
+  _RoomlessStartState({bool planReadPending = false}) {
+    this.planReadPending = planReadPending;
+  }
+
   @override
   Room? get activityRoom => null;
   @override
@@ -93,6 +94,7 @@ void main() {
     List<ActivityMediaBlock> media, {
     bool settle = true,
     bool showRoleCards = false,
+    bool planReadPending = false,
   }) async {
     final activity = twoRoleActivityPlan().withMedia(media);
     await tester.pumpWidget(
@@ -104,7 +106,9 @@ void main() {
           body: ListView(
             children: [
               ActivityStartHero(
-                controller: _RoomlessStartState(),
+                controller: _RoomlessStartState(
+                  planReadPending: planReadPending,
+                ),
                 sessionController: _BareSession(showRoleCards: showRoleCards),
                 activity: activity,
               ),
@@ -140,14 +144,12 @@ void main() {
   }
 
   void expectCollapsed(WidgetTester tester) {
-    expect(find.byType(ActivityGoalsDropdown), findsOneWidget);
     expect(close(), findsNothing);
     expect(imageFit(tester), BoxFit.cover);
     expect(announcedExpanded(tester), isFalse);
   }
 
   void expectExpanded(WidgetTester tester) {
-    expect(find.byType(ActivityGoalsDropdown), findsNothing);
     expect(close(), findsOneWidget);
     expect(imageFit(tester), BoxFit.contain);
     expect(announcedExpanded(tester), isTrue);
@@ -272,6 +274,25 @@ void main() {
     expectOneNodeControl(tester, 'Play video');
     expect(viewImage(), findsNothing);
     handle.dispose();
+  });
+
+  // The plan shows from the copy on the device before its uploaded picture has
+  // an address (client#10363).
+  testWidgets('a picture with no address yet has its place held, empty, and '
+      'nothing below it moves when it arrives', (tester) async {
+    const uploaded = ActivityMediaBlock(blockType: 'image', uploadId: 'u1');
+    await pumpHero(tester, const [uploaded], planReadPending: true);
+    final below = tester.getTopLeft(find.text('Below the hero'));
+    expect(tester.widget<ImageByUrl>(find.byType(ImageByUrl)).imageUrl, isNull);
+    expect(viewImage(), findsNothing);
+
+    await pumpHero(tester, const [image]);
+    expect(
+      tester.widget<ImageByUrl>(find.byType(ImageByUrl)).imageUrl.toString(),
+      image.resolvedUrl,
+    );
+    expect(tester.getTopLeft(find.text('Below the hero')), below);
+    expect(viewImage(), findsOneWidget);
   });
 
   testWidgets('an activity with no media offers nothing to open', (

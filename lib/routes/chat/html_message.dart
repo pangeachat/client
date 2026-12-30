@@ -14,7 +14,8 @@ import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dar
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/right_to_left_word_flow.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -220,7 +221,11 @@ class HtmlMessage extends StatelessWidget {
   late final List<PangeaToken>? tokens = _displayTokens
       ?.where(
         (t) =>
-            !_skippedPos.contains(t.pos) && !t.lemma.text.contains(_digitRegex),
+            !_skippedPos.contains(t.pos) &&
+            !t.lemma.text.contains(_digitRegex) &&
+            // Messages from before May 2026 can hold a token for a line
+            // break. It is no word, and as one the break would not be drawn.
+            t.text.content.trim().isNotEmpty,
       )
       .toList();
 
@@ -275,7 +280,7 @@ class HtmlMessage extends StatelessWidget {
         : [];
 
     for (final TokenPosition tokenPosition in tokenPositions) {
-      String tokenSpanText = tokens!
+      final tokenSpanText = tokens!
           .sublist(tokenPosition.startIndex, tokenPosition.endIndex + 1)
           .map((t) => t.text.content)
           .join();
@@ -304,11 +309,6 @@ class HtmlMessage extends StatelessWidget {
           .skip(tokenIndex + tokenLength)
           .toString();
 
-      if (after.startsWith('\n')) {
-        after.replaceFirst('\n', '');
-        tokenSpanText += '\n';
-      }
-
       result.replaceRange(substringIndex, substringIndex + 1, [
         if (before.isNotEmpty) before,
         '<token offset="${tokenPosition.token!.text.offset}" length="${tokenPosition.token!.text.length}">$tokenSpanText</token>',
@@ -324,65 +324,263 @@ class HtmlMessage extends StatelessWidget {
       }
     }
 
-    if (pangeaMessageEvent?.textDirection == TextDirection.rtl) {
-      for (int i = 0; i < result.length; i++) {
-        final tag = result[i];
-        if (blockHtmlTags.contains(tag.htmlTagName) ||
-            fullLineHtmlTag.contains(tag.htmlTagName)) {
-          if (i > 0 && result[i - 1] == ", ") {
-            result[i - 1] = "";
-          }
-          result[i] = ", ";
-        }
-      }
-      result.removeWhere((element) => element == "");
-      if (result[0] == ", ") result[0] = "";
-      if (result.last == ", ") result.last = "";
-      final inverted = _invertTags(result);
-      return inverted.join().trim();
-    }
-
     return result.join().trim();
   }
 
-  List<String> _invertTags(List<String> tags) {
-    final List<(String, int)> stack = [];
-    final List<(int, int)> invertedTags = [];
-    for (int i = 0; i < tags.length; i++) {
-      final tag = tags[i];
-      if (!tag.contains('<') || tag.contains("<token")) {
+  /// Lays out the children of [node], one element, in the message's
+  /// direction.
+  ///
+  /// Every word of a tokenized message is an inline widget, so a
+  /// right-to-left element holding them is laid out as a
+  /// [RightToLeftWordFlow], which says why. Everything else stays a
+  /// paragraph.
+  Widget _flow(
+    dom.Element node,
+    BuildContext context,
+    TextStyle style,
+    int depth,
+    TextStyle spaceStyle,
+  ) {
+    if (!_flowsRightToLeft(node)) {
+      final isRtlText = _isRightToLeft && node.localName == 'nontoken';
+      // Text with its lines to itself, such as a whole message before its
+      // tokens arrive, is as wide as its longest line, as its words will be
+      // in the [Wrap] below; a paragraph that wraps would fill its box
+      // (#10160). Text beside another piece, such as a bold word, still fills
+      // the box, so that it starts on a line of its own when it wraps.
+      final hasOwnLines =
+          isRtlText && node.attributes.containsKey(_ownLinesAttribute);
+      return RichText(
+        textScaler: TextScaler.noScaling,
+        textWidthBasis: hasOwnLines
+            ? TextWidthBasis.longestLine
+            : TextWidthBasis.parent,
+        strutStyle: isRtlText ? _rtlStrut(style) : null,
+        text: TextSpan(
+          style: style,
+          children: _renderWithLineBreaks(
+            node.nodes,
+            context,
+            style,
+            depth: depth,
+          ),
+        ),
+      );
+    }
+
+    // Lines of words; a word is the pieces with no space between them, such
+    // as a token and the full stop after it, kept together on one line. The
+    // spaces between words become the Wrap's spacing, which, like a
+    // paragraph's trailing space, takes no room at the end of a line, so the
+    // words wrap where the plain text did.
+    final lines = <List<List<Widget>>>[[]];
+    var word = <Widget>[];
+    void endWord() {
+      if (word.isNotEmpty) lines.last.add(word);
+      word = [];
+    }
+
+    final onlyElements = node.nodes
+        .whereType<dom.Element>()
+        .where((e) => e.localName != 'nontoken')
+        .toList();
+    void lineBreaks(String text) {
+      endWord();
+      for (var i = 0; i < '\n'.allMatches(text).length; i++) {
+        lines.add([]);
+      }
+    }
+
+    // A run of plain text, such as the whole message before its tokens
+    // arrive or a number between two words, is split at its line breaks and
+    // at the edges of its spaces. Each break starts a new line, and the
+    // spaces around the text become the gap between words, as they do
+    // around a token, so the text takes no extra room.
+    final isOnlyText = node.nodes.every(
+      (n) => n is dom.Element && {'nontoken', 'br'}.contains(n.localName),
+    );
+    final children = <dom.Node>[
+      for (final child in node.nodes)
+        if (child is dom.Element &&
+            child.localName == 'nontoken' &&
+            child.text.trim().isNotEmpty)
+          for (final (i, part) in child.text.split('\n').indexed) ...[
+            if (i > 0) dom.Text('\n'),
+            if (part != part.trimLeft()) dom.Text(' '),
+            if (part.trim().isNotEmpty) ...[
+              dom.Element.tag('nontoken')
+                ..text = part.trim()
+                ..attributes.addAll({if (isOnlyText) _ownLinesAttribute: ''}),
+              if (part != part.trimRight()) dom.Text(' '),
+            ],
+          ]
+        else
+          child,
+    ];
+
+    final spacePainter = TextPainter(
+      text: TextSpan(text: ' ', style: spaceStyle),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    final spaceWidth = spacePainter.width;
+    final lineHeight = spacePainter.height;
+    spacePainter.dispose();
+
+    // Whether a block's line breaks were just added, so the line break that
+    // separates blocks in the HTML source adds no blank line of its own.
+    var afterBlock = false;
+    bool isSpace(dom.Node n) =>
+        (n is! dom.Element || n.localName == 'nontoken') &&
+        (n.text ?? '').trim().isEmpty;
+    // The nearest node on [step]'s side of [i] that is not a space, or null
+    // at the element's edge.
+    dom.Node? neighbor(int i, int step) {
+      for (var j = i + step; j >= 0 && j < children.length; j += step) {
+        if (!isSpace(children[j])) return children[j];
+      }
+      return null;
+    }
+
+    bool startsLines(dom.Node? n) =>
+        n == null ||
+        n is dom.Element &&
+            (blockHtmlTags.contains(n.localName) ||
+                fullLineHtmlTag.contains(n.localName));
+    for (final (i, child) in children.indexed) {
+      final text = child.text ?? '';
+      if (text.trim().isEmpty && text.contains('\n')) {
+        // Line breaks between sentences of a plain-text message. A break
+        // at the element's edges or right after a block, such as the ones
+        // a markdown renderer puts inside a list, only formats the source.
+        // A break after a word still puts a block that follows on its own
+        // line.
+        if (!afterBlock &&
+            !startsLines(neighbor(i, -1)) &&
+            neighbor(i, 1) != null) {
+          lineBreaks(text);
+        }
         continue;
       }
-
-      int match = -1;
-      if (tag.contains("</")) {
-        match = stack.indexWhere(
-          (element) =>
-              element.$1.htmlTagName == tag.htmlTagName &&
-              !element.$1.contains("</"),
-        );
+      afterBlock = false;
+      if (text.trim().isEmpty &&
+          (child is! dom.Element || child.localName == 'nontoken')) {
+        // A space between words.
+        endWord();
+        continue;
       }
-
-      if (match != -1) {
-        // If the tag is already in the stack, we remove it
-        final (matchTag, matchIndex) = stack.removeAt(match);
-        invertedTags.add((matchIndex, i));
+      final span = _renderHtml(child, context, style, depth: depth + 1);
+      final plain = span.toPlainText();
+      final isRule = child is dom.Element && child.localName == 'hr';
+      if (plain.trim().isEmpty && !_containsWidget(span)) {
+        // A <br>, or an element that draws nothing.
+        if (plain.contains('\n')) {
+          lineBreaks(plain);
+          // A <br> is often followed by a line break in the HTML source,
+          // which adds no blank line of its own.
+          afterBlock = true;
+        } else {
+          endWord();
+        }
+      } else if (isRule) {
+        // A divider takes a line of its own.
+        endWord();
+        if (lines.last.isNotEmpty) lines.add([]);
+        lines.last.add([(span as WidgetSpan).child]);
+        lines.add([]);
       } else {
-        // If the tag is not in the stack, we add it
-        stack.insert(0, (tag, i));
+        final piece = span is WidgetSpan
+            ? span.child
+            : RichText(
+                textScaler: TextScaler.noScaling,
+                text: TextSpan(style: style, children: [span]),
+              );
+        if (text != text.trimLeft()) endWord();
+        word.add(piece);
+        if (text != text.trimRight()) endWord();
+      }
+      final breaks = _lineBreaksAfter(child, onlyElements);
+      if (breaks > 0) {
+        endWord();
+        afterBlock = true;
+      }
+      for (var i = 0; i < breaks; i++) {
+        lines.add([]);
       }
     }
+    endWord();
 
-    for (final (start, end) in invertedTags) {
-      final startTag = tags[start];
-      final endTag = tags[end];
+    return RightToLeftWordFlow(
+      lines: lines,
+      spaceWidth: spaceWidth,
+      lineHeight: lineHeight,
+      crossAxisAlignment: isPracticeMode
+          ? WrapCrossAlignment.end
+          : WrapCrossAlignment.center,
+    );
+  }
 
-      tags[start] = endTag;
-      tags[end] = startTag;
+  /// Whether [node] is laid out by [_flow]'s right-to-left [Wrap]: a
+  /// right-to-left message's element holding words, which render as widgets.
+  bool _flowsRightToLeft(dom.Element node) =>
+      _isRightToLeft && node.querySelector('token, nontoken') != null;
+
+  /// Marks a run of text that [_flow] puts on lines with nothing else.
+  static const _ownLinesAttribute = 'data-own-lines';
+
+  bool get _isRightToLeft =>
+      pangeaMessageEvent?.textDirection == TextDirection.rtl;
+
+  /// Gives every line of a right-to-left message's text one height, whatever
+  /// fonts are on it. Arabic letters and the spaces and full stops between
+  /// them can come from different fonts, and a line that mixes fonts is taller
+  /// than a word alone, so without this the message gets shorter when its
+  /// tokens arrive and each word is laid out by itself (#10160).
+  static StrutStyle _rtlStrut(TextStyle style) =>
+      StrutStyle.fromTextStyle(style, forceStrutHeight: true);
+
+  /// How many line breaks [_renderWithLineBreaks] puts after [node].
+  static int _lineBreaksAfter(dom.Node node, List<dom.Element> onlyElements) {
+    if (node is! dom.Element ||
+        onlyElements.indexOf(node) >= onlyElements.length - 1) {
+      return 0;
     }
+    if (blockHtmlTags.contains(node.localName)) return 2;
+    if (fullLineHtmlTag.contains(node.localName)) return 1;
+    return 0;
+  }
 
-    final inverted = tags.reversed.toList();
-    return inverted;
+  /// The lines of [nontoken], a run of text between words or tags, without
+  /// the line breaks that only format the HTML source: those after a `<br>`,
+  /// and a single one with no word beside it, such as between two blocks.
+  ///
+  /// A run with nothing beside it on its lines, such as a whole message
+  /// before its tokens arrive, stays in one piece.
+  static List<String> _linesOf(dom.Element nontoken) {
+    final previous = nontoken.previousElementSibling?.localName;
+    final next = nontoken.nextElementSibling?.localName;
+    final text = previous == 'br'
+        ? nontoken.text.replaceFirst(RegExp(r'^\n+'), '')
+        : nontoken.text;
+    if ((previous == null || previous == 'br') &&
+        (next == null || next == 'br')) {
+      return [text];
+    }
+    final besideWord =
+        previous == 'token' ||
+        previous != null &&
+            !blockHtmlTags.contains(previous) &&
+            !fullLineHtmlTag.contains(previous) &&
+            next == 'token';
+    return text == '\n' && !besideWord ? const [] : text.split('\n');
+  }
+
+  static bool _containsWidget(InlineSpan span) {
+    var found = false;
+    span.visitChildren((child) {
+      if (child is WidgetSpan) found = true;
+      return !found;
+    });
+    return found;
   }
   // Pangea#
 
@@ -543,104 +741,101 @@ class HtmlMessage extends StatelessWidget {
             ? MatrixState.pAnyState.layerLinkAndKey(tokenTargetKey)
             : null;
 
-        return TextSpan(
-          children: [
-            WidgetSpan(
-              alignment: isPracticeMode
-                  ? PlaceholderAlignment.bottom
-                  : PlaceholderAlignment.middle,
-              child: MediaQuery.withNoTextScaling(
-                child: Column(
-                  children: [
-                    if (token != null &&
-                        overlayController != null &&
-                        !isPracticeMode)
-                      TokenEmojiButton(
-                        token: token,
-                        enabled: token.lemma.saveVocab,
-                        targetId: overlayController!.tokenEmojiPopupKey(token),
-                        selectModeNotifier: overlayController!.selectedMode,
-                        onTap: () => overlayController!
-                            .onClickOverlayMessageToken(token),
-                        textColor: textColor,
+        return WidgetSpan(
+          alignment: isPracticeMode
+              ? PlaceholderAlignment.bottom
+              : PlaceholderAlignment.middle,
+          child: MediaQuery.withNoTextScaling(
+            child: Column(
+              children: [
+                if (token != null &&
+                    overlayController != null &&
+                    !isPracticeMode)
+                  TokenEmojiButton(
+                    token: token,
+                    enabled: token.lemma.saveVocab,
+                    targetId: overlayController!.tokenEmojiPopupKey(token),
+                    selectModeNotifier: overlayController!.selectedMode,
+                    onTap: () =>
+                        overlayController!.onClickOverlayMessageToken(token),
+                    textColor: textColor,
+                  ),
+                if (isPracticeMode &&
+                    token != null &&
+                    overlayController != null)
+                  TokenPracticeButton(
+                    token: token,
+                    controller: overlayController!.practiceController,
+                    textStyle: existingStyle,
+                    width: tokenWidth,
+                    textColor: textColor,
+                  ),
+                CompositedTransformTarget(
+                  link: layerLinkAndKey?.link ?? LayerLink(),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: onClick != null && token != null
+                        ? () => onClick?.call(token)
+                        : null,
+                    // One MouseRegion per token: HoverBuilder carries the
+                    // cursor and the overlay target key, replacing the
+                    // second wrapper region (issue #8426).
+                    child: HoverBuilder(
+                      key: layerLinkAndKey?.key,
+                      cursor: SystemMouseCursors.click,
+                      builder: (context, hovered) {
+                        final underlineTextWidget = UnderlineText(
+                          text: node.text.trim(),
+                          style: existingStyle,
+                          linkStyle: linkStyle,
+                          textDirection: pangeaMessageEvent?.textDirection,
+                          strutStyle: _isRightToLeft
+                              ? _rtlStrut(existingStyle)
+                              : null,
+                          underlineColor: TokenRenderingUtil.underlineColor(
+                            context,
+                            underlineColor,
+                            selected: selected,
+                            highlighted: highlighted,
+                            isNew: isNew,
+                            practiceMode: isPracticeMode,
+                            hovered: hovered,
+                          ),
+                        );
+                        return PulsingGlow(
+                          enabled: showShimmer,
+                          borderRadius: BorderRadius.circular(4.0),
+                          child: TokenRenderingUtil.vocabHighlight(
+                            highlight: isVocabHighlight,
+                            child: underlineTextWidget,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                if (isPracticeMode &&
+                    token != null &&
+                    overlayController != null)
+                  ListenableBuilder(
+                    listenable: overlayController!.practiceController,
+                    builder: (context, _) => AnimatedSize(
+                      duration: const Duration(
+                        milliseconds: AppConfig.overlayAnimationDuration,
                       ),
-                    if (isPracticeMode &&
-                        token != null &&
-                        overlayController != null)
-                      TokenPracticeButton(
-                        token: token,
-                        controller: overlayController!.practiceController,
-                        textStyle: existingStyle,
+                      curve: Curves.easeOut,
+                      child: SizedBox(
+                        height: practiceMode != MessagePracticeMode.noneSelected
+                            ? 4.0
+                            : 0.0,
                         width: tokenWidth,
-                        textColor: textColor,
-                      ),
-                    CompositedTransformTarget(
-                      link: layerLinkAndKey?.link ?? LayerLink(),
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.translucent,
-                        onTap: onClick != null && token != null
-                            ? () => onClick?.call(token)
-                            : null,
-                        // One MouseRegion per token: HoverBuilder carries the
-                        // cursor and the overlay target key, replacing the
-                        // second wrapper region (issue #8426).
-                        child: HoverBuilder(
-                          key: layerLinkAndKey?.key,
-                          cursor: SystemMouseCursors.click,
-                          builder: (context, hovered) {
-                            final underlineTextWidget = UnderlineText(
-                              text: node.text.trim(),
-                              style: existingStyle,
-                              linkStyle: linkStyle,
-                              textDirection: pangeaMessageEvent?.textDirection,
-                              underlineColor: TokenRenderingUtil.underlineColor(
-                                context,
-                                underlineColor,
-                                selected: selected,
-                                highlighted: highlighted,
-                                isNew: isNew,
-                                practiceMode: isPracticeMode,
-                                hovered: hovered,
-                              ),
-                            );
-                            return ShimmerBackground(
-                              enabled: showShimmer,
-                              borderRadius: BorderRadius.circular(4.0),
-                              child: TokenRenderingUtil.vocabHighlight(
-                                highlight: isVocabHighlight,
-                                child: underlineTextWidget,
-                              ),
-                            );
-                          },
-                        ),
                       ),
                     ),
-                    if (isPracticeMode &&
-                        token != null &&
-                        overlayController != null)
-                      ListenableBuilder(
-                        listenable: overlayController!.practiceController,
-                        builder: (context, _) => AnimatedSize(
-                          duration: const Duration(
-                            milliseconds: AppConfig.overlayAnimationDuration,
-                          ),
-                          curve: Curves.easeOut,
-                          child: SizedBox(
-                            height:
-                                practiceMode != MessagePracticeMode.noneSelected
-                                ? 4.0
-                                : 0.0,
-                            width: tokenWidth,
-                          ),
-                        ),
-                      ),
-                  ],
-                  // ),
-                ),
-              ),
+                  ),
+              ],
+              // ),
             ),
-            if (node.text.endsWith('\n')) const TextSpan(text: '\n'),
-          ],
+          ),
         );
       // Pangea#
       case 'br':
@@ -745,6 +940,84 @@ class HtmlMessage extends StatelessWidget {
             ? false
             : node.children.first.attributes['checked'] == 'true';
 
+        final markers = <InlineSpan>[
+          if (!isCheckbox) ...[
+            if (node.parent?.localName == 'ul')
+              // #Pangea
+              // const TextSpan(text: '• '),
+              TextSpan(text: '• ', style: existingStyle),
+            // Pangea#
+            if (node.parent?.localName == 'ol')
+              TextSpan(
+                // #Pangea
+                // text:
+                //     '${(node.parent?.nodes.whereType<dom.Element>().toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
+                text:
+                    '${(node.parent?.nodes.whereType<dom.Element>().where((e) => e.localName != 'nontoken').toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
+                style: existingStyle,
+                // Pangea#
+              ),
+          ],
+          if (node.className == 'task-list-item')
+            WidgetSpan(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: SizedBox.square(
+                  dimension: fontSize + 2,
+                  child: CupertinoCheckbox(
+                    checkColor: textColor,
+                    side: BorderSide(color: textColor),
+                    activeColor: textColor.withAlpha(64),
+                    value: staticallyChecked || checkedByReaction != null,
+                    onChanged:
+                        eventId == null ||
+                            checkboxIndex == null ||
+                            staticallyChecked ||
+                            !room.canSendDefaultMessages ||
+                            (checkedByReaction != null &&
+                                checkedByReaction.senderId !=
+                                    room.client.userID)
+                        ? null
+                        : (_) => showFutureLoadingDialog(
+                            context: context,
+                            future: () => checkedByReaction != null
+                                ? room.redactEvent(checkedByReaction.eventId)
+                                : room.checkCheckbox(eventId, checkboxIndex),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+        ];
+        if (_flowsRightToLeft(node)) {
+          return WidgetSpan(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(start: fontSize),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text.rich(
+                    textScaler: TextScaler.noScaling,
+                    TextSpan(
+                      children: markers,
+                      style: TextStyle(fontSize: fontSize, color: textColor),
+                    ),
+                  ),
+                  Flexible(
+                    child: _flow(
+                      node,
+                      context,
+                      textStyle,
+                      depth,
+                      existingStyle,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         return WidgetSpan(
           child: Padding(
             padding: EdgeInsets.only(left: fontSize),
@@ -752,59 +1025,7 @@ class HtmlMessage extends StatelessWidget {
               textScaler: TextScaler.noScaling,
               TextSpan(
                 children: [
-                  if (!isCheckbox) ...[
-                    if (node.parent?.localName == 'ul')
-                      // #Pangea
-                      // const TextSpan(text: '• '),
-                      TextSpan(text: '• ', style: existingStyle),
-                    // Pangea#
-                    if (node.parent?.localName == 'ol')
-                      TextSpan(
-                        // #Pangea
-                        // text:
-                        //     '${(node.parent?.nodes.whereType<dom.Element>().toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
-                        text:
-                            '${(node.parent?.nodes.whereType<dom.Element>().where((e) => e.localName != 'nontoken').toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
-                        style: existingStyle,
-                        // Pangea#
-                      ),
-                  ],
-                  if (node.className == 'task-list-item')
-                    WidgetSpan(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: SizedBox.square(
-                          dimension: fontSize + 2,
-                          child: CupertinoCheckbox(
-                            checkColor: textColor,
-                            side: BorderSide(color: textColor),
-                            activeColor: textColor.withAlpha(64),
-                            value:
-                                staticallyChecked || checkedByReaction != null,
-                            onChanged:
-                                eventId == null ||
-                                    checkboxIndex == null ||
-                                    staticallyChecked ||
-                                    !room.canSendDefaultMessages ||
-                                    (checkedByReaction != null &&
-                                        checkedByReaction.senderId !=
-                                            room.client.userID)
-                                ? null
-                                : (_) => showFutureLoadingDialog(
-                                    context: context,
-                                    future: () => checkedByReaction != null
-                                        ? room.redactEvent(
-                                            checkedByReaction.eventId,
-                                          )
-                                        : room.checkCheckbox(
-                                            eventId,
-                                            checkboxIndex,
-                                          ),
-                                  ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  ...markers,
                   // #Pangea
                   // ..._renderWithLineBreaks(node.nodes, context, depth: depth),
                   ..._renderWithLineBreaks(
@@ -823,28 +1044,38 @@ class HtmlMessage extends StatelessWidget {
       case 'blockquote':
         return WidgetSpan(
           child: Container(
-            padding: const EdgeInsets.only(left: 8.0),
+            padding: const EdgeInsetsDirectional.only(start: 8.0),
             decoration: BoxDecoration(
-              border: Border(left: BorderSide(color: textColor, width: 5)),
-            ),
-            child: Text.rich(
-              textScaler: TextScaler.noScaling,
-              TextSpan(
-                children: _renderWithLineBreaks(
-                  node.nodes,
-                  context,
-                  // #Pangea
-                  textStyle.copyWith(fontStyle: FontStyle.italic),
-                  // Pangea#
-                  depth: depth,
-                ),
-              ),
-              style: TextStyle(
-                fontStyle: FontStyle.italic,
-                fontSize: fontSize,
-                color: textColor,
+              border: BorderDirectional(
+                start: BorderSide(color: textColor, width: 5),
               ),
             ),
+            child: _flowsRightToLeft(node)
+                ? _flow(
+                    node,
+                    context,
+                    textStyle.copyWith(fontStyle: FontStyle.italic),
+                    depth,
+                    existingStyle,
+                  )
+                : Text.rich(
+                    textScaler: TextScaler.noScaling,
+                    TextSpan(
+                      children: _renderWithLineBreaks(
+                        node.nodes,
+                        context,
+                        // #Pangea
+                        textStyle.copyWith(fontStyle: FontStyle.italic),
+                        // Pangea#
+                        depth: depth,
+                      ),
+                    ),
+                    style: TextStyle(
+                      fontStyle: FontStyle.italic,
+                      fontSize: fontSize,
+                      color: textColor,
+                    ),
+                  ),
           ),
         );
       case 'code':
@@ -860,8 +1091,10 @@ class HtmlMessage extends StatelessWidget {
               padding: isInline
                   ? const EdgeInsets.symmetric(horizontal: 4.0)
                   : const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+              // Code reads left-to-right, even in a right-to-left message.
               child: Text.rich(
                 textScaler: TextScaler.noScaling,
+                textDirection: TextDirection.ltr,
                 TextSpan(
                   text: node.text,
                   style: const TextStyle(color: hightlightTextColor),
@@ -906,50 +1139,92 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              child: Text.rich(
-                textScaler: TextScaler.noScaling,
-                TextSpan(
-                  children: [
-                    WidgetSpan(
-                      child: Icon(
-                        obscure ? Icons.arrow_right : Icons.arrow_drop_down,
-                        size: fontSize * 1.2,
-                        color: textColor,
-                      ),
-                    ),
-                    if (obscure)
-                      ...node.nodes
-                          .where(
-                            (node) =>
-                                node is dom.Element &&
-                                node.localName == 'summary',
-                          )
-                          .map(
-                            // #Pangea
-                            // (node) => _renderHtml(node, context, depth: depth),
-                            (node) => _renderHtml(
-                              node,
+              child: _flowsRightToLeft(node)
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          obscure ? Icons.arrow_left : Icons.arrow_drop_down,
+                          size: fontSize * 1.2,
+                          color: textColor,
+                        ),
+                        Flexible(
+                          child: obscure
+                              ? _flow(
+                                  node.children.firstWhere(
+                                    (child) => child.localName == 'summary',
+                                    orElse: () => dom.Element.tag('summary'),
+                                  ),
+                                  context,
+                                  textStyle.merge(
+                                    TextStyle(
+                                      fontSize: fontSize,
+                                      color: textColor,
+                                    ),
+                                  ),
+                                  depth,
+                                  existingStyle,
+                                )
+                              : _flow(
+                                  node,
+                                  context,
+                                  textStyle,
+                                  depth,
+                                  existingStyle,
+                                ),
+                        ),
+                      ],
+                    )
+                  : Text.rich(
+                      textScaler: TextScaler.noScaling,
+                      TextSpan(
+                        children: [
+                          WidgetSpan(
+                            child: Icon(
+                              obscure
+                                  ? Icons.arrow_right
+                                  : Icons.arrow_drop_down,
+                              size: fontSize * 1.2,
+                              color: textColor,
+                            ),
+                          ),
+                          if (obscure)
+                            ...node.nodes
+                                .where(
+                                  (node) =>
+                                      node is dom.Element &&
+                                      node.localName == 'summary',
+                                )
+                                .map(
+                                  // #Pangea
+                                  // (node) => _renderHtml(node, context, depth: depth),
+                                  (node) => _renderHtml(
+                                    node,
+                                    context,
+                                    textStyle.merge(
+                                      TextStyle(
+                                        fontSize: fontSize,
+                                        color: textColor,
+                                      ),
+                                    ),
+                                    depth: depth,
+                                  ),
+                                  // Pangea#
+                                )
+                          else
+                            ..._renderWithLineBreaks(
+                              node.nodes,
                               context,
-                              textStyle.merge(
-                                TextStyle(fontSize: fontSize, color: textColor),
-                              ),
+                              // #Pangea
+                              textStyle,
+                              // Pangea#
                               depth: depth,
                             ),
-                            // Pangea#
-                          )
-                    else
-                      ..._renderWithLineBreaks(
-                        node.nodes,
-                        context,
-                        // #Pangea
-                        textStyle,
-                        // Pangea#
-                        depth: depth,
+                        ],
                       ),
-                  ],
-                ),
-                style: TextStyle(fontSize: fontSize, color: textColor),
-              ),
+                      style: TextStyle(fontSize: fontSize, color: textColor),
+                    ),
             ),
           ),
         );
@@ -965,34 +1240,71 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              child: Text.rich(
-                textScaler: TextScaler.noScaling,
-                TextSpan(
-                  children: _renderWithLineBreaks(
-                    node.nodes,
-                    context,
-                    // #Pangea
-                    textStyle.copyWith(
-                      backgroundColor: obscure ? textColor : null,
+              child: _flowsRightToLeft(node)
+                  ? _flow(
+                      node,
+                      context,
+                      textStyle.copyWith(
+                        backgroundColor: obscure ? textColor : null,
+                      ),
+                      depth,
+                      existingStyle,
+                    )
+                  : Text.rich(
+                      textScaler: TextScaler.noScaling,
+                      TextSpan(
+                        children: _renderWithLineBreaks(
+                          node.nodes,
+                          context,
+                          // #Pangea
+                          textStyle.copyWith(
+                            backgroundColor: obscure ? textColor : null,
+                          ),
+                          // Pangea#
+                          depth: depth,
+                        ),
+                      ),
+                      style: TextStyle(
+                        fontSize: fontSize,
+                        color: textColor,
+                        backgroundColor: obscure ? textColor : null,
+                      ),
                     ),
-                    // Pangea#
-                    depth: depth,
-                  ),
-                ),
-                style: TextStyle(
-                  fontSize: fontSize,
-                  color: textColor,
-                  backgroundColor: obscure ? textColor : null,
-                ),
-              ),
             ),
           ),
         );
       block:
       default:
         // #Pangea
+        if (node.localName == 'nontoken' &&
+            node.parent != null &&
+            node.text.contains('\n')) {
+          // Each line is its own inline widget, like a word, with the breaks
+          // between them in the paragraph. A break inside the widget would
+          // make it two lines tall beside the words on its line (#10097).
+          // The lines are drawn from new nodes, which have no parent.
+          return TextSpan(
+            style: existingStyle,
+            children: [
+              for (final (i, line) in _linesOf(node).indexed) ...[
+                if (i > 0) const TextSpan(text: '\n'),
+                if (line.isNotEmpty)
+                  _renderHtml(
+                    dom.Element.tag('nontoken')..text = line,
+                    context,
+                    textStyle,
+                    depth: depth,
+                  ),
+              ],
+            ],
+          );
+        }
         final style = switch (node.localName) {
           'body' => TextStyle(fontSize: fontSize, color: textColor),
+          // Text between words takes the words' style, line height included,
+          // so a message keeps its line spacing when its tokens arrive and
+          // its words become widgets (#10075).
+          'nontoken' => existingStyle,
           'a' => linkStyle,
           'strong' => const TextStyle(fontWeight: FontWeight.bold),
           'em' || 'i' => const TextStyle(fontStyle: FontStyle.italic),
@@ -1032,17 +1344,12 @@ class HtmlMessage extends StatelessWidget {
                     enabled: false,
                     textColor: textColor,
                   ),
-                RichText(
-                  textScaler: TextScaler.noScaling,
-                  text: TextSpan(
-                    style: textStyle.merge(style),
-                    children: _renderWithLineBreaks(
-                      node.nodes,
-                      context,
-                      textStyle.merge(style ?? const TextStyle()),
-                      depth: depth,
-                    ),
-                  ),
+                _flow(
+                  node,
+                  context,
+                  textStyle.merge(style),
+                  depth,
+                  existingStyle,
                 ),
                 if (overlayController != null)
                   ListenableBuilder(
@@ -1129,41 +1436,48 @@ class HtmlMessage extends StatelessWidget {
       event.eventId,
       html: html,
       tokensIdentity: _displayTokens,
-      textDirection: pangeaMessageEvent?.textDirection,
       parse: () => parser.parse(_addTokenTags()).body ?? dom.Element.html(''),
     );
-    return WholeTextSemantics(
-      text: _displayedText(parsed).trim(),
-      textInButtons:
-          (tokens?.isNotEmpty ?? false) &&
-          (onClick != null || overlayController != null),
-      child: GestureDetector(
-        // Null (instead of a no-op) when there is neither a toolbar to open nor
-        // an open overlay to shield, so the tap falls through to the host's own
-        // tap handler (the analytics example-message chips wrap this in an
-        // InkWell that opens the toolbar overlay themselves).
-        onTap: overlayController != null || controller.chatController != null
-            ? () {
-                if (overlayController == null) {
-                  controller.chatController?.showToolbar(
-                    pangeaMessageEvent?.event ?? event,
-                    pangeaMessageEvent: pangeaMessageEvent,
-                    nextEvent: nextEvent,
-                    prevEvent: prevEvent,
-                  );
+    // The message's own direction, not the app's: the app lays its chrome
+    // out left-to-right, and a right-to-left message laid out that way sits
+    // at the left of its box with its wrapped lines at the left edge
+    // (#10075).
+    return Directionality(
+      textDirection:
+          pangeaMessageEvent?.textDirection ?? Directionality.of(context),
+      child: WholeTextSemantics(
+        text: _displayedText(parsed).trim(),
+        textInButtons:
+            (tokens?.isNotEmpty ?? false) &&
+            (onClick != null || overlayController != null),
+        child: GestureDetector(
+          // Null (instead of a no-op) when there is neither a toolbar to open nor
+          // an open overlay to shield, so the tap falls through to the host's own
+          // tap handler (the analytics example-message chips wrap this in an
+          // InkWell that opens the toolbar overlay themselves).
+          onTap: overlayController != null || controller.chatController != null
+              ? () {
+                  if (overlayController == null) {
+                    controller.chatController?.showToolbar(
+                      pangeaMessageEvent?.event ?? event,
+                      pangeaMessageEvent: pangeaMessageEvent,
+                      nextEvent: nextEvent,
+                      prevEvent: prevEvent,
+                    );
+                  }
                 }
-              }
-            : null,
-        child: Text.rich(
-          _renderHtml(
-            parsed,
-            context,
-            TextStyle(fontSize: fontSize, color: textColor),
+              : null,
+          child: Text.rich(
+            _renderHtml(
+              parsed,
+              context,
+              TextStyle(fontSize: fontSize, color: textColor),
+            ),
+            style: TextStyle(fontSize: fontSize, color: textColor),
+            maxLines: limitHeight ? 64 : null,
+            overflow: TextOverflow.clip,
+            selectionColor: textColor.withAlpha(128),
           ),
-          style: TextStyle(fontSize: fontSize, color: textColor),
-          maxLines: limitHeight ? 64 : null,
-          overflow: TextOverflow.clip,
-          selectionColor: textColor.withAlpha(128),
         ),
       ),
     );
@@ -1201,14 +1515,13 @@ class MatrixPill extends StatelessWidget {
       return;
     }
 
-    bool noProfileWarning = false;
     Profile profile;
     try {
       profile = await Matrix.of(
         outerContext,
       ).client.getProfileFromUserId(userId);
     } catch (_) {
-      noProfileWarning = true;
+      // silent-ok: the dialog shows what the mention itself says.
       profile = Profile(userId: userId, displayName: name, avatarUrl: avatar);
     }
     if (!outerContext.mounted) return;
@@ -1216,7 +1529,6 @@ class MatrixPill extends StatelessWidget {
     await UserDialog.show(
       context: outerContext,
       profile: profile,
-      noProfileWarning: noProfileWarning,
       // From the router, NOT `GoRouterState.of` — the message toolbar renders
       // its own copy of the message in an `OverlayEntry`, so a pill in a
       // selected message has no `ModalRoute` above it and this read threw.
@@ -1301,9 +1613,4 @@ extension on String {
 
 extension on dom.Element {
   dom.Element get rootElement => parent?.rootElement ?? this;
-}
-
-extension on String {
-  String get htmlTagName =>
-      replaceAll('<', '').replaceAll('>', '').replaceAll('/', '').split(' ')[0];
 }

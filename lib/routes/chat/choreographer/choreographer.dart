@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/journey_checklist/journey_moments.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_paywall_status_enum.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -14,6 +16,9 @@ import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_controller.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/pangea_message_content_model.dart';
@@ -39,6 +44,12 @@ class Choreographer extends ChangeNotifier {
 
   ChoreoRecordModel? _choreoRecord;
 
+  /// The step each applied correction was recorded as, by the match's
+  /// original. Undoing a correction changes its match, so the step cannot be
+  /// found by comparing matches.
+  final Map<PangeaMatch, ChoreoRecordStepModel> _correctionSteps =
+      Map.identity();
+
   final ValueNotifier<bool> _isFetching = ValueNotifier(false);
 
   Timer? _debounceTimer;
@@ -54,8 +65,14 @@ class Choreographer extends ChangeNotifier {
   StreamSubscription? _updatedMatchSub;
   StreamSubscription? _suggestionSub;
 
-  Choreographer({required this.inputFocus, required this.room}) {
-    _initialize();
+  /// [igcFetch] stands in for the network in tests; the app leaves it unset.
+  Choreographer({
+    required this.inputFocus,
+    required this.room,
+    @visibleForTesting
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? igcFetch,
+  }) {
+    _initialize(igcFetch);
   }
 
   ValueNotifier<bool> get isFetching => _isFetching;
@@ -73,7 +90,9 @@ class Choreographer extends ChangeNotifier {
     return secondsSinceError <= backoffSeconds;
   }
 
-  void _initialize() {
+  void _initialize(
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? igcFetch,
+  ) {
     textController = PangeaTextController(choreographer: this);
     textController.addListener(_onChange);
 
@@ -89,6 +108,8 @@ class Choreographer extends ChangeNotifier {
       () {
         _igcErrorBackoff = ChoreoConstants.defaultErrorBackoffSeconds;
       },
+      composerText: () => textController.text,
+      fetch: igcFetch,
     );
 
     orchestratorController = OrchestratorController(room: room);
@@ -118,12 +139,15 @@ class Choreographer extends ChangeNotifier {
     _suggestionSub ??= orchestratorController.suggestionStream.stream.listen(
       _onUpdateSuggestion,
     );
+    // The lightbulb follows the hint.
+    orchestratorController.hint.addListener(notifyListeners);
   }
 
   void clearWritingAssistance() {
     _lastChecked = null;
     _isFetching.value = false;
     _choreoRecord = null;
+    _correctionSteps.clear();
     igcController.clear();
     _resetDebounceTimer();
     errorService.unblockWritingAssistance();
@@ -146,6 +170,7 @@ class Choreographer extends ChangeNotifier {
     _debounceTimer?.cancel();
 
     igcController.dispose();
+    orchestratorController.hint.removeListener(notifyListeners);
     orchestratorController.dispose();
     errorService.dispose();
     textController.dispose();
@@ -182,6 +207,8 @@ class Choreographer extends ChangeNotifier {
     if (_lastChecked != null && _lastChecked == textController.text) {
       return;
     }
+    // Read before the suggestion reset below, which relabels system edits.
+    final learnerEdit = textController.editType == EditTypeEnum.keyboard;
     // update assistance state from no message => not fetched and vice versa
     if (_lastChecked == null ||
         _lastChecked!.trim().isEmpty ||
@@ -203,6 +230,13 @@ class Choreographer extends ChangeNotifier {
       clearWritingAssistance();
     }
 
+    // _lastChecked is the composer's text before this change. The record takes
+    // each of the learner's edits, so its original text is what they typed.
+    final before = _lastChecked;
+    if (learnerEdit && before != null) {
+      _choreoRecord?.addLearnerEdit(before: before, after: textController.text);
+    }
+
     _lastChecked = textController.text;
     if (errorService.blockWritingAssistance) return;
     if (textController.editType == EditTypeEnum.keyboard) {
@@ -217,44 +251,11 @@ class Choreographer extends ChangeNotifier {
         () => requestWritingAssistance(),
       );
     }
-    textController.editType = EditTypeEnum.keyboard;
   }
 
   Future<void> requestWritingAssistance({bool manual = false}) async {
     if (assistanceState != AssistanceStateEnum.notFetched) return;
-    final SubscriptionPaywallStatus canSendStatus =
-        MatrixState.pangeaController.subscriptionController.paywallStatus;
-
-    if (canSendStatus != SubscriptionPaywallStatus.subscribed) {
-      Logs().w("User is not subscribed to a plan that allows IGC");
-      return;
-    }
-
-    if (MatrixState.pangeaController.userController.userL2 == null ||
-        MatrixState.pangeaController.userController.userL1 == null) {
-      Logs().w("User does not have both L1 and L2 languages set");
-      return;
-    }
-
-    if (!ToolSetting.interactiveGrammar.enabled &&
-        !ToolSetting.interactiveTranslator.enabled) {
-      Logs().w(
-        "Both Interactive Grammar and Interactive Translator are disabled",
-      );
-      return;
-    }
-
-    if (!manual) {
-      if (!ToolSetting.autoIGC.enabled) {
-        Logs().w("Auto IGC is disabled");
-        return;
-      }
-
-      if (_backoffRequest(_lastIgcError, _igcErrorBackoff)) {
-        Logs().w("Backing off IGC request due to recent error");
-        return;
-      }
-    }
+    if (!_mayCheck(manual: manual)) return;
 
     _resetDebounceTimer();
 
@@ -269,8 +270,77 @@ class Choreographer extends ChangeNotifier {
     await _runWritingAssistance();
   }
 
+  /// Whether a check may be sent: requestWritingAssistance is the one place a
+  /// check is requested — by the typing pause, the ring and the send — so a
+  /// session played without help runs none. Callers that were sending go on
+  /// to send.
+  bool _mayCheck({required bool manual}) {
+    if (!room.playLevel.writingAssistanceOn) {
+      Logs().d("Writing assistance is off in a ${room.playLevel.name} session");
+      return false;
+    }
+
+    final SubscriptionPaywallStatus canSendStatus =
+        MatrixState.pangeaController.subscriptionController.paywallStatus;
+
+    if (canSendStatus != SubscriptionPaywallStatus.subscribed) {
+      Logs().w("User is not subscribed to a plan that allows IGC");
+      return false;
+    }
+
+    if (MatrixState.pangeaController.userController.userL2 == null ||
+        MatrixState.pangeaController.userController.userL1 == null) {
+      Logs().w("User does not have both L1 and L2 languages set");
+      return false;
+    }
+
+    if (!manual) {
+      if (!ToolSetting.autoIGC.enabled) {
+        Logs().w("Auto IGC is disabled");
+        return false;
+      }
+
+      if (_backoffRequest(_lastIgcError, _igcErrorBackoff)) {
+        Logs().w("Backing off IGC request due to recent error");
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// A tap on the check button after a check has finished (#8193).
+  ///
+  /// If the learner accepted any of its corrections, the text is no longer
+  /// the text that check was made for, so check the text as it is now: a
+  /// fresh check with no feedback that keeps the accepted corrections and the
+  /// choreo record's steps. The feedback re-run would take those corrections
+  /// back first ([rerunWithFeedback]), and the learner would have to accept
+  /// every one of them again.
+  ///
+  /// If they accepted none, the tap says the check missed something, so send
+  /// that as feedback and the server asks a stronger model.
+  Future<void> recheckWritingAssistance() async {
+    if (!igcController.hasAcceptedMatches) {
+      return rerunWithFeedback(ChoreoConstants.incorrectCompleteIgcFeedback);
+    }
+
+    // requestWritingAssistance runs only from notFetched. Clearing the
+    // finished check's matches and text gets there and leaves the composer
+    // and the choreo record as they are. Ask first whether a check may go
+    // out, so a refused one does not throw the finished check away.
+    if (!_mayCheck(manual: true)) return;
+    igcController.clear();
+    await requestWritingAssistance(manual: true);
+  }
+
   /// Re-runs IGC with user feedback and updates the UI.
   Future<void> rerunWithFeedback(String feedbackText) async {
+    // The feedback is about the last check's answer, whose edits fit only the
+    // text that check was made for. Take back the corrections already applied
+    // so the re-run asks about that text, and its new edits replace them. Sent
+    // with the corrections in, the model was shown edits that no longer fit
+    // the text and patched only what was left (#9898).
+    await igcController.undoAppliedMatches();
     igcController.clearMatches();
     igcController.clearCurrentText();
     MatrixState.pAnyState.closeAllOverlays();
@@ -295,6 +365,18 @@ class Choreographer extends ChangeNotifier {
   }
 
   Future<PangeaMessageContentModel> getMessageContent(String message) async {
+    // From the text being sent, before the tokens load: the send has already
+    // emptied the composer, and the learner may start their next message. The
+    // matches left open (neither accepted nor applied) go with the record.
+    final record = _choreoRecord ??= ChoreoRecordModel(
+      originalText: message,
+      choreoSteps: [],
+      openMatches: [],
+    );
+    record.openMatches.addAll(
+      igcController.openMatches.map((m) => m.updatedMatch),
+    );
+
     TokensResponseModel? tokensResp;
     final l2LangCode =
         MatrixState.pangeaController.userController.userL2?.langCode;
@@ -329,16 +411,9 @@ class Choreographer extends ChangeNotifier {
       tokensResp = res.isValue ? res.result : null;
     }
 
-    // Snapshot any IGC matches that were detected but not resolved by the user
-    // (neither accepted nor automatically corrected).
-    final openMatchesList = igcController.openMatches
-        .map((m) => m.updatedMatch)
-        .toList();
-    _record.openMatches.addAll(openMatchesList);
-
     return PangeaMessageContentModel(
       message: message,
-      choreo: _record,
+      choreo: record,
       tokensSent: tokensResp != null
           ? PangeaMessageTokens(
               tokens: tokensResp.tokens,
@@ -365,13 +440,22 @@ class Choreographer extends ChangeNotifier {
     switch (match.updatedMatch.status) {
       case PangeaMatchStatusEnum.accepted:
       case PangeaMatchStatusEnum.automatic:
+        _record.addRecord(textController.text, match: match.updatedMatch);
+        _correctionSteps[match.originalMatch] = _record.choreoSteps.last;
       case PangeaMatchStatusEnum.viewed:
         _record.addRecord(textController.text, match: match.updatedMatch);
       case PangeaMatchStatusEnum.undo:
-        _record.choreoSteps.removeWhere(
-          (step) =>
-              step.acceptedOrIgnoredMatch?.match == match.updatedMatch.match,
-        );
+        final step = _correctionSteps.remove(match.originalMatch);
+        if (step == null ||
+            !_record.undoCorrection(step, textAfter: textController.text)) {
+          ErrorHandler.logError(
+            e: StateError('Undid a correction the choreo record does not hold'),
+            data: {
+              'hasStep': step != null,
+              'steps': _record.choreoSteps.length,
+            },
+          );
+        }
       default:
         throw Exception("Unhandled match status: ${match.updatedMatch.status}");
     }

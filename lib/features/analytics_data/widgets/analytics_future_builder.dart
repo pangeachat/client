@@ -9,8 +9,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 ///
 /// The naive `FutureBuilder(future: service.getX(...))` inside `build()`
 /// re-runs the read (box reads + deserialization) on every rebuild and flashes
-/// the loading state each time. This widget keeps the doc's contract
-/// (analytics-system.instructions.md, "Key Contracts": subscribe to the
+/// the loading state each time. This widget keeps the dispatcher's rule
+/// (the [AnalyticsUpdateDispatcher] class comment: subscribe to the
 /// construct stream during build) by wrapping a [StreamBuilder] on
 /// [AnalyticsUpdateDispatcher.constructUpdateStream], and re-runs [fetch] only
 /// when that stream emits or when [dependencies] change (compared with

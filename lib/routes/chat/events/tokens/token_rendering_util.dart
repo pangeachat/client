@@ -67,9 +67,9 @@ class TokenRenderingUtil {
     Color? color,
   }) {
     if (!highlight) return child;
-    if (color != null) return highlightBox(color: color, child: child);
+    if (color != null) return HighlightBox(color: color, child: child);
     return Builder(
-      builder: (context) => highlightBox(
+      builder: (context) => HighlightBox(
         color: Theme.of(context).pangea.goldFixedDim,
         child: child,
       ),

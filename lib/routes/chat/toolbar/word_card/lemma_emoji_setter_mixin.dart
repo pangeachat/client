@@ -42,7 +42,8 @@ mixin LemmaEmojiSetter {
     );
   }
 
-  Future<void> setLemmaEmoji(
+  /// Saves [emoji] for the word, and returns whether the learner's room has it.
+  Future<bool> setLemmaEmoji(
     ConstructIdentifier constructId,
     String langCode,
     String emoji,
@@ -56,7 +57,7 @@ mixin LemmaEmojiSetter {
         MatrixState.pangeaController.userController.userL2?.langCodeShort;
     if (language != userL2) {
       // only set emoji for user's L2 language
-      return;
+      return false;
     }
 
     final isFirstSelection = claimEmojiXP(
@@ -77,7 +78,7 @@ mixin LemmaEmojiSetter {
       );
     }
 
-    await MatrixState
+    return MatrixState
         .pangeaController
         .matrixState
         .analyticsDataService
@@ -90,6 +91,7 @@ mixin LemmaEmojiSetter {
     BuildContext context,
     ConstructIdentifier constructId,
     String langCode,
+    String emoji,
     VoidCallback onTap,
   ) async {
     if (InstructionsEnum.setLemmaEmoji.isToggledOff) return;
@@ -108,8 +110,10 @@ mixin LemmaEmojiSetter {
             VocabAnalyticsListTile(
               constructId: constructId,
               langCode: langCode,
-              textColor: theme.colorScheme.surface,
+              textColor: theme.colorScheme.onSurface,
               listen: false,
+              // A tile that isn't listening doesn't read the analytics room.
+              emoji: emoji,
               onTap: () {
                 messenger.hideCurrentSnackBar();
                 onTap();
@@ -119,15 +123,13 @@ mixin LemmaEmojiSetter {
               child: Text(
                 l10n.emojiSelectedSnackbar(constructId.lemma),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.surface,
-                ),
+                style: theme.textTheme.bodyLarge,
               ),
             ),
             IconButton(
               tooltip: L10n.of(context).close,
               icon: const Icon(Icons.close),
-              color: theme.colorScheme.surface,
+              color: theme.snackBarTheme.closeIconColor,
               onPressed: () => messenger.hideCurrentSnackBar(),
             ),
           ],

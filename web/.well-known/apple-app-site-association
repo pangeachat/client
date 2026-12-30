@@ -17,6 +17,14 @@
             "comment": "Web sign-in callback: a sign-in started in the browser finishes there (client#9441)"
           },
           {
+            "/": "/gift/*",
+            "?": {
+              "claim": "web"
+            },
+            "exclude": true,
+            "comment": "A free-year code claimed on the web from the iOS app opens in the browser, since claiming a code inside the iOS app is the unlock Apple 3.1.1 names"
+          },
+          {
             "/": "/*"
           }
         ]

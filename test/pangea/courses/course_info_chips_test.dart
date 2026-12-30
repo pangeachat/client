@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -26,23 +27,9 @@ import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_members_chip.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
-
-/// Skips `initMatrix()` — the chips only want a client to resolve the course
-/// room's activity pin off.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// #8949 — the course info chips count **activities**, not Missions: a Mission
 /// carries anywhere from 1 to 6 of them, so its count said little about how
@@ -123,7 +110,7 @@ void main() {
     // The language chip resolves the learner's own languages through the
     // controller; an unset profile just leaves it untinted.
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -164,6 +151,7 @@ void main() {
     WidgetTester tester,
     QuestOutline value, {
     String? courseRoomId,
+    CourseListRules? listRules,
     bool showActivityCount = true,
   }) async {
     QuestRepo.debugBuildOutline = (_, {String? courseRoomId}) async =>
@@ -171,7 +159,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -180,6 +168,7 @@ void main() {
             body: CourseInfoChips(
               questId,
               courseRoomId: courseRoomId,
+              listRules: listRules,
               showActivityCount: showActivityCount,
               fontSize: 12.0,
               iconSize: 12.0,
@@ -250,7 +239,8 @@ void main() {
     expect(find.text('1 activity'), findsOneWidget);
   });
 
-  testWidgets("the course's activity pin narrows the count", (tester) async {
+  testWidgets("a course with no list of its own counts none of the quest's "
+      'activities (#9828)', (tester) async {
     seedCourseRoom({
       'lo-1': ['a', 'b'],
     });
@@ -263,10 +253,7 @@ void main() {
       courseRoomId: spaceId,
     );
 
-    // lo-1 pinned to two of its three, lo-2 unpinned and so unrestricted — a
-    // count that matches neither the Mission count (2) nor the unpinned
-    // activity count (5).
-    expect(find.text('4 activities'), findsOneWidget);
+    expect(find.text('0 activities'), findsOneWidget);
   });
 
   testWidgets("the course's own copy sets the count, not its pins", (
@@ -295,18 +282,13 @@ void main() {
     expect(find.text('4 activities'), findsOneWidget);
   });
 
-  testWidgets("a non-admin's copy is ignored: the pins still count", (
-    tester,
-  ) async {
+  testWidgets('a damaged list: nothing counts (#9828)', (tester) async {
     seedCourseRoom({
       'lo-1': ['a'],
     });
     final room = client.getRoomById(spaceId)!;
     putPowerLevels(room);
-    putCopy(room, {
-      'lo-2': ['d'],
-    }, sender: kStudent);
-    // A valid copy would count 1; the pin counts 1 + 2.
+    putDamagedCopy(room);
     await pumpChips(
       tester,
       outline([
@@ -316,7 +298,7 @@ void main() {
       courseRoomId: spaceId,
     );
 
-    expect(find.text('3 activities'), findsOneWidget);
+    expect(find.text('0 activities'), findsOneWidget);
   });
 
   testWidgets('a preview with no course room counts what the quest holds', (
@@ -332,9 +314,51 @@ void main() {
     expect(find.text('3 activities'), findsOneWidget);
   });
 
+  testWidgets("a preview counts the course's own list from its room preview "
+      '(#9848)', (tester) async {
+    await pumpChips(
+      tester,
+      outline([
+        group('lo-1', ['a', 'b', 'c']),
+        group('lo-2', ['d', 'e']),
+      ]),
+      listRules: CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-2': ['d'],
+            'lo-1': ['a', 'b'],
+          }),
+        ),
+      ),
+    );
+
+    // The list's a+b and d = 3, not the quest's 5.
+    expect(find.text('3 activities'), findsOneWidget);
+  });
+
+  testWidgets(
+    "a preview of a course whose list can't be read counts none of the "
+    "quest's activities (#9828)",
+    (tester) async {
+      await pumpChips(
+        tester,
+        outline([
+          group('lo-1', ['a', 'b', 'c']),
+          group('lo-2', ['d', 'e']),
+        ]),
+        listRules: const CourseListRules.unreadable(CourseListProblem.damaged),
+      );
+
+      expect(find.text('0 activities'), findsOneWidget);
+    },
+  );
+
   // #9129 — on a narrow course tile the member count wrapped as its own
   // block beside the course chips, centered against them instead of lined up.
-  Future<void> pumpTile(WidgetTester tester) async {
+  Future<void> pumpTile(
+    WidgetTester tester, {
+    CourseListRules? courseListRules,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -350,6 +374,7 @@ void main() {
                 content: CombinedAddCourseTileContent(
                   title: 'Español 101',
                   courseId: questId,
+                  courseListRules: courseListRules,
                   members: 12,
                 ),
               ),
@@ -386,6 +411,29 @@ void main() {
       );
     },
   );
+
+  testWidgets("a preview's course tile counts the course's own list (#9848)", (
+    tester,
+  ) async {
+    QuestRepo.debugBuildOutline = (_, {String? courseRoomId}) async =>
+        Result.value(
+          outline([
+            group('lo-1', ['a', 'b', 'c']),
+          ]),
+        );
+    await pumpTile(
+      tester,
+      courseListRules: CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-1': ['c'],
+          }),
+        ),
+      ),
+    );
+
+    expect(find.text('1 activity'), findsOneWidget);
+  });
 
   testWidgets('a course tile shows the member count while the outline loads', (
     tester,

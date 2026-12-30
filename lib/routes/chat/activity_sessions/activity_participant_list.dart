@@ -29,6 +29,9 @@ class ActivityParticipantList extends StatelessWidget {
   final bool Function(String)? showStarsCard;
   final Set<String> Function(String)? completedGoalsForRole;
 
+  /// See [ActivityParticipantIndicator.nameUnderAvatar].
+  final bool nameUnderAvatar;
+
   /// Tutorial target id for the role grid, or null when this mount isn't the
   /// claimant — the activity summary renders this same list and never claims
   /// it ([TutorialTarget]).
@@ -51,6 +54,7 @@ class ActivityParticipantList extends StatelessWidget {
     this.getOpacity,
     this.showStarsCard,
     this.completedGoalsForRole,
+    this.nameUnderAvatar = false,
     this.tutorialTargetId,
     this.onTutorialTargetMounted,
   });
@@ -86,8 +90,11 @@ class ActivityParticipantList extends StatelessWidget {
                   // activity_v2_mapper). Guard the layout math so it degrades to
                   // an empty grid instead of crashing the whole canvas: with no
                   // roles, rows == 0 and `length / rows` is 0/0 == NaN, and
-                  // NaN.ceil() throws "Unsupported operation: NaN".
-                  final rows = availableRoles.isEmpty
+                  // NaN.ceil() throws "Unsupported operation: NaN". A window a
+                  // few pixels wide leaves no width, and dividing by it gives
+                  // Infinity, which throws the same way.
+                  final rows =
+                      availableRoles.isEmpty || constraints.maxWidth == 0
                       ? 0
                       : (availableRoles.length /
                                 (constraints.maxWidth / minItemWidth))
@@ -105,8 +112,30 @@ class ActivityParticipantList extends StatelessWidget {
                           .take(entriesPerRow)
                           .toList();
 
+                      const gap = 8.0;
+                      final minHeight = !nameUnderAvatar
+                          ? 0.0
+                          : ActivityParticipantIndicator.rowHeight(
+                              context,
+                              names: entries.map((role) => role.name),
+                              cardWidth:
+                                  (constraints.maxWidth -
+                                      gap * (entries.length - 1)) /
+                                  entries.length,
+                              seatTaken: entries.any(
+                                (role) =>
+                                    assignedRoles.containsKey(role.id) ||
+                                    (isSelected?.call(role.id) ?? false),
+                              ),
+                              showsGoals: entries.any(
+                                (role) =>
+                                    role.allGoals.isNotEmpty &&
+                                    (showStarsCard?.call(role.id) ?? false),
+                              ),
+                            );
+
                       return Row(
-                        spacing: 8.0,
+                        spacing: gap,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: entries.map((availableRole) {
                           final selected = isSelected != null
@@ -158,6 +187,8 @@ class ActivityParticipantList extends StatelessWidget {
                               selectable: selectable,
                               shimmer: shimmering,
                               room: room,
+                              nameUnderAvatar: nameUnderAvatar,
+                              minHeight: minHeight,
                               goals: starsMode ? availableRole.allGoals : null,
                               completedGoalIds: starsMode
                                   ? completedGoalsForRole?.call(

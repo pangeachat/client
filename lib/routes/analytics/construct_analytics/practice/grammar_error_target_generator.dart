@@ -19,7 +19,7 @@ class GrammarErrorTargetGenerator {
 
   /// [offline] picks for an offline session: only messages saved on this
   /// device, and no translation, so the exercise goes without its hint. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   static Future<List<AnalyticsPracticeTarget>> get(
     List<ConstructUses> constructs, {
     bool offline = false,
@@ -37,12 +37,13 @@ class GrammarErrorTargetGenerator {
         continue;
       }
 
+      // Not ignIGC: an exercise needs a correction the learner accepted, and
+      // looking up the message of every flagged word would be wasted.
       final errorUses = construct.cappedUses.where(
         (u) =>
             // ignore: deprecated_member_use_from_same_package
             u.useType == ConstructUseTypeEnum.ga ||
             u.useType == ConstructUseTypeEnum.corIGC ||
-            u.useType == ConstructUseTypeEnum.ignIGC ||
             u.useType == ConstructUseTypeEnum.incIGC,
       );
       if (errorUses.isEmpty) continue;
@@ -219,6 +220,12 @@ class GrammarErrorTargetGenerator {
             // The example is shown off the sent message, which is gated to L2
             // above, so it reads as L2 with every correction applied (#8044).
             sentText: originalSent?.text ?? event.body,
+            source: ExampleMessageSource(
+              roomId: event.room.id,
+              eventId: event.eventId,
+              senderId: event.event.senderId,
+              timestamp: event.event.originServerTs,
+            ),
           ),
         ),
       );

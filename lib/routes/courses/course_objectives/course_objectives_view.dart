@@ -3,20 +3,27 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/navigation/course_plan_return.dart';
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
@@ -31,6 +38,7 @@ import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -38,16 +46,19 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/start_p
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_live_state_room_extension.dart';
-import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
+import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
-import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The Activities / Course-plan tab of a selected course (world_v2): the
@@ -80,8 +91,12 @@ class CourseObjectivesList extends StatefulWidget {
   final bool suggestedOnly;
 
   /// With [suggestedOnly], the Mission whose row to draw — the one the
-  /// learner picked from the circles; null draws the current Mission's.
+  /// learner picked from the stars; null draws the current Mission's.
   final String? missionId;
+
+  /// With [suggestedOnly], the inset of whatever holds the list, which the
+  /// activity row's cards scroll out into ([ActivityCarousel.edgeBleed]).
+  final double rowEdgeBleed;
 
   /// Mission headers collapse/expand their carousels (the full course plan
   /// subpage, #8357). Off in previews and the Activities row.
@@ -100,6 +115,7 @@ class CourseObjectivesList extends StatefulWidget {
     this.shrinkWrap = false,
     this.suggestedOnly = false,
     this.missionId,
+    this.rowEdgeBleed = ActivityCarousel.defaultEdgeBleed,
     this.collapsibleMissions = false,
     this.readOnly = false,
     super.key,
@@ -321,7 +337,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
       tutorial: TutorialModel(
         tutorialType: TutorialEnum.coursePlan,
         stepsData: [
-          // Lights the whole course panel — header, Mission circles and Mission
+          // Lights the whole course panel — header, Mission stars and Mission
           // card together — so the step is plainly about THIS course. A
           // full-height target leaves no room beside it, so the card is seated
           // at the bottom of the panel.
@@ -471,54 +487,71 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   /// the same live state the cards render. `recency` stays 0: open sessions
   /// reach this surface through the discovery cache, which carries no
   /// per-session start time. See [rankSuggestedActivities].
+  /// [discussionStandings] is read once per build, for this course
+  /// ([DiscussionClientExtension.discussionStandingsIn]), not per activity.
   PinSignals _signalsFor(
     String activityId,
-    Map<String, MissionXpBreakdown> xpByActivity,
+    Set<String> finished,
+    Map<String, DiscussionStanding> discussionStandings,
   ) => PinSignals(
-    state: _liveStateFor(activityId).state ?? ActivityPinState.available,
-    completionFraction: _finished(xpByActivity, activityId) ? 1.0 : 0.0,
+    state:
+        switch (discussionStandings[activityId]) {
+          final standing? => DiscussionCard.stateOf(standing),
+          null => null,
+        } ??
+        _liveStateFor(activityId).state ??
+        ActivityPinState.available,
+    completionFraction: finished.contains(activityId) ? 1.0 : 0.0,
     pinged: activityId == _pingedActivityId,
   );
 
-  /// The learner's XP per activity from its saved sessions in their current
+  /// The learner's XP per activity from its sessions in their current
   /// language (#9559) — a preview's too, so a course they haven't joined
   /// still shows what they earned in its activities elsewhere. Read once per
   /// build: it walks the rooms.
   Map<String, MissionXpBreakdown> _xpByActivity() =>
       widget.objectivesProvider.client.cachedXpBreakdownByActivity;
 
-  /// Whether the learner has finished [activityId]: any XP from a saved
-  /// session of it in their current language (#9559) — the one rule every
-  /// completed stamp reads.
-  static bool _finished(
+  /// The activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]). Read once per build: it
+  /// walks the rooms.
+  Set<String> _finishedActivityIds() =>
+      widget.objectivesProvider.client.finishedActivityIds;
+
+  /// The XP [activityId]'s card shows: its total from [xpByActivity] once the
+  /// learner has finished it, else none, so the card wears no stamp while
+  /// its only session is still running ([ActivityCarousel.xpByActivity]).
+  static int _shownXp(
     Map<String, MissionXpBreakdown> xpByActivity,
+    Set<String> finished,
     String activityId,
-  ) => (xpByActivity[activityId]?.total ?? 0) > 0;
+  ) => finished.contains(activityId) ? xpByActivity[activityId]?.total ?? 0 : 0;
 
   /// Where a Mission card anchors its language-switch popup.
   static String _languageTargetId(String missionId) =>
       'mission_language_$missionId';
 
-  /// A tap that offers the switch to [language] in [missionId]'s card's
-  /// mismatch popup, then runs [then] once it has switched — on this page's
-  /// own context, so a rebuild under the switch (the outline re-reading in
-  /// the new display language) can't leave it acting on a gone widget.
+  /// A tap that switches the learner's target language to [language], then
+  /// runs [then] — on this page's own context, so a rebuild under the switch
+  /// (the outline re-reading in the new display language) can't leave it
+  /// acting on a gone widget.
   VoidCallback _switchLanguageThen(
     String missionId,
     LanguageModel language,
     VoidCallback then,
-  ) =>
-      () => LanguageMismatchPopup.show(
-        context: context,
-        targetId: _languageTargetId(missionId),
-        message: L10n.of(context).missionLanguageMismatchDesc(
-          CourseLanguageScope.courseLanguageName(widget.room, L10n.of(context)),
-        ),
-        targetLanguage: language,
-        onConfirm: () => WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) then();
-        }),
-      );
+  ) => () async {
+    // No question first: tapping into a course's Can-Do or its practice
+    // is the learner choosing that course's language.
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => MatrixState.pangeaController.userController
+          .updateTargetLanguage(language),
+    );
+    if (result.isError || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) then();
+    });
+  };
 
   void _openMissionDetails(String missionId) => context.go(
     WorkspaceNav.openObjectiveDetail(
@@ -531,18 +564,18 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   void _practiceMission(String missionId) =>
       startPractice(context, ConstructTypeEnum.vocab, missionId: missionId);
 
-  /// Reopen session [roomId] from [missionId]'s card, which rides the URL so
-  /// the course comes back on it (quests.instructions.md, "The Mission on
-  /// show").
+  /// Reopen session [roomId] from [missionId]'s card or its full plan. The
+  /// session takes the card's place, as one started from it does, and the
+  /// Mission rides the URL, so closing it reopens the card on that Mission
+  /// (quests.instructions.md, "The Mission on show"; routing.instructions.md,
+  /// "Closing a panel").
   void _openSession(String roomId, String missionId) {
     PanelEntryIntent.instance.armForSwap();
     final uri = GoRouterState.of(context).uri;
-    context.go(
-      WorkspaceNav.openRoomById(
-        Uri.parse(WorkspaceNav.selectMission(uri, missionId)),
-        roomId,
-      ),
-    );
+    final location = widget.room == null
+        ? WorkspaceNav.openRoomById(uri, roomId)
+        : WorkspaceNav.openCourseSession(uri, roomId);
+    context.go(WorkspaceNav.selectMission(Uri.parse(location), missionId));
   }
 
   /// Whether [missionId]'s city is not open to the learner (org quests doc,
@@ -555,7 +588,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   /// The Missions open to the learner now; null when nothing is closed.
   Set<String>? _openMissionIds() => widget.readOnly
       ? null
-      : CourseObjectiveCircles.openMissionIds(
+      : CourseObjectiveStars.openMissionIds(
           widget.objectivesProvider,
           widget.room,
           DateTime.now(),
@@ -584,7 +617,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
         );
       }
     }
-    return l10n.missionOpensAfter(index > 0 ? index : 1);
+    return l10n.missionOpensAfter(CanDoTerm.singular, index > 0 ? index : 1);
   }
 
   /// A tap on a closed Mission's activity: the explanation, and, when
@@ -646,6 +679,15 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
     bool force = false,
   }) {
     if (widget.readOnly) return;
+    if (ref.plan.activityMode.opensSharedRoom) {
+      final own = Matrix.of(context).client
+          .discussionStandingFor(ref.activityId, courseId: widget.room?.id)
+          .room;
+      if (own != null) {
+        _openSession(own.id, missionId);
+        return;
+      }
+    }
     if (!force) {
       // A closed city explains instead of opening (org quests doc,
       // "Progression"); an activity in two Missions opens if either is open.
@@ -715,7 +757,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
 
     return Semantics(
       label: widget.suggestedOnly
-          ? L10n.of(context).learningObjective
+          ? CanDoTerm.singular
           : L10n.of(context).coursePlan,
       container: true,
       child: ValueListenableBuilder(
@@ -724,11 +766,16 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
           switch (state) {
             case AsyncLoading():
             case AsyncIdle():
-              return const Center(child: CircularProgressIndicator.adaptive());
+              // The course page's Can-Do section shows what it will hold;
+              // the full plan, a long list, keeps the spinner.
+              return widget.suggestedOnly
+                  ? const MissionCardSkeleton()
+                  : const Center(child: CircularProgressIndicator.adaptive());
             case AsyncError(error: final error):
-              return QuestLoadErrorView(
+              return CourseLoadErrorView(
                 error,
-                showAddCourse: widget.room?.isRoomAdmin == true,
+                room: widget.room,
+                objectivesProvider: widget.objectivesProvider,
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -737,12 +784,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
               final groups = widget.objectivesProvider.filteredObjectiveGroups;
               final anchorId = widget.objectivesProvider.anchorMissionId;
               final open = _openMissionIds();
-              if (groups.isEmpty) {
-                return QuestLoadErrorView(
-                  MissingQuestException(),
-                  showAddCourse: widget.room?.isRoomAdmin == true,
-                );
-              }
+              if (groups.isEmpty) return const EmptyCoursePlanView();
 
               // Also on the XP cache, whose loading flag the Mission header
               // shimmers on (#9559).
@@ -753,6 +795,9 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                 ]),
                 builder: (context, _) {
                   final xpByActivity = _xpByActivity();
+                  final finished = _finishedActivityIds();
+                  final discussionStandings = widget.objectivesProvider.client
+                      .discussionStandingsIn(widget.room?.id);
                   if (widget.suggestedOnly) {
                     // The course page's Mission card and its activities
                     // (#9437), ordered by the same Priority matrix the map
@@ -772,7 +817,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       groups: [current],
                       missionGradient:
                           widget.objectivesProvider.missionGradient,
-                      signalsFor: (id) => _signalsFor(id, xpByActivity),
+                      signalsFor: (id) =>
+                          _signalsFor(id, finished, discussionStandings),
                       cap: null,
                       includeOngoing: true,
                       includeCompleted: true,
@@ -780,48 +826,40 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       // where it looks.
                       canStart: (activity) => ActivityCarousel.canStart(
                         availableParticipants: _availableParticipants,
-                        complete: _finished(xpByActivity, activity.activityId),
+                        complete: finished.contains(activity.activityId),
                         live: _liveStateFor(activity.activityId).state != null,
                         roles: activity.plan.req.numberOfParticipants,
                       ),
                     );
-                    final activities = [
+                    final ranked = [
                       for (final suggestion in suggested) suggestion.activity,
                     ];
-                    // Play opens the row's first card, and that card carries a
-                    // small "Up next" in Play's colour (#9559), so the two are
-                    // one thing. The row leads with a session the learner is
-                    // already in — Play reads "Continue activity" and reopens
-                    // it, so a started activity gets finished before a new one
-                    // starts — then a coursemate's open session, then the best
-                    // unfinished activity ("Next activity"), then a finished
-                    // one for another round ("Play again"), then what the
-                    // course can't fill yet. Each Mission keeps to its own
+                    // The row leads with a session the learner is already
+                    // in (#9559), a roleplay's or a discussion's alike, so a
+                    // started activity gets finished before a new one starts;
+                    // then a coursemate's open session, then the best
+                    // unfinished activity, then a finished one for another
+                    // round, then what the course can't fill yet. The row is
+                    // never reordered by mode. Each Mission keeps to its own
                     // activities: a session from another Mission resumes from
                     // that Mission's card or Chats.
-                    final inRow = activities.firstOrNull;
-                    final playTarget = inRow ?? current.activities.firstOrNull;
-                    final ongoingRoomId = inRow == null
-                        ? null
-                        : widget.room?.activeActivityRoomId(inRow.activityId);
-                    final replay =
-                        playTarget != null &&
-                        ongoingRoomId == null &&
-                        _finished(xpByActivity, playTarget.activityId) &&
-                        _liveStateFor(playTarget.activityId).state == null;
-                    final l10n = L10n.of(context);
+                    final activities = ranked;
+                    final lead = ranked.firstOrNull;
+                    // Played and with nothing live: another round.
+                    final leadPlayed =
+                        lead != null &&
+                        widget.room?.activeActivityRoomId(lead.activityId) ==
+                            null &&
+                        finished.contains(lead.activityId) &&
+                        _liveStateFor(lead.activityId).state == null;
                     final hasProgress = widget.room != null;
-                    final position = widget
-                        .objectivesProvider
-                        .filteredObjectiveGroups
-                        .indexOf(current);
                     // A joined course in another language than the
-                    // learner's (#9559): its progress counts only there, so
-                    // the card hides it, and the Mission's detail page and
-                    // its Practice go through the same "switch language?"
-                    // popup a send in such a session does. Its base
-                    // language can't be switched to, so there the link is
-                    // plain and Practice is hidden.
+                    // learner's (#9559) shows the progress last saved for it,
+                    // with no switch line in its place. The Mission's detail
+                    // page and its Practice go through the same "switch
+                    // language?" popup a send in such a session does. Its
+                    // base language can't be switched to, so there the
+                    // statement is plain and Practice is hidden.
                     final room = widget.room;
                     final otherLanguage =
                         room != null &&
@@ -829,15 +867,41 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final switchTo = otherLanguage
                         ? CourseLanguageScope.courseSwitchLanguage(room)
                         : null;
-                    final languageName = otherLanguage
-                        ? CourseLanguageScope.courseLanguageName(room, l10n)
-                        : null;
-                    final closed = _isClosed(current.objective.id, open);
+                    final closed = _isClosed(missionId, open);
+                    final VoidCallback? onPractice = switchTo != null
+                        ? _switchLanguageThen(
+                            missionId,
+                            switchTo,
+                            () => _practiceMission(missionId),
+                          )
+                        : otherLanguage
+                        ? null
+                        : () => _practiceMission(missionId);
+                    final suggestion = ActivityCarousel.suggestedStep(
+                      // A closed city has no next step to point at.
+                      interactive: !widget.readOnly && !closed,
+                      canPractice: onPractice != null,
+                      leadActivityId: lead?.activityId,
+                      leadPlayed: leadPlayed,
+                    );
+                    final allGroups =
+                        widget.objectivesProvider.filteredObjectiveGroups;
                     return MissionCard(
+                      starsTotal: allGroups.length,
+                      starsEarned: allGroups
+                          .where(
+                            (g) =>
+                                widget.objectivesProvider
+                                    .missionProgress(g.objective.id)
+                                    ?.satisfied ==
+                                true,
+                          )
+                          .length,
                       group: current,
-                      index: position < 0 ? null : position + 1,
                       closed: closed,
-                      opensLine: closed ? _opensLine(l10n, current) : null,
+                      opensLine: closed
+                          ? _opensLine(L10n.of(context), current)
+                          : null,
                       onEnterEarly: closed && Environment.travelCostEnabled
                           ? () => _enterEarly(current)
                           : null,
@@ -847,23 +911,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
                           : null,
-                      breakdown: hasProgress
-                          ? widget.objectivesProvider.missionXpBreakdown(
-                              missionId,
-                              byActivity: xpByActivity,
-                            )
-                          : null,
-                      onPlay: widget.readOnly || playTarget == null
-                          ? null
-                          : ongoingRoomId != null
-                          ? () => _openSession(ongoingRoomId, missionId)
-                          : () => _openActivity(playTarget, missionId),
-                      playLabel: ongoingRoomId != null
-                          ? l10n.missionContinueActivity
-                          : replay
-                          ? l10n.playAgain
-                          : l10n.missionNextActivity,
-                      playTarget: playTarget?.plan.title,
                       onDetails: !hasProgress || widget.readOnly
                           ? null
                           : switchTo != null
@@ -875,23 +922,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                           : otherLanguage
                           ? null
                           : () => _openMissionDetails(missionId),
-                      // In another language, Practice first offers the
-                      // switch; in the learner's base language, which can't
-                      // be switched to, there is nothing to practise, so it
-                      // is hidden — as on the Mission's detail page.
-                      onPractice: switchTo != null
-                          ? _switchLanguageThen(
-                              missionId,
-                              switchTo,
-                              () => _practiceMission(missionId),
-                            )
-                          : otherLanguage
-                          ? null
-                          : () => _practiceMission(missionId),
-                      otherLanguageName: languageName,
-                      onSwitchLanguage: switchTo == null || widget.readOnly
-                          ? null
-                          : _switchLanguageThen(missionId, switchTo, () {}),
                       // The popup's anchor, registered only when there is a
                       // switch to offer.
                       languageTargetId: switchTo == null
@@ -902,9 +932,18 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       loading: widget.objectivesProvider.progressLoading,
                       // The Mission's activities live in its card: they
                       // are what fills it (#9420).
-                      activities: activities.isEmpty
+                      activities: activities.isEmpty && onPractice == null
                           ? null
                           : ActivityCarousel(
+                              // In another language, Practice first offers
+                              // the switch; in the learner's base language,
+                              // which can't be switched to, there is nothing
+                              // to practise, so it is hidden, as on the
+                              // Mission's detail page.
+                              onPractice: onPractice,
+                              practiceWordCount: current.lemmas.length,
+                              glowPractice: suggestion.practice,
+                              glowActivityId: suggestion.activityId,
                               activities: activities,
                               onTap: (activity) {
                                 // A session the learner is in reopens its
@@ -918,14 +957,13 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                                 }
                               },
                               xpByActivity: (id) =>
-                                  xpByActivity[id]?.total ?? 0,
+                                  _shownXp(xpByActivity, finished, id),
                               liveStateByActivity: _liveStateFor,
                               availableParticipants: _availableParticipants,
                               pingedActivityId: _pingedActivityId,
-                              highlightedActivityId: widget.readOnly
-                                  ? null
-                                  : inRow?.activityId,
                               interactive: !widget.readOnly,
+                              courseId: widget.room?.id,
+                              edgeBleed: widget.rowEdgeBleed,
                             ),
                     );
                   }
@@ -933,7 +971,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                   // joined course, and Missions are reused across quests (#7771).
                   final hasProgress =
                       widget.room != null &&
-                      widget.objectivesProvider.hasResolvedProgress;
+                      widget.objectivesProvider.hasProgressToShow;
                   // The pinged activity's section, for the card badge and the
                   // floating ping-bar. A ping for an activity no longer in the
                   // plan resolves to no badge at all.
@@ -969,7 +1007,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       (_) => _scrollToSection(returnSectionKey, animate: false),
                     );
                   }
-                  final classIndex = CourseObjectiveCircles.classLocationIndex(
+                  final classIndex = CourseObjectiveStars.classLocationIndex(
                     groups,
                     DateTime.now(),
                     trip: widget.objectivesProvider.trip,
@@ -1014,10 +1052,12 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                             : null,
                         onTap: (activity) =>
                             _openActivity(activity, group.objective.id),
-                        xpByActivity: (id) => xpByActivity[id]?.total ?? 0,
+                        xpByActivity: (id) =>
+                            _shownXp(xpByActivity, finished, id),
                         liveStateByActivity: _liveStateFor,
                         availableParticipants: _availableParticipants,
                         interactive: !widget.readOnly,
+                        courseId: widget.room?.id,
                       );
                     },
                   );
@@ -1098,79 +1138,289 @@ class _PingedActivityBar extends StatelessWidget {
   }
 }
 
+/// [QuestLoadErrorView] with the actions of a joined course, for the course
+/// page and its low phone panel alike. A preview ([room] null) offers none: its
+/// retry would read the same preview again.
+class CourseLoadErrorView extends StatelessWidget {
+  final Object error;
+  final Room? room;
+  final QuestObjectivesLoader objectivesProvider;
+
+  /// See [QuestLoadErrorView.compact].
+  final bool compact;
+
+  const CourseLoadErrorView(
+    this.error, {
+    required this.room,
+    required this.objectivesProvider,
+    this.compact = false,
+    super.key,
+  });
+
+  /// Builds [course]'s Can-Do list from the quest its admin confirmed, the
+  /// way "Add a course plan" saves one, which asks the server again first.
+  /// The saved list's arrival reloads the page. A failure is shown and loads
+  /// again, which shows the missing-course state for a quest that has since
+  /// gone; so does a list the server turned out to have, which is kept and
+  /// shown in place of a new one.
+  Future<void> _confirmQuest(
+    BuildContext context,
+    Room course,
+    QuestPlan quest,
+  ) async {
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => course.addCourseToSpace(
+        quest.id,
+        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
+      ),
+    );
+    if (!context.mounted) return;
+    if (result.isError || result.result == true) objectivesProvider.retryLoad();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final course = room;
+    return QuestLoadErrorView(
+      error,
+      compact: compact,
+      showAddCourse: course?.isRoomAdmin == true,
+      onRetry: course == null
+          ? null
+          : () {
+              objectivesProvider.retryLoad();
+              CourseReloadRequests.request();
+            },
+      onConfirmQuest: course == null
+          ? null
+          : (quest) => _confirmQuest(context, course, quest),
+    );
+  }
+}
+
 /// The course plan's failed-load state. A missing quest (#7479) offers an
-/// admin the re-select CTA and tells everyone else the course is gone (#380).
+/// admin the re-select CTA and tells everyone else to ask their teacher
+/// (#380). A Can-Do list the server says the course does not have asks an
+/// admin to confirm the course's quest ([onConfirmQuest]; client#9828,
+/// client#10346). A damaged one tells a member to ask their teacher. Any
+/// other failure offers [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
   final bool showAddCourse;
 
+  /// Loads again after a failure that may pass, such as a lost connection or a
+  /// list that is not there yet; null offers none.
+  final VoidCallback? onRetry;
+
+  /// Builds the Can-Do list of a course that has none from the quest its
+  /// admin confirmed; null offers none.
+  final ValueChanged<QuestPlan>? onConfirmQuest;
+
+  /// For the low phone panel, whose body is about 92 px high: the button stays
+  /// in view and the message scrolls in what is left. Needs a bounded height.
+  final bool compact;
+
+  /// The least height that stacks a line of text on a button.
+  static const double _stackedMinHeight = 72.0;
+
+  /// The most of the compact form its button may take; a full-size button fits
+  /// in it at a phone's normal height.
+  static const double _maxButtonShare = 0.6;
+
   const QuestLoadErrorView(
     this.error, {
     super.key,
     required this.showAddCourse,
+    required this.onRetry,
+    this.onConfirmQuest,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (error is MissingQuestException) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            spacing: 12.0,
-            children: [
-              Semantics(
-                container: true,
-                child: Text(
-                  L10n.of(context).missingCourseOutline,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
-                ),
-              ),
-              // The next step: an admin re-selects; a member can't, so they
-              // are pointed at who can.
-              Text(
-                showAddCourse
-                    ? L10n.of(context).pickNewCoursePlan
-                    : L10n.of(context).askTeacherForNewCourse,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
-              ),
-              if (showAddCourse)
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.tonalIcon(
-                    onPressed: () => context.go(
-                      WorkspaceNav.openCoursePage(
-                        GoRouterState.of(context).uri,
-                        RoomSubpageEnum.addcourse,
-                      ),
-                    ),
-                    icon: Icon(Icons.map_outlined, size: 20.0),
-                    label: Text(L10n.of(context).addCoursePlan),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                      padding: const EdgeInsets.symmetric(vertical: 14.0),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+    final error = this.error;
+    final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final onRetry = this.onRetry;
+    final onConfirmQuest = this.onConfirmQuest;
+    final questToConfirm =
+        error is CourseListUnreadableException &&
+            error.problem == CourseListProblem.missing &&
+            showAddCourse &&
+            onConfirmQuest != null
+        ? error.questToConfirm
+        : null;
+    // An admin whose list is damaged is offered a retry below, never a
+    // button that writes over it (client#10346).
+    final String? reselectMessage = switch (error) {
+      MissingQuestException() => l10n.missingCourseOutline,
+      CourseListUnreadableException(problem: CourseListProblem.damaged)
+          when !showAddCourse =>
+        error.message(l10n),
+      _ => null,
+    };
+
+    final String message;
+    // The next step, under a message with no retry of its own.
+    String? nextStep;
+    Widget? action;
+    if (questToConfirm != null && onConfirmQuest != null) {
+      message = (error as CourseListUnreadableException).message(l10n);
+      nextStep = l10n.confirmCourseQuestPrompt(questToConfirm.name);
+      action = _LoadErrorButton(
+        onPressed: () => onConfirmQuest(questToConfirm),
+        icon: Icons.check,
+        label: l10n.confirmCourseQuest,
+      );
+    } else if (reselectMessage != null) {
+      message = reselectMessage;
+      // An admin re-selects; a member can't, so they are pointed at who can.
+      nextStep = showAddCourse
+          ? l10n.pickNewCoursePlan
+          : l10n.askTeacherForNewCourse;
+      if (showAddCourse) {
+        action = _LoadErrorButton(
+          onPressed: () => context.go(
+            WorkspaceNav.openCoursePage(
+              GoRouterState.of(context).uri,
+              RoomSubpageEnum.addcourse,
+            ),
           ),
+          icon: Icons.map_outlined,
+          label: l10n.addCoursePlan,
+        );
+      }
+    } else {
+      message = error is CourseListUnreadableException
+          ? error.message(l10n)
+          : error.toLocalizedString(context);
+      if (onRetry != null) {
+        action = TextButton(onPressed: onRetry, child: Text(l10n.tryAgain));
+      }
+    }
+
+    final messageStyle = compact
+        ? theme.textTheme.bodyMedium
+        : theme.textTheme.bodyLarge;
+    final text = Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: compact ? 0.0 : 12.0,
+      children: [
+        if (nextStep == null)
+          ErrorIndicator(message: message)
+        else ...[
+          Semantics(
+            container: true,
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: messageStyle?.copyWith(color: theme.colorScheme.outline),
+            ),
+          ),
+          Text(
+            nextStep,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
+          ),
+        ],
+      ],
+    );
+
+    if (compact) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final message = Expanded(
+              child: Center(child: SingleChildScrollView(child: text)),
+            );
+            // A phone on its side leaves room for one line only.
+            if (constraints.maxHeight < _stackedMinHeight) {
+              return Row(
+                children: [
+                  message,
+                  if (action != null)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * _maxButtonShare,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        // Without the space around it that a button normally
+                        // keeps, it hardly has to shrink.
+                        child: Theme(
+                          data: theme.copyWith(
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          child: action,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                message,
+                // At a large text size the button shrinks to its share, so it
+                // never pushes the message or itself out of view.
+                if (action != null)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: constraints.maxHeight * _maxButtonShare,
+                    ),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: action),
+                  ),
+              ],
+            );
+          },
         ),
       );
     }
-
     return Center(
-      child: ErrorIndicator(message: error.toLocalizedString(context)),
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: action is _LoadErrorButton
+              ? CrossAxisAlignment.stretch
+              : CrossAxisAlignment.center,
+          spacing: 12.0,
+          children: [text, ?action],
+        ),
+      ),
     );
   }
+}
+
+/// The filled button of [QuestLoadErrorView].
+class _LoadErrorButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  final IconData icon;
+  final String label;
+
+  const _LoadErrorButton({
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonalIcon(
+    onPressed: onPressed,
+    icon: Icon(icon, size: 20.0),
+    label: Text(label),
+    style: FilledButton.styleFrom(
+      backgroundColor: Theme.of(context).colorScheme.primary,
+      foregroundColor: Theme.of(context).colorScheme.onPrimary,
+      padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+    ),
+  );
 }

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 
 /// Regression test for #7756: XP gain/loss animations stopped showing on
@@ -77,9 +77,7 @@ void main() {
       () {
         // Enough correct uses to push the construct past the flower cap.
         final pastCap = List.generate(
-          (AnalyticsConstants.xpForFlower ~/
-                  ConstructUseTypeEnum.corLM.pointValue) +
-              2,
+          (kXpForFlower ~/ ConstructUseTypeEnum.corLM.pointValue) + 2,
           (_) => use(ConstructUseTypeEnum.corLM),
         );
         final construct = ConstructUses(
@@ -91,7 +89,7 @@ void main() {
 
         // The construct's points are capped, so one more use changes the
         // capped total by 0 — the delta the animation used to (wrongly) show.
-        expect(construct.points, AnalyticsConstants.xpForFlower);
+        expect(construct.points, kXpForFlower);
         final before = construct.points;
         construct.addUses([use(ConstructUseTypeEnum.corLM)]);
         final cappedDelta = construct.points - before;

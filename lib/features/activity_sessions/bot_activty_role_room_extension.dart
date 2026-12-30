@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
@@ -133,6 +134,36 @@ extension BotActivtyRoleRoomExtension on Room {
         botInvited: botMembership == Membership.invite.name,
         botUserId: BotName.byEnvironment,
       ),
+    );
+  }
+
+  /// Whether the homeserver's copy of this session's roles gives the bot a
+  /// seat, read once with a direct GET rather than from the app's synced
+  /// copy. The play-with-bot dialog asks this when its wait runs out: the app
+  /// can be too busy, or just back from the background, to have taken in a
+  /// seat the server already holds, and that is no failure.
+  ///
+  /// No roles event yet (404) is a real "no". Any other failure throws, for
+  /// the caller to report. Membership is not checked: this is one read, and
+  /// the app's own seat check ([botHasActivityRole]) still decides when the
+  /// dialog closes. A caller that knows the bot is out of the room (its
+  /// invite failed) must not take a "yes" here as the bot's seat: the roles
+  /// keep the entry of a bot that left (#8099).
+  Future<bool> botSeatedOnServer() async {
+    final Map<String, Object?> content;
+    try {
+      content = await client.getRoomStateWithKey(
+        id,
+        PangeaEventTypes.activityRole,
+        '',
+      );
+    } on MatrixException catch (e) {
+      if (e.error == MatrixError.M_NOT_FOUND) return false;
+      rethrow;
+    }
+    return botHoldsLiveSeat(
+      ActivityRolesModel.fromJson(content).roles.values,
+      BotName.byEnvironment,
     );
   }
 

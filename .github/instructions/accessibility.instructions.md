@@ -5,19 +5,11 @@ description: "Accessibility design intent and audit-coverage strategy for the cl
 
 # Accessibility — Design Intent
 
-We build for screen-reader, keyboard, and low-vision users as a first-class requirement, not a retrofit. Institutional buyers and the WL360 studies treat accessibility as a procurement gate, so **audit-ready (WCAG 2.1 AA)** is a product target.
+We build for screen-reader, keyboard, and low-vision users as a first-class requirement, not a retrofit. Institutional buyers and the WL360 studies treat accessibility as a procurement gate, so **audit-ready (WCAG 2.1 AA)** is a product target. The shared [UI standard](../../../.github/.github/instructions/ui-standard.instructions.md#accessible) sets what holds on every screen for screen-reader, keyboard-only and low-vision users; this doc says how the app meets it.
 
 ## The one fact that shapes everything
 
 The app renders to a single opaque `<canvas>`. Nothing reaches assistive tech until we explicitly author a name and role for it, element by element as the UI is built — accessibility is an act of authoring, not a setting switched on later. The per-widget rules live in [playwright-testing.instructions.md § Widget testability](playwright-testing.instructions.md). The omission that hides an element from a test hides it from a real screen-reader user in the same way.
-
-## What "audit-ready" means
-
-Three independent checks; all must hold.
-
-- **Screen reader** — every interactive element announces what it is and does; images are described or marked decorative; reading order makes sense.
-- **Keyboard alone** — every action is reachable and triggerable without a mouse; focus is always visible and never trapped.
-- **Low vision** — sufficient contrast, text survives zoom/resize, nothing conveyed by color alone.
 
 ## Text scaling
 
@@ -67,11 +59,11 @@ We run axe-core (WCAG 2.1 AA) against the semantics overlay. Two decisions shape
 - **A11y auditing is decoupled from functional tests and covers more surfaces.** We don't script a click-through per surface. Because the URL is the workspace, an audit deep-links straight to a surface, so a surface gets accessibility coverage whether or not it has a functional spec.
 - **A surface that never rendered passes vacuously.** axe over an empty or un-woken semantics tree reports zero violations — a false pass, not conformance. An audit must confirm its surface is actually present in the tree (the map must be woken first) before its result counts; an audit that cannot reach its surface fails rather than silently passing.
 
-Beyond axe, two **deterministic** structural checks also gate the build (no pixel judgment needed): keyboard reachability + no-trap (Tab reaches several distinct controls, focus not pinned), and a non-empty page title — see [`e2e/scripts/a11y-structure.spec.ts`](../../e2e/scripts/a11y-structure.spec.ts). **Contrast cannot be gated**: screenshot sampling can't reliably separate text from non-text glyphs on the canvas, so [`a11y-contrast.spec.ts`](../../e2e/scripts/a11y-contrast.spec.ts) emits non-gating review *candidates*, not verdicts. Everything else still closes only through **manual passes**: actual screen-reader output, true focus visibility, confirmed contrast/zoom, and mobile. Treat automation as the floor, not the proof; fix an unnamed control in Dart, never allowlist a violation (permanent product debt).
+Beyond axe, two **deterministic** structural checks also fail the post-deploy and nightly Playwright run (no pixel judgment needed): keyboard reachability + no-trap (Tab reaches several distinct controls, focus not pinned), and a non-empty page title — see [`e2e/scripts/a11y-structure.spec.ts`](../../e2e/scripts/a11y-structure.spec.ts). **Contrast cannot be gated**: screenshot sampling can't reliably separate text from non-text glyphs on the canvas, so [`a11y-contrast.spec.ts`](../../e2e/scripts/a11y-contrast.spec.ts) emits non-gating review *candidates*, not verdicts. Everything else still closes only through **manual passes**: actual screen-reader output, true focus visibility, confirmed contrast/zoom, and mobile. Treat automation as the floor, not the proof; fix an unnamed control in Dart, never allowlist a violation (permanent product debt).
 
 ### Source-level naming gate
 
-axe only sees the surfaces it renders. A complementary **source check** — [`scripts/a11y_floor_check.py`](../../scripts/a11y_floor_check.py), a job in [`integrate.yaml`](../workflows/integrate.yaml) — scans the whole `lib/` tree and **fails the build** if any interactive control or image is missing an accessible name or an explicit decorative marker. It covers every control in the codebase the moment it is written, not just the ~8 audited surfaces, which is how this class of gap (a button on an un-audited screen) is caught now. It proves a name is *present*, not that it is *good*: the manual passes still validate real screen-reader output. Genuine false positives (for example an image inside an ancestor `ExcludeSemantics`) take `// a11y-ignore: <reason>` on the constructor line — prefer adding the affordance.
+axe only sees the surfaces it renders. A complementary **source check** — [`scripts/a11y_floor_check.py`](../../scripts/a11y_floor_check.py), a job in [`integrate.yaml`](../workflows/integrate.yaml) — scans the whole `lib/` tree and **fails the build** if an `IconButton`, a `FloatingActionButton` or an image is missing an accessible name or an explicit decorative marker. It covers those widgets across the codebase the moment they are written, not just the ~8 audited surfaces, which is how this class of gap (a button on an un-audited screen) is caught now. It proves a name is *present*, not that it is *good*: the manual passes still validate real screen-reader output. Genuine false positives (for example an image inside an ancestor `ExcludeSemantics`) take `// a11y-ignore: <reason>` on the constructor line — prefer adding the affordance.
 
 ## Naming contracts
 

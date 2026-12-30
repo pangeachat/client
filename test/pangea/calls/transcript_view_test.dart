@@ -15,6 +15,7 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/features/subscription/widgets/locked_preview_banner.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/shimmer_box.dart';
@@ -37,6 +38,7 @@ import 'package:fluffychat/routes/chat/calls/turn_timeline.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
@@ -49,30 +51,6 @@ const _callKey = r'$membership:fakeServer.notExisting';
 const _callStart = 1787994000000;
 const _me = '@test:fakeServer.notExisting';
 const _peer = '@peer:fakeServer.notExisting';
-
-/// Skips `initMatrix()` — push, notification listeners and the Pangea
-/// controller wiring are all irrelevant here and none of them stand up
-/// under `flutter test`. Only needed for the recordings tests below, which
-/// render an `AudioPlayerWidget` and so need a real `Matrix.of(context)` to
-/// answer -- every other test in this file renders `CallTranscriptView`
-/// directly and never reaches for one. Same bootstrap as
-/// `incoming_call_banner_test.dart`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// A stand-in for the merged recording's [AudioPlayer]: there is no audio
 /// backend under `flutter test`, so `setFilePath`/playback would throw and no
@@ -650,6 +628,68 @@ void main() {
       // anybody said is the zero.
       expect(find.text('0:00'), findsOneWidget);
       expect(find.text('1:14'), findsOneWidget);
+    });
+
+    // A word card opened from a transcript word keeps clear of the box
+    // marked by [MessageCardClearance]. That box must be the whole turn or
+    // half, its speaker line and time included, or the card covers them.
+    Finder clearanceAround(String text) => find.ancestor(
+      of: find.text(text, findRichText: true).first,
+      matching: find.byType(MessageCardClearance),
+    );
+
+    testWidgets('a word card keeps clear of a turn\'s time, not only its '
+        'words', (tester) async {
+      await pump(
+        tester,
+        serving([
+          half(_me, texts: ['hola'], atMs: [_callStart]),
+          half(_peer, texts: ['muy bien'], atMs: [_callStart + 74000]),
+        ]),
+      );
+
+      for (final (words, stamp) in [('hola', '0:00'), ('muy bien', '1:14')]) {
+        final marker = clearanceAround(words);
+        expect(marker, findsOneWidget, reason: 'one box per turn');
+        expect(
+          find.descendant(of: marker, matching: find.text(stamp)),
+          findsOneWidget,
+          reason: 'the turn\'s time is inside the box the card clears',
+        );
+      }
+    });
+
+    testWidgets('a word card keeps clear of a whole half: its name and every '
+        'segment', (tester) async {
+      await pump(
+        tester,
+        serving([
+          half(_me, texts: ['hola', 'que tal']),
+          half(_peer, texts: ['muy bien gracias']),
+        ]),
+      );
+
+      final marker = clearanceAround('hola');
+      expect(marker, findsOneWidget);
+      expect(
+        find.descendant(of: marker, matching: find.text('You')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: marker,
+          matching: find.text('que tal', findRichText: true),
+        ),
+        findsWidgets,
+      );
+      expect(
+        find.descendant(
+          of: marker,
+          matching: find.text('muy bien gracias', findRichText: true),
+        ),
+        findsNothing,
+        reason: 'the other speaker\'s half is not part of it',
+      );
     });
 
     testWidgets('the clock starts at the first turn, whoever spoke it', (
@@ -2289,7 +2329,7 @@ void main() {
       AudioEventFetcher? audioFetcher,
     }) async {
       await tester.pumpWidget(
-        _TestMatrix(
+        TestMatrix(
           clients: [client],
           store: store,
           child: MaterialApp(
@@ -3929,7 +3969,7 @@ void main() {
       expect(timeline.isPlaying, isNotNull);
       expect(timeline.onSeekTurn, isNotNull);
 
-      final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+      final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
       // Capture the FIRST ownership the tap claims. The seek claims the merged
       // event synchronously (before its own load), but the load then FAILS in
       // this homeserver-less test, which releases ownership again -- so the
@@ -4257,7 +4297,7 @@ void main() {
         await tester.pump();
         expect(fake.pauseCount, greaterThan(0));
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         matrixState.audioPlayer = null;
         matrixState.voiceMessageEventId.value = null;
         await tester.pumpAndSettle();
@@ -4422,7 +4462,7 @@ void main() {
           mergedFileLoader: (_) => loader.future,
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         // Read straight off the shared notifier, which survives MatrixState
         // teardown (it is not disposed there).
         final ownership = matrixState.voiceMessageEventId;
@@ -4472,7 +4512,7 @@ void main() {
           mergedFileLoader: (_) => loader.future,
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
 
         // Tap a turn -> startMergedPlayer(p1) claims $merged and blocks on the
         // (hanging) download.
@@ -4605,7 +4645,7 @@ void main() {
           mergedFileLoader: (_) => loader.future,
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         final ownership = matrixState.voiceMessageEventId;
 
         // Bar-play claims the merged id (download hangs, observation attached).
@@ -4661,7 +4701,7 @@ void main() {
 
         // Merged playback recovers by another path (modelled by a fresh owned,
         // playing shared player under the merged id).
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         final recovered = _FakeAudioPlayer();
         matrixState.audioPlayer = recovered;
         matrixState.voiceMessageEventId.value = r'$merged';
@@ -4787,7 +4827,7 @@ void main() {
         // the pending download.
         await tester.tap(find.byIcon(Icons.play_circle));
         await tester.pump();
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         expect(matrixState.voiceMessageEventId.value, r'$merged');
 
         // Tap the 'me' turn (audioStart 1000ms) WHILE the start is loading.
@@ -5093,7 +5133,7 @@ void main() {
           mergedFileLoader: (_) => loader.future,
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
 
         // Tap a turn: startMergedPlayer(p1) claims $merged, attaches
         // observation to p1, then blocks on the hanging download.
@@ -5167,7 +5207,7 @@ void main() {
         );
         expect(mergedPlayer(), findsOneWidget);
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         final fake = _FakeAudioPlayer();
         // The merge is only shown beside the halves it covers (client#9173),
         // so the per-device rows are mounted. They attach to the shared player
@@ -5225,7 +5265,7 @@ void main() {
         );
         expect(mergedPlayer(), findsOneWidget);
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         final fake = _FakeAudioPlayer();
         // The merge is only shown beside the halves it covers (client#9173),
         // so the per-device rows are mounted. They attach to the shared player
@@ -5290,7 +5330,7 @@ void main() {
         mergedFileLoader: (_) => loader.future,
       );
 
-      final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+      final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
 
       // Bar-start in flight: it claims $merged + attaches to p1, then hangs on
       // the download.
@@ -5365,7 +5405,7 @@ void main() {
         );
         expect(mergedPlayer(), findsOneWidget);
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         final fake = _FakeAudioPlayer();
         matrixState.voiceMessageEventId.value = r'$merged';
         matrixState.audioPlayer = fake;
@@ -5526,7 +5566,7 @@ void main() {
           mergedFileLoader: (_) => loader.future,
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
 
         // Tap a turn -> the merged player is created, claims $merged and is
         // observed, then blocks on the hanging download.
@@ -5572,7 +5612,7 @@ void main() {
           serving(karaokeFixture(meAudio, peerAudio)),
         );
 
-        final matrixState = tester.state<MatrixState>(find.byType(_TestMatrix));
+        final matrixState = tester.state<MatrixState>(find.byType(TestMatrix));
         // Install an owned, loaded merged player directly (as E1/E2 do).
         final p1 = _FakeAudioPlayer();
         matrixState.audioPlayer = p1;

@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
+import 'package:fluffychat/features/analytics/analytics_history_page.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -14,8 +14,11 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
@@ -23,6 +26,7 @@ import 'package:fluffychat/features/analytics_data/analytics_update_service.dart
 import 'package:fluffychat/features/analytics_data/blocked_constructs_cache.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -42,6 +46,9 @@ class AnalyticsStreamUpdate {
   /// [XPGainedEvent.totalPoints]. Read only by the XP gain/loss animation.
   final int totalPoints;
 
+  /// Constructs just blocked, and constructs just restored. Kept apart
+  /// because listeners react differently: the vocab list drops what was
+  /// blocked, the blocked-vocab page drops what was restored.
   final Set<ConstructIdentifier>? blockedConstructs;
   final Set<ConstructIdentifier>? restoredConstructs;
 
@@ -89,6 +96,12 @@ class AnalyticsDataService {
   /// the account's open span + tracker).
   String? get accountUserId => _accountClient.userID;
 
+  /// Whether this is the account the app shows.
+  bool get isActiveAccount =>
+      MatrixState.isPangeaControllerInitialized &&
+      MatrixState.pangeaController.userController.client.userID ==
+          accountUserId;
+
   /// The account's current bearer, for the best-effort dosage lane. Read live
   /// for the same reason as [accountUserId]: tokens refresh mid-session, and a
   /// snapshot taken at construction would post a heartbeat flush under a stale
@@ -129,16 +142,35 @@ class AnalyticsDataService {
   @visibleForTesting
   final Completer<void> databaseReady = Completer<void>();
 
+  /// Counts init runs: one when the service starts and one per
+  /// [reinitialize]. Only the newest run ends init.
+  int _initRuns = 0;
+
+  /// Completes when the init run under way ends, however it ends.
+  Completer<void> _initRunEnded = Completer<void>()..complete();
+
+  /// Completes when [dispose] starts, on sign-out or when the app tears down.
+  /// From then on an init run stops instead of opening the store or waiting
+  /// for a login, because dispose deletes the store.
+  final Completer<void> _disposing = Completer<void>();
+
   AnalyticsDataService(
     this._accountClient, {
     Future<AnalyticsDatabase> Function(String name)? databaseBuilder,
   }) : _databaseBuilder = databaseBuilder ?? analyticsDatabaseBuilder {
     updateDispatcher = AnalyticsUpdateDispatcher(this);
     updateService = AnalyticsUpdateService(this);
-    _initDatabase(_accountClient);
+    // Sign-out can stop this run, which then ends init with the sign-out error
+    // and throws it. Nothing awaits this run, so any other error it throws
+    // reaches the uncaught-error handler and is reported.
+    // silent-ok: the sign-out error is never reported, and init already has it.
+    _runInit(_accountClient).onError<AnalyticsDatabaseClosedException>(
+      (_, _) {},
+      test: (e) => e.closedBySignOut,
+    );
   }
 
-  static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
+  static const int _morphUnlockXP = kXpForGreens;
 
   int _cacheVersion = 0;
   int _derivedCacheVersion = -1;
@@ -150,10 +182,28 @@ class AnalyticsDataService {
   /// published as that language's (#8582).
   String? _cachedDerivedLanguage;
 
+  /// Whether sign-out deleted the store, leaving [_analyticsClient] null for
+  /// good.
+  bool _storeDeleted = false;
+
   _AnalyticsClient get _analyticsClientGetter {
-    assert(_analyticsClient != null);
-    return _analyticsClient!;
+    if (_storeDeleted) throw _closedBySignOut;
+    final analyticsClient = _analyticsClient;
+    // Null until the store first opens, and still null if that open failed:
+    // init then ends with the failure, which the builder reported, and a
+    // reload opens the store again. A reload whose open fails leaves the
+    // store before it in place.
+    if (analyticsClient == null) {
+      throw AnalyticsDatabaseClosedException(_storeName);
+    }
+    return analyticsClient;
   }
+
+  String get _storeName => '${_accountClient.clientName}_analytics';
+
+  /// What a read or a reload gets once sign-out has deleted the store.
+  AnalyticsDatabaseClosedException get _closedBySignOut =>
+      AnalyticsDatabaseClosedException(_storeName, closedBySignOut: true);
 
   bool get isInitializing => !initCompleter.isCompleted;
   bool get hasInitError => initError != null;
@@ -176,10 +226,21 @@ class AnalyticsDataService {
   Room? getAnalyticsRoomLocal(LanguageModel lang) =>
       _accountClient.ownAnalyticsRoomLocal(lang: lang);
 
-  Future<Room?> getAnalyticsRoom(LanguageModel lang) =>
-      _accountClient.getMyAnalyticsRoom(lang);
+  Future<Room?> getAnalyticsRoom(LanguageModel lang) {
+    final language = lang.langCodeShort;
+    return _analyticsRoomLookups[language] ??= _accountClient
+        .getMyAnalyticsRoom(lang)
+        .whenComplete(() {
+          _analyticsRoomLookups.remove(language);
+        });
+  }
+
+  /// The [getAnalyticsRoom] lookups under way. Callers that ask for a language
+  /// at once share one, or each would make the room it lacks.
+  final Map<String, Future<Room?>> _analyticsRoomLookups = {};
 
   Future<void> dispose() async {
+    if (!_disposing.isCompleted) _disposing.complete();
     _syncController?.dispose();
     updateDispatcher.dispose();
     // Await the final dosage engagement-span flush BEFORE releasing this
@@ -205,13 +266,43 @@ class AnalyticsDataService {
     _cachedDerivedLanguage = null;
   }
 
-  Future<void> _initDatabase(Client client) async {
+  /// Starts an init run once the run before it has ended. Two runs at once
+  /// each reopened the store and rebuilt the same caches, and the first to
+  /// end completed the second's [initCompleter]: readers were released onto a
+  /// store still being rebuilt, the second run then threw "Future already
+  /// completed", and a reader still waiting on the first completer was never
+  /// released (#10008).
+  Future<void> _runInit(Client client) async {
+    final run = ++_initRuns;
+    final previousRun = _initRunEnded;
+    final thisRun = _initRunEnded = Completer<void>();
+    try {
+      if (!previousRun.isCompleted) await previousRun.future;
+      // A reload asked for while this run waited replaces it, and loads what
+      // this run would have. So a burst of reloads costs two runs at most: the
+      // one under way and the newest.
+      if (run != _initRuns) return;
+      // Sign-out can start while this run waits. Opening the store then would
+      // make it again, empty, for an account that has gone.
+      if (_disposing.isCompleted) throw _closedBySignOut;
+      await _initDatabase(client, run);
+    } catch (e) {
+      // This run failed before _initAnalytics, which ends init itself: the
+      // store did not open, or sign-out started. Ending init with the error
+      // releases the readers waiting on this run, and lets a screen that
+      // reloads on an init error try again. If init has already ended, it was
+      // this run that ended it, and only sending the updates after that threw.
+      if (!initCompleter.isCompleted) _endInit(run, error: e);
+      rethrow;
+    } finally {
+      thisRun.complete();
+    }
+  }
+
+  Future<void> _initDatabase(Client client, int run) async {
     _invalidateCaches();
 
-    // #8525: pairs with the _closeDatabase crumb. Reopening REPLACES
-    // _analyticsClient without closing the outgoing one, so a later
-    // closed-store failure can also mean "a previous instance's connection
-    // went away"; the crumb trail is what distinguishes the two.
+    // #8525: pairs with the _closeDatabase crumb.
     Sentry.addBreadcrumb(
       Breadcrumb(
         message: 'AnalyticsDataService._initDatabase',
@@ -220,25 +311,51 @@ class AnalyticsDataService {
     );
 
     final database = await _databaseBuilder("${client.clientName}_analytics");
+    // Sign-out can start while this run opens the store, and an open that ends
+    // after sign-out deleted the store makes it again: delete what was opened,
+    // and stop.
+    if (_disposing.isCompleted) {
+      await database.delete();
+      throw _closedBySignOut;
+    }
+    final replaced = _analyticsClient?.database;
     _analyticsClient = _AnalyticsClient(client: client, database: database);
     if (!databaseReady.isCompleted) databaseReady.complete();
+    // The store this run replaces is closed: its connection, left open, would
+    // block the store's deletion at sign-out on web forever (#10085).
+    if (replaced != null && !identical(replaced, database)) {
+      try {
+        await replaced.close();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {'database': replaced.name});
+      }
+    }
 
     if (client.isLogged()) {
       // Pin the dosage account mxid the moment we know we are logged in, BEFORE
       // the fallible analytics init below — otherwise an init failure would
       // leave the id unpinned and teardown would resolve '' and leak the tracker.
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     } else {
-      await client.onLoginStateChanged.stream.firstWhere(
-        (state) => state == LoginState.loggedIn,
-      );
+      // Sign-out ends the wait. Sign-out logs the client out before it starts
+      // to delete the store, so without this, this run, every run queued
+      // behind it and their readers would wait for good.
+      await Future.any<void>([
+        client.onLoginStateChanged.stream.firstWhere(
+          (state) => state == LoginState.loggedIn,
+        ),
+        _disposing.future,
+      ]);
+      if (_disposing.isCompleted) throw _closedBySignOut;
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     }
   }
 
-  Future<void> _initAnalytics() async {
+  Future<void> _initAnalytics(int run) async {
+    String? loadedLanguage;
+    Object? error;
     try {
       Logs().i("Initializing analytics database.");
       final client = _analyticsClientGetter.client;
@@ -265,7 +382,12 @@ class AnalyticsDataService {
         // If user ID doesn't match, this means that a different user has logged in since the last time the database was initialized,
         // so clear it to avoid showing another user's analytics.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses:
+              analyticsUserId == client.userID && storedLanguage != null,
+        );
       } else if (l2 != null && storedLanguage != l2.langCodeShort) {
         // If the current language doesn't match the language in the database, this means that
         // the user has switched their L2 since the last time the database was initialized.
@@ -284,7 +406,11 @@ class AnalyticsDataService {
         // Stored language matches L2, but analytics roomIDs do not match.
         // The data in the database has diverged from the canonical analytics room, and must be fully refreshed.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses: true,
+        );
       }
 
       _syncController?.dispose();
@@ -294,6 +420,11 @@ class AnalyticsDataService {
       );
 
       if (l2 != null) {
+        // Held and seeded before the bulk sync: its updateServerAnalytics
+        // recomputes the XP total through the table, which must already group
+        // the stored spellings with the synced ones, or case variants would
+        // each get their own cap.
+        await _initMergeTable(l2.langCodeShort);
         await _syncController!.bulkUpdate(l2.langCodeShort);
       }
 
@@ -324,25 +455,44 @@ class AnalyticsDataService {
       updateService.start();
 
       if (l2 != null) {
-        await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
-      _initializedLanguage = l2?.langCodeShort;
+      loadedLanguage = l2?.langCodeShort;
     } catch (e, s) {
       Logs().e("Error initializing analytics: $e, $s");
-      initError = e;
+      error = e;
     } finally {
-      Logs().i("Analytics database initialized.");
-      initCompleter.complete();
-      updateDispatcher.sendEmptyAnalyticsUpdate();
-      updateDispatcher.sendActivityAnalyticsUpdate(null);
+      _endInit(run, language: loadedLanguage, error: error);
     }
+  }
+
+  /// Ends init, unless [run] is no longer the newest. A reinitialize asked
+  /// for during a run queues a run of its own, which ends init instead:
+  /// readers are released once, by the last run, onto what it loaded.
+  void _endInit(int run, {String? language, Object? error}) {
+    if (run != _initRuns) return;
+    _initializedLanguage = language;
+    initError = error;
+    Logs().i("Analytics database initialized.");
+    initCompleter.complete();
+    updateDispatcher.sendEmptyAnalyticsUpdate();
+    updateDispatcher.sendActivityAnalyticsUpdate(null);
   }
 
   /// Seed the merge table from the stored aggregates. Reads identifiers only
   /// ([AnalyticsDatabase.getAggregateIds]) — the table never needed the uses,
   /// and deserializing them was the last full-corpus parse on the init path.
   Future<void> _initMergeTable(String language) async {
+    // Held before the reads, so a use of this language stored while they run
+    // still reaches the table rather than being skipped as another language's.
+    _mergeTable.holdLanguage(language);
+    await _seedMergeTable(_mergeTable, language);
+  }
+
+  Future<void> _seedMergeTable(
+    ConstructMergeTable table,
+    String language,
+  ) async {
     final database = _analyticsClientGetter.database;
     final (vocab, morph) = await (
       database.getAggregateIds(ConstructTypeEnum.vocab, language),
@@ -350,8 +500,18 @@ class AnalyticsDataService {
     ).wait;
 
     final blocked = blockedConstructs;
-    _mergeTable.addIdentifiers(vocab, blocked);
-    _mergeTable.addIdentifiers(morph, blocked);
+    table.addIdentifiers(vocab, blocked);
+    table.addIdentifiers(morph, blocked);
+  }
+
+  /// The merge table that groups [language]'s case variants: the held table,
+  /// or for any other language one built from that language's stored
+  /// identifiers, so its words still share one XP cap per word (#10173).
+  Future<ConstructMergeTable> _mergeTableFor(String language) async {
+    if (_mergeTable.language == language) return _mergeTable;
+    final table = ConstructMergeTable()..holdLanguage(language);
+    await _seedMergeTable(table, language);
+    return table;
   }
 
   Future<void> reinitialize() async {
@@ -361,12 +521,17 @@ class AnalyticsDataService {
     );
     initError = null;
     _initializedLanguage = null;
-    initCompleter = Completer<void>();
+    // A run still under way keeps its completer, so a reader already waiting
+    // on it is released when the run this call queues ends.
+    if (initCompleter.isCompleted) initCompleter = Completer<void>();
     _clearLocalCaches();
     // Notify listeners immediately so the UI transitions from error to loading.
     updateDispatcher.sendEmptyAnalyticsUpdate();
     updateDispatcher.sendActivityAnalyticsUpdate(null);
-    await _initDatabase(_analyticsClientGetter.client);
+    // The account's own client, which every run opens the store with. Not the
+    // open store's: there is none during the first open, or after a failed
+    // one, and a reload is how init tries that open again.
+    await _runInit(_accountClient);
   }
 
   void _clearLocalCaches() {
@@ -375,26 +540,29 @@ class AnalyticsDataService {
     _mergeTable.clear();
   }
 
+  /// Empties the store so that it fills again from the analytics room.
+  /// [keepPendingUses] keeps the uses the server doesn't have yet. It must be
+  /// false for a store that may hold another account's, or that dates from
+  /// before uses were filed by language.
   Future<void> _hardRefreshDatabase({
     required LanguageModel? lang,
     required String? analyticsRoomId,
+    required bool keepPendingUses,
   }) async {
-    await _analyticsClientGetter.database.clear();
+    final database = _analyticsClientGetter.database;
+    await (keepPendingUses ? database.clearServerData() : database.clear());
 
-    await _analyticsClientGetter.database.updateUserID(
-      _analyticsClientGetter.client.userID!,
-    );
+    await database.updateUserID(_analyticsClientGetter.client.userID!);
 
     if (lang == null) return;
-    await _analyticsClientGetter.database.updateCurrentLanguage(
-      lang.langCodeShort,
-    );
+    await database.updateCurrentLanguage(lang.langCodeShort);
 
     if (analyticsRoomId != null) {
-      await _analyticsClientGetter.database.updateAnalyticsRoomId(
-        analyticsRoomId,
-      );
+      await database.updateAnalyticsRoomId(analyticsRoomId);
     }
+
+    // The catch-up after this settles the total only if the room has new uses.
+    if (keepPendingUses) await _storeTotalXP(lang.langCodeShort);
   }
 
   Future<void> _closeDatabase() async {
@@ -409,6 +577,7 @@ class AnalyticsDataService {
     );
     await _analyticsClient?.database.delete();
     _analyticsClient = null;
+    _storeDeleted = true;
     _clearLocalCaches();
   }
 
@@ -518,6 +687,12 @@ class AnalyticsDataService {
     return filtered;
   }
 
+  /// See [AnalyticsDatabase.getGoalRecords].
+  Future<List<GoalRecord>> getGoalRecords(String language) async {
+    await _ensureInitialized();
+    return _analyticsClientGetter.database.getGoalRecords(language);
+  }
+
   Future<List<OneConstructUse>> getLocalUses(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalUses(language);
@@ -537,6 +712,17 @@ class AnalyticsDataService {
     return _analyticsClientGetter.database.getLocalUseLanguages();
   }
 
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _analyticsClientGetter.database.getUnfinishedUpload(language);
+
+  /// Whether any language has one. Does not wait for init: the update service
+  /// asks while init is still running.
+  Future<bool> hasUnfinishedUpload() =>
+      _analyticsClientGetter.database.hasUnfinishedUpload();
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _analyticsClientGetter.database.saveUnfinishedUpload(language, upload);
+
   Future<int> getLocalConstructCount(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalConstructCount(language);
@@ -547,8 +733,9 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final blocked = blockedConstructs;
-    final ids = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+    final ids = table.groupedIds(table.resolve(id), blocked);
     if (ids.isEmpty) {
       return ConstructUses(
         uses: [],
@@ -566,11 +753,20 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    return _constructUsesThrough(await _mergeTableFor(language), ids, language);
+  }
+
+  /// [getConstructUses], grouping case variants through [table].
+  Future<Map<ConstructIdentifier, ConstructUses>> _constructUsesThrough(
+    ConstructMergeTable table,
+    List<ConstructIdentifier> ids,
+    String language,
+  ) {
     final Map<ConstructIdentifier, List<ConstructIdentifier>> request = {};
     final blocked = blockedConstructs;
     for (final id in ids) {
       if (blocked.contains(id)) continue;
-      request[id] = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+      request[id] = table.groupedIds(table.resolve(id), blocked);
     }
 
     return _analyticsClientGetter.database.getConstructUses(request, language);
@@ -581,6 +777,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final combined = await _analyticsClientGetter.database
         .getAggregatedConstructs(type, language);
 
@@ -589,7 +786,7 @@ class AnalyticsDataService {
     final cleaned = <ConstructIdentifier, ConstructUses>{};
     final blocked = blockedConstructs;
     for (final entry in combined) {
-      final canonical = _mergeTable.resolve(entry.id);
+      final canonical = table.resolve(entry.id);
 
       // Insert or merge
       final existing = cleaned[canonical];
@@ -613,6 +810,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final ids = await _analyticsClientGetter.database.getAggregateIds(
       type,
       language,
@@ -620,7 +818,7 @@ class AnalyticsDataService {
     final blocked = blockedConstructs;
     final result = <ConstructIdentifier>{};
     for (final id in ids) {
-      final canonical = _mergeTable.resolve(id);
+      final canonical = table.resolve(id);
       if (blocked.contains(canonical) || canonical.isInvalid) continue;
       result.add(canonical);
     }
@@ -692,21 +890,27 @@ class AnalyticsDataService {
         )
         .toList();
 
-    final Map<ConstructIdentifier, int> constructPoints = {};
+    // Per word, not per spelling: the stored XP read below covers every
+    // spelling of the word, so the message's XP is totalled the same way.
+    final Map<String, ConstructIdentifier> wordIds = {};
+    final Map<String, int> wordPoints = {};
     for (final use in uses) {
-      constructPoints[use.identifier] ??= 0;
-      constructPoints[use.identifier] =
-          constructPoints[use.identifier]! + use.xp;
+      final word = use.identifier.string;
+      wordIds[word] ??= use.identifier;
+      wordPoints[word] = (wordPoints[word] ?? 0) + use.xp;
     }
 
     final constructs = await getConstructUses(
-      constructPoints.keys.toList(),
+      wordIds.values.toList(),
       language,
     );
 
     int newConstructCount = 0;
-    for (final entry in constructPoints.entries) {
-      final construct = constructs[entry.key]!;
+    for (final entry in wordPoints.entries) {
+      // A word that gained nothing, such as a flagged one left as written, is
+      // not a word the learner just collected.
+      if (entry.value == 0) continue;
+      final construct = constructs[wordIds[entry.key]!]!;
       if (construct.points == entry.value) {
         newConstructCount++;
       }
@@ -725,20 +929,37 @@ class AnalyticsDataService {
     String language,
   ) async {
     final events = <AnalyticsUpdateEvent>[];
+    // Of no word, so they skip every step below that is about words.
+    final goalRecords = update.addedConstructs.whereType<GoalRecord>().toList();
     final addedConstructs = update.addedConstructs
-        .where((c) => c.category != 'other')
+        .where((c) => c is! GoalRecord && c.category != 'other')
         .toList();
     final updateIds = addedConstructs.map((c) => c.identifier).toSet();
-
     // Everything up to the local write can fail, and a caller that has
     // already marked the work done -- a call crediting a learner's speech
     // once and only once -- needs to tell "nothing landed" from "it landed
     // and something after it failed". Only the first is safe to try again.
     final DerivedAnalyticsDataModel prevData;
     final Map<ConstructIdentifier, ConstructUses> prevConstructs;
+    // One table for the reads before and after the write, so both read the
+    // same spellings of each word, and for the new-word check, which must
+    // run before the new uses are added to it.
+    final ConstructMergeTable table;
+    // One unblocked identifier per word: spellings that differ only in
+    // capitals are one word, read as a group, so its XP change is counted once
+    // per update. A blocked spelling is never the one read, or the word's
+    // other spellings would earn nothing.
+    final List<ConstructIdentifier> wordIds;
     try {
       prevData = await derivedData(language);
-      prevConstructs = await getConstructUses(updateIds.toList(), language);
+      await _ensureInitialized();
+      table = await _mergeTableFor(language);
+      final blockedIds = blockedConstructs;
+      wordIds = {
+        for (final id in updateIds)
+          if (!blockedIds.contains(id)) id.string: id,
+      }.values.toList();
+      prevConstructs = await _constructUsesThrough(table, wordIds, language);
 
       _invalidateCaches();
       await _ensureInitialized();
@@ -748,26 +969,35 @@ class AnalyticsDataService {
 
     final blocked = blockedConstructs;
     final newUnusedConstructs = updateIds
-        .where((id) => !hasUsedConstruct(id))
+        .where((id) => !table.constructUsed(id))
         .toSet();
 
-    _mergeTable.addConstructsByUses(addedConstructs, blocked);
-    await _analyticsClientGetter.database.updateLocalAnalytics(
-      addedConstructs,
-      language,
-    );
+    table.addLanguageUses(addedConstructs, blocked, language: language);
+    if (!identical(table, _mergeTable)) {
+      // The held table may have become this language's during the awaits
+      // above (a language switch), seeded before this write.
+      _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
+    }
+    await _analyticsClientGetter.database.updateLocalAnalytics([
+      ...addedConstructs,
+      ...goalRecords,
+    ], language);
 
-    final newConstructs = await getConstructUses(updateIds.toList(), language);
+    final newConstructs = await _constructUsesThrough(table, wordIds, language);
 
-    int points = 0;
-    if (updateIds.isNotEmpty) {
-      for (final id in updateIds) {
+    int points = GoalRecord.xpOf(goalRecords);
+    if (wordIds.isNotEmpty || goalRecords.isNotEmpty) {
+      for (final id in wordIds) {
         final prevPoints = prevConstructs[id]?.points ?? 0;
         final newPoints = newConstructs[id]?.points ?? 0;
         points += (newPoints - prevPoints);
       }
       events.add(
-        XPGainedEvent.fromUses(addedConstructs, points, update.targetID),
+        XPGainedEvent.fromUses(
+          [...addedConstructs, ...goalRecords],
+          points,
+          update.targetID,
+        ),
       );
     }
 
@@ -784,8 +1014,15 @@ class AnalyticsDataService {
     );
 
     if (newData.level > prevData.level) {
-      events.add(LevelUpEvent(prevData.level, newData.level));
+      events.add(LevelUpEvent(prevData.level, newData.level, language));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
+      // Level protection (analytics-system.instructions.md, "Growth and
+      // levels"): negative-XP uses are not meant to lower the level a learner
+      // sees, so the shortfall to the previous level's floor is stored as an
+      // XP offset and added to the total from here on. A total that has gone
+      // below zero is only brought back to zero, which is level 1 whatever
+      // the previous level was. Blocking constructs may lower a level, and it
+      // does not come through here.
       final lowerLevelXP = newData.totalXP < 0
           ? 0
           : DerivedAnalyticsDataModel.calculateXpWithLevel(prevData.level);
@@ -824,7 +1061,7 @@ class AnalyticsDataService {
       }
     }
 
-    final newUnlockedMorphs = updateIds.where((id) {
+    final newUnlockedMorphs = wordIds.where((id) {
       if (id.type != ConstructTypeEnum.morph) return false;
       final prevPoints = prevConstructs[id]?.points ?? 0;
       final newPoints = newConstructs[id]?.points ?? 0;
@@ -871,37 +1108,135 @@ class AnalyticsDataService {
     List<ConstructAnalyticsEvent> events,
     String language,
   ) async {
+    await _storeServerAnalytics(events, language);
+    await _recomputeTotalXP(language);
+  }
+
+  Future<void> _storeServerAnalytics(
+    List<ConstructAnalyticsEvent> events,
+    String language, {
+    AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
+  }) async {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
-      _mergeTable.addConstructsByUses(event.content.uses, blocked);
+      _mergeTable.addLanguageUses(
+        event.content.uses,
+        blocked,
+        language: language,
+      );
     }
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,
       language,
+      historyLoad: historyLoad,
+      buildTotals: buildTotals,
     );
+  }
+
+  /// The language's record of how far its history is read, made on first ask
+  /// for a store that keeps none yet.
+  Future<AnalyticsHistoryLoad> getHistoryLoad(String language) async {
+    final database = _analyticsClientGetter.database;
+    return await database.getHistoryLoad(language) ??
+        AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: await database.hasServerEvents(language),
+        );
+  }
+
+  /// Records the time a failed read of newer events asked from
+  /// ([AnalyticsHistoryLoad.newerOwedSince]). An earlier time already
+  /// recorded stays: the read it stands for has not been made good either.
+  Future<void> oweNewerEvents(String language, DateTime since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince != null) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
+  /// Clears that time, after a read from it has been stored.
+  Future<void> settleNewerEvents(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored?.newerOwedSince == null) return;
+    await database.saveHistoryLoad(language, stored!.owingNewerSince(null));
+  }
+
+  /// Whether the store holds the language's whole history. Until it does, a
+  /// word's early uses may be missing and its XP limit counts from too late,
+  /// so a figure that is kept for good must not be taken from it (#10367).
+  Future<bool> isHistoryComplete(String language) async =>
+      (await _analyticsClientGetter.database.getHistoryLoad(
+        language,
+      ))?.complete ??
+      false;
+
+  /// Stores one page of history with where the read goes on from. The XP
+  /// total waits for [finishHistoryLoad]: the level a page gives is not the
+  /// learner's, and is not published.
+  Future<void> storeHistoryPage(
+    AnalyticsHistoryPage page,
+    String language,
+    AnalyticsHistoryLoad load,
+  ) => _storeServerAnalytics(
+    page.events,
+    language,
+    historyLoad: load.continuingFrom(page.olderFrom),
+    buildTotals: false,
+  );
+
+  /// For a language with no analytics room: there is no history to read.
+  /// Pages a load stored before the room went away get their totals here.
+  Future<void> markHistoryComplete(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null) {
+      await database.saveHistoryLoad(
+        language,
+        const AnalyticsHistoryLoad.finished(),
+      );
+    } else if (!stored.complete) {
+      await finishHistoryLoad(language);
+    }
+  }
+
+  /// Builds the per-word totals from the pages stored, marks the language's
+  /// history complete and settles its XP total.
+  Future<void> finishHistoryLoad(String language) =>
+      _rebuildTotals(language, markComplete: true);
+
+  /// For a store already in use whose load stopped partway: the pages stored
+  /// so far have no per-word totals, and a word without them has no XP limit
+  /// (#10364). Builds them, and leaves the history incomplete.
+  Future<void> settlePartialHistory(String language) async {
+    final stored = await _analyticsClientGetter.database.getHistoryLoad(
+      language,
+    );
+    // No page was ever stored without its totals.
+    if (stored == null) return;
+    await _rebuildTotals(language, markComplete: false);
+  }
+
+  Future<void> _rebuildTotals(
+    String language, {
+    required bool markComplete,
+  }) async {
+    await _analyticsClientGetter.database.rebuildServerAggregates(
+      language,
+      markComplete: markComplete,
+    );
+    // The table was seeded from the totals as they were before the rebuild,
+    // which lacked the words of any page stored without them.
+    await _initMergeTable(language);
+    _invalidateCaches();
     await _recomputeTotalXP(language);
   }
 
-  /// Recomputes the language's XP total and level from the current aggregate.
-  ///
-  /// Reads per-row uncapped xp sums straight from the aggregate JSON
-  /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
-  /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
-  /// cap that [getAggregatedConstructs] applies, without deserializing every
-  /// stored use (#8418).
+  /// Recomputes the language's XP total from the current aggregate, and
+  /// publishes the level it gives.
   Future<void> _recomputeTotalXP(String language) async {
-    final db = _analyticsClientGetter.database;
-    final sums = await Future.wait([
-      db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
-      db.getAggregateXPSums(ConstructTypeEnum.morph, language),
-    ]);
-    final totalXP = foldTotalXP(
-      sums.expand((s) => s),
-      resolve: _mergeTable.resolve,
-      blocked: blockedConstructs,
-    );
-
     // Store first, then publish the level the STORE now reports. The mirror
     // has to agree with the analytics bar, and the bar renders
     // DerivedAnalyticsDataModel.level — which is computed over totalXP PLUS the
@@ -909,8 +1244,7 @@ class AnalyticsDataService {
     // dropped that offset, so every learner carrying one (any learner whose
     // level protection has ever engaged) had a mirror sitting below their own
     // bar, re-published on every sync round-trip (#8582).
-    await db.updateTotalXP(totalXP, language);
-    _invalidateCaches();
+    await _storeTotalXP(language);
 
     // Read the stored stats STRAIGHT from the database rather than through
     // derivedData(). This runs inside analytics init — _initDatabase awaits
@@ -920,7 +1254,9 @@ class AnalyticsDataService {
     // analytics initialization, and with it every read that awaits the same
     // completer. Nothing else on this path is init-gated, which is why it was
     // safe before.
-    final stats = await db.getDerivedStats(language);
+    final stats = await _analyticsClientGetter.database.getDerivedStats(
+      language,
+    );
 
     await MatrixState.pangeaController.userController.updateAnalyticsProfile(
       languageCode: language,
@@ -930,10 +1266,36 @@ class AnalyticsDataService {
     );
   }
 
-  /// Total XP over per-row uncapped xp [sums]: rows are grouped by their
-  /// merge-table canonical id ([resolve]), groups whose canonical is blocked or
-  /// invalid are dropped, and each remaining group contributes
-  /// `min(sum, xpForFlower)` — exactly what summing [ConstructUses.points]
+  /// Recomputes the language's XP total from the current aggregate, without
+  /// publishing a level: while the store refills, it lacks the server's uses.
+  ///
+  /// Reads per-row uncapped xp sums straight from the aggregate JSON
+  /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
+  /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
+  /// cap that [getAggregatedConstructs] applies, without deserializing every
+  /// stored use (#8418) — then adds what the learner's goals paid, uncapped.
+  Future<void> _storeTotalXP(String language) async {
+    final db = _analyticsClientGetter.database;
+    final table = await _mergeTableFor(language);
+    final sums = await Future.wait([
+      db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
+      db.getAggregateXPSums(ConstructTypeEnum.morph, language),
+    ]);
+    final wordXP = foldTotalXP(
+      sums.expand((s) => s),
+      resolve: table.resolve,
+      blocked: blockedConstructs,
+    );
+    final goalXP = GoalRecord.xpOf(await db.getGoalRecords(language));
+    await db.updateTotalXP(wordXP + goalXP, language);
+    _invalidateCaches();
+  }
+
+  /// The words' part of the XP total, over per-row uncapped xp [sums]: rows
+  /// are grouped by their merge-table canonical id ([resolve]), groups whose
+  /// canonical is blocked or invalid are dropped, and each remaining group
+  /// contributes
+  /// `min(sum, kXpForFlower)` — exactly what summing [ConstructUses.points]
   /// over [getAggregatedConstructs] yields.
   @visibleForTesting
   static int foldTotalXP(
@@ -949,7 +1311,7 @@ class AnalyticsDataService {
     }
     var total = 0;
     for (final xp in byCanonical.values) {
-      total += min(xp, AnalyticsConstants.xpForFlower);
+      total += min(xp, kXpForFlower);
     }
     return total;
   }
@@ -967,6 +1329,9 @@ class AnalyticsDataService {
     _invalidateCaches();
   }
 
+  /// Puts restored constructs' XP back into the total. Like
+  /// [updateBlockedConstructs] it only recomputes: no XP-gained or level-up
+  /// event is added, so a restore shows no animation.
   Future<void> updateRestoredConstructs(
     Set<ConstructIdentifier> constructIds,
     String language,
@@ -991,6 +1356,7 @@ class AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     _invalidateCaches();
     await _ensureInitialized();
@@ -998,6 +1364,7 @@ class AnalyticsDataService {
       language,
       batchKeys: batchKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     _invalidateCaches();
     // The merge table and blocked constructs the total is folded over are the

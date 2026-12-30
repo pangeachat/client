@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'dart:math';
 
@@ -7,7 +8,8 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-import 'package:fluffychat/features/analytics/constructs_event.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
@@ -26,14 +28,28 @@ extension AnalyticsClientExtension on Client {
   List<Room> get allMyAnalyticsRooms =>
       rooms.where((e) => e.isAnalyticsRoomOfUser(userID!)).toList();
 
+  /// Creations in flight, by account and language.
+  static final Map<String, Future<Room?>> _analyticsRoomsBeingMade = {};
+
   /// Get the logged in user's analytics room matching
   /// a given langCode. If not present, create it.
+  ///
+  /// Callers that find no room while one is being made share that creation.
+  /// The upload and the activity save each call this, and both running before
+  /// the first room existed made two rooms for one language.
   Future<Room?> getMyAnalyticsRoom(LanguageModel lang) async {
     if (prevBatch == null) await onSync.stream.first;
 
     final Room? analyticsRoom = ownAnalyticsRoomLocal(lang: lang);
     if (analyticsRoom != null) return analyticsRoom;
-    return _makeAnalyticsRoom(lang);
+
+    final key = '$userID ${lang.langCodeShort}';
+    // A block body: `remove` returns this same future, and whenComplete waits
+    // on a future its callback returns, so an arrow body would wait on itself.
+    return _analyticsRoomsBeingMade[key] ??= _makeAnalyticsRoom(lang)
+        .whenComplete(() {
+          _analyticsRoomsBeingMade.remove(key);
+        });
   }
 
   List<Room> _analyticsRoomsLocal({
@@ -158,7 +174,22 @@ extension AnalyticsClientExtension on Client {
 
     addAnalyticsRoomsToSpaces();
     grantAnalyticsAccessByAnalyticsRoom(roomID, lang.langCodeShort);
+    _publishAnalyticsRoomId();
     return getRoomById(roomID)!;
+  }
+
+  /// The teacher dashboard finds a learner's analytics room only through the id
+  /// in their public profile. The level is usually published before the room
+  /// exists, since the room is made by the first upload or activity save, so
+  /// the new id is published here rather than waiting for the next app start.
+  void _publishAnalyticsRoomId() {
+    // silent-ok: no app state (contract tests drive this extension directly).
+    if (!MatrixState.isPangeaControllerInitialized) return;
+    final userController = MatrixState.pangeaController.userController;
+    // silent-ok: the profile loaded is the active account's; another account's
+    // id is published by its own startup repair.
+    if (userController.client.userID != userID) return;
+    unawaited(userController.addAnalyticsRoomIdsToPublicProfile());
   }
 
   /// Update the join rules of all analytics rooms to 'knock'.
@@ -207,8 +238,12 @@ extension AnalyticsClientExtension on Client {
     for (final space in spaces) {
       if (userID == null) return;
       // A space the learner cannot write to is skipped, not a reason to stop:
-      // the other spaces still get their rooms.
-      if (!space.canSendEvent(EventTypes.SpaceChild)) continue;
+      // the other spaces still get their rooms. m.space.child is a state
+      // event: with no entry of its own Synapse requires state_default (50),
+      // which canChangeStateEvent applies; canSendEvent falls back to
+      // events_default (0) and let every launch try a write the server
+      // refused (CLIENT-EH3).
+      if (!space.canChangeStateEvent(EventTypes.SpaceChild)) continue;
       final List<Room> roomsNotAdded = allMyAnalyticsRooms.where((room) {
         return !space.spaceChildren.any((child) => child.roomId == room.id);
       }).toList();
@@ -303,7 +338,7 @@ extension AnalyticsClientExtension on Client {
   /// The message [use] came from. [savedOnly] reads only the messages saved
   /// on this device and never asks the server, for an offline practice
   /// session; a message that is not saved is then null. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   Future<PangeaMessageEvent?> getEventByConstructUse(
     OneConstructUse use, {
     bool savedOnly = false,
@@ -333,10 +368,25 @@ extension AnalyticsClientExtension on Client {
       if (event == null) {
         // Expected offline: not every message is saved on this device.
         if (savedOnly) return null;
+        // A friend call played as an activity credits its speech to the
+        // session but anchors it to the call card or ring in the two learners'
+        // direct chat (CallRecord.creditRoomId), so the session never holds
+        // that event and the server answers 404 (CLIENT-FAQ). The anchor is
+        // never a message, so the lookup would come to null anyway.
+        if (use.useType == ConstructUseTypeEnum.pvc && room.isActivitySession) {
+          return null;
+        }
+        // Ids and kinds only: the use's form and lemma are words from what the
+        // learner wrote, which a report never carries (CLIENT-FAQ).
         ErrorHandler.logError(
           e: "Event not found for construct use",
           level: SentryLevel.warning,
-          data: use.toJson(),
+          data: {
+            "roomId": use.metadata.roomId,
+            "eventId": use.metadata.eventId,
+            "constructType": use.constructType.name,
+            "useType": use.useType.name,
+          },
         );
         return null;
       }
@@ -389,14 +439,15 @@ extension AnalyticsClientExtension on Client {
     for (final analyticsRoom in analyticsRooms) {
       try {
         if (analyticsRoom.id == canonicalAnalyticsRoom.id) continue;
-        final roomConstructEvents = await analyticsRoom.getAnalyticsEvents(
+        // Throws unless it reads the room to its start, so a room is never
+        // marked merged with part of its history left behind (#10367).
+        final constructEvents = await analyticsRoom.getAnalyticsEvents(
           userId: userID!,
         );
-
-        final constructEvents =
-            roomConstructEvents ?? <ConstructAnalyticsEvent>[];
         final upload = await canonicalAnalyticsRoom.sendConstructsEvent(
-          constructEvents.map((e) => e.content.uses).toList(),
+          constructEvents
+              .map((e) => [...e.content.uses, ...e.content.goalRecords])
+              .toList(),
         );
         // The room stays unmerged so the next combine tries again. That sends
         // the accepted part again too, which the canonical room then holds

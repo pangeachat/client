@@ -9,10 +9,13 @@ class TextToSpeechRequestModel extends BaseRequest {
   String userL1;
   String userL2;
   List<PangeaTokenText> tokens;
-  String? voice;
   String? ttsPhoneme;
   double speakingRate;
   bool? mock;
+
+  /// The server voice the learner picked, by short name (`es-MX-Neural2-A`),
+  /// or null for the voice choreo picks (#10025).
+  String? voice;
 
   TextToSpeechRequestModel({
     required this.text,
@@ -20,14 +23,14 @@ class TextToSpeechRequestModel extends BaseRequest {
     required this.userL1,
     required this.userL2,
     required this.tokens,
-    this.voice,
     this.ttsPhoneme,
     this.speakingRate = 0.85,
     this.mock,
+    this.voice,
   });
 
   @override
-  String get storageKey => '$text|$langCode|$voice|$ttsPhoneme';
+  String get storageKey => '$text|$langCode|$ttsPhoneme|$voice';
 
   @override
   Map<String, dynamic> toJson() => {
@@ -36,10 +39,18 @@ class TextToSpeechRequestModel extends BaseRequest {
     ModelKey.userL1: userL1,
     ModelKey.userL2: userL2,
     ModelKey.tokens: tokens.map((token) => token.toJson()).toList(),
-    'voice': voice,
     if (ttsPhoneme != null) 'tts_phoneme': ttsPhoneme,
     'speaking_rate': speakingRate,
     if (mock != null) ModelKey.mock: mock,
+    // Choreo matches the voice by short name and fills in the rest from its
+    // own list; it reads the locale to narrow that list.
+    if (voice != null)
+      'voice_info': {
+        'short_name': voice,
+        'locale': voice!.split('-').take(2).join('-'),
+        'gender': '',
+        'local_name': '',
+      },
   };
 
   @override
@@ -49,11 +60,11 @@ class TextToSpeechRequestModel extends BaseRequest {
     return other is TextToSpeechRequestModel &&
         other.text == text &&
         other.langCode == langCode &&
-        other.voice == voice &&
-        other.ttsPhoneme == ttsPhoneme;
+        other.ttsPhoneme == ttsPhoneme &&
+        other.voice == voice;
   }
 
   @override
   int get hashCode =>
-      text.hashCode ^ langCode.hashCode ^ voice.hashCode ^ ttsPhoneme.hashCode;
+      text.hashCode ^ langCode.hashCode ^ ttsPhoneme.hashCode ^ voice.hashCode;
 }

@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
+import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
@@ -20,6 +23,9 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
   final client = matrix.client;
   final analytics = matrix.analyticsServiceFor(client.clientName);
 
+  // Only the Log out button goes on. The dialog also closes with no answer, on
+  // a tap outside it, Escape, Back, or a page change beneath it, such as
+  // account setup finishing while it is open; none of those is a yes.
   if (await showOkCancelAlertDialog(
         useRootNavigator: false,
         context: context,
@@ -27,12 +33,11 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
         message: L10n.of(context).dontForgetPassword,
         okLabel: L10n.of(context).logout,
         cancelLabel: L10n.of(context).cancel,
-      ) ==
-      OkCancelResult.cancel) {
+      ) !=
+      OkCancelResult.ok) {
     return;
   }
 
-  await matrix.backgroundPush?.cancelAllNotifications();
   final redirect = client.onLoginStateChanged.stream
       .where((state) => state != LoginState.loggedIn)
       .first
@@ -44,26 +49,56 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
       })
       .timeout(const Duration(seconds: 30));
 
+  // Signs this browser out of the teacher dashboard too, at its next visit
+  // (owner, 2026-11-16): set before anything here can fail or time out.
+  SharedSignIn.markSignedOutOfBoth();
   await showFutureLoadingDialog(
     context: context,
-    future: () => saveFlushAndLogout(
-      // before wiping out locally cached construct data, save it to the server —
-      // the CAPTURED account's service, not the active-client getter.
-      // No course progress check: it reads outlines over the network, and
-      // the save is time-boxed ahead of the logout.
-      saveAnalytics: () =>
-          analytics?.updateService.sendLocalAnalyticsToAnalyticsRoom(
-            checkCourseProgress: false,
-          ) ??
-          Future.value(),
-      // NON-destructive flush of the final dosage span while the bearer is still
-      // valid; the loggedOut listener disposes the services once logout lands.
-      flushTelemetry: () => matrix.flushAccountTelemetry(client.clientName),
-      logout: () => client.logout(),
-    ),
+    future: () => logoutAccount(matrix, client, analytics: analytics),
   );
-
   await redirect;
+}
+
+/// Signs [client] out of this device the app's normal way: notifications
+/// cleared, cached analytics saved and the final dosage span flushed while the
+/// bearer is still valid, then the logout ([saveFlushAndLogout]). Used by the
+/// Logout button and by the teacher dashboard's sign-out (admin-dash#235).
+/// [analytics] is captured by a caller that must pin it before any await.
+Future<void> logoutAccount(
+  MatrixState matrix,
+  Client client, {
+  AnalyticsDataService? analytics,
+}) async {
+  final service = analytics ?? matrix.analyticsServiceFor(client.clientName);
+  await matrix.backgroundPush?.cancelAllNotifications();
+  await saveFlushAndLogout(
+    // before wiping out locally cached construct data, save it to the server —
+    // the CAPTURED account's service, not the active-client getter.
+    // No course progress check: it reads outlines over the network, and
+    // the save is time-boxed ahead of the logout.
+    saveAnalytics: () =>
+        service?.updateService.sendLocalAnalyticsToAnalyticsRoom(
+          checkCourseProgress: false,
+        ) ??
+        Future.value(),
+    // NON-destructive flush of the final dosage span while the bearer is still
+    // valid; the loggedOut listener disposes the services once logout lands.
+    flushTelemetry: () => matrix.flushAccountTelemetry(client.clientName),
+    logout: () => logOutIfSignedIn(client),
+  );
+}
+
+/// Logs [client] out unless it is already signed out.
+///
+/// The save and flush before it can end the session on their own: a token the
+/// server already revoked answers M_UNKNOWN_TOKEN and the SDK signs the account
+/// out. A second logout then has no token to send and throws (CLIENT-FB2).
+/// An account already signed out is where this was going, so it returns.
+@visibleForTesting
+Future<void> logOutIfSignedIn(Client client) async {
+  if (!client.isLogged()) return;
+  client.markSignOutChosen();
+  await client.logout();
 }
 
 /// The logout ordering: save cached analytics, then NON-DESTRUCTIVELY flush this
@@ -93,6 +128,7 @@ Future<void> saveFlushAndLogout({
   } catch (_) {
     // Swallow failure/timeout and detach the abandoned save so a late error
     // from a timed-out write never surfaces as an unhandled async error.
+    // silent-ok: the learner is signing out, and nothing here can retry it.
     unawaited(save.catchError((_) {}));
   }
   try {

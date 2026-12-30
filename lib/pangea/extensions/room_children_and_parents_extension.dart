@@ -20,13 +20,6 @@ extension ChildrenAndParentsRoomExtension on Room {
     return client.rooms.where((r) => childIds.contains(r.id)).toList();
   }
 
-  /// The rooms among [rooms] that this space lists as children — a
-  /// [pangeaSpaceChildren] narrowed to a list the caller already filtered.
-  List<Room> spaceChildrenAmong(Iterable<Room> rooms) {
-    final childIds = spaceChildIds;
-    return rooms.where((r) => childIds.contains(r.id)).toList();
-  }
-
   /// The ids of this space's direct `m.space.child` rooms, joined or not. A
   /// child removed from the space carries no `via` and is already dropped by
   /// [spaceChildren]. Empty for a room that is not a space (a stale or crafted
@@ -91,6 +84,9 @@ extension ChildrenAndParentsRoomExtension on Room {
     try {
       await setSpaceChild(roomId, suggested: suggested);
     } catch (err) {
+      // A Protected course control's refusal is a decision, not a blip: it is
+      // the same on every retry.
+      if (ProtectedRefusal.fromError(err) != null) rethrow;
       retries++;
       if (retries < 3) {
         await Future.delayed(const Duration(seconds: 1));

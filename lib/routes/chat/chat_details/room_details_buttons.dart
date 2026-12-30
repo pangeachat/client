@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 
 class ButtonDetails {
@@ -62,7 +63,7 @@ class RoomDetailsButton extends StatelessWidget {
                     opacity: buttonDetails.enabled ? 1.0 : 0.5,
                     child: Container(
                       alignment: Alignment.center,
-                      height: height,
+                      constraints: BoxConstraints(minHeight: height),
                       decoration: BoxDecoration(
                         color: hovered
                             ? Theme.of(
@@ -79,9 +80,8 @@ class RoomDetailsButton extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 buttonDetails.icon,
-                                Text(
+                                WholeWordText(
                                   buttonDetails.title,
-                                  textAlign: TextAlign.center,
                                   style: const TextStyle(fontSize: 12.0),
                                 ),
                               ],

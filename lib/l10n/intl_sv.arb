@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:19.683823",
+    "@@last_modified": "2026-12-30 10:03:03.926083",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -2387,7 +2387,6 @@
     "unreadChatsInApp": "{appname}: {unread} olästa chattar",
     "noDatabaseEncryption": "Databas-kryptering stöds inte på denna plattform",
     "thereAreCountUsersBlocked": "Just nu är {count} användare blockerade.",
-    "restricted": "Begränsad",
     "knockRestricted": "Knackbegränsad",
     "goToSpace": "Gå till utrymme: {space}",
     "markAsUnread": "Markera som oläst",
@@ -2510,8 +2509,6 @@
     "holdForInfo": "Klicka och håll för ordinformation.",
     "gaTooltip": "L2 användning med grammatikhjälp",
     "taTooltip": "L2 användning med översättningshjälp",
-    "interactiveTranslatorSliderHeader": "Interaktiv översättare",
-    "interactiveGrammarSliderHeader": "Interaktiv grammatikkontroll",
     "waTooltip": "L2 användning utan hjälp",
     "interactiveTranslator": "Översättningshjälp",
     "noIdenticalLanguages": "Vänligen välj olika grund- och målspråk",
@@ -2567,17 +2564,11 @@
     "paymentHistory": "Betalningshistorik",
     "emptyChatDownloadWarning": "Kan inte ladda ner tom chat",
     "update": "Uppdatera",
-    "toggleImmersionMode": "Fördjupningsläge",
-    "toggleImmersionModeDesc": "När det är aktiverat visas alla meddelanden på ditt målspråk. Denna inställning är mest användbar vid språkutbyten.",
-    "itToggleDescription": "Detta språkinlärningsverktyg kommer att identifiera ord i ditt bask språk och hjälpa dig att översätta dem till ditt målspråk. Även om det är sällsynt kan AI göra översättningsfel.",
-    "igcToggleDescription": "Detta språkinlärningsverktyg kommer att identifiera vanliga stavnings-, grammatik- och skiljeteckenfel i ditt meddelande och föreslå korrigeringar. Även om det är sällsynt kan AI göra korrigeringsfel.",
     "originalMessage": "Originalmeddelande",
     "sentMessage": "Skickat meddelande",
     "useType": "Användningstyp",
     "notAvailable": "Finns inte tillgängligt",
     "taAndGaTooltip": "L2-användning med översättningshjälp och grammatikhjälp",
-    "definitionsToolName": "Ordboksdefinitioner",
-    "definitionsToolDescription": "När den är aktiverad kan ord understrukna i blått klickas för definitioner. Klicka på meddelanden för att få tillgång till definitioner.",
     "welcomeBack": "Välkommen tillbaka! Om du var en del av pilotprogrammet 2023-2024, kontakta oss för din specialpilotprenumeration. Om du är lärare som har (eller din institution har) köpt licenser för din klass, kontakta oss för din lärarprenumeration.",
     "promotionalSubscriptionDesc": "Du har för närvarande ett livstidskampanjabonnemang. Skicka ett meddelande till support@pangea.chat för hjälp med att ändra ditt abonnemang.",
     "originalSubscriptionPlatform": "Abonnemang köpt via {purchasePlatform}",
@@ -2838,7 +2829,6 @@
     "defaultSubscription": "Pangea Chat-prenumeration",
     "freeTrial": "Gratis provperiod",
     "total": "Totalt: ",
-    "noDataFound": "Inga data hittades",
     "bestCorrectionFeedback": "Det stämmer!",
     "distractorFeedback": "Det är inte helt rätt.",
     "bestAnswerFeedback": "Det stämmer!",
@@ -2954,9 +2944,7 @@
     "excelFile": "Excel",
     "fileType": "Filtyp",
     "download": "Ladda ner",
-    "analyticsNotAvailable": "Användaranalys tillgänglig inte",
     "downloading": "Laddar ner...",
-    "failedFetchUserAnalytics": "Misslyckades med att hämta användaranalys",
     "whatIsTheMorphTag": "Vad är {morphologicalFeature} för '{wordForm}'?",
     "dataAvailable": "Data tillgänglig",
     "available": "Tillgänglig",
@@ -3049,24 +3037,14 @@
     "introductions": "Introduktioner",
     "announcements": "Meddelanden",
     "activities": "Aktiviteter",
-    "access": "Åtkomst",
-    "howSpaceCanBeFound": "Hur denna kurs kan hittas",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Kan inte hittas i sökningen",
     "public": "Offentlig",
-    "visibleToCommunity": "Synlig för det bredare Pangea Chat-samhället via \"Hitta en kurs\"",
-    "howSpaceCanBeJoined": "Hur denna kurs kan anslutas",
-    "canBeFoundVia": "Kan hittas via:",
-    "canBeFoundViaInvitation": "• inbjudan",
-    "canBeFoundViaCodeOrLink": "• kod eller länk",
-    "canBeFoundViaKnock": "• begär att gå med och administratörsgodkännande",
     "sendActivities": "Skicka aktiviteter",
     "directMessage": "Direktmeddelande",
     "newDirectMessage": "Nytt direktmeddelande",
     "speakingExercisesTooltip": "Tala",
     "duration": "Varaktighet",
     "transcriptionFailed": "Misslyckades med att transkribera ljud",
-    "aUserIsKnocking": "1 användare begär att gå med i din kurs",
     "usersAreKnocking": "{users} användare begär att gå med i din kurs",
     "failedToFetchTranscription": "Det gick inte att hämta transkriptionen",
     "deleteEmptySpaceDesc": "Kursen kommer att raderas för alla deltagare. Denna åtgärd kan inte ångras.",
@@ -3088,9 +3066,7 @@
     "check": "Kontrollera",
     "unableToFindRoom": "Ingen chatt eller kurs hittades med den koden. Vänligen försök igen.",
     "numCompletedActivities": "Antal slutförda aktiviteter",
-    "viewingAnalytics": "Visar {visible}/{users} analys",
     "request": "Begäran",
-    "requestAll": "Begär alla",
     "confirmMessageUnpin": "Är du säker på att du vill avfästa detta meddelande?",
     "pending": "Väntar",
     "inactive": "Inaktiv",
@@ -3098,10 +3074,6 @@
     "finishedTheActivity": "🎯 {username} avslutade denna aktivitet",
     "activitySummaryError": "Sammanfattningar av aktivitet är otillgängliga",
     "requestSummaries": "Begär sammanfattningar",
-    "requestAccessTitle": "Begär åtkomst till analys?",
-    "requestAccessDesc": "Vill du begära tillgång för att se deltagaranalys?\n\nOm deltagarna samtycker, kommer administratörer av denna kurs att kunna se deras:\n    • totala ordförråd\n    • totala grammatikbegrepp\n    • totala genomförda aktivitetsessioner\n    • specifika grammatikbegrepp som används, korrekt och felaktigt\n\nDe kommer inte att kunna se deras:\n    • meddelanden i chattar utanför kursen\n    • ordförrådslista",
-    "analyticsInactiveTitle": "Förfrågningar till inaktiva användare kunde inte skickas",
-    "analyticsInactiveDesc": "Inaktiva användare som inte har loggat in sedan denna funktion infördes kommer inte att se din förfrågan.\n\nKnappen Begär kommer att visas när de återvänder. Du kan skicka om förfrågan senare genom att klicka på knappen Begär under deras namn när den är tillgänglig.",
     "accessRequestedTitle": "Begäran om tillgång till analys",
     "accessRequestedDesc": "Begärande admin(s): {admin} \n\nAdministratörer från “{space}” begär att få se din lärandeanalys.\n\nOm du går med på det, kommer de att kunna se din:\n    • totala ordförråd\n    • totala grammatiska koncept\n    • totala genomförda aktivitetstillfällen\n    • de specifika grammatiska koncept som använts, korrekt och inkorrekt\n\nDe kommer inte att kunna se din:\n    • meddelanden i chattar utanför kursen\n    • ordförrådslista",
     "adminRequestedAccess": "Administratörer har begärt att få se dina analyser.",
@@ -3117,8 +3089,7 @@
     "inviteDesc": "Via användarnamn, kod eller länk",
     "editCourseDesc": "Här kan du redigera kursens titel, beskrivning, etc.",
     "permissionsDesc": "Ställ in behörigheter som vem som kan bjuda in användare, skicka meddelanden, skapa chattar, etc.",
-    "accessDesc": "Du kan göra din kurs öppen för världen! Eller, gör din kurs privat och säker.",
-    "deleteDesc": "Endast administratörer kan radera en kurs. Detta är en destruktiv åtgärd som tar bort alla användare och raderar alla valda chattar inom kursen. Fortsätt med försiktighet.",
+    "deleteDesc": "Endast kursägaren kan ta bort en kurs. Detta är en destruktiv åtgärd som tar bort alla användare och raderar alla valda chattar inom kursen. Fortsätt med försiktighet.",
     "whatNow": "Vad nu?",
     "chooseNextActivity": "Välj din nästa aktivitet!",
     "letsGo": "Låt oss åka",
@@ -3130,7 +3101,6 @@
     "inviteFriends": "Bjud in vänner",
     "waitNotDone": "Vänta, jag är inte klar!",
     "waitingForOthersToFinish": "Väntar på att resten ska bli klara...",
-    "generatingSummary": "Analyserar chatten och genererar resultat",
     "pingParticipantsNotification": "{user} letar efter användare att delta i aktivitetssessionen i {room}",
     "course": "Kurs",
     "courses": "Kurser",
@@ -3349,10 +3319,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -3889,14 +3855,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4121,22 +4079,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4154,14 +4096,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5223,10 +5157,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5717,15 +5647,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6116,47 +6038,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6181,10 +6067,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6284,22 +6166,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6332,22 +6199,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6426,10 +6277,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6479,10 +6326,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6691,7 +6534,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kolla tillbaka imorgon för aktivitetsuppdateringar.",
     "languageMismatchTitle": "Språkmatchning saknas",
     "languageMismatchDesc": "Ditt målspråk matchar inte språket för denna aktivitet. Vill du uppdatera ditt målspråk?",
     "reportWordIssueTooltip": "Rapportera problem med ordinformation",
@@ -6703,10 +6545,6 @@
     "leaveDesc": "Lämna detta utrymme och alla chattar inom det",
     "selectAll": "Välj alla",
     "deselectAll": "Avmarkera alla",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6777,7 +6615,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Inga DMs eller chattar hittades. Se till att din sökning är stavad korrekt.",
-    "activityAnalyticsTooltipBody": "Detta är dina sparade aktiviteter för granskning och övning.",
     "numSavedActivities": "Antal sparade aktiviteter",
     "saveActivityTitle": "Spara aktivitet",
     "saveActivityDesc": "Bra jobbat! Spara denna aktivitet för senare granskning och övning",
@@ -7012,10 +6849,6 @@
     "zhTWDisplayName": "Kinesiska (Traditionell)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8214,11 +8047,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Som standard är kurser offentligt sökbara och kräver administratörsgodkännande för att gå med. Du kan redigera dessa inställningar när som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Vilket språk lär du dig?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8236,11 +8064,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Inspelningen misslyckades. Kontrollera dina ljudbehörigheter och försök igen.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8735,11 +8558,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivera e-postaviseringar",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Lärandeanalys",
     "@learningAnalytics": {
         "type": "String",
@@ -8756,7 +8574,6 @@
     },
     "welcomeBackLogin": "Välkommen tillbaka! Du har tidigare loggat in med {platform}.",
     "emailLoginMethod": "e-post",
-    "clickToAddEmail": "Klicka här för att lägga till en e-postadress.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8766,10 +8583,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9093,11 +8906,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Tillåt andra att söka efter din kurs",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Missa aldrig en chatt!",
     "enableNotificationsDesc": "Tillåt aviseringar för Pangea Chat och håll kontakten med dina språkkompisar!",
     "enableNotifications": "Tillåt aviseringar",
@@ -9190,7 +8998,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Välj ord för att lära dig mer om dem",
     "requireAnalyticsAccessTitle": "Kräv analysåtkomst för att delta",
-    "requireAnalyticsAccessDesc": "Deltagare måste ge åtkomst till sina lärandeanalyser för att delta i den här kursen",
     "analyticsAccessNoticeTitle": "Analysåtkomst krävs",
     "analyticsAccessNoticeDesc": "Genom att delta i den här kursen godkänner du att ge administratörer åtkomst till dina lärandeanalyser.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9198,10 +9005,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9362,7 +9165,6 @@
     },
     "chatDownloadDesc": "Laddar ner hela meddelandehistoriken, inklusive avsändare, datum som skickades, originalmeddelande, skickat meddelande och användartyp.",
     "analyticsDownloadDesc": "Laddar ner personlig vokabulär och grammatikanalys för det valda språket.",
-    "courseAnalyticsDownloadDesc": "Laddar ner lemma och grammatikanvändning på det valda språket för alla kursdeltagare med delad analys.",
     "cefrLevelMatch": "Denna kurs matchar din språknivå",
     "cefrLevelBelow": "Denna kurs ligger under din språknivå.",
     "cefrLevelAbove": "Denna kurs ligger över din språknivå.",
@@ -9371,10 +9173,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9439,28 +9237,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uttalsverktyg",
-    "audioTranscription": "AI ljudtranskription",
-    "visualLearnerSupport": "Stöd för visuella inlärare",
-    "instantWritingTranslation": "Omedelbar skrivöversättning",
     "personalizedPracticeExercises": "Personliga övningar",
     "vocabularyFlashcards": "Ordförråds flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9793,7 +9571,6 @@
     },
     "pageLabel": "{title} sida",
     "closeHint": "Stäng tips",
-    "starListLabel": "Sparade aktiviteter och stjärnor",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9803,10 +9580,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9906,7 +9679,6 @@
     "welcome": "Välkommen",
     "courseRequest": "Kursförfrågan",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Välj bild från enhet",
     "dinoAvatarLabel": "En dinosaurie med solglasögon",
     "bearAvatarLabel": "En vänlig björn",
     "squidAvatarLabel": "En bläckfisk med hörlurar",
@@ -9941,10 +9713,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,8 +9834,8 @@
     "rateActivityThanks": "Tack för din feedback!",
     "activityRatingMeterLabel": "{percent}% positiva ({count, plural, =1{1 betyg} other{{count} betyg}})",
     "newActivityBadge": "NY",
-    "exitVocabPracticeSession": "Dina framsteg i den nuvarande ordövningssessionen sparas inte.",
-    "exitGrammarPracticeSession": "Dina framsteg i den nuvarande grammatikövningssessionen sparas inte.",
+    "exitVocabPracticeSession": "Detta avslutar din nuvarande ordövning. Du behåller den XP du har tjänat, men missar eventuell bonus för att slutföra.",
+    "exitGrammarPracticeSession": "Detta avslutar din nuvarande grammatikövning. Du behåller den XP du har tjänat, men missar eventuell bonus för att slutföra.",
     "activityFilterButtonsLabel": "Nivå, spelare och statusfilterknappar",
     "mapFilterAllLevels": "Alla nivåer",
     "mapFilterAllPlayers": "Alla spelare",
@@ -10101,7 +9869,6 @@
     "readAloudNoVoiceAndroid": "Din enhet har ingen högkvalitativ {language}-röst ännu. Installera röstdata för din text-till-tal-motor och försök sedan igen.",
     "readAloudOpenVoiceSettings": "Öppna röstinställningar",
     "streamingSttDegradedLiveBanner": "Direkttranskribering körs på en reservtjänst. Kvaliteten kan variera, vänligen kontrollera texten.",
-    "streamingSttDegradedToBatchBanner": "Direkttranskribering är inte tillgänglig just nu. Ditt meddelande transkriberades på standardvis, utan direktredigering. Vi arbetar med att återställa den.",
     "streamingSttLanguageUnsupportedBanner": "Direkttranskribering är inte tillgänglig för det här språket ännu. Vi arbetar på det.",
     "formLabel": "{name} formulär",
     "botDisplayName": "Pangea Bot",
@@ -10123,7 +9890,6 @@
     "selectImageLabel": "Välj bild",
     "userSearchTagsLabel": "Sök i...",
     "courseDetails": "Kursdetaljer",
-    "objective": "Mål",
     "pingedLabel": "Pingad",
     "mapFilterPlayerCount": "{count} spelare",
     "practiceFeedbackButtonTooltip": "Rapportera ett problem med den här övningen",
@@ -10138,7 +9904,7 @@
     "audioOnMessageClickToolName": "Vid meddelandeklick",
     "audioOnMessageClickDescription": "Läs upp ett meddelande på ditt målspråk när du klickar på det.",
     "audioSettingDisabledTitle": "{toolName}-ljud inaktiverat",
-    "audioSettingDisabledBody": "Du kan aktivera {toolName}-ljud i dina inlärningsinställningar",
+    "audioSettingDisabledBody": "Du kan aktivera ljud för {toolName} i dina ljudinställningar",
     "audioSettingDisabledEnable": "Aktivera",
     "rejoinedTheActivity": "🔄 {username} återanslöt till aktiviteten",
     "shareAnalytics": "Dela analysdata",
@@ -10164,11 +9930,6 @@
     "courseSectionLearning": "Inlärning",
     "showMore": "Visa mer",
     "showLess": "Visa mindre",
-    "countNewMessages": "{count, plural, =1{1 nytt meddelande} other{{count} nya meddelanden}}",
-    "markAllRead": "Markera alla som lästa",
-    "usersAreTryingToJoinCourse": "Användare försöker gå med i din kurs",
-    "denyAllUsers": "Neka alla användare",
-    "denyAllKnocksDescription": "Dessa användare kommer att avvisas från kursen. De kan försöka gå med igen när som helst.",
     "courseNameHint": "Kursnamn",
     "typeCourseCodeToConfirm": "För att bekräfta, skriv in kurskoden {code} nedan.",
     "typeCourseNameToConfirm": "För att bekräfta, skriv in kursnamnet {name} nedan.",
@@ -10336,7 +10097,6 @@
     "tutorialOpenSessions": "Dessa är aktiviteter som andra människor spelar. Gå med i en för att chatta, men var medveten om att de kanske inte svarar direkt.",
     "tutorialActivityRoles": "Dessa är rollerna du kan spela i den här aktiviteten. Välj den som intresserar dig!",
     "unlockActivitySummaries": "Lås upp aktivitetsöversikter",
-    "upNext": "Nästa",
     "writingAssistanceSuggestion": "Förslag",
     "errorFetchingWordInfo": "Kunde inte hämta ordinformation",
     "contentCreatedBy": "Skapad av",
@@ -10424,17 +10184,9 @@
     "reportSent": "Rapport skickad",
     "reportNotSent": "Din rapport kunde inte skickas. Kontrollera din anslutning och försök igen.",
     "reportPointerMessage": "Ett meddelande rapporterades i {courseName} – se Säkerhet",
-    "learningObjective": "Lärandemål",
-    "learningObjectives": "Lärandemål",
-    "missionNofM": "Uppdrag {index} av {count}",
-    "xpTowardObjective": "{xp} av {threshold} XP för detta mål",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kursen är klar!",
-    "courseCompleteDesc": "Du har slutfört alla {count} mål i den här kursen. Fortsätt öva för att behålla det du har lärt dig.",
-    "practiceObjective": "Öva på detta mål",
     "otherActivities": "Andra aktiviteter",
-    "objectiveCircleComplete": "Uppdrag {index}: slutfört",
-    "objectiveCircleUpNext": "Uppdrag {index}: nästa",
     "useActivityImageAsChatBackground": "Använd aktivitetsbild som chattbakgrund",
     "andCertifyIMeetTheMinimumAge": " och intygar att jag är minst 13 år gammal, eller den minimiålder som krävs i mitt land om den är högre.",
     "filteredNetworkBlockedTitle": "Detta nätverk blockerar Pangea Chat",
@@ -10454,8 +10206,6 @@
     "filteredNetworkMapBlocked": "Detta nätverk blockerar kartan.",
     "callFullScreenTitle": "Låt samtal ringa i helskärm",
     "callFullScreenMessage": "Ett samtal kom in när Pangea Chat var stängt, men din telefon kunde bara visa en liten notis för det. Tillåt helskärmssamtal så att nästa samtal ringer på hela skärmen, även när din telefon är låst.",
-    "callMicrophoneTitle": "Använd din mikrofon för samtal",
-    "callMicrophoneMessage": "Pangea Chat behöver din mikrofon för samtal, inklusive samtal du svarar på från låsskärmen.",
     "callMicrophoneOffTitle": "Ditt samtal kopplades inte upp",
     "callMicrophoneOffMessage": "Pangea Chat kan inte använda din mikrofon. Tryck för att aktivera den i Inställningar.",
     "goalsCompletedOfTotal": "{earned} av {total} mål slutförda",
@@ -10484,7 +10234,6 @@
     "offlinePracticeNote": "Offline. Dina svar laddas upp när du är tillbaka.",
     "offlinePracticeSavedNote": "Sparat på den här enheten. Din XP laddas upp när du är online igen.",
     "offlinePracticeNothingSaved": "Inte tillräckligt har sparats på den här enheten för att öva offline. Försök igen när du är online.",
-    "missionNumber": "Uppdrag {index}",
     "xpToYourStar": "{xp} XP till din stjärna",
     "missionStarEarned": "Stjärna intjänad!",
     "xpFromChats": "Chattar {xp}",
@@ -10493,8 +10242,6 @@
     "playMission": "Spela",
     "wordCount": "{count, plural, =1{1 ord} other{{count} ord}}",
     "continueActivity": "Fortsätt",
-    "noObjectiveActivitiesYet": "Du har inte slutfört någon aktivitet för det här målet än. Starta en från din kurs.",
-    "objectiveNotInYourCourses": "Det här målet finns inte i någon av dina kurser.",
     "objectiveActivityCount": "{count, plural, =0{Inga aktiviteter än} =1{1 aktivitet spelad} other{{count} aktiviteter spelade}}",
     "activityCompleted": "Slutförd",
     "completedTimes": "Slutförd {count} gånger",
@@ -10502,8 +10249,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Konversation {xp}",
     "xpIncludingGoals": "inklusive {xp} från mål",
-    "missionOtherLanguageNotice": "Detta uppdrag är från en kurs i {language}. Dina framsteg räknas bara när du lär dig {language}.",
-    "missionLanguageMismatchDesc": "Detta uppdrag är från en kurs i {language}. Vill du byta målspråk till {language}?",
     "xpBySkillTitle": "Per färdighet",
     "missionNextActivity": "Nästa aktivitet",
     "missionContinueActivity": "Fortsätt aktivitet",
@@ -10513,7 +10258,6 @@
     "otherCoursesSessions": "Andra kurser ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP intjänade",
-    "currentMission": "Nuvarande uppdrag",
     "constructUseCorRADesc": "Läste högt och hördes",
     "constructUseIncRADesc": "Läste högt, hördes inte",
     "hearItFirstToolName": "Hör det först",
@@ -10525,39 +10269,25 @@
     "readAloudHeardAll": "Alla ord hörda!",
     "readAloudNotHeard": "{count, plural, =1{1 ord hördes inte} other{{count} ord hördes inte}}",
     "readAloudTriesLeft": "{count, plural, =1{1 försök kvar} other{{count} försök kvar}}",
-    "readAloudHeardTranscript": "Hördes: {transcript}",
     "readAloudTranscribeFailed": "Kunde inte transkribera din inspelning. Kontrollera din anslutning och försök igen.",
-    "readAloudMicUnavailable": "Ingen mikrofon är tillgänglig, så det här ordet är istället en betydelseövning.",
     "readAloudExample": "Exempel",
     "readAloudStartOver": "Börja om",
     "readAloudStarting": "Förbereder mikrofonen…",
     "readAloudListening": "Lyssnar…",
-    "readAloudTake": "Ta {number}",
     "videoWontPlayHere": "Den här videon kan inte spelas upp här.",
     "watchOnYoutube": "Titta på YouTube",
-    "xpTowardMission": "{xp} XP mot detta uppdrag",
     "practiceStartWordCount": "{count, plural, =1{ord att öva} other{ord att öva}}",
     "practiceStartGrammarCount": "{count, plural, =1{grammatikpunkt att öva} other{grammatikpunkter att öva}}",
     "practiceStartExerciseTypes": "Övningstyper",
     "analyticsSharedOnJoin": "Dina lärare i {course} kan nu se dina framsteg.",
     "sharedAnalyticsTitle": "Delade framsteg",
     "sharedAnalyticsDesc": "Lärare i dessa kurser kan se dina framsteg. Lämna en kurs för att sluta dela.",
+    "sharedAnalyticsDescNoLeave": "Lärare i dessa kurser kan se dina framsteg.",
     "sharedAnalyticsNone": "Du delar inte dina framsteg med någon kurs.",
     "sharedAnalyticsOthersTitle": "Andra som kan se dina framsteg",
     "removeAnalyticsAccess": "Ta bort åtkomst",
     "removeAnalyticsAccessDesc": "{name} kommer inte längre att kunna se dina inlärningsframsteg.",
     "suggestMobileSignInSameAccount": "Logga sedan in i appen med det här kontot.",
-    "focusMission": "Fokusera på denna missions aktiviteter",
-    "missionNotYetOpen": "Inte öppen än",
-    "objectiveCircleClosed": "Mission {index}, inte öppen än",
-    "missionOpensOn": "Öppnar {date}",
-    "missionOpensAfter": "Öppnar efter mission {index}",
-    "enterCityEarly": "Gå in tidigt",
-    "enterCityEarlyTitle": "Gå in i {city} tidigt?",
-    "enterCityEarlyBody": "Denna stad är inte öppen för dig än. Att resa före klassen har en kostnad; vad det kostar bestäms fortfarande, så för närvarande debiteras inget.",
-    "worldShipLabel": "{course}, en kurs i {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, besökt",
     "botJoinsIn": "Pangea Bot ansluter om {duration}",
     "botIsJoining": "Pangea Bot ansluter…",
     "playWithBotNowTitle": "Spela med Pangea Bot nu?",
@@ -10565,6 +10295,343 @@
     "keepWaiting": "Fortsätt vänta",
     "botTookSeatAfterAnHour": "Den här sessionen var öppen i en timme, så Pangea Bot tog den lediga platsen.",
     "botTookSeatAfterADay": "Den här sessionen var öppen i över ett dygn, så Pangea Bot tog den lediga platsen. Skicka ett meddelande för att börja.",
+    "seatInviteTitle": "Gå med i {course}",
+    "seatInviteYourCourse": "din kurs",
+    "seatInviteEmailHint": "Använd {email} så att din klass hittar dig.",
+    "seatInviteClaimed": "Du är med i {course}.",
+    "seatInvitePendingApproval": "Väntar på att din lärare ska godkänna.",
+    "seatInviteDenied": "Din lärare godkände inte detta konto för kursen. Du kan fortfarande använda klasskoden.",
+    "yourTeacher": "Din lärare",
+    "seatInviteNotLive": "Denna inbjudan är inte längre tillgänglig. Du kan fortfarande använda klasskoden.",
+    "seatInviteAlreadyClaimed": "Du har redan gått med i den här kursen med en annan inbjudan.",
+    "seatInviteFailed": "Vi kunde inte öppna inbjudan. Försök igen senare.",
+    "subscriptionGracePeriodEndsOn": "Betalningen misslyckades. Anståndsperioden slutar {date}",
+    "changeBaseLanguageTitle": "Byta basspråk?",
+    "changeBaseLanguageDesc": "Appens menyer och knappar kommer att byta till {language}.",
+    "accountSetupFailedHelp": "Vi kunde inte slutföra installationen av ditt konto. Kontrollera din anslutning och försök igen, eller logga ut och logga in senare.",
+    "onboardingOfflineError": "Du är offline. Försök igen när du är online igen.",
+    "activitySavedTo": "Aktivitet sparad i {page}",
+    "joinCodeSaved": "Kod {code} sparad",
+    "joinCodeSavedExplanation": "Registrera dig eller logga in så lägger vi till dig.",
+    "discussionLabel": "Diskussion",
+    "discussionCardSemantics": "Diskussion: {title}",
+    "discussionJoined": "Gick med",
+    "discussionAnswered": "Besvarad",
+    "joinTheDiscussion": "Gå med i diskussionen",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 klasskamrat är med i diskussionen} other{{count} klasskamrater är med i diskussionen}}",
+    "discussionStartIt": "Bli först med att starta diskussionen",
+    "discussionRemoved": "Du kan inte gå med i den här diskussionen.",
+    "discussionJoinArriving": "Du är med! Diskussionen öppnas så snart den anländer.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter och övningar ger XP.\n{xp} XP på en {canDo} ger 1 stjärna.",
+    "canDoStarListLabel": "{canDos} och sparade aktiviteter",
+    "canDoNofM": "{canDo} {index} av {count}",
+    "xpOfThresholdTowardCanDo": "{xp} av {threshold} XP mot detta {canDo}",
+    "courseCompleteCanDosDesc": "Du har slutfört alla {count} {canDos} i den här kursen. Fortsätt öva för att behålla det du har lärt dig.",
+    "practiceCanDo": "Öva detta {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: slutförd",
+    "canDoCircleUpNext": "{canDo} {index}: nästa",
+    "canDoOtherLanguageNotice": "Detta {canDo} är från en kurs i {language}. Dina framsteg räknas bara när du lär dig {language}.",
+    "canDoLanguageMismatchDesc": "Detta {canDo} är från en kurs i {language}. Vill du byta målspråk till {language}?",
+    "noCanDoActivitiesYet": "Du har inte slutfört någon aktivitet för detta {canDo} än. Starta en från din kurs.",
+    "canDoNotInYourCourses": "Detta {canDo} finns inte i någon av dina kurser.",
+    "currentCanDo": "Aktuellt {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP mot detta {canDo}",
+    "endActivityGoalsLeftTitle": "Avsluta aktiviteten?",
+    "endActivityGoalsLeftMessage": "Vissa av dina mål är inte markerade som klara.",
+    "endActivityFinishedAllGoals": "Jag klarade alla mina mål",
+    "endActivityJustEnd": "Avsluta ändå",
+    "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
+    "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
+    "practiceChooseAType": "Välj en övningstyp att börja med",
+    "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
+    "managedByCourse": "Hanteras av {course}",
+    "graduatedTitle": "Utexaminerad",
+    "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan inte använda din kamera. Skriv in din kod istället, eller tillåt kameraåtkomst i telefonens inställningar.",
+    "graduatedFromCourse": "Du har slutfört {course}",
+    "graduatedYouKeep": "Du behåller din nivå, dina stjärnor och ditt ordförråd. Du kan fortfarande läsa kursens chattar.",
+    "graduatedYouCanNow": "Nu kan du gå med i offentliga kurser och ändra dina egna inställningar.",
+    "protectedInCourse": "I den här kursen",
+    "protectedOutsideCourse": "Utanför den här kursen",
+    "protectedCourseChatsControl": "Kurschattar och sessioner",
+    "protectedOtherCoursesControl": "Gå med i andra kurser",
+    "graduatedNextCanDo": "Gå till ditt nästa {canDo}",
+    "seatInviteOtherEmailTitle": "Använder du inte {email}?",
+    "seatInviteAppleApprovalNote": "Om du döljer din e-post med Apple måste din lärare godkänna den.",
+    "seatInviteOtherEmailApprovalMessage": "Du kommer fortfarande att gå med i kursen, men din lärare måste godkänna den här adressen.",
+    "seatInviteUseInvitedEmail": "Använd {email}",
+    "seatInviteContinueAnyway": "Fortsätt ändå",
+    "protectedRefusedMessagesOutside": "Meddelanden utanför den här kursen är avstängda.",
+    "protectedRefusedCallsOutside": "Samtal utanför den här kursen är avstängda.",
+    "protectedRefusedCoursesOutside": "Att gå med i andra kurser är avstängt.",
+    "protectedRefusedMessages": "Meddelanden är avstängda.",
+    "protectedRefusedCalls": "Samtal är avstängda.",
+    "protectedRefusedCourseChats": "Kurschattar och sessioner är avstängda.",
+    "courseChatsTurnedOff": "Kurschattar är avstängda. De är låsta tills de slås på igen eller du tar examen.",
+    "protectedRefusedTheirMessages": "Meddelanden är avstängda för den här personen.",
+    "protectedRefusedTheirCalls": "Samtal är avstängda för den här personen.",
+    "protectedRefusedTheirCourseChats": "Kurschattar och sessioner är avstängda för den här personen.",
+    "protectedRefusedTheirCourses": "Att gå med i andra kurser är avstängt för den här personen.",
+    "callTranscriptReasonNotCarrier": "{name}s samtal spelades in på en annan av deras enheter, inte den här, så ingen transkription kom från den här enheten.",
+    "callTranscriptReasonTapFailed": "{name}s enhet kunde inte spela in sitt eget ljud under samtalet, så inget de sa transkriberades.",
+    "callTranscriptReasonTapFailedPartial": "{name}s enhet slutade spela in sitt eget ljud en bit in i samtalet, så resten av vad de sa saknas.",
+    "callTranscriptReasonRecoveredPartial": "Appen stängdes på {name}s enhet under samtalet. Bara det som sparades innan den stängdes finns här.",
+    "playLevelTitle": "Hur vill du spela?",
+    "playLevelEasy": "Lätt",
+    "playLevelMedium": "Medel",
+    "playLevelHard": "Svår",
+    "activityCallFull": "Denna aktivitet är redan full, så samtalet avvisades.",
+    "activityCallJoinFailed": "Aktiviteten för detta samtal kunde inte öppnas, så samtalet avvisades.",
+    "activityCallIncoming": "Aktivitet: {title}",
+    "activityCallRecordingNotice": "Detta samtal transkriberas och sparas i aktiviteten. Alla i aktiviteten, inklusive lärare, kan läsa och lyssna på det.",
+    "activityCallSaving": "Sparar ditt samtal och kontrollerar dina mål",
+    "activityCallStillSaving": "Ditt samtal sparas fortfarande. Du kan lämna; det kommer att slutföras av sig självt.",
+    "activityCallPartner": "Samtal",
+    "activityCallAgain": "Ring igen",
+    "activityCallAFriend": "Ring en vän",
+    "activityCallImDone": "Jag är klar",
+    "activityCallPangeaBot": "Ring Pangea Bot",
+    "botCallSayHello": "Säg hej för att börja",
+    "botCallShowCaptions": "Undertexter",
+    "botCallHideCaptions": "Dölj undertexter",
+    "botCallRepeatTooltip": "Pangea Bot säger sin sista replik igen, långsammare",
+    "botCallHint": "Tips",
+    "botCallHintTooltip": "Visa en mening du kan säga härnäst",
+    "callTimeLeft": "{time} kvar",
+    "botCallDailyCap": "Du har använt dagens 3 botsamtal. Försök igen imorgon, eller ring en vän.",
+    "botCallNotThisActivity": "Denna aktivitet kan inte spelas med botten.",
+    "botCallUnavailable": "Botten kan inte ta emot samtal just nu. Försök igen snart.",
+    "activityCallNotScoredTitle": "Ditt tal kommer inte att bedömas",
+    "activityCallNotScoredMessage": "Att bedöma vad du säger i ett samtal kräver Pro. Du kan fortfarande ringa och spela.",
+    "activityCallAnyway": "Ring ändå",
+    "activityCallNotReachable": "De kan inte ringas ännu. Försök igen när de öppnar appen.",
+    "activityCallNoFriends": "Inga kontakter att ringa ännu. Börja en konversation med någon först.",
+    "playLevelEasyDescription": "Text- och röstmeddelanden med översättning, grammatik och ordhjälp.",
+    "playLevelMediumDescription": "Text- och röstmeddelanden med endast ordhjälp.",
+    "playLevelHardDescription": "Röstsamtal i realtid.",
+    "tutorialSequenceTitlePlayLevels": "Välja nivå",
+    "tutorialPlayLevels": "Tjäna mer XP på högre svårighetsnivåer.",
+    "proFeatureListening": "Lyssningsträning och uttalsguider",
+    "proFeatureSpeaking": "Autentisk talövning",
+    "proFeatureVoiceCalls": "AI-röstsamtal i realtid",
+    "proFeatureTranslationGrammar": "Interaktiv översättning och grammatikhjälp",
+    "leaveThisActivity": "Avsluta den här aktiviteten?",
+    "subscriptionFreeUntilNoCard": "Gratis till {date}. Inget kort registrerat, så din plan avslutas då.",
+    "subscriptionNoCardEndsOn": "Inget kort registrerat, så din plan avslutas {date}.",
+    "subscriptionFullPriceFrom": "Fullt pris ({price}) från {date}",
+    "subscriptionFullPriceFromDate": "Fullt pris från {date}",
+    "addACard": "Lägg till ett kort",
+    "fullPriceStruck": "Fullt pris {price}",
+    "goals": "Mål",
+    "activityQuestions": "Frågor",
+    "goalXpEach": "+{xp} XP vardera",
+    "jumpToActivityMedia": "Gå till fotot eller videon",
+    "allGoalsCompletedHint": "Alla mål slutförda. Klicka här när du är klar med chatten.",
+    "allGoalsCompletedHintTouch": "Alla mål slutförda. Tryck här när du är klar med chatten.",
+    "allQuestionsAnsweredHint": "Alla frågor besvarade. Klicka här när du är klar med chatten.",
+    "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten.",
+    "protectedRefusedMediaOutside": "Bilder och videor utanför den här kursen är avstängda.",
+    "protectedRefusedMedia": "Bilder och videor är avstängda.",
+    "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
+    "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
+    "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
+    "whoCanJoin": "Vem kan gå med?",
+    "approvalRequired": "Godkännande krävs",
+    "courseAccessCodeNote": "Elever med din kurskod eller en inbjudan kan gå med direkt, oavsett vad du väljer.",
+    "requireAnalyticsAccessSummary": "Elever delar sina framsteg med dig när de går med.",
+    "courseAccessProtected": "Skyddad",
+    "courseKindPublicDesc": "För globala lärandegemenskaper.\nListas i kurssökning. Vem som helst kan gå med.",
+    "courseKindApprovalRequiredDesc": "För online-skolor med kontrollerad inskrivning.\nListas i kurssökning. Du godkänner vem som går med.",
+    "courseKindPrivateDesc": "För institutioner utan öppen inskrivning.\nListas inte i kurssökning. Du kontrollerar vem som går med.",
+    "courseKindProtectedDesc": "För institutioner med minderåriga.\nListas inte i kurssökning. Du kontrollerar vem som går med. Studentkonton hanteras av denna kurs.",
+    "courseKindProtectedHow": "Endast en verifierad pedagog kan skapa en skyddad kurs, från pedagogens instrumentpanel.",
+    "courseKindProtectedLocked": "Denna kurs är skyddad. Dess typ kan endast ändras från pedagogens instrumentpanel.",
+    "signedInAs": "Inloggad som {account}",
+    "notYou": "Inte du?",
+    "userRole": "Roll",
+    "showEmojis": "Visa emojier",
+    "showTranscriptions": "Visa transkriptioner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tillgänglig",
+    "readAloudMicUnavailableBody": "Talövningar kräver en mikrofon. Under resten av denna session kommer ord du skulle läsa högt istället att bli betydelseövningar.",
+    "practiceSkillPausedToday": "Du övade på dessa ord på det här sättet idag. Försök igen imorgon.",
+    "practiceSkillNeedsConnection": "Kräver internetanslutning.",
+    "practiceSkillMeaningOnly": "Denna övning omfattar endast betydelser.",
+    "playLevelEasyTileLine": "Fullständig hjälp",
+    "playLevelMediumTileLine": "Ord-hjälp",
+    "playLevelHardTileLine": "Röstsamtal",
+    "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "accountPausedSendRetry": "Kunde inte skicka. Försök igen om en stund.",
+    "translationOffInMedium": "Översättning är avstängd i {level}.",
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denna kod ger dig 1 månad Pro gratis.} other{Denna kod ger dig {months} månader Pro gratis.}}",
+    "claimFreePro": "Hämta gratis Pro",
+    "claimFreeProOnWeb": "Hämta på webben",
+    "freeProClaimed": "Du har Pro till {date}.",
+    "alreadyHaveProUntil": "Du har redan Pro till {date}. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
+    "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
+    "practiceGrammarName": "Grammatiknamn",
+    "practiceCorrectionReview": "Granskning av korrigeringar",
+    "practiceGrammarTypeNothingNow": "Inget att öva på just nu. Fortsätt chatta, eller försök igen imorgon.",
+    "grammarPractice": "Grammatikövning",
+    "vocabPractice": "Ordförrådsövning",
+    "courseInviteOtherEmailMessage": "Du kommer fortfarande att gå med i kursen.",
+    "accountPausedByCourse": "{course} har pausat ditt konto. För frågor, kontakta kursens administratörer.",
+    "accountPausedByYourCourse": "Din kurs har pausat ditt konto. För frågor, kontakta kursens administratörer.",
+    "accountPausedByPangea": "Pangea har pausat ditt konto. För frågor, kontakta Pangeas support.",
+    "voiceMessageHoldOrTap": "Håll in eller tryck för att spela in ett röstmeddelande",
+    "recordingHoldHint": "Släpp för att skicka, dra åt vänster för att avbryta",
+    "recordingSending": "Skickar ditt röstmeddelande…",
+    "recordingSent": "Röstmeddelande skickat",
+    "recordingCanceled": "Inspelning avbruten",
+    "recordingCheckWords": "Inspelningen stoppades. Kontrollera dina ord och skicka sedan.",
+    "recordingLetGoTooSoon": "Inget spelades in. Fortsätt att hålla in medan du pratar, eller tryck en gång för att spela in handsfree.",
+    "recordingNoSound": "Inget ljud spelades in, så inget skickades. Kontrollera din mikrofon och försök igen.",
+    "recordingSendFailed": "Ditt röstmeddelande skickades inte. Du kan försöka igen.",
+    "recordingLiveWordsStopped": "Live-transkribering stoppades, men du spelar fortfarande in. Ditt meddelande kommer att transkriberas när du skickar det.",
+    "recordingLimitReached": "Inspelningen stoppades vid 5-minutersgränsen. Du kan fortfarande skicka det du sa.",
+    "recordingInterrupted": "Ett samtal eller en annan app stoppade inspelningen. Du kan fortfarande skicka det du sa.",
+    "recordingMicrophoneStopped": "Mikrofonen slutade fungera. Du kan fortfarande skicka det du sa.",
+    "recordingMicrophoneOffTitle": "Mikrofonen är avstängd",
+    "recordingMicrophoneOffApp": "För att spela in ett röstmeddelande, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
+    "recordingMicrophoneOffWeb": "För att spela in ett röstmeddelande, tillåt mikrofonen för denna webbplats i din webbläsares inställningar. Försök sedan igen.",
+    "recordingMicrophoneUnavailable": "Mikrofonen startade inte. Kontrollera att den är ansluten och att ingen annan app använder den, försök sedan igen.",
+    "recordingPaused": "Inspelning pausad",
+    "activityCallSendChatRequest": "Skicka chattförfrågan",
+    "activityCallChatRequestSent": "Chattförfrågan skickad",
+    "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
+    "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
+    "courseInviteWelcomeHint": "Din kurs väntar. Registrera dig eller logga in med {email}.",
+    "courseInviteSetUpForHint": "Din kurs har ställts in för {email}.",
+    "invitedEmailFieldHint": "Detta är adressen som din kursinbjudan skickades till.",
+    "modeTipVoiceMessage": "Prova att skicka ett röstmeddelande: talade ord ger extra XP.",
+    "modeTipWordEmoji": "Tryck på ett ord och ge det en emoji för att tjäna extra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den bästa rösten vi kan hitta för dig",
+    "deviceVoicesHeader": "På den här enheten",
+    "deviceVoicesNote": "För ord och högläsning. Lyssna-knappen behåller en Pangea-röst.",
+    "serverVoicesHeader": "Pangea-röster",
+    "voiceSample": "Hej! Så här låter jag.",
+    "playVoiceSample": "Spela upp ett exempel",
+    "noDeviceVoices": "Den här enheten har inga {language}-röster.",
+    "addYourPhoto": "Lägg till ditt foto",
+    "safeProfilePhotoTip": "Välj ett foto som du är bekväm med att klasskamrater ser. Det behöver inte vara ditt ansikte.",
+    "aboutMeSuggestion": "Vad gillar du att prata om? Hobbies, mat, musik, reseplaner…",
+    "completeProfileNudge": "Lägg till ett foto och en biografi så att partners kan lära känna dig.",
+    "orPickAnAvatar": "eller välj en avatar",
+    "deviceOutOfStorageTitle": "Enheten har slut på lagringsutrymme",
+    "deviceOutOfStorageBody": "Pangea Chat behöver ledigt utrymme för att öppna dina chattar. Radera foton, videor eller appar du inte behöver och tryck sedan på {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan inte öppna dina chattar",
+    "deviceStorageFailedBody": "Något på den här enheten hindrade Pangea Chat från att öppna den sparade informationen. Tryck på {button}. Om det inte fungerar, starta om enheten och öppna Pangea Chat igen.",
+    "owner": "Ägare",
+    "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
+    "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare.",
+    "sessionXpBoardOpen": "Allas XP den här sessionen",
+    "sessionXpBoardTitle": "XP den här sessionen",
+    "sessionXpNotShown": "Ingen XP visas",
+    "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer.",
+    "goalMet": "Mål uppnått",
+    "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
+    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas.",
+    "courseCanDoListMissing": "Den här kursen har ingen {canDo}-lista.",
+    "confirmCourseQuestPrompt": "Vill du ställa in den från kursplanen, ”{planName}”?",
+    "confirmCourseQuest": "Använd den här kursplanen",
+    "botCallMicrophoneOffApp": "För att ringa Pangea Bot, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
+    "botCallMicrophoneOffWeb": "För att ringa Pangea Bot, tillåt mikrofonen för den här webbplatsen i webbläsarens inställningar. Försök sedan igen.",
+    "activitySummaryReadingChat": "Läser konversationen",
+    "activitySummaryCheckingGoals": "Kontrollerar målen",
+    "activitySummaryCheckingAnswers": "Kontrollerar svaren",
+    "activitySummaryWritingFeedback": "Skriver feedbacken",
+    "courseLanguageLocked": "Elever har gått med i den här kursen, så dess plan kan bara ändras till en annan på samma språk.",
+    "courseLanguageLockedTo": "Elever har gått med i den här kursen, så endast {language}-planer visas.",
+    "proGiftTitle": "Du har Pro!",
+    "proGiftFromTeacher": "En gåva från din lärare",
+    "proGiftFromPangeaChat": "En gåva från Pangea Chat",
+    "proGiftUntil": "Din till {date}",
+    "proGiftNoEnd": "Din att behålla, utan slutdatum",
+    "showAllLevels": "Visa alla nivåer",
+    "noCoursesAtLevel": "Inga kurser på nivå {level} ännu.",
+    "emailSentTo": "Skickat till {address}",
+    "emailGroupPeople": "När folk kontaktar dig",
+    "emailGroupPangea": "Påminnelser och nyheter från Pangea",
+    "emailGroupTeachers": "För lärare",
+    "emailPauseAllTitle": "Pausa alla påminnelser och nyheter",
+    "emailPauseAllDesc": "Du får fortfarande e-post när någon skriver till dig eller bjuder in dig till en kurs.",
+    "emailNotSentWhilePaused": "Skickas inte när pausad.",
+    "emailMissedMessagesTitle": "Missade meddelanden",
+    "emailMissedMessagesDesc": "När någon skriver till dig och du inte har öppnat appen.",
+    "emailCourseInvitesTitle": "Kursinbjudningar",
+    "emailCourseInvitesDesc": "När en lärare bjuder in dig till en kurs.",
+    "emailActivityRemindersTitle": "Aktivitetspåminnelser",
+    "emailActivityRemindersDesc": "En påminnelse om att återgå till en aktivitet du påbörjat eller en session som är öppen.",
+    "emailSuggestionsTitle": "Förslag",
+    "emailSuggestionsDesc": "Idéer för vad du ska öva på härnäst.",
+    "emailClassMessagesTitle": "Meddelanden från din klass",
+    "emailClassMessagesDesc": "Anteckningar din lärare skickar till dig via Pangea, till exempel en veckorapport.",
+    "emailGettingStartedTitle": "Komma igång",
+    "emailGettingStartedDesc": "Tips medan du ställer in ditt konto.",
+    "emailProOffersTitle": "Pangea Pro-erbjudanden",
+    "emailProOffersDesc": "Provperioder och erbjudanden för Pangea Pro.",
+    "emailNewsTitle": "Nyheter från Pangea",
+    "emailNewsDesc": "Nya funktioner och meddelanden.",
+    "emailCourseSetupTitle": "Hjälp med kursinställningar",
+    "emailCourseSetupDesc": "Hjälp med att skapa och konfigurera en kurs.",
+    "emailWeeklyClassReportTitle": "Veckorapport för klassen",
+    "emailWeeklyClassReportDesc": "En sammanfattning av din klass vecka.",
+    "emailAccountAlwaysSent": "E-post om ditt konto, till exempel en återställning av lösenord, skickas alltid.",
+    "emailNoAddressTitle": "Ingen e-postadress på detta konto",
+    "emailNoAddressBody": "Lägg till en e-postadress för att få e-post från Pangea, till exempel en notis när någon skriver till dig.",
+    "emailAddAddress": "Lägg till e-postadress",
+    "emailUndeliverableTitle": "Vissa e-postmeddelanden är pausade",
+    "emailUndeliverableBody": "Vi har slutat skicka de flesta e-postmeddelanden till din adress, så du kanske inte får allt som aktiveras nedan. Om adressen är felaktig, ändra den.",
+    "emailChangeAddress": "Ändra e-postadress",
+    "emailLoadErrorTitle": "Vi kunde inte ladda dina e-postinställningar",
+    "emailLoadErrorBody": "Kontrollera din anslutning och försök igen.",
+    "writingAssistanceChoicesDescription": "Välj ett alternativ: vissa är rätt, vissa är fel, och ibland är mer än ett rätt.",
+    "translatingLabel": "Översätter…",
+    "botCallRepeat": "Upprepa",
+    "contentByCreator": "Av {name}",
+    "turnPhoneUpright": "Vänd telefonen upprätt för att använda Pangea Chat",
+    "goalHint": "Tips",
+    "goalProgress": "Målframsteg",
+    "protectedNowManages": "{course} hanterar nu ditt konto",
+    "protectedNowManagesWho": "{teacher} gjorde det till en skyddad kurs. Dess lärare bestämmer vad du kan göra utanför kursen, och bara de kan låta dig ta examen.",
+    "protectedAlsoManagedBy": "Ditt konto hanteras också av {courses}. Där deras inställningar skiljer sig åt, gäller den strängaste.",
+    "reviewRequest": "Granska",
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Bild {index} av {count}",
+    "welcomePauseSlides": "Pausa bilder",
+    "welcomePlaySlides": "Spela upp bilder",
+    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den.",
+    "goalStatusInProgress": "Mål pågår",
+    "goalStatusNotStarted": "Mål ej påbörjat",
+    "courseNumberLabel": "Väntar på dig: {count}",
+    "missionConversation": "Konversation",
+    "xpToNextStar": "{xp} / {threshold} XP till nästa stjärna",
+    "canDoCompletedActivities": "Slutförda aktiviteter ({num})",
+    "canDoIncludedIn": "Ingår i",
+    "courseItinerary": "Resplan",
+    "changeCoursePlan": "Ändra kursplan",
+    "changeCoursePlanConfirmTitle": "Ändra kursplan?",
+    "changeCoursePlanConfirmMessage": "Elever har gått med i den här kursen och kan redan ha gjort framsteg i den. Om du ändrar planen ersätts de {canDos} de arbetar med.",
+    "editCurriculumInDashboard": "Är du lärare? Du kan redigera din kursplan i {dashboard}.",
+    "xpKindGoals": "Kommunikativa mål",
+    "xpKindTextMessaging": "Textmeddelanden",
+    "xpKindVoiceMessages": "Röstmeddelanden",
+    "xpKindCalls": "Röst-/videosamtal",
+    "xpKindPracticeExercises": "Övningsuppgifter",
+    "openCanDoPage": "Öppna {canDo}-sidan",
+    "sessionClosedToNewPlayers": "För sent! Den här sessionen kan inte ta emot nya spelare.",
+    "missionNotYetOpen": "Inte öppen än",
+    "missionOpensOn": "Öppnar {date}",
+    "enterCityEarly": "Gå in tidigt",
+    "enterCityEarlyTitle": "Gå in i {city} tidigt?",
+    "enterCityEarlyBody": "Denna stad är inte öppen för dig än. Att resa före klassen har en kostnad; vad det kostar bestäms fortfarande, så för närvarande debiteras inget.",
+    "worldShipLabel": "{course}, en kurs i {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, besökt",
     "worldPublicShipLabel": "{course}, en offentlig kurs i {city}, öppen att gå med i",
     "worldCardClose": "Stäng kortet {name}",
     "worldCardSlide": "{index} av {count}",
@@ -10578,15 +10645,7 @@
     "worldShipOpenCourse": "Öppen kurs",
     "worldCityLockedLabel": "{city}, inte öppen för dig än",
     "worldCityNoCourseHere": "Gå med i en kurs här för att utforska den",
-    "subscriptionGracePeriodEndsOn": "Betalningen misslyckades. Anståndsperioden slutar {date}",
-    "changeBaseLanguageTitle": "Byta basspråk?",
-    "changeBaseLanguageDesc": "Appens menyer och knappar kommer att byta till {language}.",
-    "accountSetupFailedHelp": "Vi kunde inte slutföra installationen av ditt konto. Kontrollera din anslutning och försök igen, eller logga ut och logga in senare.",
-    "onboardingOfflineError": "Du är offline. Försök igen när du är online igen.",
-    "activitySavedTo": "Aktivitet sparad i {page}",
-    "joinWithYourCode": "Gå med med din kod",
-    "joinCodeJoinExplanation": "Logga in eller registrera dig, så använder vi din kod för att lägga till dig automatiskt.",
-    "joinCodeLabel": "Kod",
-    "joinCodeSaved": "Kod {code} sparad",
-    "joinCodeSavedExplanation": "Registrera dig eller logga in så lägger vi till dig."
+    "focusMission": "Fokusera på denna {canDo}-aktivitet",
+    "objectiveCircleClosed": "{canDo} {index}, inte öppen ännu",
+    "missionOpensAfter": "Öppnas efter {canDo} {index}"
 }

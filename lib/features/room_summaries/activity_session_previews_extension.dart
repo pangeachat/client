@@ -1,11 +1,11 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 /// Consumer of the Synapse `activity_session_previews` module — space-scoped
 /// activity-session discovery. Given course-space ids, the server enumerates
@@ -16,25 +16,34 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 /// dropped server-side. Contract: activity-session-previews.instructions.md
 /// (synapse-pangea-chat).
 ///
-/// Not yet wired into discovery — the world map and activity start page still
-/// resolve sessions via the client-side hierarchy walk in
-/// activity_session_discovery.dart until the adoption lands.
+/// [live] asks for only the sessions that could still be joined — unfinished,
+/// with someone holding a seat still in the room — which is all the map uses;
+/// without it, finished and abandoned sessions come back too (the start page
+/// lists an activity's finished sessions).
 extension ActivitySessionPreviewsApi on Api {
   Future<RoomSummariesResponse> getActivitySessionPreviews(
     List<String> spaceIds, {
     String? activityId,
+    bool live = false,
     required String? l1Code,
   }) async {
     final requestUri = Uri(
       path: '/_synapse/client/pangea/v1/activity_session_previews',
-      queryParameters: {'rooms': spaceIds.join(","), 'activity': ?activityId},
+      queryParameters: {
+        'rooms': spaceIds.join(","),
+        'activity': ?activityId,
+        if (live) 'live': 'true',
+      },
     );
+    // Sign-out can land before a read the open page or the map starts
+    // (CLIENT-FD1).
+    final token = bearerToken;
+    if (token == null) throw const NotLoggedInException();
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.headers['authorization'] = 'Bearer $token';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       throw PangeaHttpException.fromStreamedResponse(
         request,
@@ -42,7 +51,11 @@ extension ActivitySessionPreviewsApi on Api {
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return RoomSummariesResponse.fromJson(json, l1Code: l1Code);
   }
 }
@@ -56,6 +69,7 @@ extension ActivitySessionPreviewsRequest on Client {
   Future<Map<String, RoomSummaryResponse>> loadActivitySessionPreviews(
     List<String> spaceIds, {
     String? activityId,
+    bool live = false,
     required String? l1Code,
   }) async {
     final batches = _batchSpaceIdRequests(spaceIds);
@@ -64,6 +78,7 @@ extension ActivitySessionPreviewsRequest on Client {
         (b) => getActivitySessionPreviews(
           b,
           activityId: activityId,
+          live: live,
           l1Code: l1Code,
         ),
       ),

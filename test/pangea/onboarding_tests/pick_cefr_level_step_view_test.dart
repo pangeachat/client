@@ -16,17 +16,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_cefr_level_on
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'announcement_capture.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #8391 — the CEFR step reassures the learner that the level they pick is
 /// not permanent, so the choice feels lower-stakes during onboarding.
@@ -44,7 +36,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     client = await getTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 

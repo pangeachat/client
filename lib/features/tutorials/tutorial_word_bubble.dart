@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
+import 'package:fluffychat/features/overlay/word_card_placement.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
@@ -13,6 +14,7 @@ import 'package:fluffychat/routes/chat/events/tokens/collectable_tokens_mixin.da
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -123,14 +125,15 @@ class _TutorialWordBubbleState extends State<TutorialWordBubble>
     // just-collected synchronously, before its first await, and that is what the
     // card reads to decide whether to celebrate it. Not awaited — an analytics
     // round trip must not sit between the learner's tap and the card.
+    if (!_cardOpen) speakTappedWord(token, langCode);
     _showWordCard(token.text, token.pos, langCode);
 
     await collecting;
     _computeIsNew();
   }
 
-  /// Opens above the word where there is room, and flips below where there is
-  /// not — [OverlayUtil.showPositionedCard] decides. Post-frame so the bubble it
+  /// Opens above the bubble where there is room, and below where there is
+  /// not, clear of it ([WordCardPlacement]). Post-frame so the bubble it
   /// anchors to has been laid out.
   void _showWordCard(PangeaTokenText token, String pos, String langCode) {
     if (_cardOpen) return;
@@ -157,6 +160,8 @@ class _TutorialWordBubbleState extends State<TutorialWordBubble>
           addBorder: false,
           maxWidth: AppConfig.toolbarMinWidth,
           maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+          // Above or below the bubble with the chat's gap, never over it.
+          keepMessageClear: true,
           // The tutorial scrim is a BLOCKING overlay, which the registry
           // otherwise refuses to open anything over — the same escape the chat
           // uses to open its toolbar mid-tutorial. Root overlay so the card

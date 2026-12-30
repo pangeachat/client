@@ -23,17 +23,60 @@ extension AnalyticsRoomExtension on Room {
     required LanguageModel lang,
   }) => isAnalyticsRoomOfUser(userID) && _isMadeForLang(lang.langCodeShort);
 
-  Future<List<ConstructAnalyticsEvent>?> getAnalyticsEvents({
+  /// How many construct events one request asks the server for.
+  static const int _analyticsHistoryPageSize = 250;
+
+  /// One page of the construct events [userId] sent here, from [from] toward
+  /// the room's start. Read from the server and not the room's timeline: the
+  /// timeline is shared with whatever else has the room open, keeps a failed
+  /// send as an event (#9511), and gives no sign of where its events stop.
+  Future<AnalyticsHistoryPage> getAnalyticsHistoryPage({
+    required String userId,
+    String? from,
+  }) async {
+    final page = await client.getRoomEvents(
+      id,
+      Direction.b,
+      from: from,
+      limit: _analyticsHistoryPageSize,
+      filter: jsonEncode(
+        StateFilter(
+          types: [PangeaEventTypes.construct],
+          senders: [userId],
+        ).toJson(),
+      ),
+    );
+    final end = page.end;
+    return AnalyticsHistoryPage(
+      events: [
+        for (final event in page.chunk)
+          if (event.type == PangeaEventTypes.construct &&
+              event.senderId == userId)
+            ConstructAnalyticsEvent(event: Event.fromMatrixEvent(event, this)),
+      ],
+      olderFrom: end == null || end == from ? null : end,
+    );
+  }
+
+  /// Every construct event [userId] sent here, newest first, back to the
+  /// room's start or to the first page holding an event older than [since].
+  /// A failed request throws, so that part of the history is never taken for
+  /// all of it (#10367).
+  Future<List<ConstructAnalyticsEvent>> getAnalyticsEvents({
     required String userId,
     DateTime? since,
   }) async {
-    final events = await getRoomAnalyticsEvents(userID: userId, since: since);
-    final List<ConstructAnalyticsEvent> analyticsEvents = [];
-    for (final Event event in events) {
-      analyticsEvents.add(ConstructAnalyticsEvent(event: event));
+    final events = <ConstructAnalyticsEvent>[];
+    String? from;
+    while (true) {
+      final page = await getAnalyticsHistoryPage(userId: userId, from: from);
+      events.addAll(page.events);
+      final reachedSince =
+          since != null &&
+          page.events.any((e) => e.event.originServerTs.isBefore(since));
+      if (page.reachedRoomStart || reachedSince) return events;
+      from = page.olderFrom;
     }
-
-    return analyticsEvents;
   }
 
   /// Sends [batches] of construct uses in order and reports which of them the
@@ -84,6 +127,40 @@ extension AnalyticsRoomExtension on Room {
     );
   }
 
+  /// The uses, as stored JSON, in each construct event the user sent here
+  /// since [since], by event id, read from the server: the device may not have synced the
+  /// newest yet. Not parsed into [ConstructAnalyticsModel], which drops audio
+  /// rows.
+  Future<Map<String, List<Object?>>> getServerConstructUses({
+    required DateTime since,
+  }) async {
+    final filter = jsonEncode(
+      StateFilter(
+        types: [PangeaEventTypes.construct],
+        senders: [?client.userID],
+      ).toJson(),
+    );
+    final uses = <String, List<Object?>>{};
+    String? from;
+    while (true) {
+      final page = await client.getRoomEvents(
+        id,
+        Direction.b,
+        from: from,
+        limit: 20,
+        filter: filter,
+      );
+      for (final event in page.chunk) {
+        uses[event.eventId] =
+            event.content.tryGetList<Object?>('uses') ?? const [];
+      }
+      final oldest = page.chunk.lastOrNull?.originServerTs;
+      if (oldest != null && oldest.isBefore(since)) return uses;
+      if (page.end == null || page.end == from) return uses;
+      from = page.end;
+    }
+  }
+
   /// The id the server gave the event, or null when it did not accept it.
   ///
   /// The SDK returns null for most refusals but throws for a few (`M_FORBIDDEN`,
@@ -124,6 +201,7 @@ extension AnalyticsRoomExtension on Room {
     // adding latency between Matrix sends for a large backlog. Wrapping in
     // `Future(...)` schedules all of that work off the current stack; the
     // trailing `.catchError` is belt-and-suspenders (the repo never throws).
+    // silent-ok: the repo reports its own failures.
     unawaited(
       Future<void>(() async {
         await AnalyticsEventsRepo.postConstructUses(

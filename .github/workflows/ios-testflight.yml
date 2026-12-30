@@ -16,6 +16,10 @@ on:
         required: false
         type: string
         default: ""
+      runner:
+        required: false
+        type: string
+        default: macos-15-intel
   workflow_dispatch:
     inputs:
       environment:
@@ -30,13 +34,29 @@ on:
         type: string
         default: ""
         description: "Posted to Release Announcements as the build's Summary (plain text; or paste '## Summary' / '## To Test' markdown sections)"
+      runner:
+        type: choice
+        description: "Mac to build on (-intel = Intel, the others Apple silicon). If GitHub cancels the build after 15 minutes without starting it, run again on another"
+        options:
+          - macos-15-intel
+          - macos-26-intel
+          - macos-15
+          - macos-26
+        default: "macos-15-intel"
 
 permissions:
   contents: read
 
 jobs:
   build_ios_testflight:
-    runs-on: macos-15
+    # The Mac picked at dispatch. GitHub's free macOS runners run short one
+    # kind at a time: none of 6 arm64 dispatches on 30 November 2026 got a
+    # runner, nor any of 3 Intel attempts on 14 December. A job GitHub cannot
+    # place ends cancelled after 15 minutes with no steps run, and the alert
+    # below says NEVER STARTED; dispatch again on another Mac. Every
+    # option's image has the Xcode 26.3 selected below. The default is Intel,
+    # like build_debug_ios in integrate.yaml; move both back to arm64 together.
+    runs-on: ${{ inputs.runner }}
     environment: ${{ inputs.environment }}
     permissions:
       id-token: write # OIDC token for AWS Secrets Manager
@@ -61,7 +81,8 @@ jobs:
       # issue"), so this must track a current Xcode, unlike the debug CI build.
       - name: Use Xcode 26.3
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - run: brew install sqlcipher
+      # No `brew install sqlcipher`, as in integrate.yaml: the app gets
+      # SQLCipher from its CocoaPod, and Homebrew has no Intel macOS bottle.
       - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
         with:
           cache: false
@@ -118,7 +139,13 @@ jobs:
         # which code is in the build — fastlane derives the build number from
         # TestFlight state, so it orders builds without identifying them.
         # See ci.instructions.md.
-        run: flutter build ios --release --no-codesign --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8}
+        # The Sentry SDK reads SENTRY_RELEASE by itself. Sentry orders web and
+        # mobile releases together, so its build number is the UTC stamp web
+        # uses, not the store's, which would sort below every web build.
+        run: |
+          VERSION=$(yq '.version' pubspec.yaml | cut -d'+' -f1)
+          flutter build ios --release --no-codesign --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8} \
+            --dart-define=SENTRY_RELEASE=com.talktolearn.chat@$VERSION+$(date -u +%y%m%d%H%M)
       - name: Load match repo deploy key
         uses: webfactory/ssh-agent@a6f90b1f127823b31d4d4a8d96047790581349bd # v0.9.1
         with:
@@ -151,7 +178,11 @@ jobs:
 
   notify_failure:
     needs: build_ios_testflight
-    if: failure()
+    # Not failure(): a build GitHub never placed on a runner shows as cancelled
+    # on the run page, but here its result is neither failure nor cancelled,
+    # so failure() skipped it (30 November). !cancelled() keeps a run someone
+    # cancelled by hand quiet.
+    if: ${{ !cancelled() && needs.build_ios_testflight.result != 'success' }}
     permissions:
       id-token: write
       contents: read
@@ -161,7 +192,10 @@ jobs:
     with:
       service_name: "Pangea Chat iOS"
       version: ${{ needs.build_ios_testflight.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) TestFlight build FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # The version output comes from the build's third step, so it is empty
+      # when the build never started: every unplaced attempt on 14 December
+      # posted `version: main`.
+      headline: "(${{ inputs.environment }}) TestFlight build ${{ needs.build_ios_testflight.outputs.version == '' && format('NEVER STARTED (GitHub had no {0} runner; dispatch again on another Mac)', inputs.runner) || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}

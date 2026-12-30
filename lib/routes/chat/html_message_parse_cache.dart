@@ -1,5 +1,4 @@
 import 'dart:collection';
-import 'dart:ui' show TextDirection;
 
 import 'package:html/dom.dart' as dom;
 
@@ -16,9 +15,10 @@ import 'package:html/dom.dart' as dom;
 /// the raw html (changes on edit), the IDENTITY of the display
 /// representation's token list (stable via the wrapper cache and
 /// [RepresentationEvent]'s token memo; a different list means new tokens
-/// arrived or the display language switched), and the text direction (it
-/// drives the RTL tag-inversion pass). Span and widget construction stay
-/// per-build — spans hold context-bound gesture recognizers.
+/// arrived or the display language switched). The text direction does not
+/// shape the DOM: it only sets the paragraph's direction at render time
+/// (#10075). Span and widget construction stay per-build — spans hold
+/// context-bound gesture recognizers.
 class HtmlMessageParseCache {
   HtmlMessageParseCache._();
 
@@ -30,14 +30,12 @@ class HtmlMessageParseCache {
     String eventId, {
     required String html,
     required Object? tokensIdentity,
-    required TextDirection? textDirection,
     required dom.Element Function() parse,
   }) {
     final cached = _entries.remove(eventId);
     if (cached != null &&
         cached.html == html &&
-        identical(cached.tokensIdentity, tokensIdentity) &&
-        cached.textDirection == textDirection) {
+        identical(cached.tokensIdentity, tokensIdentity)) {
       // Re-insert to mark as most recently used.
       _entries[eventId] = cached;
       return cached.element;
@@ -46,7 +44,6 @@ class HtmlMessageParseCache {
     final entry = _ParsedMessage(
       html: html,
       tokensIdentity: tokensIdentity,
-      textDirection: textDirection,
       element: parse(),
     );
     _entries[eventId] = entry;
@@ -62,13 +59,11 @@ class HtmlMessageParseCache {
 class _ParsedMessage {
   final String html;
   final Object? tokensIdentity;
-  final TextDirection? textDirection;
   final dom.Element element;
 
   const _ParsedMessage({
     required this.html,
     required this.tokensIdentity,
-    required this.textDirection,
     required this.element,
   });
 }

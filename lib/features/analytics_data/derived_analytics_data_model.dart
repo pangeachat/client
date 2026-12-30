@@ -26,6 +26,9 @@ class DerivedAnalyticsDataModel {
     return progress >= 0 ? progress : 0;
   }
 
+  /// Scale of the level curve: `level = floor(1 + sqrt((1 + 8 * totalXP / D)
+  /// / 2))`. The curve is quadratic, so early levels come quickly and later
+  /// ones take sustained effort. The value is still being balanced.
   static const double D = 300;
 
   static int calculateXpWithLevel(int level) {

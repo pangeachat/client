@@ -32,6 +32,7 @@ class OnboardingStateController {
 
   AvatarInfo? _avatarInfo;
   String? _displayName;
+  String? _about;
 
   UserType? _userType;
 
@@ -52,6 +53,7 @@ class OnboardingStateController {
 
   AvatarInfo? get avatarInfo => _avatarInfo;
   String? get displayName => _displayName;
+  String? get about => _about;
 
   UserType? get userType => _userType;
 
@@ -83,6 +85,7 @@ class OnboardingStateController {
 
   void setAvatarInfo(AvatarInfo info) => _avatarInfo = info;
   void setDisplayName(String displayName) => _displayName = displayName;
+  void setAbout(String about) => _about = about;
 
   /// Switching role keeps the level, like every other choice; the level page
   /// shows whatever is in memory selected.

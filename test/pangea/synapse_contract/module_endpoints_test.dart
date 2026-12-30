@@ -296,6 +296,18 @@ void main() {
         l1Code: 'en',
       );
       expect(filteredOut.summaries.containsKey(sessionId), false);
+
+      // The live variant answers a subset of every session, in the same
+      // shape.
+      final live = await clientA.getActivitySessionPreviews(
+        [courseId],
+        live: true,
+        l1Code: 'en',
+      );
+      expect(
+        resp.summaries.keys.toSet().containsAll(live.summaries.keys),
+        true,
+      );
     });
   });
 

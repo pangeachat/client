@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'analytics_fixtures.dart';
 
 /// Golden tests for [ConstructUses]. These pin the observable contract that
@@ -104,22 +104,19 @@ void main() {
         expect(stamps(c), expected.map((u) => u.timeStamp).toList());
         expect(
           c.points,
-          min(
-            expected.fold<int>(0, (t, u) => t + u.xp),
-            AnalyticsConstants.xpForFlower,
-          ),
+          min(expected.fold<int>(0, (t, u) => t + u.xp), kXpForFlower),
         );
       }
     });
   });
 
   group('ConstructUses points / cap', () {
-    test('points sums xp and caps at xpForFlower', () {
+    test('points sums xp and caps at kXpForFlower', () {
       final c = constructUses(
         'casa',
         uses: usesFor('casa', count: 30, xpEach: 5),
       );
-      expect(c.points, AnalyticsConstants.xpForFlower);
+      expect(c.points, kXpForFlower);
       final small = constructUses(
         'casa',
         uses: usesFor('casa', count: 3, xpEach: 5),
@@ -158,18 +155,9 @@ void main() {
         uses: [use(lemma: 'w', ts: at(0), xp: xp)],
       );
       expect(withXp(0).lemmaCategory, ConstructLevelEnum.seeds);
-      expect(
-        withXp(AnalyticsConstants.xpForGreens - 1).lemmaCategory,
-        ConstructLevelEnum.seeds,
-      );
-      expect(
-        withXp(AnalyticsConstants.xpForGreens).lemmaCategory,
-        ConstructLevelEnum.greens,
-      );
-      expect(
-        withXp(AnalyticsConstants.xpForFlower).lemmaCategory,
-        ConstructLevelEnum.flowers,
-      );
+      expect(withXp(kXpForGreens - 1).lemmaCategory, ConstructLevelEnum.seeds);
+      expect(withXp(kXpForGreens).lemmaCategory, ConstructLevelEnum.greens);
+      expect(withXp(kXpForFlower).lemmaCategory, ConstructLevelEnum.flowers);
       expect(withXp(500).constructLevel, ConstructLevelEnum.flowers);
     });
 
@@ -301,7 +289,7 @@ void main() {
         uses: usesFor('casa', count: 25, xpEach: 5),
       );
       final json = c.toJson();
-      expect(json['xp'], AnalyticsConstants.xpForFlower);
+      expect(json['xp'], kXpForFlower);
       expect(json['last_used'], at(24).toIso8601String());
       expect((json['construct_id'] as Map)['lemma'], 'casa');
 

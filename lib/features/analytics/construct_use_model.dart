@@ -8,6 +8,7 @@ import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_tier_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -34,7 +35,7 @@ class ConstructUses {
     _sortUses();
   }
 
-  /// Memoized sum of xp over all uses, capped at [AnalyticsConstants.xpForFlower].
+  /// Memoized sum of xp over all uses, capped at [kXpForFlower].
   int? _pointsCache;
 
   /// Memoized length of the [cappedUses] prefix.
@@ -48,7 +49,7 @@ class ConstructUses {
   // Total points for all uses of this lemma
   int get points => _pointsCache ??= min(
     _uses.fold<int>(0, (total, use) => total + use.xp),
-    AnalyticsConstants.xpForFlower,
+    kXpForFlower,
   );
 
   DateTime? get lastUsed => _uses.lastOrNull?.timeStamp;
@@ -76,30 +77,17 @@ class ConstructUses {
 
   /// Get the lemma category, based on points
   ConstructLevelEnum get lemmaCategory {
-    if (points < AnalyticsConstants.xpForGreens) {
+    if (points < kXpForGreens) {
       return ConstructLevelEnum.seeds;
-    } else if (points >= AnalyticsConstants.xpForFlower) {
+    } else if (points >= kXpForFlower) {
       return ConstructLevelEnum.flowers;
     }
     return ConstructLevelEnum.greens;
   }
 
-  String get xpEmoji {
-    if (points < 30) {
-      // bean emoji
-      return AnalyticsConstants.emojiForSeed;
-    } else if (points < 100) {
-      // sprout emoji
-      return AnalyticsConstants.emojiForGreen;
-    } else {
-      // flower emoji
-      return AnalyticsConstants.emojiForFlower;
-    }
-  }
-
   ConstructLevelEnum get constructLevel => switch (points) {
-    < AnalyticsConstants.xpForGreens => ConstructLevelEnum.seeds,
-    < AnalyticsConstants.xpForFlower => ConstructLevelEnum.greens,
+    < kXpForGreens => ConstructLevelEnum.seeds,
+    < kXpForFlower => ConstructLevelEnum.greens,
     _ => ConstructLevelEnum.flowers,
   };
 
@@ -113,7 +101,7 @@ class ConstructUses {
     var n = 0;
     var totalXp = 0;
     for (final use in _uses) {
-      if (totalXp >= AnalyticsConstants.xpForFlower) break;
+      if (totalXp >= kXpForFlower) break;
       totalXp += use.xp;
       n++;
     }
@@ -123,6 +111,11 @@ class ConstructUses {
   /// The chronological prefix of uses that counted toward the cap. Returns a
   /// fresh list each call.
   List<OneConstructUse> get cappedUses => _uses.sublist(0, _cappedLength);
+
+  /// [cappedUses] whose message can be shown as an example of the word, so not
+  /// one that left it flagged.
+  List<OneConstructUse> get exampleUses =>
+      cappedUses.where((use) => !use.useType.isIgnoredChatUse).toList();
 
   /// Read-only view of all uses, sorted chronologically (oldest first).
   List<OneConstructUse> get uses => List.unmodifiable(_uses);

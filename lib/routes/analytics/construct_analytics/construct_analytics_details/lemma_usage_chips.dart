@@ -48,14 +48,13 @@ class LemmaUsageChips extends StatelessWidget {
   /// "×34" reads as broken in a way a wall of dots never did.
   ///
   /// Listening exposure is excluded by use type rather than by being worth
-  /// nothing. The distinction matters: plenty of 0-XP uses are real evidence
-  /// the learner earned. `ignIGC` and `ignIt` are minted on every sent message
-  /// for tokens that writing assistance left alone — i.e. the learner typed the
-  /// word and nothing was wrong with it — and they are the bulk of the Writing
+  /// nothing. The distinction matters: other 0-XP uses are real evidence about
+  /// the learner. `ignIGC` and `ignIt` record a correction or translation the
+  /// learner was offered and did not take, and they are counted in the Writing
   /// row's neutral count. Dropping every 0-XP use would take those with it.
   /// Exposure is excluded because it fires often enough that its place is the
   /// separate [exposureCount] chip — see analytics-system.instructions.md
-  /// (Construct Displays).
+  /// (Listening exposure).
   UsageChipCounts useCounts(LearningSkillsEnum category) {
     final counts = UsageChipCounts();
     for (final OneConstructUse use in construct.uses) {

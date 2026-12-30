@@ -46,6 +46,11 @@ class ActivityVocabWidget extends StatelessWidget {
   /// a room borrowed from the other surface would be fabricated.
   final String? roomId;
 
+  /// The words alone, as the start page draws them: no "Suggested vocab"
+  /// heading and no underline, so a new word is not marked here. Tapping one
+  /// does what it does everywhere.
+  final bool plain;
+
   const ActivityVocabWidget({
     super.key,
     required this.vocab,
@@ -54,6 +59,7 @@ class ActivityVocabWidget extends StatelessWidget {
     required this.activityLangCode,
     required this.usedVocab,
     required this.roomId,
+    this.plain = false,
   });
 
   @override
@@ -63,14 +69,15 @@ class ActivityVocabWidget extends StatelessWidget {
       mainAxisSize: .min,
       crossAxisAlignment: .start,
       children: [
-        ActivitySessionDetailsRow(
-          icon: Symbols.dictionary,
-          iconSize: 16.0,
-          child: Text(
-            L10n.of(context).suggestedVocab,
-            style: Theme.of(context).textTheme.bodyMedium,
+        if (!plain)
+          ActivitySessionDetailsRow(
+            icon: Symbols.dictionary,
+            iconSize: 16.0,
+            child: Text(
+              L10n.of(context).suggestedVocab,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
-        ),
         usedVocab == null
             ? _VocabChips(
                 vocab: vocab,
@@ -79,6 +86,7 @@ class ActivityVocabWidget extends StatelessWidget {
                 usedVocab: const {},
                 activityLangCode: activityLangCode,
                 roomId: roomId,
+                plain: plain,
               )
             : ValueListenableBuilder(
                 valueListenable: usedVocab!,
@@ -89,6 +97,7 @@ class ActivityVocabWidget extends StatelessWidget {
                   usedVocab: used,
                   activityLangCode: activityLangCode,
                   roomId: roomId,
+                  plain: plain,
                 ),
               ),
       ],
@@ -110,12 +119,15 @@ class _VocabChips extends StatefulWidget {
   /// emit happens, so a default would decide the question for both surfaces.
   final String? roomId;
 
+  final bool plain;
+
   const _VocabChips({
     required this.vocab,
     required this.targetId,
     required this.langCode,
     required this.activityLangCode,
     required this.roomId,
+    required this.plain,
     this.usedVocab,
   });
 
@@ -196,6 +208,7 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
       vocab.lemma,
       langCode: widget.langCode,
       useCase: TtsUseCase.words,
+      roomId: widget.roomId,
       // Listening category 5 (#104): a WORD the learner tapped.
       //
       // The room comes from whichever surface built this widget and is null on
@@ -253,6 +266,10 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
           v: vocab,
           langCode: widget.langCode,
           target: target,
+          // From the chips, not the card: on a page with no Navigator of its
+          // own, such as the start page over the map, the card opens in the
+          // root overlay, where it reaches no Scaffold (#9873).
+          messenger: ScaffoldMessenger.of(context),
           onClose: () {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               // When closed as a side effect of opening another chip's card,
@@ -272,6 +289,8 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
           // Same scaled height the card itself uses — a fixed 250 here would
           // clip the card back to its unscaled size at large device text.
           maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+          // Above or below the chip with the chat's gap, never over it.
+          keepMessageClear: true,
           // The card can overlap a second run of chips, whose tap targets sit
           // right under it: absorb taps on the card's own body so they never
           // fall through to a chip (#9122).
@@ -303,6 +322,7 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
                   widget.usedVocab?.contains(v.lemma.toLowerCase()) ?? false,
               isNew: isNew,
               isSelected: _selectedVocab == v,
+              underlined: !widget.plain,
               onTap: () => _selectVocab(v, isNew: isNew),
               target: _vocabKey(v),
             ),
@@ -378,6 +398,10 @@ class _VocabChip extends StatelessWidget {
   final bool isUsed;
   final bool isNew;
   final bool isSelected;
+
+  /// Whether the word is underlined when new, selected or hovered. Without it,
+  /// a selected or hovered chip has a stronger fill instead.
+  final bool underlined;
   final VoidCallback onTap;
   final String target;
 
@@ -386,6 +410,7 @@ class _VocabChip extends StatelessWidget {
     required this.isUsed,
     required this.isNew,
     required this.isSelected,
+    required this.underlined,
     required this.onTap,
     required this.target,
   });
@@ -395,10 +420,6 @@ class _VocabChip extends StatelessWidget {
     final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(target);
 
     final theme = Theme.of(context);
-    final color = isUsed
-        ? theme.pangea.goldFixedDim.withAlpha(50)
-        : theme.colorScheme.primary.withAlpha(20);
-
     return CompositedTransformTarget(
       link: linkAndKey.link,
       child: InkWell(
@@ -409,7 +430,11 @@ class _VocabChip extends StatelessWidget {
           builder: (context, hovered) => Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: color,
+              color: isUsed
+                  ? theme.pangea.goldFixedDim.withAlpha(50)
+                  : theme.colorScheme.primary.withAlpha(
+                      !underlined && (isSelected || hovered) ? 50 : 20,
+                    ),
               borderRadius: BorderRadius.circular(20),
             ),
             child: UnderlineText(
@@ -418,13 +443,15 @@ class _VocabChip extends StatelessWidget {
                 color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 14,
               ),
-              underlineColor: TokenRenderingUtil.underlineColor(
-                context,
-                Theme.of(context).colorScheme.primary.withAlpha(200),
-                isNew: isNew,
-                selected: isSelected,
-                hovered: hovered,
-              ),
+              underlineColor: !underlined
+                  ? null
+                  : TokenRenderingUtil.underlineColor(
+                      context,
+                      Theme.of(context).colorScheme.primary.withAlpha(200),
+                      isNew: isNew,
+                      selected: isSelected,
+                      hovered: hovered,
+                    ),
             ),
           ),
         ),
@@ -437,12 +464,14 @@ class _WordCardWrapper extends StatefulWidget {
   final Vocab v;
   final String langCode;
   final String target;
+  final ScaffoldMessengerState messenger;
   final VoidCallback onClose;
 
   const _WordCardWrapper({
     required this.v,
     required this.langCode,
     required this.target,
+    required this.messenger,
     required this.onClose,
   });
 
@@ -480,6 +509,7 @@ class _WordCardWrapperState extends State<_WordCardWrapper> {
       enableAnalyticsNavigation: true,
       enableEmojiSelection: true,
       enableEmojiReactions: false,
+      messenger: widget.messenger,
     );
   }
 }

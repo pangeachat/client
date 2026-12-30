@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-11-10 13:06:09.798679",
+    "@@last_modified": "2026-12-30 10:02:57.645578",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -2409,8 +2409,6 @@
     "@searchMore": {},
     "knockRestricted": "Koputa piiratud ligipääsuga jututoa uksele",
     "@knockRestricted": {},
-    "restricted": "Piiratud",
-    "@restricted": {},
     "gallery": "Galerii",
     "@gallery": {},
     "files": "Failid",
@@ -2879,8 +2877,6 @@
     "holdForInfo": "Vajuta ja hoia sõna info saamiseks.",
     "gaTooltip": "L2 kasutamine grammatika abiga",
     "taTooltip": "L2 kasutamine tõlke abiga",
-    "interactiveTranslatorSliderHeader": "Interaktiivne tõlkija",
-    "interactiveGrammarSliderHeader": "Interaktiivne grammatika kontroll",
     "waTooltip": "L2 kasutamine ilma abita",
     "interactiveTranslator": "Tõlkeabi",
     "noIdenticalLanguages": "Palun vali erinevad baas- ja sihtkeeled",
@@ -2934,17 +2930,11 @@
     "paymentHistory": "Makse ajalugu",
     "emptyChatDownloadWarning": "Tühi vestlus ei saa alla laadida",
     "update": "Uuenda",
-    "toggleImmersionMode": "Sukeldumise režiim",
-    "toggleImmersionModeDesc": "Kui see on lubatud, kuvatakse kõik sõnumid teie sihtkeeles. See seade on kõige kasulikum keelevahetustes.",
-    "itToggleDescription": "See keeleõppe tööriist tuvastab teie baaskeeles sõnad ja aitab teil neid tõlkida sihtkeelde. Kuigi harva, võib AI teha tõlkimisel vigu.",
-    "igcToggleDescription": "See keeleõppe tööriist tuvastab teie sõnumis tavalised õigekirja-, grammatika- ja kirjavahemärgi vead ning soovitab parandusi. Kuigi harva, võib AI teha parandamisvigu.",
     "originalMessage": "Algne sõnum",
     "sentMessage": "Saadetud sõnum",
     "useType": "Kasutusviis",
     "notAvailable": "Pole saadaval",
     "taAndGaTooltip": "L2 kasutamine tõlkeabi ja grammatikaabi abil",
-    "definitionsToolName": "Sõnade definitsioonid",
-    "definitionsToolDescription": "Kui see on lubatud, saab sinise allajoonitud sõnu klõpsata definitsioonide saamiseks. Klõpsake sõnumeid, et pääseda definitsioonidele.",
     "welcomeBack": "Tere tulemast tagasi! Kui osalesite 2023-2024 pilootprogrammis, võtke meiega ühendust oma erilise pilootkuulutuse saamiseks. Kui olete õpetaja, kellel on (või kelle asutus on) ostnud litsentse oma klassile, võtke meiega ühendust oma õpetajapaketiks.",
     "promotionalSubscriptionDesc": "Teil on praegu eluaegne kampaania tellimus. Abi saamiseks saatke sõnum aadressile support@pangea.chat.",
     "originalSubscriptionPlatform": "Tellimus osteti {purchasePlatform} kaudu",
@@ -3205,7 +3195,6 @@
     "defaultSubscription": "Pangea vestluse tellimus",
     "freeTrial": "Tasuta prooviperiood",
     "total": "Kokku: ",
-    "noDataFound": "Andmeid ei leitud",
     "bestCorrectionFeedback": "See on õige!",
     "distractorFeedback": "See ei ole päris õige.",
     "bestAnswerFeedback": "See on õige!",
@@ -3321,9 +3310,7 @@
     "excelFile": "Excel",
     "fileType": "Failitüüp",
     "download": "Laadi alla",
-    "analyticsNotAvailable": "Kasutaja analüütikat ei ole saadaval",
     "downloading": "Laadimine...",
-    "failedFetchUserAnalytics": "Kasutaja analüütika allalaadimine ebaõnnestus",
     "whatIsTheMorphTag": "Mis on '{wordForm}' {morphologicalFeature}?",
     "dataAvailable": "Andmete saadavus",
     "available": "Saadaval",
@@ -3416,24 +3403,14 @@
     "introductions": "Tutvustused",
     "announcements": "Teated",
     "activities": "Tegevused",
-    "access": "Juhtimine",
-    "howSpaceCanBeFound": "Kuidas seda ruumi leida",
     "private": "Privaatne",
-    "cannotBeFoundInSearch": "Ei leia otsingus",
     "public": "Avalik",
-    "visibleToCommunity": "Nähtav laiemale Pangea Chat kogukonnale \"Leia oma inimesed\" kaudu",
-    "howSpaceCanBeJoined": "Kuidas seda ruumi saab liituda",
-    "canBeFoundVia": "Leida saab läbi:",
-    "canBeFoundViaInvitation": "• kutse",
-    "canBeFoundViaCodeOrLink": "• kood või link",
-    "canBeFoundViaKnock": "• taotlus liitumiseks ja administraatori nõusolek",
     "sendActivities": "Saada tegevusi",
     "directMessage": "Otse sõnum",
     "newDirectMessage": "Uus otse sõnum",
     "speakingExercisesTooltip": "Rääkimine",
     "duration": "Kestus",
     "transcriptionFailed": "Heli transkribeerimine ebaõnnestus",
-    "aUserIsKnocking": "1 kasutaja soovib liituda sinu ruumiga",
     "usersAreKnocking": "{users} kasutajat soovivad liituda sinu ruumiga",
     "failedToFetchTranscription": "Transkriptsiooni toomine ebaõnnestus",
     "deleteEmptySpaceDesc": "Ruum kustutatakse kõigilt osalejatelt. Seda toimingut ei saa tagasi võtta.",
@@ -3474,14 +3451,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3701,22 +3670,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3734,14 +3687,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4803,10 +4748,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5297,15 +5238,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5696,47 +5629,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5761,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5862,9 +5755,7 @@
     },
     "participants": "Osalejad",
     "numCompletedActivities": "Lõpetatud tegevuste arv",
-    "viewingAnalytics": "Vaadatakse {visible}/{users} analüütikat",
     "request": "Päring",
-    "requestAll": "Pärida kõiki",
     "confirmMessageUnpin": "Oled sa kindel, et soovid selle sõnumi lahti ühendada?",
     "pending": "Ootel",
     "inactive": "Mitteaktiivne",
@@ -5872,10 +5763,6 @@
     "finishedTheActivity": "🎯 {username} lõpetas selle tegevuse",
     "activitySummaryError": "Tegevuste kokkuvõtteid pole saadaval",
     "requestSummaries": "Paluda kokkuvõtteid",
-    "requestAccessTitle": "Küsi analüütika ligipääsu?",
-    "requestAccessDesc": "Kas soovite taotleda juurdepääsu osalejate analüütikate vaatamiseks?\n\nKui osalejad nõustuvad, saavad selle kursuse administraatorid näha nende:\n    • kogu sõnavara\n    • kogu grammatikakontseptsioone\n    • kogu tehtud tegevussessioone\n    • kasutatud, õigesti ja valesti grammatikakontseptsioone\n\nNad ei näe:\n    • sõnumeid väljaspool kursust vestlustes\n    • sõnavara nimekirja",
-    "analyticsInactiveTitle": "Päringuid mitteaktiivsete kasutajate jaoks ei saadetud",
-    "analyticsInactiveDesc": "Mitteaktiivsed kasutajad, kes pole sellest funktsioonist alates sisse loginud, ei näe teie taotlust.\n\nPäringu nupp ilmub, kui nad naasevad. Saate taotluse uuesti saata, klõpsates nupul 'Päring' nende nime all, kui see on saadaval.",
     "accessRequestedTitle": "Juurdepääsu analüütikatele taotlus",
     "accessRequestedDesc": "Küsimine admin(ide)lt: {admin} \n\n„{space}” adminid küsivad, et näha teie õppeanalüüse.\n\nKui nõustute, saavad nad vaadata teie:\n    • kogusõnavara\n    • kogugrammatika mõisted\n    • lõpetatud tegevuste seansid\n    • spetsiifilised grammatika mõisted, mida on kasutatud, õigesti ja valesti\n\nNad ei saa vaadata teie:\n    • sõnumeid kursusest väljaspool vestlustes\n    • sõnavara loendit",
     "adminRequestedAccess": "Administraatorid palusid näha teie analüütikat.",
@@ -5891,8 +5778,7 @@
     "inviteDesc": "Kasutajanime, koodi või lingi kaudu",
     "editCourseDesc": "Siin saate redigeerida kursuse pealkirja, kirjelduid jne.",
     "permissionsDesc": "Seadke õigused, näiteks kes saab kutsuda kasutajaid, saata sõnumeid, luua vestlusi jne.",
-    "accessDesc": "Saate teha oma kursuse avatud maailmale! Või muuda oma kursus privaatseks ja turvaliseks.",
-    "deleteDesc": "Ainult administraatorid saavad kursust kustutada. See on hävitav tegevus, mis eemaldab kõik kasutajad ja kustutab kõik valitud vestlused kursuse sees. Olge ettevaatlik.",
+    "deleteDesc": "Ainult kursuse omanik saab kursuse kustutada. See on hävitav tegevus, mis eemaldab kõik kasutajad ja kustutab kõik valitud vestlused kursuse raames. Jätkake ettevaatusega.",
     "whatNow": "Mis nüüd?",
     "chooseNextActivity": "Valige oma järgmine tegevus!",
     "letsGo": "Lähme",
@@ -5904,7 +5790,6 @@
     "inviteFriends": "Kutsu sõpru",
     "waitNotDone": "Oota, ma ei ole veel valmis!",
     "waitingForOthersToFinish": "Ootan, kuni teised lõpetavad...",
-    "generatingSummary": "Vestluse analüüs ja tulemuste genereerimine",
     "pingParticipantsNotification": "{user} otsib kasutajaid tegevusnõupidamisse {room}",
     "course": "Kursus",
     "courses": "Kursused",
@@ -5960,22 +5845,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6008,22 +5878,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6102,10 +5956,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6155,10 +6005,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6367,7 +6213,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kontrollige hommikul uuesti tegevuse uuenduste jaoks.",
     "languageMismatchTitle": "Keele sobimatus",
     "languageMismatchDesc": "Teie sihtkeel ei vasta selle tegevuse keelele. Kas soovite oma sihtkeelt uuendada?",
     "reportWordIssueTooltip": "Teata sõna teabega seotud probleemist",
@@ -6379,10 +6224,6 @@
     "leaveDesc": "Lahkuge sellest ruumist ja kõigist selles olevatest vestlustest",
     "selectAll": "Vali kõik",
     "deselectAll": "Tühista valik",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6453,7 +6294,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "DM-e või vestlusi ei leitud. Veenduge, et teie otsing on õigesti kirjutatud.",
-    "activityAnalyticsTooltipBody": "Need on teie salvestatud tegevused ülevaatamiseks ja harjutamiseks.",
     "numSavedActivities": "Salvestatud tegevuste arv",
     "saveActivityTitle": "Salvesta tegevus",
     "saveActivityDesc": "Hea töö! Salvesta see tegevus hilisemaks ülevaatamiseks ja harjutamiseks",
@@ -6688,10 +6528,6 @@
     "zhTWDisplayName": "Hiina (Traditsiooniline)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7890,11 +7726,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Vaikimisi on kursused avalikult otsitavad ja liitumiseks on vajalik administraatori heakskiit. Sa saad neid seadeid igal ajal muuta.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Millist keelt sa õpid?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7912,11 +7743,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Salvestamine ebaõnnestus. Palun kontrollige oma heliõigusi ja proovige uuesti.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8217,11 +8043,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Luba e-posti teavitused",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Õppimise analüüs",
     "@learningAnalytics": {
         "type": "String",
@@ -8238,7 +8059,6 @@
     },
     "welcomeBackLogin": "Tere tagasi! Te olete varem sisse loginud {platform} kaudu.",
     "emailLoginMethod": "e-post",
-    "clickToAddEmail": "Klõpsake siia, et lisada e-posti aadress.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8248,10 +8068,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8575,11 +8391,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Luba teistel otsida sinu kursust",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ära jäta vestlust vahele!",
     "enableNotificationsDesc": "Luba teavitused Pangea Chati jaoks ja püsige ühenduses oma keelekaaslastega!",
     "enableNotifications": "Luba teavitused",
@@ -8672,7 +8483,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vali sõnad, et neist rohkem teada saada",
     "requireAnalyticsAccessTitle": "Nõua analüütika juurdepääsu liitumiseks",
-    "requireAnalyticsAccessDesc": "Osalejad peavad andma juurdepääsu oma õpikogemuse analüütikale, et liituda selle kursusega",
     "analyticsAccessNoticeTitle": "Nõutav analüütika juurdepääs",
     "analyticsAccessNoticeDesc": "Liitudes selle kursusega, nõustute andma administraatoritele juurdepääsu oma õpikogemuse analüütikale.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8680,10 +8490,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8844,16 +8650,11 @@
     },
     "chatDownloadDesc": "Laeb alla kogu sõnumite ajalugu, sealhulgas saatja, saatmise kuupäev, algne sõnum, saadetud sõnum ja kasutustüüp.",
     "analyticsDownloadDesc": "Laeb alla isiklikud sõnavara ja grammatika analüüsid valitud keele jaoks.",
-    "courseAnalyticsDownloadDesc": "Laeb alla lemma ja grammatika kasutuse valitud keeles kõigi kursuse osalejate jaoks, kellel on jagatud analüüsid.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8921,28 +8722,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Hääldustööriistad",
-    "audioTranscription": "AI helisalvestus",
-    "visualLearnerSupport": "Visuaalse õppija tugi",
-    "instantWritingTranslation": "Kohene kirjutamise tõlge",
     "personalizedPracticeExercises": "Isikupärastatud harjutused",
     "vocabularyFlashcards": "Sõnavara mälukaardid",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9275,7 +9056,6 @@
     },
     "pageLabel": "{title} leht",
     "closeHint": "Sulge vihje",
-    "starListLabel": "Salvestatud tegevused ja tähed",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9285,10 +9065,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9388,7 +9164,6 @@
     "welcome": "Tere tulemast",
     "courseRequest": "Kursuse taotlus",
     "onboarding": "Sissejuhatus",
-    "selectImageFromDevice": "Vali seadmest pilt",
     "dinoAvatarLabel": "Dinosaurusega, kellel on prillid",
     "bearAvatarLabel": "Sõbralik karu",
     "squidAvatarLabel": "Kalamari, kes kannab kõrvaklappe",
@@ -9423,10 +9198,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9548,8 +9319,8 @@
     "rateActivityThanks": "Täname tagasiside eest!",
     "activityRatingMeterLabel": "{percent}% positiivne ({count, plural, =1{1 hinnang} other{{count} hinnangut}})",
     "newActivityBadge": "UUS",
-    "exitVocabPracticeSession": "Sinu praeguse sõnavara harjutamise seansi edenemist ei salvestata.",
-    "exitGrammarPracticeSession": "Sinu praeguse grammatika harjutamise seansi edenemist ei salvestata.",
+    "exitVocabPracticeSession": "See lõpetab sinu praeguse sõnavara harjutamise. Sa säilitad teenitud XP-d, kuid kaotad lõpetamise eest saadava boonuse.",
+    "exitGrammarPracticeSession": "See lõpetab sinu praeguse grammatika harjutamise. Sa säilitad teenitud XP-d, kuid kaotad lõpetamise eest saadava boonuse.",
     "activityFilterButtonsLabel": "Taseme, mängijate ja oleku filtri nupud",
     "mapFilterAllLevels": "Kõik tasemed",
     "mapFilterAllPlayers": "Kõik mängijad",
@@ -9583,7 +9354,6 @@
     "readAloudNoVoiceAndroid": "Teie seadmes pole veel kvaliteetset {language} häält. Installige oma kõnesünteesi mootori jaoks häälandmed ja proovige uuesti.",
     "readAloudOpenVoiceSettings": "Ava hääleseaded",
     "streamingSttDegradedLiveBanner": "Reaalajas transkriptsioon töötab varuteenusega. Kvaliteet võib varieeruda, palun kontrollige teksti.",
-    "streamingSttDegradedToBatchBanner": "Reaalajas transkriptsioon pole praegu saadaval. Teie sõnum transkribeeriti tavapärasel viisil, ilma reaalajas redigeerimiseta. Töötame selle taastamise kallal.",
     "streamingSttLanguageUnsupportedBanner": "Reaalajas transkriptsioon pole selle keele jaoks veel saadaval. Töötame selle kallal.",
     "formLabel": "{name} vorm",
     "botDisplayName": "Pangea Bot",
@@ -9605,7 +9375,6 @@
     "selectImageLabel": "Vali pilt",
     "userSearchTagsLabel": "Otsi asukohast...",
     "courseDetails": "Kursuse üksikasjad",
-    "objective": "Eesmärk",
     "pingedLabel": "Pingitud",
     "mapFilterPlayerCount": "{count} mängijat",
     "practiceFeedbackButtonTooltip": "Teata probleemist selle harjutusega",
@@ -9620,7 +9389,7 @@
     "audioOnMessageClickToolName": "Sõnumi klõpsamisel",
     "audioOnMessageClickDescription": "Loe sõnum sihtkeeles ette, kui sellele klõpsate.",
     "audioSettingDisabledTitle": "{toolName} heli on keelatud",
-    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma õppeseadetes",
+    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma heliseadetes",
     "audioSettingDisabledEnable": "Luba",
     "rejoinedTheActivity": "🔄 {username} liitus tegevusega uuesti",
     "shareAnalytics": "Jaga analüütikat",
@@ -9646,11 +9415,6 @@
     "courseSectionLearning": "Õppimine",
     "showMore": "Näita rohkem",
     "showLess": "Näita vähem",
-    "countNewMessages": "{count, plural, =1{1 uus sõnum} other{{count} uut sõnumit}}",
-    "markAllRead": "Märgi kõik loetuks",
-    "usersAreTryingToJoinCourse": "Kasutajad proovivad teie kursusega liituda",
-    "denyAllUsers": "Keeldu kõigist kasutajatest",
-    "denyAllKnocksDescription": "Need kasutajad lükatakse kursuselt tagasi. Nad võivad igal ajal uuesti liituda proovida.",
     "courseNameHint": "Kursuse nimi",
     "typeCourseCodeToConfirm": "Kinnitamiseks sisestage allolev kursuse kood {code}.",
     "typeCourseNameToConfirm": "Kinnitamiseks sisestage allolev kursuse nimi {name}.",
@@ -9818,7 +9582,6 @@
     "tutorialOpenSessions": "Need on tegevused, mida teised inimesed mängivad. Liitu ühega, et vestelda, kuid ole teadlik, et nad ei pruugi kohe vastata.",
     "tutorialActivityRoles": "Need on rollid, mida saad selles tegevuses mängida. Vali see, mis sind huvitab!",
     "unlockActivitySummaries": "Ava tegevuste kokkuvõtted",
-    "upNext": "Järgmisena",
     "writingAssistanceSuggestion": "Soovitus",
     "errorFetchingWordInfo": "Sõnateabe hankimine ebaõnnestus",
     "contentCreatedBy": "Looja",
@@ -9906,17 +9669,9 @@
     "reportSent": "Aruanne saadetud",
     "reportNotSent": "Teie aruannet ei saanud saata. Kontrollige oma ühendust ja proovige uuesti.",
     "reportPointerMessage": "Sõnumist teatati kursusel {courseName} – vaadake jaotist „Ohutus“",
-    "learningObjective": "Õpieesmärk",
-    "learningObjectives": "Õpieesmärgid",
-    "missionNofM": "Missioon {index} / {count}",
-    "xpTowardObjective": "{xp} / {threshold} XP selle eesmärgi suunas",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kursus läbitud!",
-    "courseCompleteDesc": "Olete läbinud kõik {count} selle kursuse eesmärgid. Jätkake harjutamist, et õpitut meeles pidada.",
-    "practiceObjective": "Harjuta seda eesmärki",
     "otherActivities": "Muud tegevused",
-    "objectiveCircleComplete": "Missioon {index}: täidetud",
-    "objectiveCircleUpNext": "Missioon {index}: järgmine",
     "useActivityImageAsChatBackground": "Kasuta tegevuse pilti vestluse taustana",
     "andCertifyIMeetTheMinimumAge": " ja kinnitan, et olen vähemalt 13-aastane või minu riigis nõutavast vanusest vanem, kui see on kõrgem.",
     "filteredNetworkBlockedTitle": "See võrk blokeerib Pangea Chati",
@@ -9936,8 +9691,6 @@
     "filteredNetworkMapBlocked": "See võrk blokeerib kaardi.",
     "callFullScreenTitle": "Luba kõnedele täisekraan",
     "callFullScreenMessage": "Kõne tuli sisse, kui Pangea Chat oli suletud, kuid teie telefon sai selle kohta näidata ainult väikest teavitust. Lubage täisekraankõned, et järgmine kõne heliseks kogu ekraanil, isegi kui teie telefon on lukus.",
-    "callMicrophoneTitle": "Kasuta kõnede jaoks mikrofoni",
-    "callMicrophoneMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni, sealhulgas kõnede jaoks, millele vastate lukustuskuvalt.",
     "callMicrophoneOffTitle": "Teie kõne ei ühendunud",
     "callMicrophoneOffMessage": "Pangea Chat ei saa teie mikrofoni kasutada. Puudutage, et see seadetes sisse lülitada.",
     "goalsCompletedOfTotal": "{earned} {total}-st eesmärgist täidetud",
@@ -9966,7 +9719,6 @@
     "offlinePracticeNote": "Ühenduseta. Sinu vastused laaditakse üles, kui oled tagasi.",
     "offlinePracticeSavedNote": "Salvestatud sellesse seadmesse. Sinu XP laaditakse üles, kui oled jälle võrgus.",
     "offlinePracticeNothingSaved": "Sellesse seadmesse pole võrguühenduseta harjutamiseks piisavalt salvestatud. Proovi uuesti, kui oled võrgus tagasi.",
-    "missionNumber": "Missioon {index}",
     "xpToYourStar": "{xp} XP sinu täheni",
     "missionStarEarned": "Täht teenitud!",
     "xpFromChats": "Vestlused {xp}",
@@ -9975,8 +9727,6 @@
     "playMission": "Mängi",
     "wordCount": "{count, plural, =1{1 sõna} other{{count} sõna}}",
     "continueActivity": "Jätka",
-    "noObjectiveActivitiesYet": "Sa pole selle eesmärgi jaoks veel ühtegi tegevust lõpetanud. Alusta ühte oma kursuselt.",
-    "objectiveNotInYourCourses": "Seda eesmärki pole üheski sinu kursuses.",
     "objectiveActivityCount": "{count, plural, =0{Tegevusi veel pole} =1{1 tegevus mängitud} other{{count} tegevust mängitud}}",
     "activityCompleted": "Lõpetatud",
     "completedTimes": "Lõpetatud {count} korda",
@@ -9984,8 +9734,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Vestlus {xp}",
     "xpIncludingGoals": "sh {xp} eesmärkidest",
-    "missionOtherLanguageNotice": "See missioon on kursuselt keeles {language}. Sinu edusammud loevad ainult siis, kui õpid keelt {language}.",
-    "missionLanguageMismatchDesc": "See missioon on kursuselt keeles {language}. Kas soovid sihtkeeleks vahetada keele {language}?",
     "xpBySkillTitle": "Oskuste kaupa",
     "missionNextActivity": "Järgmine tegevus",
     "missionContinueActivity": "Jätka tegevust",
@@ -9995,7 +9743,6 @@
     "otherCoursesSessions": "Muud kursused ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, teenitud {xp} XP",
-    "currentMission": "Praegune missioon",
     "constructUseCorRADesc": "Valjusti loetud ja kuuldud",
     "constructUseIncRADesc": "Valjusti loetud, ei kuuldud",
     "hearItFirstToolName": "Kuula enne",
@@ -10007,39 +9754,25 @@
     "readAloudHeardAll": "Kõik sõnad kuuldud!",
     "readAloudNotHeard": "{count, plural, =1{1 sõna kuulmata} other{{count} sõna kuulmata}}",
     "readAloudTriesLeft": "{count, plural, =1{1 katse jäänud} other{{count} katset jäänud}}",
-    "readAloudHeardTranscript": "Kuuldud: {transcript}",
     "readAloudTranscribeFailed": "Salvestust ei õnnestunud transkribeerida. Kontrolli ühendust ja proovi uuesti.",
-    "readAloudMicUnavailable": "Mikrofon pole saadaval, seega on see sõna hoopis tähendusharjutus.",
     "readAloudExample": "Näide",
     "readAloudStartOver": "Alusta uuesti",
     "readAloudStarting": "Mikrofoni ettevalmistamine…",
     "readAloudListening": "Kuulan…",
-    "readAloudTake": "Võte {number}",
     "videoWontPlayHere": "Seda videot ei saa siin esitada.",
     "watchOnYoutube": "Vaata YouTube'is",
-    "xpTowardMission": "{xp} XP selle missiooni suunas",
     "practiceStartWordCount": "{count, plural, =1{sõna harjutamiseks} other{sõna harjutamiseks}}",
     "practiceStartGrammarCount": "{count, plural, =1{grammatikapunkt harjutamiseks} other{grammatikapunkti harjutamiseks}}",
     "practiceStartExerciseTypes": "Harjutuste tüübid",
     "analyticsSharedOnJoin": "Sinu õpetajad kursusel {course} näevad nüüd sinu õppimise edenemist.",
     "sharedAnalyticsTitle": "Jagatud õppimise edenemine",
     "sharedAnalyticsDesc": "Nende kursuste õpetajad näevad sinu õppimise edenemist. Jagamise lõpetamiseks lahku kursuselt.",
+    "sharedAnalyticsDescNoLeave": "Nende kursuste õpetajad näevad sinu õppimise edenemist.",
     "sharedAnalyticsNone": "Sa ei jaga oma õppimise edenemist ühegi kursusega.",
     "sharedAnalyticsOthersTitle": "Teised, kes näevad sinu edusamme",
     "removeAnalyticsAccess": "Eemalda ligipääs",
     "removeAnalyticsAccessDesc": "{name} ei näe enam sinu õppimise edusamme.",
     "suggestMobileSignInSameAccount": "Seejärel logi selle kontoga rakendusse sisse.",
-    "focusMission": "Keskendu selle missiooni tegevustele",
-    "missionNotYetOpen": "Pole veel avatud",
-    "objectiveCircleClosed": "Missioon {index}, pole veel avatud",
-    "missionOpensOn": "Avatakse {date}",
-    "missionOpensAfter": "Avatakse pärast missiooni {index}",
-    "enterCityEarly": "Sisene varem",
-    "enterCityEarlyTitle": "Siseneda linna {city} varem?",
-    "enterCityEarlyBody": "See linn pole sulle veel avatud. Klassist ette reisimine on tasuline; selle maksumus on veel otsustamisel, seega praegu midagi ei võeta.",
-    "worldShipLabel": "{course}, kursus asukohas {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, külastatud",
     "botJoinsIn": "Pangea Bot liitub {duration} pärast",
     "botIsJoining": "Pangea Bot liitub…",
     "playWithBotNowTitle": "Mängida Pangea Botiga kohe?",
@@ -10047,6 +9780,343 @@
     "keepWaiting": "Jätka ootamist",
     "botTookSeatAfterAnHour": "See seanss oli tund aega avatud, nii et Pangea Bot võttis vaba koha.",
     "botTookSeatAfterADay": "See seanss oli avatud üle päeva, nii et Pangea Bot võttis vaba koha. Alustamiseks saatke sõnum.",
+    "seatInviteTitle": "Liitu kursusega {course}",
+    "seatInviteYourCourse": "sinu kursus",
+    "seatInviteEmailHint": "Kasuta e-posti aadressi {email}, et klass sind leiaks.",
+    "seatInviteClaimed": "Oled kursusel {course}.",
+    "seatInvitePendingApproval": "Ootab õpetaja heakskiitu.",
+    "seatInviteDenied": "Sinu õpetaja ei kinnitanud seda kontot kursusele. Saad siiski kasutada klassikoodi.",
+    "yourTeacher": "Sinu õpetaja",
+    "seatInviteNotLive": "See kutse pole enam saadaval. Saad siiski kasutada klassikoodi.",
+    "seatInviteAlreadyClaimed": "Oled juba selle kursusega liitunud teise kutsega.",
+    "seatInviteFailed": "Kutset ei õnnestunud avada. Palun proovi hiljem uuesti.",
+    "subscriptionGracePeriodEndsOn": "Makse ebaõnnestus. Ajapikendus lõpeb {date}",
+    "changeBaseLanguageTitle": "Muuda baaskeelt?",
+    "changeBaseLanguageDesc": "Rakenduse menüüd ja nupud lülituvad keelele {language}.",
+    "accountSetupFailedHelp": "Me ei saanud teie konto seadistamist lõpule viia. Kontrollige oma ühendust ja proovige uuesti või logige välja ja proovige hiljem uuesti sisse logida.",
+    "onboardingOfflineError": "Oled võrguühenduseta. Proovi uuesti, kui oled võrgus tagasi.",
+    "activitySavedTo": "Tegevus salvestatud asukohta {page}",
+    "joinCodeSaved": "Kood {code} salvestatud",
+    "joinCodeSavedExplanation": "Registreeru või logi sisse ja me lisame sind.",
+    "discussionLabel": "Arutelu",
+    "discussionCardSemantics": "Arutelu: {title}",
+    "discussionJoined": "Liitutud",
+    "discussionAnswered": "Vastatud",
+    "joinTheDiscussion": "Liitu aruteluga",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 klassikaaslane on selles arutelus} other{{count} klassikaaslast on selles arutelus}}",
+    "discussionStartIt": "Ole esimene, kes selle arutelu algatab",
+    "discussionRemoved": "Te ei saa selle aruteluga liituda.",
+    "discussionJoinArriving": "Olete sees! Arutelu avaneb kohe, kui see saabub.",
+    "canDoAnalyticsTooltipBody": "Tegevused ja harjutamine annavad XP-d.\n{xp} XP-d {canDo} pealt annab 1 tähe.",
+    "canDoStarListLabel": "{canDos} ja salvestatud tegevused",
+    "canDoNofM": "{canDo} {index} / {count}",
+    "xpOfThresholdTowardCanDo": "{xp} / {threshold} XP selle {canDo} suunas",
+    "courseCompleteCanDosDesc": "Olete läbinud kõik {count} {canDos} sellel kursusel. Jätkake harjutamist, et õpitut meeles pidada.",
+    "practiceCanDo": "Harjuta seda {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: valmis",
+    "canDoCircleUpNext": "{canDo} {index}: järgmine",
+    "canDoOtherLanguageNotice": "See {canDo} on kursuselt keeles {language}. Teie edusammud sellel loetakse ainult siis, kui õpite keelt {language}.",
+    "canDoLanguageMismatchDesc": "See {canDo} on kursuselt keeles {language}. Kas soovite vahetada sihtkeeleks {language}?",
+    "noCanDoActivitiesYet": "Te pole selle {canDo} jaoks veel ühtegi tegevust lõpetanud. Alustage ühte oma kursuselt.",
+    "canDoNotInYourCourses": "See {canDo} ei kuulu ühtegi teie kursusesse.",
+    "currentCanDo": "Praegune {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP selle {canDo} suunas",
+    "endActivityGoalsLeftTitle": "Lõpeta tegevus?",
+    "endActivityGoalsLeftMessage": "Mõned sinu eesmärgid pole märgitud tehtuks.",
+    "endActivityFinishedAllGoals": "Lõpetasin kõik oma eesmärgid",
+    "endActivityJustEnd": "Lõpeta ikkagi",
+    "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
+    "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
+    "practiceChooseAType": "Vali harjutuse tüüp, et alustada",
+    "protectedUnavailable": "See pole praegu saadaval, proovi hiljem uuesti.",
+    "managedByCourse": "Haldab {course}",
+    "graduatedTitle": "Lõpetanud",
+    "sessionFinished": "Liiga hilja! See tegevus on lõppenud.",
+    "scanQrCodeCameraDenied": "Pangea Chat ei saa teie kaamerat kasutada. Sisestage kood käsitsi või lubage kaamera juurdepääs telefoni seadetes.",
+    "graduatedFromCourse": "Oled kursuse {course} lõpetanud",
+    "graduatedYouKeep": "Sinu tase, tähed ja sõnavara jäävad alles. Selle kursuse vestlusi saad endiselt lugeda.",
+    "graduatedYouCanNow": "Nüüd saad liituda avalike kursustega ja muuta oma seadeid.",
+    "protectedInCourse": "Selles kursuses",
+    "protectedOutsideCourse": "Väljaspool seda kursust",
+    "protectedCourseChatsControl": "Kursuse vestlused ja sessioonid",
+    "protectedOtherCoursesControl": "Teiste kursustega liitumine",
+    "graduatedNextCanDo": "Mine järgmise {canDo} juurde",
+    "seatInviteOtherEmailTitle": "Ei kasuta {email}?",
+    "seatInviteAppleApprovalNote": "Kui peidad oma e-posti Apple'iga, peab õpetaja selle heaks kiitma.",
+    "seatInviteOtherEmailApprovalMessage": "Liitud kursusega ikkagi, kuid õpetaja peab selle aadressi heaks kiitma.",
+    "seatInviteUseInvitedEmail": "Kasuta {email}",
+    "seatInviteContinueAnyway": "Jätka ikkagi",
+    "protectedRefusedMessagesOutside": "Väljaspool seda kursust on sõnumid välja lülitatud.",
+    "protectedRefusedCallsOutside": "Väljaspool seda kursust on kõned välja lülitatud.",
+    "protectedRefusedCoursesOutside": "Teiste kursustega liitumine on välja lülitatud.",
+    "protectedRefusedMessages": "Sõnumid on välja lülitatud.",
+    "protectedRefusedCalls": "Kõned on välja lülitatud.",
+    "protectedRefusedCourseChats": "Kursuse vestlused ja sessioonid on välja lülitatud.",
+    "courseChatsTurnedOff": "Kursuse vestlused on välja lülitatud. Need on lukustatud, kuni need uuesti sisse lülitatakse või te kursuse lõpetate.",
+    "protectedRefusedTheirMessages": "Selle isiku jaoks on sõnumid välja lülitatud.",
+    "protectedRefusedTheirCalls": "Selle isiku jaoks on kõned välja lülitatud.",
+    "protectedRefusedTheirCourseChats": "Selle isiku jaoks on kursuse vestlused ja sessioonid välja lülitatud.",
+    "protectedRefusedTheirCourses": "Selle isiku jaoks on teiste kursustega liitumine välja lülitatud.",
+    "callTranscriptReasonNotCarrier": "{name}'i kõne salvestati nende teises seadmes, mitte selles, seega sellest seadmest transkriptsiooni ei tulnud.",
+    "callTranscriptReasonTapFailed": "{name}'i seade ei suutnud selle kõne ajal oma heli salvestada, seega ei transkribeeritud midagi, mida nad ütlesid.",
+    "callTranscriptReasonTapFailedPartial": "{name}'i seade lõpetas kõne ajal oma heli salvestamise poole pealt, seega puudub ülejäänud osa sellest, mida nad ütlesid.",
+    "callTranscriptReasonRecoveredPartial": "Rakendus sulgus {name}'i seadmes kõne ajal. Siin on ainult see, mis salvestati enne selle sulgumist.",
+    "playLevelTitle": "Kuidas soovid mängida?",
+    "playLevelEasy": "Lihtne",
+    "playLevelMedium": "Keskmine",
+    "playLevelHard": "Raske",
+    "activityCallFull": "See tegevus on juba täis, seega kõnest keelduti.",
+    "activityCallJoinFailed": "Selle kõne tegevust ei saanud avada, seega kõnest keelduti.",
+    "activityCallIncoming": "Tegevus: {title}",
+    "activityCallRecordingNotice": "See kõne transkribeeritakse ja salvestatakse tegevusse. Kõik tegevuses osalejad, sealhulgas õpetajad, saavad seda lugeda ja kuulata.",
+    "activityCallSaving": "Kõne salvestamine ja eesmärkide kontrollimine",
+    "activityCallStillSaving": "Teie kõne salvestatakse endiselt. Võite lahkuda; see lõpetab iseseisvalt.",
+    "activityCallPartner": "Kõne",
+    "activityCallAgain": "Helista uuesti",
+    "activityCallAFriend": "Helista sõbrale",
+    "activityCallImDone": "Olen valmis",
+    "activityCallPangeaBot": "Helista Pangea Botile",
+    "botCallSayHello": "Alustamiseks ütle tere",
+    "botCallShowCaptions": "Subtiitrid",
+    "botCallHideCaptions": "Peida subtiitrid",
+    "botCallRepeatTooltip": "Pangea Bot kordab oma viimast lauset uuesti, aeglasemalt",
+    "botCallHint": "Vihje",
+    "botCallHintTooltip": "Näita lauset, mida saaksid järgmisena öelda",
+    "callTimeLeft": "{time} jäänud",
+    "botCallDailyCap": "Olete tänased 3 botikõnet ära kasutanud. Proovige homme uuesti või helistage sõbrale.",
+    "botCallNotThisActivity": "Seda tegevust ei saa botiga mängida.",
+    "botCallUnavailable": "Bot ei saa praegu kõnesid vastu võtta. Proovige varsti uuesti.",
+    "activityCallNotScoredTitle": "Teie kõnet ei hinnata",
+    "activityCallNotScoredMessage": "Kõnes öeldu hindamiseks on vaja Pro-versiooni. Saate siiski helistada ja mängida.",
+    "activityCallAnyway": "Helista ikkagi",
+    "activityCallNotReachable": "Neile ei saa veel helistada. Proovige uuesti, kui nad rakenduse avavad.",
+    "activityCallNoFriends": "Kontakte, kellele helistada, pole veel. Alustage kõigepealt kellegagi vestlust.",
+    "playLevelEasyDescription": "Teksti- ja häälsõnumid tõlke-, grammatika- ja sõnaabiga.",
+    "playLevelMediumDescription": "Teksti- ja häälsõnumid ainult sõnaabiga.",
+    "playLevelHardDescription": "Reaalajas häälkõned.",
+    "tutorialSequenceTitlePlayLevels": "Taseme valimine",
+    "tutorialPlayLevels": "Kõrgematel raskusastmetel teenid rohkem XP-d.",
+    "proFeatureListening": "Kuulamispraktika ja hääldusjuhendid",
+    "proFeatureSpeaking": "Autentne rääkimispraktika",
+    "proFeatureVoiceCalls": "Reaalajas tehisintellekti kõned",
+    "proFeatureTranslationGrammar": "Interaktiivne tõlke- ja grammatikaabi",
+    "leaveThisActivity": "Lahku sellest tegevusest?",
+    "subscriptionFreeUntilNoCard": "Tasuta kuni {date}. Kaarti pole lisatud, seega teie pakett lõpeb siis.",
+    "subscriptionNoCardEndsOn": "Kaarti pole lisatud, seega teie pakett lõpeb {date}.",
+    "subscriptionFullPriceFrom": "Täishind ({price}) alates {date}",
+    "subscriptionFullPriceFromDate": "Täishind alates {date}",
+    "addACard": "Lisa kaart",
+    "fullPriceStruck": "Täishind {price}",
+    "goals": "Eesmärgid",
+    "activityQuestions": "Küsimused",
+    "goalXpEach": "+{xp} XP iga",
+    "jumpToActivityMedia": "Hüppa foto või video juurde",
+    "allGoalsCompletedHint": "Kõik eesmärgid täidetud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allGoalsCompletedHintTouch": "Kõik eesmärgid täidetud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHint": "Kõikidele küsimustele on vastatud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "protectedRefusedMediaOutside": "Pildid ja videod väljaspool seda kursust on välja lülitatud.",
+    "protectedRefusedMedia": "Pildid ja videod on välja lülitatud.",
+    "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti.",
+    "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle {canDo} loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
+    "coursePlanSavedCanDoListNotSaved": "Kursuseplaan salvestati, kuid selle {canDo} loendit mitte. Kontrolli oma ühendust ja proovi uuesti.",
+    "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
+    "whoCanJoin": "Kes saab liituda?",
+    "approvalRequired": "Vajalik on heakskiit",
+    "courseAccessCodeNote": "Õpilased, kellel on teie kursuse kood või kutse, saavad kohe liituda, olenemata teie valikust.",
+    "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad.",
+    "courseAccessProtected": "Kaitstud",
+    "courseKindPublicDesc": "Ülemaailmsetele õppekogukondadele.\nKuvatakse kursuste otsingus. Igaüks saab liituda.",
+    "courseKindApprovalRequiredDesc": "Interneti-koolidele, kus on piiratud registreerimine.\nKuvatakse kursuste otsingus. Teie kinnitate, kes liitub.",
+    "courseKindPrivateDesc": "Asutustele, kus puudub avatud registreerimine.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub.",
+    "courseKindProtectedDesc": "Alaealistega asutustele.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub. Õpilaskontosid haldab see kursus.",
+    "courseKindProtectedHow": "Ainult kinnitatud õpetaja saab õpetaja armatuurlaualt luua kaitstud kursuse.",
+    "courseKindProtectedLocked": "See kursus on kaitstud. Selle tüüpi saab muuta ainult õpetaja armatuurlaualt.",
+    "signedInAs": "Sisse logitud kui {account}",
+    "notYou": "Kas see pole sina?",
+    "userRole": "Roll",
+    "showEmojis": "Näita emotikone",
+    "showTranscriptions": "Näita transkriptsioone",
+    "readAloudMicUnavailableTitle": "Mikrofon puudub",
+    "readAloudMicUnavailableBody": "Kõneharjutused vajavad mikrofoni. Selle seansi ülejäänud osas muutuvad valjusti lugemiseks mõeldud sõnad tähendusharjutusteks.",
+    "practiceSkillPausedToday": "Täna harjutasid neid sõnu just nii. Proovi homme uuesti.",
+    "practiceSkillNeedsConnection": "Vajab internetiühendust.",
+    "practiceSkillMeaningOnly": "See harjutus hõlmab ainult tähendusi.",
+    "playLevelEasyTileLine": "Täielik abi",
+    "playLevelMediumTileLine": "Sõnaabi",
+    "playLevelHardTileLine": "Kõne",
+    "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
+    "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
+    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud.",
+    "freeProCodeOffer": "{months, plural, =1{See kood annab teile 1 kuu Pro tasuta.} other{See kood annab teile {months} kuud Pro tasuta.}}",
+    "claimFreePro": "Lunasta tasuta Pro",
+    "claimFreeProOnWeb": "Lunasta veebis",
+    "freeProClaimed": "Teil on Pro kuni {date}.",
+    "alreadyHaveProUntil": "Teil on Pro juba kuni {date}. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
+    "alreadyHavePro": "Teil on juba Pro. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
+    "practiceGrammarName": "Grammatika nimi",
+    "practiceCorrectionReview": "Paranduste ülevaade",
+    "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti.",
+    "grammarPractice": "Grammatikaharjutus",
+    "vocabPractice": "Sõnavaraharjutus",
+    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi.",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks võtke ühendust kursuse administraatoritega.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks võtke ühendust oma kursuse administraatoritega.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks võtke ühendust Pangea toega.",
+    "voiceMessageHoldOrTap": "Hoidke või puudutage häälsõnumi salvestamiseks",
+    "recordingHoldHint": "Vabastage saatmiseks, libistage vasakule tühistamiseks",
+    "recordingSending": "Häälsõnumi saatmine…",
+    "recordingSent": "Häälsõnum saadetud",
+    "recordingCanceled": "Salvestamine tühistatud",
+    "recordingCheckWords": "Salvestamine peatatud. Kontrollige oma sõnu, seejärel saatke.",
+    "recordingLetGoTooSoon": "Midagi ei salvestatud. Hoidke rääkimise ajal all või puudutage üks kord käed-vabad salvestamiseks.",
+    "recordingNoSound": "Heli ei salvestatud, seega midagi ei saadetud. Kontrollige mikrofoni ja proovige uuesti.",
+    "recordingSendFailed": "Teie häälsõnumit ei saadetud. Võite uuesti proovida.",
+    "recordingLiveWordsStopped": "Reaalajas transkriptsioon peatati, kuid te salvestate endiselt. Teie sõnum transkribeeritakse, kui selle saadate.",
+    "recordingLimitReached": "Salvestamine peatati 5-minutilise piirangu tõttu. Saate siiski saata selle, mida ütlesite.",
+    "recordingInterrupted": "Kõne või muu rakendus peatas salvestamise. Saate siiski saata selle, mida ütlesite.",
+    "recordingMicrophoneStopped": "Mikrofon lakkas töötamast. Saate siiski saata selle, mida ütlesite.",
+    "recordingMicrophoneOffTitle": "Mikrofon on välja lülitatud",
+    "recordingMicrophoneOffApp": "Häälsõnumi salvestamiseks lubage Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovige uuesti.",
+    "recordingMicrophoneOffWeb": "Häälsõnumi salvestamiseks lubage selle saidi mikrofon oma brauseri seadetes. Seejärel proovige uuesti.",
+    "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
+    "recordingPaused": "Salvestamine peatatud",
+    "activityCallSendChatRequest": "Saada vestluskutse",
+    "activityCallChatRequestSent": "Vestluskutse saadetud",
+    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
+    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
+    "courseInviteWelcomeHint": "Sinu kursus ootab. Registreeru või logi sisse e-posti aadressiga {email}.",
+    "courseInviteSetUpForHint": "Sinu kursus seadistati aadressile {email}.",
+    "invitedEmailFieldHint": "See on aadress, kuhu sinu kursusekutse saadeti.",
+    "modeTipVoiceMessage": "Proovi saata häälsõnum: räägitud sõnad annavad lisakogemust.",
+    "modeTipWordEmoji": "Puuduta sõna ja anna sellele emotikon, et teenida lisakogemust.",
+    "voiceAuto": "Automaatne",
+    "voiceAutoDescription": "Parim hääl, mille leiame",
+    "deviceVoicesHeader": "Selles seadmes",
+    "deviceVoicesNote": "Sõnade ja ettelugemise jaoks. Kuulamise nupp kasutab Pangea häält.",
+    "serverVoicesHeader": "Pangea hääled",
+    "voiceSample": "Tere! Nii ma kõlan.",
+    "playVoiceSample": "Esita näidis",
+    "noDeviceVoices": "Selles seadmes pole {language} hääli.",
+    "addYourPhoto": "Lisa oma foto",
+    "safeProfilePhotoTip": "Vali foto, mida sa ei karda klassikaaslastele näidata. See ei pea olema sinu nägu.",
+    "aboutMeSuggestion": "Millest sulle meeldib rääkida? Hobid, toit, muusika, reisiplaanid…",
+    "completeProfileNudge": "Lisa foto ja kirjeldus, et partnerid saaksid sind tundma õppida.",
+    "orPickAnAvatar": "või vali avatar",
+    "deviceOutOfStorageTitle": "Teie seadmes pole piisavalt ruumi",
+    "deviceOutOfStorageBody": "Pangea Chat vajab vestluste avamiseks vaba ruumi. Kustuta mittevajalikud fotod, videod või rakendused, seejärel puuduta nuppu {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ei saa teie vestlusi avada",
+    "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamast. Puuduta nuppu {button}. Kui see ei tööta, taaskäivita seade ja ava Pangea Chat uuesti.",
+    "owner": "Omanik",
+    "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
+    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata.",
+    "sessionXpBoardOpen": "Kõigi selle seansi XP",
+    "sessionXpBoardTitle": "Selle seansi XP",
+    "sessionXpNotShown": "XP-d ei kuvata",
+    "sessionXpBoardLoadFailed": "Kõigi XP-d ei õnnestunud laadida. Iga õppija oma ilmub siis, kui ta teenib rohkem.",
+    "goalMet": "Eesmärk täidetud",
+    "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
+    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
+    "courseCanDoListMissing": "Sellel kursusel puudub {canDo} nimekiri.",
+    "confirmCourseQuestPrompt": "Kas seadistada see selle kursuse plaanist „{planName}“?",
+    "confirmCourseQuest": "Kasuta seda kursuseplaani",
+    "botCallMicrophoneOffApp": "Pangea Botiga helistamiseks luba Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovi uuesti.",
+    "botCallMicrophoneOffWeb": "Pangea Botiga helistamiseks luba sellel saidil mikrofon oma brauseri seadetes. Seejärel proovi uuesti.",
+    "activitySummaryReadingChat": "Vestluse lugemine",
+    "activitySummaryCheckingGoals": "Eesmärkide kontrollimine",
+    "activitySummaryCheckingAnswers": "Vastuste kontrollimine",
+    "activitySummaryWritingFeedback": "Tagasiside kirjutamine",
+    "courseLanguageLocked": "Sellele kursusele on liitunud õpilasi, seega saab selle plaani muuta ainult samas keeles teiseks plaaniks.",
+    "courseLanguageLockedTo": "Sellele kursusele on liitunud õpilasi, seega kuvatakse ainult {language} plaane.",
+    "proGiftTitle": "Sul on Pro!",
+    "proGiftFromTeacher": "Kingitus sinu õpetajalt",
+    "proGiftFromPangeaChat": "Kingitus Pangea Chatilt",
+    "proGiftUntil": "Sinu kuni {date}",
+    "proGiftNoEnd": "Sinu jäädavalt, ilma lõppkuupäevata",
+    "showAllLevels": "Näita kõiki tasemeid",
+    "noCoursesAtLevel": "Tasemel {level} pole veel kursuseid.",
+    "emailSentTo": "Saadetud aadressile {address}",
+    "emailGroupPeople": "Kui inimesed teiega ühendust võtavad",
+    "emailGroupPangea": "Meeldetuletused ja uudised Pangealt",
+    "emailGroupTeachers": "Õpetajatele",
+    "emailPauseAllTitle": "Peata kõik meeldetuletused ja uudised",
+    "emailPauseAllDesc": "Saate endiselt e-kirju, kui keegi teile kirjutab või teid kursusele kutsub.",
+    "emailNotSentWhilePaused": "Peatamise ajal ei saadeta.",
+    "emailMissedMessagesTitle": "Vastamata sõnumid",
+    "emailMissedMessagesDesc": "Kui keegi teile kirjutab ja te pole rakendust avanud.",
+    "emailCourseInvitesTitle": "Kursuse kutsed",
+    "emailCourseInvitesDesc": "Kui õpetaja kutsub teid kursusele.",
+    "emailActivityRemindersTitle": "Tegevuse meeldetuletused",
+    "emailActivityRemindersDesc": "Meeldetuletus naasta alustatud tegevuse või avatud seansi juurde.",
+    "emailSuggestionsTitle": "Soovitused",
+    "emailSuggestionsDesc": "Ideed, mida järgmiseks harjutada.",
+    "emailClassMessagesTitle": "Sõnumid teie klassist",
+    "emailClassMessagesDesc": "Märkused, mille õpetaja teile Pangea kaudu saadab, näiteks iganädalane aruanne.",
+    "emailGettingStartedTitle": "Alustamine",
+    "emailGettingStartedDesc": "Nõuanded konto seadistamisel.",
+    "emailProOffersTitle": "Pangea Pro pakkumised",
+    "emailProOffersDesc": "Pangea Pro prooviversioonid ja pakkumised.",
+    "emailNewsTitle": "Uudised Pangealt",
+    "emailNewsDesc": "Uued funktsioonid ja teadaanded.",
+    "emailCourseSetupTitle": "Kursuse seadistamise abi",
+    "emailCourseSetupDesc": "Abi kursuse loomisel ja seadistamisel.",
+    "emailWeeklyClassReportTitle": "Iganädalane klassi aruanne",
+    "emailWeeklyClassReportDesc": "Teie klassi nädala kokkuvõte.",
+    "emailAccountAlwaysSent": "Teie konto kohta käivad e-kirjad, näiteks parooli lähtestamine, saadetakse alati.",
+    "emailNoAddressTitle": "Sellel kontol pole e-posti aadressi",
+    "emailNoAddressBody": "Lisage e-posti aadress, et saada Pangealt e-kirju, näiteks teade, kui keegi teile kirjutab.",
+    "emailAddAddress": "Lisa e-posti aadress",
+    "emailUndeliverableTitle": "Mõned e-kirjad on ootel",
+    "emailUndeliverableBody": "Oleme peatanud enamiku e-kirjade saatmise teie aadressile, seega ei pruugi te kõike allpool sisselülitatut kätte saada. Kui aadress on vale, muutke seda.",
+    "emailChangeAddress": "Muuda e-posti aadressi",
+    "emailLoadErrorTitle": "Me ei saanud teie e-posti seadeid laadida",
+    "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
+    "writingAssistanceChoicesDescription": "Vali variant: mõned on õiged, mõned valed ja mõnikord on õigeid mitu.",
+    "translatingLabel": "Tõlkimine…",
+    "botCallRepeat": "Korda",
+    "contentByCreator": "Autor: {name}",
+    "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse",
+    "goalHint": "Vihje",
+    "goalProgress": "Eesmärgi edenemine",
+    "protectedNowManages": "{course} haldab nüüd teie kontot",
+    "protectedNowManagesWho": "{teacher} tegi sellest kaitstud kursuse. Selle õpetajad otsustavad, mida saate väljaspool kursust teha, ja ainult nemad saavad teid lõpetada.",
+    "protectedAlsoManagedBy": "Teie kontot haldavad ka {courses}. Kui nende seaded erinevad, kehtib rangem.",
+    "reviewRequest": "Vaata üle",
+    "lockedItemLabel": "{name}, lukustatud",
+    "welcomeSlideOfCount": "Slaid {index} / {count}",
+    "welcomePauseSlides": "Peata slaidid",
+    "welcomePlaySlides": "Esita slaidid",
+    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "goalStatusInProgress": "Eesmärk pooleli",
+    "goalStatusNotStarted": "Eesmärk alustamata",
+    "courseNumberLabel": "Ootab sind: {count}",
+    "missionConversation": "Vestlus",
+    "xpToNextStar": "{xp} / {threshold} XP järgmise tärnini",
+    "canDoCompletedActivities": "Lõpetatud tegevused ({num})",
+    "canDoIncludedIn": "Kuulub koosseisu",
+    "courseItinerary": "Marsruut",
+    "changeCoursePlan": "Muuda kursuseplaani",
+    "changeCoursePlanConfirmTitle": "Muuta kursuseplaani?",
+    "changeCoursePlanConfirmMessage": "Õpilased on selle kursusega liitunud ja neil võib selles juba edusamme olla. Plaani muutmine asendab {canDos}, millega nad tegelevad.",
+    "editCurriculumInDashboard": "Oled õpetaja? Saate oma kursuse õppekava muuta {dashboard}.",
+    "xpKindGoals": "Suhtluseesmärgid",
+    "xpKindTextMessaging": "Tekstsõnumid",
+    "xpKindVoiceMessages": "Häälsõnumid",
+    "xpKindCalls": "Kõned/videokõned",
+    "xpKindPracticeExercises": "Harjutused",
+    "openCanDoPage": "Ava {canDo} leht",
+    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta.",
+    "missionNotYetOpen": "Pole veel avatud",
+    "missionOpensOn": "Avatakse {date}",
+    "enterCityEarly": "Sisene varem",
+    "enterCityEarlyTitle": "Siseneda linna {city} varem?",
+    "enterCityEarlyBody": "See linn pole sulle veel avatud. Klassist ette reisimine on tasuline; selle maksumus on veel otsustamisel, seega praegu midagi ei võeta.",
+    "worldShipLabel": "{course}, kursus asukohas {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, külastatud",
     "worldPublicShipLabel": "{course}, avalik kursus asukohas {city}, avatud liitumiseks",
     "worldCardClose": "Sulge kaardi {name}",
     "worldCardSlide": "{index} / {count}",
@@ -10060,15 +10130,7 @@
     "worldShipOpenCourse": "Avatud kursus",
     "worldCityLockedLabel": "{city}, pole sulle veel avatud",
     "worldCityNoCourseHere": "Selle avastamiseks liitu siin kursusega",
-    "subscriptionGracePeriodEndsOn": "Makse ebaõnnestus. Ajapikendus lõpeb {date}",
-    "changeBaseLanguageTitle": "Muuda baaskeelt?",
-    "changeBaseLanguageDesc": "Rakenduse menüüd ja nupud lülituvad keelele {language}.",
-    "accountSetupFailedHelp": "Me ei saanud teie konto seadistamist lõpule viia. Kontrollige oma ühendust ja proovige uuesti või logige välja ja proovige hiljem uuesti sisse logida.",
-    "onboardingOfflineError": "Oled võrguühenduseta. Proovi uuesti, kui oled võrgus tagasi.",
-    "activitySavedTo": "Tegevus salvestatud asukohta {page}",
-    "joinWithYourCode": "Liitu oma koodiga",
-    "joinCodeJoinExplanation": "Logi sisse või registreeru ja me kasutame sinu koodi, et sind automaatselt lisada.",
-    "joinCodeLabel": "Kood",
-    "joinCodeSaved": "Kood {code} salvestatud",
-    "joinCodeSavedExplanation": "Registreeru või logi sisse ja me lisame sind."
+    "focusMission": "Keskendu selle {canDo} tegevustele",
+    "objectiveCircleClosed": "{canDo} {index}, pole veel avatud",
+    "missionOpensAfter": "Avaneb pärast {canDo} {index}"
 }

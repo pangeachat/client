@@ -1,5 +1,7 @@
 import 'dart:math';
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
@@ -8,7 +10,11 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pangea_icon_button.dart';
+import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 
 /// The cavity's resting heights, as a fraction of [MobileNavWidget.maxHeightFraction]:
 /// rail-only, roughly half the growth bound, or the full bound.
@@ -41,8 +47,22 @@ class MobileNavWidget extends StatefulWidget {
   /// or the most-recently-opened course avatar) — resolved by the shell.
   final Widget? courseShortcutIcon;
 
+  /// Whether the 4th rail item is drawn at all. Off for a managed student with
+  /// no course and no way to add one: the app hides what a student may not
+  /// use rather than showing it locked (managed-accounts.instructions.md).
+  final bool showCourseShortcut;
+
   /// Semantic label / tooltip for the course shortcut.
   final String courseShortcutLabel;
+
+  /// Whether the Courses item is drawn. Off for a managed student who cannot
+  /// join other courses and has fewer than 3: the list would only repeat their
+  /// courses (managed-accounts.instructions.md).
+  final bool showCoursesItem;
+
+  /// A second course drawn after the shortcut, for that student with two
+  /// courses, so each course has its own slot in the Courses list's order.
+  final MobileCourseSlot? secondCourseSlot;
 
   /// The shortcut's course is the active workspace context: the shortcut gets
   /// the highlight and the Courses item stays unlit (mirrors the web rail
@@ -62,8 +82,9 @@ class MobileNavWidget extends StatefulWidget {
   /// button.
   final Widget Function(Widget child)? chatsBadgeBuilder;
 
-  /// Wraps the Courses rail item with the invited-course badge, so a pending
-  /// course invitation is visible without opening the hub (#8190). Injected by
+  /// Wraps the Courses rail item with the number of the courses the bar gives
+  /// no slot of their own, so what waits in them, a pending invitation
+  /// included, is visible without opening the hub (#8190). Injected by
   /// the shell for the same reason as [chatsBadgeBuilder]. Null renders the
   /// plain button.
   final Widget Function(Widget child)? coursesBadgeBuilder;
@@ -127,8 +148,16 @@ class MobileNavWidget extends StatefulWidget {
   /// Rendered directly above the rounded box (outside it, small gap), riding
   /// the widget's expansion for free — the floating search bar's slot
   /// (routing.instructions.md → Single-column search bar). Null renders
-  /// nothing.
+  /// nothing. It marks its own drawn parts as drawn over the map
+  /// ([MapPinObstacle]); this widget marks only the rounded box (#10319).
   final Widget? topAttachment;
+
+  /// Draws [topAttachment] only while the cavity rests collapsed (a course at
+  /// its peek, or no cavity). For an attachment about the map above the box,
+  /// such as a course map's empty-view notice: a sheet drawn taller leaves
+  /// too little map for it to be about, and no room above for it to sit in
+  /// (#10372).
+  final bool topAttachmentWhileCollapsedOnly;
 
   /// When non-null, a dismissal gesture — dragging the sheet fully down (and,
   /// unless [mapStaysLive], tapping outside it) — CLOSES the hosted surface
@@ -198,6 +227,9 @@ class MobileNavWidget extends StatefulWidget {
   const MobileNavWidget({
     required this.activeSection,
     this.courseShortcutIcon,
+    this.showCourseShortcut = true,
+    this.showCoursesItem = true,
+    this.secondCourseSlot,
     required this.courseShortcutLabel,
     this.courseShortcutSelected = false,
     required this.onCourseShortcutTap,
@@ -214,6 +246,7 @@ class MobileNavWidget extends StatefulWidget {
     required this.maxHeightFraction,
     this.preferredCavityHeightPx,
     this.topAttachment,
+    this.topAttachmentWhileCollapsedOnly = false,
     this.onDismissed,
     this.mapStaysLive = false,
     this.onCavityFullChanged,
@@ -256,15 +289,25 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// rendered height to assert the keyboard behaviour (#7754).
   static const Key _cavityBoxKey = ValueKey('navCavityBox');
 
-  /// The collapsed peek height for a course sheet (the only cavity that peeks).
-  /// Sized to the course card's compact form — the drag handle, the card's
-  /// header and its labelled Mission circles — so the collapsed default shows
-  /// the course identity and its Missions. The body this leaves the card stays
-  /// just under the card's compact threshold (`_kCompactCardMaxHeight` in
-  /// space_details_content.dart), so the card renders only the circles and
-  /// never overflows; its sections slide in as the learner drags up (#7597).
-  static const double _peekHeight = 172.0;
-  static const Duration _animationDuration = Duration(milliseconds: 240);
+  /// The collapsed peek height for a course sheet (the only cavity that
+  /// peeks): the drag handle and the card's header ([_peekChrome]), then the
+  /// collapsed course's body ([CourseItineraryPeek]) — its stars, the Can-Do
+  /// on show and its progress bar. The body this leaves the card stays under
+  /// the card's compact threshold (`compactCardMaxHeight` in
+  /// space_details_content.dart), so the card renders only that and never
+  /// overflows; its sections slide in as the learner drags up (#7597). It
+  /// grows with the Can-Do's line at large text sizes.
+  static const double _peekChrome = 86.0;
+  static const double _peekHeight = _peekChrome + CourseItineraryPeek.height;
+  static const Duration _animationDuration = Duration(milliseconds: 320);
+
+  /// True while a finger is moving the sheet, so the height follows it at
+  /// once and is not eased toward each new position.
+  bool _dragging = false;
+
+  /// The height the hosted surface was last laid out at while open, kept so
+  /// it holds its shape while the sheet closes over it.
+  double _lastOpenLayoutPx = 0.0;
 
   /// The least the keyboard trim may leave of an OPEN cavity — the drag handle
   /// plus one text-field row. Trimming past it drops the hosted surface
@@ -316,6 +359,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// than the live drag, so the icon never flickers mid-gesture.
   final ValueNotifier<bool> _expanded = ValueNotifier<bool>(false);
 
+  /// Safe during a build, as in [didUpdateWidget]: every listener is below this
+  /// widget, so the same build reaches it.
   void _publishExpanded() {
     _expanded.value =
         _restState != null && _restState != NavCavityHeight.collapsed;
@@ -345,6 +390,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         oldWidget.cavityChild != null && widget.cavityChild == null;
     final keyChanged =
         widget.cavityChild != null && oldWidget.cavityKey != widget.cavityKey;
+    // A course and its own pages (Invite, Edit) share a key, but only the
+    // course has a visible small height.
+    final peekChanged =
+        widget.cavityChild != null &&
+        oldWidget.cavityDefaultsToPeek != widget.cavityDefaultsToPeek;
 
     // Forget a course's remembered height exactly when the course CONTEXT leaves
     // it — i.e. World or choosing a different course, the only two things that
@@ -368,10 +418,12 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         _fraction = 0.0;
       });
       _fullLatched = false;
-    } else if (openedNow || keyChanged) {
+      _publishExpanded();
+    } else if (openedNow || keyChanged || peekChanged) {
       final restored = _restoreHeight();
       setState(() => _restState = restored);
       _fullLatched = restored == NavCavityHeight.full;
+      _publishExpanded();
     }
     // The keyboard arrives a frame or two after the focus that summoned it, so
     // this — not [_onCavityFocusChanged] alone — is where the grow usually
@@ -429,7 +481,15 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (!widget.rememberHeight) return _defaultHeight();
     final key = widget.cavityKey;
     if (key == null) return NavCavityHeight.collapsed;
-    return MobileNavWidget._heightByKey[key] ?? _defaultHeight();
+    final remembered = MobileNavWidget._heightByKey[key];
+    // Collapsed is the course's small height; its pages have none, so there it
+    // would open them at 0px.
+    if (remembered == null ||
+        (remembered == NavCavityHeight.collapsed &&
+            !widget.cavityDefaultsToPeek)) {
+      return _defaultHeight();
+    }
+    return remembered;
   }
 
   NavCavityHeight _defaultHeight() {
@@ -462,7 +522,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// content shows, but well short of half.
   double _peekFraction(double maxHeightPx) {
     if (maxHeightPx <= 0) return 0.2;
-    return (_peekHeight / maxHeightPx).clamp(0.05, 0.9);
+    final height = _peekHeight + MissionCard.statementTextGrowth(context);
+    return (height / maxHeightPx).clamp(0.05, 0.9);
   }
 
   double _fractionForState(NavCavityHeight height, double maxHeightPx) {
@@ -478,7 +539,17 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         if (preferred != null && maxHeightPx > 0) {
           return (preferred / maxHeightPx).clamp(0.1, 1.0);
         }
-        return 0.5;
+        if (!widget.cavityDefaultsToPeek) return 0.5;
+        // On a short screen, or at a large text size, the peek can be taller
+        // than half, and the stop never rests under the floor a drag stops
+        // at. A half that shows less than [_minHalfGain] more than the peek
+        // is not a stop of its own either: the course page does not fit in
+        // it, so it showed the peek over a blank band. There the two are one
+        // stop, the peek ([_halfIsPeek]).
+        final peek = _peekFraction(maxHeightPx);
+        return 0.5 * maxHeightPx - peek * maxHeightPx >= _minHalfGain
+            ? 0.5
+            : peek;
       case NavCavityHeight.full:
         return 1.0;
     }
@@ -489,7 +560,38 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   // value between frames.
   double _lastMaxHeightPx = 0.0;
 
+  /// How much more than the peek a course's half stop must show, in pixels,
+  /// to be a stop of its own.
+  static const double _minHalfGain = 120.0;
+
+  /// The sheet's height as last drawn, on its way to a rest stop or at it.
+  /// Null with no sheet.
+  double? _drawnCavityPx;
+
+  /// Whether the box is at its collapsed rest, [restPx] tall, and has
+  /// arrived: what [MobileNavWidget.topAttachmentWhileCollapsedOnly] waits
+  /// for. A sheet closing from full height is at the collapsed stop by name
+  /// at once, while still drawn tall with no room above it (#10372).
+  bool _restsCollapsed(double restPx) {
+    final collapsed =
+        _restState == NavCavityHeight.collapsed ||
+        (_restState == NavCavityHeight.half && _halfIsPeek);
+    final drawn = _drawnCavityPx;
+    return collapsed && (drawn == null || drawn <= restPx + 1.0);
+  }
+
+  /// The course's half stop is no taller than its peek, so they are one stop:
+  /// the collapsed one, whose body opens the sheet when tapped.
+  bool get _halfIsPeek =>
+      widget.cavityDefaultsToPeek &&
+      _lastMaxHeightPx > 0 &&
+      _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <=
+          _peekFraction(_lastMaxHeightPx);
+
   void _openAt(NavCavityHeight height, {bool remember = true}) {
+    if (height == NavCavityHeight.half && _halfIsPeek) {
+      height = NavCavityHeight.collapsed;
+    }
     if (remember) _remember(height);
     _fullLatched = height == NavCavityHeight.full;
     setState(() => _restState = height);
@@ -520,8 +622,18 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// Handle tap: toggles half <-> full (the #7128 pattern) — reachable without
   /// a drag gesture for keyboard / switch access.
   void _toggleHandle() {
-    final expanded = _currentFraction > 0.75;
-    _openAt(expanded ? NavCavityHeight.half : NavCavityHeight.full);
+    // On a very short screen the peek alone can pass three quarters; it is
+    // still the small course, so the handle opens it.
+    final peek = widget.cavityDefaultsToPeek
+        ? _peekFraction(_lastMaxHeightPx)
+        : 0.0;
+    if (_currentFraction <= max(0.75, peek)) {
+      _openAt(NavCavityHeight.full);
+      return;
+    }
+    // Where half is no taller than the peek, they are one stop: the collapsed
+    // one, so the chevron and a tap on the body still open the sheet.
+    _openAt(NavCavityHeight.half);
   }
 
   void _onDragStart(DragStartDetails details) {
@@ -529,6 +641,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     _fraction = _currentFraction;
     _restState = null;
     _dragStartFraction = _fraction;
+    _dragging = true;
   }
 
   void _onDragUpdate(DragUpdateDetails details) {
@@ -551,6 +664,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   }
 
   void _onDragEnd(DragEndDetails details) {
+    _dragging = false;
     // Settle to the nearest of the three rest fractions (half is the
     // content-fit height when the shell provided one).
     final peek = widget.cavityDefaultsToPeek
@@ -585,6 +699,93 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
       return;
     }
     _openAt(nearest);
+  }
+
+  // Scrolling the course moves its sheet, the usual bottom-sheet behaviour
+  // (a map app's place sheet): below full height the page does not scroll, so
+  // a drag or a scroll on it moves the sheet; at full height the page scrolls,
+  // and pulling down past its top brings the sheet back down. Course sheet
+  // only.
+
+  bool _contentAtTop = true;
+  bool _sheetDragFromScroll = false;
+  DateTime? _lastWheelEvent;
+
+  Widget _scrollLinked(Widget child) {
+    if (!widget.cavityDefaultsToPeek) return child;
+    return Listener(
+      onPointerSignal: _onCavityPointerSignal,
+      child: NotificationListener<ScrollNotification>(
+        onNotification: _onCavityScroll,
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            physics: _fullLatched
+                ? const ClampingScrollPhysics()
+                : const _NoVerticalScrollPhysics(),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  /// A mouse wheel or trackpad: one step per scroll gesture.
+  void _onCavityPointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent) return;
+    final dy = event.scrollDelta.dy;
+    if (dy == 0 || dy.abs() < event.scrollDelta.dx.abs()) return;
+    final now = DateTime.now();
+    final last = _lastWheelEvent;
+    _lastWheelEvent = now;
+    // A trackpad keeps sending events as it coasts: only the start of a
+    // gesture moves the sheet, so one scroll never skips a state.
+    if (last != null && now.difference(last).inMilliseconds < 200) return;
+    final state = _restState;
+    if (state == null) return;
+    if (dy > 0 && state != NavCavityHeight.full) {
+      _openAt(
+        state == NavCavityHeight.collapsed && !_halfIsPeek
+            ? NavCavityHeight.half
+            : NavCavityHeight.full,
+      );
+    } else if (dy < 0 &&
+        state != NavCavityHeight.collapsed &&
+        (state != NavCavityHeight.full || _contentAtTop)) {
+      _openAt(
+        state == NavCavityHeight.full
+            ? NavCavityHeight.half
+            : NavCavityHeight.collapsed,
+      );
+    }
+  }
+
+  /// A finger pulling the full-height page down past its top drags the sheet.
+  bool _onCavityScroll(ScrollNotification n) {
+    if (n.metrics.axis != Axis.vertical) return false;
+    _contentAtTop = n.metrics.pixels <= n.metrics.minScrollExtent + 0.5;
+    if (!_fullLatched || _lastMaxHeightPx <= 0) return false;
+    if (n is OverscrollNotification &&
+        n.dragDetails != null &&
+        n.overscroll < 0) {
+      if (!_sheetDragFromScroll) {
+        _sheetDragFromScroll = true;
+        _dragging = true;
+        _fraction = _currentFraction;
+        _restState = null;
+      }
+      // Never below the peek, as in [_onDragUpdate] (#8816).
+      final floor = _peekFraction(_lastMaxHeightPx);
+      setState(() {
+        _fraction = (_fraction + n.overscroll / _lastMaxHeightPx).clamp(
+          floor,
+          1.0,
+        );
+      });
+    } else if (n is ScrollEndNotification && _sheetDragFromScroll) {
+      _sheetDragFromScroll = false;
+      _onDragEnd(DragEndDetails());
+    }
+    return false;
   }
 
   /// Tapping outside the cavity — an ephemeral collapse, NOT a close: the
@@ -632,7 +833,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (_currentFraction > 0.01) {
       _collapseEphemeral();
     } else {
-      _openAt(_restoreHeight());
+      // A page's default height must not become its course's.
+      _openAt(_restoreHeight(), remember: false);
     }
   }
 
@@ -680,6 +882,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     // The cavity's rest/drag height, WITHOUT the keyboard. This is the value
     // that animates on section snaps. The keyboard trim is applied separately,
     // instantly, in the builder below (#7754) — see [_cavityBox].
+    if (widget.cavityChild == null) _drawnCavityPx = null;
     final baseCavityPx = widget.cavityChild == null
         ? 0.0
         : (maxHeightPx * _currentFraction).clamp(0.0, maxHeightPx);
@@ -697,10 +900,20 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         // map must keep receiving taps/pans/pinches.
         if (isExpanded && !widget.mapStaysLive)
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _collapseEphemeral,
-              child: const SizedBox.expand(),
+            // On web with the semantics tree on, a tappable node here took the
+            // taps on the sheet's empty areas, which publish no node of their
+            // own, and closed it. An opaque node with no tap action still
+            // covers the map's buttons, and leaves the tap to normal hit
+            // testing.
+            child: Semantics(
+              container: true,
+              hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: _collapseEphemeral,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
         Align(
@@ -716,196 +929,289 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // The floating search bar rides here, above the rounded box,
                 // keeping its gap at every cavity height, so it rides upward
                 // as the widget expands.
-                if (widget.topAttachment != null) ...[
+                if (widget.topAttachment != null &&
+                    (!widget.topAttachmentWhileCollapsedOnly ||
+                        _restsCollapsed(baseCavityPx))) ...[
                   widget.topAttachment!,
                   const SizedBox(height: 8.0),
                 ],
-                Material(
-                  color: theme.colorScheme.surface,
-                  elevation: 4,
-                  shadowColor: Colors.black26,
-                  borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-                  clipBehavior: Clip.antiAlias,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        AppConfig.borderRadius,
+                // The sheet and the rail are drawn over the map at the height
+                // they are drawn, so its cards and mid pins keep clear of
+                // them. Whatever rides above marks its own drawn parts: the
+                // room around those shows the map and lets taps through.
+                MapPinObstacle(
+                  inBottomMenu: true,
+                  child: Material(
+                    color: theme.colorScheme.surface,
+                    elevation: 4,
+                    shadowColor: Colors.black26,
+                    borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+                    clipBehavior: Clip.antiAlias,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          AppConfig.borderRadius,
+                        ),
+                        border: Border.all(
+                          color: theme.colorScheme.outlineVariant,
+                          width: 1,
+                        ),
                       ),
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
-                        width: 1,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (widget.cavityChild != null)
-                          // Only `baseCavityPx` (the rest/drag height) drives
-                          // the tween, so section snaps still animate. The
-                          // keyboard inset is subtracted from the ANIMATED
-                          // value inside the builder with a plain SizedBox —
-                          // instant, in lockstep with the Scaffold's keyboard
-                          // lift — so the widget's top never jumps up and
-                          // readjusts when the keyboard opens (#7754).
-                          TweenAnimationBuilder<double>(
-                            duration: _animationDuration,
-                            curve: Curves.easeOut,
-                            tween: Tween<double>(end: baseCavityPx),
-                            child: _NavCavity(
-                              onHandleTap: _toggleHandle,
-                              // A tap anywhere on the sheet (not claimed by an
-                              // inner button) expands to full: at a course peek
-                              // (#7609), and — for [tapBodyExpands], the activity
-                              // plan — at its minimized rest, since that view is
-                              // header + info + CTA with no content to interact
-                              // with. Null once full so content taps pass through.
-                              onBodyTap:
-                                  (widget.cavityDefaultsToPeek &&
-                                          _restState ==
-                                              NavCavityHeight.collapsed) ||
-                                      (widget.tapBodyExpands &&
-                                          _restState == NavCavityHeight.half)
-                                  ? () => _openAt(NavCavityHeight.full)
-                                  : null,
-                              onDragStart: _onDragStart,
-                              onDragUpdate: _onDragUpdate,
-                              onDragEnd: _onDragEnd,
-                              // Watches the hosted surface for a focused text
-                              // input (#8072). Focusable itself only as an
-                              // ancestor — it never takes focus or a traversal
-                              // stop of its own.
-                              child: Focus(
-                                canRequestFocus: false,
-                                skipTraversal: true,
-                                onFocusChange: _onCavityFocusChanged,
-                                child: CavityControls(
-                                  expandToFull: () =>
-                                      _openAt(NavCavityHeight.full),
-                                  // The floor cavity's chevron drives these:
-                                  // one control, two directions (#8816).
-                                  toggleCollapse: _toggleCavity,
-                                  expanded: _expanded,
-                                  child: widget.cavityChild!,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.cavityChild != null)
+                            // Only `baseCavityPx` (the rest/drag height) drives
+                            // the tween, so section snaps still animate. The
+                            // keyboard inset is subtracted from the ANIMATED
+                            // value inside the builder with a plain SizedBox —
+                            // instant, in lockstep with the Scaffold's keyboard
+                            // lift — so the widget's top never jumps up and
+                            // readjusts when the keyboard opens (#7754).
+                            TweenAnimationBuilder<double>(
+                              // A sheet that has just been given
+                              // something to show rises from nothing
+                              // (begin is read on the first build only), a
+                              // finger moves it with no easing, and a settle
+                              // decelerates into its rest height.
+                              duration: _dragging
+                                  ? Duration.zero
+                                  : _animationDuration,
+                              curve: Curves.easeOutCubic,
+                              tween: Tween<double>(
+                                begin: 0.0,
+                                end: baseCavityPx,
+                              ),
+                              // The attachment for the collapsed rest
+                              // waits for this ([_restsCollapsed]).
+                              // It is called before the last frame is
+                              // built, so the arrival is recorded here.
+                              // Not during a drag: its zero-length
+                              // steps end inside this build, and the builder
+                              // records the height then.
+                              onEnd: _dragging
+                                  ? null
+                                  : () {
+                                      if (!mounted) return;
+                                      setState(
+                                        () => _drawnCavityPx = baseCavityPx,
+                                      );
+                                    },
+                              child: _NavCavity(
+                                onHandleTap: _toggleHandle,
+                                // A tap anywhere on the sheet (not claimed by an
+                                // inner button) expands to full: at a course peek
+                                // (#7609), and — for [tapBodyExpands], the activity
+                                // plan — at its minimized rest, since that view is
+                                // header + info + CTA with no content to interact
+                                // with. Null once full so content taps pass through.
+                                onBodyTap:
+                                    (widget.cavityDefaultsToPeek &&
+                                            (_restState ==
+                                                    NavCavityHeight.collapsed ||
+                                                (_restState ==
+                                                        NavCavityHeight.half &&
+                                                    _halfIsPeek))) ||
+                                        (widget.tapBodyExpands &&
+                                            _restState == NavCavityHeight.half)
+                                    ? () => _openAt(NavCavityHeight.full)
+                                    : null,
+                                onDragStart: _onDragStart,
+                                onDragUpdate: _onDragUpdate,
+                                onDragEnd: _onDragEnd,
+                                // Watches the hosted surface for a focused text
+                                // input (#8072). Focusable itself only as an
+                                // ancestor — it never takes focus or a traversal
+                                // stop of its own.
+                                child: Focus(
+                                  canRequestFocus: false,
+                                  skipTraversal: true,
+                                  onFocusChange: _onCavityFocusChanged,
+                                  child: CavityControls(
+                                    expandToFull: () =>
+                                        _openAt(NavCavityHeight.full),
+                                    // The floor cavity's chevron drives these:
+                                    // one control, two directions (#8816).
+                                    toggleCollapse: _toggleCavity,
+                                    expanded: _expanded,
+                                    child: _scrollLinked(widget.cavityChild!),
+                                  ),
                                 ),
                               ),
+                              builder: (context, animatedHeight, child) {
+                                _drawnCavityPx = animatedHeight;
+                                final trimmed =
+                                    (animatedHeight - widget.keyboardInset)
+                                        .clamp(0.0, animatedHeight);
+                                // Hold the floor for every open cavity, so the
+                                // trim can never unmount the hosted surface —
+                                // and with it the field or overlay anchor whose
+                                // keyboard caused the trim (#8072). A no-op
+                                // whenever the trim leaves more than the floor.
+                                final visible = baseCavityPx > 0
+                                    ? max(
+                                        trimmed,
+                                        min(animatedHeight, _keyboardFloor),
+                                      )
+                                    : trimmed;
+                                // While the height is on its way to a
+                                // rest stop the hosted surface is laid
+                                // out once, at the taller of where it is and
+                                // where it is going, and the moving edge clips
+                                // it. So it is not laid out again every frame,
+                                // it is never squeezed into a few pixels, and a
+                                // closing sheet keeps its content until it is
+                                // shut.
+                                final settledTrim =
+                                    (baseCavityPx - widget.keyboardInset).clamp(
+                                      0.0,
+                                      baseCavityPx,
+                                    );
+                                final settled = baseCavityPx > 0
+                                    ? max(
+                                        settledTrim,
+                                        min(baseCavityPx, _keyboardFloor),
+                                      )
+                                    : 0.0;
+                                if (settled > 0) _lastOpenLayoutPx = settled;
+                                final layoutPx = max(
+                                  visible,
+                                  settled > 0 ? settled : _lastOpenLayoutPx,
+                                );
+                                final showContent = visible > 0 && layoutPx > 0;
+                                return SizedBox(
+                                  key: _cavityBoxKey,
+                                  height: visible,
+                                  child: showContent
+                                      ? ClipRect(
+                                          child: OverflowBox(
+                                            alignment: Alignment.topCenter,
+                                            minHeight: layoutPx,
+                                            maxHeight: layoutPx,
+                                            child: child,
+                                          ),
+                                        )
+                                      : null,
+                                );
+                              },
                             ),
-                            builder: (context, animatedHeight, child) {
-                              final trimmed =
-                                  (animatedHeight - widget.keyboardInset).clamp(
-                                    0.0,
-                                    animatedHeight,
-                                  );
-                              // Hold the floor for every open cavity, so the
-                              // trim can never unmount the hosted surface —
-                              // and with it the field or overlay anchor whose
-                              // keyboard caused the trim (#8072). A no-op
-                              // whenever the trim leaves more than the floor.
-                              final visible = baseCavityPx > 0
-                                  ? max(
-                                      trimmed,
-                                      min(animatedHeight, _keyboardFloor),
-                                    )
-                                  : trimmed;
-                              // Drop the content the instant the cavity is
-                              // TARGETED shut (baseCavityPx), not when the
-                              // ANIMATED height reaches 0 — otherwise a
-                              // collapsing sheet squeezes its content into a
-                              // few pixels mid-animation and the inner
-                              // RenderFlex overflows.
-                              final showContent =
-                                  baseCavityPx > 0 && visible > 0;
-                              return SizedBox(
-                                key: _cavityBoxKey,
-                                height: visible,
-                                child: showContent
-                                    ? ClipRect(child: child)
-                                    : null,
-                              );
-                            },
-                          ),
-                        // The activity plan hides the rail and owns the whole
-                        // container ([hideRail]); its own close control brings
-                        // the rail back. Section sheets keep it to stay
-                        // navigable.
-                        if (!widget.hideRail)
-                          SizedBox(
-                            height: _railHeight,
-                            child: Semantics(
-                              container: true,
-                              label: l10n.navOptionsLabel,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  TutorialTarget(
-                                    targetId: TutorialTargetIds.navWorld,
-                                    child: PangeaIconButton(
+                          // The activity plan hides the rail and owns the whole
+                          // container ([hideRail]); its own close control brings
+                          // the rail back. Section sheets keep it to stay
+                          // navigable.
+                          if (!widget.hideRail)
+                            SizedBox(
+                              height: _railHeight,
+                              child: Semantics(
+                                container: true,
+                                label: l10n.navOptionsLabel,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    TutorialTarget(
+                                      targetId: TutorialTargetIds.navWorld,
+                                      child: PangeaIconButton(
+                                        selected:
+                                            widget.activeSection ==
+                                            AppSection.world,
+                                        tooltip: l10n.world,
+                                        onPressed: () =>
+                                            _onRailItemTap(AppSection.world),
+                                      ),
+                                    ),
+                                    Semantics(
+                                      container: true,
                                       selected:
                                           widget.activeSection ==
-                                          AppSection.world,
-                                      tooltip: l10n.world,
-                                      onPressed: () =>
-                                          _onRailItemTap(AppSection.world),
-                                    ),
-                                  ),
-                                  Semantics(
-                                    container: true,
-                                    selected:
-                                        widget.activeSection ==
-                                        AppSection.chats,
-                                    onTap: () =>
-                                        _onRailItemTap(AppSection.chats),
-                                    child: _withChatsBadge(
-                                      Tooltip(
-                                        message: l10n.allChats,
-                                        child: ExcludeSemantics(
-                                          child: _withChatsBadge(
-                                            _RailButton(
-                                              icon: Icons.forum_outlined,
-                                              selectedIcon: Icons.forum,
-                                              selected:
-                                                  widget.activeSection ==
+                                          AppSection.chats,
+                                      onTap: () =>
+                                          _onRailItemTap(AppSection.chats),
+                                      child: _withChatsBadge(
+                                        Tooltip(
+                                          message: l10n.allChats,
+                                          child: ExcludeSemantics(
+                                            child: _withChatsBadge(
+                                              _RailButton(
+                                                icon: Icons.forum_outlined,
+                                                selectedIcon: Icons.forum,
+                                                selected:
+                                                    widget.activeSection ==
+                                                    AppSection.chats,
+                                                tooltip: l10n.allChats,
+                                                tutorialTargetId:
+                                                    TutorialTargetIds.navChats,
+                                                onTap: () => _onRailItemTap(
                                                   AppSection.chats,
-                                              tooltip: l10n.allChats,
-                                              tutorialTargetId:
-                                                  TutorialTargetIds.navChats,
-                                              onTap: () => _onRailItemTap(
-                                                AppSection.chats,
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  _withCoursesBadge(
-                                    _RailButton(
-                                      icon: Icons.map_outlined,
-                                      selectedIcon: Icons.map,
-                                      // The specific course's highlight (the
-                                      // shortcut) outranks the section icon.
-                                      selected:
-                                          widget.activeSection ==
-                                              AppSection.courses &&
-                                          !widget.courseShortcutSelected,
-                                      tooltip: l10n.courses,
-                                      tutorialTargetId:
-                                          TutorialTargetIds.navCourses,
-                                      onTap: () =>
-                                          _onRailItemTap(AppSection.courses),
-                                    ),
-                                  ),
-                                  _CourseShortcutButton(
-                                    icon: widget.courseShortcutIcon,
-                                    label: widget.courseShortcutLabel,
-                                    selected: widget.courseShortcutSelected,
-                                    onTap: _onCourseShortcutTap,
-                                  ),
-                                ],
+                                    if (widget.showCoursesItem)
+                                      // One node, so the course's number is
+                                      // read with the button it sits on and
+                                      // not with the bar.
+                                      MergeSemantics(
+                                        child: _withCoursesBadge(
+                                          _RailButton(
+                                            icon: Icons.map_outlined,
+                                            selectedIcon: Icons.map,
+                                            // The specific course's highlight (the
+                                            // shortcut) outranks the section icon.
+                                            selected:
+                                                widget.activeSection ==
+                                                    AppSection.courses &&
+                                                !widget.courseShortcutSelected,
+                                            tooltip: l10n.courses,
+                                            tutorialTargetId:
+                                                TutorialTargetIds.navCourses,
+                                            onTap: () => _onRailItemTap(
+                                              AppSection.courses,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    if (widget.showCourseShortcut)
+                                      // With the Courses item hidden, the app
+                                      // tour's Courses step points here.
+                                      TutorialTarget(
+                                        targetId: widget.showCoursesItem
+                                            ? null
+                                            : TutorialTargetIds.navCourses,
+                                        child: _CourseShortcutButton(
+                                          icon: widget.courseShortcutIcon,
+                                          label: widget.courseShortcutLabel,
+                                          selected:
+                                              widget.courseShortcutSelected,
+                                          onTap: _onCourseShortcutTap,
+                                        ),
+                                      ),
+                                    // After the shortcut, so the two courses
+                                    // keep the Courses list's order.
+                                    if (widget.secondCourseSlot
+                                        case final slot?)
+                                      _CourseShortcutButton(
+                                        icon: slot.icon,
+                                        label: slot.label,
+                                        selected: slot.selected,
+                                        onTap: () {
+                                          if (widget.cavityChild != null &&
+                                              slot.hostsCavity) {
+                                            _toggleCavity();
+                                            return;
+                                          }
+                                          slot.onTap();
+                                        },
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -1147,4 +1453,20 @@ class _NavCavity extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Holds the page's vertical scrolling still while its sheet is below full
+/// height, so the drag goes to the sheet. Rows that scroll
+/// sideways (the stars, the activity cards) keep scrolling.
+class _NoVerticalScrollPhysics extends ScrollPhysics {
+  const _NoVerticalScrollPhysics({super.parent});
+
+  @override
+  _NoVerticalScrollPhysics applyTo(ScrollPhysics? ancestor) =>
+      _NoVerticalScrollPhysics(parent: buildParent(ancestor));
+
+  @override
+  bool shouldAcceptUserOffset(ScrollMetrics position) =>
+      position.axis == Axis.horizontal &&
+      super.shouldAcceptUserOffset(position);
 }

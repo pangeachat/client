@@ -58,6 +58,12 @@ class TutorialStepData {
   /// would follow the learner onto every other screen.
   final bool Function()? surfaceIsVisible;
 
+  /// True when this step has nothing to show this learner, read as the tour
+  /// reaches it: the tour moves straight past it, saved as seen but not
+  /// reported to analytics as a completed step. The step stays in the list,
+  /// since each step's copy is tied to its position.
+  final bool Function()? skip;
+
   /// Runtime values this step's copy needs — a greeting in the learner's target
   /// language, a language name, whether anything was found. The copy itself
   /// stays in the step's template; only the values come from here, so there is
@@ -87,6 +93,7 @@ class TutorialStepData {
     this.arming,
     this.tooltipArgs,
     this.surfaceIsVisible,
+    this.skip,
     this.wordBubble,
   });
 
@@ -98,6 +105,7 @@ class TutorialStepData {
     this.arming,
     this.tooltipArgs,
     this.surfaceIsVisible,
+    this.skip,
     this.wordBubble,
   }) : targetKeys = [targetKey],
        spotlightRects = null;
@@ -171,6 +179,14 @@ class TutorialStepTemplate {
   /// would mislead (the greeting). A branch suppresses it via [choices].
   final bool showsSkip;
 
+  /// Whether what this step lights is the thing to tap, so the card shows no
+  /// Next ([TutorialOverlayWidget.showsNext]): the map's pin, a tour stop's
+  /// button, a chat tool. False where the light only shows what the card
+  /// describes: the course panel, the level tiles, the message box. A step the
+  /// host arms needs no mark, since arming already says the tap is the
+  /// learner's own.
+  final bool lightsTapTarget;
+
   const TutorialStepTemplate({
     required this.tooltip,
     required this.tooltipSize,
@@ -179,6 +195,7 @@ class TutorialStepTemplate {
     this.choices = const [],
     this.dimsBackground = true,
     this.showsSkip = true,
+    this.lightsTapTarget = false,
   });
 
   TutorialStepStyle resolve(L10n l10n, List<String> args) => TutorialStepStyle(
@@ -192,6 +209,7 @@ class TutorialStepTemplate {
     ],
     dimsBackground: dimsBackground,
     showsSkip: showsSkip,
+    lightsTapTarget: lightsTapTarget,
   );
 }
 
@@ -212,6 +230,9 @@ class TutorialStepStyle {
   /// See [TutorialStepTemplate.showsSkip].
   final bool showsSkip;
 
+  /// See [TutorialStepTemplate.lightsTapTarget].
+  final bool lightsTapTarget;
+
   const TutorialStepStyle({
     required this.tooltip,
     required this.tooltipSize,
@@ -220,6 +241,7 @@ class TutorialStepStyle {
     this.choices = const [],
     this.dimsBackground = true,
     this.showsSkip = true,
+    this.lightsTapTarget = false,
   });
 
   bool get isBranch => choices.isNotEmpty;

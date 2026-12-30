@@ -84,7 +84,7 @@ void main() {
     };
 
     IgcController loadedController() {
-      final controller = IgcController((_) {}, () {});
+      final controller = IgcController((_) {}, () {}, composerText: () => text);
       controller.loadResponse(
         IGCResponseModel.fromJson(
           _responseJson(text, [

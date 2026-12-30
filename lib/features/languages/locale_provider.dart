@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:intl/intl.dart' as intl;
+import 'package:fluffychat/l10n/l10n.dart';
 
 class LocaleProvider extends ChangeNotifier {
+  /// What the UI, and Flutter's widget strings and formats, fall back to.
+  static const Locale fallbackLocale = Locale('en');
+
   Locale? _locale;
 
   Locale? get locale => _locale;
@@ -25,7 +28,7 @@ class LocaleProvider extends ChangeNotifier {
     // `Locale('es-MX')` that matched nothing and fell back to English.
     final parts = value.replaceAll('_', '-').split('-');
     final lang = parts.first.toLowerCase();
-    if (!intl.DateFormat.localeExists(lang)) return null;
+    if (!L10n.delegate.isSupported(Locale(lang))) return null;
 
     final suffix = parts.length > 1 ? parts[1].toLowerCase() : null;
     // Traditional Chinese ships as its own translation (`intl_zh_Hant`); map

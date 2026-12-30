@@ -1,17 +1,22 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:get_storage/get_storage.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/pangea/common/constants/local.key.dart';
 
 /// The join-code box, which doubles as the **login-bounce ferry**: the
 /// workspace location a logged-out visitor opened is cached here when they
 /// are bounced to login, and re-entered by the `/` auth guard on the next
 /// logged-in landing (PAuthGaurd; routing.instructions.md § A signed-out
-/// visitor's destination). Two TTL-stamped entries ride it — the
-/// [destination] itself, and the DM invite link's pending user id
-/// ([dmInviteUserId]), which has its own consumer because it must act when
-/// tapped logged in too.
+/// visitor's destination). TTL-stamped entries ride it — the
+/// [destination] itself, the DM invite link's pending user id
+/// ([dmInviteUserId]), a seat invitation's id ([pendingInvitation]) and a
+/// course's ([pendingCourseInvitation]). The DM invite and the seat invitation
+/// have their own consumer in the shell because they must act when tapped
+/// logged in too.
 class SpaceCodeRepo {
   static final GetStorage _spaceStorage = GetStorage('class_storage');
 
@@ -63,6 +68,7 @@ class SpaceCodeRepo {
       _spaceStorage.write(key, value),
       _spaceStorage.write(stampKey, DateTime.now().millisecondsSinceEpoch),
     ]);
+    _changes.value++;
   }
 
   /// Clear both keys in one synchronous step, for the same reason
@@ -73,7 +79,15 @@ class SpaceCodeRepo {
       _spaceStorage.remove(key),
       _spaceStorage.remove(stampKey),
     ]);
+    _changes.value++;
   }
+
+  /// Fires after an entry is stored or cleared, so a screen that shows one
+  /// reads it again: a link opened while the welcome screen is up is stored
+  /// after the screen was drawn, and an invitation the server no longer knows
+  /// is dropped while it shows.
+  static Listenable get changes => _changes;
+  static final ValueNotifier<int> _changes = ValueNotifier(0);
 
   /// The workspace location ferried across the login bounce, exactly as the
   /// router resolved it (`/?<query>`), or null. Written by the bounce and
@@ -148,14 +162,105 @@ class SpaceCodeRepo {
     PLocalKey.cachedDmInviteUserIdAt,
   );
 
-  static String? get recentCode =>
-      _spaceStorage.read(PLocalKey.justInputtedCode);
+  /// The seat invitation a class link carried (`?inv=<id>`), cached by the
+  /// `/` guard on every landing (PAuthGaurd.stashInvitation) and consumed
+  /// once after sign-in by the shell (PendingClaimsConsumer). Same box, same
+  /// TTL as [destination].
+  static PendingInvitation? get pendingInvitation =>
+      _readInvitation(PLocalKey.cachedInvitation, PLocalKey.cachedInvitationAt);
 
-  static Future<void> setRecentCode(String code) async {
-    await _spaceStorage.write(PLocalKey.justInputtedCode, code);
+  static PendingInvitation? _readInvitation(String key, String stampKey) {
+    final raw = _readFresh(key, stampKey);
+    if (raw == null) return null;
+    final pending = PendingInvitation.decode(raw);
+    if (pending == null) _clearStamped(key, stampKey);
+    return pending;
   }
 
-  static Future<void> clearRecentCode() async {
-    await _spaceStorage.remove(PLocalKey.justInputtedCode);
+  static Future<void> setPendingInvitation(PendingInvitation pending) =>
+      _writeStamped(
+        PLocalKey.cachedInvitation,
+        PLocalKey.cachedInvitationAt,
+        pending.encode(),
+      );
+
+  static Future<void> clearPendingInvitation() =>
+      _clearStamped(PLocalKey.cachedInvitation, PLocalKey.cachedInvitationAt);
+
+  /// Clears the stored invitation only while it is still [invitationId], so a
+  /// newer link stored meanwhile is kept for its own open.
+  static Future<void> clearPendingInvitationIf(String invitationId) async {
+    if (pendingInvitation?.invitationId == invitationId) {
+      await clearPendingInvitation();
+    }
+    if (pendingCourseInvitation?.invitationId == invitationId) {
+      await clearPendingCourseInvitation();
+    }
   }
+
+  /// The course a teacher's claim link carried (`?cinv=<id>`), for as long as
+  /// that link is the stored [destination]: another link opened since takes
+  /// its place. Only the signed-out screens read it. Its code claims the
+  /// course by joining after sign-in, so nothing opens it then and the landing
+  /// clears it (PAuthGaurd.consumeCachedDestination).
+  static PendingInvitation? get pendingCourseInvitation {
+    // Read before the destination is compared, so that a stale entry is
+    // cleared even when its destination went first.
+    final pending = _readInvitation(
+      PLocalKey.cachedCourseInvitation,
+      PLocalKey.cachedCourseInvitationAt,
+    );
+    final code = pending?.claimCode;
+    return code != null && code == pendingJoinCode ? pending : null;
+  }
+
+  static Future<void> setPendingCourseInvitation(PendingInvitation pending) =>
+      _writeStamped(
+        PLocalKey.cachedCourseInvitation,
+        PLocalKey.cachedCourseInvitationAt,
+        pending.encode(),
+      );
+
+  /// Every signed-in navigation asks for this, so storage is written only when
+  /// there is an entry to clear.
+  static Future<void> clearPendingCourseInvitation() async {
+    if (!_spaceStorage.hasData(PLocalKey.cachedCourseInvitation)) return;
+    await _clearStamped(
+      PLocalKey.cachedCourseInvitation,
+      PLocalKey.cachedCourseInvitationAt,
+    );
+  }
+
+  /// The invitation the welcome, sign-up and login pages show. A claim link
+  /// comes first, because it counts only while it is the last link opened.
+  static PendingInvitation? get arrivedInvitation =>
+      pendingCourseInvitation ?? pendingInvitation;
+
+  /// Whether the last opened invitation went to the teacher for approval
+  /// (the account's address did not match it). Onboarding reads it, with
+  /// [pendingInvitation], so a student whose seat may still come is not
+  /// offered the free trial meanwhile (TrialInfoProvider). Written by
+  /// PendingClaimsFlow from the open's answer; same box, same TTL.
+  static bool get seatApprovalPending =>
+      _readFresh(
+        PLocalKey.seatApprovalPending,
+        PLocalKey.seatApprovalPendingAt,
+      ) !=
+      null;
+
+  static Future<void> setSeatApprovalPending(bool pending) => pending
+      ? _writeStamped(
+          PLocalKey.seatApprovalPending,
+          PLocalKey.seatApprovalPendingAt,
+          'pending',
+        )
+      : _clearStamped(
+          PLocalKey.seatApprovalPending,
+          PLocalKey.seatApprovalPendingAt,
+        );
+
+  /// Whether a seat invitation is still unsettled for this sign-in: one is
+  /// stored and not yet opened, or the opened one waits for approval.
+  static bool get seatInvitationWaiting =>
+      pendingInvitation != null || seatApprovalPending;
 }

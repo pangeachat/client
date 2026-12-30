@@ -5,9 +5,11 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_buttons.dart';
 import '../../../config/firebase_options.dart';
 
@@ -80,8 +82,10 @@ class GoogleAnalytics {
         name: 'client_version',
         value: packageInfo.version,
       );
-    } catch (error) {
-      debugPrint('Unable to set analytics client version: $error');
+    } catch (e, s) {
+      // Analytics starts without the version property; reported so a build
+      // whose events lack it can be traced here.
+      ErrorHandler.logError(e: e, s: s, data: {'step': 'client-version'});
     }
   }
 
@@ -92,9 +96,15 @@ class GoogleAnalytics {
     );
   }
 
+  /// A failure is reported, not thrown: each caller has work after this that
+  /// must run, the account's set-up on sign-in and the rest of the app's start.
   static Future<void> analyticsUserUpdate(String? userID) async {
     debugPrint("user update $userID");
-    await analytics?.setUserId(id: userID);
+    try {
+      await analytics?.setUserId(id: userID);
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   static void updateUserSubscriptionStatus(bool subscribed) {
@@ -198,13 +208,6 @@ class GoogleAnalytics {
     logEvent('message_translate');
   }
 
-  static void createClass(String className, String classCode) {
-    logEvent(
-      'create_class',
-      parameters: {'name': className, 'group_id': classCode},
-    );
-  }
-
   static void createChat(String newChatRoomId) {
     logEvent('create_chat', parameters: {"chat_id": newChatRoomId});
   }
@@ -212,13 +215,6 @@ class GoogleAnalytics {
   static void addParent(String chatRoomId, String classCode) {
     logEvent(
       'add_room_to_class',
-      parameters: {"chat_id": chatRoomId, 'group_id': classCode},
-    );
-  }
-
-  static void removeChatFromClass(String chatRoomId, String classCode) {
-    logEvent(
-      'remove_room_from_class',
       parameters: {"chat_id": chatRoomId, 'group_id': classCode},
     );
   }
@@ -258,11 +254,26 @@ class GoogleAnalytics {
     );
   }
 
+  /// The version dimension on activity-session events, here and on
+  /// [completeActivity]: how often a session ran on the activity version it
+  /// pinned. `version_pin_honored` is false when a fallback version was
+  /// served, and `fallback_cause` says why, in the conversation orchestrator's
+  /// fallback vocabulary. Two rules, moved here from the engagement analytics
+  /// doc (they may deserve a line in google-analytics.instructions.md once it
+  /// is trimmed):
+  /// - These params ship before pin resolution is turned on in production,
+  ///   because GA4 cannot backfill a param onto past events.
+  /// - A raw version token (pinned or served) is a row-level param only and
+  ///   is not registered as a custom dimension: each activity version has its
+  ///   own, so the cardinality is unbounded. That doc also named
+  ///   `used_fallback_version`, `fallback_behavior` and the two token params;
+  ///   none of them is sent today.
   static void startActivity(
     String activityId,
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'start_activity',
@@ -271,6 +282,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }
@@ -280,6 +292,7 @@ class GoogleAnalytics {
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'complete_activity',
@@ -288,6 +301,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }

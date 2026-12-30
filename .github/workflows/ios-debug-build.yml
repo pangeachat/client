@@ -1,0 +1,70 @@
+name: iOS debug build
+
+# One unsigned iOS debug build on one kind of GitHub-hosted Mac.
+#
+# GitHub has run short of hosted Macs for days at a time: arm64 in November
+# 2026, then Intel and arm64 together from 26 December 2026. A job it cannot
+# place ends cancelled after 15 minutes or more with no steps run ("not
+# acquired by Runner of type hosted"). This workflow exists so the build can be
+# started on a chosen kind of Mac, by a person or by another workflow, without
+# a Mac that never arrives failing anything else. Standard Mac runners are free
+# for this public repo.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        description: "Mac to build on (-intel = Intel, the others Apple silicon)"
+        options:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-15
+          - macos-26
+        default: macos-26-intel
+      sha:
+        type: string
+        description: "Commit to build (default: the head of the chosen branch)"
+        default: ""
+      label:
+        type: string
+        description: "Text added to the run's name, so a caller can find its run"
+        default: ""
+
+run-name: iOS debug build on ${{ inputs.runner }} ${{ inputs.label }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ inputs.runner }})
+    environment: staging
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ inputs.sha || github.sha }}
+      - run: cat .github/workflows/versions.env >> $GITHUB_ENV
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      # Matches the Xcode the TestFlight workflow ships with. When these drift,
+      # CI validates against an SDK the released app is never built with. That
+      # is how connectivity_plus 7.3.1 (iOS 26 SDK, pulled in by livekit_client)
+      # passed every PR and only broke on merge.
+      - name: Use Xcode 26.3
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
+      # No `brew install sqlcipher`. The app gets SQLCipher from the CocoaPod
+      # that sqlcipher_flutter_libs depends on, never from Homebrew, and
+      # Homebrew has no Intel macOS bottle for it or for its OpenSSL, so the
+      # install would compile both from source for nothing.
+      - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
+        with:
+          cache: false
+      - name: Add Firebase Messaging
+        env:
+          GOOGLE_SERVICES_PLIST: ${{ secrets.GOOGLE_SERVICES_PLIST }}
+        run: ./scripts/configure-firebase-messaging.sh
+      - run: flutter pub get
+      - run: flutter build ios --no-codesign

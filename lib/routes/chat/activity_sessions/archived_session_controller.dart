@@ -55,9 +55,6 @@ class ArchivedSessionController extends State<ArchivedSession>
   String get descriptionText => L10n.of(context).activityNoLongerSupported;
 
   @override
-  bool get goalsStartCollapsed => true;
-
-  @override
   List<ActivityRoleGoal>? get selectedRoleGoals {
     final roleId = widget.room?.ownRoleState?.id;
     if (roleId == null) return null;

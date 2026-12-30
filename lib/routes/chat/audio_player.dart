@@ -12,6 +12,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
@@ -40,6 +41,11 @@ class AudioPlayerWidget extends StatefulWidget {
   final bool autoplay;
   final bool enableClicks;
   final AudioPlaybackSpeedController? playbackSpeedController;
+
+  /// Shows the clip's length throughout. By default the time shown becomes the
+  /// elapsed time as soon as playback starts, which on an [autoplay] player
+  /// means the length is never seen. The waveform still shows the progress.
+  final bool alwaysShowLength;
 
   /// Which kind of listening a playback through THIS instance is, or null to
   /// measure nothing.
@@ -80,6 +86,7 @@ class AudioPlayerWidget extends StatefulWidget {
     this.autoplay = false,
     this.enableClicks = true,
     this.playbackSpeedController,
+    this.alwaysShowLength = false,
     this.listeningCategory,
     this.exposure = const ListeningExposureDeclaration.exempt(
       "not a timeline voice message, or no usable transcript",
@@ -403,7 +410,13 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
     // audioPlayer.play().onError(
     //   ErrorReporter(context, 'Unable to play audio message').onErrorCallback,
     // );
-    final fileToPlay = widget.matrixFile ?? matrixFile;
+    final downloaded = widget.matrixFile ?? matrixFile;
+    // A call recording uploaded as Ogg Opus plays as the WAV it decodes to
+    // (not every platform's player takes Ogg); any other audio as it is.
+    final fileToPlay = downloaded == null
+        ? null
+        : await callRecordingFileToPlay(widget.event, downloaded);
+    if (!mounted) return;
     final matrixFilePlayer = MultiPlatformAudioPlayer(
       audioPlayer: audioPlayer,
       bytes: fileToPlay!.bytes,
@@ -620,7 +633,8 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
       _durationString = duration.minuteSecondString;
     }
 
-    if (widget.autoplay) {
+    // A message that failed to send may have no recording to download.
+    if (widget.autoplay && widget.event?.status.isError != true) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _onButtonTap());
     }
   }
@@ -670,9 +684,16 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                   (currentPosition / maxPosition) *
                   AudioPlayerWidget.wavesCount;
 
-              final statusText = audioPlayer == null
-                  ? _durationString ?? '00:00'
+              // #Pangea
+              // final statusText = audioPlayer == null
+              //     ? _durationString ?? '00:00'
+              //     : audioPlayer.position.minuteSecondString;
+              final length =
+                  _durationString ?? audioPlayer?.duration?.minuteSecondString;
+              final statusText = audioPlayer == null || widget.alwaysShowLength
+                  ? length ?? '00:00'
                   : audioPlayer.position.minuteSecondString;
+              // Pangea#
               return Padding(
                 padding: const EdgeInsets.all(12.0),
                 child: Column(
@@ -787,46 +808,62 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                                           : Colors.transparent,
                                     ),
                                     // Pangea#
-                                    child: Slider(
-                                      // #Pangea
-                                      // thumbColor:
-                                      //     widget.event.senderId ==
-                                      //         widget.event.room.client.userID
-                                      //     ? theme.colorScheme.onPrimary
-                                      //     : theme.colorScheme.primary,
-                                      // activeColor: waveform == null
-                                      //     ? widget.color
-                                      //     : Colors.transparent,
-                                      // inactiveColor: waveform == null
-                                      //     ? widget.color.withAlpha(128)
-                                      //     : Colors.transparent,
-                                      // Pangea#
-                                      max: maxPosition,
-                                      value: currentPosition,
-                                      // #Pangea
-                                      onChanged: !widget.enableClicks
-                                          ? null
-                                          : (position) {
-                                              if (audioPlayer == null) {
-                                                _onButtonTap();
-                                                return;
-                                              }
-                                              _scrubbed = true;
-                                              audioPlayer.seek(
-                                                Duration(
-                                                  milliseconds: position
-                                                      .round(),
-                                                ),
-                                              );
-                                            },
-                                      // onChanged: (position) => audioPlayer == null
-                                      //     ? _onButtonTap()
-                                      //     : audioPlayer.seek(
-                                      //         Duration(
-                                      //           milliseconds: position.round(),
-                                      //         ),
-                                      //       ),
-                                      // Pangea#
+                                    // A Slider keeps an OverlayPortal for its
+                                    // value indicator shown at all times, and
+                                    // the portal puts an empty semantics node
+                                    // the size of the nearest Overlay there.
+                                    // That was the chat panel's: on web the
+                                    // node covered the whole chat and took
+                                    // every mouse click, so a click on the
+                                    // focused message box moved browser focus
+                                    // off it and typing was lost (#10411).
+                                    // An Overlay of the slider's own size
+                                    // keeps the node on the slider. Unclipped,
+                                    // because the thumb's hover and focus halo
+                                    // is taller than the slider's box.
+                                    child: Overlay.wrap(
+                                      clipBehavior: Clip.none,
+                                      child: Slider(
+                                        // #Pangea
+                                        // thumbColor:
+                                        //     widget.event.senderId ==
+                                        //         widget.event.room.client.userID
+                                        //     ? theme.colorScheme.onPrimary
+                                        //     : theme.colorScheme.primary,
+                                        // activeColor: waveform == null
+                                        //     ? widget.color
+                                        //     : Colors.transparent,
+                                        // inactiveColor: waveform == null
+                                        //     ? widget.color.withAlpha(128)
+                                        //     : Colors.transparent,
+                                        // Pangea#
+                                        max: maxPosition,
+                                        value: currentPosition,
+                                        // #Pangea
+                                        onChanged: !widget.enableClicks
+                                            ? null
+                                            : (position) {
+                                                if (audioPlayer == null) {
+                                                  _onButtonTap();
+                                                  return;
+                                                }
+                                                _scrubbed = true;
+                                                audioPlayer.seek(
+                                                  Duration(
+                                                    milliseconds: position
+                                                        .round(),
+                                                  ),
+                                                );
+                                              },
+                                        // onChanged: (position) => audioPlayer == null
+                                        //     ? _onButtonTap()
+                                        //     : audioPlayer.seek(
+                                        //         Duration(
+                                        //           milliseconds: position.round(),
+                                        //         ),
+                                        //       ),
+                                        // Pangea#
+                                      ),
                                     ),
                                   ),
                                 ),

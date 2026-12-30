@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'quests/can_do_totals_fixture.dart';
 
 void main() {
   CourseLoOutline outline(
@@ -12,11 +12,13 @@ void main() {
     // The scenarios are sized to a 300 XP threshold; the shipped default
     // (the Standard preset) is not what they test.
     int xpToComplete = 300,
+    Map<String, DateTime> dueAtByLo = const {},
   }) => CourseLoOutline(
     courseId: courseId,
     orderedLoIds: seq,
     activityIdsByLo: acts,
     xpToComplete: xpToComplete,
+    dueAtByLo: dueAtByLo,
   );
 
   /// Rollups are per course (#7771); these single-course cases read 'c1'.
@@ -27,7 +29,7 @@ void main() {
 
   group('resolveProgression — rollup', () {
     test("sums a Mission's XP across its activities", () {
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1'],
@@ -44,7 +46,7 @@ void main() {
     });
 
     test('an activity serving two Missions counts toward each', () {
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1', 'm2'],
@@ -61,7 +63,7 @@ void main() {
     });
 
     test('an activity shared by two quests is never double-counted', () {
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1'],
@@ -87,7 +89,7 @@ void main() {
     });
 
     test('the threshold is the outline\'s, with surplus XP shown raw', () {
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1'],
@@ -108,7 +110,7 @@ void main() {
 
   group('resolveProgression — anchor', () {
     test('the first below-threshold Mission is the anchor', () {
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1', 'm2', 'm3'],
@@ -130,7 +132,7 @@ void main() {
       // #8997: the anchor used to fall back to the weakest Mission, so a
       // learner who had completed every Mission still saw "Up next" on work
       // done.
-      final r = resolveProgression(
+      final r = resolveFor(
         outlines: [
           outline(
             ['m1', 'm2', 'm3'],
@@ -148,53 +150,13 @@ void main() {
     });
 
     test('an empty sequence yields no quest entry', () {
-      final r = resolveProgression(
-        outlines: [outline([], {})],
-        xpByActivity: {},
-      );
+      final r = resolveFor(outlines: [outline([], {})], xpByActivity: {});
       expect(r.quests, isEmpty);
     });
   });
 
-  group('completedMissionIds', () {
-    final r = resolveProgression(
-      outlines: [
-        outline(
-          ['m1', 'm2'],
-          {
-            'm1': {'a'},
-            'm2': {'b'},
-          },
-          courseId: 'c1',
-        ),
-        outline(
-          ['m1', 'm3'],
-          {
-            'm1': {'a'},
-            'm3': {'c'},
-          },
-          courseId: 'c2',
-        ),
-      ],
-      xpByActivity: {'a': 300, 'c': 300},
-    );
-
-    test('a Mission satisfied in two courses is one star, not two', () {
-      expect(r.completedMissionIds(), {'m1', 'm3'});
-    });
-
-    test('inScope narrows to the passing courses', () {
-      expect(r.completedMissionIds(inScope: (c) => c == 'c1'), {'m1'});
-      expect(r.completedMissionIds(inScope: (_) => false), isEmpty);
-    });
-
-    test('the empty resolution has none', () {
-      expect(ProgressionResolution.empty.completedMissionIds(), isEmpty);
-    });
-  });
-
   group('missionGradient', () {
-    final r = resolveProgression(
+    final r = resolveFor(
       outlines: [
         outline(
           ['m1', 'm2', 'm3', 'm4', 'm5'],
@@ -219,7 +181,7 @@ void main() {
     });
 
     test('a satisfied Mission contributes ~0', () {
-      final r2 = resolveProgression(
+      final r2 = resolveFor(
         outlines: [
           outline(
             ['m1', 'm2'],
@@ -236,7 +198,7 @@ void main() {
     });
 
     test('contributions sum across quests and saturate at the ceiling', () {
-      final multi = resolveProgression(
+      final multi = resolveFor(
         outlines: [
           outline(
             ['q1m1'],
@@ -275,81 +237,91 @@ void main() {
     });
   });
 
-  // A completed Mission stays complete (client#9681).
-  group('resolveProgression — recorded completions', () {
-    final completedAt = DateTime.utc(2026, 10, 20);
+  // The teacher's due dates put the class on m3 of m1 to m5 (#9504).
+  group('resolveProgression — due dates', () {
+    final now = DateTime.utc(2026, 12, 16, 12);
+    DateTime inDays(int days) => now.add(Duration(days: days));
 
-    CanDoProgress entry({
-      DateTime? firstCompletedAt,
-      int? xpToCompleteAtFirstCompletion,
-      bool completedBeforeTracking = false,
-    }) => CanDoProgress(
-      xp: 0,
-      breakdown: MissionXpBreakdown.zero,
-      completed: true,
-      firstCompletedAt: firstCompletedAt,
-      completedBeforeTracking: completedBeforeTracking,
-      xpToCompleteAtFirstCompletion: xpToCompleteAtFirstCompletion,
-    );
+    final classOnM3 = {
+      'm1': inDays(-9),
+      'm2': inDays(-2),
+      'm3': inDays(2),
+      'm4': inDays(9),
+      'm5': inDays(16),
+    };
 
-    ProgressionResolution resolve(
-      Map<String, Map<String, CanDoProgress>> recordedByCourse,
-    ) => resolveProgression(
-      outlines: [
-        outline(
-          ['m1', 'm2'],
-          {
-            'm1': {'a'},
-            'm2': {'b'},
-          },
-          xpToComplete: 1500,
-        ),
-      ],
-      xpByActivity: {'a': 600},
-      recordedByCourse: recordedByCourse,
-    );
+    /// The learner has completed [done]; [unplayable] has no activities.
+    QuestProgress resolve(
+      List<String> done, {
+      Map<String, DateTime>? dueAtByLo,
+      String? unplayable,
+    }) {
+      const seq = ['m1', 'm2', 'm3', 'm4', 'm5'];
+      return resolveFor(
+        outlines: [
+          outline(seq, {
+            for (final id in seq) id: {if (id != unplayable) 'a-$id'},
+          }, dueAtByLo: dueAtByLo ?? classOnM3),
+        ],
+        xpByActivity: {for (final id in done) 'a-$id': 300},
+        now: now,
+      ).quests.single;
+    }
 
-    test('stays complete after the threshold rises, against its own', () {
-      final r = resolve({
-        'c1': {
-          'm1': entry(
-            firstCompletedAt: completedAt,
-            xpToCompleteAtFirstCompletion: 500,
-          ),
-        },
-      });
-      final m1 = rollupOf(r)['m1']!;
-      expect(m1.satisfied, isTrue);
-      expect(m1.threshold, 500);
-      expect(m1.fraction, 1.0);
-      expect(r.forCourse('c1')!.anchorMissionId, 'm2');
-      expect(r.completedMissionIds(), {'m1'});
+    test('the next Mission is the class\'s, ahead of one the learner '
+        'missed', () {
+      expect(resolve(['m1']).anchorMissionId, 'm3');
     });
 
-    test('without a stored threshold, counts against the course\'s', () {
-      final m1 = rollupOf(
-        resolve({
-          'c1': {'m1': entry(firstCompletedAt: completedAt)},
-        }),
-      )['m1']!;
-      expect(m1.satisfied, isTrue);
-      expect(m1.threshold, 1500);
-      expect(m1.fraction, closeTo(0.4, 1e-9));
+    test('once the class\'s is complete, the missed one is next, then the '
+        'course goes on', () {
+      expect(resolve(['m1', 'm3']).anchorMissionId, 'm2');
+      expect(resolve(['m1', 'm2', 'm3']).anchorMissionId, 'm4');
     });
 
-    test('an undated entry does not keep a Mission complete', () {
-      final r = resolve({
-        'c1': {'m1': entry(completedBeforeTracking: true)},
-      });
-      expect(rollupOf(r)['m1']!.satisfied, isFalse);
-      expect(r.forCourse('c1')!.anchorMissionId, 'm1');
+    test('after the last due date, course order decides again', () {
+      final ended = {
+        for (final entry in classOnM3.entries)
+          entry.key: entry.value.subtract(const Duration(days: 30)),
+      };
+      expect(resolve(['m1'], dueAtByLo: ended).anchorMissionId, 'm2');
     });
 
-    test('another course\'s record does not count', () {
-      final r = resolve({
-        'c2': {'m1': entry(firstCompletedAt: completedAt)},
-      });
-      expect(rollupOf(r)['m1']!.satisfied, isFalse);
+    test('a Mission with nothing to play is never the class\'s', () {
+      expect(resolve(['m1'], unplayable: 'm3').anchorMissionId, 'm4');
+    });
+
+    test('a finished course has no next Mission, dates ahead or not', () {
+      final done = ['m1', 'm2', 'm3', 'm4', 'm5'];
+      expect(resolve(done).anchorMissionId, isNull);
+    });
+
+    test('the gradient ranks the missed Mission right after the class\'s, '
+        'ahead of later ones', () {
+      final quest = resolve(['m1']);
+      expect(quest.missionGradient({'m3'}), closeTo(1.0, 1e-9));
+      expect(quest.missionGradient({'m2'}), closeTo(1 - 1 / 3, 1e-9));
+      expect(quest.missionGradient({'m4'}), closeTo(1 - 2 / 3, 1e-9));
+      expect(quest.missionGradient({'m5'}), 0);
+      expect(quest.missionGradient({'m1'}), 0); // complete
+    });
+
+    test('a learner in step with the class, or done with its Mission, gets '
+        'the ranking of an undated course', () {
+      for (final done in [
+        ['m1', 'm2'],
+        ['m1', 'm3'],
+      ]) {
+        final dated = resolve(done);
+        final undated = resolve(done, dueAtByLo: const {});
+        for (final id in dated.orderedMissionIds) {
+          expect(
+            dated.missionGradient({id}),
+            undated.missionGradient({id}),
+            reason: '$id with $done complete',
+          );
+        }
+      }
     });
   });
 }

@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
 import 'package:fluffychat/features/dosage/dosage_message_event.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 
 /// The single place the "a learner sent a chat message" dosage signals are
 /// emitted: the message envelope (for EVERY sent message) plus a tick of
@@ -47,7 +50,16 @@ class DosageMessageSignals {
       settled = true;
       try {
         onEnvelopeSettled?.call(delivered);
-      } catch (_) {}
+      } catch (e, s) {
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'dosage-envelope-settle',
+            e: e,
+            s: s,
+            data: {"signal": "envelope-settle", "delivered": delivered},
+          ),
+        );
+      }
     }
 
     // Best-effort BOUNDARY: nothing in the dosage emit — including the
@@ -93,7 +105,16 @@ class DosageMessageSignals {
             events: events,
             accessToken: accessToken,
             client: client,
-          ).catchError((_) {}),
+          ).catchError((Object e, StackTrace s) {
+            unawaited(
+              ErrorHandler.logErrorOnce(
+                key: 'dosage-message-events-post',
+                e: e,
+                s: s,
+                data: const {"signal": "message-events"},
+              ),
+            );
+          }),
         );
       } else {
         // Still fire-and-forget for the CALLER — nothing below is awaited — but
@@ -105,7 +126,17 @@ class DosageMessageSignals {
             client: client,
           ).then(
             (delivered) => settle(delivered: delivered),
-            onError: (_) => settle(delivered: false),
+            onError: (Object e, StackTrace s) {
+              settle(delivered: false);
+              unawaited(
+                ErrorHandler.logErrorOnce(
+                  key: 'dosage-message-events-delivery',
+                  e: e,
+                  s: s,
+                  data: const {"signal": "message-events-delivery"},
+                ),
+              );
+            },
           ),
         );
       }
@@ -135,6 +166,7 @@ class DosageMessageSignals {
           s: s,
           level: SentryLevel.warning,
           data: {"roomId": roomId},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
@@ -161,24 +193,58 @@ class DosageMessageSignals {
   /// RESOLVED (post-resend) event id, counts only the learner's own text (reply
   /// fallback stripped), and skips a file/media resend and an edit replacement —
   /// neither is a new learner turn.
+  ///
+  /// A resent voice message is the exception among media: it records its
+  /// `voice_send` row (duration) under the RESOLVED id, exactly as a first-time
+  /// send does in chat.dart, so it counts toward speaking minutes (#9857).
   static Future<void> emitForResend(
     Event event, {
     http.Client? client,
     DosageEngagementTracker? tracker,
   }) async {
+    // Read before the resend: a successful sendFileEvent drops the cached file.
+    final cachedBytes =
+        event.room.sendingFilePlaceholders[event.eventId]?.bytes;
     final String? resolvedId;
     try {
       resolvedId = await event.sendAgain();
-    } catch (_) {
+    } catch (e, s) {
       // The resend itself failed (e.g. a file whose bytes are no longer cached
       // makes sendAgain throw); nothing to emit, and this best-effort path must
-      // never throw into its fire-and-forget caller.
+      // never throw into its fire-and-forget caller. The failure is the
+      // learner's resend, not telemetry, and no other frame sees it.
+      unawaited(
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {
+            "signal": "resend",
+            "roomId": event.room.id,
+            "messageType": event.messageType,
+          },
+        ),
+      );
       return;
     }
     // The resend already succeeded above; the dosage emit is pure telemetry and
     // must never disturb it, so the whole emit (argument reads included) is
     // guarded and swallowed.
     try {
+      if (event.messageType == MessageTypes.Audio) {
+        final info = event.content['info'];
+        final reported = info is Map ? info['duration'] : null;
+        DosageAudioSignals.recordVoiceMessage(
+          msgId: resolvedId,
+          roomId: event.room.id,
+          durationMs: voiceMessageDurationMs(
+            reported: reported is num ? reported.toInt() : 0,
+            bytes: cachedBytes ?? Uint8List(0),
+          ),
+          userId: event.room.client.userID,
+          accessToken: event.room.client.accessToken,
+        );
+        return;
+      }
       if (!isResendableLearnerText(event.messageType)) return;
       emitForSentMessage(
         roomId: event.room.id,
@@ -193,7 +259,16 @@ class DosageMessageSignals {
         client: client,
         tracker: tracker,
       );
-    } catch (_) {}
+    } catch (e, s) {
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-resend-emit',
+          e: e,
+          s: s,
+          data: const {"signal": "resend-emit"},
+        ),
+      );
+    }
   }
 
   /// Emits the message envelope for a FORWARDED message's content (a
@@ -210,7 +285,19 @@ class DosageMessageSignals {
     final String? resolvedId;
     try {
       resolvedId = await room.sendEvent(content);
-    } catch (_) {
+    } catch (e, s) {
+      // The forward itself failed. Nothing to emit, and no other frame sees it.
+      unawaited(
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {
+            "signal": "forward",
+            "roomId": room.id,
+            "msgtype": content['msgtype']?.toString(),
+          },
+        ),
+      );
       return;
     }
     // The forward already sent above; the dosage emit is pure telemetry and must
@@ -227,6 +314,15 @@ class DosageMessageSignals {
         client: client,
         tracker: tracker,
       );
-    } catch (_) {}
+    } catch (e, s) {
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-forward-emit',
+          e: e,
+          s: s,
+          data: const {"signal": "forward-emit"},
+        ),
+      );
+    }
   }
 }

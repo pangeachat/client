@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
 
 class GrammarConstructExample extends StatelessWidget {
+  /// Marks the bolded span in [GrammarTag.example].
+  static const String _boldMarker = '**';
+
   final GrammarTag tag;
   final TextStyle? textStyle;
   final TextStyle exampleStyle;
@@ -23,7 +27,7 @@ class GrammarConstructExample extends StatelessWidget {
     final exampleStyle = textStyle.merge(this.exampleStyle);
 
     final List<InlineSpan> children = [];
-    final List<String> split = tag.example.split('**');
+    final List<String> split = tag.example.split(_boldMarker);
     for (int i = 0; i < split.length; i++) {
       final text = split[i];
       if (i % 2 == 0) {
@@ -48,9 +52,22 @@ class GrammarConstructExample extends StatelessWidget {
       }
     }
 
-    return RichText(
-      textScaler: MediaQuery.textScalerOf(context),
-      text: TextSpan(children: children),
+    // The bolded span is a widget of its own, so the paragraph's semantics are
+    // one piece per span, joined with line breaks that are not on screen. The
+    // sentence is named once instead, as a node with nothing inside it: the web
+    // engine writes such a name into the page, where VoiceOver reads it in its
+    // own language (#10337).
+    return LanguageSemantics(
+      langCode: tag.exampleLangCode,
+      child: Semantics(
+        label: tag.example.replaceAll(_boldMarker, ''),
+        child: ExcludeSemantics(
+          child: RichText(
+            textScaler: MediaQuery.textScalerOf(context),
+            text: TextSpan(children: children),
+          ),
+        ),
+      ),
     );
   }
 }

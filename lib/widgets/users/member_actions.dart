@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/user_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -70,9 +72,20 @@ class MentionMemberAction extends MemberAction {
   Future<void> execute(BuildContext _) async => onMention?.call();
 }
 
+extension BotInActivityUser on User {
+  /// The bot saves goals at its own level, so in an activity its menu offers
+  /// no kick, ban or permission change. [room] defaults to [User.room].
+  bool isBotInActivity({Room? room}) =>
+      id == BotName.byEnvironment && (room ?? this.room).showActivityChatUI;
+}
+
 class SetRoleMemberAction extends MemberAction {
   final User user;
-  const SetRoleMemberAction({required this.user});
+  final bool isBotInActivity;
+  const SetRoleMemberAction({
+    required this.user,
+    required this.isBotInActivity,
+  });
 
   @override
   IconData get icon => Icons.admin_panel_settings_outlined;
@@ -83,7 +96,9 @@ class SetRoleMemberAction extends MemberAction {
 
   @override
   bool visible() =>
-      user.room.canChangePowerLevel && user.canChangeUserPowerLevel;
+      user.room.canChangePowerLevel &&
+      user.canChangeUserPowerLevel &&
+      !isBotInActivity;
 
   @override
   bool enabled() =>
@@ -99,21 +114,16 @@ class SetRoleMemberAction extends MemberAction {
     );
     if (power == null) return;
     if (!context.mounted) return;
-    if (power >= 100) {
+    final confirmation = roleChangeConfirmation(
+      L10n.of(context),
+      newPower: power,
+      currentPower: user.powerLevel,
+    );
+    if (confirmation != null) {
       final consent = await showOkCancelAlertDialog(
         context: context,
         title: L10n.of(context).areYouSure,
-        message: L10n.of(context).makeAdminDescription,
-      );
-      if (consent != OkCancelResult.ok) return;
-      if (!context.mounted) return;
-    }
-    if (power < 100 && user.powerLevel >= 100) {
-      // If the user is already admin, we are demoting them, so we want to show a different message and get different consent
-      final consent = await showOkCancelAlertDialog(
-        context: context,
-        title: L10n.of(context).areYouSure,
-        message: L10n.of(context).removeAdminDescription,
+        message: confirmation,
       );
       if (consent != OkCancelResult.ok) return;
       if (!context.mounted) return;
@@ -123,6 +133,27 @@ class SetRoleMemberAction extends MemberAction {
       future: () => user.setPower(power),
     );
   }
+}
+
+/// The warning shown before a role change, or null when it needs none.
+/// Granting admin or above, or taking it away, asks first; making an owner
+/// says what an owner can do that an admin cannot, and taking it away says
+/// what they lose.
+String? roleChangeConfirmation(
+  L10n l10n, {
+  required int newPower,
+  required int currentPower,
+}) {
+  if (newPower >= SpaceConstants.powerLevelOfOwner) {
+    return l10n.makeOwnerDescription;
+  }
+  if (currentPower >= SpaceConstants.powerLevelOfOwner) {
+    return l10n.removeOwnerDescription;
+  }
+  if (newPower >= 100) return l10n.makeAdminDescription;
+  // Demoting an admin gets its own warning.
+  if (currentPower >= 100) return l10n.removeAdminDescription;
+  return null;
 }
 
 class KickMemberAction extends MemberAction {

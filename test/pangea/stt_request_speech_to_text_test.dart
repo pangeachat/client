@@ -179,6 +179,22 @@ void main() {
     },
   );
 
+  test('an unsent message shows its own transcript without tokenizing it '
+      '(#9969)', () async {
+    PangeaMessageEvent.enrichSttHook = (_, _) => throw Exception('offline');
+    TranscriptionLoader.readerLanguages = () => ('en', 'es');
+    audioMessage.event.status = EventStatus.error;
+    final controller = SelectModeController(audioMessage);
+    addTearDown(controller.dispose);
+
+    await controller.fetchTranscription();
+
+    expect(
+      controller.loadedTranscription?.transcript.text,
+      audioMessage.getSpeechToTextLocal()!.transcript.text,
+    );
+  });
+
   test('R7 (a): selection resolves a token from the LOADER'
       's loaded token-rich '
       'STT (the SAME source the display shows); with the loader unloaded, no '

@@ -3,44 +3,41 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
-import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
-import 'package:fluffychat/routes/chat/chat_details/course_overview/course_attention_card.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_analytics/analytics_requests_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_analytics/space_analytics_requested_dialog.dart';
-import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
-import 'package:fluffychat/utils/stream_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
-import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/users/member_actions.dart';
+import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
 
-/// The course page's notifications section ("Catch up", #8357): a gold
-/// attention card at the top of the page, rendered only when something needs
-/// the user's attention — a bell with the count beside the section title.
+/// The course page's Catch up section (attention-badges.instructions.md,
+/// "Catch up"): one standalone row per thing in this course that wants an
+/// answer, each with its action as a button at its end. Renders nothing when
+/// nothing is waiting.
 ///
 /// Row sources, in order: the course ping a coursemate sent to gather players
-/// (#8944), analytics-access requests from course admins (learner-side, via
-/// [AnalyticsRequestsBuilder]) and unread-message rollups for the course's
-/// chats. Pending join requests are a decision rather than something to catch
-/// up on, and live in their own card (`CourseKnockRequests`, #8462).
+/// (#8944), analytics-access requests from course admins
+/// ([AnalyticsRequestsBuilder]) and, for an admin, requests to join the course
+/// ([KnockingUsersBuilder], which hands everyone else an empty list).
 ///
-/// The ping leads because it is the only row with a clock on it — a session
-/// is being filled right now, while a request or an unread message keeps.
-/// That matters here specifically: the card shows two rows before its
-/// expander, so order decides what a learner sees without tapping.
+/// The rows have no fixed count, so they are one Tab stop with the arrow keys
+/// moving through their controls (accessibility.instructions.md, "One Tab stop
+/// per list").
 class CourseCatchUp extends StatelessWidget {
+  /// The space under the last row, on top of the gap between rows.
+  static const double bottomGap = 12.0;
+
   final Room room;
 
   const CourseCatchUp({required this.room, super.key});
-
-  void _openChat(BuildContext context, Room chat) => context.go(
-    WorkspaceNav.openRoomById(GoRouterState.of(context).uri, chat.id),
-  );
 
   /// Open the pinged activity bound to the session the ping named, so the
   /// learner lands on the seat the host was recruiting for rather than on a
@@ -57,97 +54,191 @@ class CourseCatchUp extends StatelessWidget {
     );
   }
 
-  /// The ping this course is currently carrying, or null. A learner's own
-  /// ping never reaches the cache ([CoursePingRoomExtension.unreadCoursePingEvent]
-  /// filters it), so this is always somebody else's.
-  CoursePingBadgeData? _pingFor(CoursePingBadgeData? ping) =>
-      ping != null && ping.courseId == room.id ? ping : null;
-
-  /// Mark all read clears the unread chats' indicators, and nothing else:
-  /// a pending request is answered, never marked read (#8462).
-  Future<void> _markAllRead(BuildContext context, List<Room> unreadChats) =>
-      showFutureLoadingDialog(
-        context: context,
-        future: () =>
-            Future.wait(unreadChats.map((chat) => chat.clearUnread())),
-      );
-
-  /// Joined, visible course chats with unread notifications — the same room
-  /// set the Chats preview lists, narrowed to unreads.
-  List<Room> get _unreadChats {
-    final childIds = room.spaceChildren
-        .map((child) => child.roomId)
-        .whereType<String>()
-        .toSet();
-    return room.client.rooms
-        .where(
-          (r) =>
-              childIds.contains(r.id) &&
-              r.membership == Membership.join &&
-              !r.isSpace &&
-              !r.isHiddenRoom &&
-              r.notificationCount > 0,
-        )
-        .toList();
-  }
-
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: CoursePingBadgeCache.instance,
       builder: (context, cachedPing, _) => AnalyticsRequestsBuilder(
         room: room,
-        builder: (context, analyticsRequests) => StreamBuilder(
-          stream: room.client.onSync.stream
-              .where((s) => s.hasRoomUpdate)
-              .rateLimit(const Duration(seconds: 1)),
-          builder: (context, _) {
-            final l10n = L10n.of(context);
-            final unreadChats = _unreadChats;
-            final ping = _pingFor(cachedPing);
+        builder: (context, analyticsRequests) => KnockingUsersBuilder(
+          room: room,
+          builder: (context, knockingUsers) {
+            // A learner's own ping never reaches the cache
+            // ([CoursePingRoomExtension.unreadCoursePingEvent] filters it),
+            // so this is always somebody else's.
+            final ping = cachedPing?.courseId == room.id ? cachedPing : null;
 
-            // Each row is one control, so one roving id per row.
-            final rowsById = <String, Widget>{
+            // Keyed by what the row is about, so answering one row leaves the
+            // others' state and focus where they were.
+            final rows = <Widget>[
               if (ping != null)
-                'ping': _CatchUpPingRow(
+                _CatchUpPingRow(
+                  key: const ValueKey(_CatchUpPingRow.rovingId),
                   room: room,
                   ping: ping,
-                  rovingId: 'ping',
-                  onTap: () => _openPingedActivity(context, ping),
+                  onJoin: () => _openPingedActivity(context, ping),
                 ),
-              for (final request in analyticsRequests.entries)
-                'analytics:${request.key.id}': _CatchUpAnalyticsRow(
-                  user: request.key,
-                  rovingId: 'analytics:${request.key.id}',
-                  onTap: () => SpaceAnalyticsRequestedDialog.show(
+              for (final admin in analyticsRequests.keys)
+                _CatchUpAnalyticsRow(
+                  key: ValueKey(_CatchUpAnalyticsRow.rovingIdFor(admin)),
+                  user: admin,
+                  onReview: () => SpaceAnalyticsRequestedDialog.show(
                     context,
                     room,
                     analyticsRequests,
                   ),
                 ),
-              for (final chat in unreadChats)
-                'chat:${chat.id}': _CatchUpMessagesRow(
-                  chat: chat,
-                  rovingId: 'chat:${chat.id}',
-                  onTap: () => _openChat(context, chat),
+              for (final user in knockingUsers)
+                _CatchUpJoinRequestRow(
+                  key: ValueKey(_CatchUpJoinRequestRow.rovingIdsFor(user).last),
+                  user: user,
+                  room: room,
                 ),
-            };
-            final rows = rowsById.values.toList();
+            ];
+            if (rows.isEmpty) return const SizedBox.shrink();
 
-            return CourseAttentionCard(
-              icon: Badge.count(
-                count: rows.length,
-                child: const Icon(
-                  Icons.notifications_outlined,
-                  size: CourseAttentionCard.iconSize,
+            return Semantics(
+              label: L10n.of(context).catchUp,
+              container: true,
+              child: RovingFocusGroup(
+                ids: [
+                  if (ping != null) _CatchUpPingRow.rovingId,
+                  for (final admin in analyticsRequests.keys)
+                    _CatchUpAnalyticsRow.rovingIdFor(admin),
+                  for (final user in knockingUsers)
+                    ..._CatchUpJoinRequestRow.rovingIdsFor(user),
+                ],
+                // Sets the rows apart from the course content under them.
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: bottomGap),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: rows,
+                  ),
                 ),
               ),
-              title: l10n.catchUp,
-              actionLabel: l10n.markAllRead,
-              onAction: () => _markAllRead(context, unreadChats),
-              rows: rows,
-              rowRovingIds: [
-                for (final id in rowsById.keys) [id],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The look every Catch up row shares: a gold-tinted box of its own holding
+/// [leading], a [title] over a [subtitle], and the row's one action as a
+/// button at its end.
+class _CatchUpRow extends StatelessWidget {
+  static const double avatarSize = 34.0;
+
+  /// The most of a row's width its button may take beside the text; a wider
+  /// button goes under the text.
+  static const double maxActionWidthFraction = 0.45;
+
+  static const double actionHorizontalPadding = 16.0;
+
+  final Widget leading;
+  final String title;
+  final String subtitle;
+  final String actionLabel;
+  final String actionRovingId;
+  final VoidCallback onAction;
+
+  const _CatchUpRow({
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    required this.actionLabel,
+    required this.actionRovingId,
+    required this.onAction,
+  });
+
+  /// Whether the button, with its label on one line, fits beside the row's
+  /// text in a row [rowWidth] wide.
+  bool _actionFitsBeside(BuildContext context, double rowWidth) {
+    final style = Theme.of(context).textTheme.labelLarge;
+    final label = TextPainter(
+      text: TextSpan(text: actionLabel, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = label.width + actionHorizontalPadding * 2;
+    label.dispose();
+    return width <= rowWidth * maxActionWidthFraction;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final action = FilledButton.tonal(
+      focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
+      onPressed: onAction,
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(
+          horizontal: actionHorizontalPadding,
+        ),
+      ),
+      // Several rows carry the same word, so the spoken name starts with the
+      // visible label and adds whose row it is.
+      child: Text(
+        actionLabel,
+        semanticsLabel: '$actionLabel: $title',
+        textAlign: TextAlign.center,
+      ),
+    );
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodyMedium,
+        ),
+        Text(
+          subtitle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+    // Its own node, so a screen reader reads the row's text with the row
+    // rather than as part of the section's name.
+    return Semantics(
+      container: true,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+        decoration: BoxDecoration(
+          color: theme.pangea.goldFixedDim.withAlpha(30),
+          borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+        ),
+        // A Row lays its button out first, at the label's full width, so a
+        // long word at a large text size would leave the row's text nothing.
+        // Such a button goes under the text, where its word stays whole.
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final beside = _actionFitsBeside(context, constraints.maxWidth);
+            final top = Row(
+              children: [
+                leading,
+                const SizedBox(width: 10.0),
+                Expanded(child: text),
+                if (beside) ...[const SizedBox(width: 10.0), action],
+              ],
+            );
+            if (beside) return top;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                top,
+                const SizedBox(height: 4.0),
+                Align(alignment: AlignmentDirectional.centerEnd, child: action),
               ],
             );
           },
@@ -158,7 +249,7 @@ class CourseCatchUp extends StatelessWidget {
 }
 
 /// The course ping a coursemate sent to gather players for their session
-/// (#8944), opening that activity on the session the ping named.
+/// (#8944), with Join opening that activity on the session the ping named.
 ///
 /// Names both halves of what a ping is — WHICH activity, and WHO is waiting in
 /// it — because either alone leaves the learner deciding blind: an activity
@@ -170,22 +261,25 @@ class CourseCatchUp extends StatelessWidget {
 /// carries ids, not a title. The row renders without it while that lands, so
 /// a slow plan fetch delays the name, never the row.
 class _CatchUpPingRow extends StatelessWidget {
+  /// A course carries one ping at a time, so one id serves.
+  static const String rovingId = 'ping';
+
   final Room room;
   final CoursePingBadgeData ping;
-  final String rovingId;
-  final VoidCallback onTap;
+  final VoidCallback onJoin;
 
   const _CatchUpPingRow({
     required this.room,
     required this.ping,
-    required this.rovingId,
-    required this.onTap,
+    required this.onJoin,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final theme = Theme.of(context);
+    // The sender's name comes from the course's member list, never from the
+    // ping body, which is composed in the sender's locale.
     final sender = room.unsafeGetUserFromMemoryOrFallback(ping.senderId);
     final senderName = sender.localizedDisplayname(l10n);
     return ListenableBuilder(
@@ -196,172 +290,129 @@ class _CatchUpPingRow extends StatelessWidget {
         final title = ActivityPlanRepo.instance
             .cachedPlan(ping.activityId)
             ?.title;
-        return InkWell(
-          onTap: onTap,
-          focusNode: RovingFocusGroup.nodeOf(context, rovingId),
-          borderRadius: BorderRadius.circular(8.0),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5.0),
-            child: Row(
+        return _CatchUpRow(
+          // The sender's own avatar, marked with the app's one ping glyph, so
+          // a ping looks like a ping wherever it is met.
+          leading: Semantics(
+            label: l10n.pingedLabel,
+            child: Stack(
+              clipBehavior: Clip.none,
               children: [
-                // The sender's own avatar, marked with the app's one ping
-                // glyph — the same pairing the course avatar wears in the nav
-                // rail, so a ping looks like a ping wherever it is met.
-                Semantics(
-                  label: l10n.pingedLabel,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Avatar(
-                        mxContent: sender.avatarUrl,
-                        name: senderName,
-                        size: 34.0,
-                      ),
-                      const Positioned(
-                        right: -2.0,
-                        bottom: -2.0,
-                        child: CoursePingBadge(size: 16.0),
-                      ),
-                    ],
-                  ),
+                Avatar(
+                  mxContent: sender.avatarUrl,
+                  name: senderName,
+                  size: _CatchUpRow.avatarSize,
                 ),
-                const SizedBox(width: 10.0),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title ?? l10n.pingedActivity,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                      Text(
-                        senderName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.outline,
-                        ),
-                      ),
-                    ],
-                  ),
+                const Positioned(
+                  right: -2.0,
+                  bottom: -2.0,
+                  child: CoursePingBadge(size: 16.0),
                 ),
-                Icon(Icons.adaptive.arrow_forward_outlined, size: 16.0),
               ],
             ),
           ),
+          title: title ?? l10n.pingedActivity,
+          subtitle: senderName,
+          actionLabel: l10n.join,
+          actionRovingId: rovingId,
+          onAction: onJoin,
         );
       },
     );
   }
 }
 
-/// One analytics-access request: the requesting admin, opening the
-/// grant/deny review dialog.
+/// One analytics-access request: the requesting admin, with Review opening
+/// the grant-or-deny dialog.
 class _CatchUpAnalyticsRow extends StatelessWidget {
+  static String rovingIdFor(User user) => 'analytics:${user.id}';
+
   final User user;
-  final String rovingId;
-  final VoidCallback onTap;
+  final VoidCallback onReview;
 
   const _CatchUpAnalyticsRow({
     required this.user,
-    required this.rovingId,
-    required this.onTap,
+    required this.onReview,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final displayname = user.localizedDisplayname(l10n);
-    return InkWell(
-      onTap: onTap,
-      focusNode: RovingFocusGroup.nodeOf(context, rovingId),
-      borderRadius: BorderRadius.circular(8.0),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5.0),
-        child: Row(
-          children: [
-            Avatar(mxContent: user.avatarUrl, name: displayname, size: 34.0),
-            const SizedBox(width: 10.0),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    displayname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  Text(
-                    l10n.adminRequestedAccess,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.outline,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(Icons.adaptive.arrow_forward_outlined, size: 16.0),
-          ],
-        ),
+    return _CatchUpRow(
+      leading: Avatar(
+        mxContent: user.avatarUrl,
+        name: displayname,
+        size: _CatchUpRow.avatarSize,
       ),
+      title: displayname,
+      subtitle: l10n.adminRequestedAccess,
+      actionLabel: l10n.reviewRequest,
+      actionRovingId: rovingIdFor(user),
+      onAction: onReview,
     );
   }
 }
 
-/// One unread-chat rollup: the new-message count over the chat's name,
-/// opening the chat.
-class _CatchUpMessagesRow extends StatelessWidget {
-  final Room chat;
-  final String rovingId;
-  final VoidCallback onTap;
+/// One request to join the course: the person asking, with Approve letting
+/// them straight in — the same `acceptKnock` invite the member list's Approve
+/// issues (#8939). Tapping the avatar opens the member actions menu (profile,
+/// a DM, Deny), so an admin can vet a stranger or turn them away (#8462).
+class _CatchUpJoinRequestRow extends StatelessWidget {
+  /// The row's two controls in reading order: the avatar's member menu, then
+  /// Approve.
+  static List<String> rovingIdsFor(User user) => [
+    'join:${user.id}:menu',
+    'join:${user.id}:approve',
+  ];
 
-  const _CatchUpMessagesRow({
-    required this.chat,
-    required this.rovingId,
-    required this.onTap,
+  final User user;
+  final Room room;
+
+  const _CatchUpJoinRequestRow({
+    required this.user,
+    required this.room,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final displayname = chat.getLocalizedDisplayname(MatrixLocals(l10n));
-    return InkWell(
-      onTap: onTap,
-      focusNode: RovingFocusGroup.nodeOf(context, rovingId),
-      borderRadius: BorderRadius.circular(8.0),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5.0),
-        child: Row(
-          children: [
-            Avatar(mxContent: chat.avatar, name: displayname, size: 34.0),
-            const SizedBox(width: 10.0),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.countNewMessages(chat.notificationCount),
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  Text(
-                    displayname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.outline,
-                    ),
-                  ),
-                ],
+    final displayname = user.localizedDisplayname(l10n);
+    final rovingIds = rovingIdsFor(user);
+    return _CatchUpRow(
+      leading: MergeSemantics(
+        child: Semantics(
+          label: displayname,
+          child: Builder(
+            builder: (avatarContext) => InkWell(
+              focusNode: RovingFocusGroup.nodeOf(
+                avatarContext,
+                rovingIds.first,
+              ),
+              customBorder: const CircleBorder(),
+              onTap: () => showMemberActionsPopupMenu(
+                context: avatarContext,
+                user: user,
+                room: room,
+              ),
+              child: ExcludeSemantics(
+                child: Avatar(
+                  mxContent: user.avatarUrl,
+                  name: displayname,
+                  size: _CatchUpRow.avatarSize,
+                ),
               ),
             ),
-          ],
+          ),
         ),
       ),
+      title: displayname,
+      subtitle: l10n.knocking,
+      actionLabel: l10n.approve,
+      actionRovingId: rovingIds.last,
+      onAction: () => ApproveMemberAction(user: user).execute(context),
     );
   }
 }

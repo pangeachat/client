@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
+
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -9,12 +11,23 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 import 'package:fluffychat/pangea/lemmas/user_set_lemma_info.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
+import 'package:fluffychat/routes/chat/growth_animation.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 class LevelUpdate {
   final int prevLevel;
   final int newLevel;
 
-  const LevelUpdate({required this.prevLevel, required this.newLevel});
+  /// The short code of the language that levelled up. Not always the
+  /// learner's target language: see [LevelUpEvent.language].
+  final String language;
+
+  const LevelUpdate({
+    required this.prevLevel,
+    required this.newLevel,
+    required this.language,
+  });
 }
 
 class AnalyticsUpdate {
@@ -43,6 +56,27 @@ class UnlockedConstructsUpdate {
   const UnlockedConstructsUpdate({required this.constructs, this.targetId});
 }
 
+/// Sends analytics changes to the UI, which answers with the celebrations: the
+/// floating "+N" on the word, the word's growth animation, the level-up badge
+/// and chime, and the grammar-unlocked notice. The XP, word-growth and
+/// grammar-unlock updates carry an optional `targetID`, the element the
+/// learner touched, so the animation appears there and not as a detached
+/// popup; a level-up and a new-construct update have none.
+///
+/// The "+N" and the growth animation are shown from here, for every page: a
+/// surface that earns XP only names its `targetID` and registers that id with
+/// `MatrixState.pAnyState.layerLinkAndKey`. They used to need a listener on
+/// the page, and a page without one recorded the XP with no animation (#8613).
+///
+/// **A surface that shows live analytics reads the current values when it
+/// builds, and again on every event.** These are broadcast streams with no
+/// replay: a subscriber gets only what is emitted after it subscribed, and
+/// the first construct and activity update fires once, during init. A
+/// `StreamBuilder` on the stream, with `numConstructs` and `derivedData` read
+/// inside the builder, does both. A manual `listen` that only set state when
+/// an event arrived showed stale or zero figures until the next live update
+/// (#8437). `AnalyticsFutureBuilder` wraps this for reads that return a
+/// future.
 class AnalyticsUpdateDispatcher {
   final AnalyticsDataService dataService;
 
@@ -70,7 +104,49 @@ class AnalyticsUpdateDispatcher {
         MapEntry<ConstructIdentifier, UserSetLemmaInfo>
       >.broadcast();
 
-  AnalyticsUpdateDispatcher(this.dataService);
+  AnalyticsUpdateDispatcher(this.dataService) {
+    // Closing the streams in [dispose] ends both.
+    constructUpdateStream.stream.listen(_showPointsGained);
+    constructLevelUpdateStream.stream.listen(_showGrowth);
+  }
+
+  void _showPointsGained(AnalyticsStreamUpdate update) {
+    final targetID = update.targetID;
+    if (targetID == null) return;
+    // totalPoints, not points: the animation shows the action's own value,
+    // so uses on flower-level (capped) constructs still animate (#7756).
+    _celebrateOn(
+      targetID,
+      () => PointsGainedAnimation.show(targetID, update.totalPoints),
+    );
+  }
+
+  void _showGrowth(ConstructLevelUpdate update) {
+    final targetID = update.targetID;
+    if (targetID == null) return;
+    _celebrateOn(
+      targetID,
+      () => GrowthAnimation.show(
+        targetID,
+        "${targetID}_growth_${update.constructId.string}",
+        update.level.icon(24),
+      ),
+    );
+  }
+
+  /// Runs [show] now, or after the frame under way when that frame may be the
+  /// one that puts [targetID] on screen, as the end of a practice session
+  /// does. Never later: the animation belongs to the moment the XP is earned.
+  void _celebrateOn(String targetID, VoidCallback show) {
+    // A call can credit an account the learner has since switched away from.
+    if (!dataService.isActiveAccount) return;
+    final onScreen =
+        MatrixState.pAnyState.layerLinkAndKey(targetID).key.currentContext !=
+        null;
+    final binding = WidgetsBinding.instance;
+    if (onScreen || !binding.hasScheduledFrame) return show();
+    binding.addPostFrameCallback((_) => show());
+  }
 
   void dispose() {
     constructUpdateStream.close();
@@ -165,7 +241,7 @@ class AnalyticsUpdateDispatcher {
   void _dispatch(AnalyticsUpdateEvent event) {
     switch (event) {
       case final LevelUpEvent e:
-        _onLevelUp(e.from, e.to);
+        _onLevelUp(e.from, e.to, e.language);
         break;
       case final MorphUnlockedEvent e:
         _onUnlockMorphLemmas(e.unlocked, e.targetId);
@@ -182,9 +258,17 @@ class AnalyticsUpdateDispatcher {
     }
   }
 
-  void _onLevelUp(final int lowerLevel, final int upperLevel) {
+  void _onLevelUp(
+    final int lowerLevel,
+    final int upperLevel,
+    final String language,
+  ) {
     levelUpdateStream.add(
-      LevelUpdate(prevLevel: lowerLevel, newLevel: upperLevel),
+      LevelUpdate(
+        prevLevel: lowerLevel,
+        newLevel: upperLevel,
+        language: language,
+      ),
     );
   }
 

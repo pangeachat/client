@@ -2,8 +2,8 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 
 /// Languages the learner already has analytics in, sorted to the top of a
-/// target-language list — see profile.instructions.md, "Switching from
-/// context": the two or three languages a learner actually moves between
+/// target-language list — see language-switching.instructions.md,
+/// "Where a switch is offered": the two or three languages a learner actually moves between
 /// should be reachable without scrolling or searching. Shared by
 /// [PLanguageDropdown] and the language switcher sheet, so the two controls
 /// order languages identically wherever they're opened.

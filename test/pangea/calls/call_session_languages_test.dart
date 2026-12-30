@@ -18,9 +18,11 @@ import 'package:fluffychat/features/languages/language_service.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/features/user/user_model.dart' as user_model;
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 /// pangeachat/.github#410 — whose language a call transcript half is
 /// transcribed against.
@@ -61,15 +63,6 @@ class _AccountDataApi extends FakeMatrixApi {
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -213,7 +206,7 @@ void main() {
       final foreground = await account('foreground');
       setLanguages(foreground, l1: 'en', l2: 'hi');
       MatrixState.pangeaController = PangeaController(
-        matrixState: _FakeMatrixState(foreground),
+        matrixState: FakeMatrixState(foreground),
       );
 
       // The account that actually owns the room the call is in, and that will
@@ -250,7 +243,7 @@ void main() {
     // two indistinguishable and the assertion vacuous.
     setLanguages(foreground, l1: 'ko', l2: 'hi');
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(foreground),
+      matrixState: FakeMatrixState(foreground),
     );
 
     // An account that has set neither language: a fresh signup, or one whose
@@ -275,18 +268,20 @@ void main() {
   });
 
   test('resolving an account\'s languages writes to no account', () async {
-    // A legacy-format account is the case that matters: reading it through
-    // `UserController.profile` MIGRATES it and saves the migrated blob, and
-    // that save lands on whichever account is foregrounded.
+    // A legacy-format account is the case that matters: migrating it saves
+    // the migrated blob, and that save lands on whichever account is
+    // foregrounded.
     final foreground = await account('foreground');
     setLegacyLanguages(foreground, l1: 'en', l2: 'hi');
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(foreground),
+      matrixState: FakeMatrixState(foreground),
     );
 
-    // Positive control, so the assertion below cannot pass vacuously: the
-    // path this replaces really does write.
-    MatrixState.pangeaController.userController.profile;
+    // Positive control, so the assertion below cannot pass vacuously: saving
+    // a migrated legacy profile really does write, and is seen here. Since
+    // #10068 the migration is saved by `UserController.initialize()`, once
+    // the server confirms it has no profile, not by reading `profile`.
+    await user_model.Profile.migrateFromAccountData()!.saveProfileData();
     await pumpEventQueue();
     expect(
       api.accountDataPuts,

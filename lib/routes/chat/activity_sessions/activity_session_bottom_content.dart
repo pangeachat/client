@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
@@ -60,6 +61,9 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!(controller.widget.activity?.activityMode.listsOpenSessions ?? true)) {
+      return const SizedBox.shrink();
+    }
     if (controller.subPage.visibleStatuses.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -132,7 +136,9 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
                 // wants a session of their own for others to join gets a
                 // deliberately quiet way to start one.
                 TextButton(
-                  onPressed: controller.startNewActivity,
+                  onPressed: controller.awaitingCourse
+                      ? null
+                      : controller.startOwnSession,
                   style: TextButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelMedium,
                     foregroundColor: Theme.of(
@@ -151,9 +157,10 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
 
   /// The learner's finished sessions of this activity (#9559): this course's
   /// first, then their saved sessions of it from other courses — or none —
-  /// under "Other courses", so the list holds every session the total over
-  /// the image counts. Each shows what it paid them; a listed session that
-  /// paid them none (another learner's, for a course admin) shows no XP.
+  /// under "Other courses", so the list holds every saved session the total
+  /// over the image counts (it counts a session still running too). Each
+  /// shows what it paid them; a listed session that paid them none (another
+  /// learner's, for a course admin) shows no XP.
   Widget _completedSection(
     BuildContext context, {
     required Map<String, RoomSummaryResponse> roomSummaries,
@@ -194,6 +201,16 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
             onTap: controller.joinActivityByRoomId,
             sessionXpOf: (roomId) =>
                 _sessionXpOf(client, saved[roomId], credited),
+          ),
+        if (controller.otherCompletedLoading)
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 16.0,
+            ),
+            child: LinearProgressIndicator(
+              semanticsLabel: l10n.loadingPleaseWait,
+            ),
           ),
       ],
     );
@@ -424,6 +441,15 @@ class _ActivitySessionDetailsTile extends StatelessWidget {
                       children: [
                         if (showLastActive)
                           SessionLastActiveLabel(lastActive: lastActive),
+                        // How this session is played, so a joiner knows what
+                        // they are choosing.
+                        if (showLastActive)
+                          Text(
+                            roomSummary.playLevel.title(L10n.of(context)),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         for (final role in openRoles)
                           Row(
                             mainAxisSize: MainAxisSize.min,
@@ -454,7 +480,9 @@ class _ActivitySessionDetailsTile extends StatelessWidget {
                           child: Column(
                             spacing: 8.0,
                             children: [
-                              if (textSummary != null) Text(textSummary),
+                              // Per-learner cards carry no group text.
+                              if (textSummary != null && textSummary.isNotEmpty)
+                                Text(textSummary),
                               if (analytics != null)
                                 Row(
                                   spacing: 8.0,

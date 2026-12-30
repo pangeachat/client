@@ -160,6 +160,14 @@ class SpanData {
     return choices![index];
   }
 
+  /// This span with none of its choices picked.
+  SpanData get withoutSelection => copyWith(
+    choices: [
+      for (final c in choices ?? <SpanChoice>[])
+        SpanChoice(value: c.value, type: c.type, feedback: c.feedback),
+    ],
+  );
+
   bool get isSelectedChoiceCorrection =>
       selectedChoice != null && selectedChoice!.type.isSuggestion;
 
@@ -260,6 +268,8 @@ class SpanChoice {
   }
 
   factory SpanChoice.fromJson(Map<String, dynamic> json) {
+    // What [toJson] writes; events from before it carry the other two keys.
+    final selectedAt = json['selected_at'] ?? json['timestamp'];
     return SpanChoice(
       value: json['value'] as String,
       type: json['type'] != null
@@ -269,10 +279,8 @@ class SpanChoice {
                 SpanChoiceTypeEnum.suggestion
           : SpanChoiceTypeEnum.suggestion,
       feedback: json['feedback'],
-      selected: json['selected'] ?? false,
-      timestamp: json['timestamp'] != null
-          ? DateTime.parse(json['timestamp'])
-          : null,
+      selected: json['selected'] ?? json['selected_at'] != null,
+      timestamp: selectedAt != null ? DateTime.parse(selectedAt) : null,
     );
   }
 

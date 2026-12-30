@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
 import '../../choreographer/choreo_record_model.dart';
 import '../constants/pangea_event_types.dart';
@@ -25,7 +26,11 @@ class ChoreoEvent {
       return _content;
     } catch (err, s) {
       debugger(when: kDebugMode);
-      ErrorHandler.logError(e: err, s: s, data: {"event": event.toJson()});
+      ErrorHandler.logError(
+        e: err,
+        s: s,
+        data: {"event": ReportData.scrub(event.toJson())},
+      );
       return null;
     }
   }

@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/courses/course_search_view.dart';
 import 'package:fluffychat/routes/courses/new_course_search_controller.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class NewCoursePage extends StatefulWidget {
   final String? spaceId;
   final String? initialLanguageCode;
   final bool showAll;
+  final LanguageLevelTypeEnum? initialLevelFilter;
 
   /// world_v2: when this page is the change-course step hosted inside an
   /// existing course panel (a `course:addcourse` push, `spaceId != null`), the
@@ -25,6 +28,7 @@ class NewCoursePage extends StatefulWidget {
     this.spaceId,
     this.initialLanguageCode,
     this.showAll = false,
+    this.initialLevelFilter,
     required this.closeButton,
   });
 
@@ -50,6 +54,7 @@ class NewCoursePageState extends State<NewCoursePage> {
       _controller.targetLanguageFilter.value = fromInitialCode ?? userL2;
     }
 
+    _controller.levelFilter.value = widget.initialLevelFilter;
     _controller.initCourseSearch();
   }
 
@@ -65,7 +70,10 @@ class NewCoursePageState extends State<NewCoursePage> {
     return CourseSearchView<CoursePlanModel>(
       courseSearch: _controller,
       title: spaceId != null
-          ? L10n.of(context).addCoursePlan
+          // A course that already has a plan changes it.
+          ? (Matrix.of(context).client.getRoomById(spaceId)?.coursePlan != null
+                ? L10n.of(context).changeCoursePlan
+                : L10n.of(context).addCoursePlan)
           : L10n.of(context).startOwn,
       actions: spaceId == null
           ? [

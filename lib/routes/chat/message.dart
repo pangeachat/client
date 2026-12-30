@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 import 'package:swipe_to_action/swipe_to_action.dart';
 
-import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
@@ -18,6 +18,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_widget
 import 'package:fluffychat/routes/chat/activity_sessions/bot_seat_note.dart';
 import 'package:fluffychat/routes/chat/bot_notice_widget.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_card.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/custom_room_display_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -45,8 +46,6 @@ class Message extends StatelessWidget {
   final void Function(Event) onInfoTab;
   final void Function(String) scrollToEventId;
   final void Function() onSwipe;
-  final void Function() onMention;
-  final void Function() onEdit;
   final void Function(String eventId)? enterThread;
   final bool longPressSelect;
   final bool selected;
@@ -63,7 +62,6 @@ class Message extends StatelessWidget {
   final bool moreEventButtonExpands;
   final ChatController controller;
   final bool isButton;
-  final bool canRefresh;
   // Pangea#
 
   const Message(
@@ -77,14 +75,12 @@ class Message extends StatelessWidget {
     required this.scrollToEventId,
     required this.onSwipe,
     this.selected = false,
-    required this.onEdit,
     required this.singleSelected,
     required this.timeline,
     this.highlightMarker = false,
     this.animateIn = false,
     this.resetAnimateIn,
     this.wallpaperMode = false,
-    required this.onMention,
     required this.scrollController,
     this.onExpand,
     required this.enterThread,
@@ -93,7 +89,6 @@ class Message extends StatelessWidget {
     required this.controller,
     this.moreEventButtonExpands = true,
     this.isButton = false,
-    this.canRefresh = false,
     // Pangea#
     super.key,
   });
@@ -115,6 +110,11 @@ class Message extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // #Pangea
+    // A call copy whose call card is in this session is drawn as that card,
+    // for a reader who opens the call through it.
+    if (copyShownAsCard(event, timeline.events)) {
+      return const SizedBox.shrink();
+    }
     PangeaMessageEvent? pangeaMessageEvent;
     if (event.type == EventTypes.Message) {
       pangeaMessageEvent = controller.pangeaMessageEvents.get(
@@ -165,6 +165,9 @@ class Message extends StatelessWidget {
               assignedRoles: event.room.hasArchivedActivity
                   ? event.room.activityRoles?.roles ?? {}
                   : event.room.assignedRoles ?? {},
+              showRoleCards: event.room.activityPlan!
+                  .modeIn(event.room)
+                  .showsRoleCards,
               showInstructions: show,
               toggleInstructions:
                   controller.activityController.toggleShowInstructions,
@@ -378,9 +381,7 @@ class Message extends StatelessWidget {
         //     : SwipeDirection.startToEnd,
         direction: event.room.isActivityFinished
             ? SwipeDirection.none
-            : AppSettings.swipeRightToLeftToReply.value
-            ? SwipeDirection.endToStart
-            : SwipeDirection.startToEnd,
+            : SwipeDirection.endToStart,
         // Pangea#
         onSwipe: (_) => onSwipe(),
         child: Semantics(
@@ -571,6 +572,11 @@ class Message extends StatelessWidget {
                                             name: user.localizedDisplayname(
                                               L10n.of(context),
                                             ),
+                                            // The bot sends messages too, and
+                                            // without an id this renders its
+                                            // Matrix avatar rather than the
+                                            // face the theme drives.
+                                            userId: user.id,
                                             onTap: () =>
                                                 controller.showActionsPopup(
                                                   user: user,

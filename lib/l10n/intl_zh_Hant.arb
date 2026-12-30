@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:21.793321",
+    "@@last_modified": "2026-12-30 10:03:04.991036",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -2371,8 +2371,6 @@
     "@sendReadReceiptsDescription": {},
     "formattedMessages": "格式化訊息",
     "@formattedMessages": {},
-    "restricted": "受限",
-    "@restricted": {},
     "goToSpace": "前往空間：{space}",
     "@goToSpace": {
         "type": "String",
@@ -2757,8 +2755,6 @@
     "holdForInfo": "點擊並長按以獲取單詞資訊。",
     "gaTooltip": "与语法辅助一起使用L2",
     "taTooltip": "与翻译辅助一起使用L2",
-    "interactiveTranslatorSliderHeader": "互动翻译器",
-    "interactiveGrammarSliderHeader": "互动语法检查器",
     "waTooltip": "无辅助使用L2",
     "interactiveTranslator": "翻譯協助",
     "noIdenticalLanguages": "請選擇不同的基礎語言和目標語言",
@@ -2814,17 +2810,11 @@
     "paymentHistory": "支付记录",
     "emptyChatDownloadWarning": "无法下载空聊天记录",
     "update": "更新",
-    "toggleImmersionMode": "沉浸模式",
-    "toggleImmersionModeDesc": "啟用後，所有訊息將以您的目標語言顯示。此設定在語言交流中特別有用。",
-    "itToggleDescription": "此語言學習工具將識別您基本語言中的單詞，並協助您將其翻譯成目標語言。雖然罕見，但AI可能會產生翻譯錯誤。",
-    "igcToggleDescription": "此語言學習工具將識別訊息中的常見拼寫、文法和標點錯誤，並建議修正。雖然罕見，但AI可能會產生修正錯誤。",
     "originalMessage": "原始訊息",
     "sentMessage": "已傳送訊息",
     "useType": "使用類型",
     "notAvailable": "不可用",
     "taAndGaTooltip": "使用L2，提供翻譯協助與文法協助",
-    "definitionsToolName": "單詞定義",
-    "definitionsToolDescription": "啟用後，藍色底線的單詞可以點擊查看定義。點擊訊息以存取定義。",
     "welcomeBack": "歡迎回來！如果您是2023-2024試點計畫的一部分，請聯繫我們以獲取您的特別試點訂閱。如果您是教師，且已為您的班級購買許可證（或您的機構已購買），請聯繫我們以獲取教師訂閱。",
     "promotionalSubscriptionDesc": "您目前擁有終身促銷訂閱。請聯繫 support@pangea.chat 以獲取更改訂閱的幫助。",
     "originalSubscriptionPlatform": "訂閱平台為 {purchasePlatform}",
@@ -3085,7 +3075,6 @@
     "defaultSubscription": "潘吉亚聊天订阅",
     "freeTrial": "免费试用",
     "total": "總計：",
-    "noDataFound": "未找到資料",
     "bestCorrectionFeedback": "沒錯！",
     "distractorFeedback": "不太對。",
     "bestAnswerFeedback": "沒錯！",
@@ -3201,9 +3190,7 @@
     "excelFile": "Excel",
     "fileType": "檔案類型",
     "download": "下載",
-    "analyticsNotAvailable": "用戶分析不可用",
     "downloading": "下載中...",
-    "failedFetchUserAnalytics": "下載用戶分析失敗",
     "whatIsTheMorphTag": "'{wordForm}'的{morphologicalFeature}是什麼？",
     "dataAvailable": "資料可用性",
     "available": "可用",
@@ -3296,24 +3283,14 @@
     "introductions": "介紹",
     "announcements": "公告",
     "activities": "活動",
-    "access": "訪問",
-    "howSpaceCanBeFound": "如何找到此課程",
     "private": "私人",
-    "cannotBeFoundInSearch": "在搜索中找不到",
     "public": "公開",
-    "visibleToCommunity": "通過“查找課程”對更廣泛的Pangea聊天社區可見",
-    "howSpaceCanBeJoined": "如何加入此課程",
-    "canBeFoundVia": "可以通過以下方式找到：",
-    "canBeFoundViaInvitation": "• 邀請",
-    "canBeFoundViaCodeOrLink": "• 代碼或链接",
-    "canBeFoundViaKnock": "• 設置申請加入和管理員的批重",
     "sendActivities": "送送活動",
     "directMessage": "直接信檔",
     "newDirectMessage": "新的直接信檔",
     "speakingExercisesTooltip": "語音",
     "duration": "時間",
     "transcriptionFailed": "轉錄音頻失敗",
-    "aUserIsKnocking": "有1位用戶請求加入您的課程",
     "usersAreKnocking": "{users} 位用戶請求加入您的課程",
     "failedToFetchTranscription": "獲取轉錄失敗",
     "deleteEmptySpaceDesc": "該課程將被刪除，所有參與者都將失去訪問權限。此操作無法撤銷。",
@@ -3335,9 +3312,7 @@
     "check": "檢查",
     "unableToFindRoom": "找不到該代碼的聊天或課程。請再試一次。",
     "numCompletedActivities": "已完成活動數量",
-    "viewingAnalytics": "正在查看 {visible}/{users} 的分析",
     "request": "請求",
-    "requestAll": "全部請求",
     "confirmMessageUnpin": "您確定要取消釘選此訊息嗎？",
     "pending": "待處理",
     "inactive": "未激活",
@@ -3345,10 +3320,6 @@
     "finishedTheActivity": "🎯 {username} 完成了此活動",
     "activitySummaryError": "無法取得活動摘要",
     "requestSummaries": "請求摘要",
-    "requestAccessTitle": "請求分析訪問權限？",
-    "requestAccessDesc": "你是否想請求查看參與者分析的權限？\n\n如果參與者同意，該課程的管理員將能夠查看他們的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的活動會話總數\n    • 使用的具體語法概念，正確與錯誤\n\n他們將無法查看他們的：\n    • 課程外的聊天訊息\n    • 詞彙清單",
-    "analyticsInactiveTitle": "無法向非活躍用戶發送請求",
-    "analyticsInactiveDesc": "自此功能推出以來未登入的非活躍用戶將看不到您的請求。\n\n當他們回來時，請求按鈕將會出現。您可以稍後再次點擊他們名字下的請求按鈕來重新發送請求。",
     "accessRequestedTitle": "分析存取請求",
     "accessRequestedDesc": "請求的管理員：{admin} \n\n來自「{space}」的管理員正在請求查看您的學習分析。\n\n如果您同意，他們將能夠查看您的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的總活動會話\n    • 使用的特定語法概念，包括正確和不正確的\n\n他們將無法查看您的：\n    • 課程外聊天中的消息\n    • 詞彙列表",
     "adminRequestedAccess": "管理員已請求查看您的分析。",
@@ -3364,8 +3335,7 @@
     "inviteDesc": "通過用戶名、代碼或鏈接邀請",
     "editCourseDesc": "在此處您可以編輯課程標題、描述等。",
     "permissionsDesc": "設置權限，例如誰可以邀請用戶、發送消息、創建聊天等。",
-    "accessDesc": "您可以讓您的課程向全世界開放！或者，將您的課程設為私有且安全。",
-    "deleteDesc": "只有管理員可以刪除課程。這是一個破壞性操作，會刪除所有用戶並刪除課程內所有選擇的聊天。請謹慎操作。",
+    "deleteDesc": "只有課程擁有者才能刪除課程。這是一個破壞性操作，會移除所有使用者並刪除課程中所有選定的聊天。請謹慎操作。",
     "whatNow": "接下來怎麼辦？",
     "chooseNextActivity": "選擇您的下一個活動！",
     "letsGo": "我們走吧",
@@ -3376,7 +3346,6 @@
     "playWithBot": "與 Pangea 機器人玩",
     "waitNotDone": "等一下，我還沒完成！",
     "waitingForOthersToFinish": "等待其他人完成...",
-    "generatingSummary": "分析聊天並生成結果",
     "pingParticipantsNotification": "{user} 正在尋找用戶加入 {room} 的活動會議",
     "course": "課程",
     "courses": "課程",
@@ -3418,7 +3387,6 @@
     "allLanguages": "所有语言",
     "directMessageBotTitle": "直接消息 Pangea 机器人",
     "feedbackTitle": "活动反馈",
-    "feedbackRespDesc": "明天回来查看活动更新。",
     "feedbackHint": "你的反馈",
     "feedbackButton": "提交反馈",
     "directMessageBotDesc": "与人类交谈更有趣，但……AI始终准备就绪！",
@@ -3488,14 +3456,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3723,22 +3683,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3756,14 +3700,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4825,10 +4761,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5319,15 +5251,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5718,47 +5642,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5783,10 +5671,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5886,22 +5770,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5934,22 +5803,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6028,10 +5881,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6077,10 +5926,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6265,10 +6110,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@feedbackHint": {
         "type": "String",
         "placeholders": {}
@@ -6363,7 +6204,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "未找到私訊或聊天。請確保您的搜尋拼寫正確。",
-    "activityAnalyticsTooltipBody": "這些是您保存的活動，供回顧和練習使用。",
     "numSavedActivities": "保存的活動數量",
     "saveActivityTitle": "保存活動",
     "saveActivityDesc": "做得好！保存此活動以便稍後回顧和練習",
@@ -6598,10 +6438,6 @@
     "zhTWDisplayName": "中文（繁體）",
     "zuDisplayName": "祖魯語",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7800,11 +7636,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "預設情況下，課程是公開可搜尋的，並且需要管理員批准才能加入。您可以隨時編輯這些設置。",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "你正在學習什麼語言？",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7822,11 +7653,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "錄音失敗。請檢查您的音頻權限並重試。",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8326,11 +8152,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "啟用電子郵件通知",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "學習分析",
     "@learningAnalytics": {
         "type": "String",
@@ -8347,7 +8168,6 @@
     },
     "welcomeBackLogin": "歡迎回來！您之前使用 {platform} 登入。",
     "emailLoginMethod": "電子郵件",
-    "clickToAddEmail": "點擊這裡添加電子郵件地址。",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8357,10 +8177,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8684,11 +8500,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "允許他人搜尋您的課程",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "永遠不會錯過聊天！",
     "enableNotificationsDesc": "允許 Pangea Chat 的通知，與你的語言夥伴保持聯繫！",
     "enableNotifications": "允許通知",
@@ -8781,7 +8592,6 @@
     },
     "readingAssistanceTutorialCollectToken": "選擇單詞以了解更多信息",
     "requireAnalyticsAccessTitle": "需要分析訪問權限才能加入",
-    "requireAnalyticsAccessDesc": "參與者必須授予訪問其學習分析的權限才能加入此課程",
     "analyticsAccessNoticeTitle": "需要分析訪問權限",
     "analyticsAccessNoticeDesc": "通過加入此課程，您同意授予管理員訪問您的學習分析的權限。",
     "@readingAssistanceTutorialCollectToken": {
@@ -8789,10 +8599,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8953,16 +8759,11 @@
     },
     "chatDownloadDesc": "下載完整的訊息歷史，包括發件人、發送日期、原始訊息、已發送訊息和使用類型。",
     "analyticsDownloadDesc": "下載所選語言的個人詞彙和語法分析。",
-    "courseAnalyticsDownloadDesc": "下載所有課程參與者在所選語言中的詞元和語法使用，並共享分析。",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9030,28 +8831,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "發音工具",
-    "audioTranscription": "AI 音頻轉錄",
-    "visualLearnerSupport": "視覺學習者支持",
-    "instantWritingTranslation": "即時寫作翻譯",
     "personalizedPracticeExercises": "個性化練習題",
     "vocabularyFlashcards": "詞彙閃卡",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9384,7 +9165,6 @@
     },
     "pageLabel": "{title} 頁面",
     "closeHint": "關閉提示",
-    "starListLabel": "已儲存的活動和星星",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9394,10 +9174,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9497,7 +9273,6 @@
     "welcome": "歡迎",
     "courseRequest": "課程請求",
     "onboarding": "入門",
-    "selectImageFromDevice": "從設備選擇圖片",
     "dinoAvatarLabel": "一隻戴著太陽眼鏡的恐龍",
     "bearAvatarLabel": "一隻友善的熊",
     "squidAvatarLabel": "一隻戴著耳機的魷魚",
@@ -9532,10 +9307,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9657,8 +9428,8 @@
     "rateActivityThanks": "感謝您的回饋！",
     "activityRatingMeterLabel": "{percent}% 正面評價（{count, plural, =1{1 評分} other{{count} 評分}}）",
     "newActivityBadge": "新活動",
-    "exitVocabPracticeSession": "您目前的詞彙練習進度將不會被儲存。",
-    "exitGrammarPracticeSession": "您目前的文法練習進度將不會被儲存。",
+    "exitVocabPracticeSession": "這將結束您目前的詞彙練習。您將保留已獲得的經驗值，但會錯過完成練習的任何獎勵。",
+    "exitGrammarPracticeSession": "這將結束您目前的文法練習。您將保留已獲得的經驗值，但會錯過完成練習的任何獎勵。",
     "activityFilterButtonsLabel": "等級、玩家和狀態篩選按鈕",
     "mapFilterAllLevels": "所有等級",
     "mapFilterAllPlayers": "所有玩家",
@@ -9692,7 +9463,6 @@
     "readAloudNoVoiceAndroid": "您的裝置尚未有高品質的{language}語音。請為您的文字轉語音引擎安裝語音資料，然後再試一次。",
     "readAloudOpenVoiceSettings": "開啟語音設定",
     "streamingSttDegradedLiveBanner": "即時轉錄正在備用服務上運行。品質可能會有所不同，請檢查文字。",
-    "streamingSttDegradedToBatchBanner": "即時轉錄目前無法使用。您的訊息已透過標準方式轉錄，沒有即時編輯。我們正在努力恢復中。",
     "streamingSttLanguageUnsupportedBanner": "此語言的即時轉錄功能尚未推出。我們正在努力開發中。",
     "formLabel": "{name} 表單",
     "botDisplayName": "Pangea機器人",
@@ -9714,7 +9484,6 @@
     "selectImageLabel": "選擇圖片",
     "userSearchTagsLabel": "搜尋範圍...",
     "courseDetails": "課程詳情",
-    "objective": "目標",
     "pingedLabel": "已收到通知",
     "mapFilterPlayerCount": "{count} 位玩家",
     "practiceFeedbackButtonTooltip": "回報此練習的問題",
@@ -9729,7 +9498,7 @@
     "audioOnMessageClickToolName": "點擊訊息時",
     "audioOnMessageClickDescription": "當您點擊訊息時，以您的目標語言朗讀該訊息。",
     "audioSettingDisabledTitle": "{toolName} 音訊已停用",
-    "audioSettingDisabledBody": "您可以在學習設定中啟用 {toolName} 音訊",
+    "audioSettingDisabledBody": "您可以在音訊設定中啟用{toolName}音訊",
     "audioSettingDisabledEnable": "啟用",
     "rejoinedTheActivity": "🔄 {username} 已重新加入此活動",
     "shareAnalytics": "分享分析數據",
@@ -9755,11 +9524,6 @@
     "courseSectionLearning": "學習",
     "showMore": "顯示更多",
     "showLess": "顯示較少",
-    "countNewMessages": "{count, plural, =1{1 條新訊息} other{{count} 條新訊息}}",
-    "markAllRead": "全部標記為已讀",
-    "usersAreTryingToJoinCourse": "有用戶嘗試加入您的課程",
-    "denyAllUsers": "拒絕所有用戶",
-    "denyAllKnocksDescription": "這些用戶將被拒絕加入課程。他們可以隨時再次嘗試加入。",
     "courseNameHint": "課程名稱",
     "typeCourseCodeToConfirm": "若要確認，請在下方輸入課程代碼 {code}。",
     "typeCourseNameToConfirm": "若要確認，請在下方輸入課程名稱 {name}。",
@@ -9927,7 +9691,6 @@
     "tutorialOpenSessions": "這些是其他人正在玩的活動。加入一個來聊天，但請注意他們可能不會立即回應。",
     "tutorialActivityRoles": "這些是您可以在此活動中扮演的角色。選擇您感興趣的角色！",
     "unlockActivitySummaries": "解鎖活動摘要",
-    "upNext": "接下來",
     "writingAssistanceSuggestion": "建議",
     "errorFetchingWordInfo": "無法取得單字資訊",
     "contentCreatedBy": "建立者",
@@ -10015,17 +9778,9 @@
     "reportSent": "檢舉已送出",
     "reportNotSent": "您的檢舉無法送出。請檢查您的連線並再試一次。",
     "reportPointerMessage": "在「{courseName}」中有一則訊息被檢舉了 — 請查看「安全」",
-    "learningObjective": "學習目標",
-    "learningObjectives": "學習目標",
-    "missionNofM": "任務 {index} / {count}",
-    "xpTowardObjective": "此目標的 {xp} / {threshold} 經驗值",
     "xpOfThreshold": "{xp} / {threshold} 經驗值",
     "courseComplete": "課程完成！",
-    "courseCompleteDesc": "您已完成本課程的所有 {count} 個目標。請繼續練習以鞏固所學。",
-    "practiceObjective": "練習此目標",
     "otherActivities": "其他活動",
-    "objectiveCircleComplete": "任務 {index}：已完成",
-    "objectiveCircleUpNext": "任務 {index}：即將進行",
     "useActivityImageAsChatBackground": "使用活動圖片作為聊天背景",
     "andCertifyIMeetTheMinimumAge": " 並證明我已年滿 13 歲，或達到我的國家/地區規定的最低年齡（如果該年齡較高）。",
     "filteredNetworkBlockedTitle": "此網路正在封鎖 Pangea Chat",
@@ -10045,8 +9800,6 @@
     "filteredNetworkMapBlocked": "此網路封鎖地圖。",
     "callFullScreenTitle": "讓來電全螢幕顯示",
     "callFullScreenMessage": "Pangea Chat 關閉時有來電，但您的手機只能顯示小型通知。允許全螢幕來電，這樣下次來電時，即使手機鎖定，也會在整個螢幕上響鈴。",
-    "callMicrophoneTitle": "將麥克風用於通話",
-    "callMicrophoneMessage": "Pangea Chat 需要您的麥克風才能進行通話，包括您從鎖定畫面接聽的通話。",
     "callMicrophoneOffTitle": "您的通話未連線",
     "callMicrophoneOffMessage": "Pangea Chat 無法使用您的麥克風。輕點以在「設定」中開啟。",
     "goalsCompletedOfTotal": "已完成 {total} 個目標中的 {earned} 個",
@@ -10075,7 +9828,6 @@
     "offlinePracticeNote": "離線。上線後將上傳您的答案。",
     "offlinePracticeSavedNote": "已儲存至此裝置。上線後將上傳您的經驗值。",
     "offlinePracticeNothingSaved": "此裝置上儲存的內容不足，無法離線練習。請在連線後再試一次。",
-    "missionNumber": "任務 {index}",
     "xpToYourStar": "距離獲得星星還差 {xp} 經驗值",
     "missionStarEarned": "獲得星星！",
     "xpFromChats": "聊天 {xp}",
@@ -10084,8 +9836,6 @@
     "playMission": "開始",
     "wordCount": "{count, plural, =1{1 個單字} other{{count} 個單字}}",
     "continueActivity": "繼續",
-    "noObjectiveActivitiesYet": "您尚未完成此目標的任何活動。請從您的課程中開始一個活動。",
-    "objectiveNotInYourCourses": "此目標不在您的任何課程中。",
     "objectiveActivityCount": "{count, plural, =0{尚未有任何活動} =1{已進行 1 個活動} other{已進行 {count} 個活動}}",
     "activityCompleted": "已完成",
     "completedTimes": "已完成 {count} 次",
@@ -10093,8 +9843,6 @@
     "xpThresholdSuffix": "/ {threshold} 經驗值",
     "xpFromConversation": "對話 {xp}",
     "xpIncludingGoals": "包含來自目標的 {xp}",
-    "missionOtherLanguageNotice": "此任務來自 {language} 課程。只有在您學習 {language} 時，您的進度才算數。",
-    "missionLanguageMismatchDesc": "此任務來自 {language} 課程。要將您的目標語言切換為 {language} 嗎？",
     "xpBySkillTitle": "依技能",
     "missionNextActivity": "下一個活動",
     "missionContinueActivity": "繼續活動",
@@ -10104,7 +9852,6 @@
     "otherCoursesSessions": "其他課程 ({num})",
     "activityXpStamp": "{xp} 經驗值",
     "activityCompletedWithXp": "{completed}，獲得 {xp} 經驗值",
-    "currentMission": "目前任務",
     "constructUseCorRADesc": "朗讀並聽到",
     "constructUseIncRADesc": "朗讀但未聽到",
     "hearItFirstToolName": "先聽為快",
@@ -10116,39 +9863,25 @@
     "readAloudHeardAll": "每個字都聽到了！",
     "readAloudNotHeard": "{count, plural, =1{1個字未聽到} other{{count}個字未聽到}}",
     "readAloudTriesLeft": "{count, plural, =1{剩下1次機會} other{剩下{count}次機會}}",
-    "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並再試一次。",
-    "readAloudMicUnavailable": "沒有可用的麥克風，因此此單字將改為意義練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備麥克風…",
     "readAloudListening": "正在聆聽…",
-    "readAloudTake": "第 {number} 次錄音",
     "videoWontPlayHere": "此處無法播放此影片。",
     "watchOnYoutube": "在 YouTube 上觀看",
-    "xpTowardMission": "此任務的 {xp} 經驗值",
     "practiceStartWordCount": "{count, plural, =1{個單字要練習} other{個單字要練習}}",
     "practiceStartGrammarCount": "{count, plural, =1{個文法點要練習} other{個文法點要練習}}",
     "practiceStartExerciseTypes": "練習類型",
     "analyticsSharedOnJoin": "您在「{course}」的老師現在可以看到您的學習進度了。",
     "sharedAnalyticsTitle": "已分享的學習進度",
     "sharedAnalyticsDesc": "這些課程的老師可以看到您的學習進度。離開課程即可停止分享。",
+    "sharedAnalyticsDescNoLeave": "這些課程的老師可以看到您的學習進度。",
     "sharedAnalyticsNone": "您沒有與任何課程分享您的學習進度。",
     "sharedAnalyticsOthersTitle": "其他可查看您進度的人",
     "removeAnalyticsAccess": "移除存取權",
     "removeAnalyticsAccessDesc": "{name} 將無法再查看您的學習進度。",
     "suggestMobileSignInSameAccount": "然後用此帳號登入應用程式。",
-    "focusMission": "專注於此任務的活動",
-    "missionNotYetOpen": "尚未開放",
-    "objectiveCircleClosed": "任務 {index}，尚未開放",
-    "missionOpensOn": "{date} 開放",
-    "missionOpensAfter": "任務 {index} 後開放",
-    "enterCityEarly": "提早進入",
-    "enterCityEarlyTitle": "提早進入 {city}？",
-    "enterCityEarlyBody": "此城市尚未對您開放。超前進度會有代價；目前費用仍在決定中，因此暫不收費。",
-    "worldShipLabel": "{course}，位於{city}的課程",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "已造訪{city}",
     "botJoinsIn": "Pangea Bot 將在 {duration} 後加入",
     "botIsJoining": "Pangea Bot 正在加入…",
     "playWithBotNowTitle": "現在就和 Pangea Bot 一起玩嗎？",
@@ -10156,6 +9889,343 @@
     "keepWaiting": "繼續等待",
     "botTookSeatAfterAnHour": "此會話已開放一小時，Pangea Bot 已加入。",
     "botTookSeatAfterADay": "此會話已開放超過一天，Pangea Bot 已加入。發送訊息即可開始。",
+    "seatInviteTitle": "加入 {course}",
+    "seatInviteYourCourse": "你的課程",
+    "seatInviteEmailHint": "使用 {email} 讓你的班級找到你。",
+    "seatInviteClaimed": "你已加入 {course}。",
+    "seatInvitePendingApproval": "等待老師批准。",
+    "seatInviteDenied": "你的老師未批准此帳號加入課程。你仍可使用班級代碼。",
+    "yourTeacher": "你的老師",
+    "seatInviteNotLive": "此邀請已失效。你仍可使用班級代碼。",
+    "seatInviteAlreadyClaimed": "你已使用其他邀請加入此課程。",
+    "seatInviteFailed": "我們無法開啟邀請。請稍後再試。",
+    "subscriptionGracePeriodEndsOn": "付款失敗。寬限期於 {date} 結束",
+    "changeBaseLanguageTitle": "更改基礎語言？",
+    "changeBaseLanguageDesc": "應用程式的選單和按鈕將切換為{language}。",
+    "accountSetupFailedHelp": "我們無法完成您的帳號設定。請檢查您的連線並再試一次，或登出並稍後再登入。",
+    "onboardingOfflineError": "您已離線。請在連線後再試一次。",
+    "activitySavedTo": "活動已儲存至{page}",
+    "joinCodeSaved": "代碼 {code} 已儲存",
+    "joinCodeSavedExplanation": "註冊或登入，我們將會將您加入。",
+    "discussionLabel": "討論",
+    "discussionCardSemantics": "討論：{title}",
+    "discussionJoined": "已加入",
+    "discussionAnswered": "已回答",
+    "joinTheDiscussion": "加入討論",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 位同學正在參與此討論} other{{count} 位同學正在參與此討論}}",
+    "discussionStartIt": "成為第一個開始此討論的人",
+    "discussionRemoved": "您無法加入此討論。",
+    "discussionJoinArriving": "您已加入！討論一開始就會開放。",
+    "canDoAnalyticsTooltipBody": "活動和練習會增加經驗值。\n在{canDo}上獲得{xp}經驗值即可獲得1顆星。",
+    "canDoStarListLabel": "{canDos}和已儲存的活動",
+    "canDoNofM": "{canDo} {count}之{index}",
+    "xpOfThresholdTowardCanDo": "此{canDo}的{threshold}經驗值中已獲得{xp}經驗值",
+    "courseCompleteCanDosDesc": "您已完成本課程中的所有{count}個{canDos}。請繼續練習以鞏固所學。",
+    "practiceCanDo": "練習此{canDo}",
+    "canDoCircleComplete": "{canDo} {index}：已完成",
+    "canDoCircleUpNext": "{canDo} {index}：即將進行",
+    "canDoOtherLanguageNotice": "此{canDo}來自{language}課程。您在其中取得的進度僅在您學習{language}時才算數。",
+    "canDoLanguageMismatchDesc": "此{canDo}來自{language}課程。要將您的目標語言切換為{language}嗎？",
+    "noCanDoActivitiesYet": "您尚未完成此{canDo}的活動。請從您的課程中開始一個。",
+    "canDoNotInYourCourses": "此{canDo}不在您的任何課程中。",
+    "currentCanDo": "目前的{canDo}",
+    "xpGainedTowardCanDo": "此{canDo}已獲得{xp}經驗值",
+    "endActivityGoalsLeftTitle": "結束活動？",
+    "endActivityGoalsLeftMessage": "您有些目標尚未標記為完成。",
+    "endActivityFinishedAllGoals": "我已完成所有目標",
+    "endActivityJustEnd": "仍然結束",
+    "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
+    "emptyCoursePlan": "此課程尚未有任何活動",
+    "practiceChooseAType": "選擇練習類型以開始",
+    "protectedUnavailable": "此功能目前無法使用，請稍後再試。",
+    "managedByCourse": "由「{course}」管理",
+    "graduatedTitle": "已畢業",
+    "sessionFinished": "太遲了！此活動已結束。",
+    "scanQrCodeCameraDenied": "Pangea Chat 無法使用您的相機。請改為輸入代碼，或在手機設定中允許相機存取。",
+    "graduatedFromCourse": "你已從 {course} 結業",
+    "graduatedYouKeep": "你的等級、星星和詞彙都會保留。你仍可閱讀本課程的聊天。",
+    "graduatedYouCanNow": "現在你可以加入公開課程，並自行變更設定。",
+    "protectedInCourse": "本課程內",
+    "protectedOutsideCourse": "本課程外",
+    "protectedCourseChatsControl": "課程聊天與課堂",
+    "protectedOtherCoursesControl": "加入其他課程",
+    "graduatedNextCanDo": "前往下一個 {canDo}",
+    "seatInviteOtherEmailTitle": "不使用 {email}？",
+    "seatInviteAppleApprovalNote": "如果您使用 Apple 隱藏電子郵件，您的老師需要核准。",
+    "seatInviteOtherEmailApprovalMessage": "您仍會加入課程，但您的老師需要核准此地址。",
+    "seatInviteUseInvitedEmail": "使用 {email}",
+    "seatInviteContinueAnyway": "仍要繼續",
+    "protectedRefusedMessagesOutside": "此課程以外的訊息已關閉。",
+    "protectedRefusedCallsOutside": "此課程以外的通話已關閉。",
+    "protectedRefusedCoursesOutside": "加入其他課程已關閉。",
+    "protectedRefusedMessages": "訊息已關閉。",
+    "protectedRefusedCalls": "通話已關閉。",
+    "protectedRefusedCourseChats": "課程聊天和課程已關閉。",
+    "courseChatsTurnedOff": "課程聊天已關閉。它們會保持鎖定狀態，直到重新開啟或您畢業。",
+    "protectedRefusedTheirMessages": "此人的訊息已關閉。",
+    "protectedRefusedTheirCalls": "此人的通話已關閉。",
+    "protectedRefusedTheirCourseChats": "此人的課程聊天和課程已關閉。",
+    "protectedRefusedTheirCourses": "此人加入其他課程已關閉。",
+    "callTranscriptReasonNotCarrier": "{name}的通話是在他們的另一部裝置上錄製的，而不是這部，所以這部裝置沒有產生通話記錄。",
+    "callTranscriptReasonTapFailed": "{name}的裝置在此通話期間無法錄製自己的音訊，所以他們說的內容都沒有被轉錄。",
+    "callTranscriptReasonTapFailedPartial": "{name}的裝置在通話中途停止錄製自己的音訊，所以他們說的其餘內容都遺失了。",
+    "callTranscriptReasonRecoveredPartial": "通話期間，{name}的裝置上的應用程式關閉了。這裡只有在關閉前儲存的內容。",
+    "playLevelTitle": "您想如何遊玩？",
+    "playLevelEasy": "簡單",
+    "playLevelMedium": "中等",
+    "playLevelHard": "困難",
+    "activityCallFull": "此活動已滿，因此通話被拒絕。",
+    "activityCallJoinFailed": "此通話的活動無法開啟，因此通話被拒絕。",
+    "activityCallIncoming": "活動：{title}",
+    "activityCallRecordingNotice": "此通話會被轉錄並儲存在活動中。活動中的所有人，包括老師，都可以閱讀和收聽。",
+    "activityCallSaving": "正在儲存您的通話並檢查您的目標",
+    "activityCallStillSaving": "您的通話仍在儲存中。您可以離開；它會自行完成。",
+    "activityCallPartner": "通話",
+    "activityCallAgain": "再打一次",
+    "activityCallAFriend": "打給朋友",
+    "activityCallImDone": "我完成了",
+    "activityCallPangeaBot": "打給Pangea Bot",
+    "botCallSayHello": "打聲招呼開始",
+    "botCallShowCaptions": "字幕",
+    "botCallHideCaptions": "隱藏字幕",
+    "botCallRepeatTooltip": "Pangea Bot會更慢地重複它最後說的話",
+    "botCallHint": "提示",
+    "botCallHintTooltip": "顯示您接下來可以說的一句話",
+    "callTimeLeft": "剩餘{time}",
+    "botCallDailyCap": "您已用完今天的3次機器人通話。明天再試，或打給朋友。",
+    "botCallNotThisActivity": "此活動無法與機器人一起遊玩。",
+    "botCallUnavailable": "機器人目前無法接聽電話。請稍後再試。",
+    "activityCallNotScoredTitle": "您的語音將不被評分",
+    "activityCallNotScoredMessage": "評分您在通話中說的內容需要Pro。您仍然可以通話和遊玩。",
+    "activityCallAnyway": "仍然通話",
+    "activityCallNotReachable": "他們暫時無法接通。請在他們開啟應用程式後再試。",
+    "activityCallNoFriends": "還沒有可通話的聯絡人。請先與某人開始對話。",
+    "playLevelEasyDescription": "附帶翻譯、文法和單字輔助的文字和語音訊息。",
+    "playLevelMediumDescription": "附帶單字輔助的文字和語音訊息。",
+    "playLevelHardDescription": "即時語音通話。",
+    "tutorialSequenceTitlePlayLevels": "選擇等級",
+    "tutorialPlayLevels": "難度越高，獲得的經驗值越多。",
+    "proFeatureListening": "聽力練習與發音指南",
+    "proFeatureSpeaking": "道地的口說練習",
+    "proFeatureVoiceCalls": "即時 AI 語音通話",
+    "proFeatureTranslationGrammar": "互動式翻譯與文法協助",
+    "leaveThisActivity": "要離開此活動嗎？",
+    "subscriptionFreeUntilNoCard": "免費至 {date}。未登記信用卡，您的方案將於該日結束。",
+    "subscriptionNoCardEndsOn": "未登記信用卡，您的方案將於 {date} 結束。",
+    "subscriptionFullPriceFrom": "從 {date} 起恢復原價 ({price})",
+    "subscriptionFullPriceFromDate": "從 {date} 起恢復原價",
+    "addACard": "新增信用卡",
+    "fullPriceStruck": "原價 {price}",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "各 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳至相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。",
+    "protectedRefusedMediaOutside": "此課程以外的圖片和影片已關閉。",
+    "protectedRefusedMedia": "圖片和影片已關閉。",
+    "coursePlanNotChanged": "課程計畫未變更。請檢查您的連線並再試一次。",
+    "courseCanDoListNotSaved": "您的課程已建立，但其{canDo}清單未儲存。請檢查您的連線並再試一次。",
+    "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "whoCanJoin": "誰可以加入？",
+    "approvalRequired": "需要核准",
+    "courseAccessCodeNote": "無論您選擇哪種方式，擁有您的課程代碼或邀請的學生都可以立即加入。",
+    "requireAnalyticsAccessSummary": "學生加入時會與您分享他們的學習進度。",
+    "courseAccessProtected": "受保護",
+    "courseKindPublicDesc": "適用於全球學習社群。\n列於課程搜尋中。任何人皆可加入。",
+    "courseKindApprovalRequiredDesc": "適用於有門檻入學的線上學校。\n列於課程搜尋中。您可核准加入者。",
+    "courseKindPrivateDesc": "適用於不開放招生的機構。\n未列於課程搜尋中。您可控制加入者。",
+    "courseKindProtectedDesc": "適用於有未成年人的機構。\n未列於課程搜尋中。您可控制加入者。學生帳戶由本課程管理。",
+    "courseKindProtectedHow": "只有經過驗證的教育工作者才能從教育工作者儀表板建立受保護的課程。",
+    "courseKindProtectedLocked": "本課程受保護。其類型只能從教育工作者儀表板變更。",
+    "signedInAs": "以 {account} 身份登入",
+    "notYou": "不是你嗎？",
+    "userRole": "角色",
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "沒有可用的麥克風",
+    "readAloudMicUnavailableBody": "口說練習需要麥克風。在本課程的剩餘時間裡，您需要朗讀的單字將改為意義練習。",
+    "practiceSkillPausedToday": "您今天已練習過這些單字。明天再試一次。",
+    "practiceSkillNeedsConnection": "需要網際網路連線。",
+    "practiceSkillMeaningOnly": "此練習僅涵蓋意義。",
+    "playLevelEasyTileLine": "完整協助",
+    "playLevelMediumTileLine": "單字協助",
+    "playLevelHardTileLine": "語音通話",
+    "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇其他名稱。如果您認為這是錯誤，請告知您的老師。",
+    "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。",
+    "accountPausedSendRetry": "無法傳送。請稍後再試一次。",
+    "translationOffInMedium": "在 {level} 中關閉翻譯。",
+    "writingHelpOffInMedium": "在 {level} 中關閉寫作輔助。",
+    "freeProCodeOffer": "{months, plural, =1{此代碼讓您免費使用 1 個月的 Pro。} other{此代碼讓您免費使用 {months} 個月的 Pro。}}",
+    "claimFreePro": "領取免費 Pro",
+    "claimFreeProOnWeb": "在網頁上領取",
+    "freeProClaimed": "您的 Pro 服務將持續到 {date}。",
+    "alreadyHaveProUntil": "您的 Pro 服務已持續到 {date}。此代碼尚未使用，您可以轉贈。",
+    "alreadyHavePro": "您已經擁有 Pro 服務。此代碼尚未使用，您可以轉贈。",
+    "practiceGrammarName": "文法名稱",
+    "practiceCorrectionReview": "更正複習",
+    "practiceGrammarTypeNothingNow": "暫時沒有這方面的練習。請繼續聊天，或明天再試一次。",
+    "grammarPractice": "文法練習",
+    "vocabPractice": "詞彙練習",
+    "courseInviteOtherEmailMessage": "您仍然會加入課程。",
+    "accountPausedByCourse": "{course} 已暫停您的帳戶。如需查詢，請聯絡該課程的管理員。",
+    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如需查詢，請聯絡您課程的管理員。",
+    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如需查詢，請聯絡 Pangea 支援。",
+    "voiceMessageHoldOrTap": "按住或輕點以錄製語音訊息",
+    "recordingHoldHint": "放開傳送，向左滑動取消",
+    "recordingSending": "正在傳送您的語音訊息…",
+    "recordingSent": "語音訊息已傳送",
+    "recordingCanceled": "錄音已取消",
+    "recordingCheckWords": "錄音已停止。請檢查您的內容，然後傳送。",
+    "recordingLetGoTooSoon": "未錄製任何內容。請在說話時持續按住，或輕點一次以進行免持錄音。",
+    "recordingNoSound": "未錄製任何聲音，因此未傳送任何內容。請檢查您的麥克風並重試。",
+    "recordingSendFailed": "您的語音訊息未傳送。您可以再試一次。",
+    "recordingLiveWordsStopped": "即時轉錄已停止，但您仍在錄音。您的訊息將在您傳送時轉錄。",
+    "recordingLimitReached": "錄音已達到 5 分鐘限制。您仍然可以傳送您所說的內容。",
+    "recordingInterrupted": "通話或其他應用程式停止了錄音。您仍然可以傳送您所說的內容。",
+    "recordingMicrophoneStopped": "麥克風停止運作。您仍然可以傳送您所說的內容。",
+    "recordingMicrophoneOffTitle": "麥克風已關閉",
+    "recordingMicrophoneOffApp": "若要錄製語音訊息，請在您的裝置設定中允許 Pangea Chat 使用麥克風。然後再試一次。",
+    "recordingMicrophoneOffWeb": "若要錄製語音訊息，請在您的瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
+    "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接且沒有其他應用程式正在使用它，然後再試一次。",
+    "recordingPaused": "錄音已暫停",
+    "activityCallSendChatRequest": "傳送聊天請求",
+    "activityCallChatRequestSent": "已傳送聊天請求",
+    "activityCallAcceptChatRequest": "接受聊天請求",
+    "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。",
+    "courseInviteWelcomeHint": "您的課程正在等候。請使用 {email} 註冊或登入。",
+    "courseInviteSetUpForHint": "您的課程已為 {email} 設定完成。",
+    "invitedEmailFieldHint": "這是您的課程邀請函寄送的地址。",
+    "modeTipVoiceMessage": "試著發送語音訊息：說出的話語可賺取額外經驗值。",
+    "modeTipWordEmoji": "點擊單字並給它一個表情符號，即可賺取額外經驗值。",
+    "voiceAuto": "自動",
+    "voiceAutoDescription": "我們能為您找到的最佳語音",
+    "deviceVoicesHeader": "在此裝置上",
+    "deviceVoicesNote": "用於單字和朗讀。聆聽按鈕會保留 Pangea 語音。",
+    "serverVoicesHeader": "Pangea 語音",
+    "voiceSample": "哈囉！我的聲音就是這樣。",
+    "playVoiceSample": "播放範例",
+    "noDeviceVoices": "此裝置沒有 {language} 語音。",
+    "addYourPhoto": "新增你的照片",
+    "safeProfilePhotoTip": "選擇一張你樂意讓同學看到的照片。不一定是你的臉。",
+    "aboutMeSuggestion": "你喜歡聊什麼？興趣、美食、音樂、旅行計畫…",
+    "completeProfileNudge": "新增照片和個人簡介，讓夥伴認識你。",
+    "orPickAnAvatar": "或選擇一個虛擬替身",
+    "deviceOutOfStorageTitle": "您的裝置儲存空間不足",
+    "deviceOutOfStorageBody": "Pangea Chat 需要一些可用空間才能開啟您的聊天。請刪除不需要的相片、影片或應用程式，然後點擊「{button}」。",
+    "deviceStorageFailedTitle": "Pangea Chat 無法開啟您的聊天",
+    "deviceStorageFailedBody": "此裝置上的某些內容導致 Pangea Chat 無法開啟其儲存的資料。請點擊「{button}」。如果無效，請重新啟動您的裝置並再次開啟 Pangea Chat。",
+    "owner": "擁有者",
+    "makeOwnerDescription": "一旦您將此使用者設為擁有者，他們就可以移除管理員並設定其他擁有者，而您可能無法撤銷此操作。",
+    "removeOwnerDescription": "降低此使用者的權限等級將會移除擁有者權限，因此他們將無法再移除管理員或建立其他擁有者。",
+    "sessionXpBoardOpen": "本回合所有人的經驗值",
+    "sessionXpBoardTitle": "本回合經驗值",
+    "sessionXpNotShown": "未顯示經驗值",
+    "sessionXpBoardLoadFailed": "無法載入所有人的經驗值。每位學習者的經驗值會在他們獲得更多經驗值後顯示。",
+    "goalMet": "達成目標",
+    "courseCanDoListUnavailable": "此課程的{canDo}清單目前無法使用。請稍後再試。",
+    "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。",
+    "courseCanDoListMissing": "此課程沒有{canDo}清單。",
+    "confirmCourseQuestPrompt": "從此課程的計劃「{planName}」設定嗎？",
+    "confirmCourseQuest": "使用此課程計劃",
+    "botCallMicrophoneOffApp": "若要通話 Pangea Bot，請在裝置設定中允許 Pangea Chat 使用麥克風。然後再試一次。",
+    "botCallMicrophoneOffWeb": "若要通話 Pangea Bot，請在瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
+    "activitySummaryReadingChat": "正在讀取對話",
+    "activitySummaryCheckingGoals": "正在檢查目標",
+    "activitySummaryCheckingAnswers": "正在檢查答案",
+    "activitySummaryWritingFeedback": "正在撰寫回饋",
+    "courseLanguageLocked": "已有學生加入此課程，因此其課程計畫只能變更為相同語言的另一個計畫。",
+    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}計畫。",
+    "proGiftTitle": "您已擁有專業版！",
+    "proGiftFromTeacher": "您的老師贈送的禮物",
+    "proGiftFromPangeaChat": "Pangea Chat 贈送的禮物",
+    "proGiftUntil": "您可使用至 {date}",
+    "proGiftNoEnd": "永久擁有，沒有結束日期",
+    "showAllLevels": "顯示所有等級",
+    "noCoursesAtLevel": "{level} 尚無課程。",
+    "emailSentTo": "寄送至 {address}",
+    "emailGroupPeople": "當有人聯絡您時",
+    "emailGroupPangea": "來自 Pangea 的提醒和新聞",
+    "emailGroupTeachers": "適用於教師",
+    "emailPauseAllTitle": "暫停所有提醒和新聞",
+    "emailPauseAllDesc": "當有人寫信給您或邀請您參加課程時，您仍然會收到電子郵件。",
+    "emailNotSentWhilePaused": "暫停期間不會寄送。",
+    "emailMissedMessagesTitle": "錯過的訊息",
+    "emailMissedMessagesDesc": "當有人寫信給您而您尚未開啟應用程式時。",
+    "emailCourseInvitesTitle": "課程邀請",
+    "emailCourseInvitesDesc": "當老師邀請您參加課程時。",
+    "emailActivityRemindersTitle": "活動提醒",
+    "emailActivityRemindersDesc": "提醒您回到您已開始的活動或正在進行的課程。",
+    "emailSuggestionsTitle": "建議",
+    "emailSuggestionsDesc": "關於接下來要練習什麼的建議。",
+    "emailClassMessagesTitle": "來自您班級的訊息",
+    "emailClassMessagesDesc": "您的老師透過 Pangea 傳送給您的筆記，例如每週報告。",
+    "emailGettingStartedTitle": "開始使用",
+    "emailGettingStartedDesc": "設定帳戶時的提示。",
+    "emailProOffersTitle": "Pangea Pro 優惠",
+    "emailProOffersDesc": "Pangea Pro 的試用和優惠。",
+    "emailNewsTitle": "來自 Pangea 的新聞",
+    "emailNewsDesc": "新功能和公告。",
+    "emailCourseSetupTitle": "課程設定協助",
+    "emailCourseSetupDesc": "協助建立和設定課程。",
+    "emailWeeklyClassReportTitle": "每週班級報告",
+    "emailWeeklyClassReportDesc": "您班級一週的摘要。",
+    "emailAccountAlwaysSent": "關於您帳戶的電子郵件，例如密碼重設，將始終寄送。",
+    "emailNoAddressTitle": "此帳戶沒有電子郵件地址",
+    "emailNoAddressBody": "新增電子郵件地址以接收來自 Pangea 的電子郵件，例如當有人寫信給您時的通知。",
+    "emailAddAddress": "新增電子郵件地址",
+    "emailUndeliverableTitle": "部分電子郵件已暫停寄送",
+    "emailUndeliverableBody": "我們已停止向您的地址寄送大部分電子郵件，因此您可能無法收到以下所有已開啟的內容。如果地址有誤，請進行更改。",
+    "emailChangeAddress": "更改電子郵件地址",
+    "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
+    "emailLoadErrorBody": "檢查您的連線並重試。",
+    "writingAssistanceChoicesDescription": "選擇一個選項：有些是正確的，有些是錯誤的，有時不只一個是正確的。",
+    "translatingLabel": "翻譯中…",
+    "botCallRepeat": "重複",
+    "contentByCreator": "由 {name} 提供",
+    "turnPhoneUpright": "請將手機直立以使用 Pangea Chat",
+    "goalHint": "提示",
+    "goalProgress": "目標進度",
+    "protectedNowManages": "{course} 現在管理您的帳戶",
+    "protectedNowManagesWho": "{teacher} 將其設為受保護的課程。其教師決定您在課程之外可以做什麼，並且只有他們可以讓您畢業。",
+    "protectedAlsoManagedBy": "您的帳戶也由 {courses} 管理。如果他們的設定不同，則以較嚴格的設定為準。",
+    "reviewRequest": "查看",
+    "lockedItemLabel": "{name}，已鎖定",
+    "welcomeSlideOfCount": "第 {index} 張，共 {count} 張",
+    "welcomePauseSlides": "暫停投影片",
+    "welcomePlaySlides": "播放投影片",
+    "courseCanDoListNewerFormat": "此課程的「{canDo}」清單是使用較新版本的應用程式儲存的。請更新應用程式以查看。",
+    "goalStatusInProgress": "目標進行中",
+    "goalStatusNotStarted": "目標尚未開始",
+    "courseNumberLabel": "正在等您：{count}",
+    "missionConversation": "對話",
+    "xpToNextStar": "距離下一顆星還有 {xp} / {threshold} 經驗值",
+    "canDoCompletedActivities": "已完成的活動 ({num})",
+    "canDoIncludedIn": "包含在",
+    "courseItinerary": "學習進度",
+    "changeCoursePlan": "更改課程計畫",
+    "changeCoursePlanConfirmTitle": "更改課程計畫？",
+    "changeCoursePlanConfirmMessage": "學生已加入此課程，並可能已取得進度。更改計畫將取代他們正在學習的 {canDos}。",
+    "editCurriculumInDashboard": "您是教育工作者嗎？您可以在 {dashboard} 中編輯您的課程內容。",
+    "xpKindGoals": "溝通目標",
+    "xpKindTextMessaging": "文字訊息",
+    "xpKindVoiceMessages": "語音訊息",
+    "xpKindCalls": "語音/視訊通話",
+    "xpKindPracticeExercises": "練習",
+    "openCanDoPage": "開啟 {canDo} 頁面",
+    "sessionClosedToNewPlayers": "太遲了！此課程無法加入新玩家。",
+    "missionNotYetOpen": "尚未開放",
+    "missionOpensOn": "{date} 開放",
+    "enterCityEarly": "提早進入",
+    "enterCityEarlyTitle": "提早進入 {city}？",
+    "enterCityEarlyBody": "此城市尚未對您開放。超前進度會有代價；目前費用仍在決定中，因此暫不收費。",
+    "worldShipLabel": "{course}，位於{city}的課程",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "已造訪{city}",
     "worldPublicShipLabel": "{course}，位於{city}的公開課程，歡迎加入",
     "worldCardClose": "關閉{name}卡片",
     "worldCardSlide": "{index} / {count}",
@@ -10169,15 +10239,7 @@
     "worldShipOpenCourse": "公開課程",
     "worldCityLockedLabel": "{city}，尚未對您開放",
     "worldCityNoCourseHere": "在此加入課程以探索它",
-    "subscriptionGracePeriodEndsOn": "付款失敗。寬限期於 {date} 結束",
-    "changeBaseLanguageTitle": "更改基礎語言？",
-    "changeBaseLanguageDesc": "應用程式的選單和按鈕將切換為{language}。",
-    "accountSetupFailedHelp": "我們無法完成您的帳號設定。請檢查您的連線並再試一次，或登出並稍後再登入。",
-    "onboardingOfflineError": "您已離線。請在連線後再試一次。",
-    "activitySavedTo": "活動已儲存至{page}",
-    "joinWithYourCode": "使用您的代碼加入",
-    "joinCodeJoinExplanation": "登入或註冊，我們將使用您的代碼自動將您加入。",
-    "joinCodeLabel": "代碼",
-    "joinCodeSaved": "代碼 {code} 已儲存",
-    "joinCodeSavedExplanation": "註冊或登入，我們將會將您加入。"
+    "focusMission": "專注於此{canDo}的活動",
+    "objectiveCircleClosed": "{canDo} {index}，尚未開放",
+    "missionOpensAfter": "{canDo} {index}後開放"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:13.609730",
+    "@@last_modified": "2026-12-30 10:02:59.527899",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -2410,8 +2410,6 @@
     },
     "gallery": "갤러리",
     "@gallery": {},
-    "restricted": "스페이스 멤버로 제한",
-    "@restricted": {},
     "knockRestricted": "스페이스 멤버만 참가 요청 가능",
     "@knockRestricted": {},
     "swipeRightToLeftToReply": "오른쪽에서 왼쪽으로 스와이프해서 답장",
@@ -2720,8 +2718,6 @@
     "holdForInfo": "단어 정보를 위해 클릭하고 길게 누르세요.",
     "gaTooltip": "문법 도움말과 함께 L2 사용",
     "taTooltip": "번역 도움말과 함께 L2 사용",
-    "interactiveTranslatorSliderHeader": "인터랙티브 번역기",
-    "interactiveGrammarSliderHeader": "인터랙티브 문법 검사기",
     "waTooltip": "도움말 없이 L2 사용",
     "interactiveTranslator": "번역 지원",
     "noIdenticalLanguages": "기본 언어와 대상 언어를 다르게 선택하세요",
@@ -2777,17 +2773,11 @@
     "paymentHistory": "지불 내역",
     "emptyChatDownloadWarning": "빈 채팅은 다운로드할 수 없습니다",
     "update": "업데이트",
-    "toggleImmersionMode": "몰입 모드 전환",
-    "toggleImmersionModeDesc": "활성화하면 모든 메시지가 대상 언어로 표시됩니다. 이 설정은 언어 교환에 가장 유용합니다.",
-    "itToggleDescription": "이 언어 학습 도구는 기본 언어의 단어를 식별하고 대상 언어로 번역하는 데 도움을 줍니다. 드물게 AI가 번역 오류를 일으킬 수 있습니다.",
-    "igcToggleDescription": "이 언어 학습 도구는 메시지에서 일반적인 맞춤법, 문법 및 구두점 오류를 식별하고 수정 제안을 합니다. 드물게 AI가 수정 오류를 범할 수 있습니다.",
     "originalMessage": "원본 메시지",
     "sentMessage": "전송된 메시지",
     "useType": "사용 유형",
     "notAvailable": "사용 불가",
     "taAndGaTooltip": "번역 지원 및 문법 지원이 포함된 L2 사용",
-    "definitionsToolName": "단어 정의",
-    "definitionsToolDescription": "활성화하면 파란색 밑줄이 그어진 단어를 클릭하여 정의를 볼 수 있습니다. 메시지를 클릭하여 정의에 접근하세요.",
     "welcomeBack": "다시 오신 것을 환영합니다! 2023-2024 파일럿에 참여하셨다면, 특별 파일럿 구독을 위해 저희에게 연락하세요. 교사이거나 귀하의 기관이 수업용 라이선스를 구매한 경우, 교사 구독을 위해 저희에게 연락하세요.",
     "promotionalSubscriptionDesc": "현재 평생 프로모션 구독을 보유하고 있습니다. 구독 변경에 대한 도움을 원하시면 support@pangea.chat으로 메시지를 보내세요.",
     "originalSubscriptionPlatform": "구매 플랫폼: {purchasePlatform}",
@@ -3048,7 +3038,6 @@
     "defaultSubscription": "판게아 채팅 구독",
     "freeTrial": "무료 체험",
     "total": "총계: ",
-    "noDataFound": "데이터를 찾을 수 없습니다",
     "bestCorrectionFeedback": "맞습니다!",
     "distractorFeedback": "그건 조금 틀렸어요.",
     "bestAnswerFeedback": "맞습니다!",
@@ -3164,9 +3153,7 @@
     "excelFile": "엑셀",
     "fileType": "파일 유형",
     "download": "다운로드",
-    "analyticsNotAvailable": "사용자 분석을 사용할 수 없습니다",
     "downloading": "다운로드 중...",
-    "failedFetchUserAnalytics": "사용자 분석 다운로드 실패",
     "whatIsTheMorphTag": "'{wordForm}'의 {morphologicalFeature}는 무엇입니까?",
     "dataAvailable": "데이터 가용성",
     "available": "이용 가능",
@@ -3259,24 +3246,14 @@
     "introductions": "소개",
     "announcements": "공지사항",
     "activities": "활동",
-    "access": "접근",
-    "howSpaceCanBeFound": "이 강좌를 찾는 방법",
     "private": "비공개",
-    "cannotBeFoundInSearch": "검색에서 찾을 수 없음",
     "public": "공개",
-    "visibleToCommunity": "\"강좌 찾기\"를 통해 더 넓은 판게아 채팅 커뮤니티에 표시됨",
-    "howSpaceCanBeJoined": "이 강좌에 참여하는 방법",
-    "canBeFoundVia": "다음 방법으로 찾을 수 있음:",
-    "canBeFoundViaInvitation": "• 초대",
-    "canBeFoundViaCodeOrLink": "• 코드 또는 링크",
-    "canBeFoundViaKnock": "• 요청 후 관리자 승인",
     "sendActivities": "활동 보내기",
     "directMessage": "개인 메시지",
     "newDirectMessage": "새 개인 메시지",
     "speakingExercisesTooltip": "말하기",
     "duration": "지속 시간",
     "transcriptionFailed": "오디오 전사 실패",
-    "aUserIsKnocking": "1명의 사용자가 강좌에 참여 요청을 하고 있어요",
     "usersAreKnocking": "{users}명의 사용자가 강좌에 참여 요청을 하고 있어요",
     "failedToFetchTranscription": "전사 정보를 가져오지 못했어요",
     "deleteEmptySpaceDesc": "이 과정은 모든 참가자에게 삭제됩니다. 이 작업은 취소할 수 없습니다.",
@@ -3298,9 +3275,7 @@
     "check": "확인",
     "unableToFindRoom": "해당 코드로 채팅 또는 과정을 찾을 수 없습니다. 다시 시도하세요.",
     "numCompletedActivities": "완료된 활동 수",
-    "viewingAnalytics": "{visible}/{users} 분석 보기",
     "request": "요청",
-    "requestAll": "모든 요청",
     "confirmMessageUnpin": "이 메시지의 고정을 해제하시겠습니까?",
     "pending": "보류 중",
     "inactive": "비활성",
@@ -3308,10 +3283,6 @@
     "finishedTheActivity": "🎯 {username}님이 이 활동을 마무리하셨습니다",
     "activitySummaryError": "활동 요약을 사용할 수 없습니다",
     "requestSummaries": "요약 요청",
-    "requestAccessTitle": "분석 접근 요청?",
-    "requestAccessDesc": "참가자 분석 보기 권한을 요청하시겠습니까?\n\n참가자가 동의하면, 이 강좌의 관리자는 다음을 볼 수 있습니다:\n    • 총 어휘 수\n    • 총 문법 개념\n    • 완료된 활동 세션 수\n    • 사용된 문법 개념, 맞게 또는 틀리게\n\n그들은 다음을 볼 수 없습니다:\n    • 강좌 외 채팅 메시지\n    • 어휘 목록",
-    "analyticsInactiveTitle": "비활성 사용자에게 요청을 보낼 수 없습니다",
-    "analyticsInactiveDesc": "이 기능이 도입된 이후로 로그인하지 않은 비활성 사용자는 요청을 볼 수 없습니다.\n\n사용자가 돌아오면 요청 버튼이 표시됩니다. 요청 버튼을 클릭하여 나중에 다시 요청할 수 있습니다.",
     "accessRequestedTitle": "분석 액세스 요청",
     "accessRequestedDesc": "요청한 관리자: {admin} \n\n“{space}”의 관리자가 귀하의 학습 분석을 보기를 요청하고 있습니다.\n\n동의하시면, 그들은 귀하의:\n    • 총 어휘\n    • 총 문법 개념\n    • 완료된 총 활동 세션\n    • 사용된 특정 문법 개념(정확하게 및 부정확하게)\n\n을 볼 수 있습니다.\n\n그들은 귀하의:\n    • 과정 외의 채팅 메시지\n    • 어휘 목록\n\n을 볼 수 없습니다.",
     "adminRequestedAccess": "관리자가 귀하의 분석 정보를 보기를 요청했습니다.",
@@ -3327,8 +3298,7 @@
     "inviteDesc": "사용자 이름, 코드 또는 링크로 초대",
     "editCourseDesc": "여기서 코스 제목, 설명 등을 편집할 수 있습니다.",
     "permissionsDesc": "초대할 수 있는 사용자, 메시지 보내기, 채팅 만들기 등의 권한을 설정하세요.",
-    "accessDesc": "코스를 공개하거나 비공개로 안전하게 설정할 수 있습니다!",
-    "deleteDesc": "코스는 관리자만 삭제할 수 있습니다. 이는 모든 사용자와 선택된 채팅을 삭제하는 파괴적인 작업입니다. 신중히 진행하세요.",
+    "deleteDesc": "코스 소유자만 코스를 삭제할 수 있습니다. 이 작업은 모든 사용자를 제거하고 코스 내의 선택된 모든 채팅을 삭제하는 파괴적인 작업입니다. 신중하게 진행하세요.",
     "whatNow": "이제 무엇을 할까요?",
     "chooseNextActivity": "다음 활동을 선택하세요!",
     "letsGo": "시작합시다",
@@ -3340,7 +3310,6 @@
     "inviteFriends": "친구 초대하기",
     "waitNotDone": "기다려, 아직 끝나지 않았어!",
     "waitingForOthersToFinish": "나머지 사람들이 끝내기를 기다리는 중...",
-    "generatingSummary": "채팅 분석 및 결과 생성 중",
     "pingParticipantsNotification": "{user}님이 {room}에서 활동 세션에 참여할 사용자를 찾고 있습니다",
     "course": "코스",
     "courses": "코스들",
@@ -3564,14 +3533,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3799,22 +3760,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3832,14 +3777,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4901,10 +4838,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5395,15 +5328,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5794,47 +5719,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5859,10 +5748,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5962,22 +5847,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6010,22 +5880,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6104,10 +5958,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6157,10 +6007,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6369,7 +6215,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "내일 다시 확인하여 활동 업데이트를 확인하세요.",
     "languageMismatchTitle": "언어 불일치",
     "languageMismatchDesc": "목표 언어가 이 활동의 언어와 일치하지 않습니다. 목표 언어를 업데이트하시겠습니까?",
     "reportWordIssueTooltip": "단어 정보 문제 신고",
@@ -6381,10 +6226,6 @@
     "leaveDesc": "이 공간과 그 안의 모든 채팅을 떠나기",
     "selectAll": "모두 선택",
     "deselectAll": "모두 선택 해제",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6455,7 +6296,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "DM이나 채팅이 없습니다. 검색어가 올바르게 입력되었는지 확인하세요.",
-    "activityAnalyticsTooltipBody": "이것은 검토 및 연습을 위한 저장된 활동입니다.",
     "numSavedActivities": "저장된 활동 수",
     "saveActivityTitle": "활동 저장",
     "saveActivityDesc": "잘했어요! 이 활동을 나중에 검토하고 연습하기 위해 저장하세요.",
@@ -6690,10 +6530,6 @@
     "zhTWDisplayName": "중국어 (번체)",
     "zuDisplayName": "줄루어",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7892,11 +7728,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "기본적으로 과정은 공개적으로 검색 가능하며 참여하려면 관리자 승인이 필요합니다. 언제든지 이러한 설정을 수정할 수 있습니다.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "어떤 언어를 배우고 있나요?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7914,11 +7745,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "녹음에 실패했습니다. 오디오 권한을 확인하고 다시 시도해 주세요.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8413,11 +8239,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "이메일 알림 활성화",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "학습 분석",
     "@learningAnalytics": {
         "type": "String",
@@ -8434,7 +8255,6 @@
     },
     "welcomeBackLogin": "다시 오신 것을 환영합니다! 이전에 {platform}으로 로그인하셨습니다.",
     "emailLoginMethod": "이메일",
-    "clickToAddEmail": "이곳을 클릭하여 이메일 주소를 추가하세요.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8444,10 +8264,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8771,11 +8587,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "다른 사람들이 당신의 강좌를 검색할 수 있도록 허용",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "채팅을 놓치지 마세요!",
     "enableNotificationsDesc": "Pangea Chat의 알림을 허용하고 언어 친구들과 연결 상태를 유지하세요!",
     "enableNotifications": "알림 허용",
@@ -8868,7 +8679,6 @@
     },
     "readingAssistanceTutorialCollectToken": "배우고 싶은 단어를 선택하세요",
     "requireAnalyticsAccessTitle": "참여를 위해 분석 접근 권한 필요",
-    "requireAnalyticsAccessDesc": "참여자는 이 과정에 참여하기 위해 학습 분석에 대한 접근 권한을 부여해야 합니다.",
     "analyticsAccessNoticeTitle": "분석 접근 권한 필요",
     "analyticsAccessNoticeDesc": "이 과정에 참여함으로써, 귀하는 관리자에게 귀하의 학습 분석에 대한 접근 권한을 부여하는 것에 동의합니다.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8876,10 +8686,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9040,16 +8846,11 @@
     },
     "chatDownloadDesc": "보낸 사람, 발송 날짜, 원본 메시지, 발송된 메시지 및 사용 유형을 포함하여 전체 메시지 기록을 다운로드합니다.",
     "analyticsDownloadDesc": "선택한 언어에 대한 개인 어휘 및 문법 분석을 다운로드합니다.",
-    "courseAnalyticsDownloadDesc": "공유된 분석이 있는 모든 과정 참가자에 대해 선택한 언어의 표제어 및 문법 사용을 다운로드합니다.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9117,28 +8918,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "발음 도구",
-    "audioTranscription": "AI 오디오 전사",
-    "visualLearnerSupport": "시각 학습자 지원",
-    "instantWritingTranslation": "즉각적인 글쓰기 번역",
     "personalizedPracticeExercises": "개인화된 연습 문제",
     "vocabularyFlashcards": "어휘 플래시카드",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9471,7 +9252,6 @@
     },
     "pageLabel": "{title} 페이지",
     "closeHint": "힌트 닫기",
-    "starListLabel": "저장된 활동 및 별",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9481,10 +9261,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9584,7 +9360,6 @@
     "welcome": "환영합니다",
     "courseRequest": "강의 요청",
     "onboarding": "온보딩",
-    "selectImageFromDevice": "장치에서 이미지 선택",
     "dinoAvatarLabel": "선글라스를 쓴 공룡",
     "bearAvatarLabel": "친근한 곰",
     "squidAvatarLabel": "헤드폰을 쓴 오징어",
@@ -9619,10 +9394,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9744,8 +9515,8 @@
     "rateActivityThanks": "피드백 감사합니다!",
     "activityRatingMeterLabel": "{percent}% 긍정적 ({count, plural, =1{1개 평가} other{{count}개 평가}})",
     "newActivityBadge": "새로운 활동",
-    "exitVocabPracticeSession": "현재 어휘 연습 세션 진행 상황은 저장되지 않습니다.",
-    "exitGrammarPracticeSession": "현재 문법 연습 세션 진행 상황은 저장되지 않습니다.",
+    "exitVocabPracticeSession": "현재 어휘 연습을 종료합니다. 획득한 XP는 유지되지만, 완료 보너스는 놓치게 됩니다.",
+    "exitGrammarPracticeSession": "현재 문법 연습을 종료합니다. 획득한 XP는 유지되지만, 완료 보너스는 놓치게 됩니다.",
     "activityFilterButtonsLabel": "레벨, 플레이어, 상태 필터 버튼",
     "mapFilterAllLevels": "모든 레벨",
     "mapFilterAllPlayers": "모든 플레이어",
@@ -9779,7 +9550,6 @@
     "readAloudNoVoiceAndroid": "기기에 고품질 {language} 음성이 아직 없습니다. 텍스트 음성 변환 엔진용 음성 데이터를 설치한 후 다시 시도하세요.",
     "readAloudOpenVoiceSettings": "음성 설정 열기",
     "streamingSttDegradedLiveBanner": "실시간 스크립트가 백업 서비스에서 실행 중입니다. 품질이 저하될 수 있으니 텍스트를 확인해 주세요.",
-    "streamingSttDegradedToBatchBanner": "현재 실시간 스크립트를 사용할 수 없습니다. 메시지는 실시간 편집 없이 일반적인 방식으로 스크립트 처리되었습니다. 복구 중입니다.",
     "streamingSttLanguageUnsupportedBanner": "이 언어는 아직 실시간 스크립트를 지원하지 않습니다. 현재 작업 중입니다.",
     "formLabel": "{name} 양식",
     "botDisplayName": "판게아 봇",
@@ -9801,7 +9571,6 @@
     "selectImageLabel": "이미지 선택",
     "userSearchTagsLabel": "검색 위치...",
     "courseDetails": "코스 상세 정보",
-    "objective": "목표",
     "pingedLabel": "핑됨",
     "mapFilterPlayerCount": "{count}명",
     "practiceFeedbackButtonTooltip": "이 연습 문제에 대한 문제 보고",
@@ -9816,7 +9585,7 @@
     "audioOnMessageClickToolName": "메시지 클릭 시",
     "audioOnMessageClickDescription": "메시지를 클릭하면 학습 언어로 소리 내어 읽습니다.",
     "audioSettingDisabledTitle": "{toolName} 오디오 비활성화됨",
-    "audioSettingDisabledBody": "학습 설정에서 {toolName} 오디오를 활성화할 수 있습니다",
+    "audioSettingDisabledBody": "오디오 설정에서 {toolName} 오디오를 활성화할 수 있습니다.",
     "audioSettingDisabledEnable": "활성화",
     "rejoinedTheActivity": "🔄 {username}님이 활동에 다시 참여했습니다",
     "shareAnalytics": "분석 공유",
@@ -9842,11 +9611,6 @@
     "courseSectionLearning": "배우기",
     "showMore": "더 보기",
     "showLess": "간략히 보기",
-    "countNewMessages": "{count, plural, =1{새 메시지 1개} other{새 메시지 {count}개}}",
-    "markAllRead": "모두 읽음으로 표시",
-    "usersAreTryingToJoinCourse": "사용자들이 회원님의 코스에 참여하려고 합니다",
-    "denyAllUsers": "모든 사용자 거부",
-    "denyAllKnocksDescription": "이 사용자들은 코스에서 거부됩니다. 언제든지 다시 참여를 시도할 수 있습니다.",
     "courseNameHint": "코스 이름",
     "typeCourseCodeToConfirm": "확인하려면 아래에 코스 코드 {code}를 입력하세요.",
     "typeCourseNameToConfirm": "확인하려면 아래에 코스 이름 {name}을 입력하세요.",
@@ -10014,7 +9778,6 @@
     "tutorialOpenSessions": "이것들은 다른 사람들이 하고 있는 활동입니다. 참여하여 채팅할 수 있지만, 즉시 응답하지 않을 수도 있다는 점을 알아두세요.",
     "tutorialActivityRoles": "이것들은 이 활동에서 할 수 있는 역할입니다. 관심 있는 것을 선택하세요!",
     "unlockActivitySummaries": "활동 요약 잠금 해제",
-    "upNext": "다음",
     "writingAssistanceSuggestion": "제안",
     "errorFetchingWordInfo": "단어 정보를 가져오지 못했습니다.",
     "contentCreatedBy": "제작자",
@@ -10102,17 +9865,9 @@
     "reportSent": "신고가 전송되었습니다",
     "reportNotSent": "신고를 보낼 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "reportPointerMessage": "{courseName}에서 메시지가 신고되었습니다. 안전을 참조하세요.",
-    "learningObjective": "학습 목표",
-    "learningObjectives": "학습 목표",
-    "missionNofM": "{count}개 중 {index}번째 미션",
-    "xpTowardObjective": "이 목표 달성까지 {threshold} XP 중 {xp} XP",
     "xpOfThreshold": "{threshold} XP 중 {xp} XP",
     "courseComplete": "코스 완료!",
-    "courseCompleteDesc": "이 코스의 {count}개 목표를 모두 완료했습니다. 배운 내용을 잊지 않도록 계속 연습하세요.",
-    "practiceObjective": "이 목표 연습하기",
     "otherActivities": "다른 활동",
-    "objectiveCircleComplete": "미션 {index}: 완료",
-    "objectiveCircleUpNext": "미션 {index}: 다음",
     "useActivityImageAsChatBackground": "활동 이미지를 채팅 배경으로 사용",
     "andCertifyIMeetTheMinimumAge": " 및 저는 13세 이상이거나, 해당 국가에서 요구하는 최소 연령(더 높은 경우) 이상임을 증명합니다.",
     "filteredNetworkBlockedTitle": "이 네트워크는 Pangea Chat을 차단하고 있습니다",
@@ -10132,8 +9887,6 @@
     "filteredNetworkMapBlocked": "이 네트워크는 지도를 차단합니다.",
     "callFullScreenTitle": "전체 화면으로 전화 수신",
     "callFullScreenMessage": "Pangea Chat이 닫혀 있는 동안 전화가 걸려왔지만, 휴대폰에 작은 알림만 표시되었습니다. 다음 전화부터는 휴대폰이 잠겨 있을 때도 전체 화면으로 벨이 울리도록 전체 화면 통화를 허용하세요.",
-    "callMicrophoneTitle": "통화에 마이크 사용",
-    "callMicrophoneMessage": "Pangea Chat은 잠금 화면에서 응답하는 통화를 포함하여 통화에 마이크가 필요합니다.",
     "callMicrophoneOffTitle": "통화가 연결되지 않았습니다",
     "callMicrophoneOffMessage": "Pangea Chat이 마이크를 사용할 수 없습니다. 설정을 탭하여 켜세요.",
     "goalsCompletedOfTotal": "{total}개의 목표 중 {earned}개 완료",
@@ -10162,7 +9915,6 @@
     "offlinePracticeNote": "오프라인입니다. 다시 연결되면 답변이 업로드됩니다.",
     "offlinePracticeSavedNote": "이 기기에 저장되었습니다. 다시 온라인 상태가 되면 XP가 업로드됩니다.",
     "offlinePracticeNothingSaved": "오프라인 연습을 할 만큼 이 기기에 저장된 내용이 충분하지 않습니다. 다시 온라인 상태가 되면 다시 시도해 주세요.",
-    "missionNumber": "미션 {index}",
     "xpToYourStar": "{xp} XP를 모아 별을 받으세요",
     "missionStarEarned": "별 획득!",
     "xpFromChats": "채팅 {xp}",
@@ -10171,8 +9923,6 @@
     "playMission": "플레이",
     "wordCount": "{count, plural, =1{단어 1개} other{단어 {count}개}}",
     "continueActivity": "계속하기",
-    "noObjectiveActivitiesYet": "이 목표에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
-    "objectiveNotInYourCourses": "이 목표는 회원님의 코스에 없습니다.",
     "objectiveActivityCount": "{count, plural, =0{아직 활동 없음} =1{활동 1개 플레이함} other{활동 {count}개 플레이함}}",
     "activityCompleted": "완료됨",
     "completedTimes": "{count}회 완료됨",
@@ -10180,8 +9930,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "대화 {xp}",
     "xpIncludingGoals": "목표에서 {xp} 포함",
-    "missionOtherLanguageNotice": "이 미션은 {language} 코스에서 진행됩니다. 이 미션 진행 상황은 {language}를 학습하는 동안에만 집계됩니다.",
-    "missionLanguageMismatchDesc": "이 미션은 {language} 코스에서 진행됩니다. 목표 언어를 {language}로 전환하시겠습니까?",
     "xpBySkillTitle": "기술별",
     "missionNextActivity": "다음 활동",
     "missionContinueActivity": "활동 계속하기",
@@ -10191,7 +9939,6 @@
     "otherCoursesSessions": "다른 코스 ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP 획득",
-    "currentMission": "현재 미션",
     "constructUseCorRADesc": "소리 내어 읽고 들음",
     "constructUseIncRADesc": "소리 내어 읽었지만 들리지 않음",
     "hearItFirstToolName": "먼저 듣기",
@@ -10203,39 +9950,25 @@
     "readAloudHeardAll": "모든 단어를 들었습니다!",
     "readAloudNotHeard": "{count, plural, =1{듣지 못한 단어 1개} other{듣지 못한 단어 {count}개}}",
     "readAloudTriesLeft": "{count, plural, =1{남은 시도 1회} other{남은 시도 {count}회}}",
-    "readAloudHeardTranscript": "들음: {transcript}",
     "readAloudTranscribeFailed": "녹음을 필사할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
-    "readAloudMicUnavailable": "사용 가능한 마이크가 없습니다. 대신 이 단어는 의미 연습입니다.",
     "readAloudExample": "예시",
     "readAloudStartOver": "다시 시작",
     "readAloudStarting": "마이크 준비 중…",
     "readAloudListening": "듣는 중…",
-    "readAloudTake": "{number}번째 시도",
     "videoWontPlayHere": "이 동영상은 여기에서 재생되지 않습니다.",
     "watchOnYoutube": "YouTube에서 시청",
-    "xpTowardMission": "이번 미션으로 {xp} XP 획득",
     "practiceStartWordCount": "{count, plural, =1{연습할 단어} other{연습할 단어}}",
     "practiceStartGrammarCount": "{count, plural, =1{연습할 문법 포인트} other{연습할 문법 포인트}}",
     "practiceStartExerciseTypes": "연습 유형",
     "analyticsSharedOnJoin": "{course}의 선생님들이 이제 학습 진행 상황을 볼 수 있습니다.",
     "sharedAnalyticsTitle": "학습 진행 상황 공유됨",
     "sharedAnalyticsDesc": "이 강좌의 선생님들이 학습 진행 상황을 볼 수 있습니다. 공유를 중지하려면 강좌를 나가세요.",
+    "sharedAnalyticsDescNoLeave": "이 강좌의 선생님들이 학습 진행 상황을 볼 수 있습니다.",
     "sharedAnalyticsNone": "어떤 강좌와도 학습 진행 상황을 공유하고 있지 않습니다.",
     "sharedAnalyticsOthersTitle": "내 진행 상황을 볼 수 있는 다른 사람",
     "removeAnalyticsAccess": "액세스 제거",
     "removeAnalyticsAccessDesc": "{name}님은 더 이상 회원님의 학습 진행 상황을 볼 수 없습니다.",
     "suggestMobileSignInSameAccount": "그런 다음 이 계정으로 앱에 로그인하세요.",
-    "focusMission": "이 미션 활동에 집중하기",
-    "missionNotYetOpen": "아직 열리지 않음",
-    "objectiveCircleClosed": "미션 {index}, 아직 열리지 않음",
-    "missionOpensOn": "{date}에 열림",
-    "missionOpensAfter": "미션 {index} 후에 열림",
-    "enterCityEarly": "일찍 입장하기",
-    "enterCityEarlyTitle": "{city}에 일찍 입장하시겠어요?",
-    "enterCityEarlyBody": "이 도시는 아직 열리지 않았습니다. 수업보다 먼저 이동하는 데는 비용이 발생합니다. 비용은 아직 결정 중이므로 현재는 청구되지 않습니다.",
-    "worldShipLabel": "{city}의 코스인 {course}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "방문한 {city}",
     "botJoinsIn": "판게아 봇이 {duration} 후에 참여합니다",
     "botIsJoining": "판게아 봇이 참여 중입니다…",
     "playWithBotNowTitle": "지금 판게아 봇과 플레이하시겠어요?",
@@ -10243,6 +9976,343 @@
     "keepWaiting": "계속 기다리기",
     "botTookSeatAfterAnHour": "이 세션은 한 시간 동안 열려 있었으므로 판게아 봇이 빈자리에 참여했습니다.",
     "botTookSeatAfterADay": "이 세션은 하루 이상 열려 있었으므로 판게아 봇이 빈자리에 참여했습니다. 메시지를 보내 시작하세요.",
+    "seatInviteTitle": "{course}에 참여하기",
+    "seatInviteYourCourse": "회원님의 코스",
+    "seatInviteEmailHint": "수업에서 회원님을 찾을 수 있도록 {email}을(를) 사용하세요.",
+    "seatInviteClaimed": "{course}에 참여하셨습니다.",
+    "seatInvitePendingApproval": "선생님의 승인을 기다리는 중입니다.",
+    "seatInviteDenied": "선생님이 이 계정의 코스 참여를 승인하지 않았습니다. 수업 코드를 계속 사용할 수 있습니다.",
+    "yourTeacher": "선생님",
+    "seatInviteNotLive": "이 초대장은 더 이상 유효하지 않습니다. 수업 코드를 계속 사용할 수 있습니다.",
+    "seatInviteAlreadyClaimed": "다른 초대장으로 이미 이 코스에 참여했습니다.",
+    "seatInviteFailed": "초대장을 열 수 없습니다. 나중에 다시 시도해 주세요.",
+    "subscriptionGracePeriodEndsOn": "결제에 실패했습니다. 유예 기간은 {date}에 종료됩니다.",
+    "changeBaseLanguageTitle": "기본 언어를 변경하시겠습니까?",
+    "changeBaseLanguageDesc": "앱 메뉴와 버튼이 {language}로 변경됩니다.",
+    "accountSetupFailedHelp": "계정을 설정할 수 없습니다. 연결 상태를 확인하고 다시 시도하거나, 로그아웃한 후 나중에 다시 로그인해 주세요.",
+    "onboardingOfflineError": "오프라인 상태입니다. 온라인 상태가 되면 다시 시도해 주세요.",
+    "activitySavedTo": "활동이 {page}에 저장되었습니다",
+    "joinCodeSaved": "코드 {code} 저장됨",
+    "joinCodeSavedExplanation": "가입하거나 로그인하시면 회원님을 추가해 드립니다.",
+    "discussionLabel": "토론",
+    "discussionCardSemantics": "토론: {title}",
+    "discussionJoined": "참여함",
+    "discussionAnswered": "답변함",
+    "joinTheDiscussion": "토론 참여하기",
+    "discussionClassmatesInRoom": "{count, plural, =1{1명의 급우가 이 토론에 참여 중입니다} other{{count}명의 급우가 이 토론에 참여 중입니다}}",
+    "discussionStartIt": "가장 먼저 토론을 시작해 보세요",
+    "discussionRemoved": "이 토론에 참여할 수 없습니다.",
+    "discussionJoinArriving": "참여 완료! 토론이 시작되면 바로 열립니다.",
+    "canDoAnalyticsTooltipBody": "활동과 연습으로 XP를 얻습니다.\n{canDo}에서 XP {xp}점을 얻으면 별 1개를 받습니다.",
+    "canDoStarListLabel": "{canDos} 및 저장된 활동",
+    "canDoNofM": "{canDo} {count}개 중 {index}개",
+    "xpOfThresholdTowardCanDo": "이 {canDo}를 위한 {threshold} XP 중 {xp} XP",
+    "courseCompleteCanDosDesc": "이 코스의 {count}개 {canDos}를 모두 완료했습니다. 배운 내용을 유지하려면 계속 연습하세요.",
+    "practiceCanDo": "이 {canDo} 연습하기",
+    "canDoCircleComplete": "{canDo} {index}: 완료",
+    "canDoCircleUpNext": "{canDo} {index}: 다음",
+    "canDoOtherLanguageNotice": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 이 {canDo}에 대한 진행 상황은 {language}를 학습하는 동안에만 계산됩니다.",
+    "canDoLanguageMismatchDesc": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 목표 언어를 {language}로 전환하시겠습니까?",
+    "noCanDoActivitiesYet": "이 {canDo}에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
+    "canDoNotInYourCourses": "이 {canDo}는 회원님의 코스에 없습니다.",
+    "currentCanDo": "현재 {canDo}",
+    "xpGainedTowardCanDo": "이 {canDo}를 위한 {xp} XP",
+    "endActivityGoalsLeftTitle": "활동을 종료할까요?",
+    "endActivityGoalsLeftMessage": "일부 목표가 완료로 표시되지 않았습니다.",
+    "endActivityFinishedAllGoals": "모든 목표를 완료했어요",
+    "endActivityJustEnd": "그래도 종료",
+    "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다.",
+    "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다",
+    "practiceChooseAType": "시작할 연습 유형을 선택하세요",
+    "protectedUnavailable": "지금은 사용할 수 없습니다. 나중에 다시 시도해 주세요.",
+    "managedByCourse": "{course}에서 관리 중",
+    "graduatedTitle": "졸업함",
+    "sessionFinished": "너무 늦었어요! 이 활동은 종료되었습니다.",
+    "scanQrCodeCameraDenied": "Pangea Chat에서 카메라를 사용할 수 없습니다. 대신 코드를 입력하거나 휴대폰 설정에서 카메라 접근을 허용하세요.",
+    "graduatedFromCourse": "{course} 과정을 수료했어요",
+    "graduatedYouKeep": "레벨, 별, 어휘는 그대로 유지돼요. 이 과정의 채팅도 계속 읽을 수 있어요.",
+    "graduatedYouCanNow": "이제 공개 과정에 참여하고 내 설정을 직접 바꿀 수 있어요.",
+    "protectedInCourse": "이 과정 안",
+    "protectedOutsideCourse": "이 과정 밖",
+    "protectedCourseChatsControl": "과정 채팅 및 세션",
+    "protectedOtherCoursesControl": "다른 과정 참여",
+    "graduatedNextCanDo": "다음 {canDo}(으)로 이동",
+    "seatInviteOtherEmailTitle": "{email} 대신 다른 주소를 사용하시나요?",
+    "seatInviteAppleApprovalNote": "Apple로 이메일을 숨기면 선생님의 승인이 필요합니다.",
+    "seatInviteOtherEmailApprovalMessage": "코스에는 참여할 수 있지만, 선생님이 이 주소를 승인해야 합니다.",
+    "seatInviteUseInvitedEmail": "{email} 사용",
+    "seatInviteContinueAnyway": "그래도 계속하기",
+    "protectedRefusedMessagesOutside": "이 코스 외부의 메시지는 꺼져 있습니다.",
+    "protectedRefusedCallsOutside": "이 코스 외부의 통화는 꺼져 있습니다.",
+    "protectedRefusedCoursesOutside": "다른 코스 참여는 꺼져 있습니다.",
+    "protectedRefusedMessages": "메시지가 꺼져 있습니다.",
+    "protectedRefusedCalls": "통화가 꺼져 있습니다.",
+    "protectedRefusedCourseChats": "코스 채팅 및 세션이 꺼져 있습니다.",
+    "courseChatsTurnedOff": "코스 채팅이 꺼져 있습니다. 다시 켜지거나 졸업할 때까지 잠겨 있습니다.",
+    "protectedRefusedTheirMessages": "이 사람에 대한 메시지가 꺼져 있습니다.",
+    "protectedRefusedTheirCalls": "이 사람에 대한 통화가 꺼져 있습니다.",
+    "protectedRefusedTheirCourseChats": "이 사람에 대한 코스 채팅 및 세션이 꺼져 있습니다.",
+    "protectedRefusedTheirCourses": "이 사람에 대한 다른 코스 참여가 꺼져 있습니다.",
+    "callTranscriptReasonNotCarrier": "{name}님의 통화는 이 기기가 아닌 다른 기기에서 녹음되었으므로, 이 기기에서는 대화록이 생성되지 않았습니다.",
+    "callTranscriptReasonTapFailed": "{name}님의 기기에서 통화 중 오디오를 녹음할 수 없었으므로, 말씀하신 내용이 전혀 기록되지 않았습니다.",
+    "callTranscriptReasonTapFailedPartial": "{name}님의 기기에서 통화 도중 오디오 녹음이 중단되어, 그 이후의 말씀하신 내용이 누락되었습니다.",
+    "callTranscriptReasonRecoveredPartial": "통화 중 {name}님의 기기에서 앱이 종료되었습니다. 종료되기 전에 저장된 내용만 여기에 있습니다.",
+    "playLevelTitle": "어떻게 플레이하시겠어요?",
+    "playLevelEasy": "쉬움",
+    "playLevelMedium": "보통",
+    "playLevelHard": "어려움",
+    "activityCallFull": "이 활동은 이미 가득 찼으므로 통화가 거절되었습니다.",
+    "activityCallJoinFailed": "이 통화에 대한 활동을 열 수 없었으므로 통화가 거절되었습니다.",
+    "activityCallIncoming": "활동: {title}",
+    "activityCallRecordingNotice": "이 통화는 활동에 기록되고 저장됩니다. 선생님을 포함한 활동의 모든 사람이 읽고 들을 수 있습니다.",
+    "activityCallSaving": "통화 저장 및 목표 확인 중",
+    "activityCallStillSaving": "통화가 아직 저장 중입니다. 나가셔도 자동으로 완료됩니다.",
+    "activityCallPartner": "통화",
+    "activityCallAgain": "다시 통화하기",
+    "activityCallAFriend": "친구에게 전화하기",
+    "activityCallImDone": "완료",
+    "activityCallPangeaBot": "판게아 봇에게 전화하기",
+    "botCallSayHello": "시작하려면 인사하세요",
+    "botCallShowCaptions": "자막",
+    "botCallHideCaptions": "자막 숨기기",
+    "botCallRepeatTooltip": "판게아 봇이 마지막 대사를 더 천천히 다시 말합니다",
+    "botCallHint": "힌트",
+    "botCallHintTooltip": "다음에 말할 수 있는 문장을 보여줍니다",
+    "callTimeLeft": "{time} 남음",
+    "botCallDailyCap": "오늘의 봇 통화 3회를 모두 사용했습니다. 내일 다시 시도하거나 친구에게 전화하세요.",
+    "botCallNotThisActivity": "이 활동은 봇과 함께 플레이할 수 없습니다.",
+    "botCallUnavailable": "봇이 지금은 전화를 받을 수 없습니다. 잠시 후 다시 시도하세요.",
+    "activityCallNotScoredTitle": "음성은 채점되지 않습니다",
+    "activityCallNotScoredMessage": "통화 중 말하는 내용을 채점하려면 Pro가 필요합니다. 그래도 통화하고 플레이할 수 있습니다.",
+    "activityCallAnyway": "그래도 통화하기",
+    "activityCallNotReachable": "아직 전화를 걸 수 없습니다. 앱을 열면 다시 시도하세요.",
+    "activityCallNoFriends": "아직 통화할 연락처가 없습니다. 먼저 누군가와 대화를 시작하세요.",
+    "playLevelEasyDescription": "번역, 문법, 단어 도움말이 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelMediumDescription": "단어 도움말만 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelHardDescription": "실시간 음성 통화입니다.",
+    "tutorialSequenceTitlePlayLevels": "레벨 선택",
+    "tutorialPlayLevels": "난이도가 높을수록 더 많은 XP를 얻습니다.",
+    "proFeatureListening": "듣기 연습 및 발음 가이드",
+    "proFeatureSpeaking": "실제와 같은 말하기 연습",
+    "proFeatureVoiceCalls": "실시간 AI 음성 통화",
+    "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말",
+    "leaveThisActivity": "이 활동을 떠나시겠어요?",
+    "subscriptionFreeUntilNoCard": "{date}까지 무료입니다. 등록된 카드가 없으므로, 그때 플랜이 종료됩니다.",
+    "subscriptionNoCardEndsOn": "등록된 카드가 없으므로, {date}에 플랜이 종료됩니다.",
+    "subscriptionFullPriceFrom": "{date}부터 정가({price})",
+    "subscriptionFullPriceFromDate": "{date}부터 정가",
+    "addACard": "카드 추가",
+    "fullPriceStruck": "정가 {price}",
+    "goals": "목표",
+    "activityQuestions": "질문",
+    "goalXpEach": "각 +{xp} XP",
+    "jumpToActivityMedia": "사진 또는 동영상으로 이동",
+    "allGoalsCompletedHint": "모든 목표 달성. 채팅이 끝나면 여기를 클릭하세요.",
+    "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
+    "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
+    "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요.",
+    "protectedRefusedMediaOutside": "이 코스 외부의 이미지와 동영상은 꺼져 있습니다.",
+    "protectedRefusedMedia": "이미지와 동영상은 꺼져 있습니다.",
+    "coursePlanNotChanged": "코스 계획이 변경되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "courseCanDoListNotSaved": "코스가 생성되었지만, {canDo} 목록이 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
+    "whoCanJoin": "누가 참여할 수 있나요?",
+    "approvalRequired": "승인 필요",
+    "courseAccessCodeNote": "코스 코드 또는 초대가 있는 학생은 무엇을 선택하든 즉시 참여할 수 있습니다.",
+    "requireAnalyticsAccessSummary": "학생들이 참여하면 학습 진행 상황을 공유합니다.",
+    "courseAccessProtected": "보호됨",
+    "courseKindPublicDesc": "학습을 위한 글로벌 커뮤니티입니다.\n코스 검색에 표시됩니다. 누구나 참여할 수 있습니다.",
+    "courseKindApprovalRequiredDesc": "등록이 제한된 온라인 학교용입니다.\n코스 검색에 표시됩니다. 참여자를 승인합니다.",
+    "courseKindPrivateDesc": "공개 등록이 없는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다.",
+    "courseKindProtectedDesc": "미성년자가 있는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다. 학생 계정은 이 코스에서 관리됩니다.",
+    "courseKindProtectedHow": "인증된 교육자만 교육자 대시보드에서 보호된 코스를 만들 수 있습니다.",
+    "courseKindProtectedLocked": "이 코스는 보호됩니다. 코스 종류는 교육자 대시보드에서만 변경할 수 있습니다.",
+    "signedInAs": "{account}으로 로그인됨",
+    "notYou": "본인이 아니신가요?",
+    "userRole": "역할",
+    "showEmojis": "이모티콘 표시",
+    "showTranscriptions": "스크립트 표시",
+    "readAloudMicUnavailableTitle": "사용 가능한 마이크 없음",
+    "readAloudMicUnavailableBody": "말하기 연습에는 마이크가 필요합니다. 이번 세션의 남은 시간 동안 소리 내어 읽을 단어는 의미 연습으로 대체됩니다.",
+    "practiceSkillPausedToday": "오늘 이 단어들을 이렇게 연습하셨습니다. 내일 다시 시도해 보세요.",
+    "practiceSkillNeedsConnection": "인터넷 연결이 필요합니다.",
+    "practiceSkillMeaningOnly": "이 연습은 의미만 다룹니다.",
+    "playLevelEasyTileLine": "전체 도움말",
+    "playLevelMediumTileLine": "단어 도움말",
+    "playLevelHardTileLine": "음성 통화",
+    "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요.",
+    "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
+    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다.",
+    "freeProCodeOffer": "{months, plural, =1{이 코드로 1개월 Pro를 무료로 이용할 수 있습니다.} other{이 코드로 {months}개월 Pro를 무료로 이용할 수 있습니다.}}",
+    "claimFreePro": "Pro 무료 이용하기",
+    "claimFreeProOnWeb": "웹에서 이용하기",
+    "freeProClaimed": "{date}까지 Pro를 이용할 수 있습니다.",
+    "alreadyHaveProUntil": "{date}까지 이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
+    "alreadyHavePro": "이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
+    "practiceGrammarName": "문법 이름",
+    "practiceCorrectionReview": "첨삭 복습",
+    "practiceGrammarTypeNothingNow": "지금은 연습할 내용이 없습니다. 계속 채팅하거나 내일 다시 시도해 보세요.",
+    "grammarPractice": "문법 연습",
+    "vocabPractice": "어휘 연습",
+    "courseInviteOtherEmailMessage": "그래도 코스에 참여하게 됩니다.",
+    "accountPausedByCourse": "{course}에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
+    "accountPausedByYourCourse": "회원님의 코스에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
+    "accountPausedByPangea": "Pangea에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 Pangea 지원팀에 문의하세요.",
+    "voiceMessageHoldOrTap": "음성 메시지를 녹음하려면 길게 누르거나 탭하세요",
+    "recordingHoldHint": "보내려면 손을 떼고, 취소하려면 왼쪽으로 미세요",
+    "recordingSending": "음성 메시지 보내는 중…",
+    "recordingSent": "음성 메시지 전송됨",
+    "recordingCanceled": "녹음 취소됨",
+    "recordingCheckWords": "녹음이 중지되었습니다. 내용을 확인한 후 보내세요.",
+    "recordingLetGoTooSoon": "녹음된 내용이 없습니다. 말하는 동안 계속 누르고 있거나, 한 번 탭하여 핸즈프리로 녹음하세요.",
+    "recordingNoSound": "녹음된 소리가 없어 전송되지 않았습니다. 마이크를 확인하고 다시 시도하세요.",
+    "recordingSendFailed": "음성 메시지를 보내지 못했습니다. 다시 시도할 수 있습니다.",
+    "recordingLiveWordsStopped": "실시간 전사가 중지되었지만, 녹음은 계속되고 있습니다. 메시지는 전송 시 전사됩니다.",
+    "recordingLimitReached": "5분 제한에 도달하여 녹음이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingInterrupted": "통화 또는 다른 앱으로 인해 녹음이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingMicrophoneStopped": "마이크 작동이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingMicrophoneOffTitle": "마이크가 꺼져 있습니다",
+    "recordingMicrophoneOffApp": "음성 메시지를 녹음하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
+    "recordingMicrophoneOffWeb": "음성 메시지를 녹음하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
+    "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요.",
+    "recordingPaused": "녹음 일시중지됨",
+    "activityCallSendChatRequest": "채팅 요청 보내기",
+    "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
+    "activityCallAcceptChatRequest": "채팅 요청 수락",
+    "cancelDescriptionPlanNotStarted": "유료 플랜이 아직 시작되지 않았으므로 요금이 청구되지 않습니다. 무료 체험은 {date}까지 계속됩니다.",
+    "callMicrophoneAskMessage": "Pangea Chat 통화에 마이크가 필요합니다. 탭하여 허용하세요.",
+    "courseInviteWelcomeHint": "코스가 기다리고 있어요. {email}으로 가입하거나 로그인하세요.",
+    "courseInviteSetUpForHint": "{email} 주소로 코스가 설정되었습니다.",
+    "invitedEmailFieldHint": "코스 초대장이 발송된 주소입니다.",
+    "modeTipVoiceMessage": "음성 메시지를 보내보세요. 말하기 연습으로 추가 XP를 얻을 수 있습니다.",
+    "modeTipWordEmoji": "단어를 탭하고 이모티콘을 추가하여 추가 XP를 얻으세요.",
+    "voiceAuto": "자동",
+    "voiceAutoDescription": "가장 적합한 음성",
+    "deviceVoicesHeader": "이 기기에서",
+    "deviceVoicesNote": "단어 및 소리 내어 읽기용. 듣기 버튼은 Pangea 음성을 유지합니다.",
+    "serverVoicesHeader": "Pangea 음성",
+    "voiceSample": "안녕하세요! 제 목소리는 이렇습니다.",
+    "playVoiceSample": "샘플 재생",
+    "noDeviceVoices": "이 기기에는 {language} 음성이 없습니다.",
+    "addYourPhoto": "사진 추가",
+    "safeProfilePhotoTip": "반 친구들이 보아도 괜찮은 사진을 선택하세요. 꼭 본인 얼굴일 필요는 없습니다.",
+    "aboutMeSuggestion": "무엇에 대해 이야기하는 것을 좋아하시나요? 취미, 음식, 음악, 여행 계획 등...",
+    "completeProfileNudge": "파트너들이 회원님을 알아볼 수 있도록 사진과 자기소개를 추가하세요.",
+    "orPickAnAvatar": "또는 아바타 선택",
+    "deviceOutOfStorageTitle": "기기 저장 공간 부족",
+    "deviceOutOfStorageBody": "Pangea Chat이 채팅을 열려면 여유 공간이 필요합니다. 불필요한 사진, 동영상 또는 앱을 삭제한 다음 {button}을(를) 탭하세요.",
+    "deviceStorageFailedTitle": "Pangea Chat이 채팅을 열 수 없습니다",
+    "deviceStorageFailedBody": "이 기기의 문제로 인해 Pangea Chat이 저장된 데이터를 열 수 없습니다. {button}을(를) 탭하세요. 문제가 해결되지 않으면 기기를 다시 시작하고 Pangea Chat을 다시 여세요.",
+    "owner": "소유자",
+    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다.",
+    "removeOwnerDescription": "이 사용자의 권한 수준을 낮추면 소유자 권한이 제거되므로 더 이상 관리자를 제거하거나 다른 소유자를 만들 수 없습니다.",
+    "sessionXpBoardOpen": "이번 세션의 모든 XP",
+    "sessionXpBoardTitle": "이번 세션 XP",
+    "sessionXpNotShown": "표시된 XP 없음",
+    "sessionXpBoardLoadFailed": "모든 XP를 로드할 수 없습니다. 학습자가 더 많은 XP를 얻으면 각 학습자의 XP가 표시됩니다.",
+    "goalMet": "목표 달성",
+    "courseCanDoListUnavailable": "이 코스의 {canDo} 목록을 지금은 사용할 수 없습니다. 잠시 후에 다시 시도해 주세요.",
+    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다.",
+    "courseCanDoListMissing": "이 코스에는 {canDo} 목록이 없습니다.",
+    "confirmCourseQuestPrompt": "이 코스의 계획인 “{planName}”에서 설정하시겠습니까?",
+    "confirmCourseQuest": "이 코스 계획 사용",
+    "botCallMicrophoneOffApp": "Pangea Bot에 전화하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
+    "botCallMicrophoneOffWeb": "Pangea Bot에 전화하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
+    "activitySummaryReadingChat": "대화 읽는 중",
+    "activitySummaryCheckingGoals": "목표 확인 중",
+    "activitySummaryCheckingAnswers": "답변 확인 중",
+    "activitySummaryWritingFeedback": "피드백 작성 중",
+    "courseLanguageLocked": "학생들이 이 코스에 참여했으므로, 플랜은 동일한 언어의 다른 플랜으로만 변경할 수 있습니다.",
+    "courseLanguageLockedTo": "학생들이 이 코스에 참여했으므로, {language} 플랜만 표시됩니다.",
+    "proGiftTitle": "Pro를 이용 중입니다!",
+    "proGiftFromTeacher": "선생님으로부터의 선물",
+    "proGiftFromPangeaChat": "Pangea Chat으로부터의 선물",
+    "proGiftUntil": "{date}까지 이용 가능",
+    "proGiftNoEnd": "만료일 없이 계속 이용 가능",
+    "showAllLevels": "모든 레벨 표시",
+    "noCoursesAtLevel": "{level} 레벨에는 아직 코스가 없습니다.",
+    "emailSentTo": "{address}으로 전송됨",
+    "emailGroupPeople": "다른 사람이 회원님에게 연락할 때",
+    "emailGroupPangea": "Pangea의 알림 및 소식",
+    "emailGroupTeachers": "선생님용",
+    "emailPauseAllTitle": "모든 알림 및 소식 일시 중지",
+    "emailPauseAllDesc": "다른 사람이 회원님에게 메시지를 보내거나 코스에 초대할 때 이메일은 계속 수신됩니다.",
+    "emailNotSentWhilePaused": "일시 중지된 동안에는 전송되지 않습니다.",
+    "emailMissedMessagesTitle": "부재중 메시지",
+    "emailMissedMessagesDesc": "다른 사람이 회원님에게 메시지를 보냈지만 앱을 열지 않았을 때",
+    "emailCourseInvitesTitle": "코스 초대",
+    "emailCourseInvitesDesc": "선생님이 회원님을 코스에 초대할 때",
+    "emailActivityRemindersTitle": "활동 알림",
+    "emailActivityRemindersDesc": "시작한 활동이나 열려 있는 세션으로 돌아오도록 알려줍니다.",
+    "emailSuggestionsTitle": "제안",
+    "emailSuggestionsDesc": "다음에 연습할 내용에 대한 아이디어입니다.",
+    "emailClassMessagesTitle": "수업 메시지",
+    "emailClassMessagesDesc": "선생님이 주간 보고서와 같이 Pangea를 통해 보내는 메모입니다.",
+    "emailGettingStartedTitle": "시작하기",
+    "emailGettingStartedDesc": "계정을 설정하는 동안의 팁입니다.",
+    "emailProOffersTitle": "Pangea Pro 혜택",
+    "emailProOffersDesc": "Pangea Pro 체험 및 혜택입니다.",
+    "emailNewsTitle": "Pangea 소식",
+    "emailNewsDesc": "새로운 기능 및 공지사항입니다.",
+    "emailCourseSetupTitle": "코스 설정 도움말",
+    "emailCourseSetupDesc": "코스 생성 및 설정 지원",
+    "emailWeeklyClassReportTitle": "주간 수업 보고서",
+    "emailWeeklyClassReportDesc": "수업의 주간 요약입니다.",
+    "emailAccountAlwaysSent": "비밀번호 재설정과 같은 계정 관련 이메일은 항상 전송됩니다.",
+    "emailNoAddressTitle": "이 계정에 이메일 주소가 없습니다.",
+    "emailNoAddressBody": "다른 사람이 회원님에게 메시지를 보낼 때 알림과 같이 Pangea에서 이메일을 받으려면 이메일 주소를 추가하세요.",
+    "emailAddAddress": "이메일 주소 추가",
+    "emailUndeliverableTitle": "일부 이메일이 보류 중입니다",
+    "emailUndeliverableBody": "회원님의 주소로 대부분의 이메일 전송이 중단되었으므로, 아래에서 모든 항목이 켜지지 않을 수 있습니다. 주소가 잘못된 경우 변경하세요.",
+    "emailChangeAddress": "이메일 주소 변경",
+    "emailLoadErrorTitle": "이메일 설정을 로드할 수 없습니다.",
+    "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요.",
+    "writingAssistanceChoicesDescription": "선택지를 고르세요. 일부는 맞고, 일부는 틀리며, 때로는 두 개 이상이 맞을 수도 있습니다.",
+    "translatingLabel": "번역 중…",
+    "botCallRepeat": "반복",
+    "contentByCreator": "{name} 제작",
+    "turnPhoneUpright": "Pangea Chat을 사용하려면 휴대폰을 똑바로 세우세요",
+    "goalHint": "힌트",
+    "goalProgress": "목표 진행률",
+    "protectedNowManages": "{course}에서 이제 회원님의 계정을 관리합니다.",
+    "protectedNowManagesWho": "{teacher}님이 이 코스를 보호 코스로 설정했습니다. 코스 선생님이 코스 외부에서 할 수 있는 작업을 결정하며, 선생님만 회원님을 졸업시킬 수 있습니다.",
+    "protectedAlsoManagedBy": "회원님의 계정은 {courses}에서도 관리합니다. 설정이 다른 경우, 더 엄격한 설정이 적용됩니다.",
+    "reviewRequest": "검토",
+    "lockedItemLabel": "{name}, 잠김",
+    "welcomeSlideOfCount": "{count}개 중 {index}번째 슬라이드",
+    "welcomePauseSlides": "슬라이드 일시정지",
+    "welcomePlaySlides": "슬라이드 재생",
+    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요.",
+    "goalStatusInProgress": "목표 진행 중",
+    "goalStatusNotStarted": "목표 시작 안 됨",
+    "courseNumberLabel": "기다리는 중: {count}",
+    "missionConversation": "대화",
+    "xpToNextStar": "다음 스타까지 {xp} / {threshold} XP",
+    "canDoCompletedActivities": "완료된 활동 ({num})",
+    "canDoIncludedIn": "포함된 항목",
+    "courseItinerary": "일정",
+    "changeCoursePlan": "코스 계획 변경",
+    "changeCoursePlanConfirmTitle": "코스 계획을 변경하시겠습니까?",
+    "changeCoursePlanConfirmMessage": "학생들이 이 코스에 참여했으며 이미 진행 중일 수 있습니다. 계획을 변경하면 학생들이 진행 중인 {canDos}가 대체됩니다.",
+    "editCurriculumInDashboard": "교육자이신가요? {dashboard}에서 코스 커리큘럼을 편집할 수 있습니다.",
+    "xpKindGoals": "의사소통 목표",
+    "xpKindTextMessaging": "문자 메시지",
+    "xpKindVoiceMessages": "음성 메시지",
+    "xpKindCalls": "음성/영상 통화",
+    "xpKindPracticeExercises": "연습 문제",
+    "openCanDoPage": "{canDo} 페이지 열기",
+    "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다.",
+    "missionNotYetOpen": "아직 열리지 않음",
+    "missionOpensOn": "{date}에 열림",
+    "enterCityEarly": "일찍 입장하기",
+    "enterCityEarlyTitle": "{city}에 일찍 입장하시겠어요?",
+    "enterCityEarlyBody": "이 도시는 아직 열리지 않았습니다. 수업보다 먼저 이동하는 데는 비용이 발생합니다. 비용은 아직 결정 중이므로 현재는 청구되지 않습니다.",
+    "worldShipLabel": "{city}의 코스인 {course}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "방문한 {city}",
     "worldPublicShipLabel": "{city}의 공개 코스인 {course}에 참여할 수 있습니다.",
     "worldCardClose": "{name} 카드 닫기",
     "worldCardSlide": "{count}개 중 {index}번째",
@@ -10256,15 +10326,7 @@
     "worldShipOpenCourse": "공개 코스",
     "worldCityLockedLabel": "{city}, 아직 이용할 수 없습니다.",
     "worldCityNoCourseHere": "탐색하려면 여기에서 코스에 참여하세요.",
-    "subscriptionGracePeriodEndsOn": "결제에 실패했습니다. 유예 기간은 {date}에 종료됩니다.",
-    "changeBaseLanguageTitle": "기본 언어를 변경하시겠습니까?",
-    "changeBaseLanguageDesc": "앱 메뉴와 버튼이 {language}로 변경됩니다.",
-    "accountSetupFailedHelp": "계정을 설정할 수 없습니다. 연결 상태를 확인하고 다시 시도하거나, 로그아웃한 후 나중에 다시 로그인해 주세요.",
-    "onboardingOfflineError": "오프라인 상태입니다. 온라인 상태가 되면 다시 시도해 주세요.",
-    "activitySavedTo": "활동이 {page}에 저장되었습니다",
-    "joinWithYourCode": "코드로 참여하기",
-    "joinCodeJoinExplanation": "로그인 또는 가입하시면 회원님의 코드를 사용하여 자동으로 추가해 드립니다.",
-    "joinCodeLabel": "코드",
-    "joinCodeSaved": "코드 {code} 저장됨",
-    "joinCodeSavedExplanation": "가입하거나 로그인하시면 회원님을 추가해 드립니다."
+    "focusMission": "이 {canDo}의 활동에 집중하세요",
+    "objectiveCircleClosed": "{canDo} {index}, 아직 열리지 않았습니다",
+    "missionOpensAfter": "{canDo} {index} 후에 열립니다"
 }

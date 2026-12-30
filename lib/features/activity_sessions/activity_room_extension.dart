@@ -1,9 +1,11 @@
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -77,6 +79,59 @@ extension ActivityRoomExtension on Room {
           )?.content[ActivitySessionConstants.versionId]
           as String?;
 
+  /// How this session is played, as its starter chose (`play_level` on the
+  /// `pangea.activity_plan` state event). Absent or unknown reads as easy, so
+  /// every room that is not an activity session reads as easy too.
+  PlayLevel get playLevel => PlayLevel.fromValue(
+    getState(
+      PangeaEventTypes.activityPlan,
+    )?.content[ActivitySessionConstants.playLevel],
+  );
+
+  /// Whether this session saved a [playLevel] when it started.
+  bool get hasSavedPlayLevel =>
+      getState(
+        PangeaEventTypes.activityPlan,
+      )?.content[ActivitySessionConstants.playLevel] !=
+      null;
+
+  /// What one fully earned goal pays in this session, as saved when it
+  /// started (`goal_xp` on the `pangea.activity_plan` state event).
+  int get goalXp => PlayLevel.goalXpFromStored(
+    getState(
+      PangeaEventTypes.activityPlan,
+    )?.content[ActivitySessionConstants.goalXp],
+  );
+
+  /// Whether this session saved [goalXp] when it started. One made before it
+  /// was saved did not, and its goals leave no `GoalRecord`.
+  bool get hasSavedGoalXp =>
+      getState(
+        PangeaEventTypes.activityPlan,
+      )?.content.containsKey(ActivitySessionConstants.goalXp) ??
+      false;
+
+  /// Whether this session saved which Can-Do it counts toward when it started
+  /// (`can_do_id` on the `pangea.activity_plan` state event): one, or null for
+  /// none. Without it, a session made before Can-Dos were saved counts toward
+  /// every Can-Do the learner's courses credit its activity to.
+  bool get hasSavedCanDo {
+    final content = getState(PangeaEventTypes.activityPlan)?.content;
+    return savedCanDoId != null ||
+        (content != null &&
+            content.containsKey(ActivitySessionConstants.canDoId) &&
+            content[ActivitySessionConstants.canDoId] == null);
+  }
+
+  /// The one Can-Do this session counts toward, or null when it counts toward
+  /// none or saved nothing usable ([hasSavedCanDo] tells the two apart).
+  String? get savedCanDoId => switch (getState(
+    PangeaEventTypes.activityPlan,
+  )?.content[ActivitySessionConstants.canDoId]) {
+    final String id when id.isNotEmpty => id,
+    _ => null,
+  };
+
   /// The course-space id this session pinned at creation (the `source_course_id`
   /// on the `pangea.activity_plan` state event), or null when it was launched
   /// outside a course. The SPECIFIC launching course space — not an arbitrary
@@ -100,10 +155,14 @@ extension ActivityRoomExtension on Room {
 
   bool get showActivityChatUI {
     // Keyed off the room type, not plan hydration, so the activity shell shows
-    // immediately while the reference plan loads.
+    // immediately while the reference plan loads. A discussion room's seats
+    // are written only by the server, so its roles are locked on purpose
+    // (synapse `discussion_room`) and say nothing about the room's kind.
     return isActivitySession &&
-        powerForChangingStateEvent(PangeaEventTypes.activityRole) == 0 &&
-        powerForChangingStateEvent(PangeaEventTypes.activitySummary) == 0;
+        (isDiscussionRoom ||
+            (powerForChangingStateEvent(PangeaEventTypes.activityRole) == 0 &&
+                powerForChangingStateEvent(PangeaEventTypes.activitySummary) ==
+                    0));
   }
 
   bool get isActivitySession {

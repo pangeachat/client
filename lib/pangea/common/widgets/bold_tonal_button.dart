@@ -4,7 +4,7 @@ import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 
 /// The course page's secondary action (#9420): a light-purple
 /// (secondary container) pill on a pressable lip with a bold label, so it
-/// reads as a button beside the Mission card's solid Play rather than as a
+/// reads as a button beside the Mission card's solid Conversation rather than as a
 /// flat tonal chip. With no [label] it draws a circle around [icon] alone.
 class BoldTonalButton extends StatelessWidget {
   final IconData? icon;
@@ -75,19 +75,24 @@ class BoldTonalButton extends StatelessWidget {
                 spacing: 6.0,
                 children: [
                   if (icon != null) Icon(icon, size: iconSize, color: ink),
+                  // The pill keeps its height at every text size (#9948): the
+                  // text grows until it fills the pill, then stops.
                   if (label != null)
                     Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: ink,
-                          fontWeight: FontWeight.w800,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                     ),
-                  ?trailing,
+                  if (trailing != null)
+                    FittedBox(fit: BoxFit.scaleDown, child: trailing),
                 ],
               ),
             ),

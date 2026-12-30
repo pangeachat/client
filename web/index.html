@@ -13,8 +13,9 @@
        argument is ignored, and an installed app still gets the link through
        the Universal Links banner Safari shows on its own. "View" goes to the
        App Store. Safari-only by Apple's design: Chrome, Firefox and in-app
-       browsers on iOS never render it (joining-courses.instructions.md,
-       Deep Linking). -->
+       browsers on iOS never render it, and Safari hides it in Private
+       Browsing, so the "Open in app" bar at the end of <body> shows on iOS
+       too (joining-courses.instructions.md, Deep Linking). -->
   <meta name="apple-itunes-app" content="app-id=1445118630">
   <script>
     (function () {
@@ -111,7 +112,8 @@
               sw_controller: (sw.controller && sw.controller.scriptURL) || 'unknown',
               build_channel: /^[0-9a-f]{8}$/.test(release) ? 'ci' : 'local'
             },
-            request: { url: location.href, headers: { 'User-Agent': navigator.userAgent } }
+            // No query: it can carry a seat invitation's id.
+            request: { url: location.origin + location.pathname, headers: { 'User-Agent': navigator.userAgent } }
           };
           var body = JSON.stringify({ event_id: id, sent_at: new Date().toISOString() })
             + '\n{"type":"event"}\n' + JSON.stringify(ev);
@@ -240,6 +242,175 @@
     })();
   </script>
 
+  <!-- Keeps network images from turning black the second time they show
+       (#9891). Flutter 3.47's web engine empties an <img> it decoded
+       (src = '') once the last ui.Image made from it is disposed, but one
+       element can back several of them: cached_network_image decodes a cached
+       image again each time it is shown again, and Firefox and Safari decode
+       image bytes through an <img> too. The newer image then draws black
+       (flutter/flutter#191800). This leaves a loaded engine image alone, as
+       Flutter 3.41 did; the browser frees it once nothing holds it. Remove it
+       once the engine no longer empties a shared element. -->
+  <script>
+    (function () {
+      var src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        enumerable: src.enumerable,
+        get: src.get,
+        set: function (value) {
+          // The engine's own images: never in the page, loaded with CORS and
+          // decoded off the main thread. One still loading may be emptied,
+          // which cancels its download.
+          var loadedEngineImage = !this.isConnected &&
+            this.crossOrigin === 'anonymous' &&
+            this.decoding === 'async' &&
+            this.complete;
+          if (value === '' && loadedEngineImage) return;
+          src.set.call(this, value);
+        },
+      });
+    })();
+  </script>
+
+  <!-- Lets sound start without a tap, after the learner's first tap (#9994).
+       iPhone browsers (Safari and Chrome alike) refuse to start an audio
+       element or a speech utterance unless a tap started it: a new element
+       played from a sync event, like a bot reply arriving, fails with
+       NotAllowedError, and speech is dropped without any error. An element
+       that once played inside a tap may play later without one, and so may
+       speech. So the first tap plays a moment of silence on each of these
+       long-lived elements and speaks an empty utterance, and the app plays
+       automatic sound through these elements (unlocked_web_audio.dart)
+       rather than creating new ones. The handler must run inside the
+       browser's own tap event, which is why it lives here and not in Dart.
+       Checked in iPhone Safari: a new element is refused 25 s after a tap,
+       an element unlocked by that tap plays. -->
+  <script>
+    (function () {
+      // 50 ms of silence as an 8 kHz, 8-bit mono WAV.
+      var SILENCE = (function () {
+        var samples = 400;
+        var bytes = new Uint8Array(44 + samples);
+        var view = new DataView(bytes.buffer);
+        function text(offset, value) {
+          for (var i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
+        }
+        text(0, 'RIFF'); view.setUint32(4, 36 + samples, true); text(8, 'WAVEfmt ');
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+        view.setUint32(24, 8000, true); view.setUint32(28, 8000, true);
+        view.setUint16(32, 1, true); view.setUint16(34, 8, true);
+        text(36, 'data'); view.setUint32(40, samples, true);
+        bytes.fill(128, 44);
+        var binary = '';
+        bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+        return 'data:audio/wav;base64,' + btoa(binary);
+      })();
+      var GESTURES = ['touchend', 'pointerup', 'mousedown', 'keydown'];
+      // One element per kind of sound, so a chime never cuts off a reply.
+      var channels = { tts: new Audio(), effects: new Audio() };
+      // The pending play of each channel, settled false when cut off.
+      var pending = {};
+      var unlocked = false;
+
+      function settle(name, value) {
+        var p = pending[name];
+        if (!p) return;
+        delete pending[name];
+        p.done(value);
+      }
+
+      function unlock() {
+        if (unlocked) return;
+        unlocked = true;
+        GESTURES.forEach(function (type) {
+          document.removeEventListener(type, unlock, true);
+        });
+        Object.keys(channels).forEach(function (name) {
+          // A channel already playing was started by a tap, so it is unlocked.
+          if (pending[name]) return;
+          var audio = channels[name];
+          audio.src = SILENCE;
+          var started = audio.play();
+          // silent-ok: a refused unlock leaves the channel as it was; the app
+          // reports the refusal when it next plays on it.
+          if (started) started.catch(function () {});
+        });
+        if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+        }
+      }
+
+      GESTURES.forEach(function (type) {
+        document.addEventListener(type, unlock, true);
+      });
+
+      window.pangeaUnlockedAudio = {
+        // Resolves true when [url] plays to its end, false when stop() or a
+        // later play() cuts it off; rejects when the browser will not play it.
+        play: function (name, url, rate, volume) {
+          var audio = channels[name];
+          settle(name, false);
+          return new Promise(function (resolve, reject) {
+            var entry = { playing: false };
+            function cleanup() {
+              audio.removeEventListener('playing', onPlaying);
+              audio.removeEventListener('pause', onPause);
+              audio.removeEventListener('ended', onEnded);
+              audio.removeEventListener('error', onError);
+            }
+            function onPlaying() { entry.playing = true; }
+            // A pause nobody here asked for (a phone call, Control Center, a
+            // media key) cuts the sound off; without this the promise would
+            // wait for an end that never comes, and so would the app's
+            // read-aloud queue. Two pauses are not that: the one the browser
+            // fires as a clip reaches its end, and the one the previous clip
+            // leaves queued when a new source replaces it, which arrives
+            // before this clip is playing.
+            function onPause() {
+              if (pending[name] !== entry || !entry.playing || audio.ended) return;
+              settle(name, false);
+            }
+            function onEnded() {
+              if (pending[name] === entry) settle(name, true);
+            }
+            function onError() {
+              var error = audio.error;
+              if (pending[name] !== entry) return;
+              delete pending[name];
+              cleanup();
+              reject(new Error('Audio element error ' + (error ? error.code : 'unknown')));
+            }
+            entry.done = function (value) {
+              cleanup();
+              resolve(value);
+            };
+            pending[name] = entry;
+            audio.addEventListener('playing', onPlaying);
+            audio.addEventListener('pause', onPause);
+            audio.addEventListener('ended', onEnded);
+            audio.addEventListener('error', onError);
+            audio.src = url;
+            audio.defaultPlaybackRate = rate;
+            audio.playbackRate = rate;
+            audio.volume = volume;
+            audio.play().catch(function (error) {
+              if (pending[name] !== entry) return;
+              delete pending[name];
+              cleanup();
+              reject(error);
+            });
+          });
+        },
+        stop: function (name) {
+          var audio = channels[name];
+          audio.pause();
+          settle(name, false);
+        },
+      };
+    })();
+  </script>
+
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
 </head>
@@ -261,25 +432,40 @@
   </script>
 
   <!-- #Pangea -->
-  <!-- Android "Open in app" banner. There is deliberately NO automatic
+  <!-- "Open in app" bar, Android and iOS. There is deliberately NO automatic
        store/scheme bounce from the page: browsers block JS navigations to
        app schemes (including intent://) without a user tap, so the old
        `pangea://` + timer pattern failed silently (#7830). The automatic
-       leg is OS-level Android App Links instead (AndroidManifest, #8031):
-       links tapped OUTSIDE the browser open the installed app directly.
-       This bar covers browser landings: the tap is an intent:// URL for the
-       pangea:// scheme, which the app accepts on every path (App Links leave
-       the sign-in pages to the browser, #9441), so it opens the installed
-       app at the current route and falls back to the
-       Play Store natively in Chromium browsers; non-Chromium (Firefox)
-       gets a plain Play Store link. Shown on every path — the tap carries
-       the route, so a deep link no longer costs its payload
-       (joining-courses.instructions.md, Deep Linking). iOS gets the native
-       Smart App Banner (the meta in <head>). -->
+       leg is OS-level instead (Android App Links, #8031; iOS Universal
+       Links): links tapped OUTSIDE the browser open the installed app
+       directly. This bar covers browser landings, on every path
+       (joining-courses.instructions.md, Deep Linking).
+       Android: the tap is an intent:// URL for the pangea:// scheme, which
+       the app accepts on every path (App Links leave the sign-in pages to
+       the browser, #9441), so it opens the installed app at the current
+       route and falls back to the Play Store natively in Chromium browsers;
+       non-Chromium (Firefox) gets a plain Play Store link.
+       iOS: the tap is a plain App Store link. iOS has no intent:// (a
+       pangea:// link with no app installed is a Safari error, with no
+       fallback), and a same-domain link does not fire Universal Links, so
+       the bar installs and the route is not carried. The bar is here
+       because the Smart App Banner (the meta in <head>) is Safari-only and
+       Safari hides it in Private Browsing and after one dismissal; in
+       normal Safari both show.
+       The bar lies over the top of the Flutter view. The app finds it by
+       its id and keeps its own content below it for as long as it is in the
+       page (open_in_app_bar_height_web.dart, #10373), so add it before the
+       engine starts and remove it, not hide it, when it is closed. -->
   <script>
     (function () {
       const ua = navigator.userAgent || '';
-      if (!/android/i.test(ua)) return;
+      const isAndroid = /android/i.test(ua);
+      // iPadOS Safari reports itself as a Mac; touch points tell them apart.
+      const isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+        (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
+      if (!isAndroid && !isIOS) return;
+      // One key for both platforms: renaming it would re-show the bar to
+      // everyone on Android who dismissed it.
       const KEY = 'pangea-play-banner-dismissed-at';
       try {
         const dismissedAt = parseInt(localStorage.getItem(KEY) || '0', 10);
@@ -288,16 +474,22 @@
 
       const playUrl =
         'https://play.google.com/store/apps/details?id=com.talktolearn.chat';
+      const appStoreUrl = 'https://apps.apple.com/app/id1445118630';
       // intent:// is a Chromium-ism; Firefox et al get the store link.
       const isChromium = /chrome\/\d/i.test(ua);
-      const href = isChromium
-        ? 'intent://' + window.location.host + window.location.pathname +
-          window.location.search + '#Intent;scheme=pangea;' +
-          'package=com.talktolearn.chat;S.browser_fallback_url=' +
-          encodeURIComponent(playUrl) + ';end'
-        : playUrl;
+      const href = isIOS
+        ? appStoreUrl
+        : isChromium
+          ? 'intent://' + window.location.host + window.location.pathname +
+            window.location.search + '#Intent;scheme=pangea;' +
+            'package=com.talktolearn.chat;S.browser_fallback_url=' +
+            encodeURIComponent(playUrl) + ';end'
+          : playUrl;
+      // The label says what the tap does: on iOS it only reaches the store.
+      const label = isIOS ? 'Get the app' : 'Open in app';
 
       const bar = document.createElement('div');
+      bar.id = 'pangea-app-bar';
       bar.setAttribute('style',
         'position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;' +
         'align-items:center;gap:12px;padding:10px 12px;background:#1f1a2e;' +
@@ -306,10 +498,12 @@
       bar.innerHTML =
         '<span style="flex:1">Pangea Chat is better in the app</span>' +
         '<a style="background:#7761d6;color:#fff;text-decoration:none;' +
-        'padding:8px 14px;border-radius:20px;font-weight:600">Open in app</a>' +
+        'padding:8px 14px;border-radius:20px;font-weight:600"></a>' +
         '<button aria-label="Dismiss" style="background:none;border:none;' +
         'color:#fff;font-size:18px;padding:4px 8px;cursor:pointer">×</button>';
-      bar.querySelector('a').setAttribute('href', href);
+      const link = bar.querySelector('a');
+      link.setAttribute('href', href);
+      link.textContent = label;
       bar.querySelector('button').addEventListener('click', function () {
         try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
         bar.remove();

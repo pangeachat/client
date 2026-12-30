@@ -15,14 +15,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_rating_store.dart';
+import 'package:fluffychat/features/authentication/device_storage_exception.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
+import 'package:fluffychat/features/languages/intl_locale_data_fallback.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/navigation/workspace_screen_tracker.dart';
+import 'package:fluffychat/features/notifications/nse_session.dart';
+import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/pangea/common/config/env_loader.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/routes/startup/device_storage_failure_app.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -54,6 +61,10 @@ Future<void> _main() async {
   // No-op off web.
   usePathUrlStrategy();
 
+  // The teacher dashboard's request for this app's sign-in (admin-dash#235),
+  // read before the router rewrites the address. No-op off web.
+  SharedSignIn.readRequest();
+
   // #Pangea
   try {
     await EnvLoader.load();
@@ -75,10 +86,13 @@ Future<void> _main() async {
 
   if (PlatformInfos.isWeb) ShowMenuLongPressBridge.install();
 
+  await PAuthGaurd.stashInvitationAtStart();
+
   await Future.wait([
     ErrorHandler.initialize(),
     PLanguageStore.initialize(),
     GoogleAnalytics.initialize(),
+    IntlLocaleDataFallback.register(),
   ]);
 
   ///
@@ -115,7 +129,11 @@ Future<void> _main() async {
   // Pangea#
 
   Logs().nativeColors = !PlatformInfos.isIOS;
-  final clients = await ClientManager.getClients(store: store);
+  final clients = await _getClientsOnceStorageWorks(store);
+  // Shared sign-out with the teacher dashboard (admin-dash#235): sessions that
+  // began before this browser's latest sign-out are marked now, before
+  // anything shows, so the first screen is the sign-in. No-op off web.
+  SharedSignIn.checkAtStart(clients);
 
   // If the app starts in detached mode, we assume that it is in
   // background fetch mode for processing push notifications. This is
@@ -144,6 +162,31 @@ Future<void> _main() async {
     '${AppSettings.applicationName.value} started in foreground mode. Rendering GUI...',
   );
   await startGui(clients, store);
+}
+
+/// The stored accounts' clients. While the device's storage stops them
+/// starting, [DeviceStorageFailureApp] shows until a retry starts them, in
+/// place of a signed-out client (session-lifetime.instructions.md).
+Future<List<Client>> _getClientsOnceStorageWorks(
+  SharedPreferences store,
+) async {
+  try {
+    return await ClientManager.getClients(store: store);
+  } on DeviceStorageException catch (failure) {
+    final started = Completer<List<Client>>();
+    runApp(
+      DeviceStorageFailureApp(
+        failure: failure,
+        retry: (lastFailure) async => started.complete(
+          await ClientManager.getClients(
+            store: store,
+            restoreFromBackup: lastFailure.clientNamesToRestore,
+          ),
+        ),
+      ),
+    );
+    return started.future;
+  }
 }
 
 /// Fetch the pincode for the applock and start the flutter engine.
@@ -187,11 +230,15 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
     final isStagingUser = firstClient!.userID!.domain!.contains("staging");
     final isStagingServer = Environment.synapseURL.contains("staging");
     if (isStagingServer != isStagingUser) {
+      firstClient.markSignOutChosen();
       await firstClient.logout();
     }
   }
   final loggedInClient = clients.firstWhereOrNull((c) => c.isLogged());
   await GoogleAnalytics.analyticsUserUpdate(loggedInClient?.userID);
+  // A session ended during startup went unseen by MatrixState, which clears
+  // this on every later sign-out.
+  if (loggedInClient == null) await NseSession.clear();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // Lock to portrait mode
   ]);

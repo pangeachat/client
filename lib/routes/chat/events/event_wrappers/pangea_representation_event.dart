@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -113,7 +114,7 @@ class RepresentationEvent {
           'should not have more than one choreoEvent per representation ${_event?.eventId}',
         ),
         s: StackTrace.current,
-        data: {"event": _event?.toJson()},
+        data: {"event": ReportData.scrub(_event?.toJson() ?? {})},
       );
     }
 
@@ -195,17 +196,28 @@ class RepresentationEvent {
 
     if (res.isError) return Result.error(res.error!);
 
-    if (_event != null) {
-      _event!.room.sendPangeaEvent(
-        content: PangeaMessageTokens(
-          tokens: res.result!.tokens,
-          detections: res.result!.detections,
-        ).toJson(),
-        parentEventId: _event!.eventId,
-        type: PangeaEventTypes.tokens,
-      );
+    final messageTokens = PangeaMessageTokens(
+      tokens: res.result!.tokens,
+      detections: res.result!.detections,
+    );
+    // Kept here as well as posted: the posted copy takes a moment to come back
+    // from the room, and some rooms refuse it from the learner (#9833).
+    _tokens = messageTokens;
+    final event = _event;
+    if (event != null && event.room.canSendEvent(PangeaEventTypes.tokens)) {
+      _postTokens(event, messageTokens);
     }
 
     return Result.value(res.result!.tokens);
+  }
+
+  Future<void> _postTokens(Event event, PangeaMessageTokens tokens) async {
+    final posted = await event.room.sendPangeaEvent(
+      content: tokens.toJson(),
+      parentEventId: event.eventId,
+      type: PangeaEventTypes.tokens,
+    );
+    // After a jump to an older message, the timeline takes in no new events.
+    if (posted != null) timeline.addAggregatedEvent(posted);
   }
 }

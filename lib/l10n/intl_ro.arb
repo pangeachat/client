@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:17.931287",
+    "@@last_modified": "2026-12-30 10:03:02.374150",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2218,7 +2218,6 @@
     "unreadChatsInApp": "{appname}: {unread} conversații necitite",
     "noDatabaseEncryption": "Criptarea bazei de date nu este suportată pe această platformă",
     "thereAreCountUsersBlocked": "În acest moment există {count} utilizatori blocați.",
-    "restricted": "Restricționat",
     "knockRestricted": "Restricție la bătaie",
     "goToSpace": "Mergi la spațiu: {space}",
     "markAsUnread": "Marchează ca necitit",
@@ -2341,8 +2340,6 @@
     "holdForInfo": "Ține apăsat pentru informații despre cuvânt.",
     "gaTooltip": "L2 utilizare cu asistență gramaticală",
     "taTooltip": "L2 utilizare cu asistență de traducere",
-    "interactiveTranslatorSliderHeader": "Traducător Interactiv",
-    "interactiveGrammarSliderHeader": "Verificator Gramatică Interactiv",
     "waTooltip": "L2 utilizare fără asistență",
     "interactiveTranslator": "Asistență pentru traducere",
     "noIdenticalLanguages": "Te rog să alegi limbi de bază și țintă diferite",
@@ -2398,17 +2395,11 @@
     "paymentHistory": "Istoricul plăților",
     "emptyChatDownloadWarning": "Nu se poate descărca chat gol",
     "update": "Actualizează",
-    "toggleImmersionMode": "Comutare Mod Imersiune",
-    "toggleImmersionModeDesc": "Când este activat, toate mesajele sunt afișate în limba țintă. Această setare este cel mai util în schimburile de limbi.",
-    "itToggleDescription": "Acest instrument de învățare a limbilor va identifica cuvintele în limba de bază și vă va ajuta să le traduceți în limba țintă. Deși rar, AI poate face greșeli de traducere.",
-    "igcToggleDescription": "Acest instrument de învățare a limbilor va identifica greșelile comune de ortografie, gramatică și punctuație din mesajul dvs. și va sugera corecturi. Deși rar, AI poate face greșeli de corectare.",
     "originalMessage": "Mesaj Original",
     "sentMessage": "Mesaj Trimis",
     "useType": "Utilizare Tip",
     "notAvailable": "Indisponibil",
     "taAndGaTooltip": "Utilizare L2 cu asistență de traducere și asistență gramaticală",
-    "definitionsToolName": "Definiții Cuvinte",
-    "definitionsToolDescription": "Când este activat, cuvintele subliniate în albastru pot fi făcute clic pentru definiții. Faceți clic pe mesaje pentru a accesa definițiile.",
     "welcomeBack": "Bine ai revenit! Dacă ai fost parte din pilotul 2023-2024, te rugăm să ne contactezi pentru abonamentul tău special de pilot. Dacă ești profesor care a achiziționat (sau instituția ta a achiziționat) licențe pentru clasa ta, contactează-ne pentru abonamentul tău de profesor.",
     "promotionalSubscriptionDesc": "În prezent ai un abonament promoțional pe viață. Trimite un mesaj la support@pangea.chat pentru ajutor în schimbarea abonamentului tău.",
     "originalSubscriptionPlatform": "Abonament achiziționat prin {purchasePlatform}",
@@ -2669,7 +2660,6 @@
     "defaultSubscription": "Abonament Pangea Chat",
     "freeTrial": "Perioadă de probă gratuită",
     "total": "Total: ",
-    "noDataFound": "Nu s-au găsit date",
     "bestCorrectionFeedback": "Corect!",
     "distractorFeedback": "Nu este chiar corect.",
     "bestAnswerFeedback": "Corect!",
@@ -2785,9 +2775,7 @@
     "excelFile": "Excel",
     "fileType": "Tip fișier",
     "download": "Descarcă",
-    "analyticsNotAvailable": "Analiticele utilizatorului nu sunt disponibile",
     "downloading": "Se descarcă...",
-    "failedFetchUserAnalytics": "Nu s-a putut descărca analiticele utilizatorului",
     "whatIsTheMorphTag": "Ce este {morphologicalFeature} din '{wordForm}'?",
     "dataAvailable": "Disponibilitatea datelor",
     "available": "Disponibil",
@@ -2880,24 +2868,14 @@
     "introductions": "Introduceri",
     "announcements": "Anunțuri",
     "activities": "Activități",
-    "access": "Acces",
-    "howSpaceCanBeFound": "Cum poate fi găsit acest curs",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Nu poate fi găsit în căutare",
     "public": "Public",
-    "visibleToCommunity": "Vizibil pentru comunitatea mai largă Pangea Chat prin \"Găsește un curs\"",
-    "howSpaceCanBeJoined": "Cum poate fi aderat acest curs",
-    "canBeFoundVia": "Poate fi găsit prin:",
-    "canBeFoundViaInvitation": "• invitație",
-    "canBeFoundViaCodeOrLink": "• cod sau link",
-    "canBeFoundViaKnock": "• cerere de aderare și aprobare de administrator",
     "sendActivities": "Trimite activități",
     "directMessage": "Mesaj direct",
     "newDirectMessage": "Mesaj direct nou",
     "speakingExercisesTooltip": "Vorbire",
     "duration": "Durată",
     "transcriptionFailed": "Nu s-a reușit transcrierea audio",
-    "aUserIsKnocking": "Un utilizator solicită să se alăture cursului tău",
     "usersAreKnocking": "{users} utilizatori solicită să se alăture cursului tău",
     "failedToFetchTranscription": "Nu s-a reușit preluarea transcrierii",
     "deleteEmptySpaceDesc": "Cursul va fi șters pentru toți participanții. Această acțiune nu poate fi anulată.",
@@ -2919,9 +2897,7 @@
     "check": "Verifică",
     "unableToFindRoom": "Niciun chat sau curs cu acest cod nu a fost găsit. Vă rugăm să încercați din nou.",
     "numCompletedActivities": "Numărul activităților finalizate",
-    "viewingAnalytics": "Vizualizare {visible}/{users} Analize",
     "request": "Cerere",
-    "requestAll": "Solicită tot",
     "confirmMessageUnpin": "Ești sigur că vrei să dezlipești acest mesaj?",
     "pending": "În așteptare",
     "inactive": "Inactiv",
@@ -2929,10 +2905,6 @@
     "finishedTheActivity": "🎯 {username} a încheiat această activitate",
     "activitySummaryError": "Rezumatul activităților indisponibil",
     "requestSummaries": "Solicită rezumate",
-    "requestAccessTitle": "Solicitați acces la analize?",
-    "requestAccessDesc": "Doriți să solicitați acces pentru a vizualiza analizele participanților?\n\nDacă participanții sunt de acord, administratorii acestui curs vor putea vizualiza:\n    • vocabularul total\n    • conceptele gramaticale totale\n    • sesiuni de activitate finalizate\n    • conceptele gramaticale specifice utilizate, corect și incorect\n\nEi nu vor putea vizualiza:\n    • mesajele din chat-urile din afara cursului\n    • lista de vocabular",
-    "analyticsInactiveTitle": "Solicitările către utilizatorii inactivi nu au putut fi trimise",
-    "analyticsInactiveDesc": "Utilizatorii inactivi care nu s-au autentificat de când a fost introdusă această funcție nu vor vedea solicitarea dvs.\n\nButonul de solicitare va apărea odată ce se vor întoarce. Puteți retrimite solicitarea mai târziu făcând clic pe butonul Solicitare sub numele lor când este disponibil.",
     "accessRequestedTitle": "Solicitare de acces la analize",
     "accessRequestedDesc": "Solicitând admin(i): {admin} \n\nAdminii din „{space}” solicită să vizualizeze analizele dumneavoastră de învățare.\n\nDacă sunteți de acord, ei vor putea să vizualizeze:\n    • vocabularul total\n    • conceptele gramaticale totale\n    • totalul sesiunilor de activitate finalizate\n    • conceptele gramaticale specifice utilizate, corect și incorect\n\nEi nu vor putea să vizualizeze:\n    • mesajele din chat-uri în afara cursului\n    • lista de vocabular",
     "adminRequestedAccess": "Administratorii au solicitat să vadă analizele dvs.",
@@ -2948,8 +2920,7 @@
     "inviteDesc": "Prin nume de utilizator, cod sau link",
     "editCourseDesc": "Aici poți edita titlul, descrierea și altele ale cursului.",
     "permissionsDesc": "Setează permisiuni precum cine poate invita utilizatori, trimite mesaje, crea chat-uri etc.",
-    "accessDesc": "Poți face cursul tău deschis lumii! Sau, îl poți face privat și sigur.",
-    "deleteDesc": "Doar administratorii pot șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate chat-urile selectate din curs. Procedează cu precauție.",
+    "deleteDesc": "Doar proprietarul cursului poate șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate conversațiile selectate din cadrul cursului. Procedați cu prudență.",
     "whatNow": "Ce urmează?",
     "chooseNextActivity": "Alege următoarea activitate!",
     "letsGo": "Hai să începem",
@@ -2961,7 +2932,6 @@
     "inviteFriends": "Invită prieteni",
     "waitNotDone": "Așteaptă, nu am terminat!",
     "waitingForOthersToFinish": "Aștept ca ceilalți să termine...",
-    "generatingSummary": "Analizăm chat-ul și generăm rezultate",
     "pingParticipantsNotification": "{user} caută utilizatori pentru a se alătura sesiunii de activitate în {room}",
     "course": "Curs",
     "courses": "Cursuri",
@@ -3564,10 +3534,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4103,14 +4069,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4335,22 +4293,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4368,14 +4310,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5437,10 +5371,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5931,15 +5861,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6330,47 +6252,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6395,10 +6281,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6498,22 +6380,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6546,22 +6413,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6640,10 +6491,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6693,10 +6540,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6905,7 +6748,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Verifică mâine pentru actualizări ale activității.",
     "languageMismatchTitle": "Incompatibilitate de limbaj",
     "languageMismatchDesc": "Limba țintă nu se potrivește cu limba acestei activități. Vrei să actualizezi limba țintă?",
     "reportWordIssueTooltip": "Raportează problemă cu informația cuvântului",
@@ -6917,10 +6759,6 @@
     "leaveDesc": "Părăsește acest spațiu și toate chat-urile din el",
     "selectAll": "Selectează tot",
     "deselectAll": "Deselectează tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6991,7 +6829,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Nu s-au găsit mesaje directe sau chat-uri. Asigură-te că căutarea ta este scrisă corect.",
-    "activityAnalyticsTooltipBody": "Acestea sunt activitățile tale salvate pentru revizuire și practică.",
     "numSavedActivities": "Numărul de activități salvate",
     "saveActivityTitle": "Salvează activitatea",
     "saveActivityDesc": "Bravo! Salvează această activitate pentru revizuire și practică ulterioară",
@@ -7226,10 +7063,6 @@
     "zhTWDisplayName": "Chineză (Tradițională)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8428,11 +8261,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "În mod implicit, cursurile sunt căutabile public și necesită aprobată de administrator pentru a se alătura. Puteți edita aceste setări în orice moment.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Ce limbă înveți?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8450,11 +8278,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Înregistrarea a eșuat. Vă rugăm să verificați permisiunile audio și să încercați din nou.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8949,11 +8772,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Activează notificările prin email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitica învățării",
     "@learningAnalytics": {
         "type": "String",
@@ -8970,7 +8788,6 @@
     },
     "welcomeBackLogin": "Bine ai revenit! Te-ai conectat anterior cu {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Click aici pentru a adăuga o adresă de email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8980,10 +8797,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9307,11 +9120,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permite altora să caute cursul tău",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nu rata niciun chat!",
     "enableNotificationsDesc": "Permite notificările pentru Pangea Chat și rămâi conectat cu prietenii tăi de limbă!",
     "enableNotifications": "Permite notificările",
@@ -9404,7 +9212,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selectați cuvintele pentru a învăța mai multe despre ele",
     "requireAnalyticsAccessTitle": "Necesită acces la analize pentru a se alătura",
-    "requireAnalyticsAccessDesc": "Participanții trebuie să acorde acces la analizele lor de învățare pentru a se alătura acestui curs",
     "analyticsAccessNoticeTitle": "Acces la analize necesar",
     "analyticsAccessNoticeDesc": "Prin alăturarea acestui curs, sunteți de acord să acordați administratorilor acces la analizele dumneavoastră de învățare.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9412,10 +9219,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9576,16 +9379,11 @@
     },
     "chatDownloadDesc": "Descarcă întreaga istorie a mesajelor, inclusiv expeditorul, data trimiterii, mesajul original, mesajul trimis și tipul de utilizare.",
     "analyticsDownloadDesc": "Descarcă analiza personală a vocabularului și gramaticii pentru limba selectată.",
-    "courseAnalyticsDownloadDesc": "Descarcă utilizarea lemei și gramaticii în limba selectată pentru toți participanții la curs cu analize partajate.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9653,28 +9451,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Instrumente de pronunție",
-    "audioTranscription": "Transcriere audio AI",
-    "visualLearnerSupport": "Suport pentru învățarea vizuală",
-    "instantWritingTranslation": "Traducere instantanee a scrisului",
     "personalizedPracticeExercises": "Exerciții de practică personalizate",
     "vocabularyFlashcards": "Carduri de vocabular",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10007,7 +9785,6 @@
     },
     "pageLabel": "{title} pagină",
     "closeHint": "Închideți sugestia",
-    "starListLabel": "Activități salvate și stele",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10017,10 +9794,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10120,7 +9893,6 @@
     "welcome": "Bine ai venit",
     "courseRequest": "Cerere de curs",
     "onboarding": "Integrare",
-    "selectImageFromDevice": "Selectați imaginea de pe dispozitiv",
     "dinoAvatarLabel": "Un dinosaur cu ochelari de soare",
     "bearAvatarLabel": "Un urs prietenos",
     "squidAvatarLabel": "Un calmar care poartă căști",
@@ -10155,10 +9927,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10280,8 +10048,8 @@
     "rateActivityThanks": "Mulțumim pentru feedback!",
     "activityRatingMeterLabel": "{percent}% pozitiv ({count, plural, =1{1 evaluare} other{{count} evaluări}})",
     "newActivityBadge": "NOU",
-    "exitVocabPracticeSession": "Progresul sesiunii curente de exersare a vocabularului nu va fi salvat.",
-    "exitGrammarPracticeSession": "Progresul sesiunii curente de exersare a gramaticii nu va fi salvat.",
+    "exitVocabPracticeSession": "Aceasta va încheia sesiunea curentă de exersare a vocabularului. Vei păstra XP-ul câștigat, dar vei pierde orice bonus pentru finalizare.",
+    "exitGrammarPracticeSession": "Aceasta va încheia sesiunea curentă de exersare a gramaticii. Vei păstra XP-ul câștigat, dar vei pierde orice bonus pentru finalizare.",
     "activityFilterButtonsLabel": "Butoane de filtrare pentru nivel, jucători și stare",
     "mapFilterAllLevels": "Toate nivelurile",
     "mapFilterAllPlayers": "Toți jucătorii",
@@ -10315,7 +10083,6 @@
     "readAloudNoVoiceAndroid": "Dispozitivul dvs. nu are încă o voce {language} de înaltă calitate. Instalați date vocale pentru motorul dvs. text-to-speech, apoi încercați din nou.",
     "readAloudOpenVoiceSettings": "Deschideți setările vocale",
     "streamingSttDegradedLiveBanner": "Transcrierea live rulează pe un serviciu de rezervă. Calitatea poate varia, vă rugăm să verificați textul.",
-    "streamingSttDegradedToBatchBanner": "Transcrierea live nu este disponibilă momentan. Mesajul dumneavoastră a fost transcris în mod standard, fără editare live. Lucrăm la remedierea situației.",
     "streamingSttLanguageUnsupportedBanner": "Transcrierea live nu este încă disponibilă pentru această limbă. Lucrăm la asta.",
     "formLabel": "Formular {name}",
     "botDisplayName": "Robotul Pangea",
@@ -10337,7 +10104,6 @@
     "selectImageLabel": "Selectează imaginea",
     "userSearchTagsLabel": "Căutare în...",
     "courseDetails": "Detalii curs",
-    "objective": "Obiectiv",
     "pingedLabel": "Notificat",
     "mapFilterPlayerCount": "{count} jucători",
     "practiceFeedbackButtonTooltip": "Raportează o problemă cu acest exercițiu",
@@ -10352,7 +10118,7 @@
     "audioOnMessageClickToolName": "La clic pe mesaj",
     "audioOnMessageClickDescription": "Citește un mesaj cu voce tare în limba țintă atunci când apeși pe el.",
     "audioSettingDisabledTitle": "Audio {toolName} dezactivat",
-    "audioSettingDisabledBody": "Poți activa audio {toolName} în setările tale de învățare",
+    "audioSettingDisabledBody": "Puteți activa sunetul {toolName} în setările audio",
     "audioSettingDisabledEnable": "Activează",
     "rejoinedTheActivity": "🔄 {username} s-a alăturat din nou acestei activități",
     "shareAnalytics": "Partajează datele analitice",
@@ -10378,11 +10144,6 @@
     "courseSectionLearning": "Învățare",
     "showMore": "Afișează mai mult",
     "showLess": "Afișează mai puțin",
-    "countNewMessages": "{count, plural, =1{1 mesaj nou} other{{count} mesaje noi}}",
-    "markAllRead": "Marchează tot ca citit",
-    "usersAreTryingToJoinCourse": "Utilizatorii încearcă să se alăture cursului tău",
-    "denyAllUsers": "Refuză toți utilizatorii",
-    "denyAllKnocksDescription": "Acești utilizatori vor fi refuzați de la curs. Ei pot încerca să se alăture din nou oricând.",
     "courseNameHint": "Numele cursului",
     "typeCourseCodeToConfirm": "Pentru a confirma, introduceți codul cursului {code} mai jos.",
     "typeCourseNameToConfirm": "Pentru a confirma, introduceți numele cursului {name} mai jos.",
@@ -10550,7 +10311,6 @@
     "tutorialOpenSessions": "Acestea sunt activități pe care le joacă alte persoane. Alătură-te uneia pentru a conversa, dar reține că s-ar putea să nu răspundă imediat.",
     "tutorialActivityRoles": "Acestea sunt rolurile pe care le poți juca în această activitate. Alege-l pe cel care te interesează!",
     "unlockActivitySummaries": "Deblocați rezumatele activităților",
-    "upNext": "Urmează",
     "writingAssistanceSuggestion": "Sugestie",
     "errorFetchingWordInfo": "Nu s-au putut prelua informațiile despre cuvânt",
     "contentCreatedBy": "Creat de",
@@ -10638,17 +10398,9 @@
     "reportSent": "Raport trimis",
     "reportNotSent": "Raportul tău nu a putut fi trimis. Verifică-ți conexiunea și încearcă din nou.",
     "reportPointerMessage": "Un mesaj a fost raportat în {courseName} — vezi Siguranță",
-    "learningObjective": "Obiectiv de învățare",
-    "learningObjectives": "Obiective de învățare",
-    "missionNofM": "Misiunea {index} din {count}",
-    "xpTowardObjective": "{xp} din {threshold} XP pentru acest obiectiv",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Curs finalizat!",
-    "courseCompleteDesc": "Ai finalizat toate cele {count} obiective din acest curs. Continuă să exersezi pentru a-ți menține cunoștințele.",
-    "practiceObjective": "Exersează acest obiectiv",
     "otherActivities": "Alte activități",
-    "objectiveCircleComplete": "Misiunea {index}: finalizată",
-    "objectiveCircleUpNext": "Misiunea {index}: urmează",
     "useActivityImageAsChatBackground": "Folosește imaginea activității ca fundal de chat",
     "andCertifyIMeetTheMinimumAge": " și certific că am cel puțin 13 ani, sau vârsta minimă cerută în țara mea dacă aceasta este mai mare.",
     "filteredNetworkBlockedTitle": "Această rețea blochează Pangea Chat",
@@ -10668,8 +10420,6 @@
     "filteredNetworkMapBlocked": "Această rețea blochează harta.",
     "callFullScreenTitle": "Permite apelurilor să sune pe tot ecranul",
     "callFullScreenMessage": "A intrat un apel în timp ce Pangea Chat era închis, dar telefonul tău a putut afișa doar o notificare mică pentru acesta. Permite apeluri pe tot ecranul, astfel încât următorul să sune pe întregul ecran, chiar și atunci când telefonul este blocat.",
-    "callMicrophoneTitle": "Folosește microfonul pentru apeluri",
-    "callMicrophoneMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri, inclusiv pentru apelurile la care răspunzi din ecranul de blocare.",
     "callMicrophoneOffTitle": "Apelul tău nu s-a conectat",
     "callMicrophoneOffMessage": "Pangea Chat nu poate folosi microfonul tău. Atinge pentru a-l activa din Setări.",
     "goalsCompletedOfTotal": "{earned} din {total} obiective finalizate",
@@ -10698,7 +10448,6 @@
     "offlinePracticeNote": "Ești offline. Răspunsurile tale se vor încărca atunci când vei fi din nou online.",
     "offlinePracticeSavedNote": "Salvat pe acest dispozitiv. XP-ul tău se va încărca atunci când vei fi din nou online.",
     "offlinePracticeNothingSaved": "Nu s-au salvat suficiente date pe acest dispozitiv pentru a exersa offline. Încearcă din nou când ești online.",
-    "missionNumber": "Misiunea {index}",
     "xpToYourStar": "{xp} XP până la steaua ta",
     "missionStarEarned": "Stea câștigată!",
     "xpFromChats": "Chaturi {xp}",
@@ -10707,8 +10456,6 @@
     "playMission": "Joacă",
     "wordCount": "{count, plural, =1{1 cuvânt} other{{count} cuvinte}}",
     "continueActivity": "Continuă",
-    "noObjectiveActivitiesYet": "Nu ai finalizat încă o activitate pentru acest obiectiv. Începe una din cursul tău.",
-    "objectiveNotInYourCourses": "Acest obiectiv nu se află în niciunul dintre cursurile tale.",
     "objectiveActivityCount": "{count, plural, =0{Nicio activitate încă} =1{1 activitate jucată} other{{count} activități jucate}}",
     "activityCompleted": "Finalizat",
     "completedTimes": "Finalizat de {count} ori",
@@ -10716,8 +10463,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Conversație {xp}",
     "xpIncludingGoals": "inclusiv {xp} din obiective",
-    "missionOtherLanguageNotice": "Această misiune este dintr-un curs în {language}. Progresul tău în ea contează doar în timp ce înveți {language}.",
-    "missionLanguageMismatchDesc": "Această misiune este dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
     "xpBySkillTitle": "Pe abilitate",
     "missionNextActivity": "Următoarea activitate",
     "missionContinueActivity": "Continuă activitatea",
@@ -10727,7 +10472,6 @@
     "otherCoursesSessions": "Alte cursuri ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP câștigate",
-    "currentMission": "Misiune curentă",
     "constructUseCorRADesc": "Citit cu voce tare și auzit",
     "constructUseIncRADesc": "Citit cu voce tare, neauzit",
     "hearItFirstToolName": "Auzi mai întâi",
@@ -10739,39 +10483,25 @@
     "readAloudHeardAll": "Fiecare cuvânt auzit!",
     "readAloudNotHeard": "{count, plural, =1{1 cuvânt neauzit} other{{count} cuvinte neauzite}}",
     "readAloudTriesLeft": "{count, plural, =1{1 încercare rămasă} other{{count} încercări rămase}}",
-    "readAloudHeardTranscript": "Auzit: {transcript}",
     "readAloudTranscribeFailed": "Nu s-a putut transcrie înregistrarea. Verifică-ți conexiunea și încearcă din nou.",
-    "readAloudMicUnavailable": "Niciun microfon nu este disponibil, așa că acest cuvânt este un exercițiu de înțeles în schimb.",
     "readAloudExample": "Exemplu",
     "readAloudStartOver": "Ia-o de la capăt",
     "readAloudStarting": "Se pregătește microfonul…",
     "readAloudListening": "Se ascultă…",
-    "readAloudTake": "Preluare {number}",
     "videoWontPlayHere": "Acest videoclip nu va fi redat aici.",
     "watchOnYoutube": "Vizionează pe YouTube",
-    "xpTowardMission": "{xp} XP pentru această misiune",
     "practiceStartWordCount": "{count, plural, =1{cuvânt de exersat} other{cuvinte de exersat}}",
     "practiceStartGrammarCount": "{count, plural, =1{punct gramatical de exersat} other{puncte gramaticale de exersat}}",
     "practiceStartExerciseTypes": "Tipuri de exerciții",
     "analyticsSharedOnJoin": "Profesorii tăi din {course} pot vedea acum progresul tău de învățare.",
     "sharedAnalyticsTitle": "Progres de învățare partajat",
     "sharedAnalyticsDesc": "Profesorii din aceste cursuri pot vedea progresul tău de învățare. Părăsește un curs pentru a opri partajarea.",
+    "sharedAnalyticsDescNoLeave": "Profesorii din aceste cursuri pot vedea progresul tău de învățare.",
     "sharedAnalyticsNone": "Nu partajezi progresul tău de învățare cu niciun curs.",
     "sharedAnalyticsOthersTitle": "Alții care îți pot vedea progresul",
     "removeAnalyticsAccess": "Revocă accesul",
     "removeAnalyticsAccessDesc": "{name} nu va mai putea să-ți vadă progresul de învățare.",
     "suggestMobileSignInSameAccount": "Apoi conectați-vă la aplicație cu acest cont.",
-    "focusMission": "Concentrează-te pe activitățile acestei Misiuni",
-    "missionNotYetOpen": "Încă nu este deschisă",
-    "objectiveCircleClosed": "Misiunea {index}, încă nu este deschisă",
-    "missionOpensOn": "Se deschide la {date}",
-    "missionOpensAfter": "Se deschide după Misiunea {index}",
-    "enterCityEarly": "Intră mai devreme",
-    "enterCityEarlyTitle": "Intri mai devreme în {city}?",
-    "enterCityEarlyBody": "Acest oraș nu este încă deschis pentru tine. Călătoria înaintea clasei are un cost; costul este încă în curs de decizie, așa că deocamdată nu se percepe nimic.",
-    "worldShipLabel": "{course}, un curs în {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, vizitat",
     "botJoinsIn": "Pangea Bot se alătură în {duration}",
     "botIsJoining": "Pangea Bot se alătură…",
     "playWithBotNowTitle": "Vrei să te joci cu Pangea Bot acum?",
@@ -10779,6 +10509,343 @@
     "keepWaiting": "Continuă să aștepți",
     "botTookSeatAfterAnHour": "Această sesiune a fost deschisă timp de o oră, așa că Pangea Bot a ocupat locul liber.",
     "botTookSeatAfterADay": "Această sesiune a fost deschisă de peste o zi, așa că Pangea Bot a ocupat locul liber. Trimite un mesaj pentru a începe.",
+    "seatInviteTitle": "Alătură-te la {course}",
+    "seatInviteYourCourse": "cursul tău",
+    "seatInviteEmailHint": "Folosește {email} pentru ca clasa ta să te găsească.",
+    "seatInviteClaimed": "Ești în {course}.",
+    "seatInvitePendingApproval": "Așteptăm aprobarea profesorului tău.",
+    "seatInviteDenied": "Profesorul tău nu a aprobat acest cont pentru curs. Poți folosi în continuare codul clasei.",
+    "yourTeacher": "Profesorul tău",
+    "seatInviteNotLive": "Această invitație nu mai este disponibilă. Poți folosi în continuare codul clasei.",
+    "seatInviteAlreadyClaimed": "Te-ai alăturat deja acestui curs cu o altă invitație.",
+    "seatInviteFailed": "Nu am putut deschide invitația. Te rugăm să încerci din nou mai târziu.",
+    "subscriptionGracePeriodEndsOn": "Plata a eșuat. Perioada de grație se încheie pe {date}",
+    "changeBaseLanguageTitle": "Schimbi limba de bază?",
+    "changeBaseLanguageDesc": "Meniurile și butoanele aplicației vor trece la {language}.",
+    "accountSetupFailedHelp": "Nu am putut finaliza configurarea contului tău. Verifică-ți conexiunea și încearcă din nou, sau deconectează-te și conectează-te mai târziu.",
+    "onboardingOfflineError": "Ești offline. Încearcă din nou când ești online.",
+    "activitySavedTo": "Activitate salvată în {page}",
+    "joinCodeSaved": "Codul {code} a fost salvat",
+    "joinCodeSavedExplanation": "Înregistrează-te sau conectează-te și te vom adăuga.",
+    "discussionLabel": "Discuție",
+    "discussionCardSemantics": "Discuție: {title}",
+    "discussionJoined": "Alăturat",
+    "discussionAnswered": "Răspuns",
+    "joinTheDiscussion": "Alătură-te discuției",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 coleg de clasă este în această discuție} other{{count} colegi de clasă sunt în această discuție}}",
+    "discussionStartIt": "Fii primul care începe această discuție",
+    "discussionRemoved": "Nu te poți alătura acestei discuții.",
+    "discussionJoinArriving": "Ai intrat! Discuția se va deschide imediat ce sosește.",
+    "canDoAnalyticsTooltipBody": "Activitățile și exercițiile aduc XP.\n{xp} XP într-un {canDo} câștigă 1 stea.",
+    "canDoStarListLabel": "{canDos} și activități salvate",
+    "canDoNofM": "{canDo} {index} din {count}",
+    "xpOfThresholdTowardCanDo": "{xp} din {threshold} XP pentru acest {canDo}",
+    "courseCompleteCanDosDesc": "Ai completat toate cele {count} {canDos} din acest curs. Continuă să exersezi pentru a-ți menține cunoștințele.",
+    "practiceCanDo": "Exersează acest {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: complet",
+    "canDoCircleUpNext": "{canDo} {index}: urmează",
+    "canDoOtherLanguageNotice": "Acest {canDo} provine dintr-un curs în {language}. Progresul tău la acesta contează doar în timp ce înveți {language}.",
+    "canDoLanguageMismatchDesc": "Acest {canDo} provine dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
+    "noCanDoActivitiesYet": "Nu ai finalizat încă nicio activitate pentru acest {canDo}. Începe una din cursul tău.",
+    "canDoNotInYourCourses": "Acest {canDo} nu se află în niciunul dintre cursurile tale.",
+    "currentCanDo": "{canDo} curent",
+    "xpGainedTowardCanDo": "{xp} XP pentru acest {canDo}",
+    "endActivityGoalsLeftTitle": "Terminați activitatea?",
+    "endActivityGoalsLeftMessage": "Unele dintre obiectivele tale nu sunt marcate ca fiind finalizate.",
+    "endActivityFinishedAllGoals": "Am terminat toate obiectivele mele",
+    "endActivityJustEnd": "Termină oricum",
+    "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele.",
+    "emptyCoursePlan": "Acest curs nu are încă activități",
+    "practiceChooseAType": "Alege un tip de exercițiu pentru a începe",
+    "protectedUnavailable": "Aceasta nu este disponibilă momentan, încearcă din nou mai târziu.",
+    "managedByCourse": "Gestionat de {course}",
+    "graduatedTitle": "Absolvit",
+    "sessionFinished": "Prea târziu! Această activitate s-a încheiat.",
+    "scanQrCodeCameraDenied": "Pangea Chat nu poate folosi camera. Introdu codul manual sau permite accesul la cameră din setările telefonului.",
+    "graduatedFromCourse": "Ai absolvit {course}",
+    "graduatedYouKeep": "Îți păstrezi nivelul, stelele și vocabularul. Poți citi în continuare conversațiile acestui curs.",
+    "graduatedYouCanNow": "Acum te poți alătura cursurilor publice și îți poți schimba propriile setări.",
+    "protectedInCourse": "În acest curs",
+    "protectedOutsideCourse": "În afara acestui curs",
+    "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
+    "protectedOtherCoursesControl": "Alăturarea altor cursuri",
+    "graduatedNextCanDo": "Mergi la următorul tău {canDo}",
+    "seatInviteOtherEmailTitle": "Nu folosești {email}?",
+    "seatInviteAppleApprovalNote": "Dacă îți ascunzi e-mailul cu Apple, profesorul tău va trebui să-l aprobe.",
+    "seatInviteOtherEmailApprovalMessage": "Te vei alătura cursului, dar profesorul tău va trebui să aprobe această adresă.",
+    "seatInviteUseInvitedEmail": "Folosește {email}",
+    "seatInviteContinueAnyway": "Continuă oricum",
+    "protectedRefusedMessagesOutside": "Mesajele în afara acestui curs sunt dezactivate.",
+    "protectedRefusedCallsOutside": "Apelurile în afara acestui curs sunt dezactivate.",
+    "protectedRefusedCoursesOutside": "Înscrierea la alte cursuri este dezactivată.",
+    "protectedRefusedMessages": "Mesajele sunt dezactivate.",
+    "protectedRefusedCalls": "Apelurile sunt dezactivate.",
+    "protectedRefusedCourseChats": "Chat-urile și sesiunile de curs sunt dezactivate.",
+    "courseChatsTurnedOff": "Chat-urile de curs sunt dezactivate. Sunt blocate până când sunt activate din nou sau absolviți.",
+    "protectedRefusedTheirMessages": "Mesajele sunt dezactivate pentru această persoană.",
+    "protectedRefusedTheirCalls": "Apelurile sunt dezactivate pentru această persoană.",
+    "protectedRefusedTheirCourseChats": "Chat-urile și sesiunile de curs sunt dezactivate pentru această persoană.",
+    "protectedRefusedTheirCourses": "Înscrierea la alte cursuri este dezactivată pentru această persoană.",
+    "callTranscriptReasonNotCarrier": "Apelul lui {name} a fost înregistrat pe un alt dispozitiv al său, nu pe acesta, așa că nu a fost generată nicio transcriere de pe acest dispozitiv.",
+    "callTranscriptReasonTapFailed": "Dispozitivul lui {name} nu a putut înregistra propriul audio în timpul acestui apel, așa că nimic din ce a spus nu a fost transcris.",
+    "callTranscriptReasonTapFailedPartial": "Dispozitivul lui {name} a oprit înregistrarea propriului audio la jumătatea apelului, așa că restul a ceea ce a spus lipsește.",
+    "callTranscriptReasonRecoveredPartial": "Aplicația s-a închis pe dispozitivul lui {name} în timpul apelului. Doar ce a fost salvat înainte de închidere este aici.",
+    "playLevelTitle": "Cum vrei să te joci?",
+    "playLevelEasy": "Ușor",
+    "playLevelMedium": "Mediu",
+    "playLevelHard": "Dificil",
+    "activityCallFull": "Această activitate este deja plină, așa că apelul a fost refuzat.",
+    "activityCallJoinFailed": "Activitatea pentru acest apel nu a putut fi deschisă, așa că apelul a fost refuzat.",
+    "activityCallIncoming": "Activitate: {title}",
+    "activityCallRecordingNotice": "Acest apel este transcris și salvat în activitate. Toți participanții la activitate, inclusiv profesorii, îl pot citi și asculta.",
+    "activityCallSaving": "Se salvează apelul și se verifică obiectivele",
+    "activityCallStillSaving": "Apelul tău este încă în curs de salvare. Poți pleca; se va finaliza singur.",
+    "activityCallPartner": "Apel",
+    "activityCallAgain": "Sună din nou",
+    "activityCallAFriend": "Sună un prieten",
+    "activityCallImDone": "Am terminat",
+    "activityCallPangeaBot": "Sună Pangea Bot",
+    "botCallSayHello": "Spune „Bună” pentru a începe",
+    "botCallShowCaptions": "Subtitrări",
+    "botCallHideCaptions": "Ascunde subtitrările",
+    "botCallRepeatTooltip": "Pangea Bot repetă ultima sa replică, mai lent",
+    "botCallHint": "Sugestie",
+    "botCallHintTooltip": "Arată o propoziție pe care ai putea-o spune în continuare",
+    "callTimeLeft": "Mai sunt {time}",
+    "botCallDailyCap": "Ai folosit cele 3 apeluri bot de astăzi. Încearcă din nou mâine sau sună un prieten.",
+    "botCallNotThisActivity": "Această activitate nu poate fi jucată cu botul.",
+    "botCallUnavailable": "Botul nu poate prelua apeluri chiar acum. Încearcă din nou în curând.",
+    "activityCallNotScoredTitle": "Discursul tău nu va fi punctat",
+    "activityCallNotScoredMessage": "Punctarea a ceea ce spui într-un apel necesită Pro. Poți totuși să suni și să te joci.",
+    "activityCallAnyway": "Sună oricum",
+    "activityCallNotReachable": "Nu pot fi apelați încă. Încearcă din nou după ce deschid aplicația.",
+    "activityCallNoFriends": "Nu ai încă contacte de apelat. Începe mai întâi o conversație cu cineva.",
+    "playLevelEasyDescription": "Mesaje text și vocale cu traducere, gramatică și ajutor pentru cuvinte.",
+    "playLevelMediumDescription": "Mesaje text și vocale doar cu ajutor pentru cuvinte.",
+    "playLevelHardDescription": "Apeluri vocale în timp real.",
+    "tutorialSequenceTitlePlayLevels": "Alegerea unui nivel",
+    "tutorialPlayLevels": "Câștigă mai mult XP la niveluri de dificultate mai ridicate.",
+    "proFeatureListening": "Exerciții de ascultare și ghiduri de pronunție",
+    "proFeatureSpeaking": "Exerciții autentice de vorbire",
+    "proFeatureVoiceCalls": "Apeluri vocale AI în timp real",
+    "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical",
+    "leaveThisActivity": "Părăsești această activitate?",
+    "subscriptionFreeUntilNoCard": "Gratuit până la {date}. Nu există un card înregistrat, așa că abonamentul tău se încheie atunci.",
+    "subscriptionNoCardEndsOn": "Nu există un card înregistrat, așa că abonamentul tău se încheie pe {date}.",
+    "subscriptionFullPriceFrom": "Preț întreg ({price}) de la {date}",
+    "subscriptionFullPriceFromDate": "Preț întreg de la {date}",
+    "addACard": "Adaugă un card",
+    "fullPriceStruck": "Preț întreg {price}",
+    "goals": "Obiective",
+    "activityQuestions": "Întrebări",
+    "goalXpEach": "+{xp} XP fiecare",
+    "jumpToActivityMedia": "Salt la fotografie sau videoclip",
+    "allGoalsCompletedHint": "Toate obiectivele au fost îndeplinite. Apasă aici când ai terminat de discutat.",
+    "allGoalsCompletedHintTouch": "Toate obiectivele au fost îndeplinite. Atinge aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHint": "Toate întrebările au primit răspuns. Apasă aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat.",
+    "protectedRefusedMediaOutside": "Imaginile și videoclipurile din afara acestui curs sunt dezactivate.",
+    "protectedRefusedMedia": "Imaginile și videoclipurile sunt dezactivate.",
+    "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou.",
+    "courseCanDoListNotSaved": "Cursul tău a fost creat, dar lista sa de {canDo} nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
+    "coursePlanSavedCanDoListNotSaved": "Planul de curs a fost salvat, dar lista sa de {canDo} nu a fost. Verificați-vă conexiunea și încercați din nou.",
+    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
+    "whoCanJoin": "Cine se poate alătura?",
+    "approvalRequired": "Este necesară aprobarea",
+    "courseAccessCodeNote": "Studenții cu codul cursului tău sau o invitație se pot alătura imediat, indiferent ce alegi.",
+    "requireAnalyticsAccessSummary": "Elevii îți partajează progresul lor de învățare atunci când se alătură.",
+    "courseAccessProtected": "Protejat",
+    "courseKindPublicDesc": "Pentru comunități globale de învățare.\nListat în căutarea cursurilor. Oricine se poate alătura.",
+    "courseKindApprovalRequiredDesc": "Pentru școli online cu înscriere restricționată.\nListat în căutarea cursurilor. Tu aprobi cine se alătură.",
+    "courseKindPrivateDesc": "Pentru instituții fără înscriere deschisă.\nNu este listat în căutarea cursurilor. Tu controlezi cine se alătură.",
+    "courseKindProtectedDesc": "Pentru instituții cu minori.\nNu este listat în căutarea cursurilor. Tu controlezi cine se alătură. Conturile studenților sunt gestionate de acest curs.",
+    "courseKindProtectedHow": "Doar un educator verificat poate crea un curs Protejat, din tabloul de bord al educatorului.",
+    "courseKindProtectedLocked": "Acest curs este Protejat. Tipul său poate fi modificat doar din tabloul de bord al educatorului.",
+    "signedInAs": "Conectat ca {account}",
+    "notYou": "Nu ești tu?",
+    "userRole": "Rol",
+    "showEmojis": "Afișează emoji-uri",
+    "showTranscriptions": "Afișează transcrierile",
+    "readAloudMicUnavailableTitle": "Microfon indisponibil",
+    "readAloudMicUnavailableBody": "Exercițiile de vorbire necesită un microfon. Pentru restul acestei sesiuni, cuvintele pe care le-ați citi cu voce tare vor deveni exerciții de înțelegere.",
+    "practiceSkillPausedToday": "Ai exersat aceste cuvinte în acest fel astăzi. Încearcă din nou mâine.",
+    "practiceSkillNeedsConnection": "Necesită o conexiune la internet.",
+    "practiceSkillMeaningOnly": "Această practică acoperă doar semnificațiile.",
+    "playLevelEasyTileLine": "Ajutor complet",
+    "playLevelMediumTileLine": "Ajutor pentru cuvinte",
+    "playLevelHardTileLine": "Apel vocal",
+    "moderationRefusedName": "Un filtru automat nu permite acest nume. Te rugăm să alegi un alt nume. Dacă crezi că este o greșeală, anunță-ți profesorul.",
+    "moderationRefusedUsername": "Un filtru automat nu permite acest nume de utilizator. Te rugăm să alegi un alt nume de utilizator. Dacă crezi că este o greșeală, anunță-ți profesorul.",
+    "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu.",
+    "translationOffInMedium": "Traducerea este dezactivată în {level}.",
+    "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Acest cod îți oferă 1 lună de Pro gratuit.} other{Acest cod îți oferă {months} luni de Pro gratuit.}}",
+    "claimFreePro": "Revendică Pro gratuit",
+    "claimFreeProOnWeb": "Revendică pe web",
+    "freeProClaimed": "Ai Pro până la {date}.",
+    "alreadyHaveProUntil": "Ai deja Pro până la {date}. Acest cod este încă nefolosit, așa că îl poți da mai departe.",
+    "alreadyHavePro": "Ai deja Pro. Acest cod este încă nefolosit, așa că îl poți da mai departe.",
+    "practiceGrammarName": "Numele gramaticii",
+    "practiceCorrectionReview": "Revizuire corecții",
+    "practiceGrammarTypeNothingNow": "Nimic de exersat în acest fel acum. Continuă să conversezi sau încearcă din nou mâine.",
+    "grammarPractice": "Exersare gramatică",
+    "vocabPractice": "Exersare vocabular",
+    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului.",
+    "accountPausedByCourse": "{course} ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului.",
+    "accountPausedByYourCourse": "Cursul tău ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului tău.",
+    "accountPausedByPangea": "Pangea ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează asistența Pangea.",
+    "voiceMessageHoldOrTap": "Ține apăsat sau atinge pentru a înregistra un mesaj vocal",
+    "recordingHoldHint": "Eliberează pentru a trimite, glisează la stânga pentru a anula",
+    "recordingSending": "Se trimite mesajul tău vocal…",
+    "recordingSent": "Mesaj vocal trimis",
+    "recordingCanceled": "Înregistrare anulată",
+    "recordingCheckWords": "Înregistrare oprită. Verifică-ți cuvintele, apoi trimite.",
+    "recordingLetGoTooSoon": "Nu s-a înregistrat nimic. Ține apăsat în timp ce vorbești sau atinge o dată pentru a înregistra fără a ține apăsat.",
+    "recordingNoSound": "Nu s-a înregistrat niciun sunet, așa că nu s-a trimis nimic. Verifică-ți microfonul și încearcă din nou.",
+    "recordingSendFailed": "Mesajul tău vocal nu a fost trimis. Poți încerca din nou.",
+    "recordingLiveWordsStopped": "Transcrierea în timp real s-a oprit, dar încă înregistrezi. Mesajul tău va fi transcris când îl vei trimite.",
+    "recordingLimitReached": "Înregistrarea s-a oprit la limita de 5 minute. Poți trimite în continuare ce ai spus.",
+    "recordingInterrupted": "Un apel sau o altă aplicație a oprit înregistrarea. Poți trimite în continuare ce ai spus.",
+    "recordingMicrophoneStopped": "Microfonul a încetat să funcționeze. Poți trimite în continuare ce ai spus.",
+    "recordingMicrophoneOffTitle": "Microfonul este oprit",
+    "recordingMicrophoneOffApp": "Pentru a înregistra un mesaj vocal, permite aplicației Pangea Chat să utilizeze microfonul în setările dispozitivului tău. Apoi încearcă din nou.",
+    "recordingMicrophoneOffWeb": "Pentru a înregistra un mesaj vocal, permite microfonul pentru acest site în setările browserului tău. Apoi încearcă din nou.",
+    "recordingMicrophoneUnavailable": "Microfonul nu a pornit. Verifică dacă este conectat și dacă nicio altă aplicație nu îl utilizează, apoi încearcă din nou.",
+    "recordingPaused": "Înregistrare întreruptă",
+    "activityCallSendChatRequest": "Trimite cerere de chat",
+    "activityCallChatRequestSent": "Cerere de chat trimisă",
+    "activityCallAcceptChatRequest": "Acceptă cererea de chat",
+    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite.",
+    "courseInviteWelcomeHint": "Cursul tău te așteaptă. Înregistrează-te sau conectează-te cu {email}.",
+    "courseInviteSetUpForHint": "Cursul tău a fost configurat pentru {email}.",
+    "invitedEmailFieldHint": "Aceasta este adresa la care a fost trimisă invitația ta la curs.",
+    "modeTipVoiceMessage": "Încearcă să trimiți un mesaj vocal: cuvintele rostite îți aduc XP suplimentar.",
+    "modeTipWordEmoji": "Atinge un cuvânt și adaugă-i un emoji pentru a câștiga XP suplimentar.",
+    "voiceAuto": "Automat",
+    "voiceAutoDescription": "Cea mai bună voce pe care o putem găsi pentru tine",
+    "deviceVoicesHeader": "Pe acest dispozitiv",
+    "deviceVoicesNote": "Pentru cuvinte și citire cu voce tare. Butonul Ascultă păstrează o voce Pangea.",
+    "serverVoicesHeader": "Voci Pangea",
+    "voiceSample": "Bună! Așa sun eu.",
+    "playVoiceSample": "Redă un exemplu",
+    "noDeviceVoices": "Acest dispozitiv nu are voci {language}.",
+    "addYourPhoto": "Adaugă-ți fotografia",
+    "safeProfilePhotoTip": "Alege o fotografie pe care ești de acord să o vadă colegii. Nu trebuie să fie fața ta.",
+    "aboutMeSuggestion": "Despre ce îți place să vorbești? Hobby-uri, mâncare, muzică, planuri de călătorie…",
+    "completeProfileNudge": "Adaugă o fotografie și o descriere pentru ca partenerii să te poată cunoaște.",
+    "orPickAnAvatar": "sau alege un avatar",
+    "deviceOutOfStorageTitle": "Spațiu de stocare insuficient pe dispozitiv",
+    "deviceOutOfStorageBody": "Pangea Chat are nevoie de spațiu liber pentru a-ți deschide conversațiile. Șterge fotografii, videoclipuri sau aplicații de care nu ai nevoie, apoi apasă pe {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nu-ți poate deschide conversațiile",
+    "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou.",
+    "owner": "Proprietar",
+    "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
+    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari.",
+    "sessionXpBoardOpen": "XP-ul tuturor din această sesiune",
+    "sessionXpBoardTitle": "XP-ul din această sesiune",
+    "sessionXpNotShown": "Niciun XP afișat",
+    "sessionXpBoardLoadFailed": "Nu s-a putut încărca XP-ul tuturor. XP-ul fiecărui cursant apare odată ce câștigă mai mult.",
+    "goalMet": "Obiectiv atins",
+    "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
+    "courseCanDoListMissing": "Acest curs nu are o listă de „{canDo}”.",
+    "confirmCourseQuestPrompt": "Să o configurezi din planul acestui curs, „{planName}”?",
+    "confirmCourseQuest": "Folosește acest plan de curs",
+    "botCallMicrophoneOffApp": "Pentru a apela Pangea Bot, permiteți Pangea Chat să utilizeze microfonul în setările dispozitivului. Apoi încercați din nou.",
+    "botCallMicrophoneOffWeb": "Pentru a apela Pangea Bot, permiteți microfonul pentru acest site în setările browserului. Apoi încercați din nou.",
+    "activitySummaryReadingChat": "Se citește conversația",
+    "activitySummaryCheckingGoals": "Se verifică obiectivele",
+    "activitySummaryCheckingAnswers": "Se verifică răspunsurile",
+    "activitySummaryWritingFeedback": "Se scrie feedbackul",
+    "courseLanguageLocked": "La acest curs s-au înscris studenți, așa că planul său poate fi schimbat doar cu un altul în aceeași limbă.",
+    "courseLanguageLockedTo": "La acest curs s-au înscris studenți, așa că sunt afișate doar planurile în {language}.",
+    "proGiftTitle": "Ai Pro!",
+    "proGiftFromTeacher": "Un cadou de la profesorul tău",
+    "proGiftFromPangeaChat": "Un cadou de la Pangea Chat",
+    "proGiftUntil": "Al tău până la {date}",
+    "proGiftNoEnd": "Al tău pentru totdeauna, fără dată de expirare",
+    "showAllLevels": "Afișează toate nivelurile",
+    "noCoursesAtLevel": "Încă nu există cursuri la nivelul {level}.",
+    "emailSentTo": "Trimis la {address}",
+    "emailGroupPeople": "Când oamenii te contactează",
+    "emailGroupPangea": "Mementouri și știri de la Pangea",
+    "emailGroupTeachers": "Pentru profesori",
+    "emailPauseAllTitle": "Pauză pentru toate mementourile și știrile",
+    "emailPauseAllDesc": "Veți primi în continuare e-mailuri când cineva vă scrie sau vă invită la un curs.",
+    "emailNotSentWhilePaused": "Nu se trimite în timpul pauzei.",
+    "emailMissedMessagesTitle": "Mesaje pierdute",
+    "emailMissedMessagesDesc": "Când cineva îți scrie și nu ai deschis aplicația.",
+    "emailCourseInvitesTitle": "Invitații la cursuri",
+    "emailCourseInvitesDesc": "Când un profesor te invită la un curs.",
+    "emailActivityRemindersTitle": "Mementouri de activitate",
+    "emailActivityRemindersDesc": "O încurajare să revii la o activitate pe care ai început-o sau la o sesiune deschisă.",
+    "emailSuggestionsTitle": "Sugestii",
+    "emailSuggestionsDesc": "Idei pentru ce să exersezi în continuare.",
+    "emailClassMessagesTitle": "Mesaje de la clasa ta",
+    "emailClassMessagesDesc": "Notițe pe care profesorul tău ți le trimite prin Pangea, cum ar fi un raport săptămânal.",
+    "emailGettingStartedTitle": "Noțiuni introductive",
+    "emailGettingStartedDesc": "Sfaturi în timp ce îți configurezi contul.",
+    "emailProOffersTitle": "Oferte Pangea Pro",
+    "emailProOffersDesc": "Încercări și oferte pentru Pangea Pro.",
+    "emailNewsTitle": "Noutăți de la Pangea",
+    "emailNewsDesc": "Funcții noi și anunțuri.",
+    "emailCourseSetupTitle": "Ajutor pentru configurarea cursului",
+    "emailCourseSetupDesc": "Ajutor pentru crearea și configurarea unui curs.",
+    "emailWeeklyClassReportTitle": "Raport săptămânal al clasei",
+    "emailWeeklyClassReportDesc": "Un rezumat al săptămânii clasei tale.",
+    "emailAccountAlwaysSent": "E-mailurile despre contul tău, cum ar fi o resetare a parolei, sunt întotdeauna trimise.",
+    "emailNoAddressTitle": "Nicio adresă de e-mail pentru acest cont",
+    "emailNoAddressBody": "Adaugă o adresă de e-mail pentru a primi e-mailuri de la Pangea, cum ar fi o notă când cineva îți scrie.",
+    "emailAddAddress": "Adaugă adresă de e-mail",
+    "emailUndeliverableTitle": "Unele e-mailuri sunt în așteptare",
+    "emailUndeliverableBody": "Am oprit trimiterea majorității e-mailurilor către adresa dvs., așa că este posibil să nu primiți tot ce este activat mai jos. Dacă adresa este greșită, schimbați-o.",
+    "emailChangeAddress": "Schimbă adresa de e-mail",
+    "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
+    "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
+    "writingAssistanceChoicesDescription": "Alege o variantă: unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
+    "translatingLabel": "Se traduce...",
+    "botCallRepeat": "Repetă",
+    "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat",
+    "goalHint": "Sugestie",
+    "goalProgress": "Progres obiectiv",
+    "protectedNowManages": "{course} îți gestionează acum contul",
+    "protectedNowManagesWho": "{teacher} a transformat-o într-un curs Protejat. Profesorii săi decid ce poți face în afara cursului și doar ei te pot promova.",
+    "protectedAlsoManagedBy": "Contul tău este gestionat și de {courses}. Acolo unde setările lor diferă, se aplică cea mai strictă.",
+    "reviewRequest": "Examinează",
+    "lockedItemLabel": "{name}, blocat",
+    "welcomeSlideOfCount": "Slide-ul {index} din {count}",
+    "welcomePauseSlides": "Întrerupe slide-urile",
+    "welcomePlaySlides": "Redă slide-urile",
+    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea.",
+    "goalStatusInProgress": "Obiectiv în desfășurare",
+    "goalStatusNotStarted": "Obiectiv neînceput",
+    "courseNumberLabel": "Te așteaptă: {count}",
+    "missionConversation": "Conversație",
+    "xpToNextStar": "{xp} / {threshold} XP până la următoarea stea",
+    "canDoCompletedActivities": "Activități finalizate ({num})",
+    "canDoIncludedIn": "Inclus în",
+    "courseItinerary": "Itinerar",
+    "changeCoursePlan": "Schimbă planul cursului",
+    "changeCoursePlanConfirmTitle": "Schimbi planul cursului?",
+    "changeCoursePlanConfirmMessage": "Elevii s-au înscris la acest curs și este posibil să fi progresat deja. Schimbarea planului înlocuiește {canDos} la care lucrează.",
+    "editCurriculumInDashboard": "Ești educator? Poți edita programa cursului tău în {dashboard}.",
+    "xpKindGoals": "Obiective comunicative",
+    "xpKindTextMessaging": "Mesaje text",
+    "xpKindVoiceMessages": "Mesaje vocale",
+    "xpKindCalls": "Apeluri voce/video",
+    "xpKindPracticeExercises": "Exerciții de practică",
+    "openCanDoPage": "Deschide pagina {canDo}",
+    "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
+    "missionNotYetOpen": "Încă nu este deschisă",
+    "missionOpensOn": "Se deschide la {date}",
+    "enterCityEarly": "Intră mai devreme",
+    "enterCityEarlyTitle": "Intri mai devreme în {city}?",
+    "enterCityEarlyBody": "Acest oraș nu este încă deschis pentru tine. Călătoria înaintea clasei are un cost; costul este încă în curs de decizie, așa că deocamdată nu se percepe nimic.",
+    "worldShipLabel": "{course}, un curs în {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, vizitat",
     "worldPublicShipLabel": "{course}, un curs public în {city}, deschis pentru înscriere",
     "worldCardClose": "Închide cardul {name}",
     "worldCardSlide": "{index} din {count}",
@@ -10792,15 +10859,7 @@
     "worldShipOpenCourse": "Curs deschis",
     "worldCityLockedLabel": "{city}, încă nu este deschis pentru tine",
     "worldCityNoCourseHere": "Înscrie-te la un curs aici pentru a-l explora",
-    "subscriptionGracePeriodEndsOn": "Plata a eșuat. Perioada de grație se încheie pe {date}",
-    "changeBaseLanguageTitle": "Schimbi limba de bază?",
-    "changeBaseLanguageDesc": "Meniurile și butoanele aplicației vor trece la {language}.",
-    "accountSetupFailedHelp": "Nu am putut finaliza configurarea contului tău. Verifică-ți conexiunea și încearcă din nou, sau deconectează-te și conectează-te mai târziu.",
-    "onboardingOfflineError": "Ești offline. Încearcă din nou când ești online.",
-    "activitySavedTo": "Activitate salvată în {page}",
-    "joinWithYourCode": "Alătură-te cu codul tău",
-    "joinCodeJoinExplanation": "Conectează-te sau înregistrează-te, iar noi vom folosi codul tău pentru a te adăuga automat.",
-    "joinCodeLabel": "Cod",
-    "joinCodeSaved": "Codul {code} a fost salvat",
-    "joinCodeSavedExplanation": "Înregistrează-te sau conectează-te și te vom adăuga."
+    "focusMission": "Concentrează-te pe activitățile acestui {canDo}",
+    "objectiveCircleClosed": "{canDo} {index}, încă nu este deschis",
+    "missionOpensAfter": "Se deschide după {canDo} {index}"
 }

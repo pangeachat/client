@@ -6,16 +6,23 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/authentication/delete_account_exception.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
+import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
+import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/network/room_gone.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
-import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'uia_request_manager.dart';
 
 extension LocalizedExceptionExtension on Object {
@@ -36,17 +43,49 @@ extension LocalizedExceptionExtension on Object {
     BuildContext context, [
     ExceptionContext? exceptionContext,
   ]) {
+    // A Protected course's control refused the action: its sentence, never
+    // the server's text, which reads "Invites have been disabled on this
+    // server" on a refused invite.
+    final protectedRefusal = ProtectedRefusal.fromError(this);
+    if (protectedRefusal != null) {
+      String? viewer;
+      try {
+        viewer = Matrix.of(context).client.userID;
+      } on ProviderNotFoundException {
+        // silent-ok: no signed-in account above this context; the refusal
+        // reads in the managed student's words.
+      }
+      return protectedRefusal.message(L10n.of(context), viewer: viewer);
+    }
+    // Moderation refused it (a message, a display name): the refusal's own
+    // sentence in the app language, not the server's English one.
+    final moderationRefusal = ModerationRefusal.fromError(this);
+    if (moderationRefusal != null) {
+      return moderationRefusal.message(L10n.of(context));
+    }
     // #Pangea
+    if (this is CanDoListNotSavedException) {
+      return (this as CanDoListNotSavedException).message(L10n.of(context));
+    }
+
+    if (this is CourseLanguageLockedException) {
+      return L10n.of(context).courseLanguageLocked;
+    }
+
+    if (this is DiscussionRemovedException) {
+      return L10n.of(context).discussionRemoved;
+    }
+
+    if (this is DiscussionRoomNotArrivedException) {
+      return L10n.of(context).discussionJoinArriving;
+    }
+
     if (this is UnsubscribedException) {
       return L10n.of(context).unsubscribedResponseError;
     }
 
     if (this is InsufficientDataException) {
       return L10n.of(context).notEnoughToPractice;
-    }
-
-    if (this is EmptyAudioException) {
-      return L10n.of(context).emptyAudioError;
     }
 
     if (this is IdenticalLanguageException) {
@@ -64,7 +103,8 @@ extension LocalizedExceptionExtension on Object {
         case DeleteAccountError.P_FORBIDDEN:
           return L10n.of(context).noPermission;
         default:
-          return (this as DeleteAccountException).errorMessage;
+          return (this as DeleteAccountException).serverMessage ??
+              L10n.of(context).oopsSomethingWentWrong;
       }
     }
     // Pangea#
@@ -113,9 +153,7 @@ extension LocalizedExceptionExtension on Object {
             return L10n.of(context).unableToJoinChat;
           }
           // #Pangea
-          if ((this as MatrixException).errorMessage.contains(
-            "No known servers",
-          )) {
+          if ((this as MatrixException).isRoomGone) {
             return L10n.of(context).unableToJoinChat;
           }
           // Changing a password logs the user out of their other sessions

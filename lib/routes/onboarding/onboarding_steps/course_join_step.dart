@@ -38,7 +38,7 @@ mixin CourseJoinStep on OnboardingStep {
 
   /// The base language recorded when onboarding does not ask for one — the
   /// same default the language step offers.
-  LanguageModel? get _deviceLanguage =>
+  static LanguageModel? get deviceLanguage =>
       LanguageService.systemLanguage ??
       PLanguageStore.byLangCode(LanguageKeys.defaultLanguage);
 
@@ -50,7 +50,7 @@ mixin CourseJoinStep on OnboardingStep {
   Future<OnboardingStep> _stepAfterQuest(CoursePlanModel course) async {
     state.setJoinedCoursePlan(course);
     state.setLanguageLevel(course.cefrLevel);
-    final baseLanguage = _deviceLanguage;
+    final baseLanguage = deviceLanguage;
     final courseLanguage = PLanguageStore.byLangCode(course.targetLanguage);
     state.setTargetLanguage(courseLanguage);
 
@@ -86,7 +86,7 @@ mixin CourseJoinStep on OnboardingStep {
   /// device language to leave only the level to ask for; without a usable one,
   /// the language step is shown.
   Future<OnboardingStep> _stepAfterSpace(String roomId) async {
-    final baseLanguage = _deviceLanguage;
+    final baseLanguage = deviceLanguage;
     final courseLanguage = PLanguageStore.byLangCode(
       client.getRoomById(roomId)?.coursePlan?.l2 ??
           LanguageKeys.unknownLanguage,

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
 /// An expected outcome of an email signup attempt — something the person
@@ -14,6 +15,10 @@ import 'package:fluffychat/l10n/l10n.dart';
 /// copy and only genuine defects are reported.
 enum SignupFailure {
   usernameTaken,
+
+  /// The name checks refused the username (synapse-pangea-chat
+  /// name-checks.instructions.md), before the verification email was sent.
+  usernameRefused,
   rateLimited,
 
   /// The attempt stopped before the homeserver answered — the person navigated
@@ -28,6 +33,10 @@ enum SignupFailure {
   /// The failure [error] represents, or null when it is not an expected outcome
   /// and so must keep propagating to the error path.
   static SignupFailure? from(Object error) {
+    if (ModerationRefusal.fromError(error)?.rule ==
+        ModerationRefusal.nameNotAllowed) {
+      return SignupFailure.usernameRefused;
+    }
     if (error is MatrixException) {
       switch (error.error) {
         case MatrixError.M_USER_IN_USE:
@@ -48,6 +57,7 @@ enum SignupFailure {
     SignupFailure.usernameTaken => L10n.of(
       context,
     ).usernameTakenPleaseChooseAnother,
+    SignupFailure.usernameRefused => L10n.of(context).moderationRefusedUsername,
     SignupFailure.rateLimited => L10n.of(context).tooManyRequestsWarning,
     SignupFailure.abandoned => null,
   };

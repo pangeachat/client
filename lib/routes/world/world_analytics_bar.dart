@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/hex_level_badge.dart';
 import 'package:fluffychat/routes/world/level_up_badge_celebration.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model_builder.dart';
 import 'package:fluffychat/routes/world/world_user_cluster.dart';
@@ -113,56 +114,68 @@ class WorldAnalyticsBarInternal extends StatelessWidget {
                 // Right-justified, up against the avatar — the pill and avatar
                 // read as one cluster at the bar's right end, like the web
                 // cluster's tight column.
-                child: Align(
+                child: FittedBox(
+                  // At large text sizes the pill can be wider than the room it
+                  // has (#9948). It shrinks, rather than cut off a count.
+                  fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
                   // The medal + XP-bordered pill are ONE unit, exactly like the web
                   // cluster rotated horizontal: the pill's frame IS the XP ring
                   // (gold growing from the badge's top, clockwise, meeting at its
                   // bottom) and the level medal overhangs the pill's LEFT end —
                   // the mirror of web's bottom-center overhang.
-                  child: _PowerupsRow(
-                    viewModel: viewModel,
-                    selectedTab: selectedTab,
+                  //
+                  // The pill and the avatar column are marked as drawn over
+                  // the map one by one, not the whole bar: the room left of
+                  // the pill shows the map and lets taps through, so the map's
+                  // cards and mid pins may sit there (#10319).
+                  child: MapPinObstacle(
+                    child: _PowerupsRow(
+                      viewModel: viewModel,
+                      selectedTab: selectedTab,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: _pillAvatarGap),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListenableBuilder(
-                    listenable: Listenable.merge([
-                      viewModel.avatarUrl,
-                      viewModel.displayName,
-                    ]),
-                    builder: (context, _) => ClusterAvatar(
-                      avatarUrl: viewModel.avatarUrl.value,
-                      name: viewModel.displayName.value,
-                      onTap: () => viewModel.openProfile(context),
-                      size: _avatarSize,
+              MapPinObstacle(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ListenableBuilder(
+                      listenable: Listenable.merge([
+                        viewModel.avatarUrl,
+                        viewModel.displayName,
+                      ]),
+                      builder: (context, _) => ClusterAvatar(
+                        avatarUrl: viewModel.avatarUrl.value,
+                        name: viewModel.displayName.value,
+                        onTap: () => viewModel.openProfile(context),
+                        size: _avatarSize,
+                      ),
                     ),
-                  ),
-                  if (l2 != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child:
-                          flagBuilder?.call(
-                            l2,
-                            () => viewModel.openLearningSettings(context),
-                            _flagWidth,
-                            _flagHeight,
-                            _flagFontSize,
-                          ) ??
-                          ClusterLanguageFlag(
-                            language: l2,
-                            onTap: () =>
-                                viewModel.openLearningSettings(context),
-                            width: _flagWidth,
-                            height: _flagHeight,
-                            fontSize: _flagFontSize,
-                          ),
-                    ),
-                ],
+                    if (l2 != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child:
+                            flagBuilder?.call(
+                              l2,
+                              () => viewModel.openLearningSettings(context),
+                              _flagWidth,
+                              _flagHeight,
+                              _flagFontSize,
+                            ) ??
+                            ClusterLanguageFlag(
+                              language: l2,
+                              onTap: () =>
+                                  viewModel.openLearningSettings(context),
+                              width: _flagWidth,
+                              height: _flagHeight,
+                              fontSize: _flagFontSize,
+                            ),
+                      ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -213,6 +226,10 @@ class _PowerupsRow extends StatelessWidget {
           builder: (context, _) {
             final vocab = viewModel.numVocabConstructs;
             final grammar = viewModel.numGrammarConstruct;
+            // While analytics load, the pill shimmers over placeholders: zero
+            // counts and level 1. Every control in it is named as loading
+            // instead, so a screen reader never speaks them (#10014).
+            final loading = viewModel.isAnalyticsInitializing;
 
             final content = FutureBuilder<DerivedAnalyticsDataModel>(
               future: viewModel.derivedAnalyticsData,
@@ -279,7 +296,8 @@ class _PowerupsRow extends StatelessWidget {
                                       return ClusterTrackerButton(
                                         indicator: ProgressIndicatorEnum.stars,
                                         count: stars,
-                                        loading: viewModel.starsLoading,
+                                        loading:
+                                            loading || viewModel.starsLoading,
                                         selected:
                                             selectedTab ==
                                             ProgressIndicatorEnum.stars,
@@ -293,6 +311,7 @@ class _PowerupsRow extends StatelessWidget {
                                   ClusterTrackerButton(
                                     indicator: ProgressIndicatorEnum.morphsUsed,
                                     count: grammar,
+                                    loading: loading,
                                     selected:
                                         selectedTab ==
                                         ProgressIndicatorEnum.morphsUsed,
@@ -306,6 +325,7 @@ class _PowerupsRow extends StatelessWidget {
                                     tutorialTargetId:
                                         TutorialTargetIds.analyticsVocabTracker,
                                     count: vocab,
+                                    loading: loading,
                                     selected:
                                         selectedTab ==
                                         ProgressIndicatorEnum.wordsUsed,
@@ -344,6 +364,7 @@ class _PowerupsRow extends StatelessWidget {
                           chipBelow: true,
                           child: HexLevelBadge(
                             level: level,
+                            loading: loading,
                             selected:
                                 selectedTab == ProgressIndicatorEnum.level,
                             onTap: () => viewModel.openLevel(context),
@@ -358,7 +379,7 @@ class _PowerupsRow extends StatelessWidget {
                 );
               },
             );
-            return viewModel.isAnalyticsInitializing
+            return loading
                 ? Shimmer.fromColors(
                     baseColor: Theme.of(
                       context,

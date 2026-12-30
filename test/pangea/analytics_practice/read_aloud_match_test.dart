@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 
 /// The read-aloud judge: which words of the sentence were heard, in order.
-/// See practice-exercises.instructions.md, "Speaking practice".
+/// See speaking-practice.instructions.md.
 void main() {
   group('normalizeSpokenWord', () {
     test('folds case and strips punctuation glued to the edges', () {

@@ -11,7 +11,7 @@ class VocabAudioTargetGenerator {
 
   /// Picks words that have an example message to hear or read: the listening
   /// targets, which the session repo also alternates into read-aloud targets
-  /// (practice-exercises.instructions.md, "Speaking practice").
+  /// (practice-targets.instructions.md, "Which words come first").
   static Future<List<AnalyticsPracticeTarget>> get(
     List<ConstructUses> constructs,
   ) async {
@@ -40,7 +40,7 @@ class VocabAudioTargetGenerator {
       // here forced N serial event fetches before the first exercise could
       // show. An audio target that fails to resolve at generation falls back
       // to a meaning exercise (VocabAudioPracticeExerciseGenerator).
-      if (!construct.cappedUses.any(
+      if (!construct.exampleUses.any(
         (u) => u.metadata.eventId != null && u.metadata.roomId != null,
       )) {
         continue;

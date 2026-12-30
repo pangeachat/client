@@ -1,37 +1,54 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_xp_label.dart';
-import 'package:fluffychat/widgets/goal_diamond.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class GoalStatusWidget extends StatelessWidget {
-  /// A bare diamond's box: the 28 icon plus 4 padding a side.
-  static const double diamondBox = 36.0;
+  /// A diamond, and the larger one the current goal gets where it is
+  /// enlarged.
+  static const double diamondSize = 28.0;
+  static const double activeDiamondSize = 36.0;
+  static const double _padding = 4.0;
+
+  /// A diamond's box and an enlarged one's: the diamond plus its padding.
+  static const double diamondBox = diamondSize + 2 * _padding;
+  static const double activeDiamondBox = activeDiamondSize + 2 * _padding;
+
+  /// The circle behind the current goal's diamond: a purple, because the
+  /// diamond's own unearned grey would disappear into a neutral wash, and
+  /// the one in each theme the gold still clears 3:1 on (#10084).
+  static Color highlightIn(ThemeData theme) =>
+      theme.brightness == Brightness.light
+      ? theme.colorScheme.primaryFixed
+      : theme.colorScheme.inversePrimary;
 
   final ActivityRoleGoal goal;
   final bool complete;
 
   final bool isActive;
+
+  /// Whether the active goal's diamond is drawn bigger, as in the chat's
+  /// title row. A list keeps one size so its labels line up.
+  final bool enlargeActive;
+
+  /// The gold share of an unearned goal in progress, 0 to 1.
+  final double fill;
   final bool showLabel;
 
   final TextStyle textStyle;
   final String? starTarget;
 
-  /// What an earned goal pays, drawn as a small gold "+N" under its diamond
-  /// (#9559). When set, the line is reserved under every diamond, earned or
-  /// not, so earning one never shifts the row. Null draws the diamond alone.
-  /// Only on the bare diamond ([showLabel] false).
-  final int? goalXp;
-
   const GoalStatusWidget({
     required this.goal,
     required this.complete,
     this.isActive = false,
+    this.enlargeActive = false,
+    this.fill = 0.0,
     this.showLabel = true,
     this.textStyle = const TextStyle(fontSize: 15),
     this.starTarget,
-    this.goalXp,
     super.key,
   });
 
@@ -41,16 +58,32 @@ class GoalStatusWidget extends StatelessWidget {
 
     // A goal is a diamond, never a star: the star marks the Learning
     // Objective this goal pays into (quests.instructions.md).
-    Widget icon = GoalDiamond(earned: complete, size: 28.0);
+    Widget icon = FillingGoalDiamond(
+      earned: complete,
+      fill: fill,
+      size: isActive && enlargeActive ? activeDiamondSize : diamondSize,
+    );
 
-    // Every star sits in the same padded box so active and inactive stars line
-    // up with each other; only the active one fills its box with a highlight.
+    // Every diamond sits in a padded box so they line up with each other;
+    // only the active one fills its box with a highlight.
     icon = Container(
-      padding: const EdgeInsets.all(4.0),
+      padding: const EdgeInsets.all(_padding),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? theme.colorScheme.onSurface.withAlpha(26) : null,
+        color: isActive ? highlightIn(theme) : null,
       ),
+      child: icon,
+    );
+
+    // A diamond is drawn, not written: say for a screen reader what its
+    // fill shows.
+    final l10n = L10n.of(context);
+    icon = Semantics(
+      label: complete
+          ? l10n.goalMet
+          : fill > 0
+          ? l10n.goalStatusInProgress
+          : l10n.goalStatusNotStarted,
       child: icon,
     );
 
@@ -62,25 +95,6 @@ class GoalStatusWidget extends StatelessWidget {
           key: MatrixState.pAnyState.layerLinkAndKey(starTarget).key,
           child: icon,
         ),
-      );
-    }
-
-    final goalXp = this.goalXp;
-    if (!showLabel && goalXp != null) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          icon,
-          // Held under every diamond, earned or not, at the label's own
-          // height — which follows the text size, so it never clips.
-          Visibility(
-            visible: complete,
-            maintainSize: true,
-            maintainAnimation: true,
-            maintainState: true,
-            child: GoalXpLabel(xp: goalXp),
-          ),
-        ],
       );
     }
 

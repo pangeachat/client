@@ -1,5 +1,7 @@
 import 'package:collection/collection.dart';
 
+import 'package:fluffychat/features/languages/language_constants.dart';
+
 /// Result of choosing the best device voice for a language.
 ///
 /// [voice] is the `{name, locale}` to pass to `flutter_tts.setVoice`, or null
@@ -43,13 +45,85 @@ class TtsRouting {
   /// skip backend. iOS `enhanced`/`premium` and Android `high`/`very high`.
   static const int nativeGoodQualityRank = 4;
 
+  /// The language playback asks for when [langCode] is spoken: the learner's
+  /// [targetLanguage] when it is the same language (`es-MX` or plain `es` for
+  /// Spanish text), else [langCode] unchanged.
+  ///
+  /// A regional target language is the learner's accent, and a plain one asks
+  /// for the default voice, whatever region the text was tagged with (#10025).
+  /// This is the rule choreo applies to `user_l2`, so the code sent, the code
+  /// saved audio is tagged with and the voice choreo uses agree.
+  static String playbackLangCode(
+    String langCode, {
+    required String? targetLanguage,
+  }) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage) {
+      return langCode;
+    }
+    String base(String code) => code.split('-').first.toLowerCase();
+    return base(langCode) == base(targetLanguage) ? targetLanguage : langCode;
+  }
+
+  /// The target language Auto speaks in an activity set in [activityCountry]
+  /// (an ISO 3166 code, from choreo's activity read): the regional version of
+  /// a plain [targetLanguage] for that country, when [isOffered] says the app
+  /// offers it (`es` in `MX` is `es-MX`), else [targetLanguage].
+  ///
+  /// A regional target language is the learner's own accent and is kept
+  /// (#10025).
+  static String? activityAccent(
+    String? targetLanguage, {
+    required String? activityCountry,
+    required bool Function(String langCode) isOffered,
+  }) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage ||
+        targetLanguage.contains('-') ||
+        activityCountry == null) {
+      return targetLanguage;
+    }
+    final regional = '$targetLanguage-${activityCountry.toUpperCase()}';
+    return isOffered(regional) ? regional : targetLanguage;
+  }
+
+  /// The `user_l2` a backend audio request sends: [playbackLangCode] when it is
+  /// the learner's [targetLanguage] in some accent, since choreo plays a
+  /// request in its `user_l2` when the two share a language; else
+  /// [targetLanguage].
+  static String requestTargetLanguage(
+    String playbackLangCode, {
+    required String? targetLanguage,
+  }) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage) {
+      return LanguageKeys.unknownLanguage;
+    }
+    String base(String code) => code.split('-').first.toLowerCase();
+    return base(playbackLangCode) == base(targetLanguage)
+        ? playbackLangCode
+        : targetLanguage;
+  }
+
   /// Pick the best device voice for [langCode] from [voices] (the shape returned
   /// by `flutter_tts.getVoices`). [isWeb] selects the signal: name patterns on
   /// web, the `quality` field on native.
+  ///
+  /// When [langCode] names a region (`es-MX`), a known-good voice from that
+  /// region comes first among known-good voices, and among the rest the region
+  /// only settles a tie in quality (#10025). So the region never costs the
+  /// learner a better voice, and whether a known-good voice exists, which
+  /// gates read-aloud and backend routing, does not depend on it.
+  ///
+  /// [pickedVoice] names the device voice the learner picked on the Audio page
+  /// (#10025). When the device still has it for this language it is chosen
+  /// and counts as known-good, whatever its quality: the learner's choice
+  /// wins over the quality bar.
   static TtsVoiceSelection selectVoice(
     List<Map<String, String>> voices,
     String langCode, {
     required bool isWeb,
+    String? pickedVoice,
   }) {
     final target = langCode.toLowerCase();
     final short = target.split('-').first;
@@ -57,6 +131,8 @@ class TtsRouting {
       final loc = (v['locale'] ?? '').toLowerCase();
       return loc == target || (short.isNotEmpty && loc.startsWith(short));
     }).toList();
+    bool inRegion(Map<String, String> v) =>
+        target.contains('-') && (v['locale'] ?? '').toLowerCase() == target;
 
     if (candidates.isEmpty) {
       return const TtsVoiceSelection(
@@ -71,20 +147,40 @@ class TtsRouting {
       'locale': v['locale'] ?? '',
     };
 
-    if (isWeb) {
-      final good = candidates.firstWhereOrNull(
-        (v) => isGoodWebVoiceName(v['name'] ?? ''),
-      );
+    final picked = pickedVoice == null
+        ? null
+        : candidates.firstWhereOrNull((v) => v['name'] == pickedVoice);
+    if (picked != null) {
       return TtsVoiceSelection(
-        voice: key(good ?? candidates.first),
-        isKnownGood: good != null,
+        voice: key(picked),
+        isKnownGood: true,
         hasVoice: true,
       );
     }
 
-    candidates.sort(
-      (a, b) => qualityRank(b['quality']).compareTo(qualityRank(a['quality'])),
-    );
+    if (isWeb) {
+      final good = candidates
+          .where((v) => isGoodWebVoiceName(v['name'] ?? ''))
+          .toList();
+      final pool = good.isNotEmpty ? good : candidates;
+      return TtsVoiceSelection(
+        voice: key(pool.firstWhereOrNull(inRegion) ?? pool.first),
+        isKnownGood: good.isNotEmpty,
+        hasVoice: true,
+      );
+    }
+
+    // Known-good voices: the region, then quality. The rest: quality, then
+    // the region.
+    int rank(Map<String, String> v) {
+      final quality = qualityRank(v['quality']);
+      final regional = inRegion(v) ? 1 : 0;
+      return quality >= nativeGoodQualityRank
+          ? 1000 + regional * 100 + quality
+          : quality * 10 + regional;
+    }
+
+    candidates.sort((a, b) => rank(b).compareTo(rank(a)));
     final best = candidates.first;
     return TtsVoiceSelection(
       voice: key(best),

@@ -4,11 +4,13 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge_coordinator.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_breadcrumb.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_resume.dart';
@@ -266,8 +268,10 @@ class CallService {
     coordinator = CallAudioMergeCoordinator(
       relationsFetch: relationsFetcherFor(client),
       download: callAudioDownloaderFor(client),
-      upload: (bytes, {required filename, required contentType}) => client
-          .uploadContent(bytes, filename: filename, contentType: contentType),
+      // #Pangea
+      encode: encodeCallAudioOpus,
+      // Pangea#
+      upload: uploadCallAudio,
       // Room-aware: one coordinator sends the merges of calls across many rooms,
       // so the target room travels with each send. A room the client no longer
       // knows yields null, exactly as the per-device sender's own null.
@@ -300,6 +304,10 @@ class CallService {
     unawaited(_activateMergeCoordinator());
     return coordinator;
   }
+
+  /// The merge coordinator, brought up on first use, for tests of its wiring.
+  @visibleForTesting
+  CallAudioMergeCoordinator get mergeCoordinator => _ensureMergeCoordinator();
 
   /// Forwards one [trigger] to the merge coordinator, bringing the subsystem up
   /// on first use.
@@ -625,7 +633,7 @@ class CallService {
     if (homeserver == null) return null;
     try {
       return _focus = await _discovery.discover(homeserver);
-    } catch (e) {
+    } catch (e, s) {
       // Only a definitive answer is remembered, so a blip does not hide the call
       // button for the session. But the chat header asks on every direct room
       // opened, so an outage would otherwise mean a request per room — the
@@ -634,11 +642,25 @@ class CallService {
       // A lookup already in flight when the account logs out resumes here, so
       // the guard belongs at the point of scheduling, not only in dispose.
       if (_disposed) return null;
+      // Until a retry answers, the call buttons are hidden. Once per session:
+      // the retry repeats every [_retryFocusAfter] for as long as the lookup
+      // keeps failing, and the first event carries the signal.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: focusLookupFailedKey,
+          e: e,
+          s: s,
+          data: const {},
+        ),
+      );
       _focusRetry?.cancel();
       _focusRetry = Timer(_retryFocusAfter, () => _resolving = null);
       return null;
     }
   }();
+
+  /// The [ErrorHandler.logErrorOnce] key a failed focus lookup spends.
+  static const focusLookupFailedKey = 'rtc_focus_lookup_failed';
 
   /// How long a failed lookup is left in place before the next ask retries it.
   static const _retryFocusAfter = Duration(seconds: 30);
@@ -1052,47 +1074,6 @@ class CallService {
     return grant;
   }
 
-  /// Every device of this account holding a live membership in the current call,
-  /// this one included.
-  ///
-  /// The SDK adds another of your own devices as an ordinary participant — it
-  /// excludes only the exact local device from mesh setup — so these come
-  /// straight off the session.
-  /// Read from room state rather than the session's participant list, because
-  /// this has to answer before this device has announced itself — the whole
-  /// point is to know whether to record from the first word, and the session
-  /// does not list anyone until membership changes have been processed.
-  ///
-  /// Expired memberships are skipped: a device that crashed stops renewing, and
-  /// treating it as present would hand it a recording it cannot make.
-  List<String> get myDeviceIdsInCall {
-    final session = _current;
-    if (session == null) return const [];
-    // Every state key, not the one this device's id resolves to. Where a room
-    // keys membership per device, asking for "this user's key" returns only this
-    // device — and every device would then believe it was alone and record.
-    return [
-      for (final memberships
-          in session.room.getCallMembershipsFromRoom(voip).values)
-        for (final m in memberships)
-          if (m.userId == client.userID &&
-              m.callId == session.groupCallId &&
-              !m.isExpired)
-            m.deviceId,
-    ];
-  }
-
-  /// Whether anyone other than this account is still in the call.
-  ///
-  /// A direct-message call is over when the other person leaves; there is nobody
-  /// left to talk to, and staying would hold a microphone open for a
-  /// conversation that has ended.
-  bool get hasRemoteParticipants {
-    final session = _current;
-    if (session == null) return false;
-    return session.participants.any((p) => p.userId != client.userID);
-  }
-
   /// Whether THIS device is already in a call, anywhere.
   ///
   /// The local session, not room state — so a stale membership a failed retract
@@ -1123,10 +1104,6 @@ class CallService {
     required bool joining,
   }) => (hasSession && !abandoned) || joining;
 
-  /// Fires when participants join or leave the current call.
-  Stream<MatrixRTCCallEvent>? get callEvents =>
-      _current?.matrixRTCEventStream.stream;
-
   /// Rings the other side, and returns the notification's event id.
   ///
   /// A timeline event rather than relying on membership: membership is room
@@ -1141,6 +1118,28 @@ class CallService {
     Room room, {
     required String membershipEventId,
     required bool video,
+  }) => _ring(room, membershipEventId: membershipEventId, video: video);
+
+  /// [ring] for a call played for an activity session: the same ring, tagged
+  /// with [activityRoomId] (activities-by-call contract, section 2). Its own
+  /// method so [ring]'s signature, which test doubles override, is unchanged.
+  Future<String?> ringForActivity(
+    Room room, {
+    required String membershipEventId,
+    required bool video,
+    required String activityRoomId,
+  }) => _ring(
+    room,
+    membershipEventId: membershipEventId,
+    video: video,
+    activityRoomId: activityRoomId,
+  );
+
+  Future<String?> _ring(
+    Room room, {
+    required String membershipEventId,
+    required bool video,
+    String? activityRoomId,
   }) async {
     // One transaction id across both attempts, and a different one for every
     // call. A send whose response is lost may already have reached the server,
@@ -1175,6 +1174,7 @@ class CallService {
       membershipEventId: membershipEventId,
       senderDeviceId: client.deviceID!,
       video: video,
+      activityRoomId: activityRoomId,
     ).toContent(DateTime.now());
 
     // If both attempts lose their response while the event itself lands, the
@@ -2769,7 +2769,9 @@ class CallService {
       // that is stuck would otherwise leave them open for as long as it hung.
       try {
         await _entering?.timeout(_settleEnterWithin);
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: the call that issued the enter handles its failure.
+      }
       // Retried here, holding the session, because releasing it first left
       // nothing to retry WITH — a later attempt would find nothing to leave and
       // report success it had not achieved. The SDK's own leave() also stops

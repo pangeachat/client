@@ -22,7 +22,7 @@ import 'package:fluffychat/config/pangea_colors.dart';
 /// (which don't move Flutter focus) don't summon it (#8724 review).
 class FocusRingTapTarget extends StatefulWidget {
   /// One ring look for every explicit focus ring (also the filter pills' ring
-  /// in world_map_filter_bar.dart): thin enough to sit quietly on the chrome,
+  /// in filter_dropdown_pill.dart): thin enough to sit quietly on the chrome,
   /// still unmissable while tabbing.
   static const double ringWidth = 2.0;
 
@@ -80,6 +80,16 @@ class FocusRingTapTarget extends StatefulWidget {
   /// named target carries its own semantics node.
   final bool? expanded;
 
+  /// For a target that is one of a set of which one is current (a carousel's
+  /// page dots), whether it is the current one, announced as the button's
+  /// selected state. Needs [label], as [expanded] does.
+  final bool? selected;
+
+  /// Whether a named target hides [child] from assistive tech. False for a
+  /// target that holds controls of its own (the goal band's "Show more" and
+  /// language offer), which stay reachable as children of the button.
+  final bool excludeChildSemantics;
+
   /// Optional external focus node for the InkWell — for callers that need to
   /// hand the node elsewhere too (the filter pill gives its node to
   /// [MenuAnchor.childFocusNode] so a closing menu returns focus here).
@@ -108,6 +118,8 @@ class FocusRingTapTarget extends StatefulWidget {
     required this.child,
     this.label,
     this.expanded,
+    this.selected,
+    this.excludeChildSemantics = true,
     this.focusNode,
     this.onHover,
     this.hoverColor,
@@ -118,7 +130,8 @@ class FocusRingTapTarget extends StatefulWidget {
          !twoToneRing || ringStrokeAlign != BorderSide.strokeAlignCenter,
          'a two-tone ring sits on one side of the edge',
        ),
-       assert(expanded == null || label != null, 'expanded needs a label');
+       assert(expanded == null || label != null, 'expanded needs a label'),
+       assert(selected == null || label != null, 'selected needs a label');
 
   @override
   State<FocusRingTapTarget> createState() => _FocusRingTapTargetState();
@@ -162,7 +175,7 @@ class _FocusRingTapTargetState extends State<FocusRingTapTarget> {
         show: showRing,
         strokeAlign: widget.ringStrokeAlign,
         twoTone: widget.twoToneRing,
-        child: label == null
+        child: label == null || !widget.excludeChildSemantics
             ? widget.child
             : ExcludeSemantics(child: widget.child),
       ),
@@ -175,6 +188,7 @@ class _FocusRingTapTargetState extends State<FocusRingTapTarget> {
       button: true,
       label: label,
       expanded: widget.expanded,
+      selected: widget.selected,
       child: target,
     );
   }

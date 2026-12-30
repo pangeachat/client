@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:matrix/matrix.dart' show RelationshipTypes;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -10,6 +11,9 @@ import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -177,13 +181,22 @@ class AnalyticsPracticeDataService {
     ReadAloudPracticeExerciseModel exercise,
   ) async {
     final userController = MatrixState.pangeaController.userController;
+    // Split per accent and picked voice like the rest of playback (#10025),
+    // so the cached reference audio does not outlive a change of either.
+    final langCode = TtsRouting.playbackLangCode(
+      exercise.langCode,
+      targetLanguage: userController.userL2Code,
+    );
     final request = TextToSpeechRequestModel(
       text: exercise.referenceText,
       tokens: [for (final token in exercise.exampleTokens) token.text],
-      langCode: exercise.langCode,
+      langCode: langCode,
       userL1: userController.userL1?.langCode ?? LanguageKeys.unknownLanguage,
       userL2: userController.userL2?.langCode ?? LanguageKeys.unknownLanguage,
-      voice: userController.voice,
+      voice: TtsVoicePicks.current(
+        langCode,
+        hasDeviceVoice: TtsController.hasDeviceVoice,
+      ).serverVoice,
     );
     try {
       final result = await TextToSpeechRepo.instance.get(request);
@@ -211,10 +224,7 @@ class AnalyticsPracticeDataService {
         key: 'read_aloud_reference_audio',
         e: e,
         s: s,
-        data: {
-          'lemma': exercise.tokens.first.lemma.text,
-          'textLength': exercise.referenceText.length,
-        },
+        data: {'textLength': exercise.referenceText.length},
         level: SentryLevel.warning,
       );
       rethrow;
@@ -242,10 +252,26 @@ class AnalyticsPracticeDataService {
       throw Exception("Event not found in _prefetchAudioInfo");
     }
 
+    final timeline = await room.getTimeline();
+    var message = event;
+    final originalId = event.relationshipType == RelationshipTypes.edit
+        ? event.relationshipEventId
+        : null;
+    if (originalId != null) {
+      // An exercise on an edited message names the edit. Only through the
+      // message it edits does the edit read as its new text.
+      final original = await room.getEventById(originalId);
+      if (original == null) {
+        throw Exception("Edited message not found in _prefetchAudioInfo");
+      }
+      message = original;
+      timeline.addAggregatedEvent(event);
+    }
+
     final pangeaEvent = PangeaMessageEvent(
-      event: event,
-      timeline: await room.getTimeline(),
-      ownMessage: event.senderId == client.userID,
+      event: message,
+      timeline: timeline,
+      ownMessage: message.senderId == client.userID,
     );
 
     final tokens = pangeaEvent.correctedSent?.tokens;
@@ -254,10 +280,7 @@ class AnalyticsPracticeDataService {
     }
 
     // Prefetch the audio file
-    final audioFile = await pangeaEvent.requestTextToSpeech(
-      exercise.langCode,
-      MatrixState.pangeaController.userController.voice,
-    );
+    final audioFile = await pangeaEvent.requestTextToSpeech(exercise.langCode);
 
     if (audioFile.duration == null || audioFile.duration! <= 2000) {
       throw Exception("Audio file too short");

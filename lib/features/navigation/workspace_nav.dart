@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/workspace_query.dart';
 import 'package:fluffychat/pangea/spaces/course_access_filter.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 
 /// Builds workspace location strings by adding or removing panel tokens on the
@@ -293,11 +294,13 @@ abstract class WorkspaceNav {
   /// the analytics master: it hides that surface while live, so closing it
   /// could never reveal it. See `routing.instructions.md`.
   /// [missionId] scopes the session to a Mission's target vocabulary (#9438);
-  /// the scope rides the token so it survives a panel swap and can be linked.
+  /// [activityRoomId] scopes it to that activity session's words (#10060).
+  /// The scope rides the token so it survives a panel swap and can be linked.
   static String openPractice(
     Uri current,
     ConstructTypeEnum type, {
     String? missionId,
+    String? activityRoomId,
   }) => _mutateBoth(
     current,
     (left) => left.where((t) => t.type != PanelTypesEnum.session).toList(),
@@ -311,6 +314,7 @@ abstract class WorkspaceNav {
           AnalyticsPracticeTokenParam(
             constructType: type,
             missionId: missionId,
+            activityRoomId: activityRoomId,
           ),
         ),
       );
@@ -436,7 +440,7 @@ abstract class WorkspaceNav {
     return next;
   });
 
-  /// Open a course-management page (invite / edit / access / permissions /
+  /// Open a course-management page (invite / edit / permissions /
   /// emotes / change-course) as the course card's DETAIL — a `coursepage` panel
   /// beside the `course` master that coexists when width allows and folds to a
   /// push when not, mirroring settings menu→page ([openSettings]). The card's
@@ -451,6 +455,7 @@ abstract class WorkspaceNav {
     InvitationFilter? filter,
     String? courseId,
     String? initialLanguageFilter,
+    LanguageLevelTypeEnum? levelFilter,
   }) {
     return openDetail(
       current,
@@ -460,6 +465,7 @@ abstract class WorkspaceNav {
           inviteFilter: filter,
           courseId: courseId,
           initialLanguageFilter: initialLanguageFilter,
+          levelFilter: levelFilter,
         ),
       ),
     );
@@ -531,6 +537,21 @@ abstract class WorkspaceNav {
 
     return WorkspaceQuery.location(PRoutes.world, parts);
   }
+
+  /// Reopen session [roomId] from the open course card (a session the
+  /// learner is in, from its Mission card's Play or its card in the row or
+  /// the full plan). It is seated as a session started from the card is
+  /// ([openCourseActivity], then the room replacing the plan): the sole left
+  /// token, marked [RoomTokenParam.fromCourseCard], so closing it reopens the
+  /// card on the Mission riding `?mission=` ([closeLeftRoom]) rather than
+  /// uncovering the full plan it was opened over. The course scope and the
+  /// right column stay.
+  static String openCourseSession(Uri current, String roomId) =>
+      setLeft(current, [
+        RoomPanelToken(
+          RoomTokenParam(id: shortRoomId(roomId), fromCourseCard: true),
+        ),
+      ]);
 
   /// Start [activityId]'s session from its open plan in course [spaceId]:
   /// [openCourseActivity] with launch, keeping where the plan was opened from
@@ -871,6 +892,7 @@ abstract class WorkspaceNav {
     Uri current, {
     String? page,
     String? planId,
+    String? roomId,
     bool closeSections = false,
     bool seatMenu = true,
   }) {
@@ -885,7 +907,7 @@ abstract class WorkspaceNav {
       });
     } else {
       final detail = SettingsPagePanelToken(
-        SettingsTokenParam(subpage: page, planId: planId),
+        SettingsTokenParam(subpage: page, planId: planId, roomId: roomId),
       );
       next = _mutate(current, 'right', (tokens) {
         final result = tokens
@@ -909,6 +931,16 @@ abstract class WorkspaceNav {
       (left) => left.where((t) => !t.type.isLeftSection).toList(),
     );
   }
+
+  /// The room id of the course whose "Managed by" settings page is open in
+  /// [current], or null.
+  static String? openManagedRoomId(Uri current) => parseOpenPanels(current)
+      .right
+      .whereType<SettingsPagePanelToken>()
+      .map((t) => t.param)
+      .where((p) => p?.subpage == SettingsTokenParam.managedPage)
+      .map((p) => p?.roomId)
+      .firstOrNull;
 
   /// Close the settings/profile MENU master, dropping only the `settings`
   /// token — closing a panel drops its token and nothing else
@@ -962,6 +994,8 @@ abstract class WorkspaceNav {
     bool? allLanguagesFilter,
     String? previewRoomId,
     CourseAccessFilter? accessFilter,
+    LanguageLevelTypeEnum? levelFilter,
+    bool allLevelsFilter = false,
     String? createCourseId,
     bool showNewCourseInvitePage = false,
     String? privateCourseJoinCode,
@@ -979,6 +1013,12 @@ abstract class WorkspaceNav {
     final carriedAccessFilter =
         matchingTypePanel.firstOrNull?.param?.accessFilter;
 
+    // A null level means every level, so a caller clearing the level says
+    // so with [allLevelsFilter], as it does for the language.
+    final carriedLevelFilter = allLevelsFilter
+        ? null
+        : matchingTypePanel.firstOrNull?.param?.levelFilter;
+
     return _mutate(
       current,
       'left',
@@ -994,6 +1034,7 @@ abstract class WorkspaceNav {
             previewRoomId: previewRoomId,
             accessFilter:
                 accessFilter ?? carriedAccessFilter ?? CourseAccessFilter.all,
+            levelFilter: levelFilter ?? carriedLevelFilter,
             createCourseId: createCourseId,
             showNewCourseInvitePage: showNewCourseInvitePage,
             privateCourseJoinCode: privateCourseJoinCode,

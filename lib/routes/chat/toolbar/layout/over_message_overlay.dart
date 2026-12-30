@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/routes/chat/toolbar/layout/message_selection_positioner.dart';
 import 'package:fluffychat/routes/chat/toolbar/layout/overlay_center_content.dart';
@@ -32,7 +33,7 @@ class OverMessageOverlay extends StatelessWidget {
               children: [
                 if (!controller.shouldScroll) ...[
                   WordCardSwitcher(controller: controller),
-                  const SizedBox(height: 4.0),
+                  const SizedBox(height: AppConfig.wordCardGap),
                 ] else
                   AnimatedContainer(
                     duration: FluffyThemes.animationDuration,

@@ -60,6 +60,18 @@ void main() {
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 
+  test('a nested Navigator is a PanelNavigator', () {
+    // Android's Back key never reaches a plain one.
+    final plainNavigator = RegExp(r'(^|[^\w.])Navigator\(');
+    final offenders = [
+      for (final l in codeLines())
+        if (plainNavigator.hasMatch(l.text) &&
+            !l.file.endsWith('/panel_navigator.dart'))
+          '${l.file}:${l.line}',
+    ];
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
   test('nothing writes the retired m=course context spelling', () {
     final offenders = [
       for (final l in codeLines())

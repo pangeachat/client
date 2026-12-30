@@ -7,6 +7,7 @@ import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 
 extension on Api {
@@ -21,7 +22,11 @@ extension on Api {
     request.bodyBytes = utf8.encode(jsonEncode({'room_id': roomId}));
     final response = await httpClient.send(request);
     if (response.statusCode != 200) {
-      throw Exception('http error response');
+      throw PangeaHttpException.fromStreamedResponse(
+        request,
+        response,
+        await response.stream.toBytes(),
+      );
     }
   }
 }

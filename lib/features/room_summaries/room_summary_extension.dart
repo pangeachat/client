@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 
 import 'package:collection/collection.dart';
@@ -7,6 +5,7 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
@@ -15,9 +14,14 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -30,12 +34,15 @@ extension RoomSummaryExtension on Api {
       path: '/_synapse/client/unstable/org.pangea/room_preview',
       queryParameters: {'rooms': roomIds.join(",")},
     );
+    // Sign-out can land before a read the open page or the map starts
+    // (CLIENT-FD1).
+    final token = bearerToken;
+    if (token == null) throw const NotLoggedInException();
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.headers['authorization'] = 'Bearer $token';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       throw PangeaHttpException.fromStreamedResponse(
         request,
@@ -43,7 +50,11 @@ extension RoomSummaryExtension on Api {
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return RoomSummariesResponse.fromJson(json, l1Code: l1Code);
   }
 }
@@ -66,6 +77,23 @@ extension RoomSummaryRequest on Client {
       for (var i = 0; i < roomIds.length; i += batchSize)
         roomIds.sublist(i, (i + batchSize).clamp(0, roomIds.length)),
     ];
+  }
+}
+
+extension SessionInviteeExtension on Client {
+  /// [summaries] as this learner can act on them: a session closed to new
+  /// members is still theirs to join while they hold an invite to it. The
+  /// server's mark does not depend on who asks.
+  Map<String, RoomSummaryResponse> openToInvitees(
+    Map<String, RoomSummaryResponse> summaries,
+  ) {
+    for (final entry in summaries.entries) {
+      if (entry.value.closedToNewMembers &&
+          getRoomById(entry.key)?.membership == Membership.invite) {
+        entry.value.closedToNewMembers = false;
+      }
+    }
+    return summaries;
   }
 }
 
@@ -107,11 +135,26 @@ class RoomSummaryResponse {
   /// v3 rooms, whose plan body is not embedded and leaves [activityPlan] null;
   /// coursemate-session discovery on the world map keys off it.
   final String? activityId;
+
+  /// How the session is played, read from the `play_level` key the room
+  /// preview projects beside the plan's other keys. Absent reads as easy.
+  final PlayLevel playLevel;
+
+  /// What one goal of the session pays, read from the `goal_xp` key beside it
+  /// ([PlayLevel.goalXpFromStored]).
+  final int goalXp;
   final ActivityPlanModel? activityPlan;
   final ActivityRolesModel? activityRoles;
   final ActivitySummaryModel? activitySummary;
   final ActivitySummaryAnalyticsModel? activitySummaryAnalytics;
   final CoursePlanEvent? coursePlan;
+
+  /// The course's own Can-Do list, as the room preview returns it to someone
+  /// who has not joined: projected, and empty when the app could not read it
+  /// (synapse-pangea-chat room-preview.instructions.md). What a course
+  /// preview shows in place of the plan's selection (client#9848); a course
+  /// with no list it can read shows none (client#9828).
+  final CourseListRules courseListRules;
 
   final JoinRules? joinRule;
   final Map<String, int>? powerLevels;
@@ -119,14 +162,25 @@ class RoomSummaryResponse {
   final String? displayName;
   final String? avatarUrl;
 
+  /// No new member can join the room: nobody in it may let one in, so a join
+  /// can only fail. The server's call (`closed_to_new_members`,
+  /// synapse-pangea-chat room-preview.instructions.md): a preview names seat
+  /// holders only, so the app cannot tell. An invitee can still accept, so
+  /// [SessionInviteeExtension.openToInvitees] clears it for one.
+  bool closedToNewMembers;
+
   RoomSummaryResponse({
     required this.membershipSummary,
+    this.closedToNewMembers = false,
     this.activityId,
+    this.playLevel = PlayLevel.easy,
+    this.goalXp = kGoalXp,
     this.activityPlan,
     this.activityRoles,
     this.activitySummary,
     this.activitySummaryAnalytics,
     this.coursePlan,
+    this.courseListRules = CourseListRules.none,
     this.joinRule,
     this.powerLevels,
     this.displayName,
@@ -237,7 +291,7 @@ class RoomSummaryResponse {
 
   /// Someone is actually present: at least one non-bot member currently
   /// joined. Filters stale, abandoned rooms (started, then left, never
-  /// finished) — see world-map.instructions.md "Discovering joinable sessions".
+  /// finished) — see world-map.instructions.md "Open sessions".
   bool get hasPresentNonBotMember => membershipSummary.entries.any(
     (e) => e.value == Membership.join.name && e.key != BotName.byEnvironment,
   );
@@ -252,8 +306,21 @@ class RoomSummaryResponse {
     // attempting it errors. The preview's membership summary keeps role-holders
     // who left (value "leave"), so presence — not map emptiness — is the test.
     if (!hasPresentNonBotMember) return false;
+    if (closedToNewMembers) return false;
+    if (isDiscussionRoom) return false;
+    if (resolvedActivityPlan?.activityMode.listsOpenSessions == false) {
+      return false;
+    }
     return !isStarted;
   }
+
+  /// A discussion's room, known from its seats before its plan loads: the
+  /// preview carries no create event, but every discussion room holds a
+  /// student's seat from its creation, keyed by student
+  /// ([ActivityMode.isDiscussionSeatKey]). A discussion lists no open
+  /// sessions, so its room is never one to join from the map.
+  bool get isDiscussionRoom =>
+      activityRoles?.roles.keys.any(ActivityMode.isDiscussionSeatKey) ?? false;
 
   bool isCompleteByUserId(String userID) =>
       activityRoles?.roles.values.any(
@@ -283,8 +350,9 @@ class RoomSummaryResponse {
       roles = ActivityRolesModel.fromJson(rolesEntry);
     }
 
-    // The same slots, in the same order, as ActivitySummaryRoomExtension:
-    // the bot's summary, else one an older client wrote.
+    // The room-wide slots, in the same order, as ActivitySummaryRoomExtension:
+    // the bot's summary (once the whole activity has finished, its copy of
+    // every card), else one an older client wrote.
     final summaryEntries = json[PangeaEventTypes.activitySummary];
     Map<String, dynamic>? summaryContent(
       String? stateKey, {
@@ -305,9 +373,28 @@ class RoomSummaryResponse {
         ? null
         : ActivitySummaryModel.fromJson(summaryJson);
     final analyticsJson = summaryContent(ActivitySummaryStateKeys.analytics);
-    final summaryAnalytics = analyticsJson == null
+    var summaryAnalytics = analyticsJson == null
         ? summary?.analytics
         : ActivitySummaryAnalyticsModel.fromJson(analyticsJson);
+    // Each learner's own slot wins over the room's.
+    if (summaryEntries is Map) {
+      for (final MapEntry(:key, :value) in summaryEntries.entries) {
+        final owner = key is String
+            ? ActivitySummaryStateKeys.analyticsOwner(key)
+            : null;
+        final content = value is Map ? value['content'] : null;
+        if (owner == null || content is! Map<String, dynamic>) continue;
+        final own = learnerAnalyticsFromSlot(
+          owner: owner,
+          sender: value['sender'] as String?,
+          content: content,
+        );
+        if (own == null) continue;
+        (summaryAnalytics ??= ActivitySummaryAnalyticsModel())
+                .constructs[owner] =
+            own;
+      }
+    }
 
     final coursePlanEntry =
         json[PangeaEventTypes.coursePlan]?["default"]?["content"];
@@ -315,6 +402,14 @@ class RoomSummaryResponse {
     if (coursePlanEntry != null && coursePlanEntry is Map<String, dynamic>) {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
+
+    // The server returns every course's list, empty unless the app can read
+    // it (synapse-pangea-chat#409).
+    final courseListRules = coursePlan == null
+        ? CourseListRules.none
+        : CourseListRules.ofCourse(
+            json[PangeaEventTypes.courseMissions]?['default']?['content'],
+          );
 
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];
@@ -345,16 +440,28 @@ class RoomSummaryResponse {
       activityId: planEntry is Map<String, dynamic>
           ? planEntry[ActivitySessionConstants.activityId] as String?
           : null,
+      playLevel: PlayLevel.fromValue(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.playLevel]
+            : null,
+      ),
+      goalXp: PlayLevel.goalXpFromStored(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.goalXp]
+            : null,
+      ),
       activityPlan: plan,
       activityRoles: roles,
       activitySummary: summary,
       activitySummaryAnalytics: summaryAnalytics,
       coursePlan: coursePlan,
+      courseListRules: courseListRules,
       powerLevels: powerLevels,
       joinRule: joinRule,
       membershipSummary: Map<String, String>.from(
         json['membership_summary'] ?? {},
       ),
+      closedToNewMembers: json['closed_to_new_members'] == true,
       displayName: displayName,
       avatarUrl: avatarUrl,
     );
@@ -362,6 +469,8 @@ class RoomSummaryResponse {
 
   Map<String, dynamic> toJson() {
     return {
+      'playLevel': playLevel.value,
+      'goalXp': goalXp,
       'activityPlan': activityPlan?.toJson(),
       'activityRoles': activityRoles?.toJson(),
       'activitySummary': activitySummary?.toJson(),

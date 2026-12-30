@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -14,6 +15,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/analytics/activities/activity_archive.dart';
 import 'package:fluffychat/routes/analytics/activities/objective_hero.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
@@ -34,7 +36,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// the can-do with its star and XP ring, then the activities the learner has
 /// finished toward it as a scrolling row of stamped cards, then the course's
 /// words for it. Read from the course it was opened from, as `_find`
-/// resolves it.
+/// resolves it, but for the finished activities, which come from every joined
+/// course.
 class ObjectiveDetailsView extends StatefulWidget {
   final String missionId;
 
@@ -54,9 +57,19 @@ class ObjectiveDetailsView extends StatefulWidget {
 }
 
 class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
-  late final Future<List<CourseMissions>> _courses = CourseMissions.load(
-    Matrix.of(context).client,
-  );
+  late final CourseMissionsLoader _courses;
+
+  @override
+  void initState() {
+    super.initState();
+    _courses = CourseMissionsLoader(Matrix.of(context).client);
+  }
+
+  @override
+  void dispose() {
+    _courses.dispose();
+    super.dispose();
+  }
 
   /// [ObjectiveDetailsView.missionId]'s course and group: the course it was
   /// opened from ([ObjectiveDetailsView.courseId]) when that course carries
@@ -86,17 +99,17 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
-    return FutureBuilder(
-      future: _courses,
+    return ValueListenableBuilder(
+      valueListenable: _courses,
       // Re-read on every resolution: a language switch re-resolves, which is
       // what turns the other-language notice into the page.
-      builder: (context, snapshot) => ListenableBuilder(
+      builder: (context, courses, _) => ListenableBuilder(
         listenable: Listenable.merge([
           QuestObjectivesLoader.sharedProgression,
           MissionXpCache.instance,
         ]),
         builder: (context, _) {
-          final found = snapshot.hasData ? _find(snapshot.data!) : null;
+          final found = courses == null ? null : _find(courses);
           final inLanguage =
               found != null &&
               CourseLanguageScope.courseInTargetLanguage(found.course.room);
@@ -104,7 +117,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
             appBar: AppBar(
               leading: Center(child: widget.closeButton),
               title: Text(
-                l10n.learningObjective,
+                CanDoTerm.singular,
                 style: FluffyThemes.isColumnMode(context)
                     ? theme.textTheme.titleLarge
                     : theme.textTheme.titleMedium?.copyWith(
@@ -120,7 +133,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                 // aren't the learner's current language.
                 if (inLanguage)
                   Tooltip(
-                    message: l10n.practiceObjective,
+                    message: l10n.practiceCanDo(CanDoTerm.singular),
                     excludeFromSemantics: true,
                     child: FilledButton.icon(
                       onPressed: () => startPractice(
@@ -131,7 +144,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                       icon: const Icon(Symbols.fitness_center, size: 18),
                       label: Text(
                         l10n.practice,
-                        semanticsLabel: l10n.practiceObjective,
+                        semanticsLabel: l10n.practiceCanDo(CanDoTerm.singular),
                       ),
                       style: FilledButton.styleFrom(
                         backgroundColor: theme.colorScheme.primary,
@@ -149,7 +162,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                   .activityAnalyticsStream
                   .stream,
               builder: (context, _) {
-                if (!snapshot.hasData) {
+                if (courses == null) {
                   return const Center(
                     child: CircularProgressIndicator.adaptive(),
                   );
@@ -159,7 +172,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                     child: Padding(
                       padding: const EdgeInsets.all(24.0),
                       child: Text(
-                        l10n.objectiveNotInYourCourses,
+                        l10n.canDoNotInYourCourses(CanDoTerm.singular),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -169,11 +182,10 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                   return _OtherLanguageNotice(room: found.course.room);
                 }
                 return _ObjectiveDetailsBody(
+                  courses: courses,
                   course: found.course,
                   group: found.group,
-                  progress: QuestObjectivesLoader.sharedProgression.value
-                      .forCourse(found.course.room.id)
-                      ?.rollup[widget.missionId],
+                  progression: QuestObjectivesLoader.sharedProgression.value,
                 );
               },
             ),
@@ -187,8 +199,8 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
 /// Where the detail page would be, for a Mission that only a course in
 /// another language holds (#9559): which language it is in and, when the
 /// learner can switch to it (not their base language), the switch — the
-/// same write as every other inline switch (profile.instructions.md,
-/// "Switching from context"). Once switched, the page re-resolves into the
+/// same write as every other inline switch (language-switching.instructions.md,
+/// "Where a switch is offered"). Once switched, the page re-resolves into the
 /// Mission itself.
 class _OtherLanguageNotice extends StatelessWidget {
   final Room room;
@@ -214,7 +226,7 @@ class _OtherLanguageNotice extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
             Text(
-              l10n.missionOtherLanguageNotice(name),
+              l10n.canDoOtherLanguageNotice(CanDoTerm.singular, name),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge,
             ),
@@ -234,16 +246,75 @@ class _OtherLanguageNotice extends StatelessWidget {
   }
 }
 
+/// One finished activity: its card, and its saved sessions and XP, those of
+/// its course copies included.
+typedef _FinishedActivity = ({
+  QuestActivity activity,
+  List<Room> sessions,
+  int xp,
+});
+
 class _ObjectiveDetailsBody extends StatelessWidget {
+  /// Every joined course, for what the learner finished in the others.
+  final List<CourseMissions> courses;
   final CourseMissions course;
   final QuestObjectiveGroup group;
-  final MissionProgress? progress;
+  final ProgressionResolution progression;
 
   const _ObjectiveDetailsBody({
+    required this.courses,
     required this.course,
     required this.group,
-    required this.progress,
+    required this.progression,
   });
+
+  /// The learner's finished activities of this Can-Do in every course that
+  /// counts toward its XP: this page's course first, each in plan order. An
+  /// activity and its course copies are one, shown as the first course that
+  /// lists it shows it.
+  ///
+  /// Finished is the one rule every stamp reads (#9559): XP from a saved
+  /// session in the current language.
+  List<_FinishedActivity> _finishedActivities(Client client) {
+    final groups = [
+      group,
+      for (final course in courses)
+        if (CourseLanguageScope.courseInTargetLanguage(course.room))
+          for (final other in course.groups)
+            if (other.objective.id == group.objective.id) other,
+    ];
+    final shownById = activityFamily([
+      for (final group in groups)
+        for (final activity in group.activities)
+          ListedActivity(
+            activityId: activity.activityId,
+            familyIds: group.credit.familyOf(activity.activityId),
+          ),
+    ]);
+    final idsByShown = <String, List<String>>{};
+    for (final MapEntry(key: id, value: shown) in shownById.entries) {
+      (idsByShown[shown] ??= []).add(id);
+    }
+
+    final xpByActivity = client.cachedXpBreakdownByActivity;
+    final finished = client.finishedActivityIds;
+    final sessionsByActivity = client.savedSessionsByActivity;
+    return [
+      for (final group in groups)
+        for (final activity in group.activities)
+          // Taken out as it is listed, so a second course doesn't repeat it.
+          if (idsByShown.remove(activity.activityId) case final ids?
+              when ids.any(finished.contains))
+            (
+              activity: activity,
+              sessions: [for (final id in ids) ...?sessionsByActivity[id]],
+              xp: ids.fold(
+                0,
+                (sum, id) => sum + (xpByActivity[id]?.total ?? 0),
+              ),
+            ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -255,37 +326,39 @@ class _ObjectiveDetailsBody extends StatelessWidget {
     final vocab = group.vocab;
     final langCode = group.activities.firstOrNull?.plan.req.targetLanguage;
 
-    // Only what the learner has finished, in plan order — the record of the
-    // objective, not what they could do next (#9420 prototype). Finished is
-    // the one rule every stamp reads (#9559): XP from a saved session in the
-    // current language. Each card wears its stamp with that XP, and opens
-    // the latest of those sessions.
-    final xpByActivity = client.cachedXpBreakdownByActivity;
-    final sessionsByActivity = client.savedSessionsByActivity;
-    final activities = [
-      for (final activity in group.activities)
-        if ((xpByActivity[activity.activityId]?.total ?? 0) > 0 &&
-            sessionsByActivity.containsKey(activity.activityId))
-          activity,
-    ];
+    // Only what the learner has finished — the record of the objective, not
+    // what they could do next (#9420 prototype). Each card wears its stamp
+    // with the activity's XP, and opens the latest of its saved sessions.
+    final finished = _finishedActivities(client);
+    final finishedById = {
+      for (final entry in finished) entry.activity.activityId: entry,
+    };
 
+    final missionId = group.objective.id;
+    final progress = progression.forCourse(course.room.id)?.rollup[missionId];
     final hero = ObjectiveHero(
       statement: group.objective.objective,
+      translating: group.translating,
       progress: progress,
-      breakdown: client.missionXpBreakdown(group, byActivity: xpByActivity),
-      skillXp: client.missionSkillXp(group),
+      stars: progression.stars.starsOf(missionId),
+      bestXp: progression.stars.bestXpOf(missionId),
+      skillXp: progression.totals.splitOf(
+        missionId,
+        byRoom: MissionXpCache.instance.skillXpByRoom,
+        byLemma: MissionXpCache.instance.skillXpByLemma,
+      ),
     );
 
     return MaxWidthBody(
       maxWidth: 600.0,
       showBorder: false,
+      addVerticalPadding: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 32.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 24.0,
           children: [
-            _CourseLink(room: course.room, missionId: group.objective.id),
             // Shimmers until the Mission's progress and the XP it counts are
             // in, like the course page's Mission card, rather than drawing an
             // empty ring beside numbers that are about to change (#9559).
@@ -293,40 +366,6 @@ class _ObjectiveDetailsBody extends StatelessWidget {
               ProgressShimmer(child: hero)
             else
               hero,
-            _Section(
-              title: l10n.completedActivitiesTitle(activities.length),
-              child: activities.isEmpty
-                  ? Text(
-                      l10n.noObjectiveActivitiesYet,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    )
-                  : ActivityCarousel(
-                      activities: activities,
-                      onTap: (activity) =>
-                          AnalyticsNavigationUtil.navigateToAnalytics(
-                            context: context,
-                            view: ProgressIndicatorEnum.activities,
-                            activityRoomId:
-                                sessionsByActivity[activity.activityId]!
-                                    .reduce(
-                                      (a, b) =>
-                                          b.latestEventReceivedTime.isAfter(
-                                            a.latestEventReceivedTime,
-                                          )
-                                          ? b
-                                          : a,
-                                    )
-                                    .id,
-                          ),
-                      xpByActivity: (id) => xpByActivity[id]?.total ?? 0,
-                      timesCompletedByActivity: (id) =>
-                          sessionsByActivity[id]?.length ?? 1,
-                      liveStateByActivity: (_) => noActivityLiveState,
-                      availableParticipants: null,
-                    ),
-            ),
             // The activity page's own word chips: its "Suggested vocab"
             // heading, and a tap opens the word card in place.
             if (vocab.isNotEmpty && langCode != null)
@@ -338,6 +377,61 @@ class _ObjectiveDetailsBody extends StatelessWidget {
                 usedVocab: null,
                 roomId: null,
               ),
+            _Section(
+              title: l10n.canDoCompletedActivities(finished.length),
+              child: finished.isEmpty
+                  ? Text(
+                      l10n.noCanDoActivitiesYet(CanDoTerm.singular),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    )
+                  : ActivityCarousel(
+                      // The learner's own history, from every course.
+                      courseId: null,
+                      discussionsInAnyCourse: true,
+                      activities: [
+                        for (final entry in finished) entry.activity,
+                      ],
+                      onTap: (activity) =>
+                          AnalyticsNavigationUtil.navigateToAnalytics(
+                            context: context,
+                            view: ProgressIndicatorEnum.activities,
+                            activityRoomId: finishedById[activity.activityId]!
+                                .sessions
+                                .reduce(
+                                  (a, b) =>
+                                      b.latestEventReceivedTime.isAfter(
+                                        a.latestEventReceivedTime,
+                                      )
+                                      ? b
+                                      : a,
+                                )
+                                .id,
+                          ),
+                      xpByActivity: (id) => finishedById[id]!.xp,
+                      timesCompletedByActivity: (id) =>
+                          finishedById[id]!.sessions.length,
+                      liveStateByActivity: (_) => noActivityLiveState,
+                      availableParticipants: null,
+                    ),
+            ),
+            _Section(
+              title: l10n.canDoIncludedIn,
+              child: Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  // The course the page was opened from, then every other
+                  // joined course that carries this Can-Do.
+                  _CourseLink(room: course.room, missionId: missionId),
+                  for (final other in courses)
+                    if (other.room.id != course.room.id &&
+                        other.groups.any((g) => g.objective.id == missionId))
+                      _CourseLink(room: other.room, missionId: missionId),
+                ],
+              ),
+            ),
           ],
         ),
       ),

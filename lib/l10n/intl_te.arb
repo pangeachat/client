@@ -521,7 +521,6 @@
     "unreadChatsInApp": "{appname}: {unread} చదవని చాట్స్",
     "noDatabaseEncryption": "ఈ ప్లాట్‌ఫారమ్‌పై డేటాబేస్ గుప్తీకరణ మద్దతు లేదు",
     "thereAreCountUsersBlocked": "ప్రస్తుతం {count} వినియోగదారులు బ్లాక్ చేయబడ్డారు.",
-    "restricted": "పట్టుబడింది",
     "knockRestricted": "నొక్కడం పరిమితమైంది",
     "goToSpace": "స్పేస్‌కు వెళ్లండి: {space}",
     "markAsUnread": "చదవని గా గుర్తించండి",
@@ -646,8 +645,6 @@
     "holdForInfo": "పద సమాచారం కోసం క్లిక్ చేసి ఉంచండి.",
     "gaTooltip": "వ్యాకరణ సహాయంతో L2 ఉపయోగించండి",
     "taTooltip": "అనువాద సహాయంతో L2 ఉపయోగించండి",
-    "interactiveTranslatorSliderHeader": "ఇంటరాక్టివ్ అనువాదకుడు",
-    "interactiveGrammarSliderHeader": "ఇంటరాక్టివ్ వ్యాకరణ తనిఖీ",
     "waTooltip": "సహాయం లేకుండా L2 ఉపయోగం",
     "interactiveTranslator": "అనువాద సహాయం",
     "noIdenticalLanguages": "దయచేసి వేర్వేరు బేస్ మరియు టార్గెట్ భాషలను ఎంచుకోండి",
@@ -703,17 +700,11 @@
     "paymentHistory": "చెల్లింపు చరిత్ర",
     "emptyChatDownloadWarning": "ఖాళీ చాట్‌ను డౌన్లోడ్ చేయలేరు",
     "update": "నవీకరణ",
-    "toggleImmersionMode": "అవగాహన మోడ్",
-    "toggleImmersionModeDesc": "సక్రియం చేస్తే, అన్ని సందేశాలు మీ లక్ష్య భాషలో ప్రదర్శించబడతాయి. ఈ సెట్టింగ్ భాష మార్పిడి సమయంలో అత్యంత ఉపయోగకరంగా ఉంటుంది.",
-    "itToggleDescription": "ఈ భాషా అభ్యాస సాధనం మీ బేస్ భాషలోని పదాలను గుర్తించి, వాటిని మీ లక్ష్య భాషకు అనువదించడంలో సహాయపడుతుంది. అరుదుగా, AI అనువాద లోపాలు చేయవచ్చు.",
-    "igcToggleDescription": "ఈ భాషా అభ్యాస సాధనం మీ సందేశంలో సాధారణ వ్రాతపరమైన, వ్యాకరణ, పంక్తి తప్పులను గుర్తించి, సవరించడాన్ని సూచిస్తుంది. అరుదుగా, AI సవరించడంలో తప్పులు చేయవచ్చు.",
     "originalMessage": "అసలు సందేశం",
     "sentMessage": "పంపిన సందేశం",
     "useType": "వినియోగ రకం",
     "notAvailable": "అందుబాటులో లేదు",
     "taAndGaTooltip": "అనువాద సహాయం మరియు వ్యాకరణ సహాయంతో L2 వినియోగం",
-    "definitionsToolName": "పదాల నిర్వచనాలు",
-    "definitionsToolDescription": "సక్రియం చేసినప్పుడు, నీలం రంగులో అండర్‌లైన్ చేయబడిన పదాలను నిర్వచనాల కోసం క్లిక్ చేయవచ్చు. నిర్వచనాలను పొందడానికి సందేశాలను క్లిక్ చేయండి.",
     "welcomeBack": "మళ్లీ స్వాగతం! మీరు 2023-2024 పైలట్‌లో భాగమైతే, మీ ప్రత్యేక పైలట్ సబ్‌స్క్రిప్షన్ కోసం మమ్మల్ని సంప్రదించండి. మీరు టీచర్ అయితే (లేదా మీ సంస్థ తరగతి కోసం లైసెన్సులు కొనుగోలు చేసిందైతే), మీ టీచర్ సబ్‌స్క్రిప్షన్ కోసం మమ్మల్ని సంప్రదించండి.",
     "promotionalSubscriptionDesc": "మీకు ప్రస్తుతం జీవితకాల ప్రచార సబ్‌స్క్రిప్షన్ ఉంది. మీ సబ్‌స్క్రిప్షన్ మార్చడానికి support@pangea.chat కు సందేశం పంపండి.",
     "originalSubscriptionPlatform": "{purchasePlatform} ద్వారా కొనుగోలు చేసిన సబ్‌స్క్రిప్షన్",
@@ -974,7 +965,6 @@
     "defaultSubscription": "పాంజియా చాట్ సబ్‌స్క్రిప్షన్",
     "freeTrial": "ఉచిత ట్రయల్",
     "total": "మొత్తం: ",
-    "noDataFound": "డేటా కనుగొనబడలేదు",
     "bestCorrectionFeedback": "అది సరిగ్గా ఉంది!",
     "distractorFeedback": "అది సరిగ్గా కాదు.",
     "bestAnswerFeedback": "అది సరైనది!",
@@ -1090,9 +1080,7 @@
     "excelFile": "ఎక్సెల్",
     "fileType": "ఫైల్ రకం",
     "download": "డౌన్లోడ్ చేయండి",
-    "analyticsNotAvailable": "వినియోగదారు విశ్లేషణలు అందుబాటులో లేవు",
     "downloading": "డౌన్లోడ్ అవుతోంది...",
-    "failedFetchUserAnalytics": "వినియోగదారుల విశ్లేషణలను డౌన్లోడ్ చేయడంలో విఫలమైంది",
     "whatIsTheMorphTag": "'{wordForm}' యొక్క {morphologicalFeature} ఏమిటి?",
     "dataAvailable": "డేటా అందుబాటులో ఉంది",
     "available": "అందుబాటులో ఉంది",
@@ -1185,24 +1173,14 @@
     "introductions": "పరిచయాలు",
     "announcements": "ప్రకటనలు",
     "activities": "చర్యలు",
-    "access": "ప్రవేశం",
-    "howSpaceCanBeFound": "ఈ కోర్సును ఎలా కనుగొనవచ్చు",
     "private": "ప్రైవేట్",
-    "cannotBeFoundInSearch": "శోధనలో కనుగొనలేరు",
     "public": "పబ్లిక్",
-    "visibleToCommunity": "\"Find a course\" ద్వారా విస్తృత Pangea చాట్ సముదాయానికి కనిపిస్తుంది",
-    "howSpaceCanBeJoined": "ఈ కోర్సులో ఎలా చేరవచ్చు",
-    "canBeFoundVia": "ద్వారా కనుగొనవచ్చు:",
-    "canBeFoundViaInvitation": "• ఆహ్వానం",
-    "canBeFoundViaCodeOrLink": "• కోడ్ లేదా లింక్",
-    "canBeFoundViaKnock": "• చేరడానికి అభ్యర్థన మరియు అడ్మిన్ ఆమోదం",
     "sendActivities": "కార్యకలాపాలను పంపండి",
     "directMessage": "నేరుగా సందేశం",
     "newDirectMessage": "కొత్త నేరుగా సందేశం",
     "speakingExercisesTooltip": "మాట్లాడడం",
     "duration": "వ్యవధి",
     "transcriptionFailed": "ఆడియో ట్రాన్స్క్రిప్షన్ విఫలమైంది",
-    "aUserIsKnocking": "1 వినియోగదారు మీ కోర్సులో చేరాలని కోరుకుంటున్నారు",
     "usersAreKnocking": "{users} వినియోగదారులు మీ కోర్సులో చేరాలని కోరుకుంటున్నారు",
     "failedToFetchTranscription": "ట్రాన్స్క్రిప్షన్ పొందడంలో విఫలమైంది",
     "deleteEmptySpaceDesc": "కోర్సును అన్ని పాల్గొనేవారికి తొలగించబడుతుంది. ఈ చర్యను తిరిగి చేయలేరు.",
@@ -1224,9 +1202,7 @@
     "check": "తనిఖీ చేయండి",
     "unableToFindRoom": "ఆ కోడ్‌తో చాట్ లేదా కోర్సు కనుగొనబడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
     "numCompletedActivities": "పూర్తయిన క్రియల సంఖ్య",
-    "viewingAnalytics": "{visible}/{users} విశ్లేషణలను చూస్తున్నది",
     "request": "అభ్యర్థన",
-    "requestAll": "అన్ని అభ్యర్థనలు",
     "confirmMessageUnpin": "మీరు ఈ సందేశాన్ని అన్‌పిన్ చేయాలనుకుంటున్నారా?",
     "pending": "వేచి ఉంది",
     "inactive": "చురుకైనది కాదు",
@@ -1234,10 +1210,6 @@
     "finishedTheActivity": "🎯 {username} ఈ కార్యకలాపాన్ని ముగించారు",
     "activitySummaryError": "కార్యకలాప సారాంశాలు అందుబాటులో లేవు",
     "requestSummaries": "సారాంశాలను అభ్యర్థించండి",
-    "requestAccessTitle": "విశ్లేషణ యాక్సెస్‌ను అభ్యర్థించాలా?",
-    "requestAccessDesc": "పాల్గొనేవారి విశ్లేషణలను చూడటానికి యాక్సెస్ కోరాలనుకుంటున్నారా?\n\nపాల్గొనేవారు అంగీకరిస్తే, ఈ కోర్సు అడ్మిన్స్ వారి వీక్షణ సాధ్యమవుతుంది:\n    • మొత్తం పదజాలం\n    • మొత్తం వ్యాకరణ భావనలు\n    • మొత్తం కార్యకలాప సెషన్లు పూర్తి చేయబడినవి\n    • ఉపయోగించిన, సరిగా మరియు తప్పుగా ఉన్న ప్రత్యేక వ్యాకరణ భావనలు\n\nఅవి వీక్షించలేవు:\n    • కోర్సు వెలుపల చాట్ సందేశాలు\n    • పదజాల జాబితా",
-    "analyticsInactiveTitle": "చర్యలేని వినియోగదారులకు అభ్యర్థనలు పంపలేరు",
-    "analyticsInactiveDesc": "ఈ ఫీచర్ ప్రవేశపెట్టినప్పటి నుండి లాగిన్ కాలేదని చర్యలేని వినియోగదారులు మీ అభ్యర్థనను చూడలేరు.\n\nవారు తిరిగి వచ్చినప్పుడు, రిక్వెస్ట్ బటన్ కనిపిస్తుంది. అందుబాటులో ఉన్నప్పుడు వారి పేరుపై క్లిక్ చేసి మీరు తర్వాత కూడా అభ్యర్థనను పంపవచ్చు.",
     "accessRequestedTitle": "విశ్లేషణ యాక్సెస్ అభ్యర్థన",
     "accessRequestedDesc": "అభ్యర్థిస్తున్న యాజమాన్యాలు: {admin} \n\n“{space}” నుండి యాజమాన్యాలు మీ అభ్యాస విశ్లేషణలను చూడటానికి అభ్యర్థిస్తున్నారు.\n\nమీరు అంగీకరిస్తే, వారు మీ:\n    • మొత్తం పదకోశం\n    • మొత్తం వ్యాకరణ భావనలు\n    • పూర్తి చేసిన మొత్తం కార్యకలాప సెషన్లు\n    • సరైన మరియు తప్పు గా ఉపయోగించిన ప్రత్యేక వ్యాకరణ భావనలు చూడగలరు\n\nవారు మీ:\n    • కోర్సు వెలుపల చాట్లలో సందేశాలను చూడలేరు\n    • పదకోశ జాబితా",
     "adminRequestedAccess": "అడ్మిన్లు మీ విశ్లేషణలను చూడాలని కోరారు.",
@@ -1253,8 +1225,7 @@
     "inviteDesc": "యూజర్‌నేమ్, కోడ్ లేదా లింక్ ద్వారా",
     "editCourseDesc": "ఇక్కడ మీరు కోర్సు శీర్షిక, వివరణ, మొదలైనవి సవరించవచ్చు.",
     "permissionsDesc": "అనుమతులను సెట్ చేయండి, ఉదాహరణకు ఎవరు యూజర్లను ఆహ్వానించగలరు, సందేశాలు పంపగలరు, చాట్‌లు సృష్టించగలరు, మొదలైనవి.",
-    "accessDesc": "మీ కోర్సును ప్రపంచానికి తెరవవచ్చు! లేదా, మీ కోర్సును ప్రైవేట్ చేసి భద్రపరచవచ్చు.",
-    "deleteDesc": "కేవలం అడ్మిన్లు మాత్రమే కోర్సును తొలగించగలరు. ఇది ఒక ధ్వంసక చర్యగా ఉంటుంది, ఇది అన్ని వినియోగదారులను తొలగిస్తుంది మరియు కోర్సులోని అన్ని ఎంపిక చేసిన చాట్‌లను డిలీట్ చేస్తుంది. జాగ్రత్తగా ముందుకు పోవండి.",
+    "deleteDesc": "కోర్సు యజమాని మాత్రమే కోర్సును తొలగించగలరు. ఇది అన్ని వినియోగదారులను తొలగించి, కోర్సులోని ఎంచుకున్న అన్ని చాట్‌లను తొలగించే వినాశకరమైన చర్య. జాగ్రత్తగా కొనసాగండి.",
     "whatNow": "ఇప్పుడు ఏమి చేయాలి?",
     "chooseNextActivity": "మీ తదుపరి కార్యకలాపాన్ని ఎంచుకోండి!",
     "letsGo": "చెళ్దాం",
@@ -1266,7 +1237,6 @@
     "inviteFriends": "స్నేహితులను ఆహ్వానించండి",
     "waitNotDone": "కాస్త ఆగండి, నేను ఇంకా పూర్తిగా చేయలేదు!",
     "waitingForOthersToFinish": "మిగతావారు ముగించడానికి వేచివున్నారు...",
-    "generatingSummary": "చాట్‌ను విశ్లేషించి ఫలితాలను సృష్టించడం",
     "pingParticipantsNotification": "{user} {room}లో కార్యకలాప సెషన్‌లో చేరడానికి వినియోగదారులను చూస్తున్నారు",
     "course": "కోర్సు",
     "courses": "కోర్సులు",
@@ -1315,7 +1285,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-11-10 13:06:20.002613",
+    "@@last_modified": "2026-12-30 10:03:03.998659",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -3774,10 +3744,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4321,14 +4287,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4553,22 +4511,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4586,14 +4528,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5655,10 +5589,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6149,15 +6079,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6548,47 +6470,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6613,10 +6499,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6716,22 +6598,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6764,22 +6631,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6858,10 +6709,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6911,10 +6758,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -7123,7 +6966,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "క్రియాశీలత నవీకరణల కోసం రేపు తిరిగి చెక్ చేయండి.",
     "languageMismatchTitle": "భాష మిస్మ్యాచ్",
     "languageMismatchDesc": "మీ లక్ష్య భాష ఈ క్రియాశీలత భాషతో సరిపోలడం లేదు. మీ లక్ష్య భాషను నవీకరించాలనుకుంటున్నారా?",
     "reportWordIssueTooltip": "పద సమాచారం సమస్యను నివేదించండి",
@@ -7135,10 +6977,6 @@
     "leaveDesc": "ఈ స్థలం మరియు దాని అంతర్గత అన్ని చాట్‌లను విడిచిపెట్టండి",
     "selectAll": "అన్ని ఎంచుకోండి",
     "deselectAll": "అన్ని తొలగించండి",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -7209,7 +7047,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "DMలు లేదా చాట్లు కనుగొనబడలేదు. మీ శోధన సరిగ్గా ఉచ్చరించబడిందని నిర్ధారించుకోండి.",
-    "activityAnalyticsTooltipBody": "ఇవి సమీక్ష మరియు అభ్యాసం కోసం మీ సేవ్ చేసిన కార్యకలాపాలు.",
     "numSavedActivities": "సేవ్ చేసిన కార్యకలాపాల సంఖ్య",
     "saveActivityTitle": "కార్యకలాపాన్ని సేవ్ చేయండి",
     "saveActivityDesc": "మంచి పని! ఈ కార్యకలాపాన్ని తరువాత సమీక్ష మరియు అభ్యాసం కోసం సేవ్ చేయండి",
@@ -7444,10 +7281,6 @@
     "zhTWDisplayName": "చైనీస్ (సాంప్రదాయ)",
     "zuDisplayName": "జులూ",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8646,11 +8479,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "డిఫాల్ట్‌గా, కోర్సులు ప్రజా శోధనకు అందుబాటులో ఉంటాయి మరియు చేరడానికి అడ్మిన్ ఆమోదం అవసరం. మీరు ఈ సెట్టింగులను ఎప్పుడైనా సవరించవచ్చు.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "మీరు ఏ భాష నేర్చుకుంటున్నారు?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8668,11 +8496,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "రికార్డింగ్ విఫలమైంది. దయచేసి మీ ఆడియో అనుమతులను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -9167,11 +8990,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "ఇమెయిల్ నోటిఫికేషన్లను ప్రారంభించండి",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "అభ్యాస విశ్లేషణ",
     "@learningAnalytics": {
         "type": "String",
@@ -9188,7 +9006,6 @@
     },
     "welcomeBackLogin": "మళ్లీ స్వాగతం! మీరు {platform} తో సైన్ ఇన్ అయ్యారు.",
     "emailLoginMethod": "ఇమెయిల్",
-    "clickToAddEmail": "ఇమెయిల్ చిరునామా జోడించడానికి ఇక్కడ క్లిక్ చేయండి.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9198,10 +9015,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9525,11 +9338,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "ఇతరులకు మీ కోర్సును శోధించడానికి అనుమతించండి",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "చాట్‌ను ఎప్పుడూ మిస్ కాకండి!",
     "enableNotificationsDesc": "పాంజియా చాట్‌కు నోటిఫికేషన్లు అనుమతించండి మరియు మీ భాషా స్నేహితులతో కనెక్ట్‌లో ఉండండి!",
     "enableNotifications": "నోటిఫికేషన్లు అనుమతించండి",
@@ -9622,7 +9430,6 @@
     },
     "readingAssistanceTutorialCollectToken": "వివరంగా తెలుసుకోవడానికి పదాలను ఎంచుకోండి",
     "requireAnalyticsAccessTitle": "చేరడానికి విశ్లేషణ యాక్సెస్ అవసరం",
-    "requireAnalyticsAccessDesc": "ఈ కోర్సులో చేరడానికి పాల్గొనేవారు తమ అభ్యాస విశ్లేషణకు యాక్సెస్ ఇవ్వాలి",
     "analyticsAccessNoticeTitle": "విశ్లేషణ యాక్సెస్ అవసరం",
     "analyticsAccessNoticeDesc": "ఈ కోర్సులో చేరడం ద్వారా, మీరు నిర్వాహకులకు మీ అభ్యాస విశ్లేషణకు యాక్సెస్ ఇవ్వడానికి అంగీకరిస్తున్నారు.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9630,10 +9437,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9794,16 +9597,11 @@
     },
     "chatDownloadDesc": "సంపూర్ణ సందేశ చరిత్రను డౌన్‌లోడ్ చేస్తుంది, పంపినవాడు, పంపిన తేదీ, అసలు సందేశం, పంపిన సందేశం మరియు ఉపయోగం రకం సహా.",
     "analyticsDownloadDesc": "ఎంచుకున్న భాష కోసం వ్యక్తిగత పదకోశ మరియు వ్యాకరణ విశ్లేషణలను డౌన్‌లోడ్ చేస్తుంది.",
-    "courseAnalyticsDownloadDesc": "సाझా విశ్లేషణలతో అన్ని కోర్సు పాల్గొనేవారికి ఎంచుకున్న భాషలో లెమ్మా మరియు వ్యాకరణ వినియోగాన్ని డౌన్‌లోడ్ చేస్తుంది.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9871,28 +9669,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "ఉచ్చారణ సాధనాలు",
-    "audioTranscription": "ఏఐ ఆడియో ట్రాన్స్క్రిప్షన్",
-    "visualLearnerSupport": "దృశ్య విద్యార్థి మద్దతు",
-    "instantWritingTranslation": "తక్షణ రచన అనువాదం",
     "personalizedPracticeExercises": "వ్యక్తిగత ప్రాక్టీస్ వ్యాయామాలు",
     "vocabularyFlashcards": "పదకోశ ఫ్లాష్‌కార్డులు",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10225,7 +10003,6 @@
     },
     "pageLabel": "{title} పేజీ",
     "closeHint": "మూసివేయు సూచన",
-    "starListLabel": "సేవ్ చేసిన కార్యకలాపాలు మరియు నక్షత్రాలు",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10235,10 +10012,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10338,7 +10111,6 @@
     "welcome": "స్వాగతం",
     "courseRequest": "కోర్సు అభ్యర్థన",
     "onboarding": "ఆన్‌బోర్డింగ్",
-    "selectImageFromDevice": "పరికరంలో నుండి చిత్రం ఎంచుకోండి",
     "dinoAvatarLabel": "చశ్మా ధరించిన డైనోసార్",
     "bearAvatarLabel": "ఒక స్నేహపూర్వక తాబేలు",
     "squidAvatarLabel": "హెడ్‌ఫోన్లు ధరించిన ఒక స్క్విడ్",
@@ -10373,10 +10145,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10498,8 +10266,8 @@
     "rateActivityThanks": "మీ అభిప్రాయానికి ధన్యవాదాలు!",
     "activityRatingMeterLabel": "{percent}% సానుకూలం ({count, plural, =1{1 రేటింగ్} other{{count} రేటింగ్‌లు}})",
     "newActivityBadge": "కొత్త",
-    "exitVocabPracticeSession": "మీ ప్రస్తుత పదజాల అభ్యాస సెషన్ పురోగతి సేవ్ చేయబడదు.",
-    "exitGrammarPracticeSession": "మీ ప్రస్తుత వ్యాకరణ అభ్యాస సెషన్ పురోగతి సేవ్ చేయబడదు.",
+    "exitVocabPracticeSession": "ఇది మీ ప్రస్తుత పదజాల అభ్యాసాన్ని ముగిస్తుంది. మీరు సంపాదించిన XPని ఉంచుకుంటారు, కానీ పూర్తి చేసినందుకు ఏవైనా బోనస్‌ను కోల్పోతారు.",
+    "exitGrammarPracticeSession": "ఇది మీ ప్రస్తుత వ్యాకరణ అభ్యాసాన్ని ముగిస్తుంది. మీరు సంపాదించిన XPని ఉంచుకుంటారు, కానీ పూర్తి చేసినందుకు ఏవైనా బోనస్‌ను కోల్పోతారు.",
     "activityFilterButtonsLabel": "స్థాయి, ఆటగాళ్ళు మరియు స్థితి ఫిల్టర్ బటన్లు",
     "mapFilterAllLevels": "అన్ని స్థాయిలు",
     "mapFilterAllPlayers": "అన్ని ఆటగాళ్ళు",
@@ -10533,7 +10301,6 @@
     "readAloudNoVoiceAndroid": "మీ పరికరంలో అధిక-నాణ్యత గల {language} వాయిస్ ఇంకా లేదు. మీ టెక్స్ట్-టు-స్పీచ్ ఇంజిన్ కోసం వాయిస్ డేటాను ఇన్‌స్టాల్ చేసి, మళ్లీ ప్రయత్నించండి.",
     "readAloudOpenVoiceSettings": "వాయిస్ సెట్టింగ్‌లను తెరవండి",
     "streamingSttDegradedLiveBanner": "ప్రత్యక్ష ట్రాన్స్‌క్రిప్షన్ బ్యాకప్ సేవలో నడుస్తోంది. నాణ్యత మారవచ్చు, దయచేసి వచనాన్ని తనిఖీ చేయండి.",
-    "streamingSttDegradedToBatchBanner": "ప్రత్యక్ష ట్రాన్స్‌క్రిప్షన్ ప్రస్తుతం అందుబాటులో లేదు. మీ సందేశం లైవ్ ఎడిటింగ్ లేకుండా, ప్రామాణిక పద్ధతిలో ట్రాన్స్‌క్రైబ్ చేయబడింది. మేము దానిని పునరుద్ధరించడానికి కృషి చేస్తున్నాము.",
     "streamingSttLanguageUnsupportedBanner": "ఈ భాషకు ప్రత్యక్ష ట్రాన్స్‌క్రిప్షన్ ఇంకా అందుబాటులో లేదు. మేము దానిపై పని చేస్తున్నాము.",
     "formLabel": "{name} ఫారమ్",
     "botDisplayName": "పాంగియా బాట్",
@@ -10555,7 +10322,6 @@
     "selectImageLabel": "చిత్రాన్ని ఎంచుకోండి",
     "userSearchTagsLabel": "దీనిలో శోధించండి...",
     "courseDetails": "కోర్సు వివరాలు",
-    "objective": "లక్ష్యం",
     "pingedLabel": "పింగ్ చేయబడింది",
     "mapFilterPlayerCount": "{count} ఆటగాళ్ళు",
     "practiceFeedbackButtonTooltip": "ఈ అభ్యాసంలో సమస్యను నివేదించండి",
@@ -10570,7 +10336,7 @@
     "audioOnMessageClickToolName": "సందేశంపై క్లిక్ చేసినప్పుడు",
     "audioOnMessageClickDescription": "మీరు సందేశంపై క్లిక్ చేసినప్పుడు మీ లక్ష్య భాషలో బిగ్గరగా చదవండి.",
     "audioSettingDisabledTitle": "{toolName} ఆడియో నిలిపివేయబడింది",
-    "audioSettingDisabledBody": "మీరు మీ అభ్యాస సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
+    "audioSettingDisabledBody": "మీరు మీ ఆడియో సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
     "audioSettingDisabledEnable": "ప్రారంభించు",
     "rejoinedTheActivity": "🔄 {username} ఈ కార్యాచరణలో తిరిగి చేరారు",
     "shareAnalytics": "విశ్లేషణలను భాగస్వామ్యం చేయండి",
@@ -10596,11 +10362,6 @@
     "courseSectionLearning": "నేర్చుకోవడం",
     "showMore": "మరింత చూపించు",
     "showLess": "తక్కువ చూపించు",
-    "countNewMessages": "{count, plural, =1{1 కొత్త సందేశం} other{{count} కొత్త సందేశాలు}}",
-    "markAllRead": "అన్నింటినీ చదివినట్లు గుర్తించు",
-    "usersAreTryingToJoinCourse": "వినియోగదారులు మీ కోర్సులో చేరడానికి ప్రయత్నిస్తున్నారు",
-    "denyAllUsers": "అన్ని వినియోగదారులను తిరస్కరించండి",
-    "denyAllKnocksDescription": "ఈ వినియోగదారులు కోర్సు నుండి తిరస్కరించబడతారు. వారు ఎప్పుడైనా మళ్లీ చేరడానికి ప్రయత్నించవచ్చు.",
     "courseNameHint": "కోర్సు పేరు",
     "typeCourseCodeToConfirm": "నిర్ధారించడానికి, కోర్సు కోడ్ {code} ను క్రింద టైప్ చేయండి.",
     "typeCourseNameToConfirm": "నిర్ధారించడానికి, కోర్సు పేరు {name} ను క్రింద టైప్ చేయండి.",
@@ -10768,7 +10529,6 @@
     "tutorialOpenSessions": "ఇవి ఇతర వ్యక్తులు ఆడుతున్న కార్యకలాపాలు. చాట్ చేయడానికి ఒకదానిలో చేరండి, కానీ వారు వెంటనే స్పందించకపోవచ్చని గుర్తుంచుకోండి.",
     "tutorialActivityRoles": "ఈ కార్యాచరణలో మీరు ఆడగల పాత్రలు ఇవి. మీకు ఆసక్తి ఉన్నదాన్ని ఎంచుకోండి!",
     "unlockActivitySummaries": "కార్యకలాపాల సారాంశాలను అన్‌లాక్ చేయండి",
-    "upNext": "తర్వాత",
     "writingAssistanceSuggestion": "సూచన",
     "errorFetchingWordInfo": "పద సమాచారాన్ని పొందడంలో విఫలమైంది",
     "contentCreatedBy": "దీనిని సృష్టించినవారు",
@@ -10856,17 +10616,9 @@
     "reportSent": "నివేదిక పంపబడింది",
     "reportNotSent": "మీ నివేదికను పంపలేకపోయాము. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
     "reportPointerMessage": "{courseName}లో ఒక సందేశం నివేదించబడింది — భద్రతను చూడండి",
-    "learningObjective": "అభ్యాస లక్ష్యం",
-    "learningObjectives": "అభ్యాస లక్ష్యాలు",
-    "missionNofM": "మిషన్ {index} / {count}",
-    "xpTowardObjective": "ఈ లక్ష్యం వైపు {threshold} XPలో {xp}",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "కోర్సు పూర్తయింది!",
-    "courseCompleteDesc": "మీరు ఈ కోర్సులోని {count} లక్ష్యాలన్నింటినీ పూర్తి చేసారు. మీరు నేర్చుకున్న వాటిని గుర్తుంచుకోవడానికి సాధన చేస్తూ ఉండండి.",
-    "practiceObjective": "ఈ లక్ష్యాన్ని సాధన చేయండి",
     "otherActivities": "ఇతర కార్యకలాపాలు",
-    "objectiveCircleComplete": "మిషన్ {index}: పూర్తయింది",
-    "objectiveCircleUpNext": "మిషన్ {index}: తర్వాత",
     "useActivityImageAsChatBackground": "యాక్టివిటీ చిత్రాన్ని చాట్ బ్యాక్‌గ్రౌండ్‌గా ఉపయోగించండి",
     "andCertifyIMeetTheMinimumAge": "మరియు నాకు కనీసం 13 సంవత్సరాలు లేదా నా దేశంలో అవసరమైన కనీస వయస్సు అంతకంటే ఎక్కువ ఉంటే, ఆ వయస్సు ఉందని నేను ధృవీకరిస్తున్నాను.",
     "filteredNetworkBlockedTitle": "ఈ నెట్‌వర్క్ పాంగియా చాట్‌ను బ్లాక్ చేస్తోంది",
@@ -10886,8 +10638,6 @@
     "filteredNetworkMapBlocked": "ఈ నెట్‌వర్క్ మ్యాప్‌ను బ్లాక్ చేస్తుంది.",
     "callFullScreenTitle": "కాల్‌లను పూర్తి స్క్రీన్‌లో రింగ్ చేయనివ్వండి",
     "callFullScreenMessage": "పాంగియా చాట్ మూసివేయబడినప్పుడు ఒక కాల్ వచ్చింది, కానీ మీ ఫోన్ దాని కోసం చిన్న నోటిఫికేషన్‌ను మాత్రమే చూపగలదు. పూర్తి-స్క్రీన్ కాల్‌లను అనుమతించండి, తద్వారా తదుపరి కాల్ మీ ఫోన్ లాక్ చేయబడినప్పటికీ, మీ మొత్తం స్క్రీన్‌పై రింగ్ అవుతుంది.",
-    "callMicrophoneTitle": "కాల్స్ కోసం మీ మైక్రోఫోన్‌ను ఉపయోగించండి",
-    "callMicrophoneMessage": "లాక్ స్క్రీన్ నుండి మీరు సమాధానం ఇచ్చే కాల్‌లతో సహా, కాల్స్ కోసం పాంగియా చాట్‌కు మీ మైక్రోఫోన్ అవసరం.",
     "callMicrophoneOffTitle": "మీ కాల్ కనెక్ట్ అవ్వలేదు",
     "callMicrophoneOffMessage": "పాంగియా చాట్ మీ మైక్రోఫోన్‌ను ఉపయోగించదు. సెట్టింగ్‌లలో దాన్ని ఆన్ చేయడానికి నొక్కండి.",
     "goalsCompletedOfTotal": "{total} లక్ష్యాలలో {earned} పూర్తయ్యాయి",
@@ -10916,7 +10666,6 @@
     "offlinePracticeNote": "ఆఫ్‌లైన్. మీరు తిరిగి వచ్చినప్పుడు మీ సమాధానాలు అప్‌లోడ్ చేయబడతాయి.",
     "offlinePracticeSavedNote": "ఈ పరికరంలో సేవ్ చేయబడింది. మీరు ఆన్‌లైన్‌కి తిరిగి వచ్చినప్పుడు మీ XP అప్‌లోడ్ చేయబడుతుంది.",
     "offlinePracticeNothingSaved": "ఆఫ్‌లైన్‌లో ప్రాక్టీస్ చేయడానికి ఈ పరికరంలో తగినంత సేవ్ చేయబడలేదు. మీరు ఆన్‌లైన్‌లోకి వచ్చినప్పుడు మళ్లీ ప్రయత్నించండి.",
-    "missionNumber": "మిషన్ {index}",
     "xpToYourStar": "మీ స్టార్‌కు {xp} XP",
     "missionStarEarned": "స్టార్ సంపాదించారు!",
     "xpFromChats": "చాట్‌లు {xp}",
@@ -10925,8 +10674,6 @@
     "playMission": "ఆడండి",
     "wordCount": "{count, plural, =1{1 పదం} other{{count} పదాలు}}",
     "continueActivity": "కొనసాగించు",
-    "noObjectiveActivitiesYet": "మీరు ఇంకా ఈ లక్ష్యం కోసం ఒక కార్యాచరణను పూర్తి చేయలేదు. మీ కోర్సు నుండి ఒకదాన్ని ప్రారంభించండి.",
-    "objectiveNotInYourCourses": "ఈ లక్ష్యం మీ కోర్సులలో దేనిలోనూ లేదు.",
     "objectiveActivityCount": "{count, plural, =0{ఇంకా కార్యకలాపాలు లేవు} =1{1 కార్యాచరణ ఆడబడింది} other{{count} కార్యకలాపాలు ఆడబడ్డాయి}}",
     "activityCompleted": "పూర్తయింది",
     "completedTimes": "{count} సార్లు పూర్తయింది",
@@ -10934,8 +10681,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "సంభాషణ {xp}",
     "xpIncludingGoals": "లక్ష్యాల నుండి {xp} సహా",
-    "missionOtherLanguageNotice": "ఈ మిషన్ {language}లోని కోర్సు నుండి వచ్చింది. మీరు {language} నేర్చుకుంటున్నప్పుడు మాత్రమే దీనిపై మీ పురోగతి లెక్కించబడుతుంది.",
-    "missionLanguageMismatchDesc": "ఈ మిషన్ {language}లోని కోర్సు నుండి వచ్చింది. మీ లక్ష్య భాషను {language}కి మార్చాలా?",
     "xpBySkillTitle": "నైపుణ్యం ద్వారా",
     "missionNextActivity": "తదుపరి కార్యాచరణ",
     "missionContinueActivity": "కార్యాచరణను కొనసాగించు",
@@ -10945,7 +10690,6 @@
     "otherCoursesSessions": "ఇతర కోర్సులు ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP సంపాదించారు",
-    "currentMission": "ప్రస్తుత మిషన్",
     "constructUseCorRADesc": "బిగ్గరగా చదివి వినిపించింది",
     "constructUseIncRADesc": "బిగ్గరగా చదివారు, కానీ వినిపించలేదు",
     "hearItFirstToolName": "ముందు వినండి",
@@ -10957,39 +10701,25 @@
     "readAloudHeardAll": "ప్రతి పదం వినబడింది!",
     "readAloudNotHeard": "{count, plural, =1{1 పదం వినబడలేదు} other{{count} పదాలు వినబడలేదు}}",
     "readAloudTriesLeft": "{count, plural, =1{1 ప్రయత్నం మిగిలి ఉంది} other{{count} ప్రయత్నాలు మిగిలి ఉన్నాయి}}",
-    "readAloudHeardTranscript": "వినబడింది: {transcript}",
     "readAloudTranscribeFailed": "మీ రికార్డింగ్‌ను ట్రాన్స్‌క్రైబ్ చేయలేకపోయాము. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
-    "readAloudMicUnavailable": "మైక్రోఫోన్ అందుబాటులో లేదు, కాబట్టి ఈ పదం బదులుగా అర్థం చేసుకునే అభ్యాసం.",
     "readAloudExample": "ఉదాహరణ",
     "readAloudStartOver": "మళ్ళీ మొదలుపెట్టు",
     "readAloudStarting": "మైక్రోఫోన్‌ను సిద్ధం చేస్తున్నాము…",
     "readAloudListening": "వినడం…",
-    "readAloudTake": "టేక్ {number}",
     "videoWontPlayHere": "ఈ వీడియో ఇక్కడ ప్లే అవదు.",
     "watchOnYoutube": "YouTubeలో చూడండి",
-    "xpTowardMission": "ఈ మిషన్ కోసం {xp} XP",
     "practiceStartWordCount": "{count, plural, =1{అభ్యాసం చేయడానికి పదం} other{అభ్యాసం చేయడానికి పదాలు}}",
     "practiceStartGrammarCount": "{count, plural, =1{అభ్యాసం చేయడానికి వ్యాకరణ అంశం} other{అభ్యాసం చేయడానికి వ్యాకరణ అంశాలు}}",
     "practiceStartExerciseTypes": "అభ్యాస రకాలు",
     "analyticsSharedOnJoin": "{course}లోని మీ ఉపాధ్యాయులు ఇప్పుడు మీ అభ్యాస పురోగతిని చూడగలరు.",
     "sharedAnalyticsTitle": "భాగస్వామ్యం చేయబడిన అభ్యాస పురోగతి",
     "sharedAnalyticsDesc": "ఈ కోర్సులలోని ఉపాధ్యాయులు మీ అభ్యాస పురోగతిని చూడగలరు. భాగస్వామ్యాన్ని ఆపడానికి ఒక కోర్సు నుండి నిష్క్రమించండి.",
+    "sharedAnalyticsDescNoLeave": "ఈ కోర్సులలోని ఉపాధ్యాయులు మీ అభ్యాస పురోగతిని చూడగలరు.",
     "sharedAnalyticsNone": "మీరు ఏ కోర్సుతోనూ మీ అభ్యాస పురోగతిని పంచుకోవడం లేదు.",
     "sharedAnalyticsOthersTitle": "మీ పురోగతిని చూడగలిగే ఇతరులు",
     "removeAnalyticsAccess": "యాక్సెస్‌ను తీసివేయండి",
     "removeAnalyticsAccessDesc": "{name} మీ అభ్యాస పురోగతిని ఇకపై చూడలేరు.",
     "suggestMobileSignInSameAccount": "ఆపై ఈ ఖాతాతో యాప్‌లోకి సైన్ ఇన్ చేయండి.",
-    "focusMission": "ఈ మిషన్ కార్యకలాపాలపై దృష్టి పెట్టండి",
-    "missionNotYetOpen": "ఇంకా తెరవబడలేదు",
-    "objectiveCircleClosed": "మిషన్ {index}, ఇంకా తెరవబడలేదు",
-    "missionOpensOn": "{date}న తెరుచుకుంటుంది",
-    "missionOpensAfter": "మిషన్ {index} తర్వాత తెరుచుకుంటుంది",
-    "enterCityEarly": "ముందుగా ప్రవేశించండి",
-    "enterCityEarlyTitle": "{city}లోకి ముందుగా ప్రవేశించాలా?",
-    "enterCityEarlyBody": "ఈ నగరం మీకు ఇంకా తెరవబడలేదు. తరగతికి ముందు ప్రయాణించడానికి ఖర్చు ఉంటుంది; దాని ఖర్చు ఇంకా నిర్ణయించబడుతోంది, కాబట్టి ప్రస్తుతానికి ఏమీ వసూలు చేయబడదు.",
-    "worldShipLabel": "{course}, {city}లో ఒక కోర్సు",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, సందర్శించారు",
     "botJoinsIn": "పాంగియా బాట్ {duration}లో చేరుతుంది",
     "botIsJoining": "పాంగియా బాట్ చేరుతోంది…",
     "playWithBotNowTitle": "ఇప్పుడే పాంగియా బాట్‌తో ఆడాలా?",
@@ -10997,6 +10727,343 @@
     "keepWaiting": "వేచి ఉండండి",
     "botTookSeatAfterAnHour": "ఈ సెషన్ ఒక గంట పాటు తెరిచి ఉంది, కాబట్టి పాంగియా బాట్ ఖాళీ స్థానాన్ని తీసుకుంది.",
     "botTookSeatAfterADay": "ఈ సెషన్ ఒక రోజుకు పైగా తెరిచి ఉంది, కాబట్టి పాంగియా బాట్ ఖాళీ స్థానాన్ని తీసుకుంది. ప్రారంభించడానికి సందేశం పంపండి.",
+    "seatInviteTitle": "{course}లో చేరండి",
+    "seatInviteYourCourse": "మీ కోర్సు",
+    "seatInviteEmailHint": "మీ తరగతి మిమ్మల్ని కనుగొనడానికి {email}ని ఉపయోగించండి.",
+    "seatInviteClaimed": "మీరు {course}లో ఉన్నారు.",
+    "seatInvitePendingApproval": "మీ ఉపాధ్యాయుడు ఆమోదించడానికి వేచి ఉంది.",
+    "seatInviteDenied": "మీ ఉపాధ్యాయుడు ఈ ఖాతాను కోర్సు కోసం ఆమోదించలేదు. మీరు ఇప్పటికీ క్లాస్ కోడ్‌ను ఉపయోగించవచ్చు.",
+    "yourTeacher": "మీ ఉపాధ్యాయుడు",
+    "seatInviteNotLive": "ఈ ఆహ్వానం ఇకపై అందుబాటులో లేదు. మీరు ఇప్పటికీ క్లాస్ కోడ్‌ను ఉపయోగించవచ్చు.",
+    "seatInviteAlreadyClaimed": "మీరు ఇప్పటికే మరొక ఆహ్వానంతో ఈ కోర్సులో చేరారు.",
+    "seatInviteFailed": "మేము ఆహ్వానాన్ని తెరవలేకపోయాము. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "subscriptionGracePeriodEndsOn": "చెల్లింపు విఫలమైంది. గ్రేస్ పీరియడ్ {date}న ముగుస్తుంది",
+    "changeBaseLanguageTitle": "ప్రాథమిక భాషను మార్చాలా?",
+    "changeBaseLanguageDesc": "యాప్ మెనూలు మరియు బటన్‌లు {language}కి మారుతాయి.",
+    "accountSetupFailedHelp": "మేము మీ ఖాతాను సెటప్ చేయలేకపోయాము. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి లేదా లాగ్ అవుట్ చేసి తర్వాత సైన్ ఇన్ చేయండి.",
+    "onboardingOfflineError": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. ఆన్‌లైన్‌లోకి వచ్చిన తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "activitySavedTo": "కార్యకలాపం {page}లో సేవ్ చేయబడింది",
+    "joinCodeSaved": "కోడ్ {code} సేవ్ చేయబడింది",
+    "joinCodeSavedExplanation": "సైన్ అప్ చేయండి లేదా లాగిన్ చేయండి మరియు మేము మిమ్మల్ని జోడిస్తాము.",
+    "discussionLabel": "చర్చ",
+    "discussionCardSemantics": "చర్చ: {title}",
+    "discussionJoined": "చేరారు",
+    "discussionAnswered": "సమాధానం ఇచ్చారు",
+    "joinTheDiscussion": "చర్చలో చేరండి",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 క్లాస్‌మేట్ ఈ చర్చలో ఉన్నారు} other{{count} క్లాస్‌మేట్స్ ఈ చర్చలో ఉన్నారు}}",
+    "discussionStartIt": "ఈ చర్చను ప్రారంభించిన మొదటి వ్యక్తి మీరే అవ్వండి",
+    "discussionRemoved": "మీరు ఈ చర్చలో చేరలేరు.",
+    "discussionJoinArriving": "మీరు లోపల ఉన్నారు! చర్చ వచ్చిన వెంటనే తెరవబడుతుంది.",
+    "canDoAnalyticsTooltipBody": "కార్యకలాపాలు మరియు అభ్యాసం XPని జోడిస్తాయి.\n{canDo}లో {xp} XP 1 నక్షత్రాన్ని సంపాదిస్తుంది.",
+    "canDoStarListLabel": "{canDos} మరియు సేవ్ చేయబడిన కార్యకలాపాలు",
+    "canDoNofM": "{canDo} {count}లో {index}",
+    "xpOfThresholdTowardCanDo": "ఈ {canDo} కోసం {threshold} XPలో {xp} XP",
+    "courseCompleteCanDosDesc": "మీరు ఈ కోర్సులోని అన్ని {count} {canDos} పూర్తి చేసారు. మీరు నేర్చుకున్న వాటిని నిలుపుకోవడానికి సాధన చేస్తూ ఉండండి.",
+    "practiceCanDo": "ఈ {canDo}ని సాధన చేయండి",
+    "canDoCircleComplete": "{canDo} {index}: పూర్తయింది",
+    "canDoCircleUpNext": "{canDo} {index}: తదుపరి",
+    "canDoOtherLanguageNotice": "ఈ {canDo} {language}లోని కోర్సు నుండి వచ్చింది. మీరు {language} నేర్చుకుంటున్నప్పుడు మాత్రమే దీనిపై మీ పురోగతి లెక్కించబడుతుంది.",
+    "canDoLanguageMismatchDesc": "ఈ {canDo} {language}లోని కోర్సు నుండి వచ్చింది. మీ లక్ష్య భాషను {language}కి మార్చాలా?",
+    "noCanDoActivitiesYet": "మీరు ఇంకా ఈ {canDo} కోసం ఒక కార్యాచరణను పూర్తి చేయలేదు. మీ కోర్సు నుండి ఒకదాన్ని ప్రారంభించండి.",
+    "canDoNotInYourCourses": "ఈ {canDo} మీ కోర్సులలో దేనిలోనూ లేదు.",
+    "currentCanDo": "ప్రస్తుత {canDo}",
+    "xpGainedTowardCanDo": "ఈ {canDo} కోసం {xp} XP",
+    "endActivityGoalsLeftTitle": "కార్యకలాపాన్ని ముగించాలా?",
+    "endActivityGoalsLeftMessage": "మీ లక్ష్యాలలో కొన్ని పూర్తయ్యాయని గుర్తించబడలేదు.",
+    "endActivityFinishedAllGoals": "నేను నా లక్ష్యాలన్నింటినీ పూర్తి చేశాను",
+    "endActivityJustEnd": "ఏమైనా ముగించు",
+    "endActivityClaimFailed": "మీరు మీ లక్ష్యాలను పూర్తి చేశారని మేము పంపలేకపోయాము.",
+    "emptyCoursePlan": "ఈ కోర్సులో ఇంకా కార్యకలాపాలు లేవు",
+    "practiceChooseAType": "ప్రారంభించడానికి ఒక అభ్యాస రకాన్ని ఎంచుకోండి",
+    "protectedUnavailable": "ఇది ప్రస్తుతం అందుబాటులో లేదు, తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "managedByCourse": "{course} ద్వారా నిర్వహించబడుతుంది",
+    "graduatedTitle": "గ్రాడ్యుయేట్ అయ్యారు",
+    "sessionFinished": "చాలా ఆలస్యం! ఈ కార్యాచరణ ముగిసింది.",
+    "scanQrCodeCameraDenied": "పాంగియా చాట్ మీ కెమెరాను ఉపయోగించదు. బదులుగా మీ కోడ్‌ను టైప్ చేయండి లేదా మీ ఫోన్ సెట్టింగ్‌లలో కెమెరా యాక్సెస్‌ను అనుమతించండి.",
+    "graduatedFromCourse": "మీరు {course} పూర్తి చేశారు",
+    "graduatedYouKeep": "మీ స్థాయి, నక్షత్రాలు, పదజాలం మీ దగ్గరే ఉంటాయి. ఈ కోర్సు చాట్‌లను మీరు ఇప్పటికీ చదవవచ్చు.",
+    "graduatedYouCanNow": "ఇప్పుడు మీరు జాబితాలోని కోర్సుల్లో చేరవచ్చు, మీ సొంత సెట్టింగ్‌లను మార్చుకోవచ్చు.",
+    "protectedInCourse": "ఈ కోర్సులో",
+    "protectedOutsideCourse": "ఈ కోర్సు బయట",
+    "protectedCourseChatsControl": "కోర్సు చాట్‌లు మరియు సెషన్‌లు",
+    "protectedOtherCoursesControl": "ఇతర కోర్సుల్లో చేరడం",
+    "graduatedNextCanDo": "మీ తదుపరి {canDo}కి వెళ్లండి",
+    "seatInviteOtherEmailTitle": "{email} ఉపయోగించడం లేదా?",
+    "seatInviteAppleApprovalNote": "మీరు Appleతో మీ ఇమెయిల్‌ను దాచిపెడితే, మీ ఉపాధ్యాయుడు దానిని ఆమోదించవలసి ఉంటుంది.",
+    "seatInviteOtherEmailApprovalMessage": "మీరు కోర్సులో చేరతారు, కానీ మీ ఉపాధ్యాయుడు ఈ చిరునామాను ఆమోదించవలసి ఉంటుంది.",
+    "seatInviteUseInvitedEmail": "{email} ఉపయోగించండి",
+    "seatInviteContinueAnyway": "ఏమైనా కొనసాగించు",
+    "protectedRefusedMessagesOutside": "ఈ కోర్సు వెలుపల సందేశాలు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedCallsOutside": "ఈ కోర్సు వెలుపల కాల్‌లు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedCoursesOutside": "ఇతర కోర్సులలో చేరడం నిలిపివేయబడింది.",
+    "protectedRefusedMessages": "సందేశాలు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedCalls": "కాల్‌లు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedCourseChats": "కోర్సు చాట్‌లు మరియు సెషన్‌లు నిలిపివేయబడ్డాయి.",
+    "courseChatsTurnedOff": "కోర్సు చాట్‌లు నిలిపివేయబడ్డాయి. అవి తిరిగి ప్రారంభించబడే వరకు లేదా మీరు గ్రాడ్యుయేట్ అయ్యే వరకు లాక్ చేయబడతాయి.",
+    "protectedRefusedTheirMessages": "ఈ వ్యక్తికి సందేశాలు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedTheirCalls": "ఈ వ్యక్తికి కాల్‌లు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedTheirCourseChats": "ఈ వ్యక్తికి కోర్సు చాట్‌లు మరియు సెషన్‌లు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedTheirCourses": "ఈ వ్యక్తికి ఇతర కోర్సులలో చేరడం నిలిపివేయబడింది.",
+    "callTranscriptReasonNotCarrier": "{name} కాల్ వారి మరొక పరికరంలో రికార్డ్ చేయబడింది, ఈ పరికరంలో కాదు, కాబట్టి ఈ పరికరం నుండి ట్రాన్‌స్క్రిప్ట్ రాలేదు.",
+    "callTranscriptReasonTapFailed": "{name} పరికరం ఈ కాల్ సమయంలో దాని స్వంత ఆడియోను రికార్డ్ చేయలేకపోయింది, కాబట్టి వారు చెప్పినది ఏదీ ట్రాన్‌స్క్రైబ్ చేయబడలేదు.",
+    "callTranscriptReasonTapFailedPartial": "{name} పరికరం కాల్ మధ్యలో దాని స్వంత ఆడియోను రికార్డ్ చేయడం ఆపివేసింది, కాబట్టి వారు చెప్పిన మిగిలినవి లేవు.",
+    "callTranscriptReasonRecoveredPartial": "కాల్ సమయంలో {name} పరికరంలో యాప్ మూసివేయబడింది. అది మూసివేయబడటానికి ముందు సేవ్ చేయబడినది మాత్రమే ఇక్కడ ఉంది.",
+    "playLevelTitle": "మీరు ఎలా ఆడాలనుకుంటున్నారు?",
+    "playLevelEasy": "సులభం",
+    "playLevelMedium": "మధ్యస్థం",
+    "playLevelHard": "కఠినం",
+    "activityCallFull": "ఈ యాక్టివిటీ ఇప్పటికే నిండిపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
+    "activityCallJoinFailed": "ఈ కాల్ కోసం యాక్టివిటీని తెరవలేకపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
+    "activityCallIncoming": "యాక్టివిటీ: {title}",
+    "activityCallRecordingNotice": "ఈ కాల్ ట్రాన్‌స్క్రైబ్ చేయబడింది మరియు యాక్టివిటీలో సేవ్ చేయబడింది. ఉపాధ్యాయులతో సహా యాక్టివిటీలోని ప్రతి ఒక్కరూ దీనిని చదవగలరు మరియు వినగలరు.",
+    "activityCallSaving": "మీ కాల్‌ను సేవ్ చేస్తోంది మరియు మీ లక్ష్యాలను తనిఖీ చేస్తోంది",
+    "activityCallStillSaving": "మీ కాల్ ఇంకా సేవ్ చేయబడుతోంది. మీరు వెళ్ళవచ్చు; అది దానికదే పూర్తవుతుంది.",
+    "activityCallPartner": "కాల్",
+    "activityCallAgain": "మళ్ళీ కాల్ చేయండి",
+    "activityCallAFriend": "స్నేహితుడికి కాల్ చేయండి",
+    "activityCallImDone": "నేను పూర్తి చేశాను",
+    "activityCallPangeaBot": "పాంగియా బాట్‌కు కాల్ చేయండి",
+    "botCallSayHello": "ప్రారంభించడానికి హలో చెప్పండి",
+    "botCallShowCaptions": "శీర్షికలు",
+    "botCallHideCaptions": "శీర్షికలను దాచు",
+    "botCallRepeatTooltip": "పాంగియా బాట్ దాని చివరి వాక్యాన్ని మళ్ళీ, నెమ్మదిగా చెబుతుంది",
+    "botCallHint": "సూచన",
+    "botCallHintTooltip": "మీరు తదుపరి చెప్పగల వాక్యాన్ని చూపండి",
+    "callTimeLeft": "{time} మిగిలి ఉంది",
+    "botCallDailyCap": "మీరు ఈరోజు 3 బాట్ కాల్‌లను ఉపయోగించారు. రేపు మళ్ళీ ప్రయత్నించండి లేదా స్నేహితుడికి కాల్ చేయండి.",
+    "botCallNotThisActivity": "ఈ యాక్టివిటీని బాట్‌తో ఆడలేరు.",
+    "botCallUnavailable": "బాట్ ప్రస్తుతం కాల్‌లను తీసుకోదు. త్వరలో మళ్ళీ ప్రయత్నించండి.",
+    "activityCallNotScoredTitle": "మీ ప్రసంగానికి స్కోర్ చేయబడదు",
+    "activityCallNotScoredMessage": "కాల్‌లో మీరు చెప్పిన దానికి స్కోర్ చేయడానికి ప్రో అవసరం. మీరు ఇప్పటికీ కాల్ చేసి ఆడవచ్చు.",
+    "activityCallAnyway": "ఏమైనా కాల్ చేయండి",
+    "activityCallNotReachable": "వారికి ఇంకా కాల్ చేయలేరు. వారు యాప్‌ను తెరిచిన తర్వాత మళ్ళీ ప్రయత్నించండి.",
+    "activityCallNoFriends": "ఇంకా కాల్ చేయడానికి పరిచయాలు లేవు. ముందుగా ఎవరితోనైనా సంభాషణను ప్రారంభించండి.",
+    "playLevelEasyDescription": "అనువాదం, వ్యాకరణం, పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelMediumDescription": "పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelHardDescription": "రియల్‌టైమ్ వాయిస్ కాల్స్.",
+    "tutorialSequenceTitlePlayLevels": "స్థాయిని ఎంచుకోవడం",
+    "tutorialPlayLevels": "అధిక కష్టతరమైన స్థాయిలలో ఎక్కువ XPని సంపాదించండి.",
+    "proFeatureListening": "వినడం ప్రాక్టీస్ మరియు ఉచ్చారణ గైడ్‌లు",
+    "proFeatureSpeaking": "ప్రామాణికమైన మాట్లాడే ప్రాక్టీస్",
+    "proFeatureVoiceCalls": "రియల్‌టైమ్ AI వాయిస్ కాల్స్",
+    "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం",
+    "leaveThisActivity": "ఈ కార్యాచరణను వదిలివేయాలా?",
+    "subscriptionFreeUntilNoCard": "{date} వరకు ఉచితం. కార్డ్ ఫైల్‌లో లేదు, కాబట్టి మీ ప్లాన్ అప్పుడు ముగుస్తుంది.",
+    "subscriptionNoCardEndsOn": "కార్డ్ ఫైల్‌లో లేదు, కాబట్టి మీ ప్లాన్ {date}న ముగుస్తుంది.",
+    "subscriptionFullPriceFrom": "{date} నుండి పూర్తి ధర ({price})",
+    "subscriptionFullPriceFromDate": "{date} నుండి పూర్తి ధర",
+    "addACard": "కార్డ్‌ని జోడించండి",
+    "fullPriceStruck": "పూర్తి ధర {price}",
+    "goals": "లక్ష్యాలు",
+    "activityQuestions": "ప్రశ్నలు",
+    "goalXpEach": "ఒక్కొక్కదానికి +{xp} XP",
+    "jumpToActivityMedia": "ఫోటో లేదా వీడియోకు వెళ్ళండి",
+    "allGoalsCompletedHint": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allGoalsCompletedHintTouch": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి.",
+    "allQuestionsAnsweredHint": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allQuestionsAnsweredHintTouch": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి.",
+    "protectedRefusedMediaOutside": "ఈ కోర్సు వెలుపల చిత్రాలు మరియు వీడియోలు నిలిపివేయబడ్డాయి.",
+    "protectedRefusedMedia": "చిత్రాలు మరియు వీడియోలు నిలిపివేయబడ్డాయి.",
+    "coursePlanNotChanged": "కోర్సు ప్లాన్ మార్చబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "courseCanDoListNotSaved": "మీ కోర్సు సృష్టించబడింది, కానీ దాని {canDo} జాబితా సేవ్ చేయబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "coursePlanSavedCanDoListNotSaved": "కోర్సు ప్లాన్ సేవ్ చేయబడింది, కానీ దాని {canDo} జాబితా సేవ్ చేయబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "protectedRefusedSetBy": "{refusal} {teacher} ద్వారా సెట్ చేయబడింది.",
+    "whoCanJoin": "ఎవరు చేరగలరు?",
+    "approvalRequired": "ఆమోదం అవసరం",
+    "courseAccessCodeNote": "మీ కోర్సు కోడ్ లేదా ఆహ్వానం ఉన్న విద్యార్థులు, మీరు ఏది ఎంచుకున్నా వెంటనే చేరగలరు.",
+    "requireAnalyticsAccessSummary": "విద్యార్థులు చేరినప్పుడు వారి అభ్యాస పురోగతిని మీతో పంచుకుంటారు.",
+    "courseAccessProtected": "రక్షితం",
+    "courseKindPublicDesc": "అభ్యాసకుల ప్రపంచ కమ్యూనిటీల కోసం.\nకోర్సు శోధనలో జాబితా చేయబడింది. ఎవరైనా చేరవచ్చు.",
+    "courseKindApprovalRequiredDesc": "గేటెడ్ నమోదుతో ఆన్‌లైన్ పాఠశాలల కోసం.\nకోర్సు శోధనలో జాబితా చేయబడింది. ఎవరు చేరతారో మీరు ఆమోదిస్తారు.",
+    "courseKindPrivateDesc": "ఓపెన్ నమోదు లేని సంస్థల కోసం.\nకోర్సు శోధనలో జాబితా చేయబడలేదు. ఎవరు చేరతారో మీరు నియంత్రిస్తారు.",
+    "courseKindProtectedDesc": "మైనర్‌లు ఉన్న సంస్థల కోసం.\nకోర్సు శోధనలో జాబితా చేయబడలేదు. ఎవరు చేరతారో మీరు నియంత్రిస్తారు. విద్యార్థి ఖాతాలు ఈ కోర్సు ద్వారా నిర్వహించబడతాయి.",
+    "courseKindProtectedHow": "ధృవీకరించబడిన విద్యావేత్త మాత్రమే ఎడ్యుకేటర్ డాష్‌బోర్డ్ నుండి కోర్సును రక్షితంగా చేయగలరు.",
+    "courseKindProtectedLocked": "ఈ కోర్సు రక్షితమైనది. దీని రకాన్ని ఎడ్యుకేటర్ డాష్‌బోర్డ్ నుండి మాత్రమే మార్చవచ్చు.",
+    "signedInAs": "{account}గా సైన్ ఇన్ చేసారు",
+    "notYou": "మీరు కాదా?",
+    "userRole": "పాత్ర",
+    "showEmojis": "ఎమోజీలను చూపించు",
+    "showTranscriptions": "ట్రాన్స్‌క్రిప్షన్‌లను చూపించు",
+    "readAloudMicUnavailableTitle": "మైక్రోఫోన్ అందుబాటులో లేదు",
+    "readAloudMicUnavailableBody": "మాట్లాడే అభ్యాసానికి మైక్రోఫోన్ అవసరం. ఈ సెషన్ మిగిలిన భాగంలో, మీరు బిగ్గరగా చదవాల్సిన పదాలు అర్థం చేసుకునే అభ్యాసాలుగా మారతాయి.",
+    "practiceSkillPausedToday": "ఈ రోజు మీరు ఈ పదాలను ఇలా ప్రాక్టీస్ చేశారు. రేపు మళ్ళీ ప్రయత్నించండి.",
+    "practiceSkillNeedsConnection": "ఇంటర్నెట్ కనెక్షన్ అవసరం.",
+    "practiceSkillMeaningOnly": "ఈ ప్రాక్టీస్ కేవలం అర్థాలను మాత్రమే కవర్ చేస్తుంది.",
+    "playLevelEasyTileLine": "పూర్తి సహాయం",
+    "playLevelMediumTileLine": "పద సహాయం",
+    "playLevelHardTileLine": "వాయిస్ కాల్",
+    "moderationRefusedName": "ఆటోమేటిక్ ఫిల్టర్ ఈ పేరును అనుమతించదు. దయచేసి మరొక పేరును ఎంచుకోండి. ఇది పొరపాటు అని మీరు అనుకుంటే, మీ టీచర్‌కి చెప్పండి.",
+    "moderationRefusedUsername": "ఆటోమేటిక్ ఫిల్టర్ ఈ యూజర్‌నేమ్‌ను అనుమతించదు. దయచేసి మరొక యూజర్‌నేమ్‌ను ఎంచుకోండి. ఇది పొరపాటు అని మీరు అనుకుంటే, మీ టీచర్‌కి చెప్పండి.",
+    "accountPausedSendRetry": "పంపలేకపోయాము. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "translationOffInMedium": "{level}లో అనువాదం నిలిపివేయబడింది.",
+    "writingHelpOffInMedium": "{level}లో వ్రాత సహాయం నిలిపివేయబడింది.",
+    "freeProCodeOffer": "{months, plural, =1{ఈ కోడ్ మీకు 1 నెల ప్రోను ఉచితంగా అందిస్తుంది.} other{ఈ కోడ్ మీకు {months} నెలల ప్రోను ఉచితంగా అందిస్తుంది.}}",
+    "claimFreePro": "ఉచిత ప్రోను క్లెయిమ్ చేయండి",
+    "claimFreeProOnWeb": "వెబ్‌లో క్లెయిమ్ చేయండి",
+    "freeProClaimed": "మీకు {date} వరకు ప్రో ఉంది.",
+    "alreadyHaveProUntil": "మీకు ఇప్పటికే {date} వరకు ప్రో ఉంది. ఈ కోడ్ ఇంకా ఉపయోగించబడలేదు, కాబట్టి మీరు దీన్ని ఇతరులకు ఇవ్వవచ్చు.",
+    "alreadyHavePro": "మీకు ఇప్పటికే ప్రో ఉంది. ఈ కోడ్ ఇంకా ఉపయోగించబడలేదు, కాబట్టి మీరు దీన్ని ఇతరులకు ఇవ్వవచ్చు.",
+    "practiceGrammarName": "వ్యాకరణం పేరు",
+    "practiceCorrectionReview": "దిద్దుబాటు సమీక్ష",
+    "practiceGrammarTypeNothingNow": "ప్రస్తుతానికి ఈ విధంగా ప్రాక్టీస్ చేయడానికి ఏమీ లేదు. చాట్ చేస్తూ ఉండండి లేదా రేపు మళ్లీ ప్రయత్నించండి.",
+    "grammarPractice": "వ్యాకరణ సాధన",
+    "vocabPractice": "పదజాల సాధన",
+    "courseInviteOtherEmailMessage": "మీరు ఇప్పటికీ కోర్సులో చేరతారు.",
+    "accountPausedByCourse": "{course} మీ ఖాతాను పాజ్ చేసింది. దాని గురించి అడగడానికి, కోర్సు నిర్వాహకులను సంప్రదించండి.",
+    "accountPausedByYourCourse": "మీ కోర్సు మీ ఖాతాను పాజ్ చేసింది. దాని గురించి అడగడానికి, మీ కోర్సు నిర్వాహకులను సంప్రదించండి.",
+    "accountPausedByPangea": "పాంగియా మీ ఖాతాను పాజ్ చేసింది. దాని గురించి అడగడానికి, పాంగియా మద్దతును సంప్రదించండి.",
+    "voiceMessageHoldOrTap": "వాయిస్ మెసేజ్ రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి లేదా నొక్కండి",
+    "recordingHoldHint": "పంపడానికి వదిలేయండి, రద్దు చేయడానికి ఎడమవైపుకు స్లయిడ్ చేయండి",
+    "recordingSending": "మీ వాయిస్ మెసేజ్ పంపబడుతోంది…",
+    "recordingSent": "వాయిస్ మెసేజ్ పంపబడింది",
+    "recordingCanceled": "రికార్డింగ్ రద్దు చేయబడింది",
+    "recordingCheckWords": "రికార్డింగ్ ఆగిపోయింది. మీ మాటలను తనిఖీ చేసి, ఆపై పంపండి.",
+    "recordingLetGoTooSoon": "ఏమీ రికార్డ్ చేయబడలేదు. మీరు మాట్లాడేటప్పుడు నొక్కి పట్టుకోండి లేదా హ్యాండ్స్-ఫ్రీ రికార్డ్ చేయడానికి ఒకసారి నొక్కండి.",
+    "recordingNoSound": "శబ్దం రికార్డ్ చేయబడలేదు, కాబట్టి ఏమీ పంపబడలేదు. మీ మైక్రోఫోన్‌ను తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "recordingSendFailed": "మీ వాయిస్ మెసేజ్ పంపబడలేదు. మీరు మళ్లీ ప్రయత్నించవచ్చు.",
+    "recordingLiveWordsStopped": "లైవ్ ట్రాన్స్‌క్రిప్షన్ ఆగిపోయింది, కానీ మీరు ఇంకా రికార్డ్ చేస్తున్నారు. మీరు పంపినప్పుడు మీ మెసేజ్ ట్రాన్స్‌క్రైబ్ చేయబడుతుంది.",
+    "recordingLimitReached": "5 నిమిషాల పరిమితి వద్ద రికార్డింగ్ ఆగిపోయింది. మీరు చెప్పినదాన్ని ఇంకా పంపవచ్చు.",
+    "recordingInterrupted": "ఒక కాల్ లేదా మరొక యాప్ రికార్డింగ్‌ను ఆపివేసింది. మీరు చెప్పినదాన్ని ఇంకా పంపవచ్చు.",
+    "recordingMicrophoneStopped": "మైక్రోఫోన్ పనిచేయడం ఆగిపోయింది. మీరు చెప్పినదాన్ని ఇంకా పంపవచ్చు.",
+    "recordingMicrophoneOffTitle": "మైక్రోఫోన్ ఆఫ్ చేయబడింది",
+    "recordingMicrophoneOffApp": "వాయిస్ మెసేజ్ రికార్డ్ చేయడానికి, మీ పరికరం సెట్టింగ్‌లలో మైక్రోఫోన్‌ను ఉపయోగించడానికి పాంగియా చాట్‌కు అనుమతి ఇవ్వండి. ఆపై మళ్లీ ప్రయత్నించండి.",
+    "recordingMicrophoneOffWeb": "వాయిస్ మెసేజ్ రికార్డ్ చేయడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం మైక్రోఫోన్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి.",
+    "recordingMicrophoneUnavailable": "మైక్రోఫోన్ ప్రారంభం కాలేదు. అది కనెక్ట్ చేయబడిందో లేదో మరియు మరే ఇతర యాప్ దానిని ఉపయోగించడం లేదని తనిఖీ చేయండి, ఆపై మళ్లీ ప్రయత్నించండి.",
+    "recordingPaused": "రికార్డింగ్ పాజ్ చేయబడింది",
+    "activityCallSendChatRequest": "చాట్ అభ్యర్థనను పంపండి",
+    "activityCallChatRequestSent": "చాట్ అభ్యర్థన పంపబడింది",
+    "activityCallAcceptChatRequest": "చాట్ అభ్యర్థనను ఆమోదించండి",
+    "cancelDescriptionPlanNotStarted": "మీరు చెల్లించిన ప్లాన్ ఇంకా ప్రారంభం కాలేదు, కాబట్టి మీకు ఛార్జ్ చేయబడదు. మీ ఉచిత ట్రయల్ {date} వరకు కొనసాగుతుంది.",
+    "callMicrophoneAskMessage": "కాల్స్ కోసం పాంగియా చాట్‌కు మీ మైక్రోఫోన్ అవసరం. అనుమతించడానికి నొక్కండి.",
+    "courseInviteWelcomeHint": "మీ కోర్సు వేచి ఉంది. {email}తో సైన్ అప్ చేయండి లేదా లాగిన్ చేయండి.",
+    "courseInviteSetUpForHint": "మీ కోర్సు {email} కోసం సెటప్ చేయబడింది.",
+    "invitedEmailFieldHint": "ఇది మీ కోర్సు ఆహ్వానం పంపబడిన చిరునామా.",
+    "modeTipVoiceMessage": "వాయిస్ మెసేజ్ పంపి చూడండి: మాట్లాడిన పదాలకు అదనపు XP లభిస్తుంది.",
+    "modeTipWordEmoji": "పదంపై నొక్కి, దానికి ఎమోజీని ఇవ్వండి, అదనపు XP సంపాదించండి.",
+    "voiceAuto": "ఆటో",
+    "voiceAutoDescription": "మేము మీ కోసం కనుగొనగలిగే ఉత్తమ వాయిస్",
+    "deviceVoicesHeader": "ఈ పరికరంలో",
+    "deviceVoicesNote": "పదాలు మరియు బిగ్గరగా చదవడానికి. వినండి బటన్ పాంగియా వాయిస్‌ను ఉంచుతుంది.",
+    "serverVoicesHeader": "పాంగియా వాయిస్‌లు",
+    "voiceSample": "నమస్కారం! నేను ఇలా వినిపిస్తాను.",
+    "playVoiceSample": "నమూనాను ప్లే చేయండి",
+    "noDeviceVoices": "ఈ పరికరంలో {language} వాయిస్‌లు లేవు.",
+    "addYourPhoto": "మీ ఫోటోను జోడించండి",
+    "safeProfilePhotoTip": "మీ క్లాస్‌మేట్స్ చూడటానికి మీరు సంతోషించే ఫోటోను ఎంచుకోండి. అది మీ ముఖం కానవసరం లేదు.",
+    "aboutMeSuggestion": "మీరు దేని గురించి మాట్లాడటానికి ఇష్టపడతారు? అభిరుచులు, ఆహారం, సంగీతం, ప్రయాణ ప్రణాళికలు...",
+    "completeProfileNudge": "భాగస్వాములు మిమ్మల్ని తెలుసుకోవడానికి ఫోటో మరియు బయోను జోడించండి.",
+    "orPickAnAvatar": "లేదా అవతార్‌ను ఎంచుకోండి",
+    "deviceOutOfStorageTitle": "మీ పరికరంలో నిల్వ స్థలం లేదు",
+    "deviceOutOfStorageBody": "మీ చాట్‌లను తెరవడానికి పాంగియా చాట్‌కు కొంత ఖాళీ స్థలం అవసరం. మీకు అవసరం లేని ఫోటోలు, వీడియోలు లేదా యాప్‌లను తొలగించి, ఆపై {button} నొక్కండి.",
+    "deviceStorageFailedTitle": "పాంగియా చాట్ మీ చాట్‌లను తెరవలేకపోతోంది",
+    "deviceStorageFailedBody": "ఈ పరికరంలోని ఏదో ఒకటి పాంగియా చాట్ సేవ్ చేసిన డేటాను తెరవకుండా నిరోధించింది. {button} నొక్కండి. అది పని చేయకపోతే, మీ పరికరాన్ని పునఃప్రారంభించి, పాంగియా చాట్‌ను మళ్లీ తెరవండి.",
+    "owner": "యజమాని",
+    "makeOwnerDescription": "మీరు ఈ వినియోగదారుని యజమానిగా చేసిన తర్వాత, వారు నిర్వాహకులను తీసివేయగలరు మరియు ఇతర యజమానులను చేయగలరు, మరియు మీరు దీన్ని రద్దు చేయలేకపోవచ్చు.",
+    "removeOwnerDescription": "ఈ వినియోగదారుని అనుమతి స్థాయిని తగ్గించడం వలన యజమాని అధికారాలు తొలగించబడతాయి, కాబట్టి వారు ఇకపై నిర్వాహకులను తొలగించలేరు లేదా ఇతర యజమానులను చేయలేరు.",
+    "sessionXpBoardOpen": "ఈ సెషన్‌లో అందరి XP",
+    "sessionXpBoardTitle": "ఈ సెషన్‌లో XP",
+    "sessionXpNotShown": "XP చూపబడలేదు",
+    "sessionXpBoardLoadFailed": "అందరి XPని లోడ్ చేయలేకపోయాము. ప్రతి అభ్యాసకుడు ఎక్కువ సంపాదించిన తర్వాత వారిది కనిపిస్తుంది.",
+    "goalMet": "లక్ష్యం చేరుకుంది",
+    "courseCanDoListUnavailable": "ఈ కోర్సు యొక్క {canDo} జాబితా ప్రస్తుతం అందుబాటులో లేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "courseCanDoListUnreadable": "ఈ కోర్సు యొక్క {canDo} జాబితాను చదవలేము.",
+    "courseCanDoListMissing": "ఈ కోర్సులో {canDo} జాబితా లేదు.",
+    "confirmCourseQuestPrompt": "ఈ కోర్సు ప్లాన్, “{planName}” నుండి దీన్ని సెటప్ చేయాలా?",
+    "confirmCourseQuest": "ఈ కోర్సు ప్లాన్‌ను ఉపయోగించండి",
+    "botCallMicrophoneOffApp": "పాంగియా బాట్‌కు కాల్ చేయడానికి, మీ పరికరం సెట్టింగ్‌లలో మైక్రోఫోన్‌ను ఉపయోగించడానికి పాంగియా చాట్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి.",
+    "botCallMicrophoneOffWeb": "పాంగియా బాట్‌కు కాల్ చేయడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం మైక్రోఫోన్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి.",
+    "activitySummaryReadingChat": "సంభాషణను చదువుతోంది",
+    "activitySummaryCheckingGoals": "లక్ష్యాలను తనిఖీ చేస్తోంది",
+    "activitySummaryCheckingAnswers": "సమాధానాలను తనిఖీ చేస్తోంది",
+    "activitySummaryWritingFeedback": "అభిప్రాయాన్ని వ్రాస్తోంది",
+    "courseLanguageLocked": "ఈ కోర్సులో విద్యార్థులు చేరారు, కాబట్టి దీని ప్లాన్ అదే భాషలోని మరొక ప్లాన్‌కు మాత్రమే మారగలదు.",
+    "courseLanguageLockedTo": "ఈ కోర్సులో విద్యార్థులు చేరారు, కాబట్టి {language} ప్లాన్‌లు మాత్రమే చూపబడతాయి.",
+    "proGiftTitle": "మీరు ప్రోని కలిగి ఉన్నారు!",
+    "proGiftFromTeacher": "మీ గురువు నుండి బహుమతి",
+    "proGiftFromPangeaChat": "పాంగియా చాట్ నుండి బహుమతి",
+    "proGiftUntil": "{date} వరకు మీది",
+    "proGiftNoEnd": "అంతం లేని తేదీతో మీ వద్ద ఉంచుకోండి",
+    "showAllLevels": "అన్ని స్థాయిలను చూపించు",
+    "noCoursesAtLevel": "{level}లో ఇంకా కోర్సులు లేవు.",
+    "emailSentTo": "{address}కు పంపబడింది",
+    "emailGroupPeople": "ప్రజలు మిమ్మల్ని చేరుకున్నప్పుడు",
+    "emailGroupPangea": "పాంగియా నుండి రిమైండర్‌లు మరియు వార్తలు",
+    "emailGroupTeachers": "ఉపాధ్యాయుల కోసం",
+    "emailPauseAllTitle": "అన్ని రిమైండర్‌లు మరియు వార్తలను పాజ్ చేయండి",
+    "emailPauseAllDesc": "ఎవరైనా మీకు వ్రాసినప్పుడు లేదా మిమ్మల్ని ఒక కోర్సుకు ఆహ్వానించినప్పుడు మీకు ఇప్పటికీ ఇమెయిల్ వస్తుంది.",
+    "emailNotSentWhilePaused": "పాజ్ చేసినప్పుడు పంపబడలేదు.",
+    "emailMissedMessagesTitle": "మిస్ అయిన సందేశాలు",
+    "emailMissedMessagesDesc": "ఎవరైనా మీకు వ్రాసినప్పుడు మరియు మీరు యాప్‌ను తెరవనప్పుడు.",
+    "emailCourseInvitesTitle": "కోర్సు ఆహ్వానాలు",
+    "emailCourseInvitesDesc": "ఒక ఉపాధ్యాయుడు మిమ్మల్ని ఒక కోర్సుకు ఆహ్వానించినప్పుడు.",
+    "emailActivityRemindersTitle": "కార్యకలాప రిమైండర్‌లు",
+    "emailActivityRemindersDesc": "మీరు ప్రారంభించిన కార్యాచరణకు లేదా తెరిచి ఉన్న సెషన్‌కు తిరిగి రావడానికి ఒక సూచన.",
+    "emailSuggestionsTitle": "సూచనలు",
+    "emailSuggestionsDesc": "తరువాత ఏమి ప్రాక్టీస్ చేయాలనే దానిపై ఆలోచనలు.",
+    "emailClassMessagesTitle": "మీ తరగతి నుండి సందేశాలు",
+    "emailClassMessagesDesc": "మీ ఉపాధ్యాయుడు పాంగియా ద్వారా మీకు పంపే గమనికలు, ఉదాహరణకు వారపు నివేదిక.",
+    "emailGettingStartedTitle": "ప్రారంభించడం",
+    "emailGettingStartedDesc": "మీరు మీ ఖాతాను సెటప్ చేస్తున్నప్పుడు చిట్కాలు.",
+    "emailProOffersTitle": "పాంగియా ప్రో ఆఫర్‌లు",
+    "emailProOffersDesc": "పాంగియా ప్రో కోసం ట్రయల్స్ మరియు ఆఫర్‌లు.",
+    "emailNewsTitle": "పాంగియా నుండి వార్తలు",
+    "emailNewsDesc": "కొత్త ఫీచర్‌లు మరియు ప్రకటనలు.",
+    "emailCourseSetupTitle": "కోర్సు సెటప్ సహాయం",
+    "emailCourseSetupDesc": "కోర్సును సృష్టించడానికి మరియు సెటప్ చేయడానికి సహాయం.",
+    "emailWeeklyClassReportTitle": "వారపు తరగతి నివేదిక",
+    "emailWeeklyClassReportDesc": "మీ తరగతి వారం యొక్క సారాంశం.",
+    "emailAccountAlwaysSent": "మీ ఖాతా గురించి ఇమెయిల్, ఉదాహరణకు పాస్‌వర్డ్ రీసెట్, ఎల్లప్పుడూ పంపబడుతుంది.",
+    "emailNoAddressTitle": "ఈ ఖాతాలో ఇమెయిల్ చిరునామా లేదు",
+    "emailNoAddressBody": "పాంగియా నుండి ఇమెయిల్ పొందడానికి ఇమెయిల్ చిరునామాను జోడించండి, ఉదాహరణకు ఎవరైనా మీకు వ్రాసినప్పుడు ఒక గమనిక.",
+    "emailAddAddress": "ఇమెయిల్ చిరునామాను జోడించండి",
+    "emailUndeliverableTitle": "కొన్ని ఇమెయిల్‌లు నిలిపివేయబడ్డాయి",
+    "emailUndeliverableBody": "మేము మీ చిరునామాకు చాలా ఇమెయిల్‌లను పంపడం ఆపివేసాము, కాబట్టి మీరు దిగువన ఆన్ చేసిన ప్రతిదీ పొందలేకపోవచ్చు. చిరునామా తప్పు అయితే, దాన్ని మార్చండి.",
+    "emailChangeAddress": "ఇమెయిల్ చిరునామాను మార్చండి",
+    "emailLoadErrorTitle": "మేము మీ ఇమెయిల్ సెట్టింగ్‌లను లోడ్ చేయలేకపోయాము",
+    "emailLoadErrorBody": "మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "writingAssistanceChoicesDescription": "ఒక ఎంపికను ఎంచుకోండి: కొన్ని సరైనవి, కొన్ని తప్పు, మరియు కొన్నిసార్లు ఒకటి కంటే ఎక్కువ సరైనవి.",
+    "translatingLabel": "అనువదిస్తోంది…",
+    "botCallRepeat": "పునరావృతం చేయండి",
+    "contentByCreator": "{name} ద్వారా",
+    "turnPhoneUpright": "పాంగియా చాట్ ఉపయోగించడానికి మీ ఫోన్‌ను నిటారుగా ఉంచండి",
+    "goalHint": "సూచన",
+    "goalProgress": "లక్ష్య పురోగతి",
+    "protectedNowManages": "{course} ఇప్పుడు మీ ఖాతాను నిర్వహిస్తుంది",
+    "protectedNowManagesWho": "{teacher} దీన్ని రక్షిత కోర్సుగా మార్చారు. కోర్సు వెలుపల మీరు ఏమి చేయగలరో దాని ఉపాధ్యాయులు నిర్ణయిస్తారు మరియు వారు మాత్రమే మిమ్మల్ని గ్రాడ్యుయేట్ చేయగలరు.",
+    "protectedAlsoManagedBy": "మీ ఖాతా {courses} ద్వారా కూడా నిర్వహించబడుతుంది. వాటి సెట్టింగ్‌లు భిన్నంగా ఉన్న చోట, కఠినమైనది వర్తిస్తుంది.",
+    "reviewRequest": "పరిశీలించు",
+    "lockedItemLabel": "{name}, లాక్ చేయబడింది",
+    "welcomeSlideOfCount": "{count}లో {index}వ స్లయిడ్",
+    "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
+    "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి",
+    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి.",
+    "goalStatusInProgress": "లక్ష్యం పురోగతిలో ఉంది",
+    "goalStatusNotStarted": "లక్ష్యం ప్రారంభించబడలేదు",
+    "courseNumberLabel": "మీ కోసం వేచి ఉంది: {count}",
+    "missionConversation": "సంభాషణ",
+    "xpToNextStar": "తదుపరి నక్షత్రానికి {xp} / {threshold} XP",
+    "canDoCompletedActivities": "పూర్తయిన కార్యకలాపాలు ({num})",
+    "canDoIncludedIn": "దీనిలో చేర్చబడింది",
+    "courseItinerary": "ప్రయాణ ప్రణాళిక",
+    "changeCoursePlan": "కోర్సు ప్రణాళికను మార్చండి",
+    "changeCoursePlanConfirmTitle": "కోర్సు ప్రణాళికను మార్చాలా?",
+    "changeCoursePlanConfirmMessage": "విద్యార్థులు ఈ కోర్సులో చేరారు మరియు ఇప్పటికే దానిలో పురోగతిని కలిగి ఉండవచ్చు. ప్రణాళికను మార్చడం వలన వారు చేస్తున్న {canDos} స్థానంలో కొత్తవి వస్తాయి.",
+    "editCurriculumInDashboard": "మీరు విద్యావేత్తనా? మీరు మీ కోర్సు పాఠ్యప్రణాళికను {dashboard}లో సవరించవచ్చు.",
+    "xpKindGoals": "కమ్యూనికేటివ్ లక్ష్యాలు",
+    "xpKindTextMessaging": "వచన సందేశం",
+    "xpKindVoiceMessages": "వాయిస్ సందేశాలు",
+    "xpKindCalls": "వాయిస్/వీడియో కాల్స్",
+    "xpKindPracticeExercises": "అభ్యాస వ్యాయామాలు",
+    "openCanDoPage": "{canDo} పేజీని తెరవండి",
+    "sessionClosedToNewPlayers": "చాలా ఆలస్యం! ఈ సెషన్‌లో కొత్త ఆటగాళ్లను తీసుకోలేము.",
+    "missionNotYetOpen": "ఇంకా తెరవబడలేదు",
+    "missionOpensOn": "{date}న తెరుచుకుంటుంది",
+    "enterCityEarly": "ముందుగా ప్రవేశించండి",
+    "enterCityEarlyTitle": "{city}లోకి ముందుగా ప్రవేశించాలా?",
+    "enterCityEarlyBody": "ఈ నగరం మీకు ఇంకా తెరవబడలేదు. తరగతికి ముందు ప్రయాణించడానికి ఖర్చు ఉంటుంది; దాని ఖర్చు ఇంకా నిర్ణయించబడుతోంది, కాబట్టి ప్రస్తుతానికి ఏమీ వసూలు చేయబడదు.",
+    "worldShipLabel": "{course}, {city}లో ఒక కోర్సు",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, సందర్శించారు",
     "worldPublicShipLabel": "{city}లో {course}, ఒక పబ్లిక్ కోర్సు, చేరడానికి అందుబాటులో ఉంది",
     "worldCardClose": "{name} కార్డ్‌ను మూసివేయండి",
     "worldCardSlide": "{count}లో {index}",
@@ -11010,15 +11077,7 @@
     "worldShipOpenCourse": "కోర్సును తెరవండి",
     "worldCityLockedLabel": "{city}, మీకు ఇంకా అందుబాటులో లేదు",
     "worldCityNoCourseHere": "దీన్ని అన్వేషించడానికి ఇక్కడ ఒక కోర్సులో చేరండి",
-    "subscriptionGracePeriodEndsOn": "చెల్లింపు విఫలమైంది. గ్రేస్ పీరియడ్ {date}న ముగుస్తుంది",
-    "changeBaseLanguageTitle": "ప్రాథమిక భాషను మార్చాలా?",
-    "changeBaseLanguageDesc": "యాప్ మెనూలు మరియు బటన్‌లు {language}కి మారుతాయి.",
-    "accountSetupFailedHelp": "మేము మీ ఖాతాను సెటప్ చేయలేకపోయాము. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి లేదా లాగ్ అవుట్ చేసి తర్వాత సైన్ ఇన్ చేయండి.",
-    "onboardingOfflineError": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. ఆన్‌లైన్‌లోకి వచ్చిన తర్వాత మళ్లీ ప్రయత్నించండి.",
-    "activitySavedTo": "కార్యకలాపం {page}లో సేవ్ చేయబడింది",
-    "joinWithYourCode": "మీ కోడ్‌తో చేరండి",
-    "joinCodeJoinExplanation": "లాగిన్ చేయండి లేదా సైన్ అప్ చేయండి, మరియు మిమ్మల్ని స్వయంచాలకంగా జోడించడానికి మేము మీ కోడ్‌ను ఉపయోగిస్తాము.",
-    "joinCodeLabel": "కోడ్",
-    "joinCodeSaved": "కోడ్ {code} సేవ్ చేయబడింది",
-    "joinCodeSavedExplanation": "సైన్ అప్ చేయండి లేదా లాగిన్ చేయండి మరియు మేము మిమ్మల్ని జోడిస్తాము."
+    "focusMission": "ఈ {canDo} కార్యకలాపాలపై దృష్టి పెట్టండి",
+    "objectiveCircleClosed": "{canDo} {index}, ఇంకా తెరవబడలేదు",
+    "missionOpensAfter": "{canDo} {index} తర్వాత తెరవబడుతుంది"
 }

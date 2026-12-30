@@ -33,6 +33,12 @@ void main() {
     ]);
   });
 
+  test('matches whatever the accents', () {
+    const cafe = <_Course>[(name: 'Café talk', members: 1, rule: 'public')];
+    expect(_rank(cafe, 'cafe'), ['Café talk']);
+    expect(_rank(cafe, 'CAFÉ'), ['Café talk']);
+  });
+
   test('then more members, then open before ask-to-join', () {
     expect(_rank(courses, ''), [
       'German',

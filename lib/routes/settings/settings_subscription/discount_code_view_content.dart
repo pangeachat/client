@@ -6,6 +6,7 @@ import 'package:fluffychat/features/subscription/widgets/subscription_card.dart'
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/discount_code_view_model.dart';
+import 'package:fluffychat/routes/settings/settings_subscription/free_pro_claim.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/subscription_option_card.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -102,6 +103,9 @@ class DiscountCodeViewContent extends StatelessWidget {
           AsyncError() => errorDisplay,
           AsyncLoaded(value: final response) => () {
             if (response.valid != true) return errorDisplay;
+            if (response.claimable) {
+              return FreeProClaim(viewModel: viewModel, response: response);
+            }
 
             final discountCopy = response.discountCopy;
             return Column(

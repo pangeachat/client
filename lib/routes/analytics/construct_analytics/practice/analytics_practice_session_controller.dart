@@ -1,13 +1,11 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
-
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
@@ -17,6 +15,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_generation_repo.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -57,20 +56,12 @@ class PracticeSessionController {
 
   double get progress => session?.progress ?? 0;
 
-  String getCompletionMessage(BuildContext context) =>
-      session?.getCompletionMessage(context) ??
-      L10n.of(context).youveCompletedPractice;
-
   void updateElapsedTime(int seconds) {
     session?.setElapsedSeconds(seconds);
   }
 
   void updateHintsPressed() {
     session?.useHint();
-  }
-
-  void updateElapsedSeconds(int seconds) {
-    session?.setElapsedSeconds(seconds);
   }
 
   void completeExercise() {
@@ -93,7 +84,10 @@ class PracticeSessionController {
   Future<bool> startSession(
     ConstructTypeEnum type, {
     String? missionId,
+    String? activityRoomId,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> grammarTypes =
+        PracticeSkillsStore.grammarTypes,
   }) async {
     clear();
     final generation = _generation;
@@ -111,7 +105,9 @@ class PracticeSessionController {
         l1,
         l2,
         missionId: missionId,
+        activityRoomId: activityRoomId,
         skills: skills,
+        grammarTypes: grammarTypes,
       );
       if (generation != _generation) return false;
       session = picked;
@@ -136,6 +132,15 @@ class PracticeSessionController {
     if (current == null) return;
     clear();
     session = current.withSkills(skills);
+  }
+
+  /// Share the grammar session's targets for other start page tiles; any
+  /// exercise already loading is dropped.
+  void dealGrammarTypes(Set<PracticeExerciseTypeEnum> types) {
+    final current = session;
+    if (current == null) return;
+    clear();
+    session = current.withGrammarTypes(types);
   }
 
   Future<void> completeSession() async {
@@ -169,7 +174,16 @@ class PracticeSessionController {
       return PracticeSessionXp.measure(
         sessionUses: session.state.recordedUses,
         learnerUses: await analytics.getUses(language),
-        missionLemmas: mission?.creditedLemmas,
+        // The words the Mission's total counts: every joined course's for it,
+        // not only this one's (`CanDoTotals`).
+        missionLemmas: mission == null
+            ? null
+            : {
+                ...mission.creditedLemmas,
+                ...QuestObjectivesLoader.sharedProgression.value.totals.wordsOf(
+                  mission.objective.id,
+                ),
+              },
       );
     } catch (e, s) {
       ErrorHandler.logError(
@@ -237,9 +251,22 @@ class PracticeSessionController {
   ) async {
     final result = await PracticeRepo.getPracticeExercise(req, messageInfo: {});
 
-    if (result.isError ||
-        result.result is! MultipleChoicePracticeExerciseModel) {
+    // A failed generation was reported by PracticeRepo.
+    if (result.isError) {
       throw result.error ?? Exception("Failed to fetch exercise");
+    }
+    if (result.result is! MultipleChoicePracticeExerciseModel) {
+      final e = StateError('Practice exercise is not multiple choice');
+      // Per exercise, so one report a session.
+      ErrorHandler.logErrorOnce(
+        key: 'analytics_practice_exercise_not_multiple_choice',
+        e: e,
+        data: {
+          'exerciseType': req.target.exerciseType.name,
+          'modelType': result.result.runtimeType.toString(),
+        },
+      );
+      throw e;
     }
 
     final exerciseModel = result.result as MultipleChoicePracticeExerciseModel;
@@ -267,16 +294,10 @@ class PracticeSessionController {
 
     while (_queue.isNotEmpty) {
       final nextExerciseCompleter = _queue.removeFirst();
-
-      try {
-        final exercise = await nextExerciseCompleter.completer.future;
-        if (exercise != null) {
-          return exercise;
-        }
-      } catch (e) {
-        // Completer failed, skip to next
-        continue;
-      }
+      // Never completes with an error: _fillExerciseQueue completes a failed
+      // fetch with null.
+      final exercise = await nextExerciseCompleter.completer.future;
+      if (exercise != null) return exercise;
     }
 
     if (session.state.currentIndex == 0) {

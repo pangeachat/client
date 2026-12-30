@@ -17,7 +17,6 @@ Future<AnalyticsDatabase> analyticsDatabaseBuilder(String name) async {
   AnalyticsDatabase? database;
   try {
     database = await _constructDatabase(name);
-    await database.open();
     return database;
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": name});

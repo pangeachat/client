@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import 'package:collection/collection.dart';
 import 'package:just_audio/just_audio.dart';
@@ -12,6 +11,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -21,8 +21,10 @@ import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -33,6 +35,7 @@ import 'package:fluffychat/routes/chat/toolbar/message_selection_overlay.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_toolbar_host.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/message_language_dialog.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_controller.dart';
+import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/utils/multi_platform_audio_player.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -184,7 +187,6 @@ class SelectModeButtons extends StatefulWidget {
 }
 
 class SelectModeButtonsState extends State<SelectModeButtons> {
-  static const double iconWidth = 36.0;
   static const double buttonSize = 40.0;
 
   /// The mode buttons the host's [config] leaves visible.
@@ -240,11 +242,15 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     // This widget owns the select-mode targets and only exists while the
     // toolbar is open, so it registers as their owner; registering while the
     // tutorial is already waiting is itself the launch trigger.
+    // A Medium session hosts none of the chat tutorials (see the chat's
+    // `_hostsChatTutorials`): its translate button is off.
     final tutorials = MatrixState.tutorialOverlayController;
-    tutorials.registerLauncher(
-      TutorialEnum.selectModeButtons,
-      _startSelectModeTutorial,
-    );
+    if (!controller.translationOffByLevel) {
+      tutorials.registerLauncher(
+        TutorialEnum.selectModeButtons,
+        _startSelectModeTutorial,
+      );
+    }
     // The shimmer nudges toward the translate button; the tutorial does that
     // job itself while it runs, and turns the shimmer back on when it moves on.
     _shimmerTranslateButton.value = !tutorials.isCurrentTutorial(
@@ -362,6 +368,14 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
   }
 
   Future<void> updateMode(SelectMode? mode) async {
+    // The one way a mode is chosen (button or tutorial), so a translation the
+    // session's level turns off is never fetched or shown.
+    if (mode != null &&
+        controller.translationOffByLevel &&
+        SelectModeController.translationModes.contains(mode)) {
+      _translationOffByLevel();
+      return;
+    }
     widget.overlayController.updateSelectedSpan(null);
     if (mode == null) {
       matrix?.audioPlayer?.stop();
@@ -434,6 +448,23 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     }
   }
 
+  /// A translate button disabled by the session's level (Medium) says only
+  /// that: the language fixes [modeDisabled] offers would not turn it on.
+  void _translationOffByLevel() {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBarAnnounced(
+      SnackBar(
+        content: Text(
+          L10n.of(
+            context,
+          ).translationOffInMedium(PlayLevel.medium.title(L10n.of(context))),
+        ),
+        showCloseIcon: true,
+      ),
+    );
+  }
+
   /// Dismisses the mode-disabled snackbar. With accessible navigation on, a
   /// close removes the snackbar SYNCHRONOUSLY, so closing from [dispose] lands
   /// mid-unmount — the messenger's rebuild throws there and the snackbar is
@@ -442,14 +473,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     final snackBar = _modeDisabledSnackBar;
     if (snackBar == null) return;
     _modeDisabledSnackBar = null;
-
-    final phase = SchedulerBinding.instance.schedulerPhase;
-    if (phase == SchedulerPhase.idle ||
-        phase == SchedulerPhase.postFrameCallbacks) {
-      snackBar.close();
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) => snackBar.close());
+    FramePhase.runOutsideFrame(snackBar.close);
   }
 
   /// Explains why a mode is greyed out, names the language the message is
@@ -458,7 +482,6 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
   /// in [dispose]) — the user needs it under the language picker it opens.
   Future<void> modeDisabled() async {
     final l10n = L10n.of(context);
-    final theme = Theme.of(context);
     final chat = widget.controller.chatController;
 
     final assignedLanguage = MessageLanguageCorrection.assignedLanguage(
@@ -491,11 +514,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
           mainAxisSize: MainAxisSize.min,
           spacing: 4.0,
           children: [
-            Text(
-              explanation,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: theme.colorScheme.surface),
-            ),
+            Text(explanation, textAlign: TextAlign.center),
             if (canSetMessageLanguage)
               _SnackBarLink(
                 label: l10n.updateMessageLanguage,
@@ -597,7 +616,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
       ErrorHandler.logError(
         e: e,
         s: s,
-        data: {'event': messageEvent.event.toJson()},
+        data: {'event': ReportData.scrub(messageEvent.event.toJson())},
       );
     }
   }
@@ -757,6 +776,10 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                               color: theme.toolbarButtonFill,
                               onPressed: enabled
                                   ? () => updateMode(mode)
+                                  : controller.translationOffByLevel &&
+                                        SelectModeController.translationModes
+                                            .contains(mode)
+                                  ? _translationOffByLevel
                                   : modeDisabled,
                               playSound: enabled && mode != SelectMode.audio,
                               // The lip is the fill darkened; a third keeps it
@@ -801,11 +824,11 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                                         valueListenable:
                                             _shimmerTranslateButton,
                                         builder: (context, shimmer, child) =>
-                                            ShimmerBackground(
+                                            PulsingGlow(
                                               enabled: shimmer,
+                                              color: theme.toolbarGlow,
                                               borderRadius:
                                                   BorderRadius.circular(100),
-                                              maxOpacity: 0.6,
                                               child: child!,
                                             ),
                                         child: content,
@@ -847,7 +870,7 @@ class _SnackBarLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.inversePrimary;
+    final color = Theme.of(context).colorScheme.primary;
     return InkWell(
       onTap: onTap,
       child: Text(
@@ -977,21 +1000,20 @@ class _MoreButton extends StatelessWidget {
       useRootNavigator: true,
       context: context,
       position: position,
-      items: MessageActions.values
-          .where(_messageActionEnabled)
-          .map(
-            (action) => PopupMenuItem<MessageActions>(
-              value: action,
-              child: Row(
-                children: [
-                  Icon(action.icon),
-                  const SizedBox(width: 8.0),
-                  Text(action.tooltip(context)),
-                ],
-              ),
+      items: [
+        const PopupMenuKeyboardFocus(),
+        for (final action in MessageActions.values.where(_messageActionEnabled))
+          PopupMenuItem<MessageActions>(
+            value: action,
+            child: Row(
+              children: [
+                Icon(action.icon),
+                const SizedBox(width: 8.0),
+                Text(action.tooltip(context)),
+              ],
             ),
-          )
-          .toList(),
+          ),
+      ],
     );
 
     if (action == null) return;

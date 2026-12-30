@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_circle.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
 /// One Mission of the full course plan: its can-do statement and star count
@@ -62,7 +65,7 @@ class ObjectiveSection extends StatelessWidget {
   final bool isUpNext;
 
   /// The Mission the teacher's due dates say the class is on now — the same
-  /// "Class location" the circles mark (#9559). It can be the current
+  /// "Class location" a star's accessible name says (#9559). It can be the current
   /// Mission too; then the two badges sit side by side.
   final bool isClassLocation;
 
@@ -71,14 +74,17 @@ class ObjectiveSection extends StatelessWidget {
   /// one explains instead of opening it.
   final bool closed;
 
-  /// The Mission's 1-based place in the plan, for its circle's number.
+  /// The Mission's 1-based place in the plan, for its star.
   final int index;
 
-  /// How many Missions the plan has, for the circle's "Mission N of M".
+  /// How many Missions the plan has, for its star.
   final int missionCount;
 
   /// Passed through to [ActivityCarousel.interactive].
   final bool interactive;
+
+  /// The course this section belongs to, for its discussion cards.
+  final String? courseId;
 
   const ObjectiveSection({
     super.key,
@@ -100,6 +106,7 @@ class ObjectiveSection extends StatelessWidget {
     this.cardWidth,
     this.cardHeight,
     this.interactive = true,
+    required this.courseId,
   });
 
   bool get _collapsible => onToggleCollapsed != null;
@@ -109,9 +116,9 @@ class ObjectiveSection extends StatelessWidget {
     final theme = Theme.of(context);
 
     // Three header states (#8874): the current Mission wears a "Current
-    // mission" label and the primary accent; a satisfied Mission's circle
-    // turns to its gold star and its text mutes; the rest stay plain. The
-    // first two are mutually exclusive: the anchor is unsatisfied by
+    // mission" label and the primary accent; a satisfied Mission wears a
+    // "Completed" label, its star turns gold and its text mutes; the rest stay
+    // plain. The first two are mutually exclusive: the anchor is unsatisfied by
     // definition, and a course whose every Mission is satisfied has no anchor
     // at all (#8997).
     final satisfied = progress?.satisfied ?? false;
@@ -121,72 +128,66 @@ class ObjectiveSection extends StatelessWidget {
         ? theme.colorScheme.onSurfaceVariant
         : null;
 
-    // The Mission's circle from the course page's row (#9559): its number,
-    // or its star once complete, inside the gold ring of its XP — in place
-    // of the old star and XP count. The XP is in its accessible name.
-    final circle = Semantics(
+    // The Mission's star from the course page's row (#9559), with its XP in
+    // its accessible name.
+    final star = Semantics(
       label: progress == null
           ? null
-          : L10n.of(
-              context,
-            ).xpTowardObjective(progress!.xp, progress!.threshold),
+          : L10n.of(context).xpOfThresholdTowardCanDo(
+              progress!.xp,
+              progress!.threshold,
+              CanDoTerm.singular,
+            ),
       child: ExcludeSemantics(
-        child: ObjectiveCircle(
-          item: ObjectiveCircleData(
+        child: ObjectiveStar(
+          item: ObjectiveStarData(
             index: index,
             statement: group.objective.objective,
+            translating: group.translating,
             state: satisfied
-                ? ObjectiveCircleState.complete
+                ? ObjectiveStarState.complete
                 : isUpNext
-                ? ObjectiveCircleState.current
-                : ObjectiveCircleState.later,
-            progress: progress?.fraction ?? 0.0,
+                ? ObjectiveStarState.current
+                : ObjectiveStarState.later,
             xp: progress,
           ),
           count: missionCount,
-          showSelectedLabel: false,
-          showClassStrip: false,
-          showPointer: false,
           onTap: null,
         ),
       ),
     );
     // The can-do, then its labels after its text so they never push it
-    // over: the current Mission, and where the class is by the teacher's
-    // due dates — the emphasis in words, so it is never colour alone.
-    final statement = Text.rich(
-      TextSpan(
-        text: group.objective.objective,
-        children: [
-          if (isUpNext)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).currentMission,
-                fill: theme.colorScheme.primary,
-                ink: theme.colorScheme.onPrimary,
-              ),
-            ),
-          if (isClassLocation)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).classLocation,
-                fill: theme.colorScheme.outlineVariant,
-                ink: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          if (closed)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).missionNotYetOpen,
-                fill: theme.colorScheme.surfaceContainerHighest,
-                ink: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-        ],
-      ),
+    // over: the current or completed Mission, and where the class is by the
+    // teacher's due dates — the emphasis in words, so it is never colour alone.
+    final statement = TranslatingTitle(
+      group.objective.objective,
+      translating: group.translating,
+      trailing: [
+        if (isUpNext)
+          _SectionBadge(
+            label: L10n.of(context).currentCanDo(CanDoTerm.singular),
+            fill: theme.colorScheme.primary,
+            ink: theme.colorScheme.onPrimary,
+          ),
+        if (satisfied)
+          _SectionBadge(
+            label: L10n.of(context).activityCompleted,
+            fill: theme.pangea.goldFixed,
+            ink: theme.pangea.onGoldFixed,
+          ),
+        if (isClassLocation)
+          _SectionBadge(
+            label: L10n.of(context).classLocation,
+            fill: theme.colorScheme.outlineVariant,
+            ink: theme.colorScheme.onSurfaceVariant,
+          ),
+        if (closed)
+          _SectionBadge(
+            label: L10n.of(context).missionNotYetOpen,
+            fill: theme.colorScheme.surfaceContainerHighest,
+            ink: theme.colorScheme.onSurfaceVariant,
+          ),
+      ],
       style: theme.textTheme.bodyMedium?.copyWith(
         color: headerColor,
         fontWeight: isUpNext ? FontWeight.w500 : null,
@@ -199,7 +200,11 @@ class ObjectiveSection extends StatelessWidget {
     final dueAt = pacing?.dueAt;
     final dueChip = dueAt == null
         ? null
-        : MissionDueChip(dueAt: dueAt, timeZone: pacing?.timeZone);
+        : MissionDueChip(
+            dueAt: dueAt,
+            startAt: pacing?.startAt,
+            timeZone: pacing?.timeZone,
+          );
     // The teacher's note under the date; folded away with the activities.
     final note = pacing?.note;
     final noteLine = collapsed || note == null || note.isEmpty
@@ -232,7 +237,7 @@ class ObjectiveSection extends StatelessWidget {
       );
 
     return Semantics(
-      label: L10n.of(context).objective,
+      label: CanDoTerm.singular,
       container: true,
       // The emphasis lives in the header only. A band or an outline around the
       // whole section was tried and dropped: a tint shows the carousel's
@@ -241,7 +246,7 @@ class ObjectiveSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Objective header, left to right: the Mission's circle, the can-do
+          // Objective header, left to right: the Mission's star, the can-do
           // statement with its labels after it, then the collapse chevron
           // (full plan only).
           Semantics(
@@ -254,11 +259,11 @@ class ObjectiveSection extends StatelessWidget {
             child: InkWell(
               onTap: onToggleCollapsed,
               borderRadius: BorderRadius.circular(8.0),
-              // The circle leads, the statement (with its labels) fills the
+              // The star leads, the statement (with its labels) fills the
               // middle and wraps there, and the collapse chevron trails.
               child: Row(
                 children: [
-                  circle,
+                  star,
                   const SizedBox(width: 10.0),
                   Expanded(child: statement),
                   if (collapseChevron != null) ...[
@@ -270,8 +275,6 @@ class ObjectiveSection extends StatelessWidget {
             ),
           ),
           ?pacingLines,
-          // No per-Mission progress bar: the circle's ring is the Mission's
-          // progress (#9559).
           if (!collapsed) const SizedBox(height: 12.0),
           // The activities that satisfy this objective.
           if (!collapsed)
@@ -286,6 +289,7 @@ class ObjectiveSection extends StatelessWidget {
               cardWidth: cardWidth,
               cardHeight: cardHeight,
               interactive: interactive,
+              courseId: courseId,
             ),
         ],
       ),

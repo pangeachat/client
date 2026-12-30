@@ -1,5 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
+import 'dart:convert';
+
 import 'package:matrix/matrix_api_lite.dart';
 
 enum DeleteAccountError {
@@ -38,12 +40,34 @@ enum DeleteAccountError {
 
 /// Represents a special response from the Homeserver for errors.
 class DeleteAccountException implements Exception {
+  final int statusCode;
   final Map<String, Object?> raw;
 
-  DeleteAccountException(this.raw);
+  DeleteAccountException(this.raw, {required this.statusCode});
 
-  String get errorMessage => raw.tryGet<String>('error') ?? 'Unknown error';
+  /// The failure in a response with [statusCode] and [body]. A proxy's error
+  /// page is not JSON, and then [raw] is empty.
+  factory DeleteAccountException.fromBody(int statusCode, List<int> body) {
+    Object? json;
+    try {
+      json = jsonDecode(utf8.decode(body));
+    } on FormatException {
+      // silent-ok: the exception being built reports the failure.
+    }
+    return DeleteAccountException(
+      json is Map<String, Object?> ? json : const {},
+      statusCode: statusCode,
+    );
+  }
+
+  /// What the server said went wrong, or null when it did not say.
+  String? get serverMessage => raw.tryGet<String>('error');
+
+  String get errorMessage => serverMessage ?? 'Unknown error';
 
   DeleteAccountError get error =>
       DeleteAccountError.fromErrorMessage(errorMessage);
+
+  @override
+  String toString() => 'DeleteAccountException: $statusCode ${error.name}';
 }

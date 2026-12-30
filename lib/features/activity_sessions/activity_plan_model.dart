@@ -72,6 +72,12 @@ class ActivityPlanModel {
   final double? ratingAverage;
   final int? ratingCount;
 
+  /// The ISO 3166 code of the country of the activity's listed city (`MX`),
+  /// from choreo's activity read, so Auto playback speaks in that place's
+  /// accent (#10025). Null with no listed city, and for a plan read from room
+  /// state, which does not keep it: the read is its one source.
+  final String? country;
+
   ActivityPlanModel({
     required this.req,
     required this.title,
@@ -94,6 +100,7 @@ class ActivityPlanModel {
     this.ratingAverage,
     this.ratingCount,
     this.ownerId,
+    this.country,
   }) : description = (description == null || description.isEmpty)
            ? learningObjective
            : description,
@@ -123,6 +130,7 @@ class ActivityPlanModel {
         ratingAverage: ratingAverage,
         ratingCount: ratingCount,
         ownerId: ownerId,
+        country: country,
       );
 
   List<String> get placeholderImages => [
@@ -143,8 +151,9 @@ class ActivityPlanModel {
   /// tiles, and map pins show this block standing in for the whole carousel,
   /// with a video tag when it is a video (#7543). Contrast [heroImage], which
   /// skips to the first *image* (used by the single-image paths: chat
-  /// background, room avatar). An audio first block is still the hero here and
-  /// no surface renders audio (see [ActivityMediaBlock.displayUrl]).
+  /// background, and [sessionAvatarURL] first). An audio first block is still
+  /// the hero here and no surface renders audio (see
+  /// [ActivityMediaBlock.displayUrl]).
   ActivityMediaBlock? get heroBlock => media.firstOrNull;
 
   /// First *visible* media block (image / video / youtube) — the lead the
@@ -157,11 +166,17 @@ class ActivityPlanModel {
   /// video/YouTube block resolves to its poster frame, so a video-first
   /// activity leads with its own frame instead of the generic placeholder),
   /// falling back to [imageURL] (legacy single image → deterministic
-  /// placeholder) when there is no visible block.
+  /// placeholder) when the lead has no still ([ActivityMediaBlock.posterUrl])
+  /// or there is no visible block.
   Uri? get heroDisplayUrl {
-    final url = visibleHeroBlock?.displayUrl();
+    final url = visibleHeroBlock?.posterUrl;
     return url != null ? Uri.tryParse(url) : imageURL;
   }
+
+  /// The session room's avatar, written once at launch and shown by its Chats
+  /// row and push notifications: the activity's own image, else its lead
+  /// video's poster, so a video-led session doesn't wear a placeholder.
+  Uri? get sessionAvatarURL => ownImageURL ?? heroDisplayUrl;
 
   /// Whether the start-page hero's lead block plays — a video or YouTube clip.
   /// Drives the hero's play badge and inline player. An image (or no media)
@@ -303,23 +318,6 @@ class ActivityPlanModel {
   /// once and reuse it rather than per token (issue #7659).
   Set<String> get vocabLemmas =>
       vocab.map((v) => v.lemma.toLowerCase()).toSet();
-
-  String get vocabString {
-    final List<String> vocabList = [];
-    String vocabString = "";
-    // cycle through vocab with index
-    for (var i = 0; i < vocab.length; i++) {
-      // if the lemma appears more than once in the vocab list, show the pos
-      // vocab is a wrapped list of string, separated by commas
-      final v = vocab[i];
-      final bool showPos =
-          vocab.where((vocab) => vocab.lemma == v.lemma).length > 1;
-      vocabString +=
-          '${v.lemma}${showPos ? ' (${v.pos})' : ''}${i + 1 < vocab.length ? ', ' : ''}';
-      vocabList.add("${v.lemma}${showPos ? ' (${v.pos})' : ''}");
-    }
-    return vocabString;
-  }
 
   @override
   bool operator ==(Object other) {

@@ -4,8 +4,9 @@ library;
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -30,12 +31,16 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
+import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_set_lemma_info.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
@@ -213,6 +218,31 @@ void main() {
             null,
       );
       final space = client.getRoomById(spaceId)!;
+      // The quest's list is read before anything is written. It comes from
+      // choreo, which this suite does not exercise, so answer it here.
+      QuestRepo.debugDisplayL1 = 'en';
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async => Result.value(
+        QuestOutline(
+          quest: const QuestPlan(
+            id: 'p2-attached-course',
+            name: '',
+            description: '',
+            targetLanguage: 'es',
+            sequence: [],
+          ),
+          groups: const [
+            QuestObjectiveGroup(
+              objective: LearningObjective(id: 'p2-lo', objective: ''),
+              activities: [],
+            ),
+          ],
+        ),
+      );
+      addTearDown(() {
+        QuestRepo.debugBuildOutline = null;
+        QuestRepo.debugDisplayL1 = null;
+        QuestRepo.resetOutlineCacheForTest();
+      });
 
       await space.addCourseToSpace('p2-attached-course', targetLanguage: 'es');
 
@@ -222,6 +252,13 @@ void main() {
         'p2-attached-course',
       );
       expect(state[PangeaEventTypes.coursePlan]?['']?['l2'], 'es');
+      expect(state[PangeaEventTypes.courseMissions]?[''], {
+        'version': 1,
+        'revision': 1,
+        'missions': [
+          {'lo_id': 'p2-lo', 'activity_ids': <String>[]},
+        ],
+      }, reason: 'a course admin attaching a quest saves its own Can-Do list');
       final powerLevels = state['m.room.power_levels']?[''];
       expect(
         (powerLevels?['events'] as Map?)?['m.space.child'],
@@ -232,7 +269,10 @@ void main() {
       );
       // The RMW rebuilds the WHOLE event from local state — a stale/empty
       // read would clobber everything else, so preservation is the contract.
-      expect((powerLevels?['users'] as Map?)?[client.userID], 100);
+      expect(
+        (powerLevels?['users'] as Map?)?[client.userID],
+        SpaceConstants.powerLevelOfOwner,
+      );
       expect(powerLevels?['state_default'], 50);
     });
 
@@ -311,7 +351,7 @@ void main() {
 
         // The escaped-construct-id state key: raw construct ids contain
         // characters illegal in a state key, so the write must use the
-        // escaped form — and it is fired unawaited with a sync-echo wait.
+        // escaped form, and the call returns once that write has synced back.
         final lemmaId = ConstructIdentifier(
           lemma: 'hablar',
           type: ConstructTypeEnum.vocab,
@@ -516,6 +556,14 @@ void main() {
           reason: 'an event carries whole batches',
         );
       }
+      // An upload the app never finished is recognised by comparing the
+      // pending uses with these, so they must come back exactly as sent.
+      expect(
+        (await room.getServerConstructUses(
+          since: DateTime(2026),
+        )).values.expand((uses) => uses),
+        unorderedEquals(uses.map((use) => use.toJson())),
+      );
       final totalUses = serverEvents.fold<int>(
         0,
         (sum, e) => sum + ((e.content['uses'] as List?)?.length ?? 0),
@@ -667,11 +715,10 @@ void main() {
             'the full transcription payload (tokens included — what the TTS '
             'push rule and read-aloud key off) must survive the media send',
       );
-      expect(
-        event.content['m.relates_to'],
-        {'rel_type': PangeaEventTypes.textToSpeech, 'event_id': parentId},
-        reason: 'the non-spec rel_type on a FILE event must survive',
-      );
+      expect(event.content['m.relates_to'], {
+        'rel_type': PangeaEventTypes.textToSpeech,
+        'event_id': parentId,
+      }, reason: 'the non-spec rel_type on a FILE event must survive');
       expect((event.content['org.matrix.msc1767.audio'] as Map?)?['waveform'], [
         0,
         12,

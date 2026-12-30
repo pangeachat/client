@@ -26,26 +26,18 @@ import '../mxc_image_viewer.dart';
 
 class UserDialog extends StatelessWidget {
   final Profile profile;
-  final bool noProfileWarning;
   final Uri uri;
 
-  const UserDialog(
-    this.profile, {
-    required this.uri,
-    this.noProfileWarning = false,
-    super.key,
-  });
+  const UserDialog(this.profile, {required this.uri, super.key});
 
   static Future<void> show({
     required BuildContext context,
     required Profile profile,
     required Uri uri,
-    bool noProfileWarning = false,
   }) => showAdaptiveDialog(
     context: context,
     barrierDismissible: true,
-    builder: (context) =>
-        UserDialog(profile, noProfileWarning: noProfileWarning, uri: uri),
+    builder: (context) => UserDialog(profile, uri: uri),
   );
 
   @override

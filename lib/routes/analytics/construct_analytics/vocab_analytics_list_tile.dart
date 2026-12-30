@@ -20,9 +20,12 @@ class VocabAnalyticsListTile extends StatelessWidget {
 
   /// Whether to read live analytics state for the emoji — both the update
   /// stream and [ConstructIdentifier.userSetEmoji], which reaches the global
-  /// [MatrixState]. False renders statically from [constructId] alone, needing
-  /// no Matrix at all, which is what makes this tile widget-testable.
+  /// [MatrixState]. False renders statically from [constructId] and [emoji],
+  /// needing no Matrix at all, which is what makes this tile widget-testable.
   final bool listen;
+
+  /// The emoji to show when not [listen]ing.
+  final String? emoji;
 
   /// This tile's id in the enclosing [RovingFocusGroup]: the word grid is one
   /// Tab stop, with the arrow keys moving between tiles (#8935). Null for a
@@ -46,6 +49,7 @@ class VocabAnalyticsListTile extends StatelessWidget {
     this.onLongPress,
     this.selected = false,
     this.listen = true,
+    this.emoji,
     this.blocked = false,
     this.rovingId,
     this.langCode,
@@ -74,7 +78,7 @@ class VocabAnalyticsListTile extends StatelessWidget {
       builder: (context, snapshot) {
         final emoji =
             snapshot.data?.emojis?.firstOrNull ??
-            (listen ? constructId.userSetEmoji : null);
+            (listen ? constructId.userSetEmoji : this.emoji);
 
         final Widget tile = HoverBuilder(
           builder: (context, hovered) => Material(

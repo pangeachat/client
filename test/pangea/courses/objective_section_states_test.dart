@@ -11,15 +11,16 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_circle.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 /// The three Mission-header states of the full course plan (#8874): the
 /// current Mission wears a "Current mission" label and the primary accent
-/// (#9559), a complete Mission shows the gold star it earned and mutes its
-/// text, and every other Mission stays plain. The class location wears its
+/// (#9559), a complete Mission wears a "Completed" label, shows the gold star
+/// it earned and mutes its text, and every other Mission stays plain. The class location wears its
 /// own label beside it. Pinned because the state used to be a single colour
 /// swap nobody could see.
 void main() {
@@ -28,8 +29,9 @@ void main() {
   });
 
   const objectiveText = 'Can ask for directions.';
-  const upNextLabel = 'Current mission';
+  const upNextLabel = 'Current Can-Do';
   const classLabel = 'Class location';
+  const completeLabel = 'Completed';
 
   ActivityPlanModel plan() => ActivityPlanModel(
     req: ActivityPlanRequest(
@@ -62,6 +64,7 @@ void main() {
     supportedLocales: L10n.supportedLocales,
     home: Scaffold(
       body: ObjectiveSection(
+        courseId: null,
         index: 1,
         missionCount: 1,
         group: QuestObjectiveGroup(
@@ -119,10 +122,9 @@ void main() {
   Color? colorOf(WidgetTester tester, String text) =>
       tester.widget<Text>(find.textContaining(text)).style?.color;
 
-  /// The Mission's circle in the header (#9559): its number, or its star
-  /// once complete.
-  ObjectiveCircleState headerCircle(WidgetTester tester) =>
-      tester.widget<ObjectiveCircle>(find.byType(ObjectiveCircle)).item.state;
+  /// The Mission's star in the header (#9559).
+  ObjectiveStarState headerStar(WidgetTester tester) =>
+      tester.widget<ObjectiveStar>(find.byType(ObjectiveStar)).item.state;
 
   group('Mission header states', () {
     testWidgets('the Up-next Mission says so in words and wears the accent', (
@@ -132,13 +134,16 @@ void main() {
         tester,
         1200,
         isUpNext: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
       expect(colorOf(tester, objectiveText), scheme(tester).primary);
-      // The current Mission's circle, not yet its star.
-      expect(headerCircle(tester), ObjectiveCircleState.current);
+      // The current Mission's star, not yet gold.
+      expect(headerStar(tester), ObjectiveStarState.current);
     });
 
     testWidgets('the label survives the narrow (phone) header layout', (
@@ -148,7 +153,10 @@ void main() {
         tester,
         400,
         isUpNext: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
@@ -161,24 +169,31 @@ void main() {
         1200,
         isUpNext: true,
         isClassLocation: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
       expect(find.text(classLabel), findsOneWidget);
     });
 
-    testWidgets('a complete Mission earns its gold star and mutes its text', (
+    testWidgets('a complete Mission says so in words and earns its gold star', (
       tester,
     ) async {
       await pumpAt(
         tester,
         1200,
         isUpNext: false,
-        progress: const MissionProgress(xp: 300, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 300),
+          threshold: 300,
+        ),
       );
 
-      expect(headerCircle(tester), ObjectiveCircleState.complete);
+      expect(find.text(completeLabel), findsOneWidget);
+      expect(headerStar(tester), ObjectiveStarState.complete);
       expect(colorOf(tester, objectiveText), scheme(tester).onSurfaceVariant);
       expect(find.text(upNextLabel), findsNothing);
     });
@@ -188,11 +203,15 @@ void main() {
         tester,
         1200,
         isUpNext: false,
-        progress: const MissionProgress(xp: 100, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 100),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsNothing);
-      expect(headerCircle(tester), ObjectiveCircleState.later);
+      expect(find.text(completeLabel), findsNothing);
+      expect(headerStar(tester), ObjectiveStarState.later);
       // Plain bodyMedium — no accent, no muting.
       expect(
         colorOf(tester, objectiveText),
@@ -239,12 +258,33 @@ void main() {
   // chip in the header, the note under the title, in the course's time zone,
   // and nothing changes after the date. The chip's text shares a line with its
   // icon, so it is found by containment.
-  group('Mission note and due date', () {
+  group('Mission note and dates', () {
     final year = DateTime.now().year;
     // 21:00 UTC on Oct 20 is 5:00 PM in New York (EDT) and 6:00 AM on Oct 21
     // in Tokyo — two zones that cannot both match the device's.
     final dueAt = DateTime.utc(year, 10, 20, 21);
-    const dueLabel = 'Due Oct 20, 5:00 PM';
+    // The day alone: an itinerary line, with no "Due" and no time of day.
+    const dueLabel = 'Oct 20';
+
+    /// The date chip's text.
+    Finder dates(String label) => find.descendant(
+      of: find.byType(MissionDueChip),
+      matching: find.textContaining(label, findRichText: true),
+    );
+
+    /// What the date chip says.
+    String datesShown(WidgetTester tester) => tester
+        .widget<RichText>(
+          find
+              .descendant(
+                of: find.byType(MissionDueChip),
+                matching: find.byType(RichText),
+              )
+              .first,
+        )
+        .text
+        .toPlainText()
+        .replaceAll('\uFFFC', '');
 
     Future<void> pumpPacing(
       WidgetTester tester,
@@ -265,7 +305,7 @@ void main() {
         )
         .first;
 
-    testWidgets('shows the note and the due date in the course zone', (
+    testWidgets('shows the note and the date in the course zone', (
       tester,
     ) async {
       await pumpPacing(
@@ -277,23 +317,41 @@ void main() {
         ),
       );
       expect(find.text('Lesson 6'), findsOneWidget);
-      expect(find.textContaining(dueLabel), findsOneWidget);
+      expect(datesShown(tester), dueLabel);
+    });
+
+    testWidgets('with a start, the dates read as a range, never as a '
+        'deadline', (tester) async {
+      await pumpPacing(
+        tester,
+        MissionPacing(
+          startAt: DateTime.utc(year, 10, 13, 21),
+          dueAt: dueAt,
+          timeZone: 'America/New_York',
+        ),
+      );
+      expect(datesShown(tester), 'Oct 13-20');
+      expect(find.textContaining('Due', findRichText: true), findsNothing);
+      expect(find.textContaining('PM', findRichText: true), findsNothing);
     });
 
     // The date sits under the title, not beside it, so the can-do statement
     // keeps the header's full width in both layouts.
     for (final width in [1200.0, 400.0]) {
-      testWidgets('the due date sits under the title at width $width', (
+      testWidgets('the date sits under the title at width $width', (
         tester,
       ) async {
         await pumpAt(
           tester,
           width,
           isUpNext: true,
-          progress: const MissionProgress(xp: 0, threshold: 4),
+          progress: const MissionProgress(
+            breakdown: MissionXpBreakdown(chat: 0),
+            threshold: 4,
+          ),
           pacing: MissionPacing(dueAt: dueAt, timeZone: 'America/New_York'),
         );
-        final due = find.textContaining(dueLabel);
+        final due = dates(dueLabel);
         expect(due, findsOneWidget);
         expect(find.descendant(of: header(), matching: due), findsNothing);
         expect(
@@ -305,7 +363,7 @@ void main() {
       });
     }
 
-    testWidgets('a folded Mission keeps its due date and hides its note', (
+    testWidgets('a folded Mission keeps its date and hides its note', (
       tester,
     ) async {
       await pumpPacing(
@@ -317,7 +375,7 @@ void main() {
         ),
         collapsed: true,
       );
-      expect(find.textContaining(dueLabel), findsOneWidget);
+      expect(datesShown(tester), dueLabel);
       expect(find.text('Lesson 6'), findsNothing);
     });
 
@@ -335,29 +393,23 @@ void main() {
       expect(find.text('Show less'), findsOneWidget);
     });
 
-    testWidgets('a different course zone shows a different wall time', (
+    testWidgets('a different course zone shows that zone\'s day', (
       tester,
     ) async {
       await pumpPacing(
         tester,
         MissionPacing(dueAt: dueAt, timeZone: 'Asia/Tokyo'),
       );
-      expect(find.textContaining('Due Oct 21, 6:00 AM'), findsOneWidget);
+      expect(datesShown(tester), 'Oct 21');
     });
 
-    testWidgets('no course zone shows the device local time', (tester) async {
+    testWidgets('no course zone shows the device\'s own day', (tester) async {
       await pumpPacing(tester, MissionPacing(dueAt: dueAt));
       final local = dueAt.toLocal();
-      expect(
-        find.textContaining(
-          'Due ${DateFormat.MMMd('en').format(local)}, '
-          '${DateFormat('h:mm a', 'en').format(local)}',
-        ),
-        findsOneWidget,
-      );
+      expect(datesShown(tester), DateFormat.MMMd('en').format(local));
     });
 
-    testWidgets('a past due date still shows and leaves the activities', (
+    testWidgets('a past date still shows and leaves the activities', (
       tester,
     ) async {
       await pumpPacing(
@@ -367,14 +419,14 @@ void main() {
           timeZone: 'America/New_York',
         ),
       );
-      expect(find.textContaining('Due Jan 2, 4:00 PM'), findsOneWidget);
+      expect(datesShown(tester), 'Jan 2');
       expect(find.text('Old Town Directions'), findsOneWidget);
     });
 
     testWidgets('no pacing adds no lines', (tester) async {
       await tester.pumpWidget(wrap(isUpNext: false));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Due '), findsNothing);
+      expect(find.byType(MissionDueChip), findsNothing);
     });
   });
 
@@ -412,6 +464,7 @@ void main() {
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: ObjectiveSection(
+            courseId: null,
             index: 1,
             missionCount: 1,
             group: QuestObjectiveGroup(

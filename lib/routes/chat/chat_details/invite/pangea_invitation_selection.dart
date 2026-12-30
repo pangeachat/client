@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
+import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/user/direct_chat_contacts_extension.dart';
 import 'package:fluffychat/features/user/user_directory_search.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -15,6 +16,7 @@ import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection_view.dart';
+import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -41,9 +43,6 @@ enum InvitationFilter {
         ? InvitationFilter.space
         : InvitationFilter.contacts;
   }
-
-  static InvitationFilter? fromNullableString(String? value) =>
-      value == null ? null : fromString(value);
 }
 
 /// Which filters the invite page can offer for a given room. Kept on [Room] so
@@ -423,7 +422,12 @@ class PangeaInvitationSelectionController
     final success = await showFutureLoadingDialog(
       context: context,
       future: () async {
-        await room.invite(userID);
+        // Someone asking to join is answered with the approval reason, so
+        // their notification says the request was accepted (#10167).
+        final isAsking = room
+            .getParticipants([Membership.knock])
+            .any((u) => u.id == userID);
+        await (isAsking ? room.acceptKnock(userID) : room.invite(userID));
         if (room.courseParent != null && room.courseParent!.canInvite) {
           await room.courseParent!.requestParticipants(
             [Membership.join, Membership.invite],
@@ -494,7 +498,7 @@ class PangeaInvitationSelectionController
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBarAnnounced(
-          SnackBar(content: Text(result.error.toString())),
+          SnackBar(content: Text(result.error!.toLocalizedString(context))),
           assertive: true,
         );
       }
@@ -510,7 +514,7 @@ class PangeaInvitationSelectionController
     if (knocking.isEmpty) return;
 
     final futures = knocking.map((u) async {
-      _room!.invite(u.id);
+      _room!.acceptKnock(u.id);
       if (u.membership != Membership.invite) {
         await _room!.client.onSync.stream.firstWhere(
           (update) =>

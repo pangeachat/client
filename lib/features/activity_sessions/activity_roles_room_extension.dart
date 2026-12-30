@@ -6,14 +6,18 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_filled_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/discussions/discussion_seat_room_extension.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// Whether the session counts as started: finished sessions always are;
@@ -125,6 +129,25 @@ extension ActivityRolesRoomExtension on Room {
     return userId == null ? null : activityRoles?.role(userId);
   }
 
+  /// The key the orchestrator files [userId]'s awards (and any per-seat
+  /// output) under: their role id in a roleplay, and in a discussion, where
+  /// every student holds the same role, their seat's key in
+  /// `pangea.activity_roles` (`participant:<user id>`). Every reader of one
+  /// learner's awards goes through it.
+  String? awardKeyFor(String userId) {
+    final roles = activityRoles;
+    if (activityMode != ActivityMode.discussion) return roles?.role(userId)?.id;
+    return roles?.roles.entries
+        .firstWhereOrNull((e) => e.value.userId == userId)
+        ?.key;
+  }
+
+  /// [awardKeyFor] the learner themselves; null for a signed-out account.
+  String? get ownAwardKey {
+    final userId = client.userID;
+    return userId == null ? null : awardKeyFor(userId);
+  }
+
   ActivityRole? get ownRole {
     final role = ownRoleState;
     if (role == null || activityPlan == null) return null;
@@ -149,22 +172,29 @@ extension ActivityRolesRoomExtension on Room {
   bool get showsActivityStartPage =>
       isActivitySession && activityId != null && !isActivityStarted;
 
-  bool get isActivityStarted => activityStartedGate(
-    finished: isActivityFinished,
-    planRoleCount: activityPlan?.roles.length,
-    assignedRoleCount: assignedRoles?.length ?? 0,
-  );
+  /// A discussion has started once it has had a seat: students who leave
+  /// don't send the room back to its start page for those still reading it.
+  bool get isActivityStarted => (activityMode?.endsPerSeat ?? false)
+      ? (activityRoles?.roles.isNotEmpty ?? false)
+      : activityStartedGate(
+          finished: isActivityFinished,
+          planRoleCount: activityPlan?.roles.length,
+          assignedRoleCount: assignedRoles?.length ?? 0,
+        );
 
   /// The session has ended: every non-bot role has finished or its occupant
   /// has left the room. There is no stored "ended" field; this is computed
   /// from role state and membership. Waiting for every human is deliberate,
   /// so one learner cannot end the activity for the room. It gates the
-  /// summary request and the automatic save (org activities.instructions.md,
-  /// "Saving and goals"; activity-session.instructions.md, "Completion saves
-  /// itself"). Today's summary waits on this, so it appears once every player
-  /// is done; the org design makes each learner's summary when they finish
-  /// ([ActivityUserSummaries]; not yet built here).
+  /// automatic save (org activities.instructions.md, "Saving and goals";
+  /// activity-session.instructions.md, "Completion saves itself") and the
+  /// summary's whole-room parts, the header leaving and the "1st" marks; each
+  /// learner's own card shows when they finish ([ActivityUserSummaries]).
+  ///
+  /// A discussion never ends as a whole: each student ends their own seat
+  /// ([ActivityMode.endsPerSeat]), so this is always false there.
   bool get isActivityFinished {
+    if (activityMode?.endsPerSeat ?? false) return false;
     final roles = activityRoles?.roles.values.where(
       (r) => r.userId != BotName.byEnvironment,
     );
@@ -203,6 +233,26 @@ extension ActivityRolesRoomExtension on Room {
 
   bool get isActiveInActivity => hasPickedRole && !hasCompletedRole;
 
+  /// Whether the learner can write in this session's chat: they hold a seat
+  /// they haven't finished, or they are a course admin reading a discussion
+  /// without a seat, who reads and posts like any member but never counts.
+  /// The server mirrors a course's admins into its discussion rooms as
+  /// moderators; a student in one without a seat (invited some other way)
+  /// gets Join instead ([seatlessStudentInDiscussion]).
+  bool get writesInActivity =>
+      isActiveInActivity || (_seatlessInDiscussion && _moderates);
+
+  /// A student who is in a discussion room without a seat in it: Join is the
+  /// only way to take part, so it is offered in place of the composer.
+  bool get seatlessStudentInDiscussion => _seatlessInDiscussion && !_moderates;
+
+  bool get _seatlessInDiscussion =>
+      activityMode == ActivityMode.discussion && !hasPickedRole;
+
+  bool get _moderates =>
+      client.userID != null &&
+      ownPowerLevel >= SpaceConstants.powerLevelOfModerator;
+
   /// The Chats-list mirror of the map's `ongoingActive` pin state: the learner
   /// holds a seat, every seat is filled so the chat has really started, and
   /// their own role is neither finished nor archived. Split on the same
@@ -234,7 +284,13 @@ extension ActivityRolesRoomExtension on Room {
   bool get hasUnresolvedSeats =>
       hasUnresolvedSeatEvidence(activityRoles?.roles, _membershipOf);
 
-  Future<void> joinActivity(ActivityRole role) async {
+  /// [plan] is the plan the caller picked [role] from. A reference session's
+  /// own plan may not have hydrated yet when the learner joins straight from
+  /// a start page, so the seat count falls back to it (CLIENT-F7Z).
+  Future<void> joinActivity(
+    ActivityRole role, {
+    ActivityPlanModel? plan,
+  }) async {
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final holder = currentRoles.roles[role.id];
     guardSeatClaim(
@@ -262,16 +318,22 @@ extension ActivityRolesRoomExtension on Room {
       "",
       currentRoles.toJson(),
     );
-    if (_leavesNoOpenSeat(currentRoles)) await announceActivitySessionFilled();
+    if (_leavesNoOpenSeat(currentRoles, plan)) {
+      await announceActivitySessionFilled();
+    }
   }
 
   /// Whether [roles] — the role state just written, read from the written
   /// model because its sync echo has not landed yet — leaves this session with
   /// no open seat, by the same plan-role count [numRemainingRoles] uses. The
-  /// caller just picked a role off this plan, so a missing plan is a hydration
-  /// bug worth reporting, not a state to default.
-  bool _leavesNoOpenSeat(ActivityRolesModel roles) {
-    final plan = activityPlan;
+  /// room's own plan wins; [callerPlan], the plan the role was picked from,
+  /// stands in until it hydrates. With neither, the caller picked a role off
+  /// no plan at all, a bug worth reporting, not a state to default.
+  bool _leavesNoOpenSeat(
+    ActivityRolesModel roles,
+    ActivityPlanModel? callerPlan,
+  ) {
+    final plan = activityPlan ?? callerPlan;
     if (plan == null) {
       ErrorHandler.logError(
         e: "joinActivity without a hydrated plan",
@@ -284,7 +346,19 @@ extension ActivityRolesRoomExtension on Room {
         plan.roles.length;
   }
 
+  /// In a session played by call (Hard) only the bot writes a seat's finish,
+  /// on the learner's finish request (activities-by-call contract, section
+  /// 4): two phones rewriting the one roles event lose each other's writes
+  /// (#8258). Every client-side finish write refuses there.
+  void _refuseFinishWriteWhenPlayedByCall() {
+    if (playLevel == PlayLevel.hard) {
+      throw StateError('A Hard session seat is finished by its finish request');
+    }
+  }
+
   Future<void> continueActivity() async {
+    _refuseFinishWriteWhenPlayedByCall();
+    if (activityMode?.endsPerSeat ?? false) return setOwnSeatEnded(false);
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final role = ownRoleState;
     if (role == null || !role.isFinished) return;
@@ -300,6 +374,8 @@ extension ActivityRolesRoomExtension on Room {
   }
 
   Future<void> finishActivity() async {
+    _refuseFinishWriteWhenPlayedByCall();
+    if (activityMode?.endsPerSeat ?? false) return setOwnSeatEnded(true);
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final role = ownRoleState;
     if (role == null || role.isFinished) return;
@@ -314,7 +390,12 @@ extension ActivityRolesRoomExtension on Room {
     );
   }
 
+  /// Never offered in a discussion, where each student ends their own seat.
   Future<void> finishActivityForAll() async {
+    _refuseFinishWriteWhenPlayedByCall();
+    if (activityMode?.endsPerSeat ?? false) {
+      throw StateError('A discussion has no End for all');
+    }
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     currentRoles.finishAll();
     await client.setRoomStateWithKey(
@@ -340,6 +421,16 @@ extension ActivityRolesRoomExtension on Room {
   /// would end up disagreeing with the dosage outcome already emitted against
   /// it.
   Future<DateTime?> archiveActivity({DateTime? at}) async {
+    // The server archives a discussion seat on "I'm done"; a client never
+    // writes a discussion's roles.
+    if (activityMode?.endsPerSeat ?? false) {
+      ErrorHandler.logError(
+        e: 'archiveActivity called for a discussion',
+        data: {'roomId': id},
+        level: SentryLevel.warning,
+      );
+      return ownRoleState?.archivedAt;
+    }
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final role = ownRoleState;
     if (role == null || !role.isFinished) return null;

@@ -80,6 +80,10 @@ class RateLimitPause {
     return false;
   }
 
+  /// How long reads on this budget still have to wait; zero when not paused.
+  Duration get remaining =>
+      isPaused ? _until!.difference(now()) : Duration.zero;
+
   /// Whether [error] means the backend throttled us — a 429, or a read a
   /// pause suppressed. The one test display surfaces use to pick the
   /// "wait a moment and try again" copy over their own failure copy, which

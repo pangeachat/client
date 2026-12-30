@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,8 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/analytics_access/analytics_sharing_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -17,10 +21,10 @@ import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// Who can see the learner's progress, which the snackbar on joining a course
-/// links to: each course, opening its page, with its teachers who can, then
-/// everyone else who can, whom the learner may remove. A course's teachers
-/// cannot be removed here; leaving the course does that
+/// Who the learner shares their progress with, which the snackbar on joining a
+/// course links to: each course, opening its page, with its teachers, then
+/// everyone else who can see it, whom the learner may remove. A course's
+/// teachers cannot be removed here; leaving the course does that
 /// (course-analytics-access.instructions.md).
 class SharedAnalyticsSection extends StatefulWidget {
   const SharedAnalyticsSection({super.key});
@@ -32,9 +36,33 @@ class SharedAnalyticsSection extends StatefulWidget {
 class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
   late Future<AnalyticsSharing> _sharing = _load();
 
+  /// The last list read, which stays on screen when reading it again fails.
+  AnalyticsSharing? _lastRead;
+
+  late final StreamSubscription<void> _changes;
+
+  @override
+  void initState() {
+    super.initState();
+    _changes = Matrix.of(
+      context,
+    ).client.onAnalyticsSharingChanged.listen((_) => _reload());
+  }
+
+  @override
+  void dispose() {
+    _changes.cancel();
+    super.dispose();
+  }
+
+  void _reload() => setState(() {
+    // It can fail, which [_load] reports, before the next frame listens to it.
+    _sharing = _load()..ignore();
+  });
+
   Future<AnalyticsSharing> _load() async {
     try {
-      return await Matrix.of(context).client.analyticsSharing();
+      return _lastRead = await Matrix.of(context).client.analyticsSharing();
     } catch (e, s) {
       ErrorHandler.logError(
         e: e,
@@ -63,7 +91,7 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
       future: () => client.removeAnalyticsViewer(viewer.id),
     );
     if (result.isError || !mounted) return;
-    setState(() => _sharing = _load());
+    _reload();
   }
 
   @override
@@ -72,15 +100,20 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
     return Column(
       children: [
         SettingsSectionHeader(title: l10n.sharedAnalyticsTitle),
-        ListTile(subtitle: Text(l10n.sharedAnalyticsDesc)),
+        FutureBuilder<AnalyticsSharing>(
+          future: _sharing,
+          builder: (context, snapshot) => _SharedAnalyticsDescription(
+            courses: (snapshot.data ?? _lastRead)?.courses ?? const [],
+          ),
+        ),
         FutureBuilder<AnalyticsSharing>(
           future: _sharing,
           builder: (context, snapshot) {
-            // A failed read shows nothing rather than an empty list, which
-            // would claim the learner shares with no one.
-            if (snapshot.hasError) return const SizedBox.shrink();
-            final sharing = snapshot.data;
+            final sharing = snapshot.data ?? _lastRead;
             if (sharing == null) {
+              // A failed read shows nothing rather than an empty list, which
+              // would claim the learner shares with no one.
+              if (snapshot.hasError) return const SizedBox.shrink();
               return const Padding(
                 padding: EdgeInsets.all(16.0),
                 child: CircularProgressIndicator.adaptive(),
@@ -97,9 +130,11 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
                   ListTile(subtitle: Text(l10n.sharedAnalyticsOthersTitle)),
                   for (final viewer in sharing.others)
                     ListTile(
-                      leading: Avatar(
-                        mxContent: viewer.avatarUrl,
-                        name: viewer.calcDisplayname(),
+                      leading: ExcludeSemantics(
+                        child: Avatar(
+                          mxContent: viewer.avatarUrl,
+                          name: viewer.calcDisplayname(),
+                        ),
                       ),
                       title: Text(viewer.calcDisplayname()),
                       trailing: IconButton(
@@ -118,8 +153,34 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
   }
 }
 
+/// The line under the heading. It names leaving as the way to stop sharing only
+/// when one of [courses] can be left: a course that manages the learner cannot
+/// ([ProtectedCourseRoom.offersLeave]).
+class _SharedAnalyticsDescription extends StatelessWidget {
+  final List<SharedCourse> courses;
+
+  const _SharedAnalyticsDescription({required this.courses});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: ProtectedCourseStatusStore.instance,
+    builder: (context, _) {
+      final l10n = L10n.of(context);
+      return ListTile(
+        // Without a title, a tile still leaves room for one above a single row.
+        minTileHeight: 0,
+        subtitle: Text(
+          courses.any((shared) => shared.course.offersLeave)
+              ? l10n.sharedAnalyticsDesc
+              : l10n.sharedAnalyticsDescNoLeave,
+        ),
+      );
+    },
+  );
+}
+
 /// One shared course: its avatar and name, opening the course's page, with
-/// its teachers who can see the learner's progress listed under the name.
+/// the teachers the learner shares their progress with listed under the name.
 class SharedCourseTile extends StatelessWidget {
   final SharedCourse shared;
 
@@ -145,10 +206,12 @@ class SharedCourseTile extends StatelessWidget {
             Row(
               spacing: 8.0,
               children: [
-                Avatar(
-                  mxContent: teacher.avatarUrl,
-                  name: teacher.calcDisplayname(),
-                  size: 24.0,
+                ExcludeSemantics(
+                  child: Avatar(
+                    mxContent: teacher.avatarUrl,
+                    name: teacher.calcDisplayname(),
+                    size: 24.0,
+                  ),
                 ),
                 Flexible(child: Text(teacher.calcDisplayname())),
               ],

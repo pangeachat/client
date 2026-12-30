@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 /// The session keeps counting while its panel is closed (the cluster badge
 /// shows the same clock). Deliberate anti-cheat: leaving mid-session to
 /// consult a dictionary/AI costs the clock, so the speed bonus rewards
-/// finishing unaided in one sitting. See practice-exercises.instructions.md
-/// § Session Persistence & Lifecycle.
+/// finishing unaided in one sitting. See practice-exercises.instructions.md, "A
+/// session's life".
 class PracticeTimerWidget extends StatefulWidget {
   /// Wall-clock zero. Null until the session's first exercise is on screen.
   final DateTime? startedAt;

@@ -1,8 +1,10 @@
+import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/choreo_record_suppliers_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/completed_it_step_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
@@ -10,6 +12,7 @@ import 'package:fluffychat/routes/chat/choreographer/igc/span_choice_type_enum.d
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
+import 'package:fluffychat/routes/chat/events/tokens/grapheme_offset_index.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// this class is contained within a [RepresentationEvent]
@@ -40,10 +43,11 @@ class PangeaRepresentation {
   // a representation can be create via speech to text on the original message
   SpeechToTextResponseModel? speechToText;
 
-  /// tokens embedded directly in the representation content, so a correction
-  /// is a single atomic event — no separate child tokens event to race or
-  /// orphan. non-correction representations keep tokens in child
-  /// [PangeaTokensEvent]s.
+  /// tokens embedded directly in the representation content, so the event is
+  /// complete on arrival — no separate child tokens event to race or orphan.
+  /// corrections embed their tokens, and so does a sender that posts its sent
+  /// text's tokens after the message (#10012). other representations, such as
+  /// translations, keep tokens in child [PangeaTokensEvent]s.
   PangeaMessageTokens? tokens;
 
   // how do we know which representation was sent by author?
@@ -165,8 +169,27 @@ class PangeaRepresentation {
       return uses;
     }
 
+    // Tokens count code points; a match counts grapheme clusters.
+    final offsets = GraphemeOffsetIndex.fromText(text);
+    final suppliers = choreo.suppliersOf(text);
     for (final token in tokensToSave) {
-      final step = _getStepForToken(token, choreo);
+      final start = offsets.graphemeStartOfCodepoint(token.text.offset);
+
+      // Still flagged when the message went out: the learner left it as
+      // written.
+      final openMatch = choreo.openMatches.firstWhereOrNull(
+        (match) => match.overlapsTokenSpan(start, token.text.length),
+      );
+      if (openMatch != null) {
+        uses.add(token.toVocabUse(_ignoredUseType(openMatch), metadata, 0));
+        continue;
+      }
+
+      final step = _getStepForToken(
+        token,
+        choreo,
+        suppliers.skip(start).take(token.text.length).toSet(),
+      );
       uses.addAll(
         _getUsesForToken(token, metadata, step, choreo.suggestionStrings),
       );
@@ -179,52 +202,33 @@ class PangeaRepresentation {
     List<PangeaToken> tokens,
     ChoreoRecordModel? choreo,
   ) {
-    final List<PangeaToken> tokensToSave = tokens
-        .where((token) => token.lemma.saveVocab)
-        .toList();
-
     final excludedStrings = choreo?.pastedStrings ?? {};
-
-    final openMatches = choreo?.openMatches ?? [];
-
-    return tokensToSave
+    return tokens
         .where(
           (token) =>
+              token.lemma.saveVocab &&
               !excludedStrings.any(
                 (excluded) => excluded.toLowerCase().contains(
                   token.text.content.toLowerCase(),
-                ),
-              ) &&
-              !openMatches.any(
-                (match) => match.overlapsTokenSpan(
-                  token.text.offset,
-                  token.text.length,
                 ),
               ),
         )
         .toList();
   }
 
+  /// The step that supplied [token], or null when the learner wrote it. The
+  /// text alone would claim the learner's own "a" for a correction to "Hola",
+  /// so a correction must be among the [suppliers] of the token's characters.
+  /// The retired translation flow kept no place for its words.
   ChoreoRecordStepModel? _getStepForToken(
     PangeaToken token,
     ChoreoRecordModel choreo,
+    Set<ChoreoRecordStepModel?> suppliers,
   ) {
     ChoreoRecordStepModel? tokenStep;
     for (final step in choreo.choreoSteps) {
-      final igcMatch = step.acceptedOrIgnoredMatch;
-      final itStep = step.itStep;
-      if (itStep == null &&
-          (igcMatch == null ||
-              igcMatch.status == PangeaMatchStatusEnum.viewed)) {
-        continue;
-      }
-
-      final choices = step.choices;
-      if (choices == null || choices.isEmpty) {
-        continue;
-      }
-
       final stepContainsToken =
+          (step.itStep != null || suppliers.contains(step)) &&
           step.selectedChoice?.contains(token.text.content) == true;
 
       // if the step contains the token, and the token hasn't been assigned a step
@@ -239,6 +243,9 @@ class PangeaRepresentation {
     return tokenStep;
   }
 
+  /// What [token] earns. A word a tool supplied or corrected records the word
+  /// alone, because the tool supplied its grammar too
+  /// (analytics-system.instructions.md, "What earns XP").
   List<OneConstructUse> _getUsesForToken(
     PangeaToken token,
     ConstructUseMetaData metadata,
@@ -248,16 +255,16 @@ class PangeaRepresentation {
     if (suggestionStrings.any(
       (s) => s.toLowerCase().contains(token.text.content.toLowerCase()),
     )) {
-      return token.allUses(
-        ConstructUseTypeEnum.sug,
-        metadata,
-        ConstructUseTypeEnum.sug.pointValue,
-      );
+      return [
+        token.toVocabUse(
+          ConstructUseTypeEnum.sug,
+          metadata,
+          ConstructUseTypeEnum.sug.pointValue,
+        ),
+      ];
     }
 
-    if (tokenStep == null ||
-        tokenStep.acceptedOrIgnoredMatch?.status ==
-            PangeaMatchStatusEnum.automatic) {
+    if (tokenStep == null) {
       // if the token wasn't found in any IT or IGC step, so it was wa
       return token.allUses(
         ConstructUseTypeEnum.wa,
@@ -266,27 +273,23 @@ class PangeaRepresentation {
       );
     }
 
-    if (tokenStep.acceptedOrIgnoredMatch != null &&
-        tokenStep.acceptedOrIgnoredMatch?.status !=
-            PangeaMatchStatusEnum.accepted) {
-      return token.allUses(
-        _ignoredUseType(tokenStep.acceptedOrIgnoredMatch!),
-        metadata,
-        0,
-      );
-    }
-
     if (tokenStep.itStep != null) {
       return _getUsesForITToken(token, tokenStep.itStep!, metadata);
-    } else if (tokenStep.acceptedOrIgnoredMatch!.match.choices != null) {
-      return _getUsesForIGCToken(
-        token,
-        tokenStep.acceptedOrIgnoredMatch!,
-        metadata,
-      );
     }
 
-    return [];
+    final match = tokenStep.acceptedOrIgnoredMatch!;
+    if (match.status == PangeaMatchStatusEnum.automatic) {
+      // Written by the learner and never offered as a correction, so practice
+      // and the usage counts read it as theirs; only its XP is a correction's.
+      return [
+        token.toVocabUse(
+          ConstructUseTypeEnum.wa,
+          metadata,
+          ConstructUseTypeEnum.corIGC.pointValue,
+        ),
+      ];
+    }
+    return _getUsesForIGCToken(token, match, metadata);
   }
 
   List<OneConstructUse> _getUsesForITToken(
@@ -299,7 +302,7 @@ class PangeaRepresentation {
     );
 
     if (selectedChoices.isEmpty) {
-      return token.allUses(ConstructUseTypeEnum.ignIt, metadata, 0);
+      return [token.toVocabUse(ConstructUseTypeEnum.ignIt, metadata, 0)];
     }
 
     final numCorrectChoices = selectedChoices
@@ -309,13 +312,13 @@ class PangeaRepresentation {
     final numIncorrectChoices = selectedChoices.length - numCorrectChoices;
     return [
       if (numCorrectChoices > 0)
-        ...token.allUses(
+        token.toVocabUse(
           ConstructUseTypeEnum.corIt,
           metadata,
           ConstructUseTypeEnum.corIt.pointValue * numCorrectChoices,
         ),
       if (numIncorrectChoices > 0)
-        ...token.allUses(
+        token.toVocabUse(
           ConstructUseTypeEnum.incIt,
           metadata,
           ConstructUseTypeEnum.incIt.pointValue * numIncorrectChoices,
@@ -343,7 +346,7 @@ class PangeaRepresentation {
     );
 
     if (selectedChoices.isEmpty) {
-      return token.allUses(_ignoredUseType(match), metadata, 0);
+      return [token.toVocabUse(_ignoredUseType(match), metadata, 0)];
     }
 
     final isTranslation = match.isTranslationMatch;
@@ -362,13 +365,13 @@ class PangeaRepresentation {
 
     return [
       if (numCorrectChoices > 0)
-        ...token.allUses(
+        token.toVocabUse(
           correctUseType,
           metadata,
           correctUseType.pointValue * numCorrectChoices,
         ),
       if (numIncorrectChoices > 0)
-        ...token.allUses(
+        token.toVocabUse(
           incorrectUseType,
           metadata,
           incorrectUseType.pointValue * numIncorrectChoices,

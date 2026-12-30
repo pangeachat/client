@@ -14,11 +14,18 @@ class ExpandableText extends StatefulWidget {
   final int maxLines;
   final TextAlign textAlign;
 
+  /// Set by an owner that keeps the open/closed state itself, as one sizing
+  /// its own box to the text must; [onExpandedChanged] then reports the tap.
+  final bool? expanded;
+  final ValueChanged<bool>? onExpandedChanged;
+
   const ExpandableText(
     this.text, {
     this.style,
     this.maxLines = 2,
     this.textAlign = TextAlign.start,
+    this.expanded,
+    this.onExpandedChanged,
     super.key,
   });
 
@@ -28,6 +35,17 @@ class ExpandableText extends StatefulWidget {
 
 class ExpandableTextState extends State<ExpandableText> {
   bool _expanded = false;
+
+  bool get _isExpanded => widget.expanded ?? _expanded;
+
+  void _toggle() {
+    final onExpandedChanged = widget.onExpandedChanged;
+    if (onExpandedChanged != null) {
+      onExpandedChanged(!_isExpanded);
+    } else {
+      setState(() => _expanded = !_expanded);
+    }
+  }
 
   @override
   void didUpdateWidget(covariant ExpandableText oldWidget) {
@@ -61,7 +79,7 @@ class ExpandableTextState extends State<ExpandableText> {
       child: Semantics(
         container: true,
         child: FocusRingTapTarget(
-          onTap: () => setState(() => _expanded = !_expanded),
+          onTap: _toggle,
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(4.0)),
           ),
@@ -91,7 +109,7 @@ class ExpandableTextState extends State<ExpandableText> {
         }
 
         final l10n = L10n.of(context);
-        if (_expanded) {
+        if (_isExpanded) {
           return Text.rich(
             TextSpan(
               style: style,

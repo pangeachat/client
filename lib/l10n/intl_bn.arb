@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:07.842028",
+    "@@last_modified": "2026-12-30 10:02:55.416911",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -2291,7 +2291,6 @@
     "unreadChatsInApp": "{appname}: {unread} টি পড়া বাকি চ্যাট",
     "noDatabaseEncryption": "এই প্ল্যাটফর্মে ডেটাবেস এনক্রিপশন সমর্থিত নয়",
     "thereAreCountUsersBlocked": "এখন {count} জন ব্যবহারকারী ব্লক করা হয়েছে।",
-    "restricted": "নিষিদ্ধ",
     "knockRestricted": "নক নিষিদ্ধ",
     "goToSpace": "স্থান: {space} এ যান",
     "markAsUnread": "পড়া বাকি হিসেবে চিহ্নিত করুন",
@@ -2416,8 +2415,6 @@
     "holdForInfo": "শব্দের তথ্যের জন্য ক্লিক ও ধরে রাখুন।",
     "gaTooltip": "ব্যাকরণ সহায়তার জন্য L2 ব্যবহার করুন",
     "taTooltip": "অনুবাদ সহায়তার জন্য L2 ব্যবহার করুন",
-    "interactiveTranslatorSliderHeader": "ইন্টারেক্টিভ অনুবাদক",
-    "interactiveGrammarSliderHeader": "ইন্টারেক্টিভ ব্যাকরণ চেকার",
     "waTooltip": "সহায়তা ছাড়াই L2 ব্যবহার",
     "interactiveTranslator": "অনুবাদ সহায়তা",
     "noIdenticalLanguages": "অনুগ্রহ করে ভিন্ন ভিত্তি এবং লক্ষ্য ভাষা নির্বাচন করুন",
@@ -2473,17 +2470,11 @@
     "paymentHistory": "পেমেন্ট ইতিহাস",
     "emptyChatDownloadWarning": "খালি চ্যাট ডাউনলোড করা যাবে না",
     "update": "আপডেট",
-    "toggleImmersionMode": "ইমার্শন মোড",
-    "toggleImmersionModeDesc": "সক্ষম করলে, সব বার্তা আপনার লক্ষ্য ভাষায় প্রদর্শিত হবে। এই সেটিংটি ভাষা বিনিময়ে সবচেয়ে বেশি উপকারী।",
-    "itToggleDescription": "এই ভাষা শেখার টুলটি আপনার মূল ভাষার শব্দগুলি চিহ্নিত করবে এবং আপনাকে সেগুলি আপনার লক্ষ্য ভাষায় অনুবাদ করতে সাহায্য করবে। যদিও বিরল, AI কিছু অনুবাদ ত্রুটি করতে পারে।",
-    "igcToggleDescription": "এই ভাষা শেখার টুলটি আপনার বার্তায় সাধারণ বানান, ব্যাকরণ এবং বিরামচিহ্নের ত্রুটি চিহ্নিত করবে এবং সংশোধনের পরামর্শ দেবে। যদিও বিরল, AI কিছু সংশোধনী ত্রুটি করতে পারে।",
     "originalMessage": "মূল বার্তা",
     "sentMessage": "প্রেরিত বার্তা",
     "useType": "ব্যবহার ধরণ",
     "notAvailable": "উপলব্ধ নয়",
     "taAndGaTooltip": "অনুবাদ সহায়তা এবং ব্যাকরণ সহায়তার জন্য L2 ব্যবহার",
-    "definitionsToolName": "শব্দের সংজ্ঞা",
-    "definitionsToolDescription": "সক্রিয় হলে, নীল রঙে আন্ডারলাইন করা শব্দগুলিতে ক্লিক করে সংজ্ঞা দেখা যায়। বার্তাগুলিতে ক্লিক করে সংজ্ঞা অ্যাক্সেস করুন।",
     "welcomeBack": "ফিরে আসায় স্বাগতম! আপনি যদি ২০২৩-২০২৪ পাইলটের অংশ হয়ে থাকেন, তবে আমাদের সাথে যোগাযোগ করুন আপনার বিশেষ পাইলট সাবস্ক্রিপশনের জন্য। আপনি যদি একজন শিক্ষক হন যিনি (অথবা আপনার প্রতিষ্ঠান) আপনার ক্লাসের জন্য লাইসেন্স কিনেছেন, তবে আমাদের সাথে যোগাযোগ করুন আপনার শিক্ষক সাবস্ক্রিপশনের জন্য।",
     "promotionalSubscriptionDesc": "আপনার বর্তমানে একটি আজীবন প্রচারমূলক সাবস্ক্রিপশন রয়েছে। আপনার সাবস্ক্রিপশন পরিবর্তনের জন্য support@pangea.chat এ বার্তা পাঠান।",
     "originalSubscriptionPlatform": "{purchasePlatform} এর মাধ্যমে কেনা সাবস্ক্রিপশন",
@@ -2744,7 +2735,6 @@
     "defaultSubscription": "পাঞ্জিয়া চ্যাট সাবস্ক্রিপশন",
     "freeTrial": "ফ্রি ট্রায়াল",
     "total": "মোট: ",
-    "noDataFound": "কোন ডেটা পাওয়া যায়নি",
     "bestCorrectionFeedback": "এটাই সঠিক!",
     "distractorFeedback": "এটি পুরোপুরি সঠিক নয়।",
     "bestAnswerFeedback": "এটি সঠিক!",
@@ -2860,9 +2850,7 @@
     "excelFile": "এক্সেল",
     "fileType": "ফাইলের ধরন",
     "download": "ডাউনলোড করুন",
-    "analyticsNotAvailable": "ব্যবহারকারীর বিশ্লেষণ উপলব্ধ নয়",
     "downloading": "ডাউনলোড হচ্ছে...",
-    "failedFetchUserAnalytics": "ব্যবহারকারীর বিশ্লেষণ ডাউনলোড করতে ব্যর্থ হয়েছে",
     "whatIsTheMorphTag": "'{wordForm}' এর {morphologicalFeature} কী?",
     "dataAvailable": "ডেটা উপলব্ধতা",
     "available": "উপলব্ধ",
@@ -2954,24 +2942,14 @@
     "introductions": "পরিচিতি",
     "announcements": "ঘোষণাগুলি",
     "activities": "ক্রিয়াকলাপ",
-    "access": "প্রবেশ",
-    "howSpaceCanBeFound": "এই কোর্সটি কিভাবে খুঁজে পাওয়া যাবে",
     "private": "ব্যক্তিগত",
-    "cannotBeFoundInSearch": "খুঁজে পাওয়া যাবে না",
     "public": "পাবলিক",
-    "visibleToCommunity": "\"ফাইন্ড এ কোর্স\" এর মাধ্যমে বৃহত্তর পাঞ্জিয়া চ্যাট সম্প্রদায়ের জন্য দৃশ্যমান",
-    "howSpaceCanBeJoined": "এই কোর্সে কিভাবে যোগদান করবেন",
-    "canBeFoundVia": "পাওয়া যেতে পারে:",
-    "canBeFoundViaInvitation": "• আমন্ত্রণ",
-    "canBeFoundViaCodeOrLink": "• কোড বা লিঙ্ক",
-    "canBeFoundViaKnock": "• যোগদানের অনুরোধ এবং অ্যাডমিনের অনুমোদন",
     "sendActivities": "কার্যকলাপ পাঠান",
     "directMessage": "ডাইরেক্ট মেসেজ",
     "newDirectMessage": "নতুন ডাইরেক্ট মেসেজ",
     "speakingExercisesTooltip": "বলা",
     "duration": "সময়কাল",
     "transcriptionFailed": "অডিও ট্রান্সক্রিপশন ব্যর্থ হয়েছে",
-    "aUserIsKnocking": "1 ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "usersAreKnocking": "{users} ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "failedToFetchTranscription": "ট্রান্সক্রিপশন আনতে ব্যর্থ হয়েছে",
     "deleteEmptySpaceDesc": "কোর্সটি সব অংশগ্রহণকারীর জন্য মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।",
@@ -2993,9 +2971,7 @@
     "check": "পরীক্ষা করুন",
     "unableToFindRoom": "সেই কোডের সাথে কোনও চ্যাট বা কোর্স পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "numCompletedActivities": "সম্পন্ন ক্রিয়াকলাপের সংখ্যা",
-    "viewingAnalytics": "{visible}/{users} বিশ্লেষণ দেখছেন",
     "request": "অনুরোধ",
-    "requestAll": "সব অনুরোধ করুন",
     "confirmMessageUnpin": "আপনি কি নিশ্চিত যে আপনি এই বার্তা আনপিন করতে চান?",
     "pending": "বিচারাধীন",
     "inactive": "অচল",
@@ -3003,10 +2979,6 @@
     "finishedTheActivity": "🎯 {username} এই কার্যক্রম শেষ করেছেন",
     "activitySummaryError": "কার্যক্রমের সারাংশ উপলব্ধ নয়",
     "requestSummaries": "সারাংশের জন্য অনুরোধ করুন",
-    "requestAccessTitle": "বিশ্লেষণ অ্যাক্সেসের জন্য অনুরোধ করবেন?",
-    "requestAccessDesc": "আপনি কি অংশগ্রহণকারীদের বিশ্লেষণ দেখার জন্য অ্যাক্সেসের জন্য অনুরোধ করতে চান?\n\nযদি অংশগ্রহণকারীরা সম্মত হন, এই কোর্সের অ্যাডমিনরা দেখতে পারবেন:\n    • মোট শব্দভাণ্ডার\n    • মোট ব্যাকরণ ধারণা\n    • সম্পন্ন কার্যক্রমের মোট সেশন\n    • ব্যবহৃত নির্দিষ্ট ব্যাকরণ ধারণাগুলি, সঠিক ও ভুল\n\nতারা দেখতে পারবেন না:\n    • কোর্সের বাইরে চ্যাটে বার্তা\n    • শব্দভাণ্ডার তালিকা",
-    "analyticsInactiveTitle": "নিষ্ক্রিয় ব্যবহারকারীদের জন্য অনুরোধ পাঠানো যায়নি",
-    "analyticsInactiveDesc": "নিষ্ক্রিয় ব্যবহারকারীরা যারা এই বৈশিষ্ট্য চালু হওয়ার পর থেকে লগইন করেননি, তারা আপনার অনুরোধ দেখবে না।\n\nতাদের ফিরে আসার পরে 'অনুরোধ' বোতাম দেখা যাবে। আপনি পরে তাদের নামের নিচে থাকা 'অনুরোধ' বোতামে ক্লিক করে আবার পাঠাতে পারেন।",
     "accessRequestedTitle": "বিশ্লেষণ অ্যাক্সেস অনুরোধ",
     "accessRequestedDesc": "অ্যাডমিন(গুলি) অনুরোধ করছে: {admin} \n\n“{space}” থেকে অ্যাডমিনরা আপনার শেখার বিশ্লেষণ দেখতে অনুরোধ করছে।\n\nযদি আপনি সম্মত হন, তারা আপনার:\n    • মোট শব্দভাণ্ডার\n    • মোট ব্যাকরণ ধারণা\n    • মোট কার্যকলাপ সেশন সম্পন্ন\n    • সঠিক এবং ভুলভাবে ব্যবহৃত নির্দিষ্ট ব্যাকরণ ধারণাগুলি দেখতে সক্ষম হবে\n\nতারা আপনার দেখতে সক্ষম হবে না:\n    • কোর্সের বাইরে চ্যাটে বার্তা\n    • শব্দভাণ্ডার তালিকা",
     "adminRequestedAccess": "অ্যাডমিনরা আপনার বিশ্লেষণ দেখতে অনুরোধ করেছে।",
@@ -3022,8 +2994,7 @@
     "inviteDesc": "ব্যবহারকারীর নাম, কোড বা লিঙ্কের মাধ্যমে",
     "editCourseDesc": "এখানে আপনি কোর্সের শিরোনাম, বিবরণ ইত্যাদি সম্পাদনা করতে পারেন।",
     "permissionsDesc": "অনুমতিসমূহ সেট করুন যেমন কারা আমন্ত্রণ জানাতে পারে, বার্তা পাঠাতে পারে, চ্যাট তৈরি করতে পারে, ইত্যাদি।",
-    "accessDesc": "আপনি আপনার কোর্সকে বিশ্বব্যাপী উন্মুক্ত করতে পারেন! অথবা, আপনার কোর্সকে ব্যক্তিগত এবং নিরাপদ করে তুলুন।",
-    "deleteDesc": "শুধুমাত্র অ্যাডমিনরা কোর্স মুছে দিতে পারেন। এটি একটি ধ্বংসাত্মক ক্রিয়া যা সমস্ত ব্যবহারকারীকে সরিয়ে দেয় এবং কোর্সের মধ্যে নির্বাচিত সমস্ত চ্যাট মুছে দেয়। সাবধানতার সাথে এগিয়ে যান।",
+    "deleteDesc": "শুধুমাত্র কোর্সের মালিক একটি কোর্স মুছে ফেলতে পারেন। এটি একটি ধ্বংসাত্মক পদক্ষেপ যা সমস্ত ব্যবহারকারীকে সরিয়ে দেয় এবং কোর্সের মধ্যে নির্বাচিত সমস্ত চ্যাট মুছে ফেলে। সাবধানে এগিয়ে যান।",
     "whatNow": "এখন কি?",
     "chooseNextActivity": "আপনার পরবর্তী কার্যকলাপ নির্বাচন করুন!",
     "letsGo": "চলুন",
@@ -3035,7 +3006,6 @@
     "inviteFriends": "বন্ধুদের আমন্ত্রণ জানান",
     "waitNotDone": "অপেক্ষা করুন, আমি শেষ করিনি!",
     "waitingForOthersToFinish": "অন্যদের শেষ করার জন্য অপেক্ষা করছি...",
-    "generatingSummary": "চ্যাট বিশ্লেষণ এবং ফলাফল তৈরি করা হচ্ছে",
     "pingParticipantsNotification": "{user} ব্যবহারকারীদের খুঁজছেন যাতে {room} এ কার্যকলাপ সেশনে যোগ দিতে পারে",
     "course": "কোর্স",
     "courses": "কোর্সসমূহ",
@@ -3459,10 +3429,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -3999,14 +3965,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4231,22 +4189,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4264,14 +4206,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5333,10 +5267,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5827,15 +5757,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6226,47 +6148,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6291,10 +6177,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6394,22 +6276,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6442,22 +6309,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6536,10 +6387,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6589,10 +6436,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6801,7 +6644,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "কার্যকলাপের আপডেটের জন্য আগামীকাল আবার চেক করুন।",
     "languageMismatchTitle": "ভাষার মিল নেই",
     "languageMismatchDesc": "আপনার লক্ষ্য ভাষা এই কার্যকলাপের ভাষার সাথে মিলছে না। আপনার লক্ষ্য ভাষা আপডেট করবেন?",
     "reportWordIssueTooltip": "শব্দের তথ্য সমস্যা রিপোর্ট করুন",
@@ -6813,10 +6655,6 @@
     "leaveDesc": "এই স্থান এবং এর মধ্যে সমস্ত চ্যাট ছেড়ে দিন",
     "selectAll": "সব নির্বাচন করুন",
     "deselectAll": "সব বাতিল করুন",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6887,7 +6725,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "কোনও ডিএম বা চ্যাট পাওয়া যায়নি। নিশ্চিত করুন যে আপনার অনুসন্ধান সঠিকভাবে বানান করা হয়েছে।",
-    "activityAnalyticsTooltipBody": "এগুলি আপনার পর্যালোচনা এবং অনুশীলনের জন্য সংরক্ষিত কার্যক্রম।",
     "numSavedActivities": "সংরক্ষিত কার্যক্রমের সংখ্যা",
     "saveActivityTitle": "কার্যক্রম সংরক্ষণ করুন",
     "saveActivityDesc": "ভাল কাজ! পরবর্তী পর্যালোচনা এবং অনুশীলনের জন্য এই কার্যক্রমটি সংরক্ষণ করুন",
@@ -7122,10 +6959,6 @@
     "zhTWDisplayName": "চাইনিজ (প্রথাগত)",
     "zuDisplayName": "জুলু",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8324,11 +8157,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "ডিফল্টভাবে, কোর্সগুলি জনসাধারণের জন্য অনুসন্ধানযোগ্য এবং যোগদানের জন্য প্রশাসক অনুমোদনের প্রয়োজন। আপনি যে কোনও সময় এই সেটিংসগুলি সম্পাদনা করতে পারেন।",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "আপনি কোন ভাষা শিখছেন?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8346,11 +8174,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "রেকর্ডিং ব্যর্থ হয়েছে। দয়া করে আপনার অডিও অনুমতিগুলি পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8845,11 +8668,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "ইমেইল বিজ্ঞপ্তি সক্রিয় করুন",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "শিক্ষণ বিশ্লেষণ",
     "@learningAnalytics": {
         "type": "String",
@@ -8866,7 +8684,6 @@
     },
     "welcomeBackLogin": "স্বাগতম ফিরে! আপনি পূর্বে {platform} এর সাথে সাইন ইন করেছিলেন।",
     "emailLoginMethod": "ইমেইল",
-    "clickToAddEmail": "একটি ইমেইল ঠিকানা যোগ করতে এখানে ক্লিক করুন।",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8876,10 +8693,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9203,11 +9016,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "অন্যান্যদের আপনার কোর্স খুঁজে পেতে অনুমতি দিন",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "কখনো একটি চ্যাট মিস করবেন না!",
     "enableNotificationsDesc": "Pangea চ্যাটের জন্য নোটিফিকেশন অনুমোদন করুন এবং আপনার ভাষার বন্ধুদের সাথে সংযুক্ত থাকুন!",
     "enableNotifications": "নোটিফিকেশন অনুমোদন করুন",
@@ -9300,7 +9108,6 @@
     },
     "readingAssistanceTutorialCollectToken": "শিখতে আরও জানার জন্য শব্দ নির্বাচন করুন",
     "requireAnalyticsAccessTitle": "যোগ দিতে বিশ্লেষণ অ্যাক্সেস প্রয়োজন",
-    "requireAnalyticsAccessDesc": "অংশগ্রহণকারীদের এই কোর্সে যোগ দিতে তাদের শেখার বিশ্লেষণে অ্যাক্সেস দিতে হবে",
     "analyticsAccessNoticeTitle": "বিশ্লেষণ অ্যাক্সেস প্রয়োজন",
     "analyticsAccessNoticeDesc": "এই কোর্সে যোগ দিয়ে, আপনি প্রশাসকদের আপনার শেখার বিশ্লেষণে অ্যাক্সেস দিতে সম্মত হন।",
     "@readingAssistanceTutorialCollectToken": {
@@ -9308,10 +9115,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9472,16 +9275,11 @@
     },
     "chatDownloadDesc": "পূর্ণ বার্তা ইতিহাস ডাউনলোড করে, প্রেরক, পাঠানোর তারিখ, মূল বার্তা, পাঠানো বার্তা এবং ব্যবহার প্রকার সহ।",
     "analyticsDownloadDesc": "নির্বাচিত ভাষার জন্য ব্যক্তিগত শব্দভাণ্ডার এবং ব্যাকরণ বিশ্লেষণ ডাউনলোড করে।",
-    "courseAnalyticsDownloadDesc": "নির্বাচিত ভাষায় সমস্ত কোর্স অংশগ্রহণকারীদের জন্য শেয়ার করা বিশ্লেষণের সাথে লেমা এবং ব্যাকরণ ব্যবহারের ডাউনলোড করে।",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9549,28 +9347,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "উচ্চারণের সরঞ্জাম",
-    "audioTranscription": "এআই অডিও ট্রান্সক্রিপশন",
-    "visualLearnerSupport": "ভিজ্যুয়াল লার্নার সাপোর্ট",
-    "instantWritingTranslation": "তাত্ক্ষণিক লেখার অনুবাদ",
     "personalizedPracticeExercises": "ব্যক্তিগতকৃত অনুশীলন কার্যক্রম",
     "vocabularyFlashcards": "শব্দভাণ্ডার ফ্ল্যাশকার্ড",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9903,7 +9681,6 @@
     },
     "pageLabel": "{title} পৃষ্ঠা",
     "closeHint": "বন্ধ করার ইঙ্গিত",
-    "starListLabel": "সংরক্ষিত কার্যক্রম এবং তারা",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9913,10 +9690,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10016,7 +9789,6 @@
     "welcome": "স্বাগতম",
     "courseRequest": "কোর্সের অনুরোধ",
     "onboarding": "অনবোর্ডিং",
-    "selectImageFromDevice": "ডিভাইস থেকে ছবি নির্বাচন করুন",
     "dinoAvatarLabel": "সানগ্লাস পরা একটি ডাইনোসর",
     "bearAvatarLabel": "একটি বন্ধুত্বপূর্ণ ভাল্লুক",
     "squidAvatarLabel": "একটি হেডফোন পরা স্কুইড",
@@ -10051,10 +9823,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10176,8 +9944,8 @@
     "rateActivityThanks": "আপনার মতামতের জন্য ধন্যবাদ!",
     "activityRatingMeterLabel": "{percent}% ইতিবাচক ({count, plural, =1{১টি রেটিং} other{{count}টি রেটিং}})",
     "newActivityBadge": "নতুন",
-    "exitVocabPracticeSession": "আপনার বর্তমান শব্দভান্ডার অনুশীলন সেশনের অগ্রগতি সংরক্ষণ করা হবে না।",
-    "exitGrammarPracticeSession": "আপনার বর্তমান ব্যাকরণ অনুশীলন সেশনের অগ্রগতি সংরক্ষণ করা হবে না।",
+    "exitVocabPracticeSession": "এটি আপনার বর্তমান শব্দভান্ডার অনুশীলন শেষ করবে। আপনি যে XP অর্জন করেছেন তা আপনার কাছে থাকবে, তবে শেষ করার জন্য কোনো বোনাস পাবেন না।",
+    "exitGrammarPracticeSession": "এটি আপনার বর্তমান ব্যাকরণ অনুশীলন শেষ করবে। আপনি যে XP অর্জন করেছেন তা আপনার কাছে থাকবে, তবে শেষ করার জন্য কোনো বোনাস পাবেন না।",
     "activityFilterButtonsLabel": "স্তর, খেলোয়াড় এবং স্থিতি ফিল্টার বোতাম",
     "mapFilterAllLevels": "সব স্তর",
     "mapFilterAllPlayers": "সব খেলোয়াড়",
@@ -10211,7 +9979,6 @@
     "readAloudNoVoiceAndroid": "আপনার ডিভাইসে এখনও উচ্চ-মানের {language} ভয়েস নেই। আপনার টেক্সট-টু-স্পিচ ইঞ্জিনের জন্য ভয়েস ডেটা ইনস্টল করুন, তারপর আবার চেষ্টা করুন।",
     "readAloudOpenVoiceSettings": "ভয়েস সেটিংস খুলুন",
     "streamingSttDegradedLiveBanner": "লাইভ ট্রান্সক্রিপশন একটি ব্যাকআপ পরিষেবাতে চলছে। গুণমান ভিন্ন হতে পারে, অনুগ্রহ করে লেখাটি পরীক্ষা করুন।",
-    "streamingSttDegradedToBatchBanner": "লাইভ ট্রান্সক্রিপশন এই মুহূর্তে উপলব্ধ নয়। আপনার বার্তাটি লাইভ এডিটিং ছাড়াই স্ট্যান্ডার্ড পদ্ধতিতে প্রতিলিপি করা হয়েছে। আমরা এটি পুনরুদ্ধার করার জন্য কাজ করছি।",
     "streamingSttLanguageUnsupportedBanner": "এই ভাষার জন্য লাইভ ট্রান্সক্রিপশন এখনও উপলব্ধ নয়। আমরা এটি নিয়ে কাজ করছি।",
     "formLabel": "{name} ফর্ম",
     "botDisplayName": "প্যানজিয়া বট",
@@ -10233,7 +10000,6 @@
     "selectImageLabel": "ছবি নির্বাচন করুন",
     "userSearchTagsLabel": "অনুসন্ধান করুন...",
     "courseDetails": "কোর্সের বিবরণ",
-    "objective": "উদ্দেশ্য",
     "pingedLabel": "পিং করা হয়েছে",
     "mapFilterPlayerCount": "{count} জন খেলোয়াড়",
     "practiceFeedbackButtonTooltip": "এই অনুশীলনে একটি সমস্যা রিপোর্ট করুন",
@@ -10248,7 +10014,7 @@
     "audioOnMessageClickToolName": "মেসেজে ক্লিক করলে",
     "audioOnMessageClickDescription": "একটি মেসেজে ক্লিক করলে আপনার লক্ষ্য ভাষায় সেটি জোরে জোরে পড়ুন।",
     "audioSettingDisabledTitle": "{toolName} অডিও নিষ্ক্রিয় করা হয়েছে",
-    "audioSettingDisabledBody": "আপনি আপনার শেখার সেটিংসে {toolName} অডিও সক্ষম করতে পারেন",
+    "audioSettingDisabledBody": "আপনি আপনার অডিও সেটিংসে {toolName} অডিও সক্ষম করতে পারেন",
     "audioSettingDisabledEnable": "সক্ষম করুন",
     "rejoinedTheActivity": "🔄 {username} এই কার্যকলাপে পুনরায় যোগদান করেছেন",
     "shareAnalytics": "অ্যানালিটিক্স শেয়ার করুন",
@@ -10274,11 +10040,6 @@
     "courseSectionLearning": "শিক্ষাগ্রহন",
     "showMore": "আরও দেখান",
     "showLess": "কম দেখান",
-    "countNewMessages": "{count, plural, =1{১টি নতুন বার্তা} other{{count}টি নতুন বার্তা}}",
-    "markAllRead": "সবগুলো পঠিত হিসেবে চিহ্নিত করুন",
-    "usersAreTryingToJoinCourse": "ব্যবহারকারীরা আপনার কোর্সে যোগদানের চেষ্টা করছেন",
-    "denyAllUsers": "সমস্ত ব্যবহারকারীকে প্রত্যাখ্যান করুন",
-    "denyAllKnocksDescription": "এই ব্যবহারকারীদের কোর্স থেকে প্রত্যাখ্যান করা হবে। তারা যেকোনো সময় আবার যোগদানের চেষ্টা করতে পারে।",
     "courseNameHint": "কোর্সের নাম",
     "typeCourseCodeToConfirm": "নিশ্চিত করতে, নিচে কোর্স কোড {code} টাইপ করুন।",
     "typeCourseNameToConfirm": "নিশ্চিত করতে, নিচে কোর্সের নাম {name} টাইপ করুন।",
@@ -10446,7 +10207,6 @@
     "tutorialOpenSessions": "এগুলি এমন কার্যকলাপ যা অন্য লোকেরা খেলছে। চ্যাট করার জন্য একটিতে যোগ দিন, তবে সচেতন থাকুন যে তারা অবিলম্বে সাড়া নাও দিতে পারে।",
     "tutorialActivityRoles": "এগুলি এমন ভূমিকা যা আপনি এই কার্যকলাপে খেলতে পারেন। আপনার আগ্রহের একটি বেছে নিন!",
     "unlockActivitySummaries": "ক্রিয়াকলাপের সারাংশ আনলক করুন",
-    "upNext": "এরপর",
     "writingAssistanceSuggestion": "পরামর্শ",
     "errorFetchingWordInfo": "শব্দের তথ্য আনতে ব্যর্থ হয়েছে",
     "contentCreatedBy": "তৈরি করেছেন",
@@ -10534,17 +10294,9 @@
     "reportSent": "রিপোর্ট পাঠানো হয়েছে",
     "reportNotSent": "আপনার রিপোর্ট পাঠানো যায়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "reportPointerMessage": "{courseName}-এ একটি মেসেজ রিপোর্ট করা হয়েছে — সেফটি দেখুন",
-    "learningObjective": "শেখার উদ্দেশ্য",
-    "learningObjectives": "শেখার উদ্দেশ্যগুলি",
-    "missionNofM": "{count}টির মধ্যে {index} নম্বর মিশন",
-    "xpTowardObjective": "এই উদ্দেশ্যের জন্য {threshold} XP-এর মধ্যে {xp} XP",
     "xpOfThreshold": "{threshold} XP-এর মধ্যে {xp} XP",
     "courseComplete": "কোর্স সম্পূর্ণ!",
-    "courseCompleteDesc": "আপনি এই কোর্সের সব {count}টি উদ্দেশ্য সম্পন্ন করেছেন। যা শিখেছেন, তা ধরে রাখতে অনুশীলন চালিয়ে যান।",
-    "practiceObjective": "এই উদ্দেশ্যটি অনুশীলন করুন",
     "otherActivities": "অন্যান্য কার্যকলাপ",
-    "objectiveCircleComplete": "মিশন {index}: সম্পূর্ণ",
-    "objectiveCircleUpNext": "মিশন {index}: এরপর",
     "useActivityImageAsChatBackground": "চ্যাট ব্যাকগ্রাউন্ড হিসেবে অ্যাক্টিভিটি ইমেজ ব্যবহার করুন",
     "andCertifyIMeetTheMinimumAge": " এবং প্রত্যয়ন করি যে আমার বয়স কমপক্ষে ১৩ বছর, অথবা আমার দেশে প্রয়োজনীয় ন্যূনতম বয়স যদি তার বেশি হয়।",
     "filteredNetworkBlockedTitle": "এই নেটওয়ার্কটি প্যানগিয়া চ্যাট ব্লক করছে",
@@ -10564,8 +10316,6 @@
     "filteredNetworkMapBlocked": "এই নেটওয়ার্ক ম্যাপ ব্লক করে।",
     "callFullScreenTitle": "কলগুলি পূর্ণ স্ক্রিনে রিং করতে দিন",
     "callFullScreenMessage": "Pangea Chat বন্ধ থাকা অবস্থায় একটি কল এসেছিল, কিন্তু আপনার ফোন এর জন্য শুধুমাত্র একটি ছোট বিজ্ঞপ্তি দেখাতে পেরেছিল। পূর্ণ-স্ক্রিন কলগুলির অনুমতি দিন যাতে পরবর্তী কলটি আপনার পুরো স্ক্রিনে রিং করে, এমনকি যখন আপনার ফোন লক থাকে তখনও।",
-    "callMicrophoneTitle": "কলের জন্য আপনার মাইক্রোফোন ব্যবহার করুন",
-    "callMicrophoneMessage": "Pangea Chat-এর কলের জন্য আপনার মাইক্রোফোন প্রয়োজন, যার মধ্যে লক স্ক্রিন থেকে উত্তর দেওয়া কলও রয়েছে।",
     "callMicrophoneOffTitle": "আপনার কল সংযুক্ত হয়নি",
     "callMicrophoneOffMessage": "Pangea Chat আপনার মাইক্রোফোন ব্যবহার করতে পারছে না। সেটিংসে এটি চালু করতে ট্যাপ করুন।",
     "goalsCompletedOfTotal": "{total} লক্ষ্যের মধ্যে {earned}টি সম্পন্ন হয়েছে",
@@ -10594,7 +10344,6 @@
     "offlinePracticeNote": "অফলাইন। আপনি ফিরে এলে আপনার উত্তর আপলোড হবে।",
     "offlinePracticeSavedNote": "এই ডিভাইসে সংরক্ষিত। আপনি অনলাইনে ফিরে এলে আপনার XP আপলোড হবে।",
     "offlinePracticeNothingSaved": "অফলাইনে অনুশীলন করার জন্য এই ডিভাইসে পর্যাপ্ত ডেটা সেভ করা নেই। আপনি যখন আবার অনলাইন হবেন তখন আবার চেষ্টা করুন।",
-    "missionNumber": "মিশন {index}",
     "xpToYourStar": "আপনার তারার জন্য {xp} XP",
     "missionStarEarned": "তারা অর্জিত হয়েছে!",
     "xpFromChats": "চ্যাট {xp}",
@@ -10603,8 +10352,6 @@
     "playMission": "খেলুন",
     "wordCount": "{count, plural, =1{1টি শব্দ} other{{count}টি শব্দ}}",
     "continueActivity": "চালিয়ে যান",
-    "noObjectiveActivitiesYet": "আপনি এখনও এই লক্ষ্যের জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
-    "objectiveNotInYourCourses": "এই লক্ষ্য আপনার কোনো কোর্সে নেই।",
     "objectiveActivityCount": "{count, plural, =0{এখনও কোনো কার্যকলাপ নেই} =1{1টি কার্যকলাপ খেলা হয়েছে} other{{count}টি কার্যকলাপ খেলা হয়েছে}}",
     "activityCompleted": "সম্পন্ন হয়েছে",
     "completedTimes": "{count} বার সম্পন্ন হয়েছে",
@@ -10612,8 +10359,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "কথোপকথন {xp}",
     "xpIncludingGoals": "লক্ষ্য থেকে {xp} সহ",
-    "missionOtherLanguageNotice": "এই মিশনটি {language} ভাষার একটি কোর্স থেকে নেওয়া হয়েছে। এতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
-    "missionLanguageMismatchDesc": "এই মিশনটি {language} ভাষার একটি কোর্স থেকে নেওয়া হয়েছে। আপনার লক্ষ্য ভাষা কি {language}-এ পরিবর্তন করবেন?",
     "xpBySkillTitle": "দক্ষতা অনুসারে",
     "missionNextActivity": "পরবর্তী কার্যকলাপ",
     "missionContinueActivity": "কার্যকলাপ চালিয়ে যান",
@@ -10623,7 +10368,6 @@
     "otherCoursesSessions": "অন্যান্য কোর্স ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP অর্জিত হয়েছে",
-    "currentMission": "বর্তমান মিশন",
     "constructUseCorRADesc": "উচ্চস্বরে পড়া হয়েছে এবং শোনা গেছে",
     "constructUseIncRADesc": "উচ্চস্বরে পড়া হয়েছে, কিন্তু শোনা যায়নি",
     "hearItFirstToolName": "প্রথমে শুনুন",
@@ -10635,39 +10379,25 @@
     "readAloudHeardAll": "প্রতিটি শব্দ শোনা গেছে!",
     "readAloudNotHeard": "{count, plural, =1{১টি শব্দ শোনা যায়নি} other{{count}টি শব্দ শোনা যায়নি}}",
     "readAloudTriesLeft": "{count, plural, =1{১টি চেষ্টা বাকি} other{{count}টি চেষ্টা বাকি}}",
-    "readAloudHeardTranscript": "শোনা গেছে: {transcript}",
     "readAloudTranscribeFailed": "আপনার রেকর্ডিং প্রতিলিপি করা যায়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "readAloudMicUnavailable": "কোনো মাইক্রোফোন উপলব্ধ নেই, তাই এই শব্দটি একটি অর্থ অনুশীলন হিসাবে ব্যবহৃত হবে।",
     "readAloudExample": "উদাহরণ",
     "readAloudStartOver": "আবার শুরু করুন",
     "readAloudStarting": "মাইক্রোফোন প্রস্তুত করা হচ্ছে…",
     "readAloudListening": "শুনছি…",
-    "readAloudTake": "নিন {number}",
     "videoWontPlayHere": "এই ভিডিওটি এখানে চলবে না।",
     "watchOnYoutube": "ইউটিউবে দেখুন",
-    "xpTowardMission": "এই মিশনে {xp} XP",
     "practiceStartWordCount": "{count, plural, =1{অনুশীলনের জন্য শব্দ} other{অনুশীলনের জন্য শব্দ}}",
     "practiceStartGrammarCount": "{count, plural, =1{অনুশীলনের জন্য ব্যাকরণ বিষয়} other{অনুশীলনের জন্য ব্যাকরণ বিষয়}}",
     "practiceStartExerciseTypes": "অনুশীলনের প্রকারভেদ",
     "analyticsSharedOnJoin": "{course} এর আপনার শিক্ষকরা এখন আপনার শেখার অগ্রগতি দেখতে পারবেন।",
     "sharedAnalyticsTitle": "শেয়ার করা শেখার অগ্রগতি",
     "sharedAnalyticsDesc": "এই কোর্সগুলোর শিক্ষকরা আপনার শেখার অগ্রগতি দেখতে পারবেন। শেয়ার করা বন্ধ করতে একটি কোর্স ত্যাগ করুন।",
+    "sharedAnalyticsDescNoLeave": "এই কোর্সগুলোর শিক্ষকরা আপনার শেখার অগ্রগতি দেখতে পারবেন।",
     "sharedAnalyticsNone": "আপনি কোনো কোর্সের সাথে আপনার শেখার অগ্রগতি শেয়ার করছেন না।",
     "sharedAnalyticsOthersTitle": "অন্যান্য যারা আপনার অগ্রগতি দেখতে পারে",
     "removeAnalyticsAccess": "অ্যাক্সেস সরান",
     "removeAnalyticsAccessDesc": "{name} আর আপনার শেখার অগ্রগতি দেখতে পারবে না।",
     "suggestMobileSignInSameAccount": "তারপর এই অ্যাকাউন্ট দিয়ে অ্যাপে সাইন ইন করুন।",
-    "focusMission": "এই মিশনের কার্যকলাপে মনোযোগ দিন",
-    "missionNotYetOpen": "এখনও খোলা হয়নি",
-    "objectiveCircleClosed": "মিশন {index}, এখনও খোলা হয়নি",
-    "missionOpensOn": "{date} এ খুলবে",
-    "missionOpensAfter": "মিশন {index} এর পর খুলবে",
-    "enterCityEarly": "আগে প্রবেশ করুন",
-    "enterCityEarlyTitle": "{city} এ আগে প্রবেশ করবেন?",
-    "enterCityEarlyBody": "এই শহরটি আপনার জন্য এখনও খোলা হয়নি। ক্লাসের আগে ভ্রমণ করার একটি খরচ আছে; এর খরচ এখনও নির্ধারণ করা হচ্ছে, তাই আপাতত কিছু চার্জ করা হবে না।",
-    "worldShipLabel": "{city} এর একটি কোর্স, {course}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, পরিদর্শন করা হয়েছে",
     "botJoinsIn": "{duration}-এর মধ্যে প্যানগিয়া বট যোগ দেবে",
     "botIsJoining": "প্যানগিয়া বট যোগ দিচ্ছে…",
     "playWithBotNowTitle": "এখনই প্যানগিয়া বটের সাথে খেলবেন?",
@@ -10675,6 +10405,343 @@
     "keepWaiting": "অপেক্ষা করুন",
     "botTookSeatAfterAnHour": "এই সেশনটি এক ঘন্টার জন্য খোলা ছিল, তাই প্যানগিয়া বট খালি আসনটি নিয়েছে।",
     "botTookSeatAfterADay": "এই সেশনটি একদিনের বেশি সময় ধরে খোলা ছিল, তাই প্যানগিয়া বট খালি আসনটি নিয়েছে। শুরু করতে একটি বার্তা পাঠান।",
+    "seatInviteTitle": "{course}-এ যোগ দিন",
+    "seatInviteYourCourse": "আপনার কোর্স",
+    "seatInviteEmailHint": "আপনার ক্লাস যাতে আপনাকে খুঁজে পায়, তার জন্য {email} ব্যবহার করুন।",
+    "seatInviteClaimed": "আপনি {course}-এ আছেন।",
+    "seatInvitePendingApproval": "আপনার শিক্ষকের অনুমোদনের জন্য অপেক্ষা করা হচ্ছে।",
+    "seatInviteDenied": "আপনার শিক্ষক এই অ্যাকাউন্টের জন্য কোর্সটি অনুমোদন করেননি। আপনি এখনও ক্লাস কোড ব্যবহার করতে পারেন।",
+    "yourTeacher": "আপনার শিক্ষক",
+    "seatInviteNotLive": "এই আমন্ত্রণটি আর উপলব্ধ নেই। আপনি এখনও ক্লাস কোড ব্যবহার করতে পারেন।",
+    "seatInviteAlreadyClaimed": "আপনি অন্য একটি আমন্ত্রণ ব্যবহার করে ইতিমধ্যেই এই কোর্সে যোগ দিয়েছেন।",
+    "seatInviteFailed": "আমরা আমন্ত্রণটি খুলতে পারিনি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
+    "subscriptionGracePeriodEndsOn": "পেমেন্ট ব্যর্থ হয়েছে। গ্রেস পিরিয়ড শেষ হবে {date}-এ",
+    "changeBaseLanguageTitle": "বেস ভাষা পরিবর্তন করবেন?",
+    "changeBaseLanguageDesc": "অ্যাপের মেনু এবং বোতামগুলি {language}-এ পরিবর্তিত হবে।",
+    "accountSetupFailedHelp": "আমরা আপনার অ্যাকাউন্ট সেট আপ করা শেষ করতে পারিনি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন, অথবা লগ আউট করুন এবং পরে সাইন ইন করুন।",
+    "onboardingOfflineError": "আপনি অফলাইন আছেন। অনলাইন হওয়ার পর আবার চেষ্টা করুন।",
+    "activitySavedTo": "অ্যাক্টিভিটি {page}-এ সেভ করা হয়েছে",
+    "joinCodeSaved": "কোড {code} সংরক্ষিত হয়েছে",
+    "joinCodeSavedExplanation": "সাইন আপ করুন অথবা লগ ইন করুন এবং আমরা আপনাকে যোগ করব।",
+    "discussionLabel": "আলোচনা",
+    "discussionCardSemantics": "আলোচনা: {title}",
+    "discussionJoined": "যোগদান করেছেন",
+    "discussionAnswered": "উত্তর দেওয়া হয়েছে",
+    "joinTheDiscussion": "আলোচনায় যোগ দিন",
+    "discussionClassmatesInRoom": "{count, plural, =1{১ জন সহপাঠী এই আলোচনায় আছেন} other{{count} জন সহপাঠী এই আলোচনায় আছেন}}",
+    "discussionStartIt": "এই আলোচনা শুরু করার প্রথম ব্যক্তি হন",
+    "discussionRemoved": "আপনি এই আলোচনায় যোগ দিতে পারবেন না।",
+    "discussionJoinArriving": "আপনি যোগ দিয়েছেন! আলোচনাটি আসার সাথে সাথেই খুলে যাবে।",
+    "canDoAnalyticsTooltipBody": "কার্যকলাপ এবং অনুশীলন XP যোগ করে।\nএকটি {canDo}-এ {xp} XP অর্জন করলে 1টি তারকা পাওয়া যায়।",
+    "canDoStarListLabel": "{canDos} এবং সংরক্ষিত কার্যকলাপ",
+    "canDoNofM": "{canDo} {count} এর মধ্যে {index}",
+    "xpOfThresholdTowardCanDo": "এই {canDo} এর জন্য {threshold} XP এর মধ্যে {xp} XP",
+    "courseCompleteCanDosDesc": "আপনি এই কোর্সের সমস্ত {count} {canDos} সম্পন্ন করেছেন। আপনি যা শিখেছেন তা ধরে রাখতে অনুশীলন চালিয়ে যান।",
+    "practiceCanDo": "এই {canDo} অনুশীলন করুন",
+    "canDoCircleComplete": "{canDo} {index}: সম্পূর্ণ",
+    "canDoCircleUpNext": "{canDo} {index}: এরপর",
+    "canDoOtherLanguageNotice": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। এটিতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
+    "canDoLanguageMismatchDesc": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। আপনার লক্ষ্য ভাষা {language} এ পরিবর্তন করবেন?",
+    "noCanDoActivitiesYet": "আপনি এখনও এই {canDo} এর জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
+    "canDoNotInYourCourses": "এই {canDo} আপনার কোনো কোর্সে নেই।",
+    "currentCanDo": "বর্তমান {canDo}",
+    "xpGainedTowardCanDo": "এই {canDo} এর জন্য {xp} XP",
+    "endActivityGoalsLeftTitle": "ক্রিয়াকলাপ শেষ করবেন?",
+    "endActivityGoalsLeftMessage": "আপনার কিছু লক্ষ্য সম্পন্ন হিসাবে চিহ্নিত করা হয়নি।",
+    "endActivityFinishedAllGoals": "আমি আমার সমস্ত লক্ষ্য শেষ করেছি",
+    "endActivityJustEnd": "যাইহোক শেষ করুন",
+    "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।",
+    "emptyCoursePlan": "এই কোর্সটিতে এখনও কোনো কার্যকলাপ নেই",
+    "practiceChooseAType": "শুরু করতে একটি অনুশীলনের ধরন বেছে নিন",
+    "protectedUnavailable": "এটি এখন উপলব্ধ নেই, পরে আবার চেষ্টা করুন।",
+    "managedByCourse": "{course} দ্বারা পরিচালিত",
+    "graduatedTitle": "স্নাতক হয়েছেন",
+    "sessionFinished": "অনেক দেরি হয়ে গেছে! এই কার্যকলাপটি শেষ হয়ে গেছে।",
+    "scanQrCodeCameraDenied": "Pangea Chat আপনার ক্যামেরা ব্যবহার করতে পারছে না। এর পরিবর্তে আপনার কোড টাইপ করুন, অথবা আপনার ফোনের সেটিংসে ক্যামেরা অ্যাক্সেসের অনুমতি দিন।",
+    "graduatedFromCourse": "আপনি {course} থেকে উত্তীর্ণ হয়েছেন",
+    "graduatedYouKeep": "আপনার লেভেল, তারা আর শব্দভান্ডার আপনার কাছেই থাকবে। আপনি এখনও এই কোর্সের চ্যাটগুলো পড়তে পারবেন।",
+    "graduatedYouCanNow": "আপনি এখন তালিকাভুক্ত কোর্সে যোগ দিতে এবং নিজের সেটিংস বদলাতে পারবেন।",
+    "protectedInCourse": "এই কোর্সে",
+    "protectedOutsideCourse": "এই কোর্সের বাইরে",
+    "protectedCourseChatsControl": "কোর্সের চ্যাট ও সেশন",
+    "protectedOtherCoursesControl": "অন্য কোর্সে যোগ দেওয়া",
+    "graduatedNextCanDo": "আপনার পরবর্তী {canDo}-এ যান",
+    "seatInviteOtherEmailTitle": "{email} ব্যবহার করছেন না?",
+    "seatInviteAppleApprovalNote": "আপনি যদি Apple দিয়ে আপনার ইমেল লুকিয়ে রাখেন, তাহলে আপনার শিক্ষককে এটি অনুমোদন করতে হবে।",
+    "seatInviteOtherEmailApprovalMessage": "আপনি কোর্সে যোগ দেবেন, তবে আপনার শিক্ষককে এই ঠিকানাটি অনুমোদন করতে হবে।",
+    "seatInviteUseInvitedEmail": "{email} ব্যবহার করুন",
+    "seatInviteContinueAnyway": "যাইহোক চালিয়ে যান",
+    "protectedRefusedMessagesOutside": "এই কোর্সের বাইরের মেসেজ বন্ধ আছে।",
+    "protectedRefusedCallsOutside": "এই কোর্সের বাইরের কল বন্ধ আছে।",
+    "protectedRefusedCoursesOutside": "অন্যান্য কোর্সে যোগদান বন্ধ আছে।",
+    "protectedRefusedMessages": "মেসেজ বন্ধ আছে।",
+    "protectedRefusedCalls": "কল বন্ধ আছে।",
+    "protectedRefusedCourseChats": "কোর্স চ্যাট এবং সেশন বন্ধ আছে।",
+    "courseChatsTurnedOff": "কোর্স চ্যাট বন্ধ আছে। এগুলো লক করা থাকবে যতক্ষণ না আবার চালু করা হয় অথবা আপনি গ্র্যাজুয়েট হন।",
+    "protectedRefusedTheirMessages": "এই ব্যক্তির জন্য মেসেজ বন্ধ আছে।",
+    "protectedRefusedTheirCalls": "এই ব্যক্তির জন্য কল বন্ধ আছে।",
+    "protectedRefusedTheirCourseChats": "এই ব্যক্তির জন্য কোর্স চ্যাট এবং সেশন বন্ধ আছে।",
+    "protectedRefusedTheirCourses": "এই ব্যক্তির জন্য অন্যান্য কোর্সে যোগদান বন্ধ আছে।",
+    "callTranscriptReasonNotCarrier": "{name}-এর কলটি তাদের অন্য একটি ডিভাইসে রেকর্ড করা হয়েছিল, এই ডিভাইসে নয়, তাই এই ডিভাইস থেকে কোনো প্রতিলিপি আসেনি।",
+    "callTranscriptReasonTapFailed": "{name}-এর ডিভাইস এই কলের সময় তার নিজস্ব অডিও রেকর্ড করতে পারেনি, তাই সে যা বলেছিল তার কিছুই প্রতিলিপি করা হয়নি।",
+    "callTranscriptReasonTapFailedPartial": "কলের মাঝামাঝি সময়ে {name}-এর ডিভাইস তার নিজস্ব অডিও রেকর্ড করা বন্ধ করে দিয়েছে, তাই সে যা বলেছিল তার বাকি অংশ অনুপস্থিত।",
+    "callTranscriptReasonRecoveredPartial": "কলের সময় {name}-এর ডিভাইসে অ্যাপটি বন্ধ হয়ে গিয়েছিল। বন্ধ হওয়ার আগে যা সেভ করা হয়েছিল কেবল সেটিই এখানে আছে।",
+    "playLevelTitle": "আপনি কিভাবে খেলতে চান?",
+    "playLevelEasy": "সহজ",
+    "playLevelMedium": "মাঝারি",
+    "playLevelHard": "কঠিন",
+    "activityCallFull": "এই কার্যকলাপটি ইতিমধ্যেই পূর্ণ, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
+    "activityCallJoinFailed": "এই কলের জন্য কার্যকলাপটি খোলা যায়নি, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
+    "activityCallIncoming": "কার্যকলাপ: {title}",
+    "activityCallRecordingNotice": "এই কলটি প্রতিলিপি করা হয়েছে এবং কার্যকলাপে সংরক্ষণ করা হয়েছে। শিক্ষক সহ কার্যকলাপের সবাই এটি পড়তে এবং শুনতে পারবে।",
+    "activityCallSaving": "আপনার কল সংরক্ষণ করা হচ্ছে এবং আপনার লক্ষ্যগুলি পরীক্ষা করা হচ্ছে",
+    "activityCallStillSaving": "আপনার কল এখনও সংরক্ষণ করা হচ্ছে। আপনি চলে যেতে পারেন; এটি নিজে থেকেই শেষ হবে।",
+    "activityCallPartner": "কল",
+    "activityCallAgain": "আবার কল করুন",
+    "activityCallAFriend": "একজন বন্ধুকে কল করুন",
+    "activityCallImDone": "আমার হয়ে গেছে",
+    "activityCallPangeaBot": "প্যানজিয়া বটকে কল করুন",
+    "botCallSayHello": "শুরু করতে হ্যালো বলুন",
+    "botCallShowCaptions": "ক্যাপশন",
+    "botCallHideCaptions": "ক্যাপশন লুকান",
+    "botCallRepeatTooltip": "প্যানজিয়া বট তার শেষ লাইনটি আবার, আরও ধীরে ধীরে বলবে",
+    "botCallHint": "ইঙ্গিত",
+    "botCallHintTooltip": "আপনি এরপর যে বাক্যটি বলতে পারেন তা দেখান",
+    "callTimeLeft": "{time} বাকি",
+    "botCallDailyCap": "আপনি আজকের ৩টি বট কল ব্যবহার করেছেন। আগামীকাল আবার চেষ্টা করুন, অথবা একজন বন্ধুকে কল করুন।",
+    "botCallNotThisActivity": "এই কার্যকলাপটি বটের সাথে খেলা যাবে না।",
+    "botCallUnavailable": "বট এই মুহূর্তে কল নিতে পারছে না। শীঘ্রই আবার চেষ্টা করুন।",
+    "activityCallNotScoredTitle": "আপনার কথা স্কোর করা হবে না",
+    "activityCallNotScoredMessage": "একটি কলে আপনি যা বলেন তা স্কোর করার জন্য প্রো প্রয়োজন। আপনি এখনও কল করতে এবং খেলতে পারবেন।",
+    "activityCallAnyway": "যাইহোক কল করুন",
+    "activityCallNotReachable": "তাদের এখনও কল করা যাবে না। তারা অ্যাপটি খোলার পর আবার চেষ্টা করুন।",
+    "activityCallNoFriends": "কল করার জন্য এখনও কোনো পরিচিতি নেই। প্রথমে কারো সাথে কথোপকথন শুরু করুন।",
+    "playLevelEasyDescription": "অনুবাদ, ব্যাকরণ এবং শব্দ সহায়তা সহ পাঠ্য এবং ভয়েস বার্তা।",
+    "playLevelMediumDescription": "শুধুমাত্র শব্দ সহায়তা সহ পাঠ্য এবং ভয়েস বার্তা।",
+    "playLevelHardDescription": "রিয়েলটাইম ভয়েস কল।",
+    "tutorialSequenceTitlePlayLevels": "একটি স্তর নির্বাচন করা হচ্ছে",
+    "tutorialPlayLevels": "উচ্চতর স্তরের অসুবিধায় আরও XP অর্জন করুন।",
+    "proFeatureListening": "শোনার অনুশীলন এবং উচ্চারণ নির্দেশিকা",
+    "proFeatureSpeaking": "প্রামাণিক কথা বলার অনুশীলন",
+    "proFeatureVoiceCalls": "রিয়েলটাইম এআই ভয়েস কল",
+    "proFeatureTranslationGrammar": "ইন্টারেক্টিভ অনুবাদ এবং ব্যাকরণ সহায়তা",
+    "leaveThisActivity": "এই কার্যকলাপ ছেড়ে দেবেন?",
+    "subscriptionFreeUntilNoCard": "{date} পর্যন্ত বিনামূল্যে। কোনো কার্ড নেই, তাই আপনার প্ল্যান তখন শেষ হবে।",
+    "subscriptionNoCardEndsOn": "কোনো কার্ড নেই, তাই আপনার প্ল্যান {date}-এ শেষ হবে।",
+    "subscriptionFullPriceFrom": "{date} থেকে সম্পূর্ণ মূল্য ({price})",
+    "subscriptionFullPriceFromDate": "{date} থেকে সম্পূর্ণ মূল্য",
+    "addACard": "একটি কার্ড যোগ করুন",
+    "fullPriceStruck": "সম্পূর্ণ মূল্য {price}",
+    "goals": "লক্ষ্য",
+    "activityQuestions": "প্রশ্নাবলী",
+    "goalXpEach": "প্রতিটিতে +{xp} XP",
+    "jumpToActivityMedia": "ছবি বা ভিডিওতে যান",
+    "allGoalsCompletedHint": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allGoalsCompletedHintTouch": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
+    "allQuestionsAnsweredHint": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allQuestionsAnsweredHintTouch": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
+    "protectedRefusedMediaOutside": "এই কোর্সের বাইরের ছবি এবং ভিডিও বন্ধ করা আছে।",
+    "protectedRefusedMedia": "ছবি এবং ভিডিও বন্ধ করা আছে।",
+    "coursePlanNotChanged": "কোর্স পরিকল্পনা পরিবর্তন করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+    "courseCanDoListNotSaved": "আপনার কোর্স তৈরি করা হয়েছে, কিন্তু এর {canDo} তালিকা সংরক্ষণ করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+    "coursePlanSavedCanDoListNotSaved": "কোর্স প্ল্যান সেভ করা হয়েছে, কিন্তু এর {canDo} তালিকা সেভ করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+    "protectedRefusedSetBy": "{refusal} সেট করেছেন {teacher}।",
+    "whoCanJoin": "কে কে যোগ দিতে পারবে?",
+    "approvalRequired": "অনুমোদন প্রয়োজন",
+    "courseAccessCodeNote": "আপনার কোর্স কোড বা আমন্ত্রণ আছে এমন শিক্ষার্থীরা আপনি যা-ই বেছে নিন না কেন, সাথে সাথেই যোগ দিতে পারবে।",
+    "requireAnalyticsAccessSummary": "শিক্ষার্থীরা যখন আপনার সাথে যোগ দেয় তখন তারা তাদের শেখার অগ্রগতি আপনার সাথে শেয়ার করে।",
+    "courseAccessProtected": "সুরক্ষিত",
+    "courseKindPublicDesc": "শিক্ষার বৈশ্বিক সম্প্রদায়ের জন্য।\nকোর্স অনুসন্ধানে তালিকাভুক্ত। যে কেউ যোগ দিতে পারে।",
+    "courseKindApprovalRequiredDesc": "সীমাবদ্ধ তালিকাভুক্তি সহ অনলাইন স্কুলগুলির জন্য।\nকোর্স অনুসন্ধানে তালিকাভুক্ত। আপনি কে যোগ দেবে তা অনুমোদন করেন।",
+    "courseKindPrivateDesc": "উন্মুক্ত তালিকাভুক্তি ছাড়া প্রতিষ্ঠানগুলির জন্য।\nকোর্স অনুসন্ধানে তালিকাভুক্ত নয়। আপনি কে যোগ দেবে তা নিয়ন্ত্রণ করেন।",
+    "courseKindProtectedDesc": "অপ্রাপ্তবয়স্কদের সাথে প্রতিষ্ঠানগুলির জন্য।\nকোর্স অনুসন্ধানে তালিকাভুক্ত নয়। আপনি কে যোগ দেবে তা নিয়ন্ত্রণ করেন। শিক্ষার্থীর অ্যাকাউন্টগুলি এই কোর্স দ্বারা পরিচালিত হয়।",
+    "courseKindProtectedHow": "শুধুমাত্র একজন যাচাইকৃত শিক্ষক, শিক্ষক ড্যাশবোর্ড থেকে একটি কোর্স সুরক্ষিত করতে পারেন।",
+    "courseKindProtectedLocked": "এই কোর্সটি সুরক্ষিত। এর ধরন শুধুমাত্র শিক্ষক ড্যাশবোর্ড থেকে পরিবর্তন করা যেতে পারে।",
+    "signedInAs": "{account} হিসেবে সাইন ইন করা হয়েছে",
+    "notYou": "আপনি নন?",
+    "userRole": "ভূমিকা",
+    "showEmojis": "ইমোজি দেখান",
+    "showTranscriptions": "ট্রান্সক্রিপশন দেখান",
+    "readAloudMicUnavailableTitle": "কোনো মাইক্রোফোন নেই",
+    "readAloudMicUnavailableBody": "কথা বলার অনুশীলনের জন্য একটি মাইক্রোফোন প্রয়োজন। এই সেশনের বাকি অংশের জন্য, যে শব্দগুলি আপনি জোরে পড়বেন সেগুলি অর্থ অনুশীলনে পরিণত হবে।",
+    "practiceSkillPausedToday": "আজ আপনি এই শব্দগুলো এভাবে অনুশীলন করেছেন। আগামীকাল আবার চেষ্টা করুন।",
+    "practiceSkillNeedsConnection": "ইন্টারনেট সংযোগ প্রয়োজন।",
+    "practiceSkillMeaningOnly": "এই অনুশীলনে শুধুমাত্র অর্থ অন্তর্ভুক্ত।",
+    "playLevelEasyTileLine": "সম্পূর্ণ সাহায্য",
+    "playLevelMediumTileLine": "শব্দ সাহায্য",
+    "playLevelHardTileLine": "ভয়েস কল",
+    "moderationRefusedName": "একটি স্বয়ংক্রিয় ফিল্টার এই নামটি অনুমোদন করে না। অনুগ্রহ করে অন্য একটি নাম নির্বাচন করুন। যদি আপনি মনে করেন এটি একটি ভুল, তাহলে আপনার শিক্ষককে জানান।",
+    "moderationRefusedUsername": "একটি স্বয়ংক্রিয় ফিল্টার এই ব্যবহারকারীর নামটি অনুমোদন করে না। অনুগ্রহ করে অন্য একটি ব্যবহারকারীর নাম নির্বাচন করুন। যদি আপনি মনে করেন এটি একটি ভুল, তাহলে আপনার শিক্ষককে জানান।",
+    "accountPausedSendRetry": "পাঠানো যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+    "translationOffInMedium": "{level}-এ অনুবাদ বন্ধ আছে।",
+    "writingHelpOffInMedium": "{level}-এ লেখার সহায়তা বন্ধ আছে।",
+    "freeProCodeOffer": "{months, plural, =1{এই কোডটি আপনাকে ১ মাসের প্রো বিনামূল্যে দেবে।} other{এই কোডটি আপনাকে {months} মাসের প্রো বিনামূল্যে দেবে।}}",
+    "claimFreePro": "বিনামূল্যে প্রো দাবি করুন",
+    "claimFreeProOnWeb": "ওয়েবে দাবি করুন",
+    "freeProClaimed": "{date} পর্যন্ত আপনার প্রো আছে।",
+    "alreadyHaveProUntil": "{date} পর্যন্ত আপনার ইতিমধ্যেই প্রো আছে। এই কোডটি এখনও অব্যবহৃত, তাই আপনি এটি অন্যকে দিতে পারেন।",
+    "alreadyHavePro": "আপনার ইতিমধ্যেই প্রো আছে। এই কোডটি এখনও অব্যবহৃত, তাই আপনি এটি অন্যকে দিতে পারেন।",
+    "practiceGrammarName": "ব্যাকরণের নাম",
+    "practiceCorrectionReview": "সংশোধন পর্যালোচনা",
+    "practiceGrammarTypeNothingNow": "এই মুহূর্তে এভাবে অনুশীলন করার মতো কিছু নেই। চ্যাট করতে থাকুন, অথবা আগামীকাল আবার চেষ্টা করুন।",
+    "grammarPractice": "ব্যাকরণ অনুশীলন",
+    "vocabPractice": "শব্দভান্ডার অনুশীলন",
+    "courseInviteOtherEmailMessage": "আপনি এখনও কোর্সে যোগ দেবেন।",
+    "accountPausedByCourse": "{course} আপনার অ্যাকাউন্ট স্থগিত করেছে। এ বিষয়ে জানতে, কোর্সের অ্যাডমিনদের সাথে যোগাযোগ করুন।",
+    "accountPausedByYourCourse": "আপনার কোর্স আপনার অ্যাকাউন্ট স্থগিত করেছে। এ বিষয়ে জানতে, আপনার কোর্সের অ্যাডমিনদের সাথে যোগাযোগ করুন।",
+    "accountPausedByPangea": "Pangea আপনার অ্যাকাউন্ট স্থগিত করেছে। এ বিষয়ে জানতে, Pangea সহায়তার সাথে যোগাযোগ করুন।",
+    "voiceMessageHoldOrTap": "ভয়েস মেসেজ রেকর্ড করতে ধরে রাখুন অথবা ট্যাপ করুন",
+    "recordingHoldHint": "পাঠাতে ছেড়ে দিন, বাতিল করতে বাম দিকে স্লাইড করুন",
+    "recordingSending": "আপনার ভয়েস মেসেজ পাঠানো হচ্ছে…",
+    "recordingSent": "ভয়েস মেসেজ পাঠানো হয়েছে",
+    "recordingCanceled": "রেকর্ডিং বাতিল করা হয়েছে",
+    "recordingCheckWords": "রেকর্ডিং বন্ধ হয়েছে। আপনার কথাগুলো পরীক্ষা করুন, তারপর পাঠান।",
+    "recordingLetGoTooSoon": "কিছু রেকর্ড করা হয়নি। কথা বলার সময় ধরে রাখুন, অথবা হ্যান্ডস-ফ্রি রেকর্ড করতে একবার ট্যাপ করুন।",
+    "recordingNoSound": "কোনো শব্দ রেকর্ড করা হয়নি, তাই কিছু পাঠানো হয়নি। আপনার মাইক্রোফোন পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+    "recordingSendFailed": "আপনার ভয়েস মেসেজ পাঠানো হয়নি। আপনি আবার চেষ্টা করতে পারেন।",
+    "recordingLiveWordsStopped": "লাইভ ট্রান্সক্রিপশন বন্ধ হয়ে গেছে, কিন্তু আপনি এখনও রেকর্ড করছেন। আপনি যখন এটি পাঠাবেন তখন আপনার মেসেজ ট্রান্সক্রাইব করা হবে।",
+    "recordingLimitReached": "৫ মিনিটের সীমা অতিক্রম করায় রেকর্ডিং বন্ধ হয়ে গেছে। আপনি যা বলেছেন তা এখনও পাঠাতে পারেন।",
+    "recordingInterrupted": "একটি কল বা অন্য একটি অ্যাপ রেকর্ডিং বন্ধ করে দিয়েছে। আপনি যা বলেছেন তা এখনও পাঠাতে পারেন।",
+    "recordingMicrophoneStopped": "মাইক্রোফোন কাজ করা বন্ধ করে দিয়েছে। আপনি যা বলেছেন তা এখনও পাঠাতে পারেন।",
+    "recordingMicrophoneOffTitle": "মাইক্রোফোন বন্ধ আছে",
+    "recordingMicrophoneOffApp": "একটি ভয়েস মেসেজ রেকর্ড করতে, আপনার ডিভাইসের সেটিংসে Pangea Chat-কে মাইক্রোফোন ব্যবহার করার অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
+    "recordingMicrophoneOffWeb": "একটি ভয়েস মেসেজ রেকর্ড করতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক্রোফোনকে অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
+    "recordingMicrophoneUnavailable": "মাইক্রোফোন চালু হয়নি। এটি সংযুক্ত আছে কিনা এবং অন্য কোনো অ্যাপ এটি ব্যবহার করছে না তা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।",
+    "recordingPaused": "রেকর্ডিং বিরতি দেওয়া হয়েছে",
+    "activityCallSendChatRequest": "চ্যাট অনুরোধ পাঠান",
+    "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে",
+    "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন",
+    "cancelDescriptionPlanNotStarted": "আপনার অর্থপ্রদত্ত প্ল্যান এখনও শুরু হয়নি, তাই আপনার থেকে কোনো চার্জ নেওয়া হবে না। আপনার বিনামূল্যে ট্রায়াল {date} পর্যন্ত চলবে।",
+    "callMicrophoneAskMessage": "কলের জন্য প্যাঙ্গিয়া চ্যাটের আপনার মাইক্রোফোন প্রয়োজন। অনুমতি দিতে ট্যাপ করুন।",
+    "courseInviteWelcomeHint": "আপনার কোর্স অপেক্ষা করছে। {email} দিয়ে সাইন আপ করুন বা লগ ইন করুন।",
+    "courseInviteSetUpForHint": "আপনার কোর্স {email}-এর জন্য সেট আপ করা হয়েছে।",
+    "invitedEmailFieldHint": "এই ঠিকানায় আপনার কোর্সের আমন্ত্রণ পাঠানো হয়েছিল।",
+    "modeTipVoiceMessage": "একটি ভয়েস মেসেজ পাঠানোর চেষ্টা করুন: কথা বলা শব্দ অতিরিক্ত XP অর্জন করে।",
+    "modeTipWordEmoji": "একটি শব্দে ট্যাপ করুন এবং অতিরিক্ত XP অর্জনের জন্য এটিকে একটি ইমোজি দিন।",
+    "voiceAuto": "স্বয়ংক্রিয়",
+    "voiceAutoDescription": "আপনার জন্য সেরা ভয়েস",
+    "deviceVoicesHeader": "এই ডিভাইসে",
+    "deviceVoicesNote": "শব্দ এবং উচ্চস্বরে পড়ার জন্য। শুনুন বোতামটি একটি প্যানজিয়া ভয়েস রাখে।",
+    "serverVoicesHeader": "প্যানজিয়া ভয়েস",
+    "voiceSample": "নমস্কার! আমি এইরকম শোনাচ্ছি।",
+    "playVoiceSample": "একটি নমুনা চালান",
+    "noDeviceVoices": "এই ডিভাইসে কোনো {language} ভয়েস নেই।",
+    "addYourPhoto": "আপনার ছবি যোগ করুন",
+    "safeProfilePhotoTip": "এমন একটি ছবি বেছে নিন যা আপনার সহপাঠীরা দেখলে আপনি খুশি হবেন। এটি আপনার মুখ না হলেও চলবে।",
+    "aboutMeSuggestion": "আপনি কী নিয়ে কথা বলতে পছন্দ করেন? শখ, খাবার, সঙ্গীত, ভ্রমণের পরিকল্পনা...",
+    "completeProfileNudge": "একটি ছবি এবং একটি বায়ো যোগ করুন যাতে অংশীদাররা আপনাকে জানতে পারে।",
+    "orPickAnAvatar": "অথবা একটি অবতার বেছে নিন",
+    "deviceOutOfStorageTitle": "আপনার ডিভাইসে স্টোরেজ নেই",
+    "deviceOutOfStorageBody": "আপনার চ্যাট খুলতে Pangea Chat-এর কিছু খালি স্থান প্রয়োজন। আপনার অপ্রয়োজনীয় ছবি, ভিডিও বা অ্যাপ মুছে ফেলুন, তারপর {button} ট্যাপ করুন।",
+    "deviceStorageFailedTitle": "Pangea Chat আপনার চ্যাট খুলতে পারছে না",
+    "deviceStorageFailedBody": "এই ডিভাইসের কিছু Pangea Chat-কে সংরক্ষিত ডেটা খুলতে বাধা দিয়েছে। {button} ট্যাপ করুন। যদি এটি কাজ না করে, আপনার ডিভাইস পুনরায় চালু করুন এবং Pangea Chat আবার খুলুন।",
+    "owner": "মালিক",
+    "makeOwnerDescription": "একবার আপনি এই ব্যবহারকারীকে একজন মালিক হিসেবে তৈরি করলে, তারা অ্যাডমিনদের সরাতে পারবে এবং অন্য মালিক তৈরি করতে পারবে, এবং আপনি এটি পূর্বাবস্থায় ফেরাতে পারবেন না।",
+    "removeOwnerDescription": "এই ব্যবহারকারীর অনুমতির স্তর কমালে মালিকের বিশেষাধিকারগুলি সরানো হবে, তাই তারা আর প্রশাসক সরাতে বা অন্য মালিক তৈরি করতে পারবে না।",
+    "sessionXpBoardOpen": "এই সেশনের সবার XP",
+    "sessionXpBoardTitle": "এই সেশনের XP",
+    "sessionXpNotShown": "কোনো XP দেখানো হয়নি",
+    "sessionXpBoardLoadFailed": "সবার XP লোড করা যায়নি। প্রতিটি শিক্ষার্থীর XP তারা আরও অর্জন করার পরে দেখা যাবে।",
+    "goalMet": "লক্ষ্য পূরণ হয়েছে",
+    "courseCanDoListUnavailable": "এই কোর্সের {canDo} তালিকা এখন উপলব্ধ নেই। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+    "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।",
+    "courseCanDoListMissing": "এই কোর্সের কোনো {canDo} তালিকা নেই।",
+    "confirmCourseQuestPrompt": "এই কোর্সের পরিকল্পনা, “{planName}” থেকে এটি সেট আপ করবেন?",
+    "confirmCourseQuest": "এই কোর্স পরিকল্পনা ব্যবহার করুন",
+    "botCallMicrophoneOffApp": "Pangea Bot-কে কল করতে, আপনার ডিভাইসের সেটিংসে Pangea Chat-কে মাইক্রোফোন ব্যবহার করার অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
+    "botCallMicrophoneOffWeb": "Pangea Bot-কে কল করতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক্রোফোনকে অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
+    "activitySummaryReadingChat": "কথোপকথন পড়ছি",
+    "activitySummaryCheckingGoals": "লক্ষ্যগুলি পরীক্ষা করছি",
+    "activitySummaryCheckingAnswers": "উত্তরগুলি পরীক্ষা করছি",
+    "activitySummaryWritingFeedback": "মতামত লিখছি",
+    "courseLanguageLocked": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই এর পরিকল্পনা শুধুমাত্র একই ভাষার অন্য একটিতে পরিবর্তন করা যাবে।",
+    "courseLanguageLockedTo": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই শুধুমাত্র {language} পরিকল্পনা দেখানো হচ্ছে।",
+    "proGiftTitle": "আপনার প্রো আছে!",
+    "proGiftFromTeacher": "আপনার শিক্ষকের কাছ থেকে একটি উপহার",
+    "proGiftFromPangeaChat": "প্যানগিয়া চ্যাটের পক্ষ থেকে একটি উপহার",
+    "proGiftUntil": "{date} পর্যন্ত আপনার",
+    "proGiftNoEnd": "কোনো শেষ তারিখ ছাড়াই আপনার কাছে থাকবে",
+    "showAllLevels": "সমস্ত স্তর দেখান",
+    "noCoursesAtLevel": "{level} স্তরে এখনও কোনো কোর্স নেই।",
+    "emailSentTo": "{address}-এ পাঠানো হয়েছে",
+    "emailGroupPeople": "যখন লোকেরা আপনার কাছে পৌঁছায়",
+    "emailGroupPangea": "Pangea থেকে অনুস্মারক এবং খবর",
+    "emailGroupTeachers": "শিক্ষকদের জন্য",
+    "emailPauseAllTitle": "সমস্ত অনুস্মারক এবং খবর বিরতি দিন",
+    "emailPauseAllDesc": "কেউ আপনাকে লিখলে বা কোনো কোর্সে আমন্ত্রণ জানালে আপনি এখনও ইমেল পাবেন।",
+    "emailNotSentWhilePaused": "বিরতি থাকাকালীন পাঠানো হয়নি।",
+    "emailMissedMessagesTitle": "মিস করা বার্তা",
+    "emailMissedMessagesDesc": "কেউ আপনাকে লিখলে এবং আপনি অ্যাপটি না খুললে।",
+    "emailCourseInvitesTitle": "কোর্স আমন্ত্রণ",
+    "emailCourseInvitesDesc": "যখন একজন শিক্ষক আপনাকে একটি কোর্সে আমন্ত্রণ জানান।",
+    "emailActivityRemindersTitle": "ক্রিয়াকলাপের অনুস্মারক",
+    "emailActivityRemindersDesc": "আপনি শুরু করা একটি কার্যকলাপ বা খোলা থাকা একটি সেশনে ফিরে আসার জন্য একটি ইঙ্গিত।",
+    "emailSuggestionsTitle": "পরামর্শ",
+    "emailSuggestionsDesc": "এরপর কী অনুশীলন করবেন তার জন্য ধারণা।",
+    "emailClassMessagesTitle": "আপনার ক্লাস থেকে বার্তা",
+    "emailClassMessagesDesc": "আপনার শিক্ষক Pangea-এর মাধ্যমে আপনাকে যে নোট পাঠান, যেমন একটি সাপ্তাহিক প্রতিবেদন।",
+    "emailGettingStartedTitle": "শুরু করা",
+    "emailGettingStartedDesc": "আপনার অ্যাকাউন্ট সেট আপ করার সময় টিপস।",
+    "emailProOffersTitle": "Pangea Pro অফার",
+    "emailProOffersDesc": "Pangea Pro-এর জন্য ট্রায়াল এবং অফার।",
+    "emailNewsTitle": "Pangea থেকে খবর",
+    "emailNewsDesc": "নতুন বৈশিষ্ট্য এবং ঘোষণা।",
+    "emailCourseSetupTitle": "কোর্স সেটআপ সহায়তা",
+    "emailCourseSetupDesc": "একটি কোর্স তৈরি করতে এবং সেট আপ করতে সহায়তা করুন।",
+    "emailWeeklyClassReportTitle": "সাপ্তাহিক ক্লাস রিপোর্ট",
+    "emailWeeklyClassReportDesc": "আপনার ক্লাসের সপ্তাহের একটি সারাংশ।",
+    "emailAccountAlwaysSent": "আপনার অ্যাকাউন্ট সম্পর্কিত ইমেল, যেমন পাসওয়ার্ড রিসেট, সর্বদা পাঠানো হয়।",
+    "emailNoAddressTitle": "এই অ্যাকাউন্টে কোনো ইমেল ঠিকানা নেই",
+    "emailNoAddressBody": "Pangea থেকে ইমেল পেতে একটি ইমেল ঠিকানা যোগ করুন, যেমন কেউ আপনাকে লিখলে একটি নোট।",
+    "emailAddAddress": "ইমেল ঠিকানা যোগ করুন",
+    "emailUndeliverableTitle": "কিছু ইমেল স্থগিত আছে",
+    "emailUndeliverableBody": "আমরা আপনার ঠিকানায় বেশিরভাগ ইমেল পাঠানো বন্ধ করে দিয়েছি, তাই আপনি নিচে চালু করা সবকিছু নাও পেতে পারেন। ঠিকানা ভুল হলে, এটি পরিবর্তন করুন।",
+    "emailChangeAddress": "ইমেল ঠিকানা পরিবর্তন করুন",
+    "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
+    "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+    "writingAssistanceChoicesDescription": "একটি বিকল্প বেছে নিন: কিছু সঠিক, কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক।",
+    "translatingLabel": "অনুবাদ হচ্ছে...",
+    "botCallRepeat": "পুনরাবৃত্তি করুন",
+    "contentByCreator": "{name} দ্বারা",
+    "turnPhoneUpright": "Pangea Chat ব্যবহার করতে আপনার ফোন সোজা করে ধরুন",
+    "goalHint": "ইঙ্গিত",
+    "goalProgress": "লক্ষ্যের অগ্রগতি",
+    "protectedNowManages": "{course} এখন আপনার অ্যাকাউন্ট পরিচালনা করে",
+    "protectedNowManagesWho": "{teacher} এটিকে একটি সুরক্ষিত কোর্স করেছে। এর শিক্ষকরা সিদ্ধান্ত নেন যে আপনি কোর্সের বাইরে কী করতে পারবেন এবং শুধুমাত্র তারাই আপনাকে স্নাতক করতে পারবেন।",
+    "protectedAlsoManagedBy": "আপনার অ্যাকাউন্ট {courses} দ্বারাও পরিচালিত হয়। যেখানে তাদের সেটিংস ভিন্ন, সেখানে কঠোরতরটি প্রযোজ্য হবে।",
+    "reviewRequest": "পর্যালোচনা করুন",
+    "lockedItemLabel": "{name}, লক করা হয়েছে",
+    "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
+    "welcomePauseSlides": "স্লাইডগুলি থামাুন",
+    "welcomePlaySlides": "স্লাইডগুলি চালান",
+    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
+    "goalStatusInProgress": "লক্ষ্য প্রক্রিয়াধীন",
+    "goalStatusNotStarted": "লক্ষ্য শুরু হয়নি",
+    "courseNumberLabel": "আপনার জন্য অপেক্ষা করছে: {count}",
+    "missionConversation": "কথোপকথন",
+    "xpToNextStar": "পরবর্তী তারার জন্য {xp} / {threshold} XP",
+    "canDoCompletedActivities": "সম্পূর্ণ করা কার্যক্রম ({num})",
+    "canDoIncludedIn": "অন্তর্ভুক্ত",
+    "courseItinerary": "ভ্রমণসূচি",
+    "changeCoursePlan": "কোর্স পরিকল্পনা পরিবর্তন করুন",
+    "changeCoursePlanConfirmTitle": "কোর্স পরিকল্পনা পরিবর্তন করবেন?",
+    "changeCoursePlanConfirmMessage": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে এবং এতে তাদের অগ্রগতি থাকতে পারে। পরিকল্পনা পরিবর্তন করলে তারা যে {canDos} নিয়ে কাজ করছে তা প্রতিস্থাপিত হবে।",
+    "editCurriculumInDashboard": "আপনি কি একজন শিক্ষক? আপনি {dashboard}-এ আপনার কোর্সের পাঠ্যক্রম সম্পাদনা করতে পারেন।",
+    "xpKindGoals": "যোগাযোগমূলক লক্ষ্য",
+    "xpKindTextMessaging": "টেক্সট মেসেজিং",
+    "xpKindVoiceMessages": "ভয়েস মেসেজ",
+    "xpKindCalls": "ভয়েস/ভিডিও কল",
+    "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
+    "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
+    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।",
+    "missionNotYetOpen": "এখনও খোলা হয়নি",
+    "missionOpensOn": "{date} এ খুলবে",
+    "enterCityEarly": "আগে প্রবেশ করুন",
+    "enterCityEarlyTitle": "{city} এ আগে প্রবেশ করবেন?",
+    "enterCityEarlyBody": "এই শহরটি আপনার জন্য এখনও খোলা হয়নি। ক্লাসের আগে ভ্রমণ করার একটি খরচ আছে; এর খরচ এখনও নির্ধারণ করা হচ্ছে, তাই আপাতত কিছু চার্জ করা হবে না।",
+    "worldShipLabel": "{city} এর একটি কোর্স, {course}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, পরিদর্শন করা হয়েছে",
     "worldPublicShipLabel": "{city} এর একটি পাবলিক কোর্স {course}, যোগদানের জন্য উন্মুক্ত",
     "worldCardClose": "{name} কার্ড বন্ধ করুন",
     "worldCardSlide": "{count} এর মধ্যে {index}",
@@ -10688,15 +10755,7 @@
     "worldShipOpenCourse": "উন্মুক্ত কোর্স",
     "worldCityLockedLabel": "{city}, আপনার জন্য এখনও উন্মুক্ত নয়",
     "worldCityNoCourseHere": "এটি অন্বেষণ করতে এখানে একটি কোর্সে যোগ দিন",
-    "subscriptionGracePeriodEndsOn": "পেমেন্ট ব্যর্থ হয়েছে। গ্রেস পিরিয়ড শেষ হবে {date}-এ",
-    "changeBaseLanguageTitle": "বেস ভাষা পরিবর্তন করবেন?",
-    "changeBaseLanguageDesc": "অ্যাপের মেনু এবং বোতামগুলি {language}-এ পরিবর্তিত হবে।",
-    "accountSetupFailedHelp": "আমরা আপনার অ্যাকাউন্ট সেট আপ করা শেষ করতে পারিনি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন, অথবা লগ আউট করুন এবং পরে সাইন ইন করুন।",
-    "onboardingOfflineError": "আপনি অফলাইন আছেন। অনলাইন হওয়ার পর আবার চেষ্টা করুন।",
-    "activitySavedTo": "অ্যাক্টিভিটি {page}-এ সেভ করা হয়েছে",
-    "joinWithYourCode": "আপনার কোড দিয়ে যোগ দিন",
-    "joinCodeJoinExplanation": "লগ ইন করুন অথবা সাইন আপ করুন, এবং আমরা আপনাকে স্বয়ংক্রিয়ভাবে যোগ করতে আপনার কোড ব্যবহার করব।",
-    "joinCodeLabel": "কোড",
-    "joinCodeSaved": "কোড {code} সংরক্ষিত হয়েছে",
-    "joinCodeSavedExplanation": "সাইন আপ করুন অথবা লগ ইন করুন এবং আমরা আপনাকে যোগ করব।"
+    "focusMission": "এই {canDo}-এর কার্যকলাপগুলিতে মনোযোগ দিন",
+    "objectiveCircleClosed": "{canDo} {index}, এখনও খোলা হয়নি",
+    "missionOpensAfter": "{canDo} {index}-এর পরে খুলবে"
 }

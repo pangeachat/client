@@ -16,6 +16,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 import 'package:fluffychat/routes/world/compact_count.dart';
 import 'package:fluffychat/routes/world/level_up_badge_celebration.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model_builder.dart';
 import 'package:fluffychat/routes/world/xp_border_painter.dart';
@@ -66,10 +67,17 @@ class WorldUserClusterInternal extends StatelessWidget {
   /// when none is open ([activeAnalyticsTabFor]).
   final ProgressIndicatorEnum? selectedTab;
 
+  /// Builds the language chip in place of [ClusterLanguageFlag]; tests inject
+  /// a plain stand-in because the real chip loads a network SVG whose async
+  /// parse throws into the test zone.
+  final Widget Function(LanguageModel language, VoidCallback onTap)?
+  flagBuilder;
+
   const WorldUserClusterInternal({
     super.key,
     required this.viewModel,
     this.selectedTab,
+    this.flagBuilder,
   });
 
   @override
@@ -84,29 +92,48 @@ class WorldUserClusterInternal extends StatelessWidget {
           container: true,
           child: FocusTraversalGroup(
             policy: OrderedTraversalPolicy(),
+            // The avatar, the pill and the chip are marked as drawn over the
+            // map one by one, not the whole column: beside the avatar and the
+            // chip, both narrower than the pill, the map shows and takes taps,
+            // so the map's cards and mid pins may sit there (#10319).
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ListenableBuilder(
-                  listenable: Listenable.merge([
-                    viewModel.avatarUrl,
-                    viewModel.displayName,
-                  ]),
-                  builder: (context, _) => ClusterAvatar(
-                    avatarUrl: viewModel.avatarUrl.value,
-                    name: viewModel.displayName.value,
-                    onTap: () => viewModel.openProfile(context),
+                MapPinObstacle(
+                  child: ListenableBuilder(
+                    listenable: Listenable.merge([
+                      viewModel.avatarUrl,
+                      viewModel.displayName,
+                    ]),
+                    builder: (context, _) => ClusterAvatar(
+                      avatarUrl: viewModel.avatarUrl.value,
+                      name: viewModel.displayName.value,
+                      onTap: () => viewModel.openProfile(context),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
-                _PowerupsPill(viewModel: viewModel, selectedTab: selectedTab),
+                MapPinObstacle(
+                  child: _PowerupsPill(
+                    viewModel: viewModel,
+                    selectedTab: selectedTab,
+                  ),
+                ),
                 if (l2 != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 20),
-                    child: ClusterLanguageFlag(
-                      language: l2,
-                      onTap: () => viewModel.openLearningSettings(context),
+                    child: MapPinObstacle(
+                      child:
+                          flagBuilder?.call(
+                            l2,
+                            () => viewModel.openLearningSettings(context),
+                          ) ??
+                          ClusterLanguageFlag(
+                            language: l2,
+                            onTap: () =>
+                                viewModel.openLearningSettings(context),
+                          ),
                     ),
                   ),
               ],
@@ -195,6 +222,10 @@ class _PowerupsPill extends StatelessWidget {
       builder: (context, _) {
         final vocab = viewModel.numVocabConstructs;
         final grammar = viewModel.numGrammarConstruct;
+        // While analytics load, the pill shimmers over placeholders: zero
+        // counts and level 1. Every control in it is named as loading
+        // instead, so a screen reader never speaks them (#10014).
+        final loading = viewModel.isAnalyticsInitializing;
 
         final content = FutureBuilder<DerivedAnalyticsDataModel>(
           future: viewModel.derivedAnalyticsData,
@@ -254,7 +285,8 @@ class _PowerupsPill extends StatelessWidget {
                                     return ClusterTrackerButton(
                                       indicator: ProgressIndicatorEnum.stars,
                                       count: stars,
-                                      loading: viewModel.starsLoading,
+                                      loading:
+                                          loading || viewModel.starsLoading,
                                       selected:
                                           selectedTab ==
                                           ProgressIndicatorEnum.stars,
@@ -268,6 +300,7 @@ class _PowerupsPill extends StatelessWidget {
                                 ClusterTrackerButton(
                                   indicator: ProgressIndicatorEnum.morphsUsed,
                                   count: grammar,
+                                  loading: loading,
                                   selected:
                                       selectedTab ==
                                       ProgressIndicatorEnum.morphsUsed,
@@ -281,6 +314,7 @@ class _PowerupsPill extends StatelessWidget {
                                   tutorialTargetId:
                                       TutorialTargetIds.analyticsVocabTracker,
                                   count: vocab,
+                                  loading: loading,
                                   selected:
                                       selectedTab ==
                                       ProgressIndicatorEnum.wordsUsed,
@@ -306,6 +340,7 @@ class _PowerupsPill extends StatelessWidget {
                       levelUpdates: viewModel.levelUpdates,
                       child: ClusterLevelMedal(
                         level: level,
+                        loading: loading,
                         selected: selectedTab == ProgressIndicatorEnum.level,
                         onTap: () => viewModel.openLevel(context),
                       ),
@@ -317,7 +352,7 @@ class _PowerupsPill extends StatelessWidget {
           },
         );
 
-        return viewModel.isAnalyticsInitializing
+        return loading
             ? Shimmer.fromColors(
                 baseColor: Theme.of(
                   context,
@@ -524,12 +559,25 @@ class ClusterLevelMedal extends StatefulWidget {
   /// deepened gold, the sticky counterpart of hover (#7977, #8067).
   final bool selected;
 
+  /// Analytics are still loading, so [level] is a placeholder under the
+  /// pill's shimmer: the medal is named as loading instead (#10014).
+  final bool loading;
+
   const ClusterLevelMedal({
     required this.level,
     required this.onTap,
     this.selected = false,
+    this.loading = false,
     super.key,
   });
+
+  /// The name and tooltip of a level control: this medal, and the narrow
+  /// bar's [HexLevelBadge]. While [loading], it says so in the trackers'
+  /// `<stat>: <count>` form instead of naming the placeholder level.
+  static String label(L10n l10n, {required int level, required bool loading}) =>
+      loading
+      ? '${l10n.level}: ${l10n.loadingPleaseWait}'
+      : '${l10n.level} $level';
 
   @override
   State<ClusterLevelMedal> createState() => _ClusterLevelMedalState();
@@ -546,7 +594,11 @@ class _ClusterLevelMedalState extends State<ClusterLevelMedal> {
 
   @override
   Widget build(BuildContext context) {
-    final label = '${L10n.of(context).level} ${widget.level}';
+    final label = ClusterLevelMedal.label(
+      L10n.of(context),
+      level: widget.level,
+      loading: widget.loading,
+    );
     final lit = _hovered || widget.selected;
     return Tooltip(
       message: label,

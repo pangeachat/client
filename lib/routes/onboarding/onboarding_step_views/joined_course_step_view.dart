@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
@@ -36,7 +37,7 @@ class JoinedCourseStepView extends StatelessWidget {
     final theme = Theme.of(context);
     final coursePlan = step.state.joinedCoursePlan;
     final room = _room;
-    final admin = room?.nonBotRoomAdminsLocal.firstOrNull;
+    final hasTeacher = room?.nonBotRoomAdminsLocal.isNotEmpty ?? false;
 
     return Column(
       spacing: 32.0,
@@ -45,6 +46,7 @@ class JoinedCourseStepView extends StatelessWidget {
           child: Center(
             child: OnboardingStepBody(
               label: L10n.of(context).joinedCourseStepTitle,
+              scrollable: true,
               child: Column(
                 spacing: 12.0,
                 mainAxisSize: MainAxisSize.min,
@@ -57,7 +59,7 @@ class JoinedCourseStepView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (admin != null)
+                  if (hasTeacher)
                     Padding(
                       padding: EdgeInsetsGeometry.symmetric(horizontal: 16.0),
                       child: Container(
@@ -69,18 +71,42 @@ class JoinedCourseStepView extends StatelessWidget {
                           ),
                           borderRadius: BorderRadius.circular(16.0),
                         ),
+                        // "Your teacher", naming no one: a course can have
+                        // several teachers and the first admin here need not
+                        // be the one who invited the student (owner, 2026-10-28).
                         child: Row(
                           spacing: 12.0,
                           children: [
-                            Avatar(
-                              mxContent: admin.avatarUrl,
-                              name: admin.calcDisplayname(),
-                              size: 40,
-                              userId: admin.id,
-                            ),
-                            Text(admin.calcDisplayname()),
+                            const Icon(Icons.school_outlined, size: 40),
+                            Text(L10n.of(context).yourTeacher),
                           ],
                         ),
+                      ),
+                    ),
+                  // Sign-up joins the course without the snackbar every other
+                  // join shows, so this page tells the student instead
+                  // (course-analytics-access.instructions.md). Above the
+                  // course, whose description pushed it out of sight on a
+                  // small phone.
+                  if (room != null &&
+                      room.requireAnalyticsAccess &&
+                      !room.isRoomAdmin)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        spacing: 8.0,
+                        children: [
+                          const Icon(Icons.info_outline, size: 20.0),
+                          Expanded(
+                            child: Text(
+                              L10n.of(context).analyticsSharedOnJoin(
+                                room.getLocalizedDisplayname(
+                                  MatrixLocals(L10n.of(context)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   if (room != null || coursePlan != null)

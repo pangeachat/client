@@ -46,7 +46,12 @@ class PublicCourseSearchController
   /// 2) Are not a course that the user is already in
   /// 3) Have a resolved plan, so a card can be rendered for them
   /// 4) Match the access filter
-  /// 5) Match the search term, if any exists
+  /// 5) Match the level filter
+  ///
+  /// The name search is not applied here. It narrows what is shown
+  /// ([filteredCourses]), never what is loaded: a course kept out of the
+  /// loaded list for not matching was lost when the search closed, with
+  /// nothing left to load.
   List<PublicCoursesChunk> get _coursesToAdd {
     final courses = List<PublicCoursesChunk>.from(_resultsCache);
 
@@ -77,10 +82,19 @@ class PublicCourseSearchController
       accessFilter.value.includes,
     );
 
-    // The shared name match and order (public_course_extension.dart).
+    // The catalog does not filter by level either, so the level narrows the
+    // fetched pages the same way, from each course's resolved plan.
+    final level = levelFilter.value;
+    final levelCourses = level == null
+        ? accessibleCourses
+        : accessibleCourses.where(
+            (c) => _coursePlans[c.courseId]?.cefrLevel == level,
+          );
+
+    // The shared order (public_course_extension.dart), with no name to match.
     final filtered = rankCoursesByName(
-      accessibleCourses,
-      searchController.text,
+      levelCourses,
+      '',
       name: (c) => c.room.name ?? '',
       members: (c) => c.room.numJoinedMembers,
       joinRule: (c) => c.room.joinRule,
@@ -97,7 +111,12 @@ class PublicCourseSearchController
 
   @override
   bool get emptyResultIsUnexpected =>
+      super.emptyResultIsUnexpected &&
       accessFilter.value == CourseAccessFilter.all;
+
+  @override
+  bool get levelAloneNarrows =>
+      super.levelAloneNarrows && accessFilter.value == CourseAccessFilter.all;
 
   @override
   void disposeCourseSearch() {
@@ -125,6 +144,8 @@ class PublicCourseSearchController
         AddCourseSubpageEnum.browse,
         previewRoomId: course.room.roomId,
         accessFilter: accessFilter.value,
+        levelFilter: levelFilter.value,
+        allLevelsFilter: levelFilter.value == null,
         initialLanguageFilter: lang,
         allLanguagesFilter: lang == null,
       ),
@@ -150,10 +171,16 @@ class PublicCourseSearchController
 
   @override
   Future<void> fetchAndAppend(int generation) async {
-    // Measured before anything is shown, so courses surfaced from the cache
-    // count as progress for this load rather than triggering further round
-    // trips for results the user can already see.
+    // Progress is the courses this load added that the name search shows as
+    // it stands now, so a load under a search keeps fetching until it adds a
+    // page of matches, and text typed while it runs cannot make the courses
+    // loaded before it count against it. Measured before anything is shown, so
+    // courses surfaced from the cache count as progress for this load rather
+    // than triggering further round trips for results the user can already
+    // see.
     final int startingCount = loadedCourses.length;
+    int shownByThisLoad() =>
+        loadedCourses.skip(startingCount).where(matchesSearch).length;
 
     // First, get any courses from the cache that should be visible and show
     setLoadedCourses([...loadedCourses, ..._coursesToAdd]);
@@ -164,14 +191,16 @@ class PublicCourseSearchController
         loadingMore.value &&
         !fullyLoaded &&
         batches < _maxBatchesPerLoad &&
-        loadedCourses.length - startingCount < _pageTarget) {
+        shownByThisLoad() < _pageTarget) {
       final error = await _loadNextBatch(generation);
       if (disposed || loadGeneration != generation) return;
       // A failed request ends the load. Publishing the unchanged list would
       // start another load whenever it is empty (setFilteredCourses), which
-      // retries the failing server as fast as it answers (#9704).
+      // retries the failing server as fast as it answers (#9704). The error
+      // is shown whenever no course is: loaded courses a name search hides
+      // would otherwise leave an empty list with nothing said.
       if (error != null) {
-        if (loadedCourses.isEmpty) setFilteredCourses(AsyncError(error));
+        if (filteredCourses.isEmpty) setFilteredCourses(AsyncError(error));
         return;
       }
       setLoadedCourses([...loadedCourses, ..._coursesToAdd]);
@@ -192,11 +221,6 @@ class PublicCourseSearchController
     if (coursesResult.isError) return coursesResult.error;
 
     final coursesResp = coursesResult.result!;
-    _nextBatch = coursesResp.nextBatch;
-    if (_nextBatch == null) {
-      setFullyLoaded(true);
-    }
-
     for (final course in coursesResp.courses) {
       if (!_resultsCache.any((c) => c.room.roomId == course.room.roomId)) {
         _resultsCache.add(course);
@@ -216,6 +240,14 @@ class PublicCourseSearchController
     final searchResult = coursePlansResult.result!;
     for (final entry in searchResult.entries) {
       _coursePlans[entry.key] = entry.value;
+    }
+
+    // The page counts as read only now that its plans resolved. Moved on
+    // earlier, a failed plans request left the page's courses with no card and
+    // no way to ask again, and on the last page nothing left to load at all.
+    _nextBatch = coursesResp.nextBatch;
+    if (_nextBatch == null) {
+      setFullyLoaded(true);
     }
     return null;
   }

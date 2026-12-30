@@ -9,6 +9,17 @@ class UserSubscriptionPlanCard extends StatelessWidget {
   final String? paymentPeriodDescription;
   final String? priceDisplay;
 
+  /// The full price, struck through beside [priceDisplay] when a discount
+  /// lowers the next payment.
+  final String? struckPriceDisplay;
+
+  /// Shows [paymentPeriodDescription] as an error, for a failed renewal.
+  final bool paymentPeriodIsError;
+
+  /// The manage button's label; "Change" when null. "Add a card" when no card
+  /// is on file, since the same Stripe page adds one.
+  final String? manageLabel;
+
   final bool showCancel;
   final ValueNotifier<bool>? canCancelNotifier;
   final VoidCallback? onCancel;
@@ -22,6 +33,9 @@ class UserSubscriptionPlanCard extends StatelessWidget {
     required this.subscriptionTitle,
     this.paymentPeriodDescription,
     this.priceDisplay,
+    this.struckPriceDisplay,
+    this.paymentPeriodIsError = false,
+    this.manageLabel,
     this.showCancel = false,
     this.canCancelNotifier,
     this.onCancel,
@@ -36,7 +50,13 @@ class UserSubscriptionPlanCard extends StatelessWidget {
     final isColumnMode = FluffyThemes.isColumnMode(context);
 
     final priceDisplay = this.priceDisplay;
+    final struckPriceDisplay = this.struckPriceDisplay;
     final paymentPeriodDescription = this.paymentPeriodDescription;
+    final priceStyle =
+        (isColumnMode
+                ? theme.textTheme.titleMedium
+                : theme.textTheme.titleSmall)
+            ?.copyWith(fontWeight: FontWeight.bold);
 
     final buttonStyle = ElevatedButton.styleFrom(
       backgroundColor: theme.colorScheme.surface,
@@ -85,13 +105,21 @@ class UserSubscriptionPlanCard extends StatelessWidget {
                     ),
                   ),
                   if (priceDisplay != null)
-                    Text(
-                      priceDisplay,
-                      style:
-                          (isColumnMode
-                                  ? theme.textTheme.titleMedium
-                                  : theme.textTheme.titleSmall)
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                    Text(priceDisplay, style: priceStyle),
+                  if (priceDisplay != null && struckPriceDisplay != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: Text(
+                        struckPriceDisplay,
+                        semanticsLabel: L10n.of(
+                          context,
+                        ).fullPriceStruck(struckPriceDisplay),
+                        style: priceStyle?.copyWith(
+                          fontWeight: FontWeight.normal,
+                          color: theme.disabledColor,
+                          decoration: TextDecoration.lineThrough,
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -99,7 +127,9 @@ class UserSubscriptionPlanCard extends StatelessWidget {
                 Text(
                   paymentPeriodDescription,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.disabledColor,
+                    color: paymentPeriodIsError
+                        ? theme.colorScheme.error
+                        : theme.disabledColor,
                   ),
                 ),
             ],
@@ -116,7 +146,7 @@ class UserSubscriptionPlanCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              L10n.of(context).change,
+                              manageLabel ?? L10n.of(context).change,
                               style: isColumnMode
                                   ? theme.textTheme.titleMedium
                                   : theme.textTheme.titleSmall,

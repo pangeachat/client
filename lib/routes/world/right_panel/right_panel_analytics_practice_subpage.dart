@@ -5,6 +5,7 @@ import 'package:fluffychat/features/navigation/token_params/analytics_practice_t
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
+import 'package:fluffychat/routes/world/panel_navigator.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The practice panel. Its ONE header (close + progress + timer + flag + End)
@@ -35,27 +36,32 @@ class RightPanelAnalyticsPracticeSubpage extends StatelessWidget {
     // ModalBarrier BlockSemantics (#8459) — the wrapper that used to sit here
     // duplicated the identical "Practice page" group inside it.
     return PanelCard(
-      child: Navigator(
+      child: PanelNavigator(
+        // Keyed by the scope too: opening practice of another session or
+        // Mission over this panel has to mount its page, which claims the
+        // session it shows only once.
         key: MatrixState.pAnyState
-            .layerLinkAndKey("${type.name}_analytics_practice_page")
+            .layerLinkAndKey(
+              "${type.name}_analytics_practice_page_"
+              "${param.missionId ?? param.activityRoomId ?? ''}",
+            )
             .key,
-        onGenerateRoute: (_) => MaterialPageRoute(
-          // Name the route's own scopesRoute semantics node (see the room
-          // subpage, #8729) — same name source as the panel group.
-          builder: (context) => Semantics(
-            namesRoute: true,
-            // Keeps loose descendant text out of the route's name (#8729).
-            explicitChildNodes: true,
-            label: L10n.of(
-              context,
-            ).pageLabel(PanelTypesEnum.practice.displayName(L10n.of(context))),
-            child: AnalyticsPractice(
-              type: type,
-              missionId: param.missionId,
-              closeIcon: icon,
-              closeTooltip: tooltip,
-              close: close,
-            ),
+        // Name the route's own scopesRoute semantics node (see the room
+        // subpage, #8729) — same name source as the panel group.
+        builder: (context) => Semantics(
+          namesRoute: true,
+          // Keeps loose descendant text out of the route's name (#8729).
+          explicitChildNodes: true,
+          label: L10n.of(
+            context,
+          ).pageLabel(PanelTypesEnum.practice.displayName(L10n.of(context))),
+          child: AnalyticsPractice(
+            type: type,
+            missionId: param.missionId,
+            activityRoomId: param.activityRoomId,
+            closeIcon: icon,
+            closeTooltip: tooltip,
+            close: close,
           ),
         ),
       ),

@@ -11,13 +11,12 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
-import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../audio_players_stub.dart';
 
 /// The Mission card on a course that is a trip (pangeachat/.github#780):
-/// its city with Focus, and a city not yet open saying so where Play would
-/// pulse.
+/// its city with Focus, and a city not yet open saying so over its
+/// activities.
 void main() {
   setUpAll(AudioPlayersStub.install);
   tearDownAll(AudioPlayersStub.uninstall);
@@ -54,6 +53,7 @@ void main() {
     bool closed = false,
     String? opensLine,
     VoidCallback? onEnterEarly,
+    bool singleLine = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -67,12 +67,11 @@ void main() {
           body: SingleChildScrollView(
             child: MissionCard(
               group: group,
-              index: 3,
-              progress: const MissionProgress(xp: 0, threshold: 1000),
-              breakdown: const MissionXpBreakdown(),
-              onPlay: () {},
-              onPractice: () {},
-              playLabel: 'Next activity',
+              progress: const MissionProgress(
+                breakdown: MissionXpBreakdown(),
+                threshold: 1000,
+              ),
+              singleLineStatement: singleLine,
               onFocus: onFocus,
               closed: closed,
               opensLine: opensLine,
@@ -91,29 +90,31 @@ void main() {
     var focused = 0;
     await pump(tester, onFocus: () => focused++);
     expect(find.textContaining('OAXACA'), findsOneWidget);
-    await tester.tap(find.byTooltip("Focus on this Mission's activities"));
+    await tester.tap(find.byTooltip("Focus on this Can-Do's activities"));
     expect(focused, 1);
   });
 
   testWidgets('without Focus the city still shows', (tester) async {
     await pump(tester);
     expect(find.textContaining('OAXACA'), findsOneWidget);
-    expect(find.byTooltip("Focus on this Mission's activities"), findsNothing);
+    expect(find.byTooltip("Focus on this Can-Do's activities"), findsNothing);
   });
 
-  testWidgets('a city not yet open says so and when, and Play is disabled', (
-    tester,
-  ) async {
+  testWidgets('a city not yet open says so and when', (tester) async {
     await pump(tester, closed: true, opensLine: 'Opens after Mission 2');
     expect(
       find.textContaining('Not yet open · Opens after Mission 2'),
       findsOneWidget,
     );
-    final play = tester.widget<MissionPlayButton>(
-      find.byType(MissionPlayButton),
-    );
-    expect(play.onPressed, isNull);
     expect(find.text('Enter early'), findsNothing);
+  });
+
+  testWidgets('the one-line card, whose height is fixed, adds no lines', (
+    tester,
+  ) async {
+    await pump(tester, closed: true, opensLine: 'x', singleLine: true);
+    expect(find.textContaining('OAXACA'), findsNothing);
+    expect(find.textContaining('Not yet open'), findsNothing);
   });
 
   testWidgets('with entering early on, the card offers the way in', (

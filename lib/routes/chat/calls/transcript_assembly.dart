@@ -1,3 +1,4 @@
+import 'package:fluffychat/routes/chat/calls/call_half_reason.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_segments.dart';
 
 /// The weight of a half: how much speech it actually carries.
@@ -728,6 +729,7 @@ class HalfAccounting {
     this.incoherent = false,
     this.readerShortened = false,
     this.unreadableContent = false,
+    this.reason,
   });
 
   /// Whether this half is known NOT to be everything that was said — either
@@ -753,7 +755,18 @@ class HalfAccounting {
       // a hole in the recording.
       captureDroppedMs > 0 ||
       captureRefused ||
-      incoherent;
+      incoherent ||
+      // The writer's own statement that audio stopped reaching it: a tap that
+      // died, or an app that died mid-call. Whatever words survive are not
+      // everything that was said. `not_carrier` is not here: another device
+      // holding the words is not a gap in this one.
+      statesLoss;
+
+  /// Whether [reason] is the writer admitting part of the call never reached
+  /// it.
+  bool get statesLoss =>
+      reason == CallHalfReason.tapFailed ||
+      reason == CallHalfReason.recoveredPartial;
 
   /// An accounting that cannot describe any real capture.
   ///
@@ -788,6 +801,14 @@ class HalfAccounting {
   /// Reader-side, so it is not serialised and takes no part in [declared].
   final bool readerShortened;
 
+  /// The writer's own statement of why its recording or transcript is short or
+  /// missing, for the causes no other field here states (see
+  /// [CallHalfReason.writtenOnHalf]). Null on every half from a client that
+  /// predates it and on every half with nothing to explain. Not part of
+  /// [declared] or [writerAdmitsGaps]: it names a cause, and the gap itself is
+  /// already carried by the counts.
+  final CallHalfReason? reason;
+
   Map<String, dynamic> toJson() => {
     'chunks_captured': chunksCaptured,
 
@@ -803,6 +824,9 @@ class HalfAccounting {
     'truncated': truncated,
     'segments_omitted': segmentsOmitted,
     'drain_complete': drainComplete,
+    // Omitted when there is nothing to state, so a half without one is
+    // byte-identical to what every older client wrote.
+    'reason': ?reason?.wire,
   };
 
   /// This accounting, marked as unable to describe its own content.
@@ -822,6 +846,7 @@ class HalfAccounting {
     readerShortened: readerShortened,
     incoherent: true,
     unreadableContent: unreadableContent,
+    reason: reason,
   );
 
   /// A half whose segments the READER dropped at its own ceiling. Distinct from
@@ -844,6 +869,7 @@ class HalfAccounting {
     readerShortened: true,
     incoherent: incoherent,
     unreadableContent: true,
+    reason: reason,
   );
 
   HalfAccounting readerTruncated() => HalfAccounting(
@@ -862,6 +888,7 @@ class HalfAccounting {
     readerShortened: true,
     incoherent: incoherent,
     unreadableContent: unreadableContent,
+    reason: reason,
   );
 
   /// Tolerant by design: room content is untrusted and a partial or foreign
@@ -955,6 +982,8 @@ class HalfAccounting {
       segmentsOmitted: intOr('segments_omitted', 0),
       // Absent means unknown, and unknown must not read as "fine".
       drainComplete: raw['drain_complete'] != false,
+      // Tolerant like every optional field: unknown or malformed is absent.
+      reason: CallHalfReason.fromWire(raw['reason']),
     );
   }
 
@@ -988,7 +1017,8 @@ class HalfAccounting {
       other.declared == declared &&
       other.incoherent == incoherent &&
       other.readerShortened == readerShortened &&
-      other.unreadableContent == unreadableContent;
+      other.unreadableContent == unreadableContent &&
+      other.reason == reason;
 
   @override
   int get hashCode => Object.hash(
@@ -1007,6 +1037,7 @@ class HalfAccounting {
     incoherent,
     readerShortened,
     unreadableContent,
+    reason,
   );
 }
 
@@ -1079,6 +1110,10 @@ enum HalfIssue {
   /// whole of the test, and keeping that name once the test became containment
   /// would have made the enum say the one thing the fix exists to stop saying.
   audioLeftToADeviceThatDidNotHoldIt,
+
+  /// The writer said audio stopped reaching it part way: its tap died, or
+  /// the app died mid-call and this half was rebuilt from what was saved.
+  writerStatedLoss,
 
   /// Words were dropped to fit the event under the server's size limit.
   tooLongToSend,
@@ -1372,6 +1407,8 @@ class TranscriptHalf {
     if (accounting.truncated || accounting.segmentsOmitted > 0) {
       return HalfIssue.tooLongToSend;
     }
+    // Below the size limit, which explains an emptied half more exactly.
+    if (accounting.statesLoss) return HalfIssue.writerStatedLoss;
     if (!accounting.drainComplete) return HalfIssue.drainAbandoned;
 
     // Last, deliberately. For a half that ARRIVED, everything above is a
@@ -1984,8 +2021,19 @@ HalfAccounting _mergeAccounting(
   var incoherent = false;
   var readerShortened = readerDroppedADevice;
   var unreadable = false;
+  // A cause speaks for the merged half only when EVERY device stated one: a
+  // device that recorded and heard silence covers the call, and one device's
+  // failed tap must not be read as the speaker's. The first stated is kept.
+  CallHalfReason? reason;
+  CallHalfReason? loss;
+  var everyPartStated = true;
 
   for (final part in parts) {
+    reason ??= part.reason;
+    // A stated loss wins over a stated non-loss whatever the device order,
+    // so completeness never depends on which device was read first.
+    if (part.statesLoss) loss ??= part.reason;
+    everyPartStated = everyPartStated && part.reason != null;
     captured = _saturatingSum(captured, part.chunksCaptured);
     transcribed = _saturatingSum(transcribed, part.chunksTranscribed);
     lost = _saturatingSum(lost, part.chunksLost);
@@ -2022,6 +2070,10 @@ HalfAccounting _mergeAccounting(
     incoherent: incoherent,
     readerShortened: readerShortened,
     unreadableContent: unreadable,
+    // A loss any device admits is kept, so the merged half never reads as
+    // complete over it: a false gap is better than a hidden one. Any other
+    // cause speaks for the merged half only when every device stated one.
+    reason: loss ?? (everyPartStated ? reason : null),
   );
 }
 

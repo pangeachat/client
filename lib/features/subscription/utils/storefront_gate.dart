@@ -60,8 +60,9 @@ PurchasePresentation resolvePurchasePresentation({
 /// Whether the paywall may show its button to the discount-code page. Never on
 /// iOS, whatever the storefront: App Review rejects an in-app entry point to
 /// code redemption under 3.1.1 even when the code only pre-fills external
-/// checkout (#9316). The page itself still opens from a link on every
-/// platform (subscriptions.instructions.md § Purchase flow).
+/// checkout (#9316) (subscriptions.instructions.md § Checkout and discount
+/// codes). The page itself still opens from a link on every platform (§ Gift
+/// link).
 bool allowsInAppDiscountCode({
   required bool isWeb,
   required TargetPlatform platform,

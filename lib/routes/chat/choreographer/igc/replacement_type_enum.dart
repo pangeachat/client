@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 enum ReplacementTypeEnum {
@@ -95,14 +96,31 @@ extension SpanDataTypeEnumExt on ReplacementTypeEnum {
     ReplacementTypeEnum.semanticConfusion,
   ];
 
+  /// The grammar area a correction of this type is about, for the grammar
+  /// icon a correction shows on the practice start page
+  /// (practice-exercises.instructions.md, "Start page"). Null for a type with
+  /// no one grammar area, such as word order or a preposition.
+  MorphFeaturesEnum? get morphFeature => switch (this) {
+    ReplacementTypeEnum.verbConjugation => MorphFeaturesEnum.VerbForm,
+    ReplacementTypeEnum.verbTense => MorphFeaturesEnum.Tense,
+    ReplacementTypeEnum.verbMood => MorphFeaturesEnum.Mood,
+    ReplacementTypeEnum.conditional => MorphFeaturesEnum.Mood,
+    ReplacementTypeEnum.subjectVerbAgreement => MorphFeaturesEnum.Person,
+    ReplacementTypeEnum.genderAgreement => MorphFeaturesEnum.Gender,
+    ReplacementTypeEnum.numberAgreement => MorphFeaturesEnum.Number,
+    ReplacementTypeEnum.caseError => MorphFeaturesEnum.Case,
+    ReplacementTypeEnum.article => MorphFeaturesEnum.Definite,
+    ReplacementTypeEnum.pronoun => MorphFeaturesEnum.PronType,
+    ReplacementTypeEnum.possessive => MorphFeaturesEnum.Poss,
+    ReplacementTypeEnum.comparative => MorphFeaturesEnum.Degree,
+    ReplacementTypeEnum.passiveVoice => MorphFeaturesEnum.Voice,
+    ReplacementTypeEnum.negation => MorphFeaturesEnum.Polarity,
+    ReplacementTypeEnum.infinitiveGerund => MorphFeaturesEnum.VerbForm,
+    _ => null,
+  };
+
   /// Whether this type should be auto-applied without user interaction.
   bool get isAutoApply => autoApplyTypes.contains(this);
-
-  /// Whether this is a grammar-related type (for analytics grouping).
-  bool get isGrammarType => grammarTypes.contains(this);
-
-  /// Whether this is a word-choice-related type (for analytics grouping).
-  bool get isWordChoiceType => wordChoiceTypes.contains(this);
 
   /// Convert enum to snake_case string for JSON serialization.
   String get name {

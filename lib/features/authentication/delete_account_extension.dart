@@ -25,9 +25,10 @@ extension DeleteAccountExtension on Api {
     );
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
-    final json = jsonDecode(responseString);
-    if (response.statusCode != 200) throw DeleteAccountException(json);
+    if (response.statusCode != 200) {
+      throw DeleteAccountException.fromBody(response.statusCode, responseBody);
+    }
+    final json = jsonDecode(utf8.decode(responseBody));
     return DeleteAccountResponseModel.fromJson(json as Map<String, Object?>);
   }
 }

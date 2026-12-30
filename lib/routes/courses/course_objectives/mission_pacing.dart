@@ -10,19 +10,34 @@ import 'package:fluffychat/widgets/expandable_text.dart';
 /// The date stays after it passes; nothing is blocked or marked.
 class MissionDueChip extends StatelessWidget {
   final DateTime dueAt;
+  final DateTime? startAt;
   final String? timeZone;
 
-  const MissionDueChip({required this.dueAt, this.timeZone, super.key});
+  /// The dates as plain text with their icon, with no chip behind them: the
+  /// course page's Can-Do card, where the dates lead the Can-Do's line.
+  final bool plain;
+
+  const MissionDueChip({
+    required this.dueAt,
+    this.startAt,
+    this.timeZone,
+    this.plain = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(6.0, 2.0, 8.0, 2.0),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(8.0),
-      ),
+      padding: plain
+          ? EdgeInsets.zero
+          : const EdgeInsetsDirectional.fromSTEB(6.0, 2.0, 8.0, 2.0),
+      decoration: plain
+          ? null
+          : BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(8.0),
+            ),
       child: Text.rich(
         TextSpan(
           children: [
@@ -33,59 +48,59 @@ class MissionDueChip extends StatelessWidget {
                 child: Icon(
                   Icons.event,
                   size: 14.0,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: plain
+                      ? theme.colorScheme.onSurface
+                      : theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
-            TextSpan(text: missionDueLabel(context, dueAt, timeZone)),
+            TextSpan(
+              text: missionDueLabel(context, dueAt, timeZone, startAt: startAt),
+            ),
           ],
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.labelMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
+          color: plain
+              ? theme.colorScheme.onSurface
+              : theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );
   }
 }
 
-/// The teacher's note for a Mission, muted with a notes icon and clamped
-/// behind its own "Show more" so a long one doesn't push what follows down.
-/// Inset so its icon lines up with [MissionDueChip]'s.
+/// The teacher's note for a Mission: muted, one step under the Can-Do's
+/// title in size, and clamped behind its own "Show more" so a long one
+/// doesn't push what follows down.
 class MissionNoteLine extends StatelessWidget {
   final String note;
 
-  const MissionNoteLine({required this.note, super.key});
+  /// Shows the whole note with no "Show more": for the Can-Do's summary
+  /// dialog, which scrolls when a note is longer than the screen.
+  final bool full;
+
+  const MissionNoteLine({required this.note, this.full = false, super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 6.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 1.0),
-            child: Icon(
-              Icons.notes,
-              size: 14.0,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+    final style = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    if (full) return Text(note, style: style);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: ExpandableText(
+            note,
+            maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
+            style: style,
           ),
-          const SizedBox(width: 4.0),
-          Expanded(
-            child: ExpandableText(
-              note,
-              maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

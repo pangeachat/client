@@ -5,7 +5,7 @@ description: Learn a language while texting your friends.
 # Pangea#
 publish_to: none
 # On version bump also increase the build number for F-Droid
-version: 5.0.20+1
+version: 5.2.1+1
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
@@ -74,10 +74,12 @@ dependencies:
       # the commented-out semver range above: that reopens the drift this pin
       # prevents. test/pangea/calls/sdk_voip_surface_test.dart locks the SDK
       # surface the calls depend on.
-      ref: 63cd20c0c8527769991dec52fe4032031c31e392
+      ref: 3bde5e005988eff5bdc5f5f7601073255cd45569
   # Pangea#
   mime: ^2.0.0
   opus_caf_converter_dart: ^1.0.1
+  opus_codec: ^3.0.5
+  opus_codec_dart: ^3.0.5
   package_info_plus: ^9.0.0
   particles_network: ^1.9.0
   path: ^1.9.0
@@ -114,7 +116,7 @@ dependencies:
   android_intent_plus: ^5.2.0
   app_settings: ^6.1.1
   audioplayers: ^6.1.0
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.0.7
   carousel_slider: ^5.1.2
   characters: ^1.2.0
   country_picker: ^2.0.25
@@ -134,11 +136,10 @@ dependencies:
   get_storage: ^2.1.1
   in_app_purchase: ^3.3.0
   jwt_decode: ^0.3.1
-  # Capped below 4.2928: Flutter 3.41's icon tree-shaker (font-subset) corrupts
-  # the glyph-variation data of the 4.2928+ fonts, so tree-shaken icons render
-  # blank on web (#8773). 4.2928+ only exists for Flutter 3.44+ (final IconData);
-  # before raising the bound, decode the built subset font's gvar table.
-  material_symbols_icons: '>=4.2741.0 <4.2928.0'
+  # 4.2928.1 supports Flutter's final IconData and fixes constant font-family
+  # names for icon tree shaking. The old <4.2928 cap worked around Flutter
+  # 3.41's font-subset corruption (#8773); keep subset-font coverage on upgrades.
+  material_symbols_icons: 4.2928.1
   open_file: ^3.3.2
   sentry_flutter: ^9.17.0
   shimmer: ^3.0.0
@@ -204,6 +205,10 @@ flutter_native_splash:
   image: "assets/info-logo.png"
 
 flutter:
+  # Preserve CocoaPods integration: app_settings 6.1.1 is not Swift 6 compatible
+  # through SwiftPM, which newer Flutter versions enable automatically.
+  config:
+    enable-swift-package-manager: false
   generate: true
   uses-material-design: true
   assets:
@@ -215,6 +220,7 @@ flutter:
     # fetched from the web root at runtime (see lib/pangea/common/config/env_loader.dart).
     # - .env
     - assets/pangea/
+    - assets/pangea/add_course/
     - assets/pangea/bot_faces/
     # Pangea#
     - assets/sounds/

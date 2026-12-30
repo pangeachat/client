@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
-import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_tooltip_widget.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 
 class TutorialTooltipContainerWidget extends StatelessWidget {
   final double width;
@@ -12,16 +10,15 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
   final double padding;
   final String text;
 
-  /// Names the run on the card, so back-to-back sequences (activity goals,
-  /// then the chat tools) read as different walkthroughs with different
-  /// progress rather than one that mysteriously restarted.
-  final TutorialSequenceKind? sequenceKind;
-
   /// Skips the whole running sequence. Null hides the control — see
   /// [TutorialOverlayWidget.showsSkip] for which cards go without it. An armed
   /// card keeps it: a tap there completes the step wherever it lands, and the
   /// Skip label just says so honestly.
   final VoidCallback? onSkip;
+
+  /// Moves on to the next card. Null hides the button — see
+  /// [TutorialOverlayWidget.showsNext].
+  final VoidCallback? onNext;
 
   final int currentStep;
   final int totalSteps;
@@ -46,8 +43,8 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
     required this.height,
     required this.text,
     this.padding = 8.0,
-    this.sequenceKind,
     this.onSkip,
+    this.onNext,
     required this.currentStep,
     required this.totalSteps,
     this.choices = const [],
@@ -74,8 +71,8 @@ class TutorialTooltipContainerWidget extends StatelessWidget {
               text: text,
               currentStep: currentStep,
               totalSteps: totalSteps,
-              sequenceTitle: sequenceKind?.title(L10n.of(context)),
               onSkip: onSkip,
+              onNext: onNext,
               choices: choices,
               onChoice: onChoice,
               wordBubble: wordBubble,

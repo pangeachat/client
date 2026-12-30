@@ -17,7 +17,10 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 
 import 'package:matrix/src/database/database_file_storage_stub.dart'
@@ -41,9 +44,15 @@ class AnalyticsDatabaseClosedException implements Exception {
   /// still reported.
   final bool closedBySignOut;
 
+  /// Whether a reload closed the store when it opened a new one in its place
+  /// ([AnalyticsDatabase.close]). A read still running on the old one fails
+  /// this way, so it is dropped like [closedBySignOut].
+  final bool closedByReload;
+
   const AnalyticsDatabaseClosedException(
     this.databaseName, {
     this.closedBySignOut = false,
+    this.closedByReload = false,
   });
 
   @override
@@ -143,6 +152,9 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// close this instance only learned of from a failure.
   bool _deleted = false;
 
+  /// Whether [close] (a reload replacing this store) is what closed it.
+  bool _replaced = false;
+
   /// Whether this instance's store has been closed or deleted.
   ///
   /// Every box operation runs against a single cached connection — on web,
@@ -155,7 +167,16 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// [_isClosedStoreError]).
   bool get isClosed => _isClosed;
 
+  bool _opened = false;
+
+  /// Opens the store once; a second call keeps the open one. Opening again
+  /// replaced the collection and left the first connection open with nothing
+  /// to close it. On web that connection blocked [delete] forever, so a
+  /// sign-out the server caused never finished and the app stayed on the
+  /// signed-in screen (#10085).
   Future<void> open() async {
+    if (_opened) return;
+    _opened = true;
     _collection = await BoxCollection.open(
       name,
       {
@@ -194,6 +215,26 @@ class AnalyticsDatabase with DatabaseFileStorage {
     _derivedStatsBox = _collection.openBox<Map>(_derivedStatsBoxName);
   }
 
+  /// Closes this store's connection once the writes already queued have run.
+  /// A reload calls it on the store it replaces: a connection left open
+  /// blocks the store's deletion at sign-out on web (#10085).
+  Future<void> close() async {
+    if (_isClosed) return;
+    _isClosed = true;
+    _replaced = true;
+    Sentry.addBreadcrumb(
+      Breadcrumb(
+        message: 'AnalyticsDatabase.close: replaced by a reload',
+        data: {'database': name},
+      ),
+    );
+    // On native the new store shares this sqflite handle (sqflite returns one
+    // instance per path), so closing it would close the new store too; there
+    // is no second connection to leak there.
+    if (database != null) return;
+    await _lock.synchronized(_collection.close);
+  }
+
   Future<void> delete() async {
     // Latched BEFORE the await, not after: `deleteDatabase` closes the
     // connection as its first step, so anything that reaches a box during the
@@ -225,9 +266,30 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _collection.clear();
   }
 
+  /// Clears what came from the analytics room, so that it is read again. Uses
+  /// the server hasn't accepted yet stay on the device until it has
+  /// (analytics-system.instructions.md, "Local-First, Sync-Later").
+  Future<void> clearServerData() => _transaction(() async {
+    await _serverConstructsBox.clear();
+    await _aggregatedServerVocabConstructsBox.clear();
+    await _aggregatedServerMorphConstructsBox.clear();
+    await _derivedStatsBox.clear();
+    // Whose store it is, and in which language, still holds. Without them the
+    // next start would take its words for another account's.
+    // So does the record of an unfinished upload, whose uses also stay.
+    final keys = await _lastEventTimestampBox.getAllKeys();
+    await _lastEventTimestampBox.deleteAll([
+      for (final key in keys)
+        if (key != ModelKey.userId &&
+            key != 'current_language' &&
+            !key.endsWith('|$_unfinishedUploadKey'))
+          key,
+    ]);
+  });
+
   /// Drop the boxes' in-memory decoded-value caches without touching stored
-  /// data, so a benchmark can measure cold (storage-backed) reads.
-  @visibleForTesting
+  /// data: after a write the store rolled back, and so a benchmark can measure
+  /// cold (storage-backed) reads.
   void clearQuickAccessCaches() {
     _lastEventTimestampBox.clearQuickAccessCache();
     _serverConstructsBox.clearQuickAccessCache();
@@ -248,7 +310,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// without [_lock], so they never queue behind a write.
   Future<T> _guard<T>(Future<T> Function() action) async {
     if (_isClosed) {
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
 
     try {
@@ -273,7 +339,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
           ),
         );
       }
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
   }
 
@@ -323,6 +393,64 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (timestampString == null) return null;
     return DateTime.parse(timestampString);
   });
+
+  static const String _unfinishedUploadKey = 'unfinished_upload';
+
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _guard(() async {
+        final stored = await _lastEventTimestampBox.get(
+          _langKey(_unfinishedUploadKey, language),
+        );
+        return stored == null ? null : UnfinishedUpload.fromJsonString(stored);
+      });
+
+  Future<bool> hasUnfinishedUpload() => _guard(
+    () async => (await _lastEventTimestampBox.getAllKeys()).any(
+      (key) => key.endsWith('|$_unfinishedUploadKey'),
+    ),
+  );
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _transaction(() => _writeUnfinishedUpload(language, upload));
+
+  Future<void> _writeUnfinishedUpload(
+    String language,
+    UnfinishedUpload? upload,
+  ) {
+    final key = _langKey(_unfinishedUploadKey, language);
+    return upload == null
+        ? _lastEventTimestampBox.delete(key)
+        : _lastEventTimestampBox.put(key, upload.toJsonString());
+  }
+
+  static const String _historyLoadKey = 'history_load';
+
+  /// Null for a language whose store keeps no record yet: one never filled,
+  /// or one filled before the record was kept.
+  Future<AnalyticsHistoryLoad?> getHistoryLoad(String language) =>
+      _guard(() async {
+        final stored = await _lastEventTimestampBox.get(
+          _langKey(_historyLoadKey, language),
+        );
+        return stored == null
+            ? null
+            : AnalyticsHistoryLoad.fromJsonString(stored);
+      });
+
+  Future<void> saveHistoryLoad(String language, AnalyticsHistoryLoad load) =>
+      _transaction(() => _writeHistoryLoad(language, load));
+
+  Future<void> _writeHistoryLoad(String language, AnalyticsHistoryLoad load) =>
+      _lastEventTimestampBox.put(
+        _langKey(_historyLoadKey, language),
+        load.toJsonString(),
+      );
+
+  Future<bool> hasServerEvents(String language) => _guard(
+    () async => (await _serverConstructsBox.getAllKeys()).any(
+      (key) => _isLanguageKey(key, language),
+    ),
+  );
 
   Future<String?> getCurrentLanguage() => _guard(() async {
     return _lastEventTimestampBox.get('current_language');
@@ -453,7 +581,8 @@ class AnalyticsDatabase with DatabaseFileStorage {
 
     final values = await _localConstructsBox.getAll(keys);
     return {
-      for (var i = 0; i < keys.length; i++) keys[i]: _parseUses(values[i]),
+      for (var i = 0; i < keys.length; i++)
+        keys[i]: [..._parseUses(values[i]), ..._parseGoalRecords(values[i])],
     };
   });
 
@@ -483,12 +612,10 @@ class AnalyticsDatabase with DatabaseFileStorage {
     return uses;
   }
 
-  Future<List<OneConstructUse>> getServerUses(String key) =>
-      _guard(() async => _parseUses(await _serverConstructsBox.get(key)));
-
   /// Deserialize a stored uses list, applying the [roomId] / [types] filters
   /// on the raw JSON first so non-matching uses are never constructed. The
   /// raw fields mirror [OneConstructUse.toJson] (`chatId`, `useType`).
+  /// Pending goal records are left out: a reader of uses counts words.
   static List<OneConstructUse> _parseUses(
     List? rawList, {
     String? roomId,
@@ -497,6 +624,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (rawList == null) return const [];
     final List<OneConstructUse> uses = [];
     for (final raw in rawList) {
+      if (GoalRecord.isRecord(raw)) continue;
       if (roomId != null && raw['chatId'] != roomId) continue;
       if (types != null &&
           !types.contains(
@@ -508,6 +636,37 @@ class AnalyticsDatabase with DatabaseFileStorage {
     }
     return uses;
   }
+
+  static List<GoalRecord> _parseGoalRecords(Iterable<dynamic>? rawList) => [
+    for (final raw in rawList ?? const [])
+      if (GoalRecord.isRecord(raw))
+        GoalRecord.fromJson(Map<String, dynamic>.from(raw)),
+  ];
+
+  static const String _goalRecordsKey = 'goal_records';
+
+  /// The learner's goal records in [language], uploaded and pending, each id
+  /// once ([GoalRecord.eachOnce]).
+  Future<List<GoalRecord>> getGoalRecords(String language) => _guard(() async {
+    final localKeys = (await _localConstructsBox.getAllKeys())
+        .where((key) => _isLanguageKey(key, language))
+        .toList();
+    return GoalRecord.eachOnce([
+      ...await _readServerGoalRecords(language),
+      for (final batch in await _localConstructsBox.getAll(localKeys))
+        ..._parseGoalRecords(batch),
+    ]);
+  });
+
+  /// Kept beside the derived stats, as the XP total reads them on each sync
+  /// and the server's events are too many to walk for them. Like the stats,
+  /// they are dropped with the server's data and read again with it.
+  Future<List<GoalRecord>> _readServerGoalRecords(String language) async =>
+      _parseGoalRecords(
+        (await _derivedStatsBox.get(
+          _langKey(_goalRecordsKey, language),
+        ))?.values,
+      );
 
   Future<int> getLocalConstructCount(String language) => _guard(() async {
     final keys = (await _localConstructsBox.getAllKeys()).where(
@@ -595,19 +754,37 @@ class AnalyticsDatabase with DatabaseFileStorage {
   ///
   /// [trimmedBatches] replaces the uses of a batch the server accepted only
   /// part of with the part it did not accept (#9511).
+  ///
+  /// [unfinishedUpload] replaces the language's record, and null removes it.
+  /// It is written in one database transaction with the batches ([_transaction]
+  /// is only a lock), so the app closing partway can't leave the two in
+  /// disagreement.
   Future<void> clearLocalConstructData(
     String language, {
     required Iterable<String> batchKeys,
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
-      await _localConstructsBox.deleteAll(batchKeys.toList());
-      for (final batch in trimmedBatches.entries) {
-        await _localConstructsBox.put(
-          batch.key,
-          batch.value.map((u) => u.toJson()).toList(),
-        );
-      }
+      final deletedBatches = batchKeys.toList();
+      // Encoded before the transaction, as in [updateServerAnalytics].
+      final trimmed = {
+        for (final batch in trimmedBatches.entries)
+          batch.key: batch.value.map((u) => u.toJson()).toList(),
+      };
+      await _writeTogether(
+        () async {
+          await _writeUnfinishedUpload(language, unfinishedUpload);
+          await _localConstructsBox.deleteAll(deletedBatches);
+          for (final batch in trimmed.entries) {
+            await _localConstructsBox.put(batch.key, batch.value);
+          }
+        },
+        written: {
+          _lastEventTimestampBox: [_langKey(_unfinishedUploadKey, language)],
+          _localConstructsBox: [...deletedBatches, ...trimmed.keys],
+        },
+      );
 
       final survivors = await _readLocalUses(language);
 
@@ -813,7 +990,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
   });
 
   /// Sum of `xp` over a raw `uses` JSON list, mirroring
-  /// [OneConstructUse.fromJson]'s `xp ?? useType.pointValue` fallback.
+  /// [OneConstructUse.fromJson]'s `xp ?? useType.unrecordedXP` fallback.
   static int _rawUsesXP(dynamic uses) {
     if (uses is! List) return 0;
     var total = 0;
@@ -825,7 +1002,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
       } else if (xp is num) {
         total += xp.toInt();
       } else {
-        total += ConstructUseTypeEnum.fromString(u['useType']).pointValue;
+        total += ConstructUseTypeEnum.fromString(u['useType']).unrecordedXP;
       }
     }
     return total;
@@ -944,17 +1121,70 @@ class AnalyticsDatabase with DatabaseFileStorage {
     ),
   );
 
+  /// Runs [writes] as one database transaction ([_transaction] is only a
+  /// lock), so the app closing partway leaves all of them or none (#10364).
+  ///
+  /// [written] names every key [writes] puts or deletes, by box. On native,
+  /// a box caches a write inside a transaction before it is committed, and
+  /// reads take no lock, so a read already on its way can put the old value
+  /// back in the cache afterwards. The next write would then build on it: a
+  /// word's total would lose the uses of this one. Reading the written keys
+  /// again once committed settles the cache.
+  ///
+  /// The web store needs none of this, and is spared its cost on a long
+  /// history: each write there sets the cache again as its own request
+  /// succeeds, after any read that held the old value has been answered.
+  Future<void> _writeTogether(
+    Future<void> Function() writes, {
+    required Map<Box<dynamic>, Iterable<String>> written,
+  }) async {
+    if (!kIsWeb) {
+      // A box with no cached key list reads it from the database, and one
+      // read during the transaction would be cached without the new keys.
+      // Cached here, it is kept current by each write.
+      for (final box in written.keys) {
+        await box.getAllKeys();
+      }
+    }
+    try {
+      await _collection.transaction(writes);
+    } catch (_) {
+      // The boxes' caches already hold the writes the store rolled back.
+      clearQuickAccessCaches();
+      rethrow;
+    }
+    if (kIsWeb) return;
+    try {
+      for (final entry in written.entries) {
+        await entry.key.getAllFresh(entry.value.toList());
+      }
+    } catch (e) {
+      // silent-ok: the writes are stored, so the caller must not see them as
+      // failed. Empty caches are settled too: every read goes to the store.
+      Logs().w('Analytics store: re-read after a commit failed', e);
+      clearQuickAccessCaches();
+    }
+  }
+
+  /// Stores the [events] the store does not hold yet, with their per-word
+  /// totals. [historyLoad] replaces the language's record in the same
+  /// database transaction, so a page of history and the place to read on from
+  /// are never stored one without the other (#10367).
+  ///
+  /// [buildTotals] is off for a page of a history load, which ends in
+  /// [rebuildServerAggregates]: adding a page to the totals rewrites every
+  /// word it touches in full, and a long history would pay that once a page.
   Future<void> updateServerAnalytics(
     List<ConstructAnalyticsEvent> events,
-    String language,
-  ) async {
-    if (events.isEmpty) return;
+    String language, {
+    AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
+  }) async {
+    if (events.isEmpty && historyLoad == null) return;
 
     final stopwatch = Stopwatch()..start();
     await _transaction(() async {
-      final lastUpdated = await getLastEventTimestamp(language);
-
-      DateTime mostRecent = lastUpdated ?? events.first.event.originServerTs;
+      DateTime? mostRecent = await getLastEventTimestamp(language);
       final existingEventIds = (await _serverConstructsBox.getAllKeys())
           .where((key) => _isLanguageKey(key, language))
           .map((key) => key.split('|'))
@@ -965,6 +1195,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
       final List<OneConstructUse> aggregatedVocabUses = [];
       final List<OneConstructUse> aggregatedMorphUses = [];
       final Map<String, List<OneConstructUse>> pendingWrites = {};
+      final List<GoalRecord> goalRecords = [];
 
       for (final event in events) {
         if (existingEventIds.contains(event.event.eventId)) continue;
@@ -974,12 +1205,10 @@ class AnalyticsDatabase with DatabaseFileStorage {
           ts.millisecondsSinceEpoch.toString(),
         ).toString();
 
-        final serverEventKey = _langKey(key, language);
-        if (lastUpdated != null && ts.isBefore(lastUpdated)) continue;
+        if (mostRecent == null || ts.isAfter(mostRecent)) mostRecent = ts;
 
-        if (ts.isAfter(mostRecent)) mostRecent = ts;
-
-        pendingWrites[serverEventKey] = event.content.uses;
+        pendingWrites[_langKey(key, language)] = event.content.uses;
+        goalRecords.addAll(event.content.goalRecords);
         for (final u in event.content.uses) {
           u.constructType == ConstructTypeEnum.vocab
               ? aggregatedVocabUses.add(u)
@@ -987,46 +1216,63 @@ class AnalyticsDatabase with DatabaseFileStorage {
         }
       }
 
-      if (pendingWrites.isEmpty) return;
-
-      // Write events sequentially
-      for (final e in pendingWrites.entries) {
-        await _serverConstructsBox.put(
-          e.key,
-          e.value.map((u) => u.toJson()).toList(),
-        );
+      if (pendingWrites.isEmpty) {
+        if (historyLoad != null) await _writeHistoryLoad(language, historyLoad);
+        return;
       }
 
-      // Update aggregates
-      final aggVocabUpdates = await _aggregateFromBox(
-        _aggregatedServerVocabConstructsBox,
-        _groupUses(aggregatedVocabUses, language),
-      );
+      final records = goalRecords.isEmpty
+          ? null
+          : GoalRecord.eachOnce([
+              ...await _readServerGoalRecords(language),
+              ...goalRecords,
+            ]);
+      final aggVocabUpdates = !buildTotals
+          ? const <String, ConstructUses>{}
+          : await _aggregateFromBox(
+              _aggregatedServerVocabConstructsBox,
+              _groupUses(aggregatedVocabUses, language),
+            );
+      final aggMorphUpdates = !buildTotals
+          ? const <String, ConstructUses>{}
+          : await _aggregateFromBox(
+              _aggregatedServerMorphConstructsBox,
+              _groupUses(aggregatedMorphUses, language),
+            );
+      // Encoded before the transaction: a throw inside one leaves the store's
+      // batch open, and every later write would join it and be lost.
+      final writes = <Box<dynamic>, Map<String, Object>>{
+        if (records != null)
+          _derivedStatsBox: {
+            _langKey(_goalRecordsKey, language): {
+              for (final record in records) record.id!: record.toJson(),
+            },
+          },
+        _serverConstructsBox: {
+          for (final e in pendingWrites.entries)
+            e.key: e.value.map((u) => u.toJson()).toList(),
+        },
+        _aggregatedServerVocabConstructsBox: {
+          for (final e in aggVocabUpdates.entries) e.key: e.value.toJson(),
+        },
+        _aggregatedServerMorphConstructsBox: {
+          for (final e in aggMorphUpdates.entries) e.key: e.value.toJson(),
+        },
+        _lastEventTimestampBox: {
+          _langKey('last_event_timestamp', language): mostRecent!
+              .toIso8601String(),
+          if (historyLoad != null)
+            _langKey(_historyLoadKey, language): historyLoad.toJsonString(),
+        },
+      };
 
-      for (final entry in aggVocabUpdates.entries) {
-        await _aggregatedServerVocabConstructsBox.put(
-          entry.key,
-          entry.value.toJson(),
-        );
-      }
-
-      final aggMorphUpdates = await _aggregateFromBox(
-        _aggregatedServerMorphConstructsBox,
-        _groupUses(aggregatedMorphUses, language),
-      );
-
-      for (final entry in aggMorphUpdates.entries) {
-        await _aggregatedServerMorphConstructsBox.put(
-          entry.key,
-          entry.value.toJson(),
-        );
-      }
-
-      // Update timestamp
-      await _lastEventTimestampBox.put(
-        _langKey('last_event_timestamp', language),
-        mostRecent.toIso8601String(),
-      );
+      await _writeTogether(() async {
+        for (final box in writes.entries) {
+          for (final row in box.value.entries) {
+            await box.key.put(row.key, row.value);
+          }
+        }
+      }, written: {for (final box in writes.entries) box.key: box.value.keys});
     });
 
     await _updateLastUpdated(DateTime.now(), language);
@@ -1036,6 +1282,102 @@ class AnalyticsDatabase with DatabaseFileStorage {
       "Server analytics update took ${stopwatch.elapsedMilliseconds} ms",
     );
   }
+
+  /// Rebuilds [language]'s per-word totals from the server events the store
+  /// holds, and marks its history complete. It ends every history load, whose
+  /// pages are stored without totals. For a store filled before
+  /// [AnalyticsHistoryLoad] was kept it is also the repair: its totals can be
+  /// missing where a load was cut short, and a word with no totals has no XP
+  /// limit (#10364).
+  ///
+  /// [markComplete] is off for a load that stopped partway on a store already
+  /// in use: its pages have no totals yet, and the learner is shown the store.
+  Future<void> rebuildServerAggregates(
+    String language, {
+    bool markComplete = true,
+  }) => _transaction(() async {
+    final eventKeys = (await _serverConstructsBox.getAllKeys())
+        .where((key) => _isLanguageKey(key, language))
+        .toList();
+    final List<OneConstructUse> vocabUses = [];
+    final List<OneConstructUse> morphUses = [];
+    for (final raw in await _serverConstructsBox.getAll(eventKeys)) {
+      for (final use in _parseUses(raw)) {
+        use.constructType == ConstructTypeEnum.vocab
+            ? vocabUses.add(use)
+            : morphUses.add(use);
+      }
+    }
+
+    final staleVocabKeys =
+        (await _aggregatedServerVocabConstructsBox.getAllKeys())
+            .where((key) => _isLanguageKey(key, language))
+            .toList();
+    final staleMorphKeys =
+        (await _aggregatedServerMorphConstructsBox.getAllKeys())
+            .where((key) => _isLanguageKey(key, language))
+            .toList();
+    final vocabTotals = {
+      for (final entry in _aggregateConstructs(
+        _groupUses(vocabUses, language),
+        const {},
+      ).entries)
+        entry.key: entry.value.toJson(),
+    };
+    final morphTotals = {
+      for (final entry in _aggregateConstructs(
+        _groupUses(morphUses, language),
+        const {},
+      ).entries)
+        entry.key: entry.value.toJson(),
+    };
+
+    final removedVocabKeys = [
+      for (final key in staleVocabKeys)
+        if (!vocabTotals.containsKey(key)) key,
+    ];
+    final removedMorphKeys = [
+      for (final key in staleMorphKeys)
+        if (!morphTotals.containsKey(key)) key,
+    ];
+    await _writeTogether(
+      () async {
+        // Only the rows no rebuilt total replaces, and one at a time: inside
+        // a transaction the web store's `deleteAll` runs its deletes after
+        // the puts that follow it, and would remove the rows just written.
+        for (final key in removedVocabKeys) {
+          await _aggregatedServerVocabConstructsBox.delete(key);
+        }
+        for (final key in removedMorphKeys) {
+          await _aggregatedServerMorphConstructsBox.delete(key);
+        }
+        for (final entry in vocabTotals.entries) {
+          await _aggregatedServerVocabConstructsBox.put(entry.key, entry.value);
+        }
+        for (final entry in morphTotals.entries) {
+          await _aggregatedServerMorphConstructsBox.put(entry.key, entry.value);
+        }
+        if (markComplete) {
+          await _writeHistoryLoad(
+            language,
+            const AnalyticsHistoryLoad.finished(),
+          );
+        }
+      },
+      written: {
+        _aggregatedServerVocabConstructsBox: [
+          ...removedVocabKeys,
+          ...vocabTotals.keys,
+        ],
+        _aggregatedServerMorphConstructsBox: [
+          ...removedMorphKeys,
+          ...morphTotals.keys,
+        ],
+        if (markComplete)
+          _lastEventTimestampBox: [_langKey(_historyLoadKey, language)],
+      },
+    );
+  });
 
   Future<void> updateLocalAnalytics(
     List<OneConstructUse> uses,
@@ -1056,7 +1398,10 @@ class AnalyticsDatabase with DatabaseFileStorage {
         uses.map((u) => u.toJson()).toList(),
       );
 
-      await _writeLocalAggregates(uses, language);
+      await _writeLocalAggregates([
+        for (final use in uses)
+          if (use is! GoalRecord) use,
+      ], language);
     });
 
     await _updateLastUpdated(DateTime.now(), language);

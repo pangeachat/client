@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:io' show HandshakeException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
+import 'package:matrix/matrix.dart' show MatrixException;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
@@ -174,6 +176,33 @@ void main() {
     });
   });
 
+  group('PangeaHttpException.gotNoAnswer', () {
+    test('is true for a request that timed out or never reached a server', () {
+      for (final error in [
+        TimeoutException('slow'),
+        ClientException('Connection reset by peer'),
+        // `package:http` passes a failed TLS handshake through unwrapped.
+        const HandshakeException('Connection terminated during handshake'),
+      ]) {
+        expect(
+          PangeaHttpException.gotNoAnswer(error),
+          isTrue,
+          reason: '$error',
+        );
+      }
+    });
+
+    test('is false for a server error, and for no error', () {
+      expect(
+        PangeaHttpException.gotNoAnswer(
+          PangeaHttpException.fromResponse(response(503)),
+        ),
+        isFalse,
+      );
+      expect(PangeaHttpException.gotNoAnswer(null), isFalse);
+    });
+  });
+
   group('PangeaHttpException.fingerprintOf — the Sentry grouping key', () {
     test('is status, method, and normalized path under one namespace', () {
       final e = PangeaHttpException.fromResponse(
@@ -299,6 +328,38 @@ void main() {
           ClientException('Failed to fetch', Uri.parse('https://x/y')),
         ),
         SentryLevel.warning,
+      );
+    });
+
+    test('a join refused because nobody is left in the room is a warning, '
+        'other M_UNKNOWN refusals stay errors (CLIENT-EQ2)', () {
+      MatrixException matrix(String message) =>
+          MatrixException.fromJson({'errcode': 'M_UNKNOWN', 'error': message});
+      expect(
+        PangeaHttpException.severityOf(matrix('No known servers')),
+        SentryLevel.warning,
+      );
+      expect(
+        PangeaHttpException.severityOf(matrix('Internal server error')),
+        SentryLevel.error,
+      );
+      expect(
+        PangeaHttpException.severityOf(
+          MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'No known servers',
+          }),
+        ),
+        SentryLevel.error,
+      );
+      expect(
+        PangeaHttpException.severityOf(
+          MatrixException.fromJson({
+            'errcode': 'ORG.EXAMPLE.OTHER',
+            'error': 'No known servers',
+          }),
+        ),
+        SentryLevel.error,
       );
     });
 

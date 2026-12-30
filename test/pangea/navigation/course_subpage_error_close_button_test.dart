@@ -9,6 +9,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_room_details_subpage.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// #8327 — a `coursepage:<page>` panel reads its space id from `?c=`, and
 /// [LeftPanelRoomDetailsSubpage] hands it straight to the page with no
@@ -22,15 +23,6 @@ import '../../utils/test_client.dart';
 /// The `room:<id>/...` path needs no equivalent test: [LeftPanelRoomSubpage]
 /// intercepts an unresolvable room with its own #7746 empty state before any
 /// of these pages build.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   late Client client;
 
@@ -51,7 +43,7 @@ void main() {
             localizationsDelegates: L10n.localizationsDelegates,
             supportedLocales: L10n.supportedLocales,
             home: Provider<MatrixState>.value(
-              value: _FakeMatrixState(client),
+              value: FakeMatrixState(client),
               child: LeftPanelRoomDetailsSubpage(
                 roomId: '!fakecourseId:fakeserver.notexisting',
                 param: RoomSubpageTokenParam(subpage: subpage),

@@ -8,16 +8,17 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/discussions/discussion_extensions.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goals_dropdown.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_carousel.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_visibility.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_visibility_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_list.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
+import 'package:fluffychat/routes/chat/discussions/discussion_question_list.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 
 class ActivitySummary extends StatelessWidget {
@@ -46,12 +47,6 @@ class ActivitySummary extends StatelessWidget {
   /// When false, the description + vocab section is hidden.
   final bool showDescriptionSection;
 
-  /// Goals of the currently-selected role, rendered in the goals dropdown at
-  /// the top of the start page. Null on the in-chat render.
-  final List<ActivityRoleGoal>? goals;
-  final Set<String> completedGoalIds;
-  final bool goalsStartCollapsed;
-
   final ValueNotifier<Set<String>>? usedVocab;
 
   final bool inChat;
@@ -77,9 +72,6 @@ class ActivitySummary extends StatelessWidget {
     this.roleCardOpacity = 1.0,
     this.showRoleCards = true,
     this.showDescriptionSection = true,
-    this.goals,
-    this.completedGoalIds = const {},
-    this.goalsStartCollapsed = false,
     this.room,
     this.course,
     this.inChat = false,
@@ -114,15 +106,6 @@ class ActivitySummary extends StatelessWidget {
         child: Column(
           spacing: 16.0,
           children: [
-            if (goals != null)
-              ActivityGoalsDropdown(
-                goals: goals,
-                completedGoalIds: completedGoalIds,
-                startCollapsed: goalsStartCollapsed,
-                showGoalXp:
-                    room == null ||
-                    CourseLanguageScope.sessionInTargetLanguage(room!),
-              ),
             mediaVisibility == null
                 ? carousel
                 : ActivityMediaVisibilityTarget(
@@ -170,6 +153,11 @@ class ActivitySummary extends StatelessWidget {
                       onOpen: (link) =>
                           UrlLauncher(context, link.url).launchUrl(),
                     ),
+                    if (activity.modeIn(room).listsQuestions &&
+                        activity.discussionQuestions.isNotEmpty)
+                      DiscussionQuestionList(
+                        questions: activity.discussionQuestions,
+                      ),
                     const Divider(height: 1),
                     ActivityVocabWidget(
                       key: ValueKey("activity-summary-${activity.activityId}"),

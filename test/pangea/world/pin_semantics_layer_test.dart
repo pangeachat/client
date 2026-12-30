@@ -36,6 +36,8 @@ void main() {
   Widget composed({
     required MapController controller,
     required void Function(QuestActivityCard) onTap,
+    LatLng center = const LatLng(0, 0),
+    QuestActivityCard shown = card,
   }) {
     return MaterialApp(
       localizationsDelegates: L10n.localizationsDelegates,
@@ -46,10 +48,7 @@ void main() {
             child: ExcludeSemantics(
               child: FlutterMap(
                 mapController: controller,
-                options: const MapOptions(
-                  initialCenter: LatLng(0, 0),
-                  initialZoom: 3,
-                ),
+                options: MapOptions(initialCenter: center, initialZoom: 3),
                 children: const [],
               ),
             ),
@@ -57,7 +56,7 @@ void main() {
           Positioned.fill(
             child: PinSemanticsLayer(
               mapController: controller,
-              cards: const [card],
+              cards: [shown],
               stateOf: (_) => ActivityPinState.available,
               onTap: onTap,
             ),
@@ -87,6 +86,36 @@ void main() {
     visit(tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
     return out;
   }
+
+  testWidgets('a pin across the date line from the centre is announced', (
+    tester,
+  ) async {
+    // #10374: the mirror used to project this pin a whole world to the west,
+    // off screen, and publish nothing for a pin the map was drawing.
+    final semantics = tester.ensureSemantics();
+    final controller = MapController();
+    const center = LatLng(0, 170);
+    await tester.pumpWidget(
+      composed(
+        controller: controller,
+        onTap: (_) {},
+        center: center,
+        shown: const QuestActivityCard(
+          activityId: 'a2',
+          title: 'Across The Line',
+          l2: 'es',
+          coordinates: [-170, 0],
+          learningObjectiveRefs: [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    controller.move(center, 3);
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsLabel(RegExp('Across The Line')), findsOneWidget);
+    semantics.dispose();
+  });
 
   testWidgets(
     'a drawn pin is announced and activatable while the map is excluded',

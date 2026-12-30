@@ -67,6 +67,17 @@ void main() {
       expect(contact.message(l10n), isNot(profanity.message(l10n)));
     });
 
+    test('a refused name shows the name copy, not chat copy (#10023)', () {
+      final name = ModerationRefusal.fromError(
+        refusal(
+          ModerationRefusal.nameNotAllowed,
+          sentence: 'An automatic filter does not allow this name. (server)',
+        ),
+      )!;
+      expect(name.message(l10n), l10n.moderationRefusedName);
+      expect(name.message(l10n), isNot(l10n.moderationRefusedProfanity));
+    });
+
     test('an unknown rule keeps the server sentence', () {
       const sentence = 'Your message was not sent. A new filter applied.';
       final parsed = ModerationRefusal.fromError(

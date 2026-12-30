@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/authentication/delete_account_extension.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_cancel_repo.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_cancel_request.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_repo.dart';
@@ -153,6 +154,7 @@ class SettingsSecurityController extends State<SettingsSecurity> {
           if (error != null) throw error;
         }
 
+        client.markSignOutChosen();
         await client.deleteAccount();
         await client.uiaRequestBackground<IdServerUnbindResult?>(
           (auth) => client.deactivateAccount(auth: auth, erase: true),
@@ -165,7 +167,10 @@ class SettingsSecurityController extends State<SettingsSecurity> {
       await showFutureLoadingDialog(
         context: context,
         // The CAPTURED client — its loggedOut listener disposes its services.
-        future: () => client.logout(),
+        future: () {
+          client.markSignOutChosen();
+          return client.logout();
+        },
       );
     }
   }

@@ -10,14 +10,12 @@ import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
 import 'package:fluffychat/features/overlay/layer_link_and_key.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
-import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_representation_event.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
@@ -77,10 +75,7 @@ class MessageSelectionOverlay extends StatefulWidget {
 }
 
 class MessageOverlayController extends State<MessageSelectionOverlay>
-    with
-        SingleTickerProviderStateMixin,
-        AnalyticsUpdater,
-        CollectableTokensMixin {
+    with SingleTickerProviderStateMixin, CollectableTokensMixin {
   Event get event => widget._event;
 
   MessageToolbarConfig get config => widget.config;
@@ -114,7 +109,10 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
   void initState() {
     super.initState();
     selectModeController = SelectModeController(pangeaMessageEvent);
-    practiceController = PracticeController(pangeaMessageEvent);
+    practiceController = PracticeController(
+      pangeaMessageEvent,
+      requestWordData: () async => _useTokens(await _requestTokens()),
+    );
     _initializeTokensAndMode();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => widget.host.setSelectedEvent(event),
@@ -146,22 +144,19 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
   }
 
   Future<void> _initializeTokensAndMode() async {
+    final error = await _requestTokens();
+    _initializeSelectedToken();
+    _useTokens(error);
+  }
+
+  /// Gets the message's tokens. Returns why it could not, or null.
+  Future<Object?> _requestTokens() async {
     try {
       if (pangeaMessageEvent.event.messageType != MessageTypes.Text) {
-        return;
+        return null;
       }
-
-      RepresentationEvent? repEvent =
-          pangeaMessageEvent.messageDisplayRepresentation;
-
-      if (repEvent == null ||
-          (repEvent.event == null && repEvent.tokens == null)) {
-        repEvent = await _fetchNewRepEvent();
-      }
-
-      if (repEvent?.event != null) {
-        await repEvent!.requestTokens();
-      }
+      final result = await pangeaMessageEvent.requestDisplayTokens();
+      return result?.asError?.error;
     } catch (e, s) {
       debugger(when: kDebugMode);
       ErrorHandler.logError(
@@ -169,10 +164,15 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
         s: s,
         data: {"eventID": pangeaMessageEvent.eventId},
       );
-    } finally {
-      _initializeSelectedToken();
-      if (mounted) setState(() {});
+      return e;
     }
+  }
+
+  /// Practice is made from the tokens, and the message is drawn with them.
+  void _useTokens(Object? error) {
+    if (!mounted) return;
+    practiceController.loadSelection(error: error);
+    setState(() {});
   }
 
   void _initializeSelectedToken() => widget._initialSelectedToken != null
@@ -243,6 +243,7 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
         selectedToken!.text.content,
         langCode: pangeaMessageEvent.messageDisplayLangCode,
         useCase: TtsUseCase.words,
+        roomId: pangeaMessageEvent.room.id,
         pos: selectedToken!.pos,
         morph: selectedToken!.morph.map((k, v) => MapEntry(k.name, v)),
         // Listening category 5 (#104): a WORD the learner tapped.
@@ -335,24 +336,6 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
         ? null
         : textToSelect.map((t) => t.text).toList();
     setState(() {});
-  }
-
-  Future<RepresentationEvent?> _fetchNewRepEvent() async {
-    final RepresentationEvent? repEvent =
-        pangeaMessageEvent.messageDisplayRepresentation;
-
-    if (repEvent != null) return repEvent;
-    final eventID = await pangeaMessageEvent
-        .requestRepresentationByDetectedLanguage();
-
-    if (eventID == null) return null;
-    final event = await widget._event.room.getEventById(eventID);
-    if (event == null) return null;
-    return RepresentationEvent(
-      timeline: pangeaMessageEvent.timeline,
-      parentMessageEvent: pangeaMessageEvent.event,
-      event: event,
-    );
   }
 
   void onClickOverlayMessageToken(PangeaToken token) =>

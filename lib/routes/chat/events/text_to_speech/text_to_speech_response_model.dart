@@ -44,9 +44,9 @@ class TextToSpeechResponseModel extends BaseResponse {
 
   PangeaAudioEventData toPangeaAudioEventData(
     String text,
-    String langCode,
+    String langCode, {
     String? voice,
-  ) {
+  }) {
     return PangeaAudioEventData(
       text: text,
       langCode: langCode,
@@ -93,6 +93,9 @@ class PangeaAudioEventData {
   final String text;
   final String langCode;
   final List<TTSToken> tokens;
+
+  /// The server voice a learner picked for this audio, or null for the voice
+  /// choreo picked, as all audio saved before #10025 was.
   final String? voice;
 
   PangeaAudioEventData({
@@ -110,15 +113,15 @@ class PangeaAudioEventData {
           .map((x) => TTSToken.fromJson(x))
           .toList(),
     ),
-    voice: json[ModelKey.voice] as String?,
+    voice: json['voice'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
     ChoreoConstants.text: text,
     ModelKey.langCode: langCode,
+    if (voice != null) 'voice': voice,
     ModelKey.tokens: List<Map<String, dynamic>>.from(
       tokens.map((x) => x.toJson()),
     ),
-    if (voice != null) ModelKey.voice: voice,
   };
 }

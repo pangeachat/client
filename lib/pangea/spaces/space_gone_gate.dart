@@ -25,6 +25,9 @@ class SpaceGoneGate {
   /// self-leave doesn't pop the dialog mid-flow.
   static void suppressFor(String roomId) => _locallyDeleted.add(roomId);
 
+  /// Undoes [suppressFor] when the leave it expected did not happen.
+  static void unsuppressFor(String roomId) => _locallyDeleted.remove(roomId);
+
   static SpaceGoneReason? classify({
     required Membership membership,
     required bool hasDeletedMarker,

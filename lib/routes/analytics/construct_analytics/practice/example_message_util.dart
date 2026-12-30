@@ -7,7 +7,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
-import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -18,6 +17,9 @@ import 'package:fluffychat/widgets/matrix.dart';
 class _ExampleMessageResult {
   final List<InlineSpan> displaySpans;
   final List<PangeaToken> includedTokens;
+
+  /// Every token of the message, [includedTokens] and the ones cut around them.
+  final List<PangeaToken> messageTokens;
   final String text;
   final int adjustedTargetIndex;
 
@@ -25,10 +27,13 @@ class _ExampleMessageResult {
   final int textOffset;
   final String? eventId;
   final String? roomId;
+  final ExampleMessageSource source;
 
   _ExampleMessageResult({
+    required this.source,
     required this.displaySpans,
     required this.includedTokens,
+    required this.messageTokens,
     required this.text,
     required this.adjustedTargetIndex,
     required this.textOffset,
@@ -37,14 +42,19 @@ class _ExampleMessageResult {
   });
 
   List<InlineSpan> toSpans() => displaySpans;
+  ExampleMessageInfo toInfo() => ExampleMessageInfo(
+    exampleMessage: displaySpans,
+    textOffset: textOffset,
+    source: source,
+    tokens: includedTokens,
+    targetOffset: includedTokens[adjustedTargetIndex].text.offset,
+  );
   AudioExampleMessage toAudioExampleMessage() => AudioExampleMessage(
     tokens: includedTokens,
+    spokenTokens: messageTokens,
     eventId: eventId,
     roomId: roomId,
-    exampleMessage: ExampleMessageInfo(
-      exampleMessage: displaySpans,
-      textOffset: textOffset,
-    ),
+    exampleMessage: toInfo(),
   );
 }
 
@@ -62,7 +72,7 @@ class ExampleMessageUtil {
 
   /// [savedOnly] picks among the messages saved on this device without asking
   /// the server, for an offline practice session.
-  static Future<List<InlineSpan>?> getExampleMessage(
+  static Future<ExampleMessageInfo?> getExampleMessage(
     ConstructUses construct, {
     String? form,
     bool noBold = false,
@@ -74,7 +84,7 @@ class ExampleMessageUtil {
       noBold: noBold,
       savedOnly: savedOnly,
     );
-    return result?.toSpans();
+    return result?.toInfo();
   }
 
   /// [maxContextChars] is how much of the message around the target to keep;
@@ -102,7 +112,7 @@ class ExampleMessageUtil {
     bool noBold = false,
   }) async {
     final List<List<InlineSpan>> allSpans = [];
-    for (final use in construct.cappedUses) {
+    for (final use in construct.exampleUses) {
       if (allSpans.length >= maxMessages) break;
       final event = await client.getEventByConstructUse(use);
       if (event == null) continue;
@@ -117,6 +127,12 @@ class ExampleMessageUtil {
 
   static const int defaultMaxContextChars = 100;
 
+  @visibleForTesting
+  static AudioExampleMessage? audioExampleFromEvent(
+    String form,
+    PangeaMessageEvent event,
+  ) => _buildExampleMessage(form, event)?.toAudioExampleMessage();
+
   static Future<_ExampleMessageResult?> _getExampleMessageResult(
     ConstructUses construct, {
     String? form,
@@ -124,7 +140,7 @@ class ExampleMessageUtil {
     bool savedOnly = false,
     int maxContextChars = defaultMaxContextChars,
   }) async {
-    final uses = List<OneConstructUse>.from(construct.cappedUses);
+    final uses = construct.exampleUses;
     uses.shuffle(); // Shuffle to get a random example message each time
 
     for (final use in uses) {
@@ -281,6 +297,7 @@ class ExampleMessageUtil {
     return _ExampleMessageResult(
       displaySpans: displaySpans,
       includedTokens: includedTokens,
+      messageTokens: tokens,
       text: text.characters
           .skip(beforeStartOffset)
           .take(afterEndOffset - beforeStartOffset)
@@ -289,6 +306,12 @@ class ExampleMessageUtil {
       textOffset: beforeStartOffset,
       eventId: messageEvent.eventId,
       roomId: messageEvent.room.id,
+      source: ExampleMessageSource(
+        roomId: messageEvent.room.id,
+        eventId: messageEvent.eventId,
+        senderId: messageEvent.event.senderId,
+        timestamp: messageEvent.event.originServerTs,
+      ),
     );
   }
 

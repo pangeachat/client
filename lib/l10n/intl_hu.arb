@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-11-10 13:06:11.870265",
+    "@@last_modified": "2026-12-30 10:02:58.367268",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -2397,8 +2397,6 @@
     "@files": {},
     "commandHint_unignore": "Adott matrix ID figyelembe vétele",
     "@commandHint_unignore": {},
-    "restricted": "Korlátozott",
-    "@restricted": {},
     "knockRestricted": "Kopogás korlátozva",
     "@knockRestricted": {},
     "hideRedactedMessages": "Szerkesztett üzenetek elrejtése",
@@ -2770,8 +2768,6 @@
     "holdForInfo": "Kattints és tartsd lenyomva a szó információjáért.",
     "gaTooltip": "L2 használata nyelvtani segítséggel",
     "taTooltip": "L2 használata fordítási segítséggel",
-    "interactiveTranslatorSliderHeader": "Interaktív Fordító",
-    "interactiveGrammarSliderHeader": "Interaktív Nyelvtani Ellenőrző",
     "waTooltip": "L2 segítség nélkül",
     "interactiveTranslator": "Fordítási segítség",
     "noIdenticalLanguages": "Kérjük, válasszon különböző alap- és célnyelvet",
@@ -2827,17 +2823,11 @@
     "paymentHistory": "Fizetési előzmények",
     "emptyChatDownloadWarning": "Üres beszélgetés nem tölthető le",
     "update": "Frissítés",
-    "toggleImmersionMode": "Merülés mód",
-    "toggleImmersionModeDesc": "Bekapcsolva minden üzenet a célnyelven jelenik meg. Ez a beállítás különösen hasznos nyelvi csere során.",
-    "itToggleDescription": "Ez a nyelvtanulási eszköz felismeri a bázisnyelved szavait, és segít lefordítani azokat a célnyelvedre. Bár ritka, az AI hibázhat a fordításban.",
-    "igcToggleDescription": "Ez a nyelvtanulási eszköz felismeri a gyakori helyesírási, nyelvtani és írásjelezési hibákat az üzenetedben, és javaslatokat tesz a javításukra. Bár ritka, az AI hibázhat a javításokban.",
     "originalMessage": "Eredeti üzenet",
     "sentMessage": "Küldött üzenet",
     "useType": "Használat típusa",
     "notAvailable": "Nem elérhető",
     "taAndGaTooltip": "L2 használat fordítási és nyelvtani segítséggel",
-    "definitionsToolName": "Szódefiníciók",
-    "definitionsToolDescription": "Amikor be van kapcsolva, a kék színnel aláhúzott szavakat kattintással lehet megtekinteni definícióikat. Kattints az üzenetekre a definíciók eléréséhez.",
     "welcomeBack": "Üdvözlünk vissza! Ha részt vettél a 2023-2024-es pilot programban, kérjük, vedd fel velünk a kapcsolatot a különleges pilot előfizetésedért. Ha te vagy az oktató, aki (vagy az intézményed) vásárolt licencet az osztályod számára, kérjük, vedd fel velünk a kapcsolatot az oktatói előfizetésedért.",
     "promotionalSubscriptionDesc": "Jelenleg életre szóló promóciós előfizetésed van. Segítségért írj az support@pangea.chat címre az előfizetés módosításához.",
     "originalSubscriptionPlatform": "Előfizetés a {purchasePlatform} platformon vásárolva",
@@ -3098,7 +3088,6 @@
     "defaultSubscription": "Pangea Chat Előfizetés",
     "freeTrial": "Ingyenes próbaverzió",
     "total": "Összesen: ",
-    "noDataFound": "Nincs adat",
     "bestCorrectionFeedback": "Ez helyes!",
     "distractorFeedback": "Ez nem egészen helyes.",
     "bestAnswerFeedback": "Ez helyes!",
@@ -3214,9 +3203,7 @@
     "excelFile": "Excel",
     "fileType": "Fájltípus",
     "download": "Letöltés",
-    "analyticsNotAvailable": "Felhasználói elemzések nem érhetők el",
     "downloading": "Letöltés folyamatban...",
-    "failedFetchUserAnalytics": "Nem sikerült letölteni a felhasználói elemzéseket",
     "whatIsTheMorphTag": "Mi a {morphologicalFeature} '{wordForm}' esetében?",
     "dataAvailable": "Adat elérhetőség",
     "available": "Elérhető",
@@ -3309,24 +3296,14 @@
     "introductions": "Bemutatkozások",
     "announcements": "Bejelentések",
     "activities": "Tevékenységek",
-    "access": "Hozzáférés",
-    "howSpaceCanBeFound": "Hogyan található meg ez a kurzus",
     "private": "Privát",
-    "cannotBeFoundInSearch": "Nem található meg a keresésben",
     "public": "Nyilvános",
-    "visibleToCommunity": "Látható a Pangea Chat szélesebb közössége számára a \"Keress egy kurzust\" segítségével",
-    "howSpaceCanBeJoined": "Hogyan lehet csatlakozni ehhez a kurzushoz",
-    "canBeFoundVia": "Megtalálható a következő révén:",
-    "canBeFoundViaInvitation": "• meghívó",
-    "canBeFoundViaCodeOrLink": "• kód vagy link",
-    "canBeFoundViaKnock": "• kérés csatlakozni és admin jóváhagyásával",
     "sendActivities": "Aktivitások küldése",
     "directMessage": "Közvetlen üzenet",
     "newDirectMessage": "Új közvetlen üzenet",
     "speakingExercisesTooltip": "Beszéd",
     "duration": "Időtartam",
     "transcriptionFailed": "A hang átirata nem sikerült",
-    "aUserIsKnocking": "1 felhasználó kér csatlakozást a kurzusodhoz",
     "usersAreKnocking": "{users} felhasználó kér csatlakozást a kurzusodhoz",
     "failedToFetchTranscription": "Nem sikerült letölteni a átírást",
     "deleteEmptySpaceDesc": "A kurzus minden résztvevő számára törlésre kerül. Ez a művelet nem vonható vissza.",
@@ -3348,9 +3325,7 @@
     "check": "Ellenőrizze",
     "unableToFindRoom": "Nem található csevegés vagy kurzus ezzel a kóddal. Kérjük, próbálja újra.",
     "numCompletedActivities": "Befejezett tevékenységek száma",
-    "viewingAnalytics": "{visible}/{users} elemzést néz",
     "request": "Kérés",
-    "requestAll": "Összes kérés",
     "confirmMessageUnpin": "Biztos benne, hogy fel szeretné oldani ezt az üzenetet?",
     "pending": "Függőben",
     "inactive": "Inaktív",
@@ -3358,10 +3333,6 @@
     "finishedTheActivity": "🎯 {username} befejezte ezt a tevékenységet",
     "activitySummaryError": "A tevékenység összegzések nem elérhetők",
     "requestSummaries": "Összegzések kérés",
-    "requestAccessTitle": "Kérjük az elemzési hozzáférést?",
-    "requestAccessDesc": "Szeretnél hozzáférést kérni a résztvevők elemzéseinek megtekintéséhez?\n\nHa a résztvevők egyetértenek, a kurzus adminjai megtekinthetik:\n    • az összes szókincset\n    • az összes nyelvtani fogalmat\n    • az elvégzett tevékenységi ülések összes számát\n    • a használt, helyes és helytelen nyelvtani fogalmakat\n\nNem fogják látni:\n    • az üzeneteket a kurzuson kívüli chatben\n    • a szókincs listát",
-    "analyticsInactiveTitle": "Az inaktív felhasználóknak nem küldhetők kérések",
-    "analyticsInactiveDesc": "Az inaktív felhasználók, akik nem jelentkeztek be azóta, hogy ez a funkció bevezetésre került, nem fogják látni a kérését.\n\nA Kérelem gomb akkor jelenik meg, amikor visszatérnek. Később újra küldheti a kérést a nevük alatt található Kérelem gombra kattintva, amikor az elérhetővé válik.",
     "accessRequestedTitle": "Elemzési hozzáférési kérés",
     "accessRequestedDesc": "Kérjük az adminisztrátor(ok): {admin} \n\nA „{space}” adminisztrátorai kérik, hogy megtekinthessék a tanulási elemzéseidet.\n\nHa egyetértesz, akkor meg tudják nézni a következőket:\n    • összes szókincs\n    • összes nyelvtani fogalom\n    • összes befejezett aktivitási ülés\n    • a használt nyelvtani fogalmak, helyesen és helytelenül\n\nNem fogják tudni megtekinteni a következőket:\n    • üzenetek a kurzuson kívüli csevegésekben\n    • szókincs lista",
     "adminRequestedAccess": "Az adminisztrátorok kérik, hogy tekintse meg az elemzéseit.",
@@ -3377,8 +3348,7 @@
     "inviteDesc": "Felhasználónév, kód vagy link alapján",
     "editCourseDesc": "Itt szerkesztheted a kurzus címét, leírását stb.",
     "permissionsDesc": "Állíts be jogosultságokat, például ki küldhet meghívókat, üzeneteket, csoportokat hozhat létre stb.",
-    "accessDesc": "Nyilvánossá teheted a kurzusodat a világ számára! Vagy, tedd priváttá és biztonságossá.",
-    "deleteDesc": "Csak az adminok törölhetnek kurzust. Ez egy destruktív művelet, amely minden felhasználót eltávolít és törli az összes kiválasztott csoportot a kurzuson belül. Légy óvatos.",
+    "deleteDesc": "Csak a kurzus tulajdonosa törölhet kurzust. Ez egy visszafordíthatatlan művelet, amely eltávolítja az összes felhasználót és törli az összes kiválasztott csevegést a kurzuson belül. Óvatosan járjon el.",
     "whatNow": "Most mi?",
     "chooseNextActivity": "Válaszd ki a következő tevékenységet!",
     "letsGo": "Indulj el",
@@ -3390,7 +3360,6 @@
     "inviteFriends": "Barátok meghívása",
     "waitNotDone": "Várj, még nem végeztem!",
     "waitingForOthersToFinish": "Várakozás a többiek befejezésére...",
-    "generatingSummary": "Chat elemzése és eredmények generálása",
     "pingParticipantsNotification": "{user} keres felhasználókat a {room} szobában a tevékenységhez",
     "course": "Kurzus",
     "courses": "Kurzusok",
@@ -3474,14 +3443,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3709,22 +3670,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3742,14 +3687,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4811,10 +4748,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5305,15 +5238,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5704,47 +5629,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5769,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5872,22 +5757,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5920,22 +5790,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6014,10 +5868,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6067,10 +5917,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6279,7 +6125,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Jövőre nézz vissza az aktivitás frissítéseiért.",
     "languageMismatchTitle": "Nyelvi eltérés",
     "languageMismatchDesc": "A célnyelved nem egyezik ezzel az aktivitással. Frissíted a célnyelvet?",
     "reportWordIssueTooltip": "Szóinformációs probléma jelentése",
@@ -6291,10 +6136,6 @@
     "leaveDesc": "Hagyja el ezt a teret és az összes beszélgetést benne",
     "selectAll": "Összes kiválasztása",
     "deselectAll": "Összes kijelölés megszüntetése",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6365,7 +6206,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Nincsenek közvetlen üzenetek vagy csevegések. Győződj meg róla, hogy a keresés helyesen van írva.",
-    "activityAnalyticsTooltipBody": "Ezek a mentett tevékenységeid áttekintésre és gyakorlásra.",
     "numSavedActivities": "Mentett tevékenységek száma",
     "saveActivityTitle": "Tevékenység mentése",
     "saveActivityDesc": "Jó munka! Mentsd el ezt a tevékenységet későbbi áttekintésre és gyakorlásra",
@@ -6600,10 +6440,6 @@
     "zhTWDisplayName": "Kínai (Hagyományos)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7802,11 +7638,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Alapértelmezés szerint a kurzusok nyilvánosan kereshetők, és adminisztrátori jóváhagyás szükséges a csatlakozáshoz. Ezeket a beállításokat bármikor módosíthatja.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Milyen nyelvet tanulsz?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7824,11 +7655,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "A felvétel nem sikerült. Kérjük, ellenőrizze az audio engedélyeit, és próbálja újra.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8323,11 +8149,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Engedélyezze az e-mail értesítéseket",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Tanulási analitika",
     "@learningAnalytics": {
         "type": "String",
@@ -8344,7 +8165,6 @@
     },
     "welcomeBackLogin": "Üdvözöljük vissza! Korábban a {platform} platformon jelentkezett be.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Kattintson ide egy email cím hozzáadásához.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8354,10 +8174,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8681,11 +8497,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Engedje meg másoknak, hogy keresni tudjanak a kurzusára",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Soha ne hagyj ki egy csevegést sem!",
     "enableNotificationsDesc": "Engedélyezd a Pangea Chat értesítéseit, és maradj kapcsolatban a nyelvi barátaiddal!",
     "enableNotifications": "Értesítések engedélyezése",
@@ -8778,7 +8589,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Válassza ki a szavakat, hogy többet tudjon meg róluk",
     "requireAnalyticsAccessTitle": "Elemzési hozzáférés szükséges a csatlakozáshoz",
-    "requireAnalyticsAccessDesc": "A résztvevőknek engedélyezniük kell az elemzési adataikhoz való hozzáférést a kurzushoz való csatlakozáshoz",
     "analyticsAccessNoticeTitle": "Elemzési hozzáférés szükséges",
     "analyticsAccessNoticeDesc": "A kurzushoz való csatlakozással beleegyezését adja, hogy az adminisztrátorok hozzáférjenek az elemzési adataihoz.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8786,10 +8596,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8950,16 +8756,11 @@
     },
     "chatDownloadDesc": "Letölti a teljes üzenet történetet, beleértve a feladót, a küldés dátumát, az eredeti üzenetet, a küldött üzenetet és a használati típust.",
     "analyticsDownloadDesc": "Letölti a személyes szókincs és nyelvtani elemzéseket a kiválasztott nyelvhez.",
-    "courseAnalyticsDownloadDesc": "Letölti a lemma és nyelvtani használatot a kiválasztott nyelven az összes kurzus résztvevő számára, megosztott elemzésekkel.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9027,28 +8828,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Kiejtési eszközök",
-    "audioTranscription": "AI hangátírás",
-    "visualLearnerSupport": "Vizuális tanulók támogatása",
-    "instantWritingTranslation": "Azonnali írásbeli fordítás",
     "personalizedPracticeExercises": "Személyre szabott gyakorlófeladatok",
     "vocabularyFlashcards": "Szókincs flashcardok",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9381,7 +9162,6 @@
     },
     "pageLabel": "{title} oldal",
     "closeHint": "Bezárás",
-    "starListLabel": "Mentett tevékenységek és csillagok",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9391,10 +9171,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9494,7 +9270,6 @@
     "welcome": "Üdvözöljük",
     "courseRequest": "Tanfolyam kérelem",
     "onboarding": "Bevezetés",
-    "selectImageFromDevice": "Kép kiválasztása az eszközről",
     "dinoAvatarLabel": "Egy napszemüveges dinoszaurusz",
     "bearAvatarLabel": "Egy barátságos medve",
     "squidAvatarLabel": "Fejhallgatót viselő tintahal",
@@ -9529,10 +9304,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9654,8 +9425,8 @@
     "rateActivityThanks": "Köszönjük visszajelzésedet!",
     "activityRatingMeterLabel": "{percent}% pozitív ({count, plural, =1{1 értékelés} other{{count} értékelés}})",
     "newActivityBadge": "ÚJ",
-    "exitVocabPracticeSession": "Az aktuális szókincsgyakorló-munkamenet előrehaladása nem lesz elmentve.",
-    "exitGrammarPracticeSession": "Az aktuális nyelvtani gyakorló-munkamenet előrehaladása nem lesz elmentve.",
+    "exitVocabPracticeSession": "Ezzel befejezed az aktuális szókincsgyakorlást. Megtartod a megszerzett XP-t, de elveszíted a befejezésért járó bónuszt.",
+    "exitGrammarPracticeSession": "Ezzel befejezed az aktuális nyelvtani gyakorlást. Megtartod a megszerzett XP-t, de elveszíted a befejezésért járó bónuszt.",
     "activityFilterButtonsLabel": "Szint, játékosok és állapot szűrőgombok",
     "mapFilterAllLevels": "Minden szint",
     "mapFilterAllPlayers": "Minden játékos",
@@ -9689,7 +9460,6 @@
     "readAloudNoVoiceAndroid": "Az eszközödön még nincs kiváló minőségű {language} hang. Telepíts hangadatokat a szövegfelolvasó motorodhoz, majd próbáld újra.",
     "readAloudOpenVoiceSettings": "Hangbeállítások megnyitása",
     "streamingSttDegradedLiveBanner": "Az élő átírás egy biztonsági szolgáltatáson fut. A minőség változhat, kérjük, ellenőrizze a szöveget.",
-    "streamingSttDegradedToBatchBanner": "Az élő átírás jelenleg nem elérhető. Az üzenetét a szokásos módon írtuk át, élő szerkesztés nélkül. Dolgozunk a visszaállításon.",
     "streamingSttLanguageUnsupportedBanner": "Az élő átírás még nem érhető el ehhez a nyelvhez. Dolgozunk rajta.",
     "formLabel": "{name} űrlap",
     "botDisplayName": "Pangea Bot",
@@ -9711,7 +9481,6 @@
     "selectImageLabel": "Kép kiválasztása",
     "userSearchTagsLabel": "Keresés itt...",
     "courseDetails": "Tanfolyam részletei",
-    "objective": "Cél",
     "pingedLabel": "Pingelve",
     "mapFilterPlayerCount": "{count} játékos",
     "practiceFeedbackButtonTooltip": "Jelentés küldése a feladattal kapcsolatban",
@@ -9726,7 +9495,7 @@
     "audioOnMessageClickToolName": "Üzenetre kattintva",
     "audioOnMessageClickDescription": "Felolvassa az üzenetet a célnyelven, ha rákattint.",
     "audioSettingDisabledTitle": "{toolName} hang letiltva",
-    "audioSettingDisabledBody": "A {toolName} hangot a tanulási beállításokban engedélyezheti",
+    "audioSettingDisabledBody": "Engedélyezheti a(z) {toolName} hangot a hangbeállításaiban",
     "audioSettingDisabledEnable": "Engedélyezés",
     "rejoinedTheActivity": "🔄 {username} újra csatlakozott ehhez a tevékenységhez",
     "shareAnalytics": "Analitika megosztása",
@@ -9752,11 +9521,6 @@
     "courseSectionLearning": "Tanulás",
     "showMore": "Több megjelenítése",
     "showLess": "Kevesebb megjelenítése",
-    "countNewMessages": "{count, plural, =1{1 új üzenet} other{{count} új üzenet}}",
-    "markAllRead": "Mindet olvasottnak jelöli",
-    "usersAreTryingToJoinCourse": "Felhasználók próbálnak csatlakozni a kurzusodhoz",
-    "denyAllUsers": "Összes felhasználó elutasítása",
-    "denyAllKnocksDescription": "Ezeket a felhasználókat elutasítjuk a kurzusról. Bármikor újra megpróbálhatnak csatlakozni.",
     "courseNameHint": "Tanfolyam neve",
     "typeCourseCodeToConfirm": "A megerősítéshez írja be a {code} tanfolyamkódot alább.",
     "typeCourseNameToConfirm": "A megerősítéshez írja be a {name} tanfolyamnevet alább.",
@@ -9924,7 +9688,6 @@
     "tutorialOpenSessions": "Ezek olyan tevékenységek, amiket mások játszanak. Csatlakozz egyhez a csevegéshez, de vedd figyelembe, hogy nem biztos, hogy azonnal válaszolnak.",
     "tutorialActivityRoles": "Ezek a szerepek, amiket játszhatsz ebben a tevékenységben. Válaszd ki azt, amelyik érdekel!",
     "unlockActivitySummaries": "Tevékenység-összefoglalók feloldása",
-    "upNext": "Következő",
     "writingAssistanceSuggestion": "Javaslat",
     "errorFetchingWordInfo": "A szóadatok lekérése sikertelen",
     "contentCreatedBy": "Létrehozta",
@@ -10012,17 +9775,9 @@
     "reportSent": "Jelentés elküldve",
     "reportNotSent": "A jelentés nem küldhető el. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
     "reportPointerMessage": "Üzenet jelentve a {courseName} kurzusban – lásd a Biztonság menüpontot",
-    "learningObjective": "Tanulási cél",
-    "learningObjectives": "Tanulási célok",
-    "missionNofM": "{index}/{count} küldetés",
-    "xpTowardObjective": "{xp}/{threshold} XP a cél felé",
     "xpOfThreshold": "{xp}/{threshold} XP",
     "courseComplete": "A kurzus kész!",
-    "courseCompleteDesc": "Teljesítetted mind a(z) {count} célt ebben a kurzusban. Gyakorolj tovább, hogy megőrizd a tanultakat.",
-    "practiceObjective": "Gyakorold ezt a célt",
     "otherActivities": "Egyéb tevékenységek",
-    "objectiveCircleComplete": "Küldetés {index}: kész",
-    "objectiveCircleUpNext": "Küldetés {index}: következik",
     "useActivityImageAsChatBackground": "Tevékenység képének használata chat háttérként",
     "andCertifyIMeetTheMinimumAge": " és igazolom, hogy betöltöttem a 13. életévemet, vagy az országomban előírt magasabb minimális életkort.",
     "filteredNetworkBlockedTitle": "Ez a hálózat blokkolja a Pangea Chatet",
@@ -10042,8 +9797,6 @@
     "filteredNetworkMapBlocked": "Ez a hálózat blokkolja a térképet.",
     "callFullScreenTitle": "Hívások teljes képernyőn",
     "callFullScreenMessage": "Hívás érkezett, miközben a Pangea Chat zárva volt, de a telefon csak egy kis értesítést tudott megjeleníteni róla. Engedélyezze a teljes képernyős hívásokat, hogy a következő hívás a teljes képernyőn jelenjen meg, még akkor is, ha a telefon zárolva van.",
-    "callMicrophoneTitle": "Használja a mikrofonját hívásokhoz",
-    "callMicrophoneMessage": "A Pangea Chatnek szüksége van a mikrofonjára a hívásokhoz, beleértve a zárolási képernyőről fogadott hívásokat is.",
     "callMicrophoneOffTitle": "A hívás nem jött létre",
     "callMicrophoneOffMessage": "A Pangea Chat nem tudja használni a mikrofonját. Koppintson ide a beállításokban való bekapcsoláshoz.",
     "goalsCompletedOfTotal": "{earned}/{total} cél teljesítve",
@@ -10072,7 +9825,6 @@
     "offlinePracticeNote": "Offline. A válaszaid feltöltődnek, ha visszatérsz.",
     "offlinePracticeSavedNote": "Mentve ezen az eszközön. Az XP-d feltöltődik, ha újra online leszel.",
     "offlinePracticeNothingSaved": "Nincs elég tartalom mentve ezen az eszközön az offline gyakorláshoz. Próbáld újra, ha online leszel.",
-    "missionNumber": "Küldetés: {index}",
     "xpToYourStar": "{xp} XP a csillagodhoz",
     "missionStarEarned": "Csillag szerezve!",
     "xpFromChats": "Csevegések {xp}",
@@ -10081,8 +9833,6 @@
     "playMission": "Játék",
     "wordCount": "{count, plural, =1{1 szó} other{{count} szó}}",
     "continueActivity": "Folytatás",
-    "noObjectiveActivitiesYet": "Még nem végeztél el tevékenységet ehhez a célhoz. Kezdj egyet a kurzusaid közül.",
-    "objectiveNotInYourCourses": "Ez a cél nincs benne egyik kurzusodban sem.",
     "objectiveActivityCount": "{count, plural, =0{Még nincs tevékenység} =1{1 tevékenység elvégezve} other{{count} tevékenység elvégezve}}",
     "activityCompleted": "Elkészült",
     "completedTimes": "{count} alkalommal elvégezve",
@@ -10090,8 +9840,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Beszélgetés {xp}",
     "xpIncludingGoals": "beleértve {xp} a célokból",
-    "missionOtherLanguageNotice": "Ez a küldetés egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
-    "missionLanguageMismatchDesc": "Ez a küldetés egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
     "xpBySkillTitle": "Készség szerint",
     "missionNextActivity": "Következő tevékenység",
     "missionContinueActivity": "Tevékenység folytatása",
@@ -10101,7 +9849,6 @@
     "otherCoursesSessions": "Egyéb kurzusok ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP szerezve",
-    "currentMission": "Jelenlegi küldetés",
     "constructUseCorRADesc": "Felolvasva és hallva",
     "constructUseIncRADesc": "Felolvasva, nem hallva",
     "hearItFirstToolName": "Először hallgasd meg",
@@ -10113,39 +9860,25 @@
     "readAloudHeardAll": "Minden szó hallható!",
     "readAloudNotHeard": "{count, plural, =1{1 szó nem hallható} other{{count} szó nem hallható}}",
     "readAloudTriesLeft": "{count, plural, =1{1 próbálkozás maradt} other{{count} próbálkozás maradt}}",
-    "readAloudHeardTranscript": "Hallható: {transcript}",
     "readAloudTranscribeFailed": "Nem sikerült átírni a felvételt. Ellenőrizd a kapcsolatot, és próbáld újra.",
-    "readAloudMicUnavailable": "Nincs mikrofon, ezért ez a szó helyett egy jelentésgyakorlat.",
     "readAloudExample": "Példa",
     "readAloudStartOver": "Elölről",
     "readAloudStarting": "Készül a mikrofon…",
     "readAloudListening": "Hallgatok…",
-    "readAloudTake": "Felvétel {number}",
     "videoWontPlayHere": "Ez a videó itt nem játszható le.",
     "watchOnYoutube": "Megtekintés YouTube-on",
-    "xpTowardMission": "{xp} XP ehhez a küldetéshez",
     "practiceStartWordCount": "{count, plural, =1{gyakorlandó szó} other{gyakorlandó szó}}",
     "practiceStartGrammarCount": "{count, plural, =1{gyakorlandó nyelvtani pont} other{gyakorlandó nyelvtani pont}}",
     "practiceStartExerciseTypes": "Gyakorlattípusok",
     "analyticsSharedOnJoin": "A {course} tanárai mostantól láthatják a tanulási folyamatodat.",
     "sharedAnalyticsTitle": "Megosztott tanulási folyamat",
     "sharedAnalyticsDesc": "Az ezeken a kurzusokon lévő tanárok láthatják a tanulási folyamatodat. Lépj ki egy kurzusból a megosztás leállításához.",
+    "sharedAnalyticsDescNoLeave": "Az ezeken a kurzusokon lévő tanárok láthatják a tanulási folyamatodat.",
     "sharedAnalyticsNone": "Nem osztod meg a tanulási folyamatodat egyetlen kurzussal sem.",
     "sharedAnalyticsOthersTitle": "Mások, akik láthatják a fejlődésedet",
     "removeAnalyticsAccess": "Hozzáférés eltávolítása",
     "removeAnalyticsAccessDesc": "{name} többé nem láthatja a tanulási folyamatodat.",
     "suggestMobileSignInSameAccount": "Ezután jelentkezz be az alkalmazásba ezzel a fiókkal.",
-    "focusMission": "Fókuszálj a küldetés tevékenységeire",
-    "missionNotYetOpen": "Még nem nyitott meg",
-    "objectiveCircleClosed": "{index}. küldetés, még nem nyitott meg",
-    "missionOpensOn": "Megnyílik: {date}",
-    "missionOpensAfter": "A(z) {index}. küldetés után nyílik meg",
-    "enterCityEarly": "Belépés korán",
-    "enterCityEarlyTitle": "Korán belépsz {city} városába?",
-    "enterCityEarlyBody": "Ez a város még nem nyitott meg számodra. Az osztály előtt utazni költséges; a költségek még meghatározás alatt állnak, így egyelőre semmit sem számolunk fel.",
-    "worldShipLabel": "{course}, egy kurzus itt: {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, meglátogatva",
     "botJoinsIn": "Pangea Bot csatlakozik {duration} múlva",
     "botIsJoining": "Pangea Bot csatlakozik…",
     "playWithBotNowTitle": "Játssz a Pangea Bottal most?",
@@ -10153,6 +9886,343 @@
     "keepWaiting": "Tovább várok",
     "botTookSeatAfterAnHour": "Ez a munkamenet egy órája nyitva volt, ezért a Pangea Bot elfoglalta a szabad helyet.",
     "botTookSeatAfterADay": "Ez a munkamenet több mint egy napja nyitva volt, ezért a Pangea Bot elfoglalta a szabad helyet. Üzenj a kezdéshez.",
+    "seatInviteTitle": "Csatlakozz ehhez: {course}",
+    "seatInviteYourCourse": "a kurzusod",
+    "seatInviteEmailHint": "Használd ezt az e-mail-címet: {email}, hogy az osztályod megtaláljon.",
+    "seatInviteClaimed": "Benne vagy ebben: {course}.",
+    "seatInvitePendingApproval": "Várjuk a tanárod jóváhagyását.",
+    "seatInviteDenied": "A tanárod nem hagyta jóvá ezt a fiókot a kurzushoz. Továbbra is használhatod az osztálykódot.",
+    "yourTeacher": "A tanárod",
+    "seatInviteNotLive": "Ez a meghívó már nem elérhető. Továbbra is használhatod az osztálykódot.",
+    "seatInviteAlreadyClaimed": "Már csatlakoztál ehhez a kurzushoz egy másik meghívóval.",
+    "seatInviteFailed": "Nem sikerült megnyitni a meghívót. Kérjük, próbáld újra később.",
+    "subscriptionGracePeriodEndsOn": "Sikertelen fizetés. A türelmi időszak ekkor jár le: {date}",
+    "changeBaseLanguageTitle": "Alapnyelv módosítása?",
+    "changeBaseLanguageDesc": "Az alkalmazás menüi és gombjai átváltanak a következő nyelvre: {language}.",
+    "accountSetupFailedHelp": "Nem sikerült befejezni a fiók beállítását. Ellenőrizze az internetkapcsolatát, és próbálja újra, vagy jelentkezzen ki, majd később jelentkezzen be.",
+    "onboardingOfflineError": "Offline vagy. Próbáld újra, ha visszatértél az internetre.",
+    "activitySavedTo": "Tevékenység mentve ide: {page}",
+    "joinCodeSaved": "Kód {code} elmentve",
+    "joinCodeSavedExplanation": "Regisztrálj vagy jelentkezz be, és hozzáadunk.",
+    "discussionLabel": "Beszélgetés",
+    "discussionCardSemantics": "Beszélgetés: {title}",
+    "discussionJoined": "Csatlakozva",
+    "discussionAnswered": "Megválaszolva",
+    "joinTheDiscussion": "Csatlakozás a beszélgetéshez",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 osztálytárs van ebben a beszélgetésben} other{{count} osztálytárs van ebben a beszélgetésben}}",
+    "discussionStartIt": "Légy te az első, aki elindítja ezt a beszélgetést",
+    "discussionRemoved": "Nem csatlakozhatsz ehhez a beszélgetéshez.",
+    "discussionJoinArriving": "Bent vagy! A beszélgetés azonnal megnyílik, amint megérkezik.",
+    "canDoAnalyticsTooltipBody": "A tevékenységek és a gyakorlás XP-t ad.\n{xp} XP egy {canDo} esetén 1 csillagot ér.",
+    "canDoStarListLabel": "{canDos} és mentett tevékenységek",
+    "canDoNofM": "{canDo} {index}/{count}",
+    "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP ehhez a {canDo}-hoz",
+    "courseCompleteCanDosDesc": "Elvégezted mind a {count} {canDos}-t ebben a kurzusban. Folytasd a gyakorlást, hogy megőrizd a tanultakat.",
+    "practiceCanDo": "Gyakorold ezt a {canDo}-t",
+    "canDoCircleComplete": "{canDo} {index}: kész",
+    "canDoCircleUpNext": "{canDo} {index}: következik",
+    "canDoOtherLanguageNotice": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
+    "canDoLanguageMismatchDesc": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
+    "noCanDoActivitiesYet": "Még nem végeztél el tevékenységet ehhez a {canDo}-hoz. Kezdj egyet a kurzusodból.",
+    "canDoNotInYourCourses": "Ez a {canDo} nincs egyik kurzusodban sem.",
+    "currentCanDo": "Jelenlegi {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP ehhez a {canDo}-hoz",
+    "endActivityGoalsLeftTitle": "Befejezed a tevékenységet?",
+    "endActivityGoalsLeftMessage": "Néhány célod nincs késznek jelölve.",
+    "endActivityFinishedAllGoals": "Minden célom kész",
+    "endActivityJustEnd": "Mégis befejezem",
+    "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
+    "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket",
+    "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez",
+    "protectedUnavailable": "Ez most nem érhető el, próbáld újra később.",
+    "managedByCourse": "Kezeli: {course}",
+    "graduatedTitle": "Végzett",
+    "sessionFinished": "Túl késő! Ez a tevékenység befejeződött.",
+    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban.",
+    "graduatedFromCourse": "Elvégezted a(z) {course} kurzust",
+    "graduatedYouKeep": "Megtartod a szintedet, a csillagaidat és a szókincsedet. A kurzus csevegéseit továbbra is olvashatod.",
+    "graduatedYouCanNow": "Most már csatlakozhatsz nyilvános kurzusokhoz, és módosíthatod a saját beállításaidat.",
+    "protectedInCourse": "Ebben a kurzusban",
+    "protectedOutsideCourse": "Ezen a kurzuson kívül",
+    "protectedCourseChatsControl": "Kurzuscsevegések és foglalkozások",
+    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz",
+    "graduatedNextCanDo": "Tovább a következő {canDo} célhoz",
+    "seatInviteOtherEmailTitle": "Nem a(z) {email} címet használja?",
+    "seatInviteAppleApprovalNote": "Ha elrejti e-mail címét az Apple-lel, tanárának jóvá kell hagynia azt.",
+    "seatInviteOtherEmailApprovalMessage": "Továbbra is csatlakozhat a kurzushoz, de tanárának jóvá kell hagynia ezt a címet.",
+    "seatInviteUseInvitedEmail": "{email} használata",
+    "seatInviteContinueAnyway": "Folytatás",
+    "protectedRefusedMessagesOutside": "Az ezen a kurzuson kívüli üzenetek ki vannak kapcsolva.",
+    "protectedRefusedCallsOutside": "Az ezen a kurzuson kívüli hívások ki vannak kapcsolva.",
+    "protectedRefusedCoursesOutside": "Más kurzusokhoz való csatlakozás ki van kapcsolva.",
+    "protectedRefusedMessages": "Az üzenetek ki vannak kapcsolva.",
+    "protectedRefusedCalls": "A hívások ki vannak kapcsolva.",
+    "protectedRefusedCourseChats": "A kurzusbeszélgetések és -foglalkozások ki vannak kapcsolva.",
+    "courseChatsTurnedOff": "A kurzusbeszélgetések ki vannak kapcsolva. Zárolva maradnak, amíg újra be nem kapcsolják őket, vagy amíg le nem diplomázol.",
+    "protectedRefusedTheirMessages": "Az üzenetek ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCalls": "A hívások ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCourseChats": "A kurzusbeszélgetések és -foglalkozások ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCourses": "Más kurzusokhoz való csatlakozás ki van kapcsolva ennél a személynél.",
+    "callTranscriptReasonNotCarrier": "{name} hívását egy másik eszközén rögzítették, nem ezen, így erről az eszközről nem készült átirat.",
+    "callTranscriptReasonTapFailed": "{name} eszköze nem tudta rögzíteni a saját hangját a hívás során, így semmi sem került átírásra abból, amit mondott.",
+    "callTranscriptReasonTapFailedPartial": "{name} eszköze a hívás közepén leállt a saját hangjának rögzítésével, így hiányzik a többi, amit mondott.",
+    "callTranscriptReasonRecoveredPartial": "Az alkalmazás bezáródott {name} eszközén a hívás során. Csak az van itt, ami a bezáródás előtt mentve lett.",
+    "playLevelTitle": "Hogyan szeretnél játszani?",
+    "playLevelEasy": "Könnyű",
+    "playLevelMedium": "Közepes",
+    "playLevelHard": "Nehéz",
+    "activityCallFull": "Ez a tevékenység már tele van, így a hívást elutasítottuk.",
+    "activityCallJoinFailed": "A híváshoz tartozó tevékenység nem nyitható meg, így a hívást elutasítottuk.",
+    "activityCallIncoming": "Tevékenység: {title}",
+    "activityCallRecordingNotice": "Ez a hívás átírásra kerül és mentve van a tevékenységben. Mindenki, aki részt vesz a tevékenységben, beleértve a tanárokat is, elolvashatja és meghallgathatja.",
+    "activityCallSaving": "Hívás mentése és célok ellenőrzése",
+    "activityCallStillSaving": "A hívás mentése még folyamatban van. Elhagyhatod; magától befejeződik.",
+    "activityCallPartner": "Hívás",
+    "activityCallAgain": "Hívás újra",
+    "activityCallAFriend": "Hívj egy barátot",
+    "activityCallImDone": "Kész vagyok",
+    "activityCallPangeaBot": "Hívd a Pangea Botot",
+    "botCallSayHello": "Köszönj, hogy elkezdhesd",
+    "botCallShowCaptions": "Feliratok",
+    "botCallHideCaptions": "Feliratok elrejtése",
+    "botCallRepeatTooltip": "A Pangea Bot megismétli az utolsó mondatát, lassabban",
+    "botCallHint": "Tipp",
+    "botCallHintTooltip": "Mutass egy mondatot, amit mondhatnál legközelebb",
+    "callTimeLeft": "{time} maradt",
+    "botCallDailyCap": "Felhasználtad a mai 3 bot hívásodat. Próbáld meg holnap újra, vagy hívj egy barátot.",
+    "botCallNotThisActivity": "Ez a tevékenység nem játszható a bottal.",
+    "botCallUnavailable": "A bot jelenleg nem tud hívásokat fogadni. Próbáld meg hamarosan újra.",
+    "activityCallNotScoredTitle": "A beszéded nem lesz pontozva",
+    "activityCallNotScoredMessage": "A hívás során elmondottak pontozásához Pro előfizetés szükséges. Továbbra is hívhatsz és játszhatsz.",
+    "activityCallAnyway": "Hívás így is",
+    "activityCallNotReachable": "Még nem hívhatók. Próbáld meg újra, miután megnyitották az alkalmazást.",
+    "activityCallNoFriends": "Még nincsenek hívható kontaktok. Először kezdj beszélgetést valakivel.",
+    "playLevelEasyDescription": "Szöveges és hangüzenetek fordítással, nyelvtani és szószintű segítséggel.",
+    "playLevelMediumDescription": "Szöveges és hangüzenetek csak szószintű segítséggel.",
+    "playLevelHardDescription": "Valós idejű hanghívások.",
+    "tutorialSequenceTitlePlayLevels": "Szintválasztás",
+    "tutorialPlayLevels": "Magasabb nehézségi szinteken több XP-t szerezhetsz.",
+    "proFeatureListening": "Hallás utáni értés és kiejtési útmutatók",
+    "proFeatureSpeaking": "Hiteles beszédgyakorlat",
+    "proFeatureVoiceCalls": "Valós idejű AI hanghívások",
+    "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség",
+    "leaveThisActivity": "Elhagyja ezt a tevékenységet?",
+    "subscriptionFreeUntilNoCard": "Ingyenes {date} dátumig. Nincs kártya a rendszerben, így a csomagod akkor lejár.",
+    "subscriptionNoCardEndsOn": "Nincs kártya a rendszerben, így a csomagod {date} dátumon lejár.",
+    "subscriptionFullPriceFrom": "Teljes ár ({price}) {date} dátumtól",
+    "subscriptionFullPriceFromDate": "Teljes ár {date} dátumtól",
+    "addACard": "Kártya hozzáadása",
+    "fullPriceStruck": "Teljes ár {price}",
+    "goals": "Célok",
+    "activityQuestions": "Kérdések",
+    "goalXpEach": "+{xp} XP minden",
+    "jumpToActivityMedia": "Ugrás a fotóra vagy videóra",
+    "allGoalsCompletedHint": "Minden cél teljesítve. Kattints ide, ha befejezted a csevegést.",
+    "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést.",
+    "protectedRefusedMediaOutside": "A kurzuson kívüli képek és videók ki vannak kapcsolva.",
+    "protectedRefusedMedia": "A képek és videók ki vannak kapcsolva.",
+    "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
+    "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
+    "whoCanJoin": "Ki csatlakozhat?",
+    "approvalRequired": "Jóváhagyás szükséges",
+    "courseAccessCodeNote": "A kurzuskóddal vagy meghívóval rendelkező diákok azonnal csatlakozhatnak, bármit is választ.",
+    "requireAnalyticsAccessSummary": "A diákok megosztják veled a tanulási folyamatukat, amikor csatlakoznak.",
+    "courseAccessProtected": "Védett",
+    "courseKindPublicDesc": "Globális tanulóközösségek számára.\nMegjelenik a kurzuskeresőben. Bárki csatlakozhat.",
+    "courseKindApprovalRequiredDesc": "Online iskolák számára, korlátozott beiratkozással.\nMegjelenik a kurzuskeresőben. Ön hagyja jóvá a csatlakozókat.",
+    "courseKindPrivateDesc": "Nyílt beiratkozás nélküli intézmények számára.\nNem jelenik meg a kurzuskeresőben. Ön szabályozza, ki csatlakozhat.",
+    "courseKindProtectedDesc": "Kiskorúakkal foglalkozó intézmények számára.\nNem jelenik meg a kurzuskeresőben. Ön szabályozza, ki csatlakozhat. A diákfiókokat ez a kurzus kezeli.",
+    "courseKindProtectedHow": "Csak ellenőrzött oktató hozhat létre Védett kurzust, az oktatói irányítópultról.",
+    "courseKindProtectedLocked": "Ez a kurzus Védett. Típusa csak az oktatói irányítópultról módosítható.",
+    "signedInAs": "Bejelentkezve mint {account}",
+    "notYou": "Nem te vagy?",
+    "userRole": "Szerepkör",
+    "showEmojis": "Hangulatjelek megjelenítése",
+    "showTranscriptions": "Átiratok megjelenítése",
+    "readAloudMicUnavailableTitle": "Nincs mikrofon",
+    "readAloudMicUnavailableBody": "A beszédgyakorláshoz mikrofonra van szükség. A munkamenet hátralévő részében a felolvasandó szavak helyett jelentésgyakorlatok lesznek.",
+    "practiceSkillPausedToday": "Ma így gyakoroltad ezeket a szavakat. Próbáld meg holnap újra.",
+    "practiceSkillNeedsConnection": "Internetkapcsolat szükséges.",
+    "practiceSkillMeaningOnly": "Ez a gyakorlat csak a jelentéseket fedi le.",
+    "playLevelEasyTileLine": "Teljes segítség",
+    "playLevelMediumTileLine": "Szósegítség",
+    "playLevelHardTileLine": "Hanghívás",
+    "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később.",
+    "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten.",
+    "freeProCodeOffer": "{months, plural, =1{Ez a kód 1 hónap ingyenes Pro-t biztosít.} other{Ez a kód {months} hónap ingyenes Pro-t biztosít.}}",
+    "claimFreePro": "Ingyenes Pro igénylése",
+    "claimFreeProOnWeb": "Igénylés a weben",
+    "freeProClaimed": "Pro előfizetésed van {date} dátumig.",
+    "alreadyHaveProUntil": "Már van Pro előfizetésed {date} dátumig. Ez a kód még fel nem használt, így továbbadhatod.",
+    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod.",
+    "practiceGrammarName": "Nyelvtani téma neve",
+    "practiceCorrectionReview": "Javítás áttekintése",
+    "practiceGrammarTypeNothingNow": "Jelenleg nincs mit gyakorolni ezen a módon. Folytasd a csevegést, vagy próbáld meg holnap.",
+    "grammarPractice": "Nyelvtani gyakorlás",
+    "vocabPractice": "Szókincsgyakorlás",
+    "courseInviteOtherEmailMessage": "Így is csatlakozni fogsz a kurzushoz.",
+    "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
+    "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
+    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a Pangea ügyfélszolgálatával.",
+    "voiceMessageHoldOrTap": "Tartsa lenyomva vagy koppintson a hangüzenet rögzítéséhez",
+    "recordingHoldHint": "Engedje el a küldéshez, csúsztassa balra a megszakításhoz",
+    "recordingSending": "Hangüzenet küldése…",
+    "recordingSent": "Hangüzenet elküldve",
+    "recordingCanceled": "Felvétel megszakítva",
+    "recordingCheckWords": "Felvétel leállítva. Ellenőrizze a szavait, majd küldje el.",
+    "recordingLetGoTooSoon": "Semmi sem került rögzítésre. Tartsa lenyomva, amíg beszél, vagy koppintson egyszer a kihangosított felvételhez.",
+    "recordingNoSound": "Nem rögzítettünk hangot, így semmi sem került elküldésre. Ellenőrizze a mikrofont, és próbálja újra.",
+    "recordingSendFailed": "A hangüzenetét nem sikerült elküldeni. Megpróbálhatja újra.",
+    "recordingLiveWordsStopped": "Az élő átírás leállt, de még mindig rögzít. Az üzenet átírásra kerül, amikor elküldi.",
+    "recordingLimitReached": "A felvétel leállt az 5 perces limitnél. Még mindig elküldheti, amit mondott.",
+    "recordingInterrupted": "Hívás vagy más alkalmazás leállította a felvételt. Még mindig elküldheti, amit mondott.",
+    "recordingMicrophoneStopped": "A mikrofon leállt. Még mindig elküldheti, amit mondott.",
+    "recordingMicrophoneOffTitle": "A mikrofon ki van kapcsolva",
+    "recordingMicrophoneOffApp": "Hangüzenet rögzítéséhez engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
+    "recordingMicrophoneOffWeb": "Hangüzenet rögzítéséhez engedélyezze a mikrofont ehhez az oldalhoz a böngésző beállításaiban. Ezután próbálja újra.",
+    "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra.",
+    "recordingPaused": "Felvétel szünetel",
+    "activityCallSendChatRequest": "Csevegési kérelem küldése",
+    "activityCallChatRequestSent": "Csevegési kérelem elküldve",
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
+    "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
+    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
+    "courseInviteWelcomeHint": "A kurzusod vár. Regisztrálj vagy jelentkezz be a következővel: {email}.",
+    "courseInviteSetUpForHint": "A kurzusod beállítása megtörtént a következő e-mail címre: {email}.",
+    "invitedEmailFieldHint": "Erre a címre küldtük a kurzusmeghívót.",
+    "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
+    "modeTipWordEmoji": "Koppints egy szóra, és adj hozzá egy emojit, hogy extra XP-t szerezz.",
+    "voiceAuto": "Automatikus",
+    "voiceAutoDescription": "A legjobb hang, amit találunk neked",
+    "deviceVoicesHeader": "Ezen az eszközön",
+    "deviceVoicesNote": "Szavakhoz és felolvasáshoz. A Hallgatás gomb megtartja a Pangea hangot.",
+    "serverVoicesHeader": "Pangea hangok",
+    "voiceSample": "Szia! Így hangzom.",
+    "playVoiceSample": "Minta lejátszása",
+    "noDeviceVoices": "Ez az eszköz nem rendelkezik {language} hangokkal.",
+    "addYourPhoto": "Fénykép hozzáadása",
+    "safeProfilePhotoTip": "Válassz egy fotót, amit szívesen megmutatsz az osztálytársaidnak. Nem kell, hogy az arcod legyen rajta.",
+    "aboutMeSuggestion": "Miről szeretsz beszélgetni? Hobbi, ételek, zene, utazási tervek…",
+    "completeProfileNudge": "Adj hozzá egy fotót és egy bemutatkozást, hogy a partnerek megismerhessenek.",
+    "orPickAnAvatar": "vagy válassz avatart",
+    "deviceOutOfStorageTitle": "Nincs elég tárhely a készülékén",
+    "deviceOutOfStorageBody": "A Pangea Chatnek szabad helyre van szüksége a csevegések megnyitásához. Törölje a nem szükséges fényképeket, videókat vagy alkalmazásokat, majd koppintson a {button} gombra.",
+    "deviceStorageFailedTitle": "A Pangea Chat nem tudja megnyitni a csevegéseit",
+    "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet.",
+    "owner": "Tulajdonos",
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá.",
+    "sessionXpBoardOpen": "Mindenki XP-je ebben a munkamenetben",
+    "sessionXpBoardTitle": "XP ebben a munkamenetben",
+    "sessionXpNotShown": "Nincs megjelenített XP",
+    "sessionXpBoardLoadFailed": "Nem sikerült betölteni mindenki XP-jét. Minden tanuló XP-je megjelenik, amint többet szerez.",
+    "goalMet": "Cél elérve",
+    "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
+    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
+    "courseCanDoListMissing": "Ehhez a kurzushoz nem tartozik {canDo} lista.",
+    "confirmCourseQuestPrompt": "Beállítja a kurzus tervéből, „{planName}”?",
+    "confirmCourseQuest": "Használja ezt a kurzustervet",
+    "botCallMicrophoneOffApp": "A Pangea Bot hívásához engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
+    "botCallMicrophoneOffWeb": "A Pangea Bot hívásához engedélyezze a mikrofont ehhez az oldalhoz a böngészője beállításaiban. Ezután próbálja újra.",
+    "activitySummaryReadingChat": "Beszélgetés olvasása",
+    "activitySummaryCheckingGoals": "Célok ellenőrzése",
+    "activitySummaryCheckingAnswers": "Válaszok ellenőrzése",
+    "activitySummaryWritingFeedback": "Visszajelzés írása",
+    "courseLanguageLocked": "Diákok csatlakoztak ehhez a kurzushoz, így a tanterve csak egy másik, azonos nyelvűre változtatható.",
+    "courseLanguageLockedTo": "Diákok csatlakoztak ehhez a kurzushoz, így csak a(z) {language} tantervek jelennek meg.",
+    "proGiftTitle": "Pro-d van!",
+    "proGiftFromTeacher": "Ajándék a tanárodtól",
+    "proGiftFromPangeaChat": "Ajándék a Pangea Chat-től",
+    "proGiftUntil": "A tiéd {date}-ig",
+    "proGiftNoEnd": "A tiéd örökre, lejárati dátum nélkül",
+    "showAllLevels": "Összes szint megjelenítése",
+    "noCoursesAtLevel": "Még nincsenek kurzusok ezen a szinten: {level}.",
+    "emailSentTo": "Elküldve ide: {address}",
+    "emailGroupPeople": "Amikor emberek keresnek",
+    "emailGroupPangea": "Emlékeztetők és hírek a Pangeától",
+    "emailGroupTeachers": "Tanároknak",
+    "emailPauseAllTitle": "Összes emlékeztető és hír szüneteltetése",
+    "emailPauseAllDesc": "Továbbra is kapsz e-mailt, ha valaki ír neked, vagy meghív egy kurzusra.",
+    "emailNotSentWhilePaused": "Szüneteltetés alatt nem küldjük el.",
+    "emailMissedMessagesTitle": "Nem fogadott üzenetek",
+    "emailMissedMessagesDesc": "Amikor valaki ír neked, és nem nyitottad meg az alkalmazást.",
+    "emailCourseInvitesTitle": "Kurzusmeghívók",
+    "emailCourseInvitesDesc": "Amikor egy tanár meghív egy kurzusra.",
+    "emailActivityRemindersTitle": "Tevékenység-emlékeztetők",
+    "emailActivityRemindersDesc": "Emlékeztető, hogy térj vissza egy megkezdett tevékenységhez vagy egy nyitott munkamenethez.",
+    "emailSuggestionsTitle": "Javaslatok",
+    "emailSuggestionsDesc": "Ötletek, hogy mit gyakorolj legközelebb.",
+    "emailClassMessagesTitle": "Üzenetek az osztályodból",
+    "emailClassMessagesDesc": "Jegyzetek, amelyeket a tanárod küld neked a Pangeán keresztül, például heti jelentés.",
+    "emailGettingStartedTitle": "Kezdő lépések",
+    "emailGettingStartedDesc": "Tippek a fiók beállításához.",
+    "emailProOffersTitle": "Pangea Pro ajánlatok",
+    "emailProOffersDesc": "Próbaverziók és ajánlatok a Pangea Pro-hoz.",
+    "emailNewsTitle": "Hírek a Pangeától",
+    "emailNewsDesc": "Új funkciók és bejelentések.",
+    "emailCourseSetupTitle": "Kurzusbeállítási segítség",
+    "emailCourseSetupDesc": "Segítség a kurzus létrehozásához és beállításához.",
+    "emailWeeklyClassReportTitle": "Heti osztályjelentés",
+    "emailWeeklyClassReportDesc": "Az osztályod heti összefoglalója.",
+    "emailAccountAlwaysSent": "A fiókoddal kapcsolatos e-mailek, például a jelszó-visszaállítás, mindig elküldésre kerülnek.",
+    "emailNoAddressTitle": "Nincs e-mail cím ehhez a fiókhoz",
+    "emailNoAddressBody": "Adj hozzá egy e-mail címet, hogy e-maileket kapj a Pangeától, például értesítést, ha valaki ír neked.",
+    "emailAddAddress": "E-mail cím hozzáadása",
+    "emailUndeliverableTitle": "Néhány e-mail függőben van",
+    "emailUndeliverableBody": "Leállítottuk a legtöbb e-mail küldését az Ön címére, így előfordulhat, hogy nem kap meg mindent, amit alább bekapcsolt. Ha a cím hibás, módosítsa.",
+    "emailChangeAddress": "E-mail cím módosítása",
+    "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
+    "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "writingAssistanceChoicesDescription": "Válassz egy lehetőséget: némelyik helyes, némelyik helytelen, és néha több is helyes.",
+    "translatingLabel": "Fordítás…",
+    "botCallRepeat": "Ismétlés",
+    "contentByCreator": "Írta: {name}",
+    "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
+    "goalHint": "Tipp",
+    "goalProgress": "Célállapot",
+    "protectedNowManages": "{course} mostantól kezeli a fiókodat",
+    "protectedNowManagesWho": "{teacher} védetté tette ezt a kurzust. A tanárai döntik el, hogy mit tehetsz a kurzuson kívül, és csak ők engedélyezhetik a végzést.",
+    "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül.",
+    "reviewRequest": "Áttekintés",
+    "lockedItemLabel": "{name}, zárolva",
+    "welcomeSlideOfCount": "{index}/{count}. dia",
+    "welcomePauseSlides": "Diák szüneteltetése",
+    "welcomePlaySlides": "Diák lejátszása",
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "goalStatusInProgress": "Cél folyamatban",
+    "goalStatusNotStarted": "Cél nincs elkezdve",
+    "courseNumberLabel": "Vár rád: {count}",
+    "missionConversation": "Beszélgetés",
+    "xpToNextStar": "{xp} / {threshold} XP a következő csillagig",
+    "canDoCompletedActivities": "Befejezett tevékenységek ({num})",
+    "canDoIncludedIn": "Tartalmazza",
+    "courseItinerary": "Útvonal",
+    "changeCoursePlan": "Tanfolyamterv módosítása",
+    "changeCoursePlanConfirmTitle": "Módosítja a tanfolyamtervet?",
+    "changeCoursePlanConfirmMessage": "A diákok csatlakoztak ehhez a tanfolyamhoz, és már haladhatnak is benne. A terv módosítása felülírja azokat a {canDos} elemeket, amelyeken dolgoznak.",
+    "editCurriculumInDashboard": "Ön oktató? Szerkesztheti a tanfolyam tantervét a {dashboard} felületen.",
+    "xpKindGoals": "Kommunikációs célok",
+    "xpKindTextMessaging": "Szöveges üzenetek",
+    "xpKindVoiceMessages": "Hangüzenetek",
+    "xpKindCalls": "Hang-/videóhívások",
+    "xpKindPracticeExercises": "Gyakorló feladatok",
+    "openCanDoPage": "{canDo} oldal megnyitása",
+    "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
+    "missionNotYetOpen": "Még nem nyitott meg",
+    "missionOpensOn": "Megnyílik: {date}",
+    "enterCityEarly": "Belépés korán",
+    "enterCityEarlyTitle": "Korán belépsz {city} városába?",
+    "enterCityEarlyBody": "Ez a város még nem nyitott meg számodra. Az osztály előtt utazni költséges; a költségek még meghatározás alatt állnak, így egyelőre semmit sem számolunk fel.",
+    "worldShipLabel": "{course}, egy kurzus itt: {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, meglátogatva",
     "worldPublicShipLabel": "{course}, nyilvános kurzus {city} városban, nyitott a csatlakozásra",
     "worldCardClose": "Bezárás: {name} kártya",
     "worldCardSlide": "{index}/{count}",
@@ -10166,15 +10236,7 @@
     "worldShipOpenCourse": "Nyílt kurzus",
     "worldCityLockedLabel": "{city}, még nem nyitott meg számodra",
     "worldCityNoCourseHere": "Csatlakozz egy kurzushoz itt, hogy felfedezhesd",
-    "subscriptionGracePeriodEndsOn": "Sikertelen fizetés. A türelmi időszak ekkor jár le: {date}",
-    "changeBaseLanguageTitle": "Alapnyelv módosítása?",
-    "changeBaseLanguageDesc": "Az alkalmazás menüi és gombjai átváltanak a következő nyelvre: {language}.",
-    "accountSetupFailedHelp": "Nem sikerült befejezni a fiók beállítását. Ellenőrizze az internetkapcsolatát, és próbálja újra, vagy jelentkezzen ki, majd később jelentkezzen be.",
-    "onboardingOfflineError": "Offline vagy. Próbáld újra, ha visszatértél az internetre.",
-    "activitySavedTo": "Tevékenység mentve ide: {page}",
-    "joinWithYourCode": "Csatlakozás a kódoddal",
-    "joinCodeJoinExplanation": "Jelentkezz be vagy regisztrálj, és a kódod segítségével automatikusan hozzáadunk.",
-    "joinCodeLabel": "Kód",
-    "joinCodeSaved": "Kód {code} elmentve",
-    "joinCodeSavedExplanation": "Regisztrálj vagy jelentkezz be, és hozzáadunk."
+    "focusMission": "Fókuszálj ennek a {canDo} tevékenységeire",
+    "objectiveCircleClosed": "{canDo} {index}, még nincs megnyitva",
+    "missionOpensAfter": "Ezt követően nyílik meg: {canDo} {index}"
 }

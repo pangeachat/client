@@ -66,6 +66,8 @@ Future<Result<T>> showFutureLoadingDialog<T>({
       final result = await futureExec;
       return Result.value(result);
     } catch (e, s) {
+      // Reported as the dialog would have, since nothing can show it now.
+      ErrorHandler.logError(e: e, s: s, data: {});
       return Result.error(e, s);
     }
   }

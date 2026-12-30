@@ -14,7 +14,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// The state bag for one standalone practice session. Owned by
 /// [PracticeSessionHolder], NOT by the practice panel widget, so closing the
 /// panel keeps the session alive and reopening resumes it. See
-/// practice-exercises.instructions.md § Session Persistence & Lifecycle.
+/// practice-exercises.instructions.md, "A session's life".
 class PracticeSessionState {
   final ConstructTypeEnum type;
 
@@ -22,6 +22,10 @@ class PracticeSessionState {
   /// weak-word session (#9438). Part of the session's identity: a tap for
   /// another Mission replaces, a tap for this one resumes.
   final String? missionId;
+
+  /// The finished activity session whose words this session practises, or
+  /// null (#10060). Part of its identity, as [missionId] is.
+  final String? activityRoomId;
   final PracticeSessionController sessionController =
       PracticeSessionController();
   final AnalyticsPracticeDataService dataService =
@@ -41,20 +45,19 @@ class PracticeSessionState {
   /// skipping, taking a hint, or reopening the panel. Distinct from
   /// [AnalyticsPracticeSessionModel.startedAt], which never moves: this one is
   /// what the idle timeout measures, so a slow-but-active learner is never cut
-  /// off. See practice-exercises.instructions.md § Session Persistence &
-  /// Lifecycle.
+  /// off. See practice-exercises.instructions.md, "A session's life".
   DateTime lastInteractionAt = DateTime.now();
 
   /// The microphone was refused or is absent, so this session's remaining
   /// read-aloud items become meaning exercises; the next session tries again
-  /// (practice-exercises.instructions.md, "Microphone").
+  /// (speaking-practice.instructions.md, "Transcription and the microphone").
   bool micUnavailable = false;
 
   /// The first exercise, generating while the start page shows so Start is
   /// instant; taken by the first exercise load after Start.
   Future<MultipleChoicePracticeExerciseModel?>? firstExercise;
 
-  PracticeSessionState(this.type, {this.missionId});
+  PracticeSessionState(this.type, {this.missionId, this.activityRoomId});
 
   /// Clock started, not completed, not errored — the session the cluster
   /// badge shows, the replace confirmation guards, and the same-section
@@ -141,18 +144,26 @@ class PracticeSessionHolder extends ChangeNotifier with WidgetsBindingObserver {
   String? get liveMissionId =>
       _current?.isLive == true ? _current!.missionId : null;
 
+  /// The live session's activity session scope, as [liveMissionId].
+  String? get liveActivityRoomId =>
+      _current?.isLive == true ? _current!.activityRoomId : null;
+
   bool get hasUnfinishedSession => liveType != null;
 
   /// Whether opening [type]'s analytics summary/details is blocked (no peeking
   /// at definitions mid-session) — callers resume practice instead.
   bool blocksAnalytics(ConstructTypeEnum type) => liveType == type;
 
-  /// Return the held session for [type] and [missionId] (resume — completed
+  /// Return the held session for [type] and its scope (resume — completed
   /// sessions included, so reopening shows the completion view), or start
   /// holding a fresh one, replacing any other session. Confirmation for
   /// replacing an unfinished session happens at the tap site, before
   /// navigation.
-  PracticeSessionState claim(ConstructTypeEnum type, {String? missionId}) {
+  PracticeSessionState claim(
+    ConstructTypeEnum type, {
+    String? missionId,
+    String? activityRoomId,
+  }) {
     _ensureLanguageSubscription();
     _ensureLifecycleObserver();
 
@@ -166,12 +177,17 @@ class PracticeSessionHolder extends ChangeNotifier with WidgetsBindingObserver {
     final current = _current;
     if (current != null &&
         current.type == type &&
-        current.missionId == missionId) {
+        current.missionId == missionId &&
+        current.activityRoomId == activityRoomId) {
       markInteraction();
       return current;
     }
 
-    _current = PracticeSessionState(type, missionId: missionId);
+    _current = PracticeSessionState(
+      type,
+      missionId: missionId,
+      activityRoomId: activityRoomId,
+    );
     _scheduleIdleTimeout();
     notifyListeners();
     return _current!;

@@ -6,7 +6,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/features/analytics_access/grant_analytics_access_extension.dart';
+import 'package:fluffychat/features/analytics_access/analytics_request_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/full_width_dialog.dart';
 import 'package:fluffychat/routes/analytics/analytics_page_constants.dart';
@@ -21,10 +21,10 @@ class SpaceAnalyticsRequestedDialog extends StatelessWidget {
     required this.requestingUsers,
   });
 
-  /// Shows the review dialog and applies the decision: grant force-joins each
-  /// requesting admin into the learner's analytics rooms, deny kicks their
-  /// knocks. [requests] maps each requesting admin to the analytics rooms
-  /// they knocked on (AnalyticsRequestsBuilder's shape).
+  /// Shows the review dialog and applies the decision to this course alone:
+  /// grant force-joins its admins into the learner's analytics rooms, deny ends
+  /// the requests. [requests] maps each requesting admin to the analytics rooms
+  /// they asked for (AnalyticsRequestsBuilder's shape).
   ///
   /// Granting goes through the server-side grant endpoint rather than a plain
   /// invite. An invite left the admin *invited*, and every analytics read 403s
@@ -48,17 +48,14 @@ class SpaceAnalyticsRequestedDialog extends StatelessWidget {
     await showFutureLoadingDialog(
       context: context,
       future: () async {
-        for (final entry in requests.entries) {
-          final futures = entry.value.map(
-            (analyticsRoom) => resp
-                ? room.client.grantInstructorAnalyticsAccess(
-                    room.id,
-                    analyticsRoom.id,
-                    instructorId: entry.key.id,
-                  )
-                : analyticsRoom.kick(entry.key.id),
-          );
-          await Future.wait(futures);
+        final analyticsRooms = requests.values.expand((rooms) => rooms).toSet();
+        for (final analyticsRoom in analyticsRooms) {
+          await (resp
+              ? analyticsRoom.allowAnalyticsRequests(room, [
+                  for (final entry in requests.entries)
+                    if (entry.value.contains(analyticsRoom)) entry.key.id,
+                ])
+              : analyticsRoom.denyAnalyticsRequests(room));
         }
       },
     );

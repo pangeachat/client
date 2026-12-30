@@ -531,7 +531,6 @@
     "unreadChatsInApp": "{appname}: {unread} ulæste chats",
     "noDatabaseEncryption": "Databasekryptering understøttes ikke på denne platform",
     "thereAreCountUsersBlocked": "Lige nu er der {count} brugere blokeret.",
-    "restricted": "Begrænset",
     "knockRestricted": "Knock-begrænset",
     "goToSpace": "Gå til rum: {space}",
     "markAsUnread": "Marker som ulæst",
@@ -656,8 +655,6 @@
     "holdForInfo": "Klik og hold for ordinfo.",
     "gaTooltip": "L2 brug med grammatikassistance",
     "taTooltip": "L2 brug med oversættelsesassistance",
-    "interactiveTranslatorSliderHeader": "Interaktiv Oversætter",
-    "interactiveGrammarSliderHeader": "Interaktiv Grammatik Tjekker",
     "waTooltip": "L2 brug uden assistance",
     "interactiveTranslator": "Oversættelsesassistance",
     "noIdenticalLanguages": "Vælg venligst forskellige base- og målsprog",
@@ -713,17 +710,11 @@
     "paymentHistory": "Betalingshistorik",
     "emptyChatDownloadWarning": "Kan ikke downloade tom chat",
     "update": "Opdater",
-    "toggleImmersionMode": "Immersionsindstilling",
-    "toggleImmersionModeDesc": "Når den er aktiveret, vises alle beskeder på dit målsprog. Denne indstilling er mest nyttig i sprogudvekslinger.",
-    "itToggleDescription": "Dette sprogindlæringsværktøj vil identificere ord på dit grundsprog og hjælpe dig med at oversætte dem til dit målsprog. Selvom det er sjældent, kan AI lave oversættelsesfejl.",
-    "igcToggleDescription": "Dette sprogindlæringsværktøj vil identificere almindelige stave-, grammatik- og tegnsætningsfejl i din besked og foreslå rettelser. Selvom det er sjældent, kan AI lave fejl i rettelser.",
     "originalMessage": "Original besked",
     "sentMessage": "Sendt besked",
     "useType": "Brug type",
     "notAvailable": "Ikke tilgængelig",
     "taAndGaTooltip": "L2 brug med oversættelsesassistance og grammatikassistance",
-    "definitionsToolName": "Orddefinitioner",
-    "definitionsToolDescription": "Når den er aktiveret, kan ord understreget med blåt klikkes for definitioner. Klik på beskeder for at få adgang til definitioner.",
     "welcomeBack": "Velkommen tilbage! Hvis du var en del af pilotprojektet 2023-2024, bedes du kontakte os for dit særlige pilotabonnement. Hvis du er lærer, der har (eller din institution har) købt licenser til din klasse, kontakt os for dit lærerabonnement.",
     "promotionalSubscriptionDesc": "Du har i øjeblikket et livstids kampagnetilbud. Send en besked til support@pangea.chat for hjælp til at ændre dit abonnement.",
     "originalSubscriptionPlatform": "Abonnement købt via {purchasePlatform}",
@@ -984,7 +975,6 @@
     "defaultSubscription": "Pangea Chat-abonnement",
     "freeTrial": "Gratis prøveperiode",
     "total": "Total: ",
-    "noDataFound": "Ingen data fundet",
     "bestCorrectionFeedback": "Det er korrekt!",
     "distractorFeedback": "Det er ikke helt rigtigt.",
     "bestAnswerFeedback": "Det er korrekt!",
@@ -1100,9 +1090,7 @@
     "excelFile": "Excel",
     "fileType": "Filtype",
     "download": "Download",
-    "analyticsNotAvailable": "Brugeranalyse ikke tilgængelig",
     "downloading": "Downloader...",
-    "failedFetchUserAnalytics": "Mislykkedes med at hente brugeranalyse",
     "whatIsTheMorphTag": "Hvad er {morphologicalFeature} af '{wordForm}'?",
     "dataAvailable": "Data tilgængelighed",
     "available": "Tilgængelig",
@@ -1195,24 +1183,14 @@
     "introductions": "Introduktioner",
     "announcements": "Meddelelser",
     "activities": "Aktiviteter",
-    "access": "Adgang",
-    "howSpaceCanBeFound": "Hvordan dette kursus kan findes",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Kan ikke findes i søgning",
     "public": "Offentlig",
-    "visibleToCommunity": "Synlig for det bredere Pangea Chat-fællesskab via \"Find et kursus\"",
-    "howSpaceCanBeJoined": "Hvordan dette kursus kan tilsluttes",
-    "canBeFoundVia": "Kan findes via:",
-    "canBeFoundViaInvitation": "• invitation",
-    "canBeFoundViaCodeOrLink": "• kode eller link",
-    "canBeFoundViaKnock": "• anmodning om at deltage og godkendelse af administrator",
     "sendActivities": "Send aktiviteter",
     "directMessage": "Direkte besked",
     "newDirectMessage": "Ny direkte besked",
     "speakingExercisesTooltip": "Tale",
     "duration": "Varighed",
     "transcriptionFailed": "Mislykkedes med at transskribere lyd",
-    "aUserIsKnocking": "1 bruger anmoder om at deltage i dit kursus",
     "usersAreKnocking": "{users} brugere anmoder om at deltage i dit kursus",
     "failedToFetchTranscription": "Mislykkedes med at hente transskriptionen",
     "deleteEmptySpaceDesc": "Kurset vil blive slettet for alle deltagere. Denne handling kan ikke fortrydes.",
@@ -1234,9 +1212,7 @@
     "check": "Tjek",
     "unableToFindRoom": "Ingen chat eller kursus fundet med den kode. Prøv igen.",
     "numCompletedActivities": "Antal gennemførte aktiviteter",
-    "viewingAnalytics": "Viser {visible}/{users} analytics",
     "request": "Anmodning",
-    "requestAll": "Anmod om alt",
     "confirmMessageUnpin": "Er du sikker på, at du vil fjerne fastgørelsen af denne besked?",
     "pending": "Afventer",
     "inactive": "Inaktiv",
@@ -1244,10 +1220,6 @@
     "finishedTheActivity": "🎯 {username} afsluttede denne aktivitet",
     "activitySummaryError": "Aktivitetsoversigter er ikke tilgængelige",
     "requestSummaries": "Anmod om oversigter",
-    "requestAccessTitle": "Anmod om adgang til analyser?",
-    "requestAccessDesc": "Vil du anmode om adgang til at se deltageranalyser?\n\nHvis deltagerne er enige, vil administratorerne for dette kursus kunne se deres:\n    • samlet ordforråd\n    • samlede grammatiske begreber\n    • samlede gennemførte aktivitetsessioner\n    • de specifikke grammatiske begreber, der er brugt, korrekt og forkert\n\nDe vil ikke kunne se deres:\n    • beskeder i chats uden for kurset\n    • ordforrådslisten",
-    "analyticsInactiveTitle": "Anmodninger til inaktive brugere kunne ikke sendes",
-    "analyticsInactiveDesc": "Inaktive brugere, der ikke har logget ind, siden denne funktion blev introduceret, vil ikke se din anmodning.\n\nAnmodningsknappen vil vises, når de vender tilbage. Du kan gensende anmodningen senere ved at klikke på Anmodningsknappen under deres navn, når den er tilgængelig.",
     "accessRequestedTitle": "Anmodning om adgang til analytics",
     "accessRequestedDesc": "Anmoder admin(s): {admin} \n\nAdministratorer fra “{space}” anmoder om at se dine læringsanalyser.\n\nHvis du accepterer, vil de kunne se din:\n    • samlede ordforråd\n    • samlede grammatikbegreber\n    • samlede gennemførte aktivitetssessioner\n    • de specifikke grammatikbegreber, der er brugt, korrekt og forkert\n\nDe vil ikke kunne se din:\n    • beskeder i chats uden for kurset\n    • ordforrådsliste",
     "adminRequestedAccess": "Administratorer har bedt om at se dine analyser.",
@@ -1263,8 +1235,7 @@
     "inviteDesc": "Efter brugernavn, kode eller link",
     "editCourseDesc": "Her kan du redigere kursustitel, beskrivelse osv.",
     "permissionsDesc": "Indstil tilladelser såsom hvem der kan invitere brugere, sende beskeder, oprette chats osv.",
-    "accessDesc": "Du kan gøre dit kursus åbent for alle! Eller gøre det privat og sikkert.",
-    "deleteDesc": "Kun administratorer kan slette et kursus. Dette er en destruktiv handling, der fjerner alle brugere og sletter alle valgte chats inden for kurset. Vær forsigtig.",
+    "deleteDesc": "Kun ejeren af kurset kan slette et kursus. Dette er en destruktiv handling, der fjerner alle brugere og sletter alle valgte chats inden for kurset. Fortsæt med forsigtighed.",
     "whatNow": "Hvad nu?",
     "chooseNextActivity": "Vælg din næste aktivitet!",
     "letsGo": "Lad os gå",
@@ -1276,7 +1247,6 @@
     "inviteFriends": "Inviter venner",
     "waitNotDone": "Vent, jeg er ikke færdig!",
     "waitingForOthersToFinish": "Venter på, at de andre bliver færdige...",
-    "generatingSummary": "Analyserer chat og genererer resultater",
     "pingParticipantsNotification": "{user} leder efter brugere til at deltage i aktivitetssessionen i {room}",
     "course": "Kursus",
     "courses": "Kurser",
@@ -1325,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-11-10 13:06:09.205270",
+    "@@last_modified": "2026-12-30 10:02:56.188477",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -3744,10 +3714,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4291,14 +4257,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4523,22 +4481,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4556,14 +4498,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5625,10 +5559,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6119,15 +6049,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6518,47 +6440,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6583,10 +6469,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6686,22 +6568,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6734,22 +6601,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6828,10 +6679,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6881,10 +6728,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -7093,7 +6936,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Tjek igen i morgen for opdateringer om aktiviteten.",
     "languageMismatchTitle": "Sprogfejl",
     "languageMismatchDesc": "Dit målsprog stemmer ikke overens med sproget for denne aktivitet. Vil du opdatere dit målsprog?",
     "reportWordIssueTooltip": "Rapporter problem med ordinformation",
@@ -7105,10 +6947,6 @@
     "leaveDesc": "Forlad dette rum og alle chats inden for det",
     "selectAll": "Vælg alle",
     "deselectAll": "Fravælg alle",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -7179,7 +7017,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Ingen DMs eller chats fundet. Sørg for, at din søgning er stavet korrekt.",
-    "activityAnalyticsTooltipBody": "Dette er dine gemte aktiviteter til gennemgang og øvelse.",
     "numSavedActivities": "Antal gemte aktiviteter",
     "saveActivityTitle": "Gem aktivitet",
     "saveActivityDesc": "Godt klaret! Gem denne aktivitet til senere gennemgang og øvelse",
@@ -7414,10 +7251,6 @@
     "zhTWDisplayName": "Kinesisk (Traditionelt)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8616,11 +8449,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Som standard er kurser offentligt søgbare og kræver administratorgodkendelse for at deltage. Du kan redigere disse indstillinger når som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hvilket sprog lærer du?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8638,11 +8466,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Optagelse mislykkedes. Tjek venligst dine lydtilladelser og prøv igen.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -9137,11 +8960,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivér e-mail-notifikationer",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Læring analytics",
     "@learningAnalytics": {
         "type": "String",
@@ -9158,7 +8976,6 @@
     },
     "welcomeBackLogin": "Velkommen tilbage! Du har tidligere logget ind med {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Klik her for at tilføje en e-mailadresse.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9168,10 +8985,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9495,11 +9308,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Tillad andre at søge efter dit kursus",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Gå ikke glip af en chat!",
     "enableNotificationsDesc": "Tillad notifikationer for Pangea Chat og forbliv forbundet med dine sprogvenner!",
     "enableNotifications": "Tillad notifikationer",
@@ -9592,7 +9400,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vælg ord for at lære mere om dem",
     "requireAnalyticsAccessTitle": "Krav om adgang til analyser for at deltage",
-    "requireAnalyticsAccessDesc": "Deltagere skal give adgang til deres læringsanalyser for at deltage i dette kursus",
     "analyticsAccessNoticeTitle": "Adgang til analyser kræves",
     "analyticsAccessNoticeDesc": "Ved at deltage i dette kursus accepterer du at give administratorer adgang til dine læringsanalyser.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9600,10 +9407,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9764,16 +9567,11 @@
     },
     "chatDownloadDesc": "Downloader den fulde beskedhistorik, inklusive afsender, dato sendt, original besked, sendt besked og brugstype.",
     "analyticsDownloadDesc": "Downloader personlige ordforråd og grammatik-analyser for det valgte sprog.",
-    "courseAnalyticsDownloadDesc": "Downloader lemma og grammatikbrug på det valgte sprog for alle kursusdeltagere med delte analyser.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9841,28 +9639,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Udtale værktøjer",
-    "audioTranscription": "AI lydtranskription",
-    "visualLearnerSupport": "Visuel læringsstøtte",
-    "instantWritingTranslation": "Øjeblikkelig skrivetranslation",
     "personalizedPracticeExercises": "Personlige øvelser",
     "vocabularyFlashcards": "Ordforråd flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10195,7 +9973,6 @@
     },
     "pageLabel": "{title} side",
     "closeHint": "Luk hint",
-    "starListLabel": "Gemte aktiviteter og stjerner",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10205,10 +9982,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10308,7 +10081,6 @@
     "welcome": "Velkommen",
     "courseRequest": "Kursusanmodning",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Vælg billede fra enhed",
     "dinoAvatarLabel": "En dinosaur med solbriller",
     "bearAvatarLabel": "En venlig bjørn",
     "squidAvatarLabel": "En blæksprutte med hovedtelefoner",
@@ -10343,10 +10115,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10468,8 +10236,8 @@
     "rateActivityThanks": "Tak for din feedback!",
     "activityRatingMeterLabel": "{percent}% positiv ({count, plural, =1{1 vurdering} other{{count} vurderinger}})",
     "newActivityBadge": "NY",
-    "exitVocabPracticeSession": "Dine fremskridt i den nuværende ordforrådsøvelse gemmes ikke.",
-    "exitGrammarPracticeSession": "Dine fremskridt i den nuværende grammatikøvelse gemmes ikke.",
+    "exitVocabPracticeSession": "Dette afslutter din nuværende ordforrådsøvelse. Du beholder den XP, du har optjent, men går glip af eventuelle bonusser for at gennemføre.",
+    "exitGrammarPracticeSession": "Dette afslutter din nuværende grammatikøvelse. Du beholder den XP, du har optjent, men går glip af eventuelle bonusser for at gennemføre.",
     "activityFilterButtonsLabel": "Filterknapper for niveau, spillere og status",
     "mapFilterAllLevels": "Alle niveauer",
     "mapFilterAllPlayers": "Alle spillere",
@@ -10503,7 +10271,6 @@
     "readAloudNoVoiceAndroid": "Din enhed har endnu ikke en {language}-stemme af høj kvalitet. Installer stemmedata til din tekst-til-tale-motor, og prøv derefter igen.",
     "readAloudOpenVoiceSettings": "Åbn stemmeindstillinger",
     "streamingSttDegradedLiveBanner": "Live transskription kører på en backup-tjeneste. Kvaliteten kan variere, tjek venligst teksten.",
-    "streamingSttDegradedToBatchBanner": "Live transskription er ikke tilgængelig lige nu. Din besked blev transskriberet på standardmåden, uden live redigering. Vi arbejder på at genoprette den.",
     "streamingSttLanguageUnsupportedBanner": "Live transskription er endnu ikke tilgængelig for dette sprog. Vi arbejder på det.",
     "formLabel": "{name} form",
     "botDisplayName": "Pangea Bot",
@@ -10525,7 +10292,6 @@
     "selectImageLabel": "Vælg billede",
     "userSearchTagsLabel": "Søg i...",
     "courseDetails": "Kursusdetaljer",
-    "objective": "Mål",
     "pingedLabel": "Pinget",
     "mapFilterPlayerCount": "{count} spillere",
     "practiceFeedbackButtonTooltip": "Rapportér et problem med denne øvelse",
@@ -10540,7 +10306,7 @@
     "audioOnMessageClickToolName": "Ved klik på besked",
     "audioOnMessageClickDescription": "Læs en besked højt på dit målsprog, når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktiveret",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine læringsindstillinger",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine lydindstillinger",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} er vendt tilbage til denne aktivitet",
     "shareAnalytics": "Del analyser",
@@ -10566,11 +10332,6 @@
     "courseSectionLearning": "Læring",
     "showMore": "Vis mere",
     "showLess": "Vis mindre",
-    "countNewMessages": "{count, plural, =1{1 ny besked} other{{count} nye beskeder}}",
-    "markAllRead": "Marker alt som læst",
-    "usersAreTryingToJoinCourse": "Brugere prøver at deltage i dit kursus",
-    "denyAllUsers": "Afvis alle brugere",
-    "denyAllKnocksDescription": "Disse brugere vil blive afvist fra kurset. De kan til enhver tid forsøge at deltage igen.",
     "courseNameHint": "Kursusnavn",
     "typeCourseCodeToConfirm": "For at bekræfte, indtast kursuskoden {code} herunder.",
     "typeCourseNameToConfirm": "For at bekræfte, indtast kursusnavnet {name} herunder.",
@@ -10738,7 +10499,6 @@
     "tutorialOpenSessions": "Dette er aktiviteter, som andre spiller. Deltag i en for at chatte, men vær opmærksom på, at de måske ikke svarer med det samme.",
     "tutorialActivityRoles": "Dette er de roller, du kan spille i denne aktivitet. Vælg den, der interesserer dig!",
     "unlockActivitySummaries": "Lås op for aktivitetsresuméer",
-    "upNext": "Næste",
     "writingAssistanceSuggestion": "Forslag",
     "errorFetchingWordInfo": "Kunne ikke hente ordinfo",
     "contentCreatedBy": "Oprettet af",
@@ -10826,17 +10586,9 @@
     "reportSent": "Rapport sendt",
     "reportNotSent": "Din rapport kunne ikke sendes. Tjek din forbindelse, og prøv igen.",
     "reportPointerMessage": "En besked blev rapporteret i {courseName} – se Sikkerhed",
-    "learningObjective": "Læringsmål",
-    "learningObjectives": "Læringsmål",
-    "missionNofM": "Mission {index} af {count}",
-    "xpTowardObjective": "{xp} af {threshold} XP mod dette mål",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kursus fuldført!",
-    "courseCompleteDesc": "Du har fuldført alle {count} mål i dette kursus. Bliv ved med at øve dig for at bevare det, du har lært.",
-    "practiceObjective": "Øv dette mål",
     "otherActivities": "Andre aktiviteter",
-    "objectiveCircleComplete": "Mission {index}: gennemført",
-    "objectiveCircleUpNext": "Mission {index}: næste",
     "useActivityImageAsChatBackground": "Brug aktivitetsbillede som chatbaggrund",
     "andCertifyIMeetTheMinimumAge": " og bekræfter, at jeg er mindst 13 år gammel, eller den minimumsalder, der kræves i mit land, hvis den er højere.",
     "filteredNetworkBlockedTitle": "Dette netværk blokerer Pangea Chat",
@@ -10856,8 +10608,6 @@
     "filteredNetworkMapBlocked": "Dette netværk blokerer kortet.",
     "callFullScreenTitle": "Lad opkald ringe på fuld skærm",
     "callFullScreenMessage": "Der kom et opkald, mens Pangea Chat var lukket, men din telefon kunne kun vise en lille notifikation for det. Tillad fuldskærmsopkald, så det næste ringer på hele din skærm, selv når din telefon er låst.",
-    "callMicrophoneTitle": "Brug din mikrofon til opkald",
-    "callMicrophoneMessage": "Pangea Chat skal bruge din mikrofon til opkald, herunder opkald, du besvarer fra låseskærmen.",
     "callMicrophoneOffTitle": "Dit opkald blev ikke forbundet",
     "callMicrophoneOffMessage": "Pangea Chat kan ikke bruge din mikrofon. Tryk for at slå den til i Indstillinger.",
     "goalsCompletedOfTotal": "{earned} ud af {total} mål fuldført",
@@ -10886,7 +10636,6 @@
     "offlinePracticeNote": "Offline. Dine svar uploades, når du er tilbage.",
     "offlinePracticeSavedNote": "Gemt på denne enhed. Din XP uploades, når du er online igen.",
     "offlinePracticeNothingSaved": "Der er ikke gemt nok på denne enhed til at øve offline. Prøv igen, når du er online.",
-    "missionNumber": "Mission {index}",
     "xpToYourStar": "{xp} XP til din stjerne",
     "missionStarEarned": "Stjerne optjent!",
     "xpFromChats": "Chats {xp}",
@@ -10895,8 +10644,6 @@
     "playMission": "Spil",
     "wordCount": "{count, plural, =1{1 ord} other{{count} ord}}",
     "continueActivity": "Fortsæt",
-    "noObjectiveActivitiesYet": "Du har ikke gennemført en aktivitet for dette mål endnu. Start en fra dit kursus.",
-    "objectiveNotInYourCourses": "Dette mål er ikke i nogen af dine kurser.",
     "objectiveActivityCount": "{count, plural, =0{Ingen aktiviteter endnu} =1{1 aktivitet spillet} other{{count} aktiviteter spillet}}",
     "activityCompleted": "Gennemført",
     "completedTimes": "Gennemført {count} gange",
@@ -10904,8 +10651,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Samtale {xp}",
     "xpIncludingGoals": "inklusive {xp} fra mål",
-    "missionOtherLanguageNotice": "Denne mission er fra et kursus i {language}. Din fremgang tæller kun, når du lærer {language}.",
-    "missionLanguageMismatchDesc": "Denne mission er fra et kursus i {language}. Vil du skifte dit målsprog til {language}?",
     "xpBySkillTitle": "Efter færdighed",
     "missionNextActivity": "Næste aktivitet",
     "missionContinueActivity": "Fortsæt aktivitet",
@@ -10915,7 +10660,6 @@
     "otherCoursesSessions": "Andre kurser ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP optjent",
-    "currentMission": "Nuværende mission",
     "constructUseCorRADesc": "Læst højt og hørt",
     "constructUseIncRADesc": "Læst højt, ikke hørt",
     "hearItFirstToolName": "Hør det først",
@@ -10927,39 +10671,25 @@
     "readAloudHeardAll": "Alle ord hørt!",
     "readAloudNotHeard": "{count, plural, =1{1 ord ikke hørt} other{{count} ord ikke hørt}}",
     "readAloudTriesLeft": "{count, plural, =1{1 forsøg tilbage} other{{count} forsøg tilbage}}",
-    "readAloudHeardTranscript": "Hørt: {transcript}",
     "readAloudTranscribeFailed": "Kunne ikke transskribere din optagelse. Tjek din forbindelse og prøv igen.",
-    "readAloudMicUnavailable": "Ingen mikrofon er tilgængelig, så dette ord er i stedet en betydningsøvelse.",
     "readAloudExample": "Eksempel",
     "readAloudStartOver": "Start forfra",
     "readAloudStarting": "Forbereder mikrofonen…",
     "readAloudListening": "Lytter…",
-    "readAloudTake": "Tag {number}",
     "videoWontPlayHere": "Denne video kan ikke afspilles her.",
     "watchOnYoutube": "Se på YouTube",
-    "xpTowardMission": "{xp} XP til denne mission",
     "practiceStartWordCount": "{count, plural, =1{ord at øve} other{ord at øve}}",
     "practiceStartGrammarCount": "{count, plural, =1{grammatikpunkt at øve} other{grammatikpunkter at øve}}",
     "practiceStartExerciseTypes": "Øvelsestyper",
     "analyticsSharedOnJoin": "Dine undervisere i {course} kan nu se dine fremskridt.",
     "sharedAnalyticsTitle": "Delt læringsfremgang",
     "sharedAnalyticsDesc": "Undervisere på disse kurser kan se dine fremskridt. Forlad et kursus for at stoppe deling.",
+    "sharedAnalyticsDescNoLeave": "Undervisere på disse kurser kan se dine fremskridt.",
     "sharedAnalyticsNone": "Du deler ikke dine fremskridt med noget kursus.",
     "sharedAnalyticsOthersTitle": "Andre, der kan se dine fremskridt",
     "removeAnalyticsAccess": "Fjern adgang",
     "removeAnalyticsAccessDesc": "{name} vil ikke længere kunne se dine læringsfremskridt.",
     "suggestMobileSignInSameAccount": "Log derefter ind på appen med denne konto.",
-    "focusMission": "Fokusér på denne missions aktiviteter",
-    "missionNotYetOpen": "Ikke åben endnu",
-    "objectiveCircleClosed": "Mission {index}, ikke åben endnu",
-    "missionOpensOn": "Åbner {date}",
-    "missionOpensAfter": "Åbner efter mission {index}",
-    "enterCityEarly": "Rejs tidligt ind",
-    "enterCityEarlyTitle": "Rejse tidligt ind i {city}?",
-    "enterCityEarlyBody": "Denne by er ikke åben for dig endnu. At rejse foran klassen har en pris; hvad det koster, er stadig under overvejelse, så indtil videre opkræves der intet.",
-    "worldShipLabel": "{course}, et kursus i {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, besøgt",
     "botJoinsIn": "Pangea Bot deltager om {duration}",
     "botIsJoining": "Pangea Bot deltager…",
     "playWithBotNowTitle": "Spil med Pangea Bot nu?",
@@ -10967,6 +10697,343 @@
     "keepWaiting": "Fortsæt med at vente",
     "botTookSeatAfterAnHour": "Denne session var åben i en time, så Pangea Bot tog den ledige plads.",
     "botTookSeatAfterADay": "Denne session var åben i over et døgn, så Pangea Bot tog den ledige plads. Send en besked for at starte.",
+    "seatInviteTitle": "Tilmeld dig {course}",
+    "seatInviteYourCourse": "dit kursus",
+    "seatInviteEmailHint": "Brug {email}, så din klasse kan finde dig.",
+    "seatInviteClaimed": "Du er med i {course}.",
+    "seatInvitePendingApproval": "Venter på din lærers godkendelse.",
+    "seatInviteDenied": "Din lærer godkendte ikke denne konto til kurset. Du kan stadig bruge klassekoden.",
+    "yourTeacher": "Din lærer",
+    "seatInviteNotLive": "Denne invitation er ikke længere tilgængelig. Du kan stadig bruge klassekoden.",
+    "seatInviteAlreadyClaimed": "Du har allerede tilmeldt dig dette kursus med en anden invitation.",
+    "seatInviteFailed": "Vi kunne ikke åbne invitationen. Prøv venligst igen senere.",
+    "subscriptionGracePeriodEndsOn": "Betaling mislykkedes. Udsættelsesperiode slutter den {date}",
+    "changeBaseLanguageTitle": "Skift grundsprog?",
+    "changeBaseLanguageDesc": "Appens menuer og knapper skifter til {language}.",
+    "accountSetupFailedHelp": "Vi kunne ikke færdiggøre opsætningen af din konto. Tjek din forbindelse, og prøv igen, eller log ud, og log ind senere.",
+    "onboardingOfflineError": "Du er offline. Prøv igen, når du er online.",
+    "activitySavedTo": "Aktivitet gemt i {page}",
+    "joinCodeSaved": "Kode {code} gemt",
+    "joinCodeSavedExplanation": "Tilmeld dig eller log ind, så tilføjer vi dig.",
+    "discussionLabel": "Diskussion",
+    "discussionCardSemantics": "Diskussion: {title}",
+    "discussionJoined": "Deltog",
+    "discussionAnswered": "Besvaret",
+    "joinTheDiscussion": "Deltag i diskussionen",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 klassekammerat er i denne diskussion} other{{count} klassekammerater er i denne diskussion}}",
+    "discussionStartIt": "Vær den første til at starte denne diskussion",
+    "discussionRemoved": "Du kan ikke deltage i denne diskussion.",
+    "discussionJoinArriving": "Du er med! Diskussionen åbnes, så snart den ankommer.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter og øvelse giver XP.\n{xp} XP på en {canDo} giver 1 stjerne.",
+    "canDoStarListLabel": "{canDos} og gemte aktiviteter",
+    "canDoNofM": "{canDo} {index} af {count}",
+    "xpOfThresholdTowardCanDo": "{xp} af {threshold} XP mod denne {canDo}",
+    "courseCompleteCanDosDesc": "Du har gennemført alle {count} {canDos} i dette kursus. Bliv ved med at øve dig for at bevare det, du har lært.",
+    "practiceCanDo": "Øv denne {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: gennemført",
+    "canDoCircleUpNext": "{canDo} {index}: næste",
+    "canDoOtherLanguageNotice": "Denne {canDo} er fra et kursus i {language}. Dine fremskridt tæller kun, når du lærer {language}.",
+    "canDoLanguageMismatchDesc": "Denne {canDo} er fra et kursus i {language}. Vil du skifte dit målsprog til {language}?",
+    "noCanDoActivitiesYet": "Du har endnu ikke gennemført en aktivitet for denne {canDo}. Start en fra dit kursus.",
+    "canDoNotInYourCourses": "Denne {canDo} er ikke i nogen af dine kurser.",
+    "currentCanDo": "Nuværende {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP mod denne {canDo}",
+    "endActivityGoalsLeftTitle": "Afslut aktiviteten?",
+    "endActivityGoalsLeftMessage": "Nogle af dine mål er ikke markeret som færdige.",
+    "endActivityFinishedAllGoals": "Jeg har nået alle mine mål",
+    "endActivityJustEnd": "Afslut alligevel",
+    "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål.",
+    "emptyCoursePlan": "Dette kursus har ingen aktiviteter endnu",
+    "practiceChooseAType": "Vælg en øvelsestype for at starte",
+    "protectedUnavailable": "Dette er ikke tilgængeligt lige nu, prøv igen senere.",
+    "managedByCourse": "Administreret af {course}",
+    "graduatedTitle": "Færdiguddannet",
+    "sessionFinished": "For sent! Denne aktivitet er afsluttet.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan ikke bruge dit kamera. Indtast din kode i stedet, eller tillad kameraadgang i din telefons indstillinger.",
+    "graduatedFromCourse": "Du har afsluttet {course}",
+    "graduatedYouKeep": "Du beholder dit niveau, dine stjerner og dit ordforråd. Du kan stadig læse kursets chats.",
+    "graduatedYouCanNow": "Du kan nu deltage i offentlige kurser og ændre dine egne indstillinger.",
+    "protectedInCourse": "I dette kursus",
+    "protectedOutsideCourse": "Uden for dette kursus",
+    "protectedCourseChatsControl": "Kursuschats og sessioner",
+    "protectedOtherCoursesControl": "Deltage i andre kurser",
+    "graduatedNextCanDo": "Gå til dit næste {canDo}",
+    "seatInviteOtherEmailTitle": "Bruger du ikke {email}?",
+    "seatInviteAppleApprovalNote": "Hvis du skjuler din e-mail med Apple, skal din lærer godkende den.",
+    "seatInviteOtherEmailApprovalMessage": "Du vil stadig deltage i kurset, men din lærer skal godkende denne adresse.",
+    "seatInviteUseInvitedEmail": "Brug {email}",
+    "seatInviteContinueAnyway": "Fortsæt alligevel",
+    "protectedRefusedMessagesOutside": "Beskeder uden for dette kursus er slået fra.",
+    "protectedRefusedCallsOutside": "Opkald uden for dette kursus er slået fra.",
+    "protectedRefusedCoursesOutside": "Det er ikke muligt at deltage i andre kurser.",
+    "protectedRefusedMessages": "Beskeder er slået fra.",
+    "protectedRefusedCalls": "Opkald er slået fra.",
+    "protectedRefusedCourseChats": "Kursuschats og -sessioner er slået fra.",
+    "courseChatsTurnedOff": "Kursuschats er slået fra. De er låst, indtil de slås til igen, eller du dimitterer.",
+    "protectedRefusedTheirMessages": "Beskeder er slået fra for denne person.",
+    "protectedRefusedTheirCalls": "Opkald er slået fra for denne person.",
+    "protectedRefusedTheirCourseChats": "Kursuschats og -sessioner er slået fra for denne person.",
+    "protectedRefusedTheirCourses": "Det er ikke muligt at deltage i andre kurser for denne person.",
+    "callTranscriptReasonNotCarrier": "{name}s opkald blev optaget på en af deres andre enheder, ikke denne, så der kom ingen udskrift fra denne enhed.",
+    "callTranscriptReasonTapFailed": "{name}s enhed kunne ikke optage sin egen lyd under dette opkald, så intet af det, de sagde, blev transskriberet.",
+    "callTranscriptReasonTapFailedPartial": "{name}s enhed stoppede med at optage sin egen lyd halvvejs gennem opkaldet, så resten af det, de sagde, mangler.",
+    "callTranscriptReasonRecoveredPartial": "Appen lukkede på {name}s enhed under opkaldet. Kun det, der blev gemt, før den lukkede, er her.",
+    "playLevelTitle": "Hvordan vil du spille?",
+    "playLevelEasy": "Nem",
+    "playLevelMedium": "Medium",
+    "playLevelHard": "Svær",
+    "activityCallFull": "Denne aktivitet er allerede fuld, så opkaldet blev afvist.",
+    "activityCallJoinFailed": "Aktiviteten for dette opkald kunne ikke åbnes, så opkaldet blev afvist.",
+    "activityCallIncoming": "Aktivitet: {title}",
+    "activityCallRecordingNotice": "Dette opkald transskriberes og gemmes i aktiviteten. Alle i aktiviteten, inklusive lærere, kan læse og lytte til det.",
+    "activityCallSaving": "Gemmer dit opkald og tjekker dine mål",
+    "activityCallStillSaving": "Dit opkald gemmes stadig. Du kan forlade; det vil afslutte af sig selv.",
+    "activityCallPartner": "Ring",
+    "activityCallAgain": "Ring igen",
+    "activityCallAFriend": "Ring til en ven",
+    "activityCallImDone": "Jeg er færdig",
+    "activityCallPangeaBot": "Ring til Pangea Bot",
+    "botCallSayHello": "Sig hej for at starte",
+    "botCallShowCaptions": "Undertekster",
+    "botCallHideCaptions": "Skjul undertekster",
+    "botCallRepeatTooltip": "Pangea Bot siger sin sidste replik igen, langsommere",
+    "botCallHint": "Tip",
+    "botCallHintTooltip": "Vis en sætning du kunne sige nu",
+    "callTimeLeft": "{time} tilbage",
+    "botCallDailyCap": "Du har brugt dagens 3 bot-opkald. Prøv igen i morgen, eller ring til en ven.",
+    "botCallNotThisActivity": "Denne aktivitet kan ikke spilles med botten.",
+    "botCallUnavailable": "Botten kan ikke tage opkald lige nu. Prøv igen snart.",
+    "activityCallNotScoredTitle": "Din tale vil ikke blive bedømt",
+    "activityCallNotScoredMessage": "At bedømme, hvad du siger på et opkald, kræver Pro. Du kan stadig ringe og spille.",
+    "activityCallAnyway": "Ring alligevel",
+    "activityCallNotReachable": "De kan ikke ringes op endnu. Prøv igen, når de åbner appen.",
+    "activityCallNoFriends": "Ingen kontakter at ringe til endnu. Start en samtale med nogen først.",
+    "playLevelEasyDescription": "Tekst- og talebeskeder med oversættelse, grammatik og ordforklaring.",
+    "playLevelMediumDescription": "Tekst- og talebeskeder med kun ordforklaring.",
+    "playLevelHardDescription": "Realtids taleopkald.",
+    "tutorialSequenceTitlePlayLevels": "Vælg et niveau",
+    "tutorialPlayLevels": "Optjen mere XP på højere sværhedsgrader.",
+    "proFeatureListening": "Lytteøvelser og udtalevejledninger",
+    "proFeatureSpeaking": "Autentisk taleøvelse",
+    "proFeatureVoiceCalls": "AI-stemmeopkald i realtid",
+    "proFeatureTranslationGrammar": "Interaktiv oversættelse og grammatikhjælp",
+    "leaveThisActivity": "Forlad denne aktivitet?",
+    "subscriptionFreeUntilNoCard": "Gratis indtil {date}. Intet kort registreret, så dit abonnement udløber derefter.",
+    "subscriptionNoCardEndsOn": "Intet kort registreret, så dit abonnement udløber den {date}.",
+    "subscriptionFullPriceFrom": "Fuld pris ({price}) fra {date}",
+    "subscriptionFullPriceFromDate": "Fuld pris fra {date}",
+    "addACard": "Tilføj et kort",
+    "fullPriceStruck": "Fuld pris {price}",
+    "goals": "Mål",
+    "activityQuestions": "Spørgsmål",
+    "goalXpEach": "+{xp} XP hver",
+    "jumpToActivityMedia": "Gå til foto eller video",
+    "allGoalsCompletedHint": "Alle mål er nået. Klik her, når du er færdig med at chatte.",
+    "allGoalsCompletedHintTouch": "Alle mål er nået. Tryk her, når du er færdig med at chatte.",
+    "allQuestionsAnsweredHint": "Alle spørgsmål er besvaret. Klik her, når du er færdig med at chatte.",
+    "allQuestionsAnsweredHintTouch": "Alle spørgsmål er besvaret. Tryk her, når du er færdig med at chatte.",
+    "protectedRefusedMediaOutside": "Billeder og videoer uden for dette kursus er slået fra.",
+    "protectedRefusedMedia": "Billeder og videoer er slået fra.",
+    "coursePlanNotChanged": "Kursusplanen blev ikke ændret. Tjek din forbindelse, og prøv igen.",
+    "courseCanDoListNotSaved": "Dit kursus blev oprettet, men dets {canDo}-liste blev ikke gemt. Tjek din forbindelse, og prøv igen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursusplanen blev gemt, men dens {canDo}-liste blev ikke. Tjek din forbindelse og prøv igen.",
+    "protectedRefusedSetBy": "{refusal} Indstillet af {teacher}.",
+    "whoCanJoin": "Hvem kan deltage?",
+    "approvalRequired": "Godkendelse påkrævet",
+    "courseAccessCodeNote": "Studerende med din kursuskode eller en invitation kan deltage med det samme, uanset hvad du vælger.",
+    "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig.",
+    "courseAccessProtected": "Beskyttet",
+    "courseKindPublicDesc": "For globale læringsfællesskaber.\nListet i kurssøgning. Alle kan deltage.",
+    "courseKindApprovalRequiredDesc": "For online skoler med begrænset tilmelding.\nListet i kurssøgning. Du godkender, hvem der deltager.",
+    "courseKindPrivateDesc": "For institutioner uden åben tilmelding.\nIkke listet i kurssøgning. Du styrer, hvem der deltager.",
+    "courseKindProtectedDesc": "For institutioner med mindreårige.\nIkke listet i kurssøgning. Du styrer, hvem der deltager. Elevkonti administreres af dette kursus.",
+    "courseKindProtectedHow": "Kun en verificeret underviser kan oprette et beskyttet kursus fra underviserens dashboard.",
+    "courseKindProtectedLocked": "Dette kursus er beskyttet. Dets type kan kun ændres fra underviserens dashboard.",
+    "signedInAs": "Logget ind som {account}",
+    "notYou": "Ikke dig?",
+    "userRole": "Rolle",
+    "showEmojis": "Vis emojis",
+    "showTranscriptions": "Vis transskriptioner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tilgængelig",
+    "readAloudMicUnavailableBody": "Taletræning kræver en mikrofon. I resten af denne session vil ord, du skulle læse højt, i stedet blive til betydningsøvelser.",
+    "practiceSkillPausedToday": "Du øvede disse ord på denne måde i dag. Prøv igen i morgen.",
+    "practiceSkillNeedsConnection": "Kræver en internetforbindelse.",
+    "practiceSkillMeaningOnly": "Denne øvelse dækker kun betydninger.",
+    "playLevelEasyTileLine": "Fuld hjælp",
+    "playLevelMediumTileLine": "Ord-hjælp",
+    "playLevelHardTileLine": "Stemmekald",
+    "moderationRefusedName": "Et automatisk filter tillader ikke dette navn. Vælg venligst et andet navn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
+    "moderationRefusedUsername": "Et automatisk filter tillader ikke dette brugernavn. Vælg venligst et andet brugernavn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
+    "accountPausedSendRetry": "Kunne ikke sende. Prøv igen om et øjeblik.",
+    "translationOffInMedium": "Oversættelse er slået fra i {level}.",
+    "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denne kode giver dig 1 måneds Pro gratis.} other{Denne kode giver dig {months} måneders Pro gratis.}}",
+    "claimFreePro": "Gør krav på gratis Pro",
+    "claimFreeProOnWeb": "Gør krav på nettet",
+    "freeProClaimed": "Du har Pro indtil {date}.",
+    "alreadyHaveProUntil": "Du har allerede Pro indtil {date}. Denne kode er stadig ubrugt, så du kan give den videre.",
+    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre.",
+    "practiceGrammarName": "Grammatiknavn",
+    "practiceCorrectionReview": "Gennemgang af rettelse",
+    "practiceGrammarTypeNothingNow": "Intet at øve på denne måde lige nu. Fortsæt med at chatte, eller prøv igen i morgen.",
+    "grammarPractice": "Grammatikøvelse",
+    "vocabPractice": "Ordforrådsøvelse",
+    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset.",
+    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, kontakt kursets administratorer.",
+    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, kontakt dit kursus' administratorer.",
+    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, kontakt Pangea support.",
+    "voiceMessageHoldOrTap": "Hold eller tryk for at optage en talebesked",
+    "recordingHoldHint": "Slip for at sende, skub til venstre for at annullere",
+    "recordingSending": "Sender din talebesked…",
+    "recordingSent": "Talebesked sendt",
+    "recordingCanceled": "Optagelse annulleret",
+    "recordingCheckWords": "Optagelse stoppet. Tjek dine ord, og send derefter.",
+    "recordingLetGoTooSoon": "Intet blev optaget. Bliv ved med at holde, mens du taler, eller tryk én gang for at optage håndfrit.",
+    "recordingNoSound": "Ingen lyd blev optaget, så intet blev sendt. Tjek din mikrofon og prøv igen.",
+    "recordingSendFailed": "Din talebesked blev ikke sendt. Du kan prøve igen.",
+    "recordingLiveWordsStopped": "Live-transskription stoppet, men du optager stadig. Din besked vil blive transskriberet, når du sender den.",
+    "recordingLimitReached": "Optagelse stoppet ved 5-minutters grænsen. Du kan stadig sende det, du sagde.",
+    "recordingInterrupted": "Et opkald eller en anden app stoppede optagelsen. Du kan stadig sende det, du sagde.",
+    "recordingMicrophoneStopped": "Mikrofonen holdt op med at virke. Du kan stadig sende det, du sagde.",
+    "recordingMicrophoneOffTitle": "Mikrofonen er slået fra",
+    "recordingMicrophoneOffApp": "For at optage en talebesked skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
+    "recordingMicrophoneOffWeb": "For at optage en talebesked skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
+    "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
+    "recordingPaused": "Optagelse sat på pause",
+    "activityCallSendChatRequest": "Send chatanmodning",
+    "activityCallChatRequestSent": "Chatanmodning sendt",
+    "activityCallAcceptChatRequest": "Accepter chatanmodning",
+    "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
+    "courseInviteWelcomeHint": "Dit kursus venter. Tilmeld dig eller log ind med {email}.",
+    "courseInviteSetUpForHint": "Dit kursus blev oprettet til {email}.",
+    "invitedEmailFieldHint": "Dette er den adresse, din kursusinvitation blev sendt til.",
+    "modeTipVoiceMessage": "Prøv at sende en talebesked: Talte ord giver ekstra XP.",
+    "modeTipWordEmoji": "Tryk på et ord, og giv det en emoji for at optjene ekstra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den bedste stemme, vi kan finde til dig",
+    "deviceVoicesHeader": "På denne enhed",
+    "deviceVoicesNote": "Til ord og oplæsning. Lyt-knappen beholder en Pangea-stemme.",
+    "serverVoicesHeader": "Pangea-stemmer",
+    "voiceSample": "Hej! Sådan lyder jeg.",
+    "playVoiceSample": "Afspil en prøve",
+    "noDeviceVoices": "Denne enhed har ingen {language}-stemmer.",
+    "addYourPhoto": "Tilføj dit billede",
+    "safeProfilePhotoTip": "Vælg et billede, du er tryg ved, at klassekammerater ser. Det behøver ikke at være dit ansigt.",
+    "aboutMeSuggestion": "Hvad kan du lide at tale om? Hobbyer, mad, musik, rejseplaner…",
+    "completeProfileNudge": "Tilføj et billede og en biografi, så partnere kan lære dig at kende.",
+    "orPickAnAvatar": "eller vælg en avatar",
+    "deviceOutOfStorageTitle": "Din enhed mangler lagerplads",
+    "deviceOutOfStorageBody": "Pangea Chat skal bruge noget ledig plads for at åbne dine chats. Slet fotos, videoer eller apps, du ikke har brug for, og tryk derefter på {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan ikke åbne dine chats",
+    "deviceStorageFailedBody": "Noget på denne enhed forhindrede Pangea Chat i at åbne de data, den havde gemt. Tryk på {button}. Hvis det ikke virker, genstart din enhed og åbn Pangea Chat igen.",
+    "owner": "Ejer",
+    "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
+    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere.",
+    "sessionXpBoardOpen": "Alles XP i denne session",
+    "sessionXpBoardTitle": "XP i denne session",
+    "sessionXpNotShown": "Ingen XP vist",
+    "sessionXpBoardLoadFailed": "Kunne ikke indlæse alles XP. Hver elevs XP vises, når de har optjent mere.",
+    "goalMet": "Mål nået",
+    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
+    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses.",
+    "courseCanDoListMissing": "Dette kursus har ingen {canDo}-liste.",
+    "confirmCourseQuestPrompt": "Skal det opsættes fra dette kursus' plan, \"{planName}\"?",
+    "confirmCourseQuest": "Brug denne kursusplan",
+    "botCallMicrophoneOffApp": "For at ringe til Pangea Bot skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
+    "botCallMicrophoneOffWeb": "For at ringe til Pangea Bot skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
+    "activitySummaryReadingChat": "Indlæser samtale",
+    "activitySummaryCheckingGoals": "Kontrollerer mål",
+    "activitySummaryCheckingAnswers": "Kontrollerer svar",
+    "activitySummaryWritingFeedback": "Skriver feedback",
+    "courseLanguageLocked": "Der er studerende på dette kursus, så dets plan kan kun ændres til en anden på samme sprog.",
+    "courseLanguageLockedTo": "Der er studerende på dette kursus, så kun {language}-planer vises.",
+    "proGiftTitle": "Du har Pro!",
+    "proGiftFromTeacher": "En gave fra din lærer",
+    "proGiftFromPangeaChat": "En gave fra Pangea Chat",
+    "proGiftUntil": "Din indtil {date}",
+    "proGiftNoEnd": "Din for altid, uden udløbsdato",
+    "showAllLevels": "Vis alle niveauer",
+    "noCoursesAtLevel": "Ingen kurser på niveau {level} endnu.",
+    "emailSentTo": "Sendt til {address}",
+    "emailGroupPeople": "Når folk kontakter dig",
+    "emailGroupPangea": "Påmindelser og nyheder fra Pangea",
+    "emailGroupTeachers": "Til undervisere",
+    "emailPauseAllTitle": "Sæt alle påmindelser og nyheder på pause",
+    "emailPauseAllDesc": "Du modtager stadig e-mail, når nogen skriver til dig eller inviterer dig til et kursus.",
+    "emailNotSentWhilePaused": "Sendes ikke, mens den er sat på pause.",
+    "emailMissedMessagesTitle": "Gåede beskeder",
+    "emailMissedMessagesDesc": "Når nogen skriver til dig, og du ikke har åbnet appen.",
+    "emailCourseInvitesTitle": "Kursusinvitationer",
+    "emailCourseInvitesDesc": "Når en underviser inviterer dig til et kursus.",
+    "emailActivityRemindersTitle": "Aktivitetspåmindelser",
+    "emailActivityRemindersDesc": "Et puf til at vende tilbage til en aktivitet, du startede, eller en session, der er åben.",
+    "emailSuggestionsTitle": "Forslag",
+    "emailSuggestionsDesc": "Idéer til, hvad du skal øve dig på næste gang.",
+    "emailClassMessagesTitle": "Beskeder fra din klasse",
+    "emailClassMessagesDesc": "Noter din underviser sender dig via Pangea, f.eks. en ugentlig rapport.",
+    "emailGettingStartedTitle": "Kom godt i gang",
+    "emailGettingStartedDesc": "Tips, mens du opretter din konto.",
+    "emailProOffersTitle": "Pangea Pro-tilbud",
+    "emailProOffersDesc": "Prøveperioder og tilbud på Pangea Pro.",
+    "emailNewsTitle": "Nyheder fra Pangea",
+    "emailNewsDesc": "Nye funktioner og meddelelser.",
+    "emailCourseSetupTitle": "Hjælp til kursusopsætning",
+    "emailCourseSetupDesc": "Hjælp til at oprette et kursus og sætte det op.",
+    "emailWeeklyClassReportTitle": "Ugentlig klasserapport",
+    "emailWeeklyClassReportDesc": "Et resumé af din klasses uge.",
+    "emailAccountAlwaysSent": "E-mails om din konto, f.eks. nulstilling af adgangskode, sendes altid.",
+    "emailNoAddressTitle": "Ingen e-mailadresse på denne konto",
+    "emailNoAddressBody": "Tilføj en e-mailadresse for at modtage e-mails fra Pangea, f.eks. en note, når nogen skriver til dig.",
+    "emailAddAddress": "Tilføj e-mailadresse",
+    "emailUndeliverableTitle": "Nogle e-mails er sat på pause",
+    "emailUndeliverableBody": "Vi er stoppet med at sende de fleste e-mails til din adresse, så du får muligvis ikke alt slået til nedenfor. Hvis adressen er forkert, skal du ændre den.",
+    "emailChangeAddress": "Skift e-mailadresse",
+    "emailLoadErrorTitle": "Vi kunne ikke indlæse dine e-mailindstillinger",
+    "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen.",
+    "writingAssistanceChoicesDescription": "Vælg et svar: nogle er rigtige, nogle er forkerte, og nogle gange er flere end ét rigtigt.",
+    "translatingLabel": "Oversætter…",
+    "botCallRepeat": "Gentag",
+    "contentByCreator": "Af {name}",
+    "turnPhoneUpright": "Drej din telefon oprejst for at bruge Pangea Chat",
+    "goalHint": "Tip",
+    "goalProgress": "Målfremgang",
+    "protectedNowManages": "{course} administrerer nu din konto",
+    "protectedNowManagesWho": "{teacher} gjorde det til et beskyttet kursus. Dets undervisere bestemmer, hvad du kan gøre uden for kurset, og kun de kan give dig eksamen.",
+    "protectedAlsoManagedBy": "Din konto administreres også af {courses}. Hvor deres indstillinger afviger, gælder den strengeste.",
+    "reviewRequest": "Gennemse",
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Slide {index} af {count}",
+    "welcomePauseSlides": "Sæt slides på pause",
+    "welcomePlaySlides": "Afspil slides",
+    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den.",
+    "goalStatusInProgress": "Mål i gang",
+    "goalStatusNotStarted": "Mål ikke startet",
+    "courseNumberLabel": "Venter på dig: {count}",
+    "missionConversation": "Samtale",
+    "xpToNextStar": "{xp} / {threshold} XP til næste stjerne",
+    "canDoCompletedActivities": "Gennemførte aktiviteter ({num})",
+    "canDoIncludedIn": "Inkluderet i",
+    "courseItinerary": "Rejseplan",
+    "changeCoursePlan": "Skift kursusplan",
+    "changeCoursePlanConfirmTitle": "Skift kursusplan?",
+    "changeCoursePlanConfirmMessage": "Elever har tilmeldt sig dette kursus og har muligvis allerede fremskridt i det. Ændring af planen erstatter de {canDos}, de arbejder med.",
+    "editCurriculumInDashboard": "Er du underviser? Du kan redigere din kursusplan i {dashboard}.",
+    "xpKindGoals": "Kommunikative mål",
+    "xpKindTextMessaging": "Tekstbeskeder",
+    "xpKindVoiceMessages": "Talebeskeder",
+    "xpKindCalls": "Tale-/videoopkald",
+    "xpKindPracticeExercises": "Øvelser",
+    "openCanDoPage": "Åbn {canDo}-side",
+    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere.",
+    "missionNotYetOpen": "Ikke åben endnu",
+    "missionOpensOn": "Åbner {date}",
+    "enterCityEarly": "Rejs tidligt ind",
+    "enterCityEarlyTitle": "Rejse tidligt ind i {city}?",
+    "enterCityEarlyBody": "Denne by er ikke åben for dig endnu. At rejse foran klassen har en pris; hvad det koster, er stadig under overvejelse, så indtil videre opkræves der intet.",
+    "worldShipLabel": "{course}, et kursus i {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, besøgt",
     "worldPublicShipLabel": "{course}, et offentligt kursus i {city}, åbent for tilmelding",
     "worldCardClose": "Luk {name}-kortet",
     "worldCardSlide": "{index} af {count}",
@@ -10980,15 +11047,7 @@
     "worldShipOpenCourse": "Åbent kursus",
     "worldCityLockedLabel": "{city}, ikke åben for dig endnu",
     "worldCityNoCourseHere": "Tilmeld dig et kursus her for at udforske det",
-    "subscriptionGracePeriodEndsOn": "Betaling mislykkedes. Udsættelsesperiode slutter den {date}",
-    "changeBaseLanguageTitle": "Skift grundsprog?",
-    "changeBaseLanguageDesc": "Appens menuer og knapper skifter til {language}.",
-    "accountSetupFailedHelp": "Vi kunne ikke færdiggøre opsætningen af din konto. Tjek din forbindelse, og prøv igen, eller log ud, og log ind senere.",
-    "onboardingOfflineError": "Du er offline. Prøv igen, når du er online.",
-    "activitySavedTo": "Aktivitet gemt i {page}",
-    "joinWithYourCode": "Tilmeld dig med din kode",
-    "joinCodeJoinExplanation": "Log ind eller tilmeld dig, så bruger vi din kode til automatisk at tilføje dig.",
-    "joinCodeLabel": "Kode",
-    "joinCodeSaved": "Kode {code} gemt",
-    "joinCodeSavedExplanation": "Tilmeld dig eller log ind, så tilføjer vi dig."
+    "focusMission": "Fokusér på aktiviteterne for denne {canDo}",
+    "objectiveCircleClosed": "{canDo} {index}, endnu ikke åben",
+    "missionOpensAfter": "Åbner efter {canDo} {index}"
 }

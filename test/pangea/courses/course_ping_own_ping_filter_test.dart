@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 import '../get_test_client.dart';
@@ -110,4 +111,35 @@ void main() {
       expect(event?.eventId, otherEventId);
     });
   });
+
+  test('a failed timeline read is reported, and shows no badge', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+    final room = _TimelineFailsRoom(
+      id: '!failing$testCounter:example.com',
+      client: client,
+    );
+
+    expect(await room.unreadCoursePingEvent, isNull);
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      contains('course-ping-unread'),
+      reason: 'a read that failed is not "no unread ping"',
+    );
+  });
+}
+
+/// A room whose timeline cannot be read, as when the local store fails.
+class _TimelineFailsRoom extends Room {
+  _TimelineFailsRoom({required super.id, required super.client});
+
+  @override
+  Future<Timeline> getTimeline({
+    void Function(int index)? onChange,
+    void Function(int index)? onRemove,
+    void Function(int insertID)? onInsert,
+    void Function()? onNewEvent,
+    void Function()? onUpdate,
+    String? eventContextId,
+    int? limit = Room.defaultHistoryCount,
+  }) => Future.error(StateError('timeline unavailable'));
 }

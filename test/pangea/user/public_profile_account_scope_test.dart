@@ -21,6 +21,7 @@ import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 /// An account that is not the one [FakeMatrixApi] logs in as.
 const _otherUserId = '@other:fakeServer.notExisting';
@@ -46,22 +47,13 @@ class _PublicProfileApi extends FakeMatrixApi {
   }
 }
 
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 /// #8531 — a public profile belongs to ONE account.
 ///
 /// [UserController] lives for the life of the process while its client getter
 /// resolves whichever account is active now, so a profile loaded for one login
 /// must never be published under the next one — that is how a bio, a country
 /// and another learner's analytics room ids landed on users who had set none of
-/// them. See profile.instructions.md, "Ownership and mirroring".
+/// them. See public-profile.instructions.md, "How it stays in sync".
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
@@ -133,7 +125,7 @@ void main() {
       password: '1234',
     );
 
-    controller = PangeaController(matrixState: _FakeMatrixState(client));
+    controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
   });
 

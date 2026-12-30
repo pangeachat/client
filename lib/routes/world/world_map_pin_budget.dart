@@ -12,8 +12,10 @@
 ///
 /// Everything here is a **tunable starting point** — adjust the breakpoints,
 /// counts, and sizes freely; this file is the single source of truth. See
-/// `world-map.instructions.md` ("Pin display" / "Priority matrix" / "Scale
-/// boundary").
+/// `world-map.instructions.md` ("Pins" / "Priority matrix" / "Scale
+/// boundary"). The tiers' visual treatment is the pin-tier frame:
+/// https://www.figma.com/design/n2qX4WsnVhYqT2KV6pMVbl/Everything-outside-of-Chat?node-id=12912-348899
+/// (pin states are the `Activity pin v3` component in the same file).
 library;
 
 import 'package:flutter/material.dart'
@@ -63,27 +65,27 @@ const List<PinBudgetBreakpoint> kPinBudgetBreakpoints = [
   PinBudgetBreakpoint(
     1500,
     PinBudget(large: 3, mid: 10, small: 80, trail: 20),
-  ), // N=30
+  ), // N=93
   PinBudgetBreakpoint(
     1100,
     PinBudget(large: 3, mid: 8, small: 80, trail: 16),
-  ), //  N=25
+  ), // N=91
   PinBudgetBreakpoint(
     800,
     PinBudget(large: 3, mid: 6, small: 70, trail: 12),
-  ), //   N=20
+  ), // N=79
   PinBudgetBreakpoint(
     600,
     PinBudget(large: 1, mid: 5, small: 50, trail: 10),
-  ), //   N=17 (large appears)
+  ), // N=56 (large appears)
   PinBudgetBreakpoint(
     360,
     PinBudget(large: 1, mid: 4, small: 30, trail: 8),
-  ), //    N=14 (one large)
+  ), // N=35 (one large)
   PinBudgetBreakpoint(
     0,
     PinBudget(large: 0, mid: 0, small: 10, trail: 5),
-  ), //       N=8  (dots only)
+  ), // N=10 (dots only)
 ];
 
 /// The pin budget for the given available visible-map [width] (logical px — the
@@ -98,7 +100,8 @@ PinBudget budgetForWidth(double width) {
 
 /// The map's large tier as **activity cards**: the course plan's own card,
 /// squared up, standing on the completed stamp at the real location. False
-/// draws the classic large callout cards instead.
+/// draws the classic large callout cards instead ([WorldMapLargeCard]), kept
+/// so the change to activity cards can be reverted with this one line.
 const bool kMapActivityCards = true;
 
 /// Whether a completed stamp webs out the words the learner used in that
@@ -159,7 +162,7 @@ abstract class PinSize {
 
   /// Extra height below the mid pin's circular head for the teardrop's
   /// pointed tip, which sits at the pin's geographic anchor (Figma
-  /// `Activity pin v3`; world-map.instructions.md, "Pin display"). Small pins
+  /// `Activity pin v3`; world-map.instructions.md, "Pins"). Small pins
   /// stay a plain circle and don't use this. A mid pin's "num/num" participant
   /// count (joinable / ongoing-pending only) stacks inside the circular head
   /// under its icon glyph, so the marker box is just head + point — no reserved

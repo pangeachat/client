@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 /// is the state, a progress bar whose extent is the reading.
 const double minGraphicRatio = 3.0;
 
+/// WCAG 1.4.3 asks 4.5:1 of text at body size.
+const double minTextRatio = 4.5;
+
 double _relativeLuminance(Color c) {
   double channel(double v) =>
       v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4).toDouble();

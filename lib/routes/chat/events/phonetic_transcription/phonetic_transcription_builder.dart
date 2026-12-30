@@ -15,6 +15,10 @@ class PhoneticTranscriptionBuilder extends StatefulWidget {
   final String text;
   final ValueNotifier<int>? reloadNotifier;
 
+  /// False where the transcription must not be fetched, as in an offline
+  /// practice session: the builder then stays idle.
+  final bool enabled;
+
   final Widget Function(
     BuildContext context,
     PhoneticTranscriptionBuilderState controller,
@@ -27,6 +31,7 @@ class PhoneticTranscriptionBuilder extends StatefulWidget {
     required this.text,
     required this.builder,
     this.reloadNotifier,
+    this.enabled = true,
   });
 
   @override
@@ -88,6 +93,7 @@ class PhoneticTranscriptionBuilderState
   int _loadVersion = 0;
 
   Future<void> _load() async {
+    if (!widget.enabled) return;
     final version = ++_loadVersion;
     _loader.value = const AsyncState.loading();
     final resp = await PTV2Repo.instance.get(_request);

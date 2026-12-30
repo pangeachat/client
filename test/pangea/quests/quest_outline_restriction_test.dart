@@ -4,12 +4,13 @@ import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
-import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../courses/course_missions_fixtures.dart';
+import 'can_do_totals_fixture.dart';
 
 /// Per-course activity pinning (client#7748): [QuestOutline.restrictedTo] is a
 /// PURE COPY transform — the quest-outline cache is shared across courses that
@@ -157,7 +158,7 @@ void main() {
       final o = outline({
         'lo-1': [activity('a1'), activity('a2')],
       });
-      final resolution = resolveProgression(
+      final resolution = resolveFor(
         outlines: [
           o.restrictedTo({
             'lo-1': ['a1'],
@@ -169,10 +170,11 @@ void main() {
     });
   });
 
-  /// The course's own copy (content-studio): one pure transform every reader
-  /// goes through. With a copy the course reads only it — its Can-Dos, its
-  /// order, its activities; without one, behaviour is today's pin rule.
-  group('QuestOutline.forRules (course copy)', () {
+  /// The course's own Can-Do list (content-studio): one pure transform every
+  /// reader goes through. With a Can-Do list the course reads only it — its
+  /// Can-Dos, its order, its activities; without one, behaviour is today's pin
+  /// rule.
+  group('QuestOutline.forRules (course Can-Do list)', () {
     CourseListRules withCopy(
       Map<String, List<String>> missions, {
       Map<String, String> notes = const {},
@@ -211,17 +213,289 @@ void main() {
     });
 
     test('an activity the library no longer returns drops; a Can-Do the quest '
-        'no longer carries drops; an emptied Can-Do stays with none', () {
+        'no longer carries drops', () {
       final shown = threeMissions().forRules(
         withCopy({
           'lo-gone': ['x1'],
           'lo-2': ['b2', 'withdrawn'],
-          'lo-3': ['withdrawn'],
         }),
       );
-      expect(shown.groups.map((g) => g.objective.id), ['lo-2', 'lo-3']);
+      expect(shown.groups.map((g) => g.objective.id), ['lo-2']);
       expect(idsOf(shown, 'lo-2'), {'b2'});
-      expect(idsOf(shown, 'lo-3'), isEmpty);
+    });
+
+    group('a Can-Do left with nothing shows its quest entry\'s (#9988)', () {
+      // The quest entry selects b2 for lo-2 and nothing for lo-3.
+      QuestOutline withEntrySelection({
+        Map<String, List<String>> familyIdsByActivity = const {},
+        List<QuestActivity> extraLo2 = const [],
+      }) {
+        final source = outline({
+          'lo-1': [activity('a1'), activity('a2')],
+          'lo-2': [activity('b1'), activity('b2'), ...extraLo2],
+          'lo-3': [activity('c1'), activity('c2')],
+        });
+        return QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: step.objective.id == 'lo-2' ? ['b2'] : null,
+              ),
+          ]),
+          groups: source.groups,
+          familyIdsByActivity: familyIdsByActivity,
+        );
+      }
+
+      CourseListRules copyWithRemoved(
+        Map<String, List<String>> missions,
+        Map<String, List<String>> removed,
+      ) => CourseListRules(
+        missions: CourseMissionsEvent.tryParse({
+          ...copyContent(missions),
+          'missions': [
+            for (final e in missions.entries)
+              {
+                'lo_id': e.key,
+                'activity_ids': e.value,
+                'removed_activity_ids': removed[e.key] ?? const <String>[],
+              },
+          ],
+        }),
+      );
+
+      test('an empty selection shows the entry\'s selection, else every '
+          'activity of the Can-Do', () {
+        final shown = withEntrySelection().forRules(
+          withCopy({
+            'lo-1': ['a1'],
+            'lo-2': [],
+            'lo-3': [],
+          }),
+        );
+        expect(idsOf(shown, 'lo-1'), {'a1'});
+        expect(idsOf(shown, 'lo-2'), {'b2'});
+        expect(idsOf(shown, 'lo-3'), {'c1', 'c2'});
+        expect(shown.toCourseLoOutline().activityIdsByLo['lo-3'], {'c1', 'c2'});
+      });
+
+      test('so does a selection whose every activity is hidden or deleted', () {
+        final shown = withEntrySelection().forRules(
+          withCopy({
+            'lo-2': ['withdrawn', 'deleted'],
+          }),
+        );
+        expect(idsOf(shown, 'lo-2'), {'b2'});
+      });
+
+      test('with no entry selection left, the fallback shows at most '
+          '$questEntryFallbackLimit, in listing order', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final shown = source.forRules(withCopy({'lo-3': []}));
+        expect(idsOf(shown, 'lo-3'), {'c1', 'c2', 'c3', 'c4', 'c5'});
+      });
+
+      test('the fallback\'s activities past the shown $questEntryFallbackLimit '
+          'are still credited, unseen', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final shown = outline({'lo-3': many}).forRules(withCopy({'lo-3': []}));
+        final group = shown.groups.single;
+        expect(group.credit.removedByLo['lo-3'], ['c6', 'c7', 'c8']);
+        expect(group.credit.family.keys, containsAll(['c6', 'c7', 'c8']));
+        expect(group.hiddenActivities.map((a) => a.activityId), [
+          'c6',
+          'c7',
+          'c8',
+        ]);
+        // A session on an unseen one counts toward the Can-Do.
+        final credited = group.credit.creditedBy({'c7': 120, 'c2': 30});
+        expect(
+          creditedForMission(
+            shownIds: [for (final a in group.activities) a.activityId],
+            loId: 'lo-3',
+            credit: group.credit,
+            credited: credited,
+          ),
+          150,
+        );
+      });
+
+      test('the entry\'s own selection is shown whole, not cut', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final withSelection = QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: [for (var i = 8; i >= 2; i--) 'c$i'],
+              ),
+          ]),
+          groups: source.groups,
+        );
+        final shown = withSelection.forRules(withCopy({'lo-3': []}));
+        expect(shown.groups.single.activities.map((a) => a.activityId), [
+          'c8',
+          'c7',
+          'c6',
+          'c5',
+          'c4',
+          'c3',
+          'c2',
+        ]);
+      });
+
+      test('a selection with one available activity shows only that one', () {
+        final shown = withEntrySelection().forRules(
+          withCopy({
+            'lo-2': ['withdrawn', 'b1'],
+          }),
+        );
+        expect(idsOf(shown, 'lo-2'), {'b1'});
+      });
+
+      test('an activity the teacher removed stays out, family and all', () {
+        final shown =
+            withEntrySelection(
+              // b3 is a copy of b2 made in another course.
+              familyIdsByActivity: {
+                'b2': ['b2', 'b3'],
+                'b3': ['b2', 'b3'],
+              },
+              extraLo2: [activity('b3')],
+            ).forRules(
+              copyWithRemoved(
+                {'lo-2': [], 'lo-3': []},
+                {
+                  'lo-2': ['b3'],
+                  'lo-3': ['c1'],
+                },
+              ),
+            );
+        // The entry's selection (b2) is removed with its copy, so every
+        // other activity of the Can-Do shows.
+        expect(idsOf(shown, 'lo-2'), {'b1'});
+        expect(idsOf(shown, 'lo-3'), {'c2'});
+      });
+
+      test('the course\'s own activity copies are not the quest\'s', () {
+        final shown = withEntrySelection(
+          familyIdsByActivity: {
+            'b1': ['b1', 'b1-copy'],
+            'b1-copy': ['b1', 'b1-copy'],
+          },
+          extraLo2: [activity('b1-copy')],
+        ).forRules(withCopy({'lo-3': [], 'lo-2': []}));
+        expect(idsOf(shown, 'lo-2'), {'b2'});
+        final noSelection = withEntrySelection(
+          familyIdsByActivity: {
+            'c1': ['c1', 'c1-copy'],
+            'c1-copy': ['c1', 'c1-copy'],
+          },
+        );
+        final withCopyListed = QuestOutline(
+          quest: noSelection.quest,
+          groups: [
+            for (final g in noSelection.groups)
+              g.objective.id == 'lo-3'
+                  ? QuestObjectiveGroup(
+                      objective: g.objective,
+                      activities: [...g.activities, activity('c1-copy')],
+                    )
+                  : g,
+          ],
+          familyIdsByActivity: noSelection.familyIdsByActivity,
+        );
+        expect(idsOf(withCopyListed.forRules(withCopy({'lo-3': []})), 'lo-3'), {
+          'c1',
+          'c2',
+        });
+      });
+
+      test('the entry\'s selection keeps its own order', () {
+        final source = withEntrySelection(extraLo2: [activity('b3')]);
+        final reordered = QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: step.objective.id == 'lo-2' ? ['b3', 'b1'] : null,
+              ),
+          ]),
+          groups: source.groups,
+        );
+        final shown = reordered.forRules(withCopy({'lo-2': []}));
+        expect(shown.groups.single.activities.map((a) => a.activityId), [
+          'b3',
+          'b1',
+        ]);
+      });
+
+      test('course copies show when nothing else is left; a Can-Do with '
+          'everything removed shows none', () {
+        final copiesOnly = QuestOutline(
+          quest: withEntrySelection().quest,
+          groups: [
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-3', objective: 'lo-3'),
+              activities: [activity('c1'), activity('c1-copy')],
+            ),
+          ],
+          familyIdsByActivity: const {
+            'c1': ['c1', 'c1-copy'],
+            'c1-copy': ['c1', 'c1-copy'],
+          },
+        );
+        // With the original listed, the course's copy stays out...
+        expect(
+          idsOf(copiesOnly.forRules(copyWithRemoved({'lo-3': []}, {})), 'lo-3'),
+          {'c1'},
+        );
+        // ...with only the copy listed, it shows rather than nothing...
+        final onlyCopyListed = QuestOutline(
+          quest: copiesOnly.quest,
+          groups: [
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-3', objective: 'lo-3'),
+              activities: [activity('c1-copy')],
+            ),
+          ],
+          familyIdsByActivity: copiesOnly.familyIdsByActivity,
+        );
+        expect(idsOf(onlyCopyListed.forRules(withCopy({'lo-3': []})), 'lo-3'), {
+          'c1-copy',
+        });
+        expect(
+          idsOf(
+            // ...and removing the copy removes its family, original included.
+            copiesOnly.forRules(
+              copyWithRemoved(
+                {'lo-3': []},
+                {
+                  'lo-3': ['c1-copy'],
+                },
+              ),
+            ),
+            'lo-3',
+          ),
+          isEmpty,
+        );
+      });
+
+      test('the fallback is credited as shown, so its stars count', () {
+        final shown = withEntrySelection(
+          familyIdsByActivity: {
+            'c1': ['c1', 'c1-copy'],
+          },
+        ).forRules(withCopy({'lo-3': []}));
+        expect(shown.groups.single.credit.shownIds, {'c1', 'c2'});
+        expect(shown.groups.single.hiddenActivities, isEmpty);
+      });
     });
 
     test(
@@ -267,20 +541,6 @@ void main() {
       },
     );
 
-    test('ignores the pins when a copy exists', () {
-      final shown = threeMissions().forRules(
-        CourseListRules(
-          missions: withCopy({
-            'lo-1': ['a1', 'a2'],
-          }).missions,
-          pins: {
-            'lo-1': ['a1'],
-          },
-        ),
-      );
-      expect(idsOf(shown, 'lo-1'), {'a1', 'a2'});
-    });
-
     test('carries the note, due date and course time zone', () {
       final shown = threeMissions().forRules(
         withCopy(
@@ -316,24 +576,25 @@ void main() {
       expect(idsOf(source, 'lo-2'), {'b1', 'b2'});
     });
 
-    test('no copy is identical to today: restrictedTo(pins)', () {
+    test('no course is the plan\'s selection: restrictedTo(null)', () {
       final source = threeMissions();
-      const pins = {
-        'lo-1': ['a1'],
-        'lo-3': ['stale'],
-      };
-      final today = source.restrictedTo(pins).toCourseLoOutline();
-      final shown = source
-          .forRules(const CourseListRules(pins: pins))
-          .toCourseLoOutline();
-      expect(shown.orderedLoIds, today.orderedLoIds);
-      expect(shown.activityIdsByLo, today.activityIdsByLo);
-      expect(shown.lemmasByLo, today.lemmasByLo);
       expect(identical(source.forRules(CourseListRules.none), source), isTrue);
     });
 
+    test('a course with no list it can read shows no Can-Dos, never the '
+        'quest\'s (#9828)', () {
+      final source = threeMissions();
+      for (final problem in CourseListProblem.values) {
+        final shown = source.forRules(CourseListRules.unreadable(problem));
+        expect(shown.groups, isEmpty, reason: '$problem');
+        expect(shown.quest.learningObjectiveIds, isEmpty, reason: '$problem');
+        expect(shown.toCourseLoOutline().orderedLoIds, isEmpty);
+      }
+      expect(source.groups, hasLength(3), reason: 'the source is untouched');
+    });
+
     test('the next Mission follows the copy order', () {
-      final resolution = resolveProgression(
+      final resolution = resolveFor(
         outlines: [
           threeMissions()
               .forRules(

@@ -4,11 +4,11 @@ import 'package:fluffychat/features/navigation/token_fields.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/token_params/token_param.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 enum RoomSubpageEnum {
   edit,
   invite,
-  access,
   permissions,
   emotes,
   addcourse;
@@ -23,11 +23,16 @@ class RoomSubpageTokenParam extends TokenParam {
   final String? courseId;
   final String? initialLanguageFilter;
 
+  // The add-course list's level, carried like its language so it survives
+  // opening a course and coming back (#9409).
+  final LanguageLevelTypeEnum? levelFilter;
+
   const RoomSubpageTokenParam({
     required this.subpage,
     this.inviteFilter,
     this.courseId,
     this.initialLanguageFilter,
+    this.levelFilter,
   });
 
   @override
@@ -38,6 +43,7 @@ class RoomSubpageTokenParam extends TokenParam {
       ? RoomSubpageTokenParam(
           subpage: subpage,
           initialLanguageFilter: initialLanguageFilter,
+          levelFilter: levelFilter,
         )
       : null;
 
@@ -49,7 +55,6 @@ class RoomSubpageTokenParam extends TokenParam {
     final encodedSubpage = TokenFields.encode(subpage.name);
     switch (subpage) {
       case RoomSubpageEnum.edit:
-      case RoomSubpageEnum.access:
       case RoomSubpageEnum.permissions:
       case RoomSubpageEnum.emotes:
         return encodedSubpage;
@@ -62,17 +67,20 @@ class RoomSubpageTokenParam extends TokenParam {
       case RoomSubpageEnum.addcourse:
         final courseId = this.courseId;
         final languageFilter = initialLanguageFilter;
+        final levelFilter = this.levelFilter;
         if (courseId == null) {
           return TokenFields.join([
             encodedSubpage,
             if (languageFilter != null && languageFilter.isNotEmpty)
               'l${TokenFields.encode(languageFilter)}',
+            if (levelFilter != null) 'c${levelFilter.string}',
           ]);
         }
         return TokenFields.join([
           '$encodedSubpage/${TokenFields.encode(courseId)}',
           if (languageFilter != null && languageFilter.isNotEmpty)
             'l${TokenFields.encode(languageFilter)}',
+          if (levelFilter != null) 'c${levelFilter.string}',
         ]);
     }
   }
@@ -94,7 +102,6 @@ class RoomSubpageTokenParam extends TokenParam {
 
     switch (subpage) {
       case RoomSubpageEnum.edit:
-      case RoomSubpageEnum.access:
       case RoomSubpageEnum.permissions:
       case RoomSubpageEnum.emotes:
         return RoomSubpageTokenParam(subpage: subpage);
@@ -119,6 +126,7 @@ class RoomSubpageTokenParam extends TokenParam {
                 languageEntry != null && languageEntry.isNotEmpty
                 ? TokenFields.decode(languageEntry)
                 : null,
+            levelFilter: _levelIn(chunks.skip(1)),
           );
         }
 
@@ -136,30 +144,36 @@ class RoomSubpageTokenParam extends TokenParam {
               languageEntry != null && languageEntry.isNotEmpty
               ? TokenFields.decode(languageEntry)
               : null,
+          levelFilter: _levelIn(courseChunks.skip(1)),
         );
     }
   }
 
+  /// The level among a token's fields; an unknown code reads as no level.
+  static LanguageLevelTypeEnum? _levelIn(Iterable<String> fields) {
+    final code = fields
+        .firstWhereOrNull((c) => c.startsWith('c'))
+        ?.substring(1);
+    return LanguageLevelTypeEnum.values.firstWhereOrNull(
+      (level) => level.string == code,
+    );
+  }
+
   factory RoomSubpageTokenParam.fromRoomParam(RoomTokenParam param) {
-    try {
-      final subpageEntry = param.subpage;
-      if (subpageEntry == null) {
-        return RoomSubpageTokenParam(subpage: null, inviteFilter: param.filter);
-      }
-
-      final parts = subpageEntry.split('/');
-      final remaining = parts.length > 1 && parts[0] == 'details'
-          ? parts.skip(1)
-          : parts;
-
-      final subpage = RoomSubpageEnum.fromString(remaining.first);
-      return RoomSubpageTokenParam(
-        subpage: subpage,
-        inviteFilter: param.filter,
-      );
-    } catch (e) {
+    final subpageEntry = param.subpage;
+    if (subpageEntry == null) {
       return RoomSubpageTokenParam(subpage: null, inviteFilter: param.filter);
     }
+
+    // `split` always yields at least one part, and `skip(1)` runs only when
+    // there are two or more, so `remaining.first` cannot throw.
+    final parts = subpageEntry.split('/');
+    final remaining = parts.length > 1 && parts[0] == 'details'
+        ? parts.skip(1)
+        : parts;
+
+    final subpage = RoomSubpageEnum.fromString(remaining.first);
+    return RoomSubpageTokenParam(subpage: subpage, inviteFilter: param.filter);
   }
 
   @override
@@ -168,9 +182,15 @@ class RoomSubpageTokenParam extends TokenParam {
       other.subpage == subpage &&
       other.inviteFilter == inviteFilter &&
       other.courseId == courseId &&
-      other.initialLanguageFilter == initialLanguageFilter;
+      other.initialLanguageFilter == initialLanguageFilter &&
+      other.levelFilter == levelFilter;
 
   @override
-  int get hashCode =>
-      Object.hash(subpage, inviteFilter, courseId, initialLanguageFilter);
+  int get hashCode => Object.hash(
+    subpage,
+    inviteFilter,
+    courseId,
+    initialLanguageFilter,
+    levelFilter,
+  );
 }

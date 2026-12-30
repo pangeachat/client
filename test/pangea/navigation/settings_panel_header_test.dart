@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/routes/world/settings_page_enum.dart';
 
 /// Every settings detail must end up with exactly ONE header: the shared
@@ -16,7 +17,7 @@ void main() {
       SettingsPageEnum.style,
       SettingsPageEnum.notifications,
       SettingsPageEnum.devices,
-      SettingsPageEnum.chat,
+      SettingsPageEnum.audio,
       SettingsPageEnum.security,
       SettingsPageEnum.password,
       SettingsPageEnum.ignore,
@@ -29,6 +30,7 @@ void main() {
     const rendersOwnHeader = {
       SettingsPageEnum.email, // own PanelHeader (+ add-email action)
       SettingsPageEnum.subscription, // own AppBar per leaf
+      SettingsPageEnum.managed, // own AppBar titled "Managed by <course>"
     };
 
     for (final page in needsSharedHeader) {
@@ -53,6 +55,27 @@ void main() {
   });
 
   group('SettingsPageEnum.fromString', () {
+    test('managed resolves to managed, not menu', () {
+      expect(
+        SettingsPageEnum.fromString('security/managed'),
+        SettingsPageEnum.managed,
+      );
+    });
+
+    test('a managed link without its course shows the menu, with a header', () {
+      final page = SettingsPageEnum.fromParam(
+        const SettingsTokenParam(subpage: 'security/managed'),
+      );
+      expect(page, SettingsPageEnum.menu);
+      expect(page.addHeader, isTrue);
+      expect(
+        SettingsPageEnum.fromParam(
+          const SettingsTokenParam(subpage: 'security/managed', roomId: '!a:b'),
+        ),
+        SettingsPageEnum.managed,
+      );
+    });
+
     test('subscription leaves all resolve to subscription, not menu', () {
       // A leaf falling through to `menu` (addHeader true) would take the shared
       // header on top of the AppBar it draws itself.
@@ -96,6 +119,13 @@ void main() {
     test('null and unknown degrade to the menu', () {
       expect(SettingsPageEnum.fromString(null), SettingsPageEnum.menu);
       expect(SettingsPageEnum.fromString('nope'), SettingsPageEnum.menu);
+    });
+
+    // #9791 — Audio replaced the Chats page, so an old Chats link lands on
+    // the menu rather than on a page that no longer exists.
+    test('audio resolves to audio, and the retired chat page to the menu', () {
+      expect(SettingsPageEnum.fromString('audio'), SettingsPageEnum.audio);
+      expect(SettingsPageEnum.fromString('chat'), SettingsPageEnum.menu);
     });
   });
 }

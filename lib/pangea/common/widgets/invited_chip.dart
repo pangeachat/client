@@ -7,7 +7,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 /// hasn't joined yet — a course tile in the Courses hub, a room row in the chat
 /// list. Gold rather than error-colored, and an envelope rather than a warning
 /// glyph: an invitation is an opportunity, not a problem (#7636). It is the
-/// text half of the same state marker `InvitedCourseBadge` puts on the avatar.
+/// text half of the same state the course's number marks on the avatar.
 ///
 /// One widget for every surface so the pill can't drift between them, or from
 /// the badge beside it. The fill is the theme's bright gold fill, [PangeaColors.goldFixedDim], used as given —

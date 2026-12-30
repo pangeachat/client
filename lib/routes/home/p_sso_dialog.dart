@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_linkify/flutter_linkify.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 
 class SSODialog extends StatefulWidget {
@@ -37,13 +39,29 @@ class SSODialogState extends State<SSODialog> {
   }
 
   Future<void> _runFuture() async {
+    final String? token;
     try {
-      final token = await widget.future();
-      Navigator.of(context).pop(token);
-    } catch (e) {
+      token = await widget.future();
+    } catch (e, s) {
+      // The provider's sign-in failed (a cancel comes back as null, not
+      // here); the dialog closes with no token and nothing else reports it.
+      // silent-ok: the learner closed the dialog, then the web sign-in they
+      // left ran out of time (CLIENT-FBE). A blocked tab looks the same, so
+      // it is reported only while the dialog is still open.
+      if (!mounted && _isCallbackTimeout(e)) return;
+      ErrorHandler.logError(e: e, s: s, data: {});
       if (mounted) Navigator.of(context).pop();
+      return;
     }
+    // Closed by the learner while the sign-in ran: nothing left to pop.
+    if (mounted) Navigator.of(context).pop(token);
   }
+
+  /// flutter_web_auth_2 gives up on the web after five minutes with only this
+  /// message to tell the timeout from its other failures.
+  static bool _isCallbackTimeout(Object e) =>
+      e is PlatformException &&
+      e.message == 'Timeout waiting for callback value';
 
   @override
   Widget build(BuildContext context) {

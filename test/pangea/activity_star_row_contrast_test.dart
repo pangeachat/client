@@ -7,8 +7,10 @@ import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'package:fluffychat/widgets/goal_diamond.dart';
 import 'contrast_ratio.dart';
 
-/// The goal row is a graphic the user has to read: the count of filled vs
-/// open diamonds *is* the content (#8760).
+/// The earned diamonds are what the learner has to read (#8760): the gold
+/// clears the floor against the surface and a card, and stays apart from the
+/// grey of an open diamond. The grey itself is not held to it against the surface (#10084,
+/// decided 2026-12-18): what is still to earn is listed in words.
 void main() {
   for (final brightness in [Brightness.light, Brightness.dark]) {
     testWidgets('goal row clears $minGraphicRatio:1 in ${brightness.name}', (
@@ -56,12 +58,18 @@ void main() {
           greaterThanOrEqualTo(minGraphicRatio),
           reason: 'earned diamond on $background in ${brightness.name}',
         );
-        expect(
-          contrastRatio(open, background),
-          greaterThanOrEqualTo(minGraphicRatio),
-          reason: 'open diamond on $background in ${brightness.name}',
-        );
       }
+      // In light the grey was darkened so it shows on the surface and on
+      // the current goal's highlight, which costs the gold a little against
+      // it (2.65:1, decided 2026-12-18). The floor here keeps it from
+      // slipping further.
+      expect(
+        contrastRatio(earned, open),
+        greaterThanOrEqualTo(
+          brightness == Brightness.light ? 2.6 : minGraphicRatio,
+        ),
+        reason: 'earned against open diamond in ${brightness.name}',
+      );
     });
   }
 }

@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart' show Client, Event, Membership, Room;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,6 +19,7 @@ import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
@@ -28,22 +29,12 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/joined_course_onbo
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 
-/// Skips `initMatrix()` — the course card only wants a client on the subtree
-/// for its info chips to resolve the course room off.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
+import 'package:matrix/matrix.dart'
+    show Client, Event, EventTypes, Membership, Room;
 
 /// #8593 — the joined-course page is where a link join now finishes even when
 /// the course's quest doesn't resolve, so it has to say what was joined from
@@ -105,7 +96,7 @@ void main() {
     // The info chips' language chip reads the learner's languages off the
     // controller.
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -191,7 +182,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -227,6 +218,14 @@ void main() {
 
   testWidgets('with a quest the full course card is shown', (tester) async {
     seedOutline();
+    // The card counts the activities of the course's own Can-Do list; a
+    // course without one shows none (client#9828).
+    final space = client.getRoomById(spaceId)!;
+    giveCourseItsList(space, {'lo-a': [], 'lo-b': []});
+    addTearDown(() {
+      space.states.remove(PangeaEventTypes.courseMissions);
+      space.states.remove(EventTypes.RoomPowerLevels);
+    });
     await pumpPage(tester, course: quest());
 
     expect(find.text('German A1: Your Journey'), findsOneWidget);
@@ -236,5 +235,142 @@ void main() {
     expect(find.text('DE'), findsOneWidget);
     expect(find.text('3 activities'), findsOneWidget);
     expect(find.textContaining('module'), findsNothing);
+  });
+
+  // Owner decision 2026-10-28 (hand test): the page names no inviter. It
+  // picked an arbitrary course admin, so a student invited by one teacher
+  // was greeted with another's name. It now just says "Your teacher".
+  testWidgets('a course teacher is shown as "Your teacher", not by name', (
+    tester,
+  ) async {
+    seedOutline();
+    final space = client.getRoomById(spaceId)!;
+    Event state(String type, String stateKey, Map<String, Object?> content) =>
+        Event(
+          type: type,
+          content: content,
+          stateKey: stateKey,
+          senderId: '@coteacher:fakeServer.notExisting',
+          eventId: '\$$type$stateKey',
+          originServerTs: DateTime.utc(2026, 1, 1),
+          room: space,
+        );
+    space.setState(
+      state('m.room.member', '@coteacher:fakeServer.notExisting', {
+        'membership': 'join',
+        'displayname': 'Coteacher Chen',
+      }),
+    );
+    space.setState(
+      state('m.room.power_levels', '', {
+        'users': {'@coteacher:fakeServer.notExisting': 100},
+      }),
+    );
+    addTearDown(() {
+      space.states.remove('m.room.power_levels');
+      space.states['m.room.member']?.remove(
+        '@coteacher:fakeServer.notExisting',
+      );
+    });
+
+    await pumpPage(tester, course: quest());
+
+    expect(find.text('Your teacher'), findsOneWidget);
+    expect(find.text('Coteacher Chen'), findsNothing);
+  });
+
+  // A student's other joins say this in a snackbar; sign-up never did, so the
+  // welcome page says it (course-analytics-access.instructions.md).
+  group('told that teachers can see their progress', () {
+    const notice =
+        'Your teachers in $spaceName can now see your learning progress.';
+
+    void seedCourse({required bool requireAccess, bool admin = false}) {
+      final space = client.getRoomById(spaceId)!;
+      Event state(String type, Map<String, Object?> content) => Event(
+        type: type,
+        content: content,
+        stateKey: '',
+        senderId: '@coteacher:fakeServer.notExisting',
+        eventId: '\$$type',
+        originServerTs: DateTime.utc(2026, 1, 1),
+        room: space,
+      );
+      space.setState(
+        state('pangea.course_settings', {
+          'require_analytics_access': requireAccess,
+        }),
+      );
+      space.setState(
+        state('m.room.power_levels', {
+          'users': {if (admin) client.userID!: 100},
+        }),
+      );
+      addTearDown(() {
+        space.states.remove('pangea.course_settings');
+        space.states.remove('m.room.power_levels');
+      });
+    }
+
+    testWidgets('when the course requires sharing', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: true);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('even when the course content fails to load', (tester) async {
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('not when the course does not require it', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: false);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsNothing);
+    });
+
+    testWidgets('not when they teach the course themselves', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: true, admin: true);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsNothing);
+    });
+
+    // Without the course's details: the card that holds them has a fixed height
+    // and overflows at this text size whether or not the notice is there.
+    testWidgets('on a small phone with large text, by scrolling', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 480);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text(notice));
+      await tester.pumpAndSettle();
+      expect(find.text(notice).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('in a short window, where the keyboard scrolls the page', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(667, 220);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      final top = tester.getTopLeft(find.text(notice)).dy;
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text(notice)).dy, lessThan(top));
+    });
   });
 }

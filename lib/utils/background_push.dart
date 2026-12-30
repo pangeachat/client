@@ -32,6 +32,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_new_badger/flutter_new_badger.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:unifiedpush/unifiedpush.dart';
 import 'package:unifiedpush_ui/unifiedpush_ui.dart';
 
@@ -55,10 +56,6 @@ import 'platform_infos.dart';
 
 //<GOOGLE_SERVICES>import 'package:fcm_shared_isolate/fcm_shared_isolate.dart';
 
-class NoTokenException implements Exception {
-  String get cause => 'Cannot get firebase token';
-}
-
 class BackgroundPush {
   static BackgroundPush? _instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
@@ -77,12 +74,9 @@ class BackgroundPush {
         (await L10n.delegate.load(PlatformDispatcher.instance.locale));
   }
 
-  final pendingTests = <String, Completer<void>>{};
   bool firebaseEnabled = false;
 
   //<GOOGLE_SERVICES>final firebase = FcmSharedIsolate();
-
-  DateTime? lastReceivedPush;
 
   bool upAction = false;
 
@@ -94,6 +88,11 @@ class BackgroundPush {
       FirebaseMessaging.instance.getInitialMessage().then(_onOpenNotification);
       FirebaseMessaging.onMessageOpenedApp.listen(_onOpenNotification);
       FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      if (PlatformInfos.isIOS) {
+        // The listener registers itself with the binding and lives as long as
+        // the app, like this instance.
+        AppLifecycleListener(onResume: _openTappedLaunchPush);
+      }
       // Pangea#
       mainIsolateReceivePort?.listen((message) async {
         try {
@@ -105,6 +104,11 @@ class BackgroundPush {
           );
         } catch (e, s) {
           Logs().wtf('Main Notification Tap crashed', e, s);
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'tap_source': 'main_isolate_port'},
+          );
         }
       });
       if (PlatformInfos.isAndroid) {
@@ -124,6 +128,11 @@ class BackgroundPush {
             );
           } catch (e, s) {
             Logs().wtf('Main Notification Tap crashed', e, s);
+            ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'tap_source': 'background_tab_port'},
+            );
           }
         });
       }
@@ -217,6 +226,7 @@ class BackgroundPush {
       }
     } catch (e, s) {
       Logs().e('Unable to initialize Flutter local notifications', e, s);
+      ErrorHandler.logError(e: e, s: s, data: {});
     }
   }
 
@@ -225,6 +235,18 @@ class BackgroundPush {
   }
 
   // #Pangea
+  /// A push can make iOS start a closed app in the background. The Firebase
+  /// plugin then keeps that push as the launch notification, and when the
+  /// person later taps it, reports the tap only through getInitialMessage,
+  /// never through onMessageOpenedApp. The startup call to getInitialMessage
+  /// came before the tap and found nothing, so ask again whenever the app
+  /// comes to the front. The plugin answers once, and only after a tap on
+  /// that push (#10175).
+  void _openTappedLaunchPush() => FirebaseMessaging.instance
+      .getInitialMessage()
+      .then(_onOpenNotification)
+      .catchError((e, s) => ErrorHandler.logError(e: e, s: s, data: {}));
+
   Future<void> _onOpenNotification(RemoteMessage? message) async {
     // Early return if no room_id.
     final roomId = message?.data['room_id'];
@@ -294,8 +316,9 @@ class BackgroundPush {
     final token = IosCallScreen.instance.voipToken.value;
     final gatewayUrl = Environment.pushGatewayUrl;
     final pushers =
-        await (client.getPushers().catchError((e) {
+        await (client.getPushers().catchError((e, s) {
           Logs().w('[Push] Unable to request pushers', e);
+          _reportGetPushersFailed(e, s);
           return <Pusher>[];
         })) ??
         [];
@@ -307,8 +330,13 @@ class BackgroundPush {
       if (old != null) {
         try {
           await client.deletePusher(old);
-        } catch (e) {
+        } catch (e, s) {
           Logs().w('[Push] Failed to remove the replaced VoIP pusher', e);
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'reason': 'delete_replaced_voip_pusher'},
+          );
         }
       }
     }
@@ -324,7 +352,6 @@ class BackgroundPush {
         current.data.url.toString() == gatewayUrl &&
         defaultPayload is Map &&
         mapEquals(Map<String, Object?>.from(defaultPayload), tag)) {
-      unawaited(matrix?.askForMicrophoneOnce());
       return;
     }
     try {
@@ -345,8 +372,6 @@ class BackgroundPush {
         ),
         append: false,
       );
-      // Calls can ring to this phone from here on.
-      unawaited(matrix?.askForMicrophoneOnce());
     } catch (e, s) {
       Logs().e('[Push] Unable to set the VoIP pusher', e, s);
       ErrorHandler.logError(e: e, s: s, data: {});
@@ -422,8 +447,9 @@ class BackgroundPush {
     final clientName = PlatformInfos.clientName;
     oldTokens ??= <String>{};
     final pushers =
-        await (client.getPushers().catchError((e) {
+        await (client.getPushers().catchError((e, s) {
           Logs().w('[Push] Unable to request pushers', e);
+          _reportGetPushersFailed(e, s);
           return <Pusher>[];
         })) ??
         [];
@@ -497,8 +523,16 @@ class BackgroundPush {
         try {
           await client.deletePusher(pusher);
           Logs().i('[Push] Removed legacy pusher for this device');
-        } catch (err) {
+        } catch (err, s) {
           Logs().w('[Push] Failed to remove old pusher', err);
+          // Runs on every push setup, so a pusher that cannot be removed would
+          // otherwise report on every visit to the chat list.
+          ErrorHandler.logErrorOnce(
+            key: 'push-delete-old-pusher',
+            e: err,
+            s: s,
+            data: {'reason': 'delete_old_pusher'},
+          );
         }
       }
     }
@@ -542,6 +576,17 @@ class BackgroundPush {
       : Platform.isIOS
       ? 'ios'
       : null;
+
+  /// Push setup runs on every visit to the chat list, and on iOS reads the
+  /// pushers twice (VoIP, then ordinary), so a failed read reports once per
+  /// session.
+  static void _reportGetPushersFailed(Object e, StackTrace s) =>
+      ErrorHandler.logErrorOnce(
+        key: 'push-get-pushers',
+        e: e,
+        s: s,
+        data: {'reason': 'get_pushers'},
+      );
 
   /// Mobile only. On the web an open tab rings through the in-app banner;
   /// ringing a closed browser needs web push, a later phase
@@ -603,6 +648,19 @@ class BackgroundPush {
         if (_fcmToken == null) throw ('PushToken is null');
       } catch (e, s) {
         Logs().w('[Push] cannot get token', e, e is String ? null : s);
+        // A build without Firebase compiled in has no token by construction
+        // (see [shouldWarnNoPush]); only a build that has it is reporting a
+        // failure. Warning: a device without Google services cannot get one
+        // either, and nothing in code can fix that.
+        if (shouldWarnNoPush(firebaseEnabled: firebaseEnabled)) {
+          ErrorHandler.logErrorOnce(
+            key: 'push-fcm-token',
+            e: e,
+            s: e is String ? null : s,
+            data: {'reason': 'fcm_token_unavailable'},
+            level: SentryLevel.warning,
+          );
+        }
         await _noFcmWarning();
         return;
       }
@@ -659,7 +717,9 @@ class BackgroundPush {
     try {
       //<GOOGLE_SERVICES>final fcmToken = await firebase.getToken();
       //<GOOGLE_SERVICES>oldTokens.add(fcmToken);
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: no Google token means no old pusher to replace.
+    }
     await setupPusher(
       gatewayUrl: endpoint,
       token: newEndpoint,
@@ -736,18 +796,16 @@ class UPFunctions extends UnifiedPushFunctions {
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Required for background isolate
   WidgetsFlutterBinding.ensureInitialized();
-  final instance = BackgroundPush._instance;
-  if (instance != null) {
-    // The main isolate is alive and already showing this through onMessage.
-    await instance._onOpenNotification(message);
-    return;
-  }
-  // onBackgroundMessage is registered on every platform, and every iOS push
-  // carries content-available, so this also runs on a backgrounded iPhone.
-  // iOS already shows the notification itself and decorates it in the
-  // notification service extension; building a second one here would
-  // duplicate it.
-  if (!PlatformInfos.isAndroid) return;
+  // Every iOS push carries content-available, so a push that arrives while
+  // the app is in the background also runs this, in the app's main isolate,
+  // where the instance is live. iOS already shows the notification itself and
+  // decorates it in the notification service extension, so building a second
+  // one here would duplicate it. The app does nothing more until the person
+  // taps it: a tap arrives through onMessageOpenedApp or getInitialMessage.
+  // Handling delivery as a tap recorded the notice as opened and moved the
+  // app with no tap (#10175). On Android this runs in its own isolate, where
+  // there is no instance, and the app draws the notification.
+  if (BackgroundPush._instance != null || !PlatformInfos.isAndroid) return;
   await BackgroundPushNotification.show(message.data);
 }
 

@@ -35,6 +35,21 @@ class GameChoiceCard extends StatefulWidget {
     super.key,
   });
 
+  /// An unanswered card's fill.
+  static Color neutralFill(ThemeData theme) =>
+      theme.colorScheme.surfaceContainerHighest;
+
+  /// An answered card's fill: a pale wash of the right or wrong mark over the
+  /// surface. Opaque and painted behind the content, never over it, so a
+  /// card's text keeps its full ink; small text on it is held to 4.5:1 by
+  /// listening_exercise_test.
+  static Color answerFill(ThemeData theme, {required bool isCorrect}) =>
+      Color.alphaBlend(
+        (isCorrect ? theme.pangea.successGraphic : theme.pangea.errorGraphic)
+            .withValues(alpha: 0.2),
+        theme.colorScheme.surface,
+      );
+
   @override
   State<GameChoiceCard> createState() => _GameChoiceCardState();
 }
@@ -91,16 +106,24 @@ class _GameChoiceCardState extends State<GameChoiceCard>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
-    final baseColor = colorScheme.surfaceContainerHighest;
-    final hoverColor = colorScheme.onSurface.withValues(alpha: 0.08);
-    final tintColor = widget.isCorrect
-        ? theme.pangea.successGraphic.withValues(alpha: 0.3)
-        : theme.pangea.errorGraphic.withValues(alpha: 0.3);
+    final neutralFill = GameChoiceCard.neutralFill(theme);
+    final hoverFill = Color.alphaBlend(
+      theme.colorScheme.onSurface.withValues(alpha: 0.08),
+      neutralFill,
+    );
+    final answerFill = GameChoiceCard.answerFill(
+      theme,
+      isCorrect: widget.isCorrect,
+    );
 
+    // The XP burst is hosted in the overlay nearest this anchor, found
+    // through the registry's key; a card that gives only the link gets no
+    // burst ([PointsGainedAnimation.show]).
+    final anchor = MatrixState.pAnyState.layerLinkAndKey(widget.targetId);
     return CompositedTransformTarget(
-      link: MatrixState.pAnyState.layerLinkAndKey(widget.targetId).link,
+      key: anchor.key,
+      link: anchor.link,
       child: HoverBuilder(
         builder: (context, hovered) => SizedBox(
           width: widget.shrinkWrap ? null : double.infinity,
@@ -118,10 +141,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                         scaleY: scale,
                         child: _CardContainer(
                           height: widget.height,
-                          baseColor: baseColor,
-                          overlayColor: _revealed
-                              ? tintColor
-                              : (hovered ? hoverColor : Colors.transparent),
+                          fill: _revealed
+                              ? answerFill
+                              : (hovered ? hoverFill : neutralFill),
                           shrinkWrap: widget.shrinkWrap,
                           child: Opacity(
                             opacity: showContent ? 1 : 0,
@@ -133,10 +155,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                   )
                 : _CardContainer(
                     height: widget.height,
-                    baseColor: baseColor,
-                    overlayColor: _clicked
-                        ? tintColor
-                        : (hovered ? hoverColor : Colors.transparent),
+                    fill: _clicked
+                        ? answerFill
+                        : (hovered ? hoverFill : neutralFill),
                     shrinkWrap: widget.shrinkWrap,
                     child: widget.child,
                   ),
@@ -149,15 +170,13 @@ class _GameChoiceCardState extends State<GameChoiceCard>
 
 class _CardContainer extends StatelessWidget {
   final double height;
-  final Color baseColor;
-  final Color overlayColor;
+  final Color fill;
   final Widget child;
   final bool shrinkWrap;
 
   const _CardContainer({
     required this.height,
-    required this.baseColor,
-    required this.overlayColor,
+    required this.fill,
     required this.child,
     this.shrinkWrap = false,
   });
@@ -171,11 +190,7 @@ class _CardContainer extends StatelessWidget {
           : null,
       alignment: shrinkWrap ? null : Alignment.center,
       decoration: BoxDecoration(
-        color: baseColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      foregroundDecoration: BoxDecoration(
-        color: overlayColor,
+        color: fill,
         borderRadius: BorderRadius.circular(16),
       ),
       child: child,

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:http/http.dart' show Response;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
@@ -13,6 +14,8 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_batch.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_fetch_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_fetch_response.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
+import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -20,7 +23,9 @@ import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/base_repo.dart';
 import 'package:fluffychat/pangea/common/utils/confirmed_removed_cache.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/utils/persistent_repo_cache.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// One hydration waiting for a slot: the key that identifies it in the repo's
@@ -36,6 +41,18 @@ typedef _QueuedHydration = ({
   String key,
   bool forceRefresh,
 });
+
+/// A plan served in its original language, read again until its translation
+/// arrives ([ActivityPlanRepo._followTranslation]).
+class _AwaitedTranslation {
+  final ActivityPlanFetchRequest request;
+  DateTime due;
+  int readsLeft = maxReads;
+
+  static const int maxReads = 8;
+
+  _AwaitedTranslation(this.request, {required this.due});
+}
 
 /// How a plan [ActivityPlanRepo.lookup] resolved.
 enum ActivityPlanLookupStatus {
@@ -65,7 +82,17 @@ class ActivityPlanLookup {
   /// declined because the controller isn't up yet.
   final Object? error;
 
-  const ActivityPlanLookup(this.status, [this.plan, this.error]);
+  /// Whether [plan] is still the original, its translation being on its way.
+  final bool translationPending;
+
+  const ActivityPlanLookup(this.status, [this.plan, this.error])
+    : translationPending = false;
+
+  const ActivityPlanLookup.found(
+    ActivityPlanModel this.plan, {
+    required this.translationPending,
+  }) : status = ActivityPlanLookupStatus.found,
+       error = null;
 }
 
 /// The single cached read path for activity plans.
@@ -89,17 +116,38 @@ class ActivityPlanLookup {
 class ActivityPlanRepo
     extends BaseRepo<ActivityPlanFetchRequest, ActivityPlanFetchResponse>
     with ChangeNotifier {
-  ActivityPlanRepo._internal()
+  ActivityPlanRepo._internal({super.timeout = planReadTimeout})
     : super(
         cache: PersistentRepoCache<ActivityPlanFetchResponse>(_storageBoxName),
         responseFromJson: ActivityPlanFetchResponse.fromJson,
         cacheDuration: const Duration(hours: 1),
       );
 
+  /// How long a caller waits on one plan before the read fails. The start
+  /// page shows its spinner for exactly this long on a dead or half-open
+  /// connection, so a minute of it read as a hang with no way out (#9883).
+  /// Twenty seconds, the upper end of the range the issue proposed.
+  ///
+  /// Bounds the caller's WAIT, whichever request carries the plan: a [lookup]
+  /// that joins a batch already fetching its key is held to it too.
+  // A learner-visible budget; may deserve a line in
+  // activity-start-page.instructions.md, "When the activity can't be fetched".
+  static const Duration planReadTimeout = Duration(seconds: 20);
+
+  /// The batch request's own deadline, longer than [planReadTimeout]: one
+  /// request carries up to [_maxBatchSize] reads, which the backend answers a
+  /// few at a time. A batch cut short loses every key in it, and a caller
+  /// waiting on one of them is held to [planReadTimeout] regardless.
+  static const Duration _batchTimeout = Duration(seconds: 60);
+
   /// A fresh instance over the same persisted storage — the next app session,
-  /// for tests. Production code uses [instance] only.
+  /// for tests. Production code uses [instance] only. [planReadTimeout]
+  /// stands in for [ActivityPlanRepo.planReadTimeout], so a test can wait it
+  /// out on real time.
   @visibleForTesting
-  ActivityPlanRepo.forTesting() : this._internal();
+  ActivityPlanRepo.forTesting({
+    Duration planReadTimeout = ActivityPlanRepo.planReadTimeout,
+  }) : this._internal(timeout: planReadTimeout);
 
   static final ActivityPlanRepo _instance = ActivityPlanRepo._internal();
   static ActivityPlanRepo get instance => _instance;
@@ -107,6 +155,10 @@ class ActivityPlanRepo
   static const String _storageBoxName = 'activity_plan_storage';
 
   final Map<String, ActivityPlanModel> _resolved = {};
+
+  /// The latest [_resolve] started per key, so that an older one finishing
+  /// after it does not replace its plan.
+  final Map<String, int> _resolveOrder = {};
   final Set<String> _hydrating = {};
   final Set<String> _revalidated = {};
 
@@ -142,6 +194,11 @@ class ActivityPlanRepo
   /// otherwise re-fetch a known-dead id.
   Future<bool> isConfirmedRemoved(String activityId) =>
       _confirmedRemoved.contains(activityId);
+
+  /// As [isConfirmedRemoved], for a caller that can't wait: on a cold start it
+  /// misses a verdict from an earlier session until those load.
+  bool isKnownRemoved(String activityId) =>
+      _confirmedRemoved.containsSync(activityId);
 
   /// Whether a read of this plan, keyed as [cachedPlan] keys it, is queued or
   /// in flight: accepted by [ensure] and not finished, whatever it finds. A
@@ -286,6 +343,21 @@ class ActivityPlanRepo
   /// [_nextAttempt] (so dropping one cannot produce a frame-rate retry).
   final Queue<_QueuedHydration> _queued = Queue();
 
+  /// Plans whose translation is on its way, by storage key. One that is out of
+  /// reads stays, so that nothing starts it over.
+  final Map<String, _AwaitedTranslation> _awaited = {};
+  Timer? _rereadTimer;
+
+  /// No re-read goes out before this: a backlog larger than one request goes
+  /// out one request per [_rereadInterval], leaving the read allowance to what
+  /// the learner opens.
+  DateTime? _rereadsHeldUntil;
+
+  /// A translation that need not wait for others takes the server two to three
+  /// seconds.
+  static const Duration _firstReread = Duration(seconds: 4);
+  static const Duration _rereadInterval = Duration(seconds: 15);
+
   @visibleForTesting
   int get inFlightCount => _inFlight;
 
@@ -327,10 +399,27 @@ class ActivityPlanRepo
     // requests are deliberately NOT touched — [_inFlight] is decremented by
     // their own completion, and zeroing it here would let the next [_pump]
     // exceed [_maxInFlight].
+    onSignOut();
+  }
+
+  /// Counts sign-outs, so that an answer the last account asked for is known.
+  int _signOuts = 0;
+
+  /// Drops what the account signing out was still waiting for: this repo
+  /// outlives it, and would go on under the next account's sign-in and read
+  /// allowance.
+  void onSignOut() {
+    _signOuts++;
+    // The next account asks for its own plans at once.
+    _nextAttempt.clear();
+    _unsatisfied.clear();
     for (final item in _queued) {
       _hydrating.remove(item.key);
     }
     _queued.clear();
+    _awaited.clear();
+    _rereadsHeldUntil = null;
+    _rereadTimer?.cancel();
   }
 
   /// Test seam: drop in-flight accounting as well as backoff state.
@@ -375,6 +464,8 @@ class ActivityPlanRepo
         // The session's pinned content-signature; omitted for discovery reads,
         // which want the latest.
         if (request.version != null) 'version': request.version!,
+        // The original at once, rather than nothing until it is translated.
+        'defer_translation': 'true',
       },
     );
     return req.get(url: uri.toString());
@@ -453,6 +544,7 @@ class ActivityPlanRepo
     String? version,
     bool forceRefresh = false,
   }) async {
+    final signOuts = _signOuts;
     // Answered from memory, before any request is built: this is the same
     // answer the backend already gave for this id, so re-asking can only cost a
     // round trip and another 404. Checked ahead of [_request] so the gate does
@@ -488,7 +580,35 @@ class ActivityPlanRepo
     // make a cached activity wait out an unrelated key's network read, up to
     // the full request timeout, to return something it had all along.
     if (!forceRefresh && getCached(request) != null) {
-      return _servedFromCache(activityId, request, forceRefresh);
+      return _servedFromCache(activityId, request, forceRefresh, signOuts);
+    }
+    // A read the OS suspended the app under is read again once the app is
+    // back, so the start page keeps its spinner rather than showing an error
+    // for a read that never had a chance (#9885).
+    return SuspensionGate.instance.run(
+      () => _lookupFromNetwork(activityId, request, forceRefresh, signOuts),
+      cutOff: (lookup) =>
+          lookup.status == ActivityPlanLookupStatus.failed &&
+          PangeaHttpException.gotNoAnswer(lookup.error),
+    );
+  }
+
+  /// The part of [lookup] that may reach the network.
+  Future<ActivityPlanLookup> _lookupFromNetwork(
+    String activityId,
+    ActivityPlanFetchRequest request,
+    bool forceRefresh,
+    int signOuts,
+  ) async {
+    // Known offline, so no request can answer: the caller hears it now rather
+    // than after [planReadTimeout] (#9883). After the cache, which still
+    // serves a plan read within its TTL.
+    if (ConnectionStatusController.instance.deviceOffline) {
+      return const ActivityPlanLookup(
+        ActivityPlanLookupStatus.failed,
+        null,
+        DeviceOfflineException(),
+      );
     }
 
     // Join a batch already carrying this key instead of racing it with a second
@@ -500,7 +620,19 @@ class ActivityPlanRepo
       // response could land last and overwrite the fresher content the refresh
       // was asked for. A refresh still refetches afterwards — it only stops
       // being concurrent with the read it supersedes.
-      await inFlight;
+      //
+      // Bounded by [planReadTimeout], not the batch's longer deadline: the
+      // caller waits on ONE plan. The batch itself runs on, and its plans still
+      // land in the cache for the next read.
+      try {
+        await inFlight.timeout(timeout);
+      } on TimeoutException {
+        return ActivityPlanLookup(
+          ActivityPlanLookupStatus.failed,
+          null,
+          TimeoutException('POST /choreo/v2/activity/batch', timeout),
+        );
+      }
     }
     if (!forceRefresh) {
       if (inFlight != null) {
@@ -511,7 +643,7 @@ class ActivityPlanRepo
         // goal text despite a successful refresh — and if the batch had
         // confirmed the activity removed, walk straight past that too.
         if (getCached(request) != null) {
-          return _servedFromCache(activityId, request, forceRefresh);
+          return _servedFromCache(activityId, request, forceRefresh, signOuts);
         }
         if (await _confirmedRemoved.contains(activityId)) {
           return const ActivityPlanLookup(ActivityPlanLookupStatus.removed);
@@ -551,6 +683,14 @@ class ActivityPlanRepo
         RateLimitedException(),
       );
     }
+    // Waited behind a batch or a suspension until its account had signed out.
+    if (signOuts != _signOuts) {
+      return const ActivityPlanLookup(
+        ActivityPlanLookupStatus.failed,
+        null,
+        NotLoggedInException(),
+      );
+    }
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
       final error = result.asError!.error;
@@ -567,16 +707,37 @@ class ActivityPlanRepo
     }
 
     _confirmedRemoved.unmark(activityId);
-    final resolved = await resolveMedia(result.asValue!.value.plan);
-    _resolved[request.storageKey] = resolved;
-    _unsatisfied.remove(request.storageKey);
+    return _resolve(request, result.asValue!.value, signOuts);
+  }
+
+  /// Keeps [response]'s plan, media-resolved, for [cachedPlan] and returns it
+  /// as a `found` lookup.
+  Future<ActivityPlanLookup> _resolve(
+    ActivityPlanFetchRequest request,
+    ActivityPlanFetchResponse response,
+    int signOuts,
+  ) async {
+    final key = request.storageKey;
+    _followTranslation(request, response, signOuts);
+    final order = _resolveOrder[key] = (_resolveOrder[key] ?? 0) + 1;
+    final resolved = await resolveMedia(response.plan);
+    // A later answer, such as the translation, may have resolved first.
+    if (_resolveOrder[key] == order) _resolved[key] = resolved;
+    _unsatisfied.remove(key);
+    // Released for a plan served from cache too: with less than the cooldown
+    // left on its TTL, a park left in place would make `ensure` refuse to
+    // reload it once it expires, and the card would empty.
+    //
     // Cleared only on a fully-mapped success. `.plan` above is a lazy getter
     // that runs the whole v2 mapping, so a malformed body throws HERE, after a
     // perfectly good HTTP 200 — leaving the parked entry in place, which is
     // exactly what we want.
-    _nextAttempt.remove(request.storageKey);
+    _nextAttempt.remove(key);
     notifyListeners();
-    return ActivityPlanLookup(ActivityPlanLookupStatus.found, resolved);
+    return ActivityPlanLookup.found(
+      resolved,
+      translationPending: response.translationPending,
+    );
   }
 
   /// Refuse to memoize a body whose mapping throws.
@@ -635,6 +796,76 @@ class ActivityPlanRepo
     return _resolved[request.storageKey] ?? raw.plan;
   }
 
+  /// Reads a plan again while its translation is on its way, so that every
+  /// surface showing it gets the translation. A few tries over about two
+  /// minutes, then the original stays.
+  void _followTranslation(
+    ActivityPlanFetchRequest request,
+    ActivityPlanFetchResponse response,
+    int signOuts,
+  ) {
+    // Asked for by an account that has since signed out.
+    if (signOuts != _signOuts) return;
+    final key = request.storageKey;
+    if (!response.translationPending) {
+      _awaited.remove(key);
+      return;
+    }
+    if (_awaited.containsKey(key)) return;
+    _awaited[key] = _AwaitedTranslation(request, due: now().add(_firstReread));
+    _armReread();
+  }
+
+  Iterable<_AwaitedTranslation> get _toReread =>
+      _awaited.values.where((plan) => plan.readsLeft > 0);
+
+  void _armReread() {
+    _rereadTimer?.cancel();
+    if (_toReread.isEmpty) return;
+    var at = _toReread
+        .map((p) => p.due)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final held = _rereadsHeldUntil;
+    if (held != null && at.isBefore(held)) at = held;
+    final wait = at.difference(now());
+    _rereadTimer = Timer(
+      wait.isNegative ? Duration.zero : wait,
+      readAwaitedAgain,
+    );
+  }
+
+  @visibleForTesting
+  void readAwaitedAgain() {
+    final pause = _rateLimitPause.remaining;
+    if (pause > Duration.zero) {
+      _rereadsHeldUntil = now().add(pause);
+      _armReread();
+      return;
+    }
+    final at = now();
+    final due = _toReread.where((p) => !p.due.isAfter(at)).toList()
+      ..sort((a, b) => a.due.compareTo(b.due));
+    for (final plan in due.take(_maxBatchSize)) {
+      plan.due = at.add(_rereadInterval);
+      final key = plan.request.storageKey;
+      // Being read already: that answer counts as this one.
+      if (!_hydrating.add(key)) continue;
+      plan.readsLeft--;
+      _queued.add((
+        activityId: plan.request.activityId,
+        l1: plan.request.l1,
+        version: plan.request.version,
+        key: key,
+        forceRefresh: true,
+      ));
+    }
+    _rereadsHeldUntil = due.length > _maxBatchSize
+        ? at.add(_rereadInterval)
+        : null;
+    _schedulePump();
+    _armReread();
+  }
+
   /// Fire-and-forget hydration for the synchronous getter. No-op when a
   /// resolved plan is present or a fetch is already in flight.
   ///
@@ -643,8 +874,10 @@ class ActivityPlanRepo
   /// canonical version, which a re-translation does NOT bump, so without this a
   /// localized-content change (re-translation / cascade) never reaches a client
   /// holding a cached plan until the TTL lapses. Used on session open so the
-  /// learner sees current goal text / role names; the world map intentionally
-  /// does NOT revalidate (one fetch per visible pin would be a fetch storm).
+  /// learner sees current goal text / role names; the world map asks for it
+  /// only for a large card whose text is not the listing's
+  /// (`WorldMapPinsManager.largeCardPlan`), since one fetch per visible pin
+  /// would be a fetch storm.
   /// Stale-while-revalidate: [cachedPlan] keeps serving the old plan until the
   /// fresh one lands, so there is no loading flicker.
   /// Returns whether this call ACCEPTED the work — dispatched it, or queued it
@@ -698,7 +931,12 @@ class ActivityPlanRepo
     }
     // Declines WITHOUT parking: a saturated backlog is a statement about the
     // queue, not about this key, so the next frame must be free to re-offer it.
-    if (_queued.length >= _maxQueued) return false;
+    if (_queued.length >= _maxQueued) {
+      // Nor does it spend the once-per-session revalidate on a call that
+      // never fetched.
+      if (doRevalidate) _revalidated.remove(key);
+      return false;
+    }
     // PARK BEFORE THE I/O, not after it resolves. Every failure mode — 429,
     // 5xx, network, timeout, a `.plan` mapping throw, and anything added
     // later — is covered by this single line, because it does not depend on
@@ -706,6 +944,16 @@ class ActivityPlanRepo
     // above could never be. Parking at ENQUEUE, not at dispatch, is what keeps
     // a queued key from being re-offered on every frame while it waits.
     _nextAttempt[key] = now().add(_attemptCooldown);
+    // A refresh can find the translation still on its way after the re-reads
+    // ran out. It comes once per session, so the re-reads start over with it.
+    if (doRevalidate) {
+      if (_awaited[key] case final awaited?) {
+        awaited
+          ..readsLeft = _AwaitedTranslation.maxReads
+          ..due = at.add(_rereadInterval);
+        _armReread();
+      }
+    }
     // The previous attempt's failure must not answer for this one — without
     // this a key that failed once would keep reporting that failure to every
     // joining caller instead of being re-read.
@@ -752,6 +1000,18 @@ class ActivityPlanRepo
   /// Whether a pump is already queued for the end of this turn.
   bool _pumpScheduled = false;
 
+  /// Whether a pump is already waiting for [SuspensionGate] to open.
+  bool _pumpWaitsForGate = false;
+
+  void _pumpWhenGateOpens() {
+    if (_pumpWaitsForGate) return;
+    _pumpWaitsForGate = true;
+    SuspensionGate.instance.untilOpen().then((_) {
+      _pumpWaitsForGate = false;
+      _schedulePump();
+    });
+  }
+
   /// Dispatches after the current synchronous pass, not during it.
   ///
   /// This is what makes a screen cost ONE request. [ensure] is called per card
@@ -778,6 +1038,13 @@ class ActivityPlanRepo
   /// method yields, so [_inFlight] is already incremented for every dispatch by
   /// the time the next iteration tests it.
   void _pump() {
+    // The backlog waits while the OS may suspend the app: a batch sent then
+    // freezes with its deadline and holds its slots until the next wake
+    // (#9885).
+    if (!SuspensionGate.instance.open.value) {
+      _pumpWhenGateOpens();
+      return;
+    }
     while (_inFlight < _maxInFlight && _queued.isNotEmpty) {
       if (_rateLimitPause.isPaused) {
         // Rate-limited while this backlog waited. Draining it anyway would just
@@ -795,6 +1062,7 @@ class ActivityPlanRepo
         for (final item in _queued) {
           _hydrating.remove(item.key);
           _nextAttempt.remove(item.key);
+          if (item.forceRefresh) _revalidated.remove(item.key);
         }
         _queued.clear();
         return;
@@ -832,6 +1100,7 @@ class ActivityPlanRepo
       // Registered for the NETWORK window only — the span in which a concurrent
       // [lookup] would otherwise send a second request for a key this batch is
       // already fetching.
+      final signOuts = _signOuts;
       final prefetch = _prefetchBatch(batch);
       for (final item in batch) {
         _batchInFlight[item.key] = prefetch;
@@ -844,7 +1113,8 @@ class ActivityPlanRepo
               // Already under way from the preparation pass — resolving it
               // again would issue a second media read for the same plan, since
               // that repo caches completed responses but not in-flight ones.
-              if (handled.contains(item.key)) {
+              // Nor is it resolved for an account that has signed out.
+              if (handled.contains(item.key) || signOuts != _signOuts) {
                 release(item);
                 continue;
               }
@@ -880,10 +1150,8 @@ class ActivityPlanRepo
   /// a screen fill in should not see it rearranged to suit the transport. In
   /// practice one screen shares one display language and the cut never fires.
   ///
-  /// A `forceRefresh` (revalidating) key is taken alone. The batch read always
-  /// returns current content, so it cannot express "ignore your cache for this
-  /// one and not those" — grouping them would silently downgrade a revalidate
-  /// into an ordinary read.
+  /// A `forceRefresh` (revalidating) key travels only with others like it, so
+  /// that a card's first plan never waits behind a refresh.
   /// One activity appears at most ONCE per request. The wire format keys pinned
   /// versions by activity id, so the same activity at two versions — a pinned
   /// session read and an unpinned map read, say — cannot both be expressed, and
@@ -893,13 +1161,14 @@ class ActivityPlanRepo
   List<_QueuedHydration> _takeBatch(int capacity) {
     if (_queued.isEmpty || capacity <= 0) return const [];
     final first = _queued.removeFirst();
-    if (first.forceRefresh) return [first];
     final batch = <_QueuedHydration>[first];
     final taken = {first.activityId};
     final deferred = <_QueuedHydration>[];
     while (batch.length < capacity && _queued.isNotEmpty) {
       final next = _queued.first;
-      if (next.l1 != first.l1 || next.forceRefresh) break;
+      if (next.l1 != first.l1 || next.forceRefresh != first.forceRefresh) {
+        break;
+      }
       _queued.removeFirst();
       if (taken.add(next.activityId)) {
         batch.add(next);
@@ -940,6 +1209,7 @@ class ActivityPlanRepo
   /// to forget anything in.
   Future<Set<String>> _prefetchBatch(List<_QueuedHydration> batch) async {
     final l1 = batch.first.l1;
+    final signOuts = _signOuts;
 
     // What the batch should actually ask for. A key already answerable without
     // the network is resolved on the spot instead of being fetched again.
@@ -950,7 +1220,8 @@ class ActivityPlanRepo
     // a second time.
     final handled = <String>{};
     for (final item in batch) {
-      if (await _confirmedRemoved.contains(item.activityId)) {
+      if (await _confirmedRemoved.contains(item.activityId) ||
+          signOuts != _signOuts) {
         handled.add(item.key);
         continue;
       }
@@ -1020,20 +1291,40 @@ class ActivityPlanRepo
         },
       );
       try {
-        final res = await createRequests()
-            .post(
-              url: PApiUrls.activityBatch,
-              body: request.toJson(),
-              // No user-context enrichment: this is a catalog read, and the
-              // learner's CEFR and gender say nothing about which plans to
-              // return. Sending them would also leave the request depending on
-              // the backend ignoring fields it does not model.
-              enrichBody: false,
-            )
-            .timeout(timeout);
+        // Sent again once the app is back if the OS suspended it mid-request,
+        // rather than parking every key in it as failed (#9885).
+        final sent = await SuspensionGate.instance.run(
+          () {
+            // Prepared or suspended across a sign-out: not the next account's.
+            if (signOuts != _signOuts) throw const NotLoggedInException();
+            return Result.capture(
+              createRequests()
+                  .post(
+                    url: PApiUrls.activityBatch,
+                    body: request.toJson(),
+                    // No user-context enrichment: this is a catalog read, and the
+                    // learner's CEFR and gender say nothing about which plans to
+                    // return. Sending them would also leave the request
+                    // depending on the backend ignoring fields it does not model.
+                    enrichBody: false,
+                  )
+                  // Named, so an expired batch reads as this route in Sentry
+                  // rather than a bare "Future not completed" (CLIENT-ERW).
+                  .timeoutNamed(
+                    _batchTimeout,
+                    'POST /choreo/v2/activity/batch',
+                  ),
+            );
+          },
+          cutOff: (sent) =>
+              sent.isError &&
+              PangeaHttpException.gotNoAnswer(sent.asError!.error),
+        );
+        final res = await sent.asFuture;
         final result = ActivityPlanBatchResponse.fromJson(
           jsonDecode(res.body) as Map<String, dynamic>,
         );
+        if (signOuts != _signOuts) throw const NotLoggedInException();
         for (final item in wanted) {
           final fetched = result.activities[item.activityId];
           if (fetched != null) {
@@ -1080,6 +1371,11 @@ class ActivityPlanRepo
         // and bypass ErrorHandler's per-session de-duplication for offline and
         // expired-token conditions — the two that repeat most.
         for (final item in wanted) {
+          if (signOuts != _signOuts) {
+            // The next account asks for itself.
+            handled.add(item.key);
+            continue;
+          }
           _unsatisfied[_requestFor(item, l1).storageKey] = (
             error: e,
             until: now().add(_attemptCooldown),
@@ -1166,6 +1462,7 @@ class ActivityPlanRepo
     String activityId,
     ActivityPlanFetchRequest request,
     bool forceRefresh,
+    int signOuts,
   ) async {
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
@@ -1175,16 +1472,7 @@ class ActivityPlanRepo
         result.asError!.error,
       );
     }
-    final resolved = await resolveMedia(result.asValue!.value.plan);
-    _resolved[request.storageKey] = resolved;
-    _unsatisfied.remove(request.storageKey);
-    // Released here as well as on the network path. A plan with less than the
-    // cooldown left on its TTL hydrates fine from cache, but leaving the park
-    // in place means that when the entry does expire, `ensure` refuses to
-    // reload it for the rest of the minute and the card simply empties.
-    _nextAttempt.remove(request.storageKey);
-    notifyListeners();
-    return ActivityPlanLookup(ActivityPlanLookupStatus.found, resolved);
+    return _resolve(request, result.asValue!.value, signOuts);
   }
 
   ActivityPlanFetchRequest _requestFor(_QueuedHydration item, String l1) =>

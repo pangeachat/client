@@ -90,8 +90,9 @@ class QuestActivityCard {
   /// without hydrating the full plan. Empty when not projected.
   final List<ActivityCardGoal> goals;
 
-  /// Conversation mode / format (Roleplay, Conversation, Debate, …),
-  /// non-localized. Null when not projected.
+  /// The plan's mode, non-localized: "Roleplay" or "Discussion" for new
+  /// activities; older free-text modes play as roleplay
+  /// (`ActivityMode.fromShape`). Null when not projected.
   final String? mode;
 
   final double? ratingAverage;
@@ -99,6 +100,17 @@ class QuestActivityCard {
 
   /// The activity's source language of authoring (non-localized).
   final String? originalL1;
+
+  /// The activity's family from the course listing (`family_ids`: the root,
+  /// then every copy), so the course map can tell a course's activity copy
+  /// from the library row it was made from. Empty when not projected.
+  final List<String> familyIds;
+
+  /// The text is still the original and its translation into the display
+  /// language is on its way, so a later read has it. False does not mean the
+  /// text is translated, and a server that does not send the flag reads as
+  /// false.
+  final bool translationPending;
 
   const QuestActivityCard({
     required this.activityId,
@@ -116,6 +128,8 @@ class QuestActivityCard {
     this.ratingAverage,
     this.ratingCount,
     this.originalL1,
+    this.familyIds = const [],
+    this.translationPending = false,
   });
 
   /// True when [query] matches the activity's searchable text (title +
@@ -159,6 +173,18 @@ class QuestActivityCard {
       // and the card shows), so a course-scoped pin can dim when the course
       // lacks enough members to start it. Null when roles weren't projected.
       roleCount: rolesJson?.length,
+      // With the mode, they decide whether the card is a discussion
+      // (ActivityMode.fromShape).
+      roleIds: [
+        for (final r in rolesJson ?? const [])
+          if (r is Map && r['role_id'] is String) r['role_id'] as String,
+      ],
+      mode: plan['mode'] as String?,
+      familyIds: [
+        for (final id in (json['family_ids'] as List?) ?? const [])
+          id as String,
+      ],
+      translationPending: json['translation_pending'] == true,
     );
   }
 
@@ -198,6 +224,7 @@ class QuestActivityCard {
       ratingAverage: (json['rating_average'] as num?)?.toDouble(),
       ratingCount: json['rating_count'] as int?,
       originalL1: json['original_l1'] as String?,
+      translationPending: json['translation_pending'] == true,
     );
   }
 }

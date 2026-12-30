@@ -28,20 +28,13 @@ import 'package:fluffychat/routes/onboarding/onboarding_state_controller.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_language_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_language_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
+import 'package:fluffychat/routes/settings/settings_audio/audio_settings_section.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_tiles.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/p_language_dropdown.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #9410 — the app's menus follow the base language, so a new base language
 /// that would switch them waits for the learner to confirm it, in learning
@@ -101,7 +94,7 @@ void main() {
     await PLanguageStore.initialize();
 
     client = await prepareTestClient();
-    matrixState = _FakeMatrixState(client);
+    matrixState = FakeMatrixState(client);
     MatrixState.pangeaController = PangeaController(matrixState: matrixState);
 
     // Loading a translation is real async work, which a test body's fake
@@ -208,6 +201,17 @@ void main() {
     // The base language is the first of the page's two language dropdowns.
     Finder baseLanguageDropdown() =>
         find.byType(DropdownButtonFormField2<LanguageModel>).first;
+
+    // #9791 — audio settings have a page of their own. The Learning page and
+    // the long-press language dialog, which both show these tiles, no longer
+    // carry them.
+    testWidgets('the tiles hold no audio settings', (tester) async {
+      await pumpSettings(tester);
+
+      expect(find.byType(AudioSettingsSection), findsNothing);
+      expect(find.text('On new message'), findsNothing);
+      expect(find.text('Hear it first'), findsNothing);
+    });
 
     testWidgets('a new base language waits for Change', (tester) async {
       final viewModel = await pumpSettings(tester);

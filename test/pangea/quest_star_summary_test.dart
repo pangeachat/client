@@ -27,8 +27,14 @@ void main() {
 
     test('counts completed Missions over scored Missions', () {
       final resolution = resolutionWith({
-        'getting-around': const MissionProgress(xp: 300, threshold: 300),
-        'introductions': const MissionProgress(xp: 100, threshold: 300),
+        'getting-around': const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 300),
+          threshold: 300,
+        ),
+        'introductions': const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 100),
+          threshold: 300,
+        ),
       });
       final summary = resolution.questStars('c1')!;
       expect(summary.earned, 1);
@@ -38,8 +44,14 @@ void main() {
 
     test('an over-practised Mission is one star, not more', () {
       final resolution = resolutionWith({
-        'a': const MissionProgress(xp: 900, threshold: 300),
-        'b': const MissionProgress(xp: 0, threshold: 300),
+        'a': const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 900),
+          threshold: 300,
+        ),
+        'b': const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       });
       final summary = resolution.questStars('c1')!;
       expect(summary.earned, 1);
@@ -51,7 +63,10 @@ void main() {
       // Mission is hidden from the panel and cannot be completed, so it must
       // not count — the summary counts what the rollup holds and nothing else.
       final resolution = resolutionWith({
-        'known': const MissionProgress(xp: 120, threshold: 300),
+        'known': const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 120),
+          threshold: 300,
+        ),
       });
       final summary = resolution.questStars('c1')!;
       expect(summary.earned, 0);

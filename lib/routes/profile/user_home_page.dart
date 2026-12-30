@@ -9,10 +9,13 @@ import 'package:mime/mime.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/widgets/preset_avatar_picker.dart';
+import 'package:fluffychat/routes/profile/complete_profile_tile.dart';
+import 'package:fluffychat/routes/profile/public_profile_switch.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/routes/settings/settings_learning/country_picker_tile.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_dropdown.dart';
@@ -38,6 +41,7 @@ class UserHomePage extends StatefulWidget {
 
 class _UserHomePageState extends State<UserHomePage> {
   final TextEditingController _aboutTextController = TextEditingController();
+  final FocusNode _aboutFocusNode = FocusNode();
   late final LearningSettingsViewModel _viewModel;
 
   Future<Profile>? _profileFuture;
@@ -60,6 +64,7 @@ class _UserHomePageState extends State<UserHomePage> {
   @override
   void dispose() {
     _aboutTextController.dispose();
+    _aboutFocusNode.dispose();
     _viewModel.dispose();
     super.dispose();
   }
@@ -203,11 +208,8 @@ class _UserHomePageState extends State<UserHomePage> {
             'updateProfile: user home page',
           );
     } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"updatedProfile": _viewModel.updatedProfile.toJson()},
-      );
+      // Not the profile: it holds what the learner wrote, such as their bio.
+      ErrorHandler.logError(e: e, s: s, data: {'page': 'user home page'});
 
       if (mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -337,6 +339,13 @@ class _UserHomePageState extends State<UserHomePage> {
               listenable: _viewModel,
               builder: (context, _) => Column(
                 children: [
+                  CompleteProfileTile(
+                    userId: Matrix.of(context).client.userID,
+                    ownProfile: _profileFutureGetter,
+                    bio: _aboutTextController,
+                    bioFocusNode: _aboutFocusNode,
+                    onAddPhoto: _setAvatarAction,
+                  ),
                   Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: 8.0,
@@ -364,22 +373,22 @@ class _UserHomePageState extends State<UserHomePage> {
                     ),
                     child: TextField(
                       controller: _aboutTextController,
+                      focusNode: _aboutFocusNode,
                       decoration: InputDecoration(
-                        hintText: L10n.of(context).aboutMeHint,
+                        hintText: L10n.of(context).aboutMeSuggestion,
                         labelText: L10n.of(context).aboutMeHint,
+                        floatingLabelBehavior: FloatingLabelBehavior.always,
                       ),
                       onChanged: (val) => _viewModel.setAbout(val),
                       minLines: 1,
                       maxLines: 3,
-                      maxLength: 100,
+                      maxLength: UserConstants.aboutMaxLength,
                     ),
                   ),
-                  SwitchListTile.adaptive(
+                  PublicProfileSwitch(
+                    userId: Matrix.of(context).client.userID,
                     value: _viewModel.publicProfile,
                     onChanged: _viewModel.setPublicProfile,
-                    title: Text(L10n.of(context).publicProfileTitle),
-                    subtitle: Text(L10n.of(context).publicProfileDesc),
-                    activeThumbColor: Theme.of(context).pangea.successFixedDim,
                   ),
                   SwitchListTile.adaptive(
                     value: _viewModel.showDeveloperOptions,

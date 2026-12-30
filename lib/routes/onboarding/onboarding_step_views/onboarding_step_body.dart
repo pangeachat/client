@@ -31,6 +31,9 @@ class OnboardingStepBody extends StatelessWidget {
         label: label,
         child: Scrollable(
           excludeFromSemantics: true,
+          // So the keyboard scrolls it from a control outside it, such as the
+          // forward button.
+          controller: PrimaryScrollController.maybeOf(context),
           viewportBuilder: (context, offset) => ShrinkWrappingViewport(
             offset: offset,
             slivers: [SliverToBoxAdapter(child: child)],

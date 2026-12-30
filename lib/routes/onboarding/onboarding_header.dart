@@ -27,6 +27,9 @@ class OnboardingHeader extends StatelessWidget implements PreferredSizeWidget {
 
   static const double height = 64.0;
 
+  /// Fixed at the widest step's width, the language grid's.
+  static const double maxWidth = 840.0;
+
   @override
   Size get preferredSize => const Size.fromHeight(height);
 
@@ -38,8 +41,7 @@ class OnboardingHeader extends StatelessWidget implements PreferredSizeWidget {
         height: height,
         child: Center(
           child: ConstrainedBox(
-            // Fixed at the widest step's width (840, the language grid)
-            constraints: const BoxConstraints(maxWidth: 840.0),
+            constraints: const BoxConstraints(maxWidth: maxWidth),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Row(

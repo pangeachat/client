@@ -12,6 +12,7 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class _ActivitySummaryCacheItem {
@@ -29,13 +30,14 @@ class _ActivitySummaryCacheItem {
 class ActivitySummaryRepo {
   static final Map<String, _ActivitySummaryCacheItem> _cache = {};
 
-  /// The viewer sees the loading state for the whole wait, so a translation
-  /// that never answers must end in the summary as written, not a spinner.
+  /// The viewer sees the card loading for the whole wait, so a translation
+  /// that never answers must end in the card as written, not a spinner.
   @visibleForTesting
   static Duration timeout = const Duration(seconds: 60);
 
-  /// One translation per source row and target language: a regenerated
-  /// summary is a new row, so it is translated afresh.
+  /// One translation per source row and target language. Each card is its
+  /// own row, and a regenerated card is a new one, so it is translated
+  /// afresh.
   static String _storageKey(
     String roomId,
     ActivitySummaryRequestModel request,
@@ -97,7 +99,9 @@ class ActivitySummaryRepo {
         ErrorHandler.logError(
           e: e,
           s: s,
-          data: {'activity_summary_request': request.toJson()},
+          data: {
+            'activity_summary_request': ReportData.scrub(request.toJson()),
+          },
           level: PangeaHttpException.severityOf(e),
         );
       }

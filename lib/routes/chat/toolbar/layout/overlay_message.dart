@@ -46,7 +46,6 @@ class OverlayMessage extends StatelessWidget {
   final bool isTransitionAnimation;
   final ReadingAssistanceMode? readingAssistanceMode;
   final String overlayKey;
-  final bool canRefresh;
   final bool useTokenKeys;
 
   const OverlayMessage(
@@ -62,7 +61,6 @@ class OverlayMessage extends StatelessWidget {
     this.sizeAnimation,
     this.isTransitionAnimation = false,
     this.readingAssistanceMode,
-    this.canRefresh = false,
     this.useTokenKeys = false,
     super.key,
   });
@@ -269,6 +267,8 @@ class OverlayMessage extends StatelessWidget {
     );
 
     final style = AppConfig.messageTextStyle(event, textColor);
+    final bubbleFill = noBubble ? Colors.transparent : color;
+    final errorIconColor = theme.errorIconOnBubble(bubbleFill);
 
     final showGatedContent = MatrixState
         .pangeaController
@@ -281,7 +281,7 @@ class OverlayMessage extends StatelessWidget {
       child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: noBubble ? Colors.transparent : color,
+          color: bubbleFill,
           borderRadius: borderRadius,
         ),
         constraints: const BoxConstraints(
@@ -300,6 +300,7 @@ class OverlayMessage extends StatelessWidget {
                     showGatedContent,
                 maxWidth: maxWidth,
                 style: style,
+                errorIconColor: errorIconColor,
                 eventId: event.eventId,
                 onTokenSelected: overlayController.onClickOverlayMessageToken,
                 isTokenSelected: overlayController.isTokenSelected,
@@ -318,9 +319,10 @@ class OverlayMessage extends StatelessWidget {
                       },
                     )
                   : content,
-              _MessageSelectModeContent(
+              MessageSelectModeContent(
                 controller: selectModeController,
                 style: style,
+                errorIconColor: errorIconColor,
                 maxWidth: maxWidth,
                 minWidth: messageWidth ?? 0,
               ),
@@ -332,17 +334,21 @@ class OverlayMessage extends StatelessWidget {
   }
 }
 
-class _MessageSelectModeContent extends StatelessWidget {
+@visibleForTesting
+class MessageSelectModeContent extends StatelessWidget {
   final SelectModeController controller;
   final TextStyle style;
+  final Color errorIconColor;
   final double maxWidth;
   final double minWidth;
 
-  const _MessageSelectModeContent({
+  const MessageSelectModeContent({
     required this.controller,
     required this.style,
+    required this.errorIconColor,
     required this.maxWidth,
     required this.minWidth,
+    super.key,
   });
 
   Future<void> onFlagTranslation(BuildContext context) async {
@@ -399,6 +405,13 @@ class _MessageSelectModeContent extends StatelessWidget {
             ? controller.translationState.value
             : controller.speechTranslationState.value;
 
+        // A voice message with no words has no translation to show.
+        if (mode == SelectMode.speechTranslation &&
+            state is AsyncLoaded<String> &&
+            state.value.isEmpty) {
+          return const SizedBox();
+        }
+
         return Container(
           padding: const EdgeInsets.all(12.0),
           constraints: BoxConstraints(
@@ -418,6 +431,7 @@ class _MessageSelectModeContent extends StatelessWidget {
             AsyncError(error: final error) => ErrorIndicator(
               message: L10n.of(context).translationError,
               error: error,
+              iconColor: errorIconColor,
               style: style.copyWith(fontStyle: FontStyle.italic),
             ),
             AsyncLoaded(value: final value) => Row(
@@ -464,6 +478,7 @@ class _MessageBubbleTranscription extends StatelessWidget {
   final bool enabled;
   final double maxWidth;
   final TextStyle style;
+  final Color errorIconColor;
   final String eventId;
 
   final Function(PangeaToken) onTokenSelected;
@@ -477,6 +492,7 @@ class _MessageBubbleTranscription extends StatelessWidget {
     required this.enabled,
     required this.maxWidth,
     required this.style,
+    required this.errorIconColor,
     required this.eventId,
     required this.onTokenSelected,
     required this.isTokenSelected,
@@ -511,10 +527,7 @@ class _MessageBubbleTranscription extends StatelessWidget {
                 return Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.error_outline,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    Icon(Icons.error_outline, color: errorIconColor),
                     const SizedBox(width: 8),
                     Text(
                       L10n.of(context).transcriptionFailed,

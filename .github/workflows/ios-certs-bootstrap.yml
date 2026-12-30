@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   bootstrap_certs:
-    runs-on: macos-15
+    # Intel for the same reason as build_debug_ios in integrate.yaml: GitHub
+    # mostly fails to find an arm64 macOS runner. Move back to arm64 together
+    # with that job.
+    runs-on: macos-15-intel
     environment: production
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6

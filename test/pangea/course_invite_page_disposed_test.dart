@@ -18,41 +18,25 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/own/invite/course_invite_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 
 /// CLIENT-EYE / CLIENT-EYF — the course invite page resolves its space id by
 /// awaiting the creation completer and then a state sync, and the page is
 /// routed away from while that wait is pending: the Invite button's own
-/// `getSpaceId` call navigates on completion, and every `_isPublic` /
-/// `_requireAnalyticsAccess` future the FutureBuilders created along the way
-/// is parked on the same completer. Each of those read `Matrix.of(context)`
-/// after its await, and `State.context` on a disposed State throws a null
-/// check — twelve times in one second on the reporting device, once per
-/// rebuild that had created a future.
+/// `getSpaceId` call navigates on completion, and (until #9359 moved the
+/// page's settings switches onto the create-course page) every switch's
+/// FutureBuilder parked a lookup on the same completer. Each of those read
+/// `Matrix.of(context)` after its await, and `State.context` on a disposed
+/// State throws a null check — twelve times in one second on the reporting
+/// device, once per rebuild that had created a future.
 ///
 /// The page now resolves the client before it awaits. This disposes the page
 /// mid-wait, completes the creation, and asserts the pending lookup still
 /// resolves to the space id. Without the fix the lookup fails with the null
 /// check, and the parked FutureBuilder futures fail the test as uncaught
 /// errors.
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -104,8 +88,21 @@ void main() {
 
   /// The created space, already carrying both state events `getSpaceId`
   /// would otherwise wait on, so the lookup resolves without a sync.
-  void buildCourseSpace() {
+  void buildCourseSpace({bool protected = false}) {
     final room = Room(id: roomId, client: client, membership: Membership.join);
+    if (protected) {
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: userId,
+          eventId: '\$courseManagement',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
     room.setState(
       Event(
         type: PangeaEventTypes.coursePlan,
@@ -143,7 +140,7 @@ void main() {
       await http.runWithClient(
         () async {
           await tester.pumpWidget(
-            _TestMatrix(
+            TestMatrix(
               clients: [client],
               store: store,
               child: MaterialApp(
@@ -183,8 +180,8 @@ void main() {
           // 30 s timer of its own around the fetch.
           await tester.pump(const Duration(seconds: 31));
 
-          // The parked `_isPublic` futures resumed after the page was gone and
-          // must not spend a directory read on a switch that will never render.
+          // Nothing on the page reads the room directory, before or after it
+          // is gone.
           expect(
             FakeMatrixApi.calledEndpoints.keys.where(
               (path) => path.contains('/directory/list/room/'),
@@ -199,4 +196,50 @@ void main() {
       );
     },
   );
+
+  // The require-analytics switch is set on the create-course page and in the
+  // course's More section (#9359), so this page offers none, for a regular
+  // course or a Protected one, which always shares analytics with its admins.
+  for (final protected in [false, true]) {
+    testWidgets('the page offers no require-analytics switch '
+        'for a ${protected ? 'Protected' : 'regular'} course', (tester) async {
+      buildCourseSpace(protected: protected);
+      final creation = Completer<String>()..complete(roomId);
+      await http.runWithClient(
+        () async {
+          await tester.pumpWidget(
+            TestMatrix(
+              clients: [client],
+              store: store,
+              child: MaterialApp(
+                theme: ThemeData(
+                  extensions: [PangeaColors.of(Brightness.light)],
+                ),
+                locale: const Locale('en'),
+                localizationsDelegates: L10n.localizationsDelegates,
+                supportedLocales: L10n.supportedLocales,
+                home: CourseInvitePage(
+                  courseId,
+                  courseCreationCompleter: creation,
+                ),
+              ),
+            ),
+          );
+          // Never shown, not even while loading.
+          for (var i = 0; i < 5; i++) {
+            expect(find.text('Require analytics access to join'), findsNothing);
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          expect(find.byType(CourseInvitePage), findsOneWidget);
+          expect(find.text('Require analytics access to join'), findsNothing);
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 31));
+        },
+        () => MockClient(
+          (_) async =>
+              http.Response('{"errors":[{"message":"Not Found"}]}', 404),
+        ),
+      );
+    });
+  }
 }

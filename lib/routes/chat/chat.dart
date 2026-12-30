@@ -23,11 +23,13 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
@@ -51,7 +53,10 @@ import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
+import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -66,14 +71,18 @@ import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -103,12 +112,15 @@ import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_resp
 import 'package:fluffychat/routes/chat/events/speech_to_text/stt_token_enrichment.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streamed_stt_embed.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/message_read_aloud_controller.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/show_token_feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/token_info_feedback_request.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
+import 'package:fluffychat/routes/chat/recording_result.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/chat/scroll_target_move.dart';
 import 'package:fluffychat/routes/chat/send_refused_dialog.dart';
@@ -139,8 +151,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
 import 'package:fluffychat/widgets/star_rain_widget.dart';
 import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
-import '../../utils/localized_exception_extension.dart';
 import 'send_file_dialog.dart';
+import 'send_file_failure.dart';
 import 'send_location_dialog.dart';
 
 // #Pangea
@@ -241,9 +253,14 @@ class ChatPageWithRoom extends StatefulWidget {
 }
 
 class ChatController extends State<ChatPageWithRoom>
-    with WidgetsBindingObserver, AnalyticsUpdater
+    with WidgetsBindingObserver
     implements MessageToolbarHost {
   // #Pangea
+  /// Resolved once, in [initState], and never from `context` again: a send's
+  /// analytics land after the learner may have left the chat, and a disposed
+  /// State has no `context` (#8834).
+  late final AnalyticsDataService _analyticsDataService;
+
   @override
   ChatController? get chatController => this;
 
@@ -512,20 +529,10 @@ class ChatController extends State<ChatPageWithRoom>
     final shareItems = widget.shareItems;
     if (shareItems == null || shareItems.isEmpty) return;
     if (!room.otherPartyCanReceiveMessages) {
-      final theme = Theme.of(context);
       // #Pangea
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(
-          backgroundColor: theme.colorScheme.errorContainer,
-          closeIconColor: theme.colorScheme.onErrorContainer,
-          content: Text(
-            L10n.of(context).otherPartyNotLoggedIn,
-            style: TextStyle(color: theme.colorScheme.onErrorContainer),
-          ),
-          showCloseIcon: true,
-        ),
-        assertive: true,
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showErrorSnackBar(L10n.of(context).otherPartyNotLoggedIn);
       // Pangea#
       return;
     }
@@ -581,10 +588,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Whether Enter sends the message; Shift+Enter always adds a new line.
+  /// Fixed per device since the Chats settings page was retired (#9791): on
+  /// for computers, off for phones and tablets, in the app or a browser, where
+  /// Return adds a new line and the send button sends.
+  bool get _sendsOnEnter => !PlatformInfos.isPhoneOrTabletSystem;
+
   KeyEventResult _customEnterKeyHandling(FocusNode node, KeyEvent evt) {
     if (!HardwareKeyboard.instance.isShiftPressed &&
         evt.logicalKey.keyLabel == 'Enter' &&
-        AppSettings.sendOnEnter.value) {
+        _sendsOnEnter) {
       if (evt is KeyDownEvent) {
         // #Pangea
         // send();
@@ -641,6 +654,9 @@ class ChatController extends State<ChatPageWithRoom>
     super.initState();
 
     sendingClient = Matrix.of(context).client;
+    // #Pangea
+    _analyticsDataService = Matrix.of(context).analyticsDataService;
+    // Pangea#
     final lastEventThreadId =
         room.lastEvent?.relationshipType == RelationshipTypes.thread
         ? room.lastEvent?.relationshipEventId
@@ -750,42 +766,25 @@ class ChatController extends State<ChatPageWithRoom>
         MatrixState.pangeaController.userController.userL2?.langCodeShort;
     if (timeline == null || l2 == null) return;
 
-    // The timeline's own head, not the sync payload: the listener used to
+    // Read from the timeline, not the sync payload: the listener used to
     // require the sync batch's event to equal the timeline head, and lost the
     // message whenever the timeline hadn't absorbed it yet.
-    final event = timeline.events.firstOrNull;
-    if (event == null) return;
-    if (event.type != EventTypes.Message) return;
-    if (event.messageType != MessageTypes.Text) return;
-    if (event.redacted || !event.status.isSynced) return;
-
-    final pangeaMessageEvent = PangeaMessageEvent(
-      event: event,
-      timeline: timeline,
-      ownMessage: event.senderId == Matrix.of(context).client.userID,
+    final trigger = ChatTutorialTrigger.find(
+      timeline,
+      targetLanguage: l2,
+      userId: Matrix.of(context).client.userID,
+      isWritingMessage: _isWritingMessage,
     );
+    if (trigger == null) return;
 
-    final msgLang = pangeaMessageEvent.correctedSent?.langCode.split('-').first;
-
-    if (msgLang != l2) return;
-
-    final newTokens = TokensUtil.instance.getNewTokensByEvent(
-      pangeaMessageEvent,
-    );
-    if (newTokens.isEmpty) return;
-    final newTokenText = newTokens.first;
-    final token = pangeaMessageEvent.correctedSent?.tokens?.firstWhereOrNull(
-      (t) => newTokenText == t.text,
-    );
-    if (token == null) return;
-
-    _startAssistanceTutorialSequence(event, token);
+    _startAssistanceTutorialSequence(trigger.event, trigger.token);
   }
 
   /// Registers what this chat can put on screen. Each launcher owns its own
   /// preparation, so the controller never has to know which host does what and
   /// this class grows no per-tutorial switch. See [TutorialLauncher].
   void _registerTutorialLaunchers() {
+    if (!_hostsChatTutorials) return;
     tutorialOverlayController
       ..registerLauncher(
         TutorialEnum.readingAssistance,
@@ -844,12 +843,26 @@ class ChatController extends State<ChatPageWithRoom>
     final token = tutorialToken;
     if (!mounted || event == null || token == null) return;
 
+    // Requested with an empty message box but launched later, from the queue
+    // behind another sequence, after the learner began to write. Given up, not
+    // left waiting: an active sequence is never requested again, and the
+    // emptied box asks for it afresh. Progress is kept.
+    if (_isWritingMessage) {
+      tutorialOverlayController.releaseSequence(
+        TutorialSequences.chatTutorialSequence,
+      );
+      return;
+    }
+
     inputFocus.unfocus();
     if (isToolbarOpen) {
       clearSelectedEvents();
       await Future.delayed(FluffyThemes.animationDuration);
       if (!mounted) return;
     }
+    // Requested before a call's panel came over this chat: it stays queued
+    // and launches when a host next asks, never over the call.
+    if (_callPanelShowing) return;
 
     tutorialOverlayController.launchTutorial(
       context: context,
@@ -874,7 +887,7 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> _launchWritingAssistanceTutorial() async {
-    if (!mounted) return;
+    if (!mounted || _callPanelShowing) return;
     tutorialOverlayController.launchTutorial(
       context: context,
       tutorial: TutorialModel(
@@ -903,9 +916,36 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// Shows the current goal when the header shows none: once a role is taken,
+  /// or once the activity plan has loaded.
   void _activityRolesListener() {
+    // Part payments are read through the plan's goals, so a chat opened
+    // before the plan landed has none noted yet.
+    _onGoalProgress();
     if (activeGoalNotifier.value != null || room.currentGoal == null) return;
     activeGoalNotifier.value = room.currentGoal;
+  }
+
+  /// What each of the learner's unearned goals had paid in part when last
+  /// seen, by goal id. Kept because an earned goal's progress has already
+  /// left the room's state by the time it is celebrated.
+  final Map<String, int> _goalXpPaidInPart = {};
+
+  void _onGoalProgress() => _goalXpPaidInPart.addAll(room.ownGoalXpPaidInPart);
+
+  /// Bursts what earning the goals paid, outward from the header's
+  /// diamonds (#10084). That is less than a goal's whole XP when some was
+  /// paid as it filled.
+  void _burstGoalXp(Set<ActivityRoleGoal> goals) {
+    if (!GoalHeaderSessionXp.shows(room)) return;
+    for (final goal in goals) {
+      PointsGainedAnimation.show(
+        ActivitySessionConstants.goalMenuStarTargetId(goal.id),
+        room.goalXpOnEarning(_goalXpPaidInPart[goal.id] ?? 0),
+        tag: 'goal_points',
+        outward: true,
+      );
+    }
   }
 
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
@@ -919,29 +959,17 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    final completer = Completer();
-    GoalStarAnimation.show(
-      context,
-      overlayKey: "goal-completion-star-${widget.room.id}",
-      startTarget: ChoreoConstants.inputTransformTargetKey,
-      endTarget: ActivitySessionConstants.goalMenuStarTargetId(visibleGoal.id),
-      onClose: () => completer.complete(),
-    );
-
-    await completer.future.timeout(
-      Duration(seconds: 15),
-      onTimeout: () {
-        // silent-ok: with frames off (a hidden tab or a backgrounded app) the
-        // star can't fly until the learner comes back, so the wait is expected.
-        if (!WidgetsBinding.instance.framesEnabled) return;
-        ErrorHandler.logError(
-          e: "Goal completion star animation timeout",
-          data: {},
-          level: SentryLevel.warning,
-        );
-      },
-    );
-
+    // An earned goal is celebrated where it is shown (#10084): its diamond
+    // fills, then pulses as its XP bursts, and only then does the next goal
+    // take over.
+    // With reduced motion nothing rises or pulses, so there is nothing to
+    // wait for.
+    final still = MediaQuery.disableAnimationsOf(context);
+    if (!still) await Future.delayed(FillingGoalDiamond.rise);
+    if (!mounted) return;
+    _burstGoalXp(goals);
+    if (!still) await Future.delayed(FillingGoalDiamond.pulse);
+    if (!mounted) return;
     activeGoalNotifier.value = room.currentGoal;
   }
 
@@ -972,7 +1000,26 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// A call's panel covers this chat: the chat tutorial and the message
+  /// toolbar must not open over it. They are not marked done, so they still
+  /// come once the call is gone.
+  bool get _callPanelShowing =>
+      callPanelCovers(
+        roomId,
+        Matrix.of(context).activeCall.value,
+        docksUnderGoals: room.docksCallUnderGoals,
+      ) ||
+      botCallPanelCovers(roomId, docksUnderGoals: room.docksCallUnderGoals);
+
+  /// Whether this chat shows the chat tutorial sequence. A Medium session
+  /// turns off message translation and writing help, the very tools the
+  /// sequence teaches, so none of it runs there: it waits, with its progress
+  /// kept, for the learner's next chat outside Medium.
+  bool get _hostsChatTutorials => room.playLevel != PlayLevel.medium;
+
   bool get _canLaunchTutorialSequence {
+    if (_callPanelShowing) return false;
+    if (!_hostsChatTutorials) return false;
     // This trigger — a message carrying a word new to the learner — is the
     // reading-assistance step's own moment. Once that step is seen, the rest of
     // the sequence resumes from its own surfaces (the toolbar, the input bar),
@@ -991,6 +1038,16 @@ class ChatController extends State<ChatPageWithRoom>
 
     return true;
   }
+
+  /// Set while [send] moves the text out of the message box and into the
+  /// timeline. For those few awaits the box is empty and the sent message is
+  /// not in the timeline yet, so without this the learner would look idle and
+  /// the tutorial would start on the previous message in the middle of a send.
+  bool _placingSentMessage = false;
+
+  /// The chat tutorial never starts over a message being written (#10391).
+  bool get _isWritingMessage =>
+      sendController.text.isNotEmpty || _placingSentMessage;
 
   void _startAssistanceTutorialSequence(Event event, PangeaToken token) {
     if (!_canLaunchTutorialSequence) return;
@@ -1072,6 +1129,16 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.addListener(_activityConfettiListener);
 
     activeGoalNotifier = ValueNotifier(room.currentGoal);
+    // A new current goal starts cut short again in the goal band.
+    activeGoalNotifier.addListener(
+      () => activityController.goalTextExpanded.value = false,
+    );
+    // The next goal's hint waits for the header to move on to that goal.
+    activeGoalNotifier.addListener(_onGoalHint);
+    // With no plan held yet there is no current goal to show: it is read
+    // again once the plan lands, or a waiting hint would have no goal to
+    // open for.
+    ActivityPlanRepo.instance.addListener(_activityRolesListener);
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -1097,6 +1164,16 @@ class ChatController extends State<ChatPageWithRoom>
         .goalCompletionStream
         .stream
         .listen(_goalCompletionListener);
+
+    choreographer.orchestratorController.awardedGoalsVersion.addListener(
+      _onGoalProgress,
+    );
+    _onGoalProgress();
+
+    final hint = choreographer.orchestratorController.hint;
+    hint.addListener(_onGoalHint);
+    // A hint already waiting when the chat opens shows too.
+    _onGoalHint();
 
     _activityRolesSubscription?.cancel();
     // Role state only: the listener reads [Room.currentGoal], which resolves
@@ -1444,6 +1521,11 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.removeListener(
       _activityConfettiListener,
     );
+    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
+    ActivityPlanRepo.instance.removeListener(_activityRolesListener);
+    choreographer.orchestratorController.awardedGoalsVersion.removeListener(
+      _onGoalProgress,
+    );
     choreographer.dispose();
     activityController.dispose();
     readAloudController.dispose();
@@ -1460,6 +1542,7 @@ class ChatController extends State<ChatPageWithRoom>
     scrollableNotifier.dispose();
     TokensUtil.instance.clearNewTokenCache();
     _goalCompletionSubscription?.cancel();
+    goalHintOpen.dispose();
     _activityRolesSubscription?.cancel();
     _unregisterTutorialLaunchers();
     // Nothing can show the remaining steps once this chat is gone. Progress is
@@ -1618,7 +1701,13 @@ class ChatController extends State<ChatPageWithRoom>
     pendingText = '';
 
     choreographer.clearSuggestions();
-    final tempEventId = await sendFakeMessage(edit, reply);
+    final String? tempEventId;
+    _placingSentMessage = true;
+    try {
+      tempEventId = await sendFakeMessage(edit, reply);
+    } finally {
+      _placingSentMessage = false;
+    }
     if (!inputFocus.hasFocus) {
       inputFocus.requestFocus();
     }
@@ -1749,7 +1838,7 @@ class ChatController extends State<ChatPageWithRoom>
             ErrorHandler.logError(
               e: Exception('msgEventId is null'),
               s: StackTrace.current,
-              data: sendFailureData,
+              data: {...sendFailureData, ...room.sendFailureData(tempEventId)},
             );
             return;
           }
@@ -1765,13 +1854,32 @@ class ChatController extends State<ChatPageWithRoom>
             }
             return;
           }
-          final refusal = ModerationRefusal.fromError(err);
-          ErrorHandler.logError(
-            e: err,
-            s: s,
-            data: sendFailureData,
-            level: refusal != null ? SentryLevel.info : null,
+          final protectedRefusal = ProtectedRefusal.fromError(
+            err,
+            courseIds: room.protectedOwners,
           );
+          if (protectedRefusal != null) {
+            ErrorHandler.logError(
+              e: err,
+              s: s,
+              data: sendFailureData,
+              level: SentryLevel.info,
+            );
+            if (mounted) {
+              showAdaptiveDialog(
+                context: context,
+                builder: (context) => SendRefusedDialog(
+                  message: protectedRefusal.message(
+                    L10n.of(context),
+                    viewer: room.client.userID,
+                  ),
+                ),
+              );
+            }
+            return;
+          }
+          ErrorHandler.logError(e: err, s: s, data: sendFailureData);
+          final refusal = ModerationRefusal.fromError(err);
           if (refusal != null) {
             unawaited(
               _returnRefusedMessage(
@@ -1896,11 +2004,10 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
-  Future<void> onVoiceMessageSend(
-    String path,
-    int duration,
-    List<int> waveform,
-    String? fileName, {
+  /// Returns whether the message was sent. When it was not, the learner has
+  /// been told why.
+  Future<bool> onVoiceMessageSend(
+    Future<RecordingResult?> recording, {
     // #Pangea
     // Phase-2 D8: when the streaming path sends a (possibly edited) transcript,
     // it hands the settled D9 provenance here so the send SKIPS re-transcribing
@@ -1959,23 +2066,24 @@ class ChatController extends State<ChatPageWithRoom>
           message: L10n.of(context).unsupportedAndroidVersionLong,
           okLabel: L10n.of(context).close,
         );
-        return;
+        return false;
       }
     }
-    // Pangea#
 
-    final audioFile = XFile(path);
-
-    final bytesResult = await showFutureLoadingDialog(
-      context: context,
-      future: audioFile.readAsBytes,
+    final recorded = await recording;
+    if (recorded == null) return false;
+    final bytes = recorded.wav;
+    // Every voice message carries its length, so speaking minutes can count it:
+    // when the recorder reported none, it is read from the recorded WAV itself.
+    final lengthMs = voiceMessageDurationMs(
+      reported: recorded.milliseconds,
+      bytes: bytes,
     );
-    final bytes = bytesResult.result;
-    if (bytes == null) return;
+    // Pangea#
 
     final file = MatrixAudioFile(
       bytes: bytes,
-      name: fileName ?? audioFile.path,
+      name: 'recording${DateTime.now().microsecondsSinceEpoch}.wav',
     );
 
     // #Pangea
@@ -2034,64 +2142,28 @@ class ChatController extends State<ChatPageWithRoom>
         : null;
     // Pangea#
 
-    // #Pangea
-    // room
-    final eventId = await room
-        // Pangea#
-        .sendFileEvent(
-          file,
-          // #Pangea
-          // inReplyTo: replyEvent,
-          inReplyTo: reply,
-          // Pangea#
-          threadRootEventId: activeThreadId,
-          extraContent: {
-            'info': {...file.info, 'duration': duration},
-            'org.matrix.msc3245.voice': {},
-            'org.matrix.msc1767.audio': {
-              'duration': duration,
-              'waveform': waveform,
-            },
-            // #Pangea
-            'speaker_l1': voiceLangs.speakerL1,
-            // For a streamed send, the spoken (target) language is the gated
-            // language the relay transcribed in, captured at recording start —
-            // not the (possibly since-changed) send-time L2 setting. The batch
-            // path keeps the send-time value (its ASR runs at send time).
-            'speaker_l2': streamedTranscript?.langCode ?? voiceLangs.speakerL2,
-            MessageConstants.userStt: ?userSttJson,
-            // Pangea#
-          },
-        )
-        // #Pangea
-        // .catchError((e) {
-        .catchError((e, s) {
-          ErrorHandler.logError(
-            e: e,
-            s: s,
-            data: {'roomId': roomId, 'file': file.name},
-          );
-          // Pangea#
-          // #Pangea
-          scaffoldMessenger.showSnackBarAnnounced(
-            SnackBar(content: Text((e as Object).toLocalizedString(context))),
-            assertive: true,
-          );
-          // Pangea#
-          return null;
-        });
-    // #Pangea
-    // setState(() {
-    //   replyEvent = null;
-    // });
-    if (eventId == null) {
-      ErrorHandler.logError(
-        e: Exception('eventID null in voiceMessageAction'),
-        s: StackTrace.current,
-        data: {'roomId': roomId},
-      );
-      return;
-    }
+    final eventId = await room.sendVoiceMessage(
+      file,
+      scaffoldMessenger: scaffoldMessenger,
+      inReplyTo: reply,
+      threadRootEventId: activeThreadId,
+      extraContent: {
+        'info': {...file.info, 'duration': lengthMs},
+        'org.matrix.msc3245.voice': {},
+        'org.matrix.msc1767.audio': {
+          'duration': lengthMs,
+          'waveform': recorded.waveform,
+        },
+        'speaker_l1': voiceLangs.speakerL1,
+        // For a streamed send, the spoken (target) language is the gated
+        // language the relay transcribed in, captured at recording start —
+        // not the (possibly since-changed) send-time L2 setting. The batch
+        // path keeps the send-time value (its ASR runs at send time).
+        'speaker_l2': streamedTranscript?.langCode ?? voiceLangs.speakerL2,
+        MessageConstants.userStt: ?userSttJson,
+      },
+    );
+    if (eventId == null) return false;
 
     // Best-effort dosage envelope for the voice send — the EXISTENCE half of
     // speaking (#104). It reports only that the message exists (and, via the
@@ -2140,7 +2212,7 @@ class ChatController extends State<ChatPageWithRoom>
     // The DURATION half of speaking (admin-dash-api#150 / #104). For a DM / 1:1 /
     // bot room the server's OTHER populate path — a teacher-token read of the
     // course session room's `m.audio` — cannot see this message, so the
-    // `content.info.duration` the client holds right here (`duration`, the same
+    // `content.info.duration` the client holds right here (`lengthMs`, the same
     // value embedded in `info` above) is the ONLY place that magnitude exists.
     // Reported on the SAME audio-signals lane as a `voice_messages` row keyed by
     // the SAME `m.audio` event id ([eventId]) the envelope above and the `pvm`
@@ -2153,7 +2225,7 @@ class ChatController extends State<ChatPageWithRoom>
     DosageAudioSignals.recordVoiceMessage(
       msgId: eventId,
       roomId: capturedRoomId,
-      durationMs: duration,
+      durationMs: lengthMs,
       userId: capturedClientUserId,
       accessToken: capturedRoom.client.accessToken,
     );
@@ -2201,8 +2273,7 @@ class ChatController extends State<ChatPageWithRoom>
         );
       }
     }
-    // Pangea#
-    return;
+    return true;
   }
 
   /// Thin wiring for the decoupled voice send's background half: builds the
@@ -2286,7 +2357,7 @@ class ChatController extends State<ChatPageWithRoom>
   //   }
   // }
   void _inputFocusListener() {
-    if (!inputFocus.hasFocus) return;
+    if (!inputFocus.hasFocus || !_hostsChatTutorials) return;
     if (!tutorialOverlayController.isCurrentTutorial(
       TutorialEnum.writingAssistance,
     )) {
@@ -2517,7 +2588,8 @@ class ChatController extends State<ChatPageWithRoom>
       // Resend the failed send AND emit the dosage envelope for it once it
       // lands: emitForResend resends, then counts the learner's own text (reply
       // fallback stripped) under the RESOLVED event id — skipping file/media
-      // resends and edit replacements. Fire-and-forget, never blocks the retry.
+      // resends and edit replacements, except a voice message, which records its
+      // speaking duration. Fire-and-forget, never blocks the retry.
       unawaited(DosageMessageSignals.emitForResend(event).catchError((_) {}));
     }
     final allEditEvents = event
@@ -2543,6 +2615,14 @@ class ChatController extends State<ChatPageWithRoom>
     // });
     // Pangea#
     inputFocus.requestFocus();
+  }
+
+  /// Scrolls up to the activity's photo or video, which sits with the plan
+  /// at the top of the chat (#9929).
+  void jumpToActivityMedia() {
+    activityController.setShowDropdown(false);
+    final plan = room.getState(PangeaEventTypes.activityPlan);
+    if (plan is Event) scrollToEventId(plan.eventId, highlightEvent: false);
   }
 
   // #Pangea
@@ -2945,6 +3025,9 @@ class ChatController extends State<ChatPageWithRoom>
     // }
     final text = sendController.text;
     if (text.isNotEmpty) readAloudController.stopAndClear();
+    // An emptied message box (sent or cleared) is a re-ask for the chat
+    // tutorial, which said "not yet" while the learner was mid-message.
+    if (text.isEmpty) _maybeStartChatTutorialSequence();
     // Pangea#
     _storeInputTimeoutTimer?.cancel();
     _storeInputTimeoutTimer = Timer(_storeInputTimeout, () async {
@@ -3008,6 +3091,8 @@ class ChatController extends State<ChatPageWithRoom>
     // #Pangea
     // sendController.text = pendingText;
     sendController.setSystemText(pendingText, EditTypeEnum.other);
+    // The record of the text just dropped goes with it (#10060).
+    if (pendingText.isEmpty) choreographer.clearWritingAssistance();
     // Pangea#
     pendingText = '';
     // #Pangea
@@ -3078,6 +3163,7 @@ class ChatController extends State<ChatPageWithRoom>
     // Shared with the message select overlay's semantics gate (#8721): a
     // message this returns on must announce no select button.
     if (!event.canOpenToolbar) return;
+    if (_callPanelShowing) return;
 
     // Close emoji picker, if open
     if (showEmojiPicker) {
@@ -3211,7 +3297,11 @@ class ChatController extends State<ChatPageWithRoom>
 
       final langCode = originalSent.langCode.split('-').first;
       _showAnalyticsFeedback(constructs, eventId, langCode);
-      addAnalytics(constructs, eventId, langCode);
+      _analyticsDataService.updateService.addAnalytics(
+        eventId,
+        constructs,
+        langCode,
+      );
     }
   }
 
@@ -3284,14 +3374,19 @@ class ChatController extends State<ChatPageWithRoom>
         context,
         openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
           context: context,
-          cardToShow: SpanCard(
-            controller: _spanCardOverlayController,
-            maxHeight: slot.cardMaxHeight,
+          cardToShow: WritingAssistancePopupFrame(
+            slot: slot,
+            builder: (cardMaxHeight) => SpanCard(
+              controller: _spanCardOverlayController,
+              maxHeight: cardMaxHeight,
+            ),
           ),
           displayDetails: PositionedOverlayDisplayDetails(
             overlayKey: overlayKey,
             maxHeight: slot.maxHeight,
             maxWidth: slot.maxWidth,
+            // The frame draws the container, so it can resize it.
+            addBorder: false,
             transformTargetId: ChoreoConstants.inputTransformTargetKey,
             ignorePointer: true,
             // Taps outside the card still reach the input field and other
@@ -3321,15 +3416,20 @@ class ChatController extends State<ChatPageWithRoom>
       context,
       openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
         context: context,
-        cardToShow: SuggestionCard(
-          controller: choreographer.orchestratorController,
-          popupManager: _spanCardOverlayController,
-          maxHeight: slot.cardMaxHeight,
+        cardToShow: WritingAssistancePopupFrame(
+          slot: slot,
+          builder: (cardMaxHeight) => SuggestionCard(
+            controller: choreographer.orchestratorController,
+            popupManager: _spanCardOverlayController,
+            maxHeight: cardMaxHeight,
+          ),
         ),
         displayDetails: PositionedOverlayDisplayDetails(
           overlayKey: overlayKey,
           maxHeight: slot.maxHeight,
           maxWidth: slot.maxWidth,
+          // The frame draws the container, so it can resize it.
+          addBorder: false,
           transformTargetId: ChoreoConstants.inputTransformTargetKey,
           ignorePointer: true,
           // Taps outside the card still reach the input field, but taps on the
@@ -3342,6 +3442,20 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Whether the hint strip in the message bar is showing (#10084).
+  final ValueNotifier<bool> goalHintOpen = ValueNotifier(false);
+
+  /// A hint that has just arrived opens by itself; put away, it stays away
+  /// until the orchestrator writes another.
+  /// Whether a hint is waiting for the goal the header shows.
+  bool get _goalHintShows => OrchestratorController.hintShows(
+    hint: choreographer.orchestratorController.hint.value,
+    shownGoalId: activeGoalNotifier.value?.id,
+    currentGoalId: room.currentGoal?.id,
+  );
+
+  void _onGoalHint() => goalHintOpen.value = _goalHintShows;
+
   Future<void> onManualWritingAssistance() =>
       _onRequestWritingAssistance(manual: true);
 
@@ -3353,6 +3467,16 @@ class ChatController extends State<ChatPageWithRoom>
     bool autosend = false,
     String? feedback,
   }) async {
+    // Nothing to check in an empty composer: the lightbulb only opens and
+    // closes the hint, so no language warning comes first.
+    if (choreographer.assistanceState == AssistanceStateEnum.hinting) {
+      // Opening follows the same rule as a hint that opens by itself, so
+      // the lightbulb cannot open the next goal's hint while the earned
+      // one is still being celebrated.
+      if (manual) goalHintOpen.value = !goalHintOpen.value && _goalHintShows;
+      return;
+    }
+
     if (shouldShowLanguageMismatchPopupByActivity) {
       return showLanguageMismatchPopup(manual: manual, autosend: autosend);
     }
@@ -3414,17 +3538,17 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    // If assistance is complete, but the user manually requests corrections,
-    // update the feedback to say that the message still contains errors
+    // A tap on the check button after a check has finished: see
+    // Choreographer.recheckWritingAssistance for what it runs.
     if (feedback == null &&
         manual &&
         assistanceState == AssistanceStateEnum.igcComplete) {
-      feedback = ChoreoConstants.incorrectCompleteIgcFeedback;
+      await choreographer.recheckWritingAssistance();
+    } else if (feedback == null) {
+      await choreographer.requestWritingAssistance(manual: manual);
+    } else {
+      await choreographer.rerunWithFeedback(feedback);
     }
-
-    feedback == null
-        ? await choreographer.requestWritingAssistance(manual: manual)
-        : await choreographer.rerunWithFeedback(feedback);
 
     // The run outlives the chat when the learner leaves mid-request, and a
     // disposed State has no context for the card, the composer focus, or a

@@ -21,6 +21,7 @@ import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 /// An account that is not the one [FakeMatrixApi] logs in as.
 const _otherUserId = '@other:fakeServer.notExisting';
@@ -46,21 +47,12 @@ class _PublicProfileApi extends FakeMatrixApi {
   }
 }
 
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 /// What reaches the server when a star total is published (#8438).
 ///
 /// The published total is a high-water mark: it is raised, never lowered, and
 /// a publish that changes nothing must not happen at all — the count is
 /// recomputed on every sweep, so a writer that published each recount would PUT
-/// the whole profile continuously. See profile.instructions.md.
+/// the whole profile continuously. See public-profile.instructions.md.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
@@ -124,7 +116,7 @@ void main() {
       password: '1234',
     );
 
-    controller = PangeaController(matrixState: _FakeMatrixState(client));
+    controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
   });
 

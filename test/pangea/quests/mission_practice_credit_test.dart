@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'can_do_totals_fixture.dart';
 
 /// Practice outside any session counts toward every Mission whose word list
 /// holds the practised word, whether or not the learner ever wrote it in a
@@ -37,7 +38,7 @@ void main() {
   });
 
   test('a Mission adds word-list practice to its activity XP', () {
-    final quest = resolveProgression(
+    final quest = resolveFor(
       outlines: [outline()],
       xpByActivity: const {'a1': 30},
       practiceXpByLemma: const {'casa': 5, 'viaje': 7},
@@ -47,7 +48,7 @@ void main() {
   });
 
   test('a word on two Missions\' lists counts toward both', () {
-    final quest = resolveProgression(
+    final quest = resolveFor(
       outlines: [outline()],
       xpByActivity: const {},
       practiceXpByLemma: const {'familia': 10},
@@ -58,7 +59,7 @@ void main() {
 
   test('word-list practice alone can complete a Mission and move the '
       'anchor', () {
-    final quest = resolveProgression(
+    final quest = resolveFor(
       outlines: [outline(xpToComplete: 20)],
       xpByActivity: const {},
       practiceXpByLemma: const {'casa': 20},
@@ -112,7 +113,7 @@ void main() {
   });
 
   test('only wrong answers leave a Mission at zero, not below (#9607)', () {
-    final quest = resolveProgression(
+    final quest = resolveFor(
       outlines: [outline()],
       xpByActivity: const {},
       practiceXpByLemma: MissionXpCache.practiceXpByLemmaOf([

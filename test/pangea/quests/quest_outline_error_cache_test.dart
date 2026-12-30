@@ -69,6 +69,42 @@ void main() {
       },
     );
 
+    test('an app start with many courses reads a few at a time, and a course '
+        'opened meanwhile goes next', () async {
+      final reads = <String, Completer<Result<QuestOutline>>>{};
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) =>
+          (reads[courseRoomId!] = Completer()).future;
+
+      final rooms = [for (var i = 0; i < 41; i++) '!course$i'];
+      final outlines = [
+        for (final room in rooms)
+          QuestRepo.outline('quest-1', courseRoomId: room),
+      ];
+      expect(reads.keys, rooms.take(QuestRepo.maxOutlineReads));
+
+      final opened = QuestRepo.outline('quest-1', courseRoomId: '!course10');
+      const answer = QuestOutline(quest: quest, groups: []);
+      reads['!course0']!.complete(Result.value(answer));
+      await outlines.first;
+      await pumpEventQueue();
+      expect(reads.keys.last, '!course10');
+
+      // Every course is read once and answered.
+      while (reads.values.any((read) => !read.isCompleted)) {
+        expect(
+          reads.values.where((read) => !read.isCompleted).length,
+          lessThanOrEqualTo(QuestRepo.maxOutlineReads),
+        );
+        reads.values
+            .firstWhere((read) => !read.isCompleted)
+            .complete(Result.value(answer));
+        await pumpEventQueue();
+      }
+      expect((await opened).isValue, isTrue);
+      expect((await Future.wait(outlines)).every((o) => o.isValue), isTrue);
+      expect(reads, hasLength(41));
+    });
+
     test('a confirmed 404 is cached — later calls do not refetch', () async {
       QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
         buildCalls++;

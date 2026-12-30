@@ -81,8 +81,19 @@ class TutorialOverlayController {
 
   bool get hasActiveSequence => _activeSequence != null;
 
+  /// No sequence running and none queued: what a surface that gave way to
+  /// tutorials waits for. Checking [hasActiveSequence] alone lets it in
+  /// between a sequence that ends and the next queued one starting.
+  bool get isIdle => _activeSequence == null && _queue.isEmpty;
+
+  /// Ticks after a sequence ends, once anything queued behind it has had its
+  /// turn to start, so a listener that gave way to a tutorial can check
+  /// [isIdle] again.
+  ValueListenable<int> get sequenceEnded => _sequenceEnded;
+  final ValueNotifier<int> _sequenceEnded = ValueNotifier(0);
+
   /// The catalog identity of the running sequence — what the card reads for
-  /// its title and Skip control. Null while nothing runs, or for a sequence
+  /// its Skip control. Null while nothing runs, or for a sequence
   /// the catalog does not know (a test's).
   TutorialSequenceKind? get activeSequenceKind =>
       TutorialSequenceKind.of(_activeSequence);
@@ -208,6 +219,11 @@ class TutorialOverlayController {
   /// reaches first. Without it, the second host to register and then leave would
   /// take the first host's registration with it, and nothing could launch the
   /// greeting again.
+  /// Whether any surface can put [tutorial] on screen right now.
+  @visibleForTesting
+  bool hasLauncher(TutorialEnum tutorial) =>
+      _launchers[tutorial]?.isNotEmpty ?? false;
+
   void unregisterLauncher(
     TutorialEnum tutorial,
     TutorialLauncher launcher, {
@@ -338,6 +354,17 @@ class TutorialOverlayController {
       return;
     }
 
+    // A resumed or newly started tutorial whose step has nothing to show this
+    // learner starts past it. Done here, before the overlay, rather than by
+    // forwarding: a forward from inside a launch cannot relaunch. Within this
+    // tutorial only; a skipped last step is left to show. Saved as seen, but
+    // not reported as a completed step: the learner never saw it.
+    while (_state.model.stepIndex < tutorial.tutorialType.stepCount - 1 &&
+        tutorial.dataAt(_state.model.stepIndex).skip?.call() == true) {
+      _progress.saveProgress(tutorial.tutorialType, _state.model.stepIndex + 1);
+      _state.dispatch(ForwardTutorialEvent());
+    }
+
     // Already done before it could show: end the sequence before an overlay
     // exists, whose first build would find nothing to show (CLIENT-EN9,
     // #9760). Last step only: a later one needs a relaunch, and this runs
@@ -369,7 +396,7 @@ class TutorialOverlayController {
     // Subsequent tutorials in the sequence reuse this overlay so that the
     // blocking dark layer is never removed between steps.
     // The kind is captured at entry creation: the entry lives exactly as long
-    // as its sequence, so it can never show another sequence's title.
+    // as its sequence, so it never reads another sequence's Skip rule.
     final sequenceKind = activeSequenceKind;
     final entry = OverlayEntry(
       builder: (overlayContext) {
@@ -404,7 +431,12 @@ class TutorialOverlayController {
   void setTutorialTransitioning(bool isTransitioning) =>
       _state.dispatch(TutorialTransitionEvent(isTransitioning));
 
-  void forwardTutorial() {
+  void forwardTutorial() => _forward(leavingShownStep: true);
+
+  /// [leavingShownStep] is false when the step being left was passed over
+  /// with nothing to show: it is saved as seen, but not reported as a
+  /// completed step, since the learner never saw it.
+  void _forward({required bool leavingShownStep}) {
     final couldGoForward = _state.canGoForward;
 
     final previousType = _state.tutorialType;
@@ -412,7 +444,12 @@ class TutorialOverlayController {
     if (previousType == null) return;
 
     _progress.saveProgress(previousType, previousStepIndex + 1);
-    GoogleAnalytics.completeTutorialStep(previousType.name, previousStepIndex);
+    if (leavingShownStep) {
+      GoogleAnalytics.completeTutorialStep(
+        previousType.name,
+        previousStepIndex,
+      );
+    }
 
     _state.dispatch(ForwardTutorialEvent());
     // Whatever the previous step was waiting for, it is done waiting.
@@ -420,6 +457,14 @@ class TutorialOverlayController {
 
     if (!couldGoForward) {
       _endSequence();
+      return;
+    }
+
+    // A step with nothing to show this learner is passed straight over.
+    final next = _state.model.activeTutorial;
+    if (next != null &&
+        next.dataAt(_state.model.stepIndex).skip?.call() == true) {
+      _forward(leavingShownStep: false);
       return;
     }
 
@@ -476,13 +521,18 @@ class TutorialOverlayController {
     _state = TutorialOverlayStateMachine(const []);
     _activeSequence = null;
 
-    if (_queue.isEmpty) return;
-    // Post-frame, so it runs AFTER the close above: [_closeOverlay] defers
-    // removal to a post-frame callback, and they run in registration order.
-    // Draining synchronously here let the next sequence find the still-present
-    // entry, "reuse" it, insert nothing, and then have it removed underneath —
-    // leaving the machine certain a tutorial was showing while nothing was.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _drainQueue());
+    if (_queue.isNotEmpty) {
+      // Post-frame, so it runs AFTER the close above: [_closeOverlay] defers
+      // removal to a post-frame callback, and they run in registration order.
+      // Draining synchronously here let the next sequence find the
+      // still-present entry, "reuse" it, insert nothing, and then have it
+      // removed underneath — leaving the machine certain a tutorial was
+      // showing while nothing was.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _drainQueue());
+    }
+    // Registered after the drain, so listeners see a queued sequence that
+    // started as running.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _sequenceEnded.value++);
   }
 
   void _drainQueue() {

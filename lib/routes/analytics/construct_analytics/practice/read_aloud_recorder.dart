@@ -3,11 +3,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
-import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
+import 'package:fluffychat/routes/chat/recording_waveform.dart';
 
 enum ReadAloudPhase {
   idle,
@@ -61,8 +64,8 @@ typedef ReadAloudTranscribe = Future<List<String>?> Function(Uint8List wav);
 /// and says which of its words were heard. Live through the streaming relay
 /// where the target language is routed for streaming, so the words settle as
 /// they are spoken; otherwise through the batch route, so they fill in together
-/// after the recording ends (practice-exercises.instructions.md, "Speaking
-/// practice"). Transport-only and widget-free, so it is unit-tested with the
+/// after the recording ends (speaking-practice.instructions.md). Transport-only
+/// and widget-free, so it is unit-tested with the
 /// streaming session's fakes.
 class ReadAloudRecorder extends ChangeNotifier {
   ReadAloudRecorder({
@@ -117,6 +120,14 @@ class ReadAloudRecorder extends ChangeNotifier {
   /// streaming session keeps its own timeline.
   final List<double> _batchAmplitudes = <double>[];
 
+  /// The loudness of the take being recorded, 0 to 100, for the live bars.
+  List<double> get liveAmplitudes =>
+      _session?.amplitudeTimeline ?? _batchAmplitudes;
+
+  /// Redraws the live bars while the mic is on, every 100 ms as the chat's
+  /// voice-message recorder does; frames arrive faster than is worth drawing.
+  Timer? _levelTicker;
+
   /// Bumped by [start] and [cancel], so a start, stop or relay callback still
   /// in flight when the take was discarded cannot touch the next one.
   int _generation = 0;
@@ -170,7 +181,17 @@ class ReadAloudRecorder extends ChangeNotifier {
       bool opened;
       try {
         opened = await session.start();
-      } catch (_) {
+      } catch (e, s) {
+        // [StreamingSttSession.start] promises never to throw, so a throw is
+        // a fault worth seeing. The take still records on the batch route.
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'read_aloud_streaming_start_threw',
+            e: e,
+            s: s,
+            data: {},
+          ),
+        );
         opened = false;
       }
       if (_stale(generation)) {
@@ -190,11 +211,36 @@ class ReadAloudRecorder extends ChangeNotifier {
     final capture = _captureFactory();
     bool ok;
     try {
-      ok = await capture.start((frame) {
-        _pcm.add(frame);
-        _batchAmplitudes.add(pcm16FrameAmplitude(frame));
-      }, onError: (_) => _setPhase(ReadAloudPhase.failed));
-    } catch (_) {
+      ok = await capture.start(
+        (frame) {
+          _pcm.add(frame);
+          _batchAmplitudes.add(pcm16FrameAmplitude(frame));
+        },
+        onError: (Object e) {
+          // A device fault, nothing in code to fix: once a session is enough.
+          unawaited(
+            ErrorHandler.logErrorOnce(
+              key: 'read_aloud_capture_stream_error',
+              e: e,
+              data: {},
+              level: SentryLevel.warning,
+            ),
+          );
+          _setPhase(ReadAloudPhase.failed);
+        },
+      );
+    } catch (e, s) {
+      // A refused permission returns false; a throw is the recorder failing
+      // to open the mic. The learner sees the mic as unavailable either way.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'read_aloud_capture_start_threw',
+          e: e,
+          s: s,
+          data: {},
+          level: SentryLevel.warning,
+        ),
+      );
       ok = false;
     }
     if (_stale(generation)) {
@@ -242,8 +288,7 @@ class ReadAloudRecorder extends ChangeNotifier {
   Future<void> stop() async {
     if (phase != ReadAloudPhase.recording) return;
     final generation = _generation;
-    phase = ReadAloudPhase.finalizing;
-    notifyListeners();
+    _setPhase(ReadAloudPhase.finalizing);
 
     final session = _session;
     if (session != null) {
@@ -346,24 +391,22 @@ class ReadAloudRecorder extends ChangeNotifier {
   void _setPhase(ReadAloudPhase next) {
     if (_disposed) return;
     phase = next;
+    _levelTicker?.cancel();
+    _levelTicker = next == ReadAloudPhase.recording
+        ? Timer.periodic(const Duration(milliseconds: 100), (_) {
+            if (!_disposed) notifyListeners();
+          })
+        : null;
     notifyListeners();
   }
 
-  List<int>? _waveformFromAmplitudes(List<double> amps) {
-    if (amps.isEmpty) return null;
-    const waveCount = AudioPlayerWidget.wavesCount;
-    final step = amps.length < waveCount
-        ? 1
-        : (amps.length / waveCount).round();
-    return [
-      for (var i = 0; i < amps.length; i += step)
-        (amps[i] / 100 * 1024).round(),
-    ];
-  }
+  List<int>? _waveformFromAmplitudes(List<double> amps) =>
+      amps.isEmpty ? null : RecordingWaveform.fromAmplitudes(amps);
 
   @override
   void dispose() {
     _disposed = true;
+    _levelTicker?.cancel();
     final session = _session;
     _session = null;
     if (session != null) unawaited(session.teardown());

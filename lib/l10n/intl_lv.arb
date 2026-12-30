@@ -2401,8 +2401,6 @@
     "@gallery": {},
     "files": "Datnes",
     "@files": {},
-    "restricted": "Ierobežots",
-    "@restricted": {},
     "knockRestricted": "Pieklauvēt ierobežotajiem",
     "@knockRestricted": {},
     "sendCanceled": "Sūtīšana atcelta",
@@ -2858,8 +2856,6 @@
     "holdForInfo": "Nospiediet un turiet, lai uzzinātu vārda informāciju.",
     "gaTooltip": "L2 lietošana ar gramatikas palīdzību",
     "taTooltip": "L2 lietošana ar tulkošanas palīdzību",
-    "interactiveTranslatorSliderHeader": "Interaktīvais tulkotājs",
-    "interactiveGrammarSliderHeader": "Interaktīvais gramatikas pārbaudītājs",
     "waTooltip": "L2 lietošana bez palīdzības",
     "interactiveTranslator": "Tulkotāja palīdzība",
     "noIdenticalLanguages": "Lūdzu, izvēlieties atšķirīgas pamata un mērķa valodas",
@@ -2914,17 +2910,11 @@
     "paymentHistory": "Apmaksu vēsture",
     "emptyChatDownloadWarning": "Nevar lejupielādēt tukšu sarunu",
     "update": "Atjaunināt",
-    "toggleImmersionMode": "Iegremdēšanās režīms",
-    "toggleImmersionModeDesc": "Kad tas ir ieslēgts, visas ziņas tiek rādītas jūsu mērķvalodā. Šis iestatījums ir visnoderīgākais valodu apmaiņās.",
-    "itToggleDescription": "Šis valodu mācību rīks identificēs vārdus jūsu pamata valodā un palīdzēs tos tulkot jūsu mērķvalodā. Lai arī tas ir reti, AI var radīt tulkošanas kļūdas.",
-    "igcToggleDescription": "Šī valodu mācīšanās rīks identificēs bieži sastopamās pareizrakstības, gramatikas un pieturzīmju kļūdas jūsu ziņojumā un ieteiks labojumus. Lai gan tas ir reti, AI var pieļaut labojuma kļūdas.",
     "originalMessage": "Oriģinālais ziņojums",
     "sentMessage": "Nosūtītais ziņojums",
     "useType": "Izmantot veidu",
     "notAvailable": "Nav pieejams",
     "taAndGaTooltip": "L2 lietošana ar tulkošanas un gramatikas palīdzību",
-    "definitionsToolName": "Vārdu definīcijas",
-    "definitionsToolDescription": "Kad ir ieslēgts, zili pasvītroti vārdi ir klikšķināmi, lai skatītu definīcijas. Klikšķiniet uz ziņojumiem, lai piekļūtu definīcijām.",
     "welcomeBack": "Laipni atpakaļ! Ja jūs bijāt 2023-2024. gada pilotprojektā, lūdzu, sazinieties ar mums par jūsu īpašo pilotabonementu. Ja jūs esat skolotājs, kurš ir (vai jūsu iestāde ir) iegādājies licenci jūsu klasei, sazinieties ar mums par jūsu skolotāja abonementu.",
     "promotionalSubscriptionDesc": "Jums pašlaik ir uz mūžu spēkā esoša reklāmas abonēšana. Sazinieties ar support@pangea.chat, lai saņemtu palīdzību ar abonēšanas maiņu.",
     "originalSubscriptionPlatform": "Abonēšana iegādāta caur {purchasePlatform}",
@@ -3185,7 +3175,6 @@
     "defaultSubscription": "Pangea Čata abonements",
     "freeTrial": "Bezmaksas izmēģinājums",
     "total": "Kopā: ",
-    "noDataFound": "Dati nav atrasti",
     "bestCorrectionFeedback": "Tas ir pareizi!",
     "distractorFeedback": "Tas nav pilnīgi pareizi.",
     "bestAnswerFeedback": "Tas ir pareizi!",
@@ -3301,9 +3290,7 @@
     "excelFile": "Excel",
     "fileType": "Faila tips",
     "download": "Lejupielādēt",
-    "analyticsNotAvailable": "Lietotāja analītika nav pieejama",
     "downloading": "Lejupielāde...",
-    "failedFetchUserAnalytics": "Neizdevās lejupielādēt lietotāja analītiku",
     "whatIsTheMorphTag": "Kas ir {morphologicalFeature} '{wordForm}'?",
     "dataAvailable": "Datu pieejamība",
     "available": "Pieejams",
@@ -3396,24 +3383,14 @@
     "introductions": "Ievads",
     "announcements": "Paziņojumi",
     "activities": "Aktivitātes",
-    "access": "Piekļuve",
-    "howSpaceCanBeFound": "Kā šī kursa var atrast",
     "private": "Privāts",
-    "cannotBeFoundInSearch": "Nevar atrast meklēšanā",
     "public": "Publisks",
-    "visibleToCommunity": "Redzams plašākajai Pangea Chat kopienai caur \"Atrodi kursu\"",
-    "howSpaceCanBeJoined": "Kā šis kurss var tikt pievienots",
-    "canBeFoundVia": "Var atrast caur:",
-    "canBeFoundViaInvitation": "• ielūgums",
-    "canBeFoundViaCodeOrLink": "• kods vai saite",
-    "canBeFoundViaKnock": "• pieprasījums pievienoties un administratora apstiprinājums",
     "sendActivities": "Sūtīt aktivitātes",
     "directMessage": "Tiešā ziņa",
     "newDirectMessage": "Jauna tiešā ziņa",
     "speakingExercisesTooltip": "Runāšana",
     "duration": "Ilgums",
     "transcriptionFailed": "Neizdevās pārveidot audio tekstā",
-    "aUserIsKnocking": "1 lietotājs pieprasa pievienoties jūsu kursam",
     "usersAreKnocking": "{users} lietotāji pieprasa pievienoties jūsu kursam",
     "failedToFetchTranscription": "Neizdevās iegūt pārveidojumu",
     "deleteEmptySpaceDesc": "Kurss tiks dzēsts visiem dalībniekiem. Šo darbību nevar atsaukt.",
@@ -3435,9 +3412,7 @@
     "check": "Pārbaudīt",
     "unableToFindRoom": "Nav atrasta sarakste vai kurss ar šo kodu. Lūdzu, mēģiniet vēlreiz.",
     "numCompletedActivities": "Pabeigto aktivitāšu skaits",
-    "viewingAnalytics": "Skatās {visible}/{users} analītiku",
     "request": "Pieprasīt",
-    "requestAll": "Pieprasīt visu",
     "confirmMessageUnpin": "Vai tiešām vēlaties noņemt šo ziņojumu no piestiprinājuma?",
     "pending": "Gaidāms",
     "inactive": "Neaktīvs",
@@ -3445,14 +3420,11 @@
     "finishedTheActivity": "🎯 {username} pabeidza šo aktivitāti",
     "activitySummaryError": "Aktivitātes kopsavilkumi nav pieejami",
     "requestSummaries": "Pieprasīt kopsavilkumus",
-    "requestAccessTitle": "Pieprasīt analītikas piekļuvi?",
-    "requestAccessDesc": "Vai vēlaties pieprasīt piekļuvi, lai skatītu dalībnieku analītiku?\n\nJa dalībnieki piekrīt, šīs kursa administratori varēs skatīt viņu:\n    • kopējo vārdu krājumu\n    • kopējo gramatikas jēdzienu skaitu\n    • kopējo aktivitāšu sesiju skaitu\n    • konkrētus izmantotos, pareizi un nepareizi, gramatikas jēdzienus\n\nViņi nevarēs skatīt viņu:\n    • ziņojumus ārpus kursa čatos\n    • vārdu krājuma sarakstu",
     "editCourse": "Rediģēt kursu",
     "inviteDesc": "Ar lietotājvārdu, ar kodu vai saiti",
     "editCourseDesc": "Šeit jūs varat rediģēt kursa nosaukumu, aprakstu utt.",
     "permissionsDesc": "Iestatiet atļaujas, piemēram, kas var uzaicināt lietotājus, sūtīt ziņojumus, veidot čatus utt.",
-    "accessDesc": "Jūs varat padarīt savu kursu atvērtu pasaulei! Vai arī padarīt kursu privātu un drošu.",
-    "deleteDesc": "Tikai administratori var dzēst kursu. Šī ir postoša darbība, kas izdzēš visus lietotājus un dzēš visus atlasītos čatus kursā. Esiet uzmanīgs.",
+    "deleteDesc": "Tikai kursa īpašnieks var dzēst kursu. Šī ir neatgriezeniska darbība, kas noņem visus lietotājus un dzēš visas atlasītās tērzēšanas sarunas kursā. Rīkojieties piesardzīgi.",
     "whatNow": "Kas tagad?",
     "chooseNextActivity": "Izvēlies nākamo aktivitāti!",
     "letsGo": "Ejam",
@@ -3464,7 +3436,6 @@
     "inviteFriends": "Aicināt draugus",
     "waitNotDone": "Gaidiet, es neesmu pabeidzis!",
     "waitingForOthersToFinish": "Gaidām, lai pārējie pabeigtu...",
-    "generatingSummary": "Analizē čatu un ģenerē rezultātus",
     "pingParticipantsNotification": "{user} meklē lietotājus, lai pievienotos aktivitātes sesijai {room}",
     "course": "Kursa",
     "courses": "Kursi",
@@ -3513,9 +3484,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-11-10 13:06:15.189001",
-    "analyticsInactiveTitle": "Pieprasījumi neaktīviem lietotājiem nevar tikt nosūtīti",
-    "analyticsInactiveDesc": "Neaktīvi lietotāji, kuri nav pieteikušies kopš šīs funkcijas ieviešanas, neredzēs jūsu pieprasījumu.\n\nPieprasījuma poga parādīsies, kad viņi atgriezīsies. Jūs varat atkārtoti nosūtīt pieprasījumu vēlāk, noklikšķinot uz pieprasījuma pogas viņu vārdā, kad tā būs pieejama.",
+    "@@last_modified": "2026-12-30 10:03:00.531450",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -3555,14 +3524,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3786,22 +3747,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3819,14 +3764,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4888,10 +4825,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5315,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5781,47 +5706,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5846,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5834,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5867,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6091,10 +5945,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6144,10 +5994,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6356,7 +6202,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Pārbaudiet rīt, lai saņemtu aktivitātes atjauninājumus.",
     "languageMismatchTitle": "Valodu neatbilstība",
     "languageMismatchDesc": "Jūsu mērķa valoda neatbilst šīs aktivitātes valodai. Vai vēlaties atjaunināt savu mērķa valodu?",
     "reportWordIssueTooltip": "Ziņot par vārda informācijas problēmu",
@@ -6368,10 +6213,6 @@
     "leaveDesc": "Atstājiet šo telpu un visas tajā esošās sarunas",
     "selectAll": "Izvēlēties visu",
     "deselectAll": "Izņemt izvēli no visa",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6442,7 +6283,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Nav atrasti DMs vai čati. Pārliecinieties, ka jūsu meklējums ir pareizi uzrakstīts.",
-    "activityAnalyticsTooltipBody": "Šīs ir jūsu saglabātās aktivitātes pārskatīšanai un praksei.",
     "numSavedActivities": "Saglabāto aktivitāšu skaits",
     "saveActivityTitle": "Saglabāt aktivitāti",
     "saveActivityDesc": "Lielisks darbs! Saglabājiet šo aktivitāti turpmākai pārskatīšanai un praksei",
@@ -6677,10 +6517,6 @@
     "zhTWDisplayName": "Ķīniešu (Tradicionālā)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7879,11 +7715,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Pēc noklusējuma kursi ir publiski meklējami un prasa administratora apstiprinājumu pievienošanai. Jūs varat rediģēt šos iestatījumus jebkurā laikā.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kuru valodu tu mācies?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7901,11 +7732,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Ieraksts neizdevās. Lūdzu, pārbaudiet savas audio atļaujas un mēģiniet vēlreiz.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8220,11 +8046,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Iespējot e-pasta paziņojumus",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Mācību analītika",
     "@learningAnalytics": {
         "type": "String",
@@ -8241,7 +8062,6 @@
     },
     "welcomeBackLogin": "Laipni atpakaļ! Jūs iepriekš pierakstījāties ar {platform}.",
     "emailLoginMethod": "e-pasts",
-    "clickToAddEmail": "Noklikšķiniet šeit, lai pievienotu e-pasta adresi.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8251,10 +8071,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8578,11 +8394,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Atļaut citiem meklēt jūsu kursu",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nekad nepalaid garām sarunu!",
     "enableNotificationsDesc": "Atļaut paziņojumus par Pangea Chat un palikt saistītam ar saviem valodas draugiem!",
     "enableNotifications": "Atļaut paziņojumus",
@@ -8675,7 +8486,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Izvēlieties vārdus, lai uzzinātu vairāk par tiem",
     "requireAnalyticsAccessTitle": "Nepieciešama analītikas piekļuve, lai pievienotos",
-    "requireAnalyticsAccessDesc": "Dalībniekiem jāpiešķir piekļuve viņu mācību analītikai, lai pievienotos šim kursam",
     "analyticsAccessNoticeTitle": "Nepieciešama analītikas piekļuve",
     "analyticsAccessNoticeDesc": "Pievienojoties šim kursam, jūs piekrītat piešķirt administratoriem piekļuvi jūsu mācību analītikai.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8683,10 +8493,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8847,16 +8653,11 @@
     },
     "chatDownloadDesc": "Lejupielādē pilnu ziņu vēsturi, tostarp sūtītāju, nosūtīšanas datumu, oriģinālo ziņu, nosūtīto ziņu un lietošanas veidu.",
     "analyticsDownloadDesc": "Lejupielādē personīgo vārdu krājumu un gramatikas analīzi izvēlētajā valodā.",
-    "courseAnalyticsDownloadDesc": "Lejupielādē lemmu un gramatikas lietojumu izvēlētajā valodā visiem kursa dalībniekiem ar kopīgu analīzi.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8924,28 +8725,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Izruna rīki",
-    "audioTranscription": "AI audio transkripcija",
-    "visualLearnerSupport": "Vizuālo mācīšanās atbalsts",
-    "instantWritingTranslation": "Instantā rakstīšanas tulkošana",
     "personalizedPracticeExercises": "Personalizēti praktiskie uzdevumi",
     "vocabularyFlashcards": "Vārdu krājuma kartītes",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9278,7 +9059,6 @@
     },
     "pageLabel": "{title} lapa",
     "closeHint": "Aizvērt norādi",
-    "starListLabel": "Saglabātās aktivitātes un zvaigznes",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9288,10 +9068,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9391,7 +9167,6 @@
     "welcome": "Laipni lūdzam",
     "courseRequest": "Kursa pieprasījums",
     "onboarding": "Iepazīšanās",
-    "selectImageFromDevice": "Izvēlieties attēlu no ierīces",
     "dinoAvatarLabel": "Dinozaurs ar saulesbrillēm",
     "bearAvatarLabel": "Draudzīgs lācis",
     "squidAvatarLabel": "Astoņkājis ar austiņām",
@@ -9426,10 +9201,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9551,8 +9322,8 @@
     "rateActivityThanks": "Paldies par jūsu atsauksmēm!",
     "activityRatingMeterLabel": "{percent}% pozitīvi ({count, plural, =1{1 vērtējums} other{{count} vērtējumi}})",
     "newActivityBadge": "JAUNS",
-    "exitVocabPracticeSession": "Jūsu pašreizējās vārdu krājuma prakses sesijas progress netiks saglabāts.",
-    "exitGrammarPracticeSession": "Jūsu pašreizējās gramatikas prakses sesijas progress netiks saglabāts.",
+    "exitVocabPracticeSession": "Tādējādi tiks pārtraukta jūsu pašreizējā vārdu krājuma prakse. Jūs saglabāsiet iegūto XP, bet zaudēsiet jebkādu bonusu par pabeigšanu.",
+    "exitGrammarPracticeSession": "Tādējādi tiks pārtraukta jūsu pašreizējā gramatikas prakse. Jūs saglabāsiet iegūto XP, bet zaudēsiet jebkādu bonusu par pabeigšanu.",
     "activityFilterButtonsLabel": "Līmeņa, spēlētāju un statusa filtra pogas",
     "mapFilterAllLevels": "Visi līmeņi",
     "mapFilterAllPlayers": "Visi spēlētāji",
@@ -9586,7 +9357,6 @@
     "readAloudNoVoiceAndroid": "Jūsu ierīcē vēl nav augstas kvalitātes {language} balss. Instalējiet balss datus savam teksta-runas dzinējam un mēģiniet vēlreiz.",
     "readAloudOpenVoiceSettings": "Atvērt balss iestatījumus",
     "streamingSttDegradedLiveBanner": "Tiešraides transkripcija darbojas, izmantojot rezerves pakalpojumu. Kvalitāte var atšķirties, lūdzu, pārbaudiet tekstu.",
-    "streamingSttDegradedToBatchBanner": "Tiešraides transkripcija pašlaik nav pieejama. Jūsu ziņojums tika pārrakstīts standarta veidā, bez tiešraides rediģēšanas. Mēs strādājam pie tās atjaunošanas.",
     "streamingSttLanguageUnsupportedBanner": "Tiešraides transkripcija vēl nav pieejama šai valodai. Mēs pie tā strādājam.",
     "formLabel": "{name} forma",
     "botDisplayName": "Pangea Bots",
@@ -9608,7 +9378,6 @@
     "selectImageLabel": "Atlasīt attēlu",
     "userSearchTagsLabel": "Meklēt šeit...",
     "courseDetails": "Kursa detaļas",
-    "objective": "Mērķis",
     "pingedLabel": "Pingots",
     "mapFilterPlayerCount": "{count} spēlētāji",
     "practiceFeedbackButtonTooltip": "Ziņot par problēmu šajā uzdevumā",
@@ -9623,7 +9392,7 @@
     "audioOnMessageClickToolName": "Par ziņas klikšķi",
     "audioOnMessageClickDescription": "Nolasīt ziņu skaļi jūsu mērķa valodā, kad uz tās noklikšķināt.",
     "audioSettingDisabledTitle": "{toolName} audio ir atspējots",
-    "audioSettingDisabledBody": "Jūs varat iespējot {toolName} audio savos mācību iestatījumos",
+    "audioSettingDisabledBody": "Varat iespējot {toolName} audio savos audio iestatījumos",
     "audioSettingDisabledEnable": "Iespējot",
     "rejoinedTheActivity": "🔄 {username} atkal pievienojās šai aktivitātei",
     "shareAnalytics": "Koplietot analīzi",
@@ -9649,11 +9418,6 @@
     "courseSectionLearning": "Mācīšanās",
     "showMore": "Rādīt vairāk",
     "showLess": "Rādīt mazāk",
-    "countNewMessages": "{count, plural, =1{1 jauna ziņa} other{{count} jaunas ziņas}}",
-    "markAllRead": "Atzīmēt visu kā izlasītu",
-    "usersAreTryingToJoinCourse": "Lietotāji mēģina pievienoties jūsu kursam",
-    "denyAllUsers": "Noraidīt visus lietotājus",
-    "denyAllKnocksDescription": "Šie lietotāji tiks noraidīti no kursa. Viņi jebkurā laikā var mēģināt pievienoties vēlreiz.",
     "courseNameHint": "Kursa nosaukums",
     "typeCourseCodeToConfirm": "Lai apstiprinātu, ievadiet kursa kodu {code} zemāk.",
     "typeCourseNameToConfirm": "Lai apstiprinātu, ievadiet kursa nosaukumu {name} zemāk.",
@@ -9821,7 +9585,6 @@
     "tutorialOpenSessions": "Šīs ir aktivitātes, ko spēlē citi cilvēki. Pievienojies, lai tērzētu, taču ņem vērā, ka viņi var neatbildēt uzreiz.",
     "tutorialActivityRoles": "Šīs ir lomas, ko vari spēlēt šajā aktivitātē. Izvēlies to, kas tevi interesē!",
     "unlockActivitySummaries": "Atbloķēt aktivitātes kopsavilkumus",
-    "upNext": "Nākamais",
     "writingAssistanceSuggestion": "Ieteikums",
     "errorFetchingWordInfo": "Neizdevās ielādēt vārda informāciju",
     "contentCreatedBy": "Izveidoja",
@@ -9909,17 +9672,9 @@
     "reportSent": "Ziņojums nosūtīts",
     "reportNotSent": "Jūsu ziņojumu nevarēja nosūtīt. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "reportPointerMessage": "Ziņojums tika ziņots kursā {courseName} — skatiet Drošība",
-    "learningObjective": "Mācību mērķis",
-    "learningObjectives": "Mācību mērķi",
-    "missionNofM": "Misija {index} no {count}",
-    "xpTowardObjective": "{xp} no {threshold} XP līdz šim mērķim",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kurss pabeigts!",
-    "courseCompleteDesc": "Jūs esat pabeidzis visus {count} šī kursa mērķus. Turpiniet praktizēties, lai saglabātu apgūto.",
-    "practiceObjective": "Praktizēt šo mērķi",
     "otherActivities": "Citas aktivitātes",
-    "objectiveCircleComplete": "Misija {index}: pabeigta",
-    "objectiveCircleUpNext": "Misija {index}: nākamā",
     "useActivityImageAsChatBackground": "Izmantot aktivitātes attēlu kā tērzēšanas fonu",
     "andCertifyIMeetTheMinimumAge": " un apliecinu, ka esmu vismaz 13 gadus vecs vai sasniedzis minimālo vecumu, kas noteikts manā valstī, ja tas ir augstāks.",
     "filteredNetworkBlockedTitle": "Šis tīkls bloķē Pangea Chat",
@@ -9939,8 +9694,6 @@
     "filteredNetworkMapBlocked": "Šis tīkls bloķē karti.",
     "callFullScreenTitle": "Ļaut zvaniem zvanīt pilnekrāna režīmā",
     "callFullScreenMessage": "Ienāca zvans, kamēr Pangea Chat bija aizvērts, taču jūsu tālrunis varēja parādīt tikai nelielu paziņojumu par to. Atļaujiet pilnekrāna zvanus, lai nākamais zvans zvanītu uz visu ekrānu, pat ja tālrunis ir bloķēts.",
-    "callMicrophoneTitle": "Izmantojiet mikrofonu zvaniem",
-    "callMicrophoneMessage": "Pangea Chat ir nepieciešams jūsu mikrofons zvaniem, tostarp zvaniem, ko atbildat no bloķēšanas ekrāna.",
     "callMicrophoneOffTitle": "Jūsu zvans netika savienots",
     "callMicrophoneOffMessage": "Pangea Chat nevar izmantot jūsu mikrofonu. Pieskarieties, lai to ieslēgtu iestatījumos.",
     "goalsCompletedOfTotal": "{earned} no {total} mērķiem pabeigti",
@@ -9969,7 +9722,6 @@
     "offlinePracticeNote": "Bezsaistē. Tavas atbildes tiks augšupielādētas, kad būsi atpakaļ.",
     "offlinePracticeSavedNote": "Saglabāts šajā ierīcē. Tavs XP tiks augšupielādēts, kad būsi tiešsaistē.",
     "offlinePracticeNothingSaved": "Šajā ierīcē nav saglabāts pietiekami daudz, lai praktizētu bezsaistē. Mēģiniet vēlreiz, kad būsiet tiešsaistē.",
-    "missionNumber": "Misija {index}",
     "xpToYourStar": "{xp} XP līdz jūsu zvaigznei",
     "missionStarEarned": "Zvaigzne iegūta!",
     "xpFromChats": "Tērzēšanas {xp}",
@@ -9978,8 +9730,6 @@
     "playMission": "Spēlēt",
     "wordCount": "{count, plural, =1{1 vārds} other{{count} vārdi}}",
     "continueActivity": "Turpināt",
-    "noObjectiveActivitiesYet": "Jūs vēl neesat pabeidzis nevienu aktivitāti šim mērķim. Sāciet to no sava kursa.",
-    "objectiveNotInYourCourses": "Šis mērķis nav nevienā no jūsu kursiem.",
     "objectiveActivityCount": "{count, plural, =0{Vēl nav aktivitāšu} =1{1 aktivitāte pabeigta} other{{count} aktivitātes pabeigtas}}",
     "activityCompleted": "Pabeigts",
     "completedTimes": "Pabeigts {count} reizes",
@@ -9987,8 +9737,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Saruna {xp}",
     "xpIncludingGoals": "ieskaitot {xp} no mērķiem",
-    "missionOtherLanguageNotice": "Šī misija ir no kursa valodā {language}. Jūsu progress tajā tiks ieskaitīts tikai tad, ja mācīsities valodu {language}.",
-    "missionLanguageMismatchDesc": "Šī misija ir no kursa valodā {language}. Vai vēlaties mainīt mērķa valodu uz {language}?",
     "xpBySkillTitle": "Pēc prasmēm",
     "missionNextActivity": "Nākamā aktivitāte",
     "missionContinueActivity": "Turpināt aktivitāti",
@@ -9998,7 +9746,6 @@
     "otherCoursesSessions": "Citi kursi ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, iegūti {xp} XP",
-    "currentMission": "Pašreizējā misija",
     "constructUseCorRADesc": "Nolasīts skaļi un sadzirdēts",
     "constructUseIncRADesc": "Nolasīts skaļi, bet nav sadzirdēts",
     "hearItFirstToolName": "Vispirms noklausīties",
@@ -10010,39 +9757,25 @@
     "readAloudHeardAll": "Katrs vārds sadzirdēts!",
     "readAloudNotHeard": "{count, plural, =1{1 vārds nav sadzirdēts} other{{count} vārdi nav sadzirdēti}}",
     "readAloudTriesLeft": "{count, plural, =1{Atlicis 1 mēģinājums} other{Atlikuši {count} mēģinājumi}}",
-    "readAloudHeardTranscript": "Sadzirdēts: {transcript}",
     "readAloudTranscribeFailed": "Neizdevās atšifrēt jūsu ierakstu. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.",
-    "readAloudMicUnavailable": "Mikrofons nav pieejams, tāpēc šis vārds ir nozīmes vingrinājums.",
     "readAloudExample": "Piemērs",
     "readAloudStartOver": "Sākt no jauna",
     "readAloudStarting": "Gatavojam mikrofonu…",
     "readAloudListening": "Klausāmies…",
-    "readAloudTake": "Paņemiet {number}",
     "videoWontPlayHere": "Šo video šeit nevar atskaņot.",
     "watchOnYoutube": "Skatīties pakalpojumā YouTube",
-    "xpTowardMission": "{xp} XP šai misijai",
     "practiceStartWordCount": "{count, plural, =1{vārds, ko praktizēt} other{vārdi, ko praktizēt}}",
     "practiceStartGrammarCount": "{count, plural, =1{gramatikas punkts, ko praktizēt} other{gramatikas punkti, ko praktizēt}}",
     "practiceStartExerciseTypes": "Vingrinājumu veidi",
     "analyticsSharedOnJoin": "Jūsu skolotāji kursā {course} tagad var redzēt jūsu mācību progresu.",
     "sharedAnalyticsTitle": "Kopīgotais mācību progress",
     "sharedAnalyticsDesc": "Šo kursu skolotāji var redzēt jūsu mācību progresu. Lai pārtrauktu kopīgošanu, pametiet kursu.",
+    "sharedAnalyticsDescNoLeave": "Šo kursu skolotāji var redzēt jūsu mācību progresu.",
     "sharedAnalyticsNone": "Jūs nekopīgojat savu mācību progresu ne ar vienu kursu.",
     "sharedAnalyticsOthersTitle": "Citi, kas var redzēt jūsu progresu",
     "removeAnalyticsAccess": "Noņemt piekļuvi",
     "removeAnalyticsAccessDesc": "{name} vairs nevarēs redzēt jūsu mācību progresu.",
     "suggestMobileSignInSameAccount": "Pēc tam pierakstieties lietotnē ar šo kontu.",
-    "focusMission": "Koncentrēties uz šīs misijas aktivitātēm",
-    "missionNotYetOpen": "Vēl nav atvērts",
-    "objectiveCircleClosed": "Misija {index}, vēl nav atvērta",
-    "missionOpensOn": "Atveras {date}",
-    "missionOpensAfter": "Atveras pēc misijas {index}",
-    "enterCityEarly": "Ieiet ātrāk",
-    "enterCityEarlyTitle": "Ieiet pilsētā {city} ātrāk?",
-    "enterCityEarlyBody": "Šī pilsēta jums vēl nav atvērta. Ceļošana pirms klases ir saistīta ar izmaksām; to, cik tas maksā, vēl tiek lemts, tāpēc pagaidām nekas netiek iekasēts.",
-    "worldShipLabel": "{course}, kurss pilsētā {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, apmeklēta",
     "botJoinsIn": "Pangea Bots pievienosies pēc {duration}",
     "botIsJoining": "Pangea Bots pievienojas…",
     "playWithBotNowTitle": "Spēlēt ar Pangea Botu tagad?",
@@ -10050,6 +9783,343 @@
     "keepWaiting": "Turpināt gaidīt",
     "botTookSeatAfterAnHour": "Šī sesija bija atvērta stundu, tāpēc Pangea Bots ieņēma brīvo vietu.",
     "botTookSeatAfterADay": "Šī sesija bija atvērta vairāk nekā dienu, tāpēc Pangea Bots ieņēma brīvo vietu. Nosūtiet ziņu, lai sāktu.",
+    "seatInviteTitle": "Pievienoties kursam {course}",
+    "seatInviteYourCourse": "jūsu kurss",
+    "seatInviteEmailHint": "Izmantojiet {email}, lai jūsu klase jūs atrastu.",
+    "seatInviteClaimed": "Jūs esat kursā {course}.",
+    "seatInvitePendingApproval": "Gaida jūsu skolotāja apstiprinājumu.",
+    "seatInviteDenied": "Jūsu skolotājs neapstiprināja šo kontu kursam. Jūs joprojām varat izmantot klases kodu.",
+    "yourTeacher": "Jūsu skolotājs",
+    "seatInviteNotLive": "Šis uzaicinājums vairs nav pieejams. Jūs joprojām varat izmantot klases kodu.",
+    "seatInviteAlreadyClaimed": "Jūs jau pievienojāties šim kursam ar citu uzaicinājumu.",
+    "seatInviteFailed": "Mēs nevarējām atvērt uzaicinājumu. Lūdzu, mēģiniet vēlreiz vēlāk.",
+    "subscriptionGracePeriodEndsOn": "Maksājums neizdevās. Atliktais periods beidzas {date}",
+    "changeBaseLanguageTitle": "Mainīt pamatvalodu?",
+    "changeBaseLanguageDesc": "Lietotnes izvēlnes un pogas pārslēgsies uz {language}.",
+    "accountSetupFailedHelp": "Mēs nevarējām pabeigt jūsu konta iestatīšanu. Pārbaudiet savienojumu un mēģiniet vēlreiz, vai izrakstieties un pierakstieties vēlāk.",
+    "onboardingOfflineError": "Jūs esat bezsaistē. Mēģiniet vēlreiz, kad būsiet tiešsaistē.",
+    "activitySavedTo": "Aktivitāte saglabāta mapē {page}",
+    "joinCodeSaved": "Kods {code} saglabāts",
+    "joinCodeSavedExplanation": "Reģistrējieties vai piesakieties, un mēs jūs pievienosim.",
+    "discussionLabel": "Diskusija",
+    "discussionCardSemantics": "Diskusija: {title}",
+    "discussionJoined": "Pievienojies",
+    "discussionAnswered": "Atbildēts",
+    "joinTheDiscussion": "Pievienoties diskusijai",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 klasesbiedrs piedalās šajā diskusijā} other{{count} klasesbiedri piedalās šajā diskusijā}}",
+    "discussionStartIt": "Esi pirmais, kurš uzsāk šo diskusiju",
+    "discussionRemoved": "Jūs nevarat pievienoties šai diskusijai.",
+    "discussionJoinArriving": "Jūs esat iekšā! Diskusija sāksies, tiklīdz tā būs pieejama.",
+    "canDoAnalyticsTooltipBody": "Darbības un prakse pievieno XP.\n{xp} XP par {canDo} nopelna 1 zvaigzni.",
+    "canDoStarListLabel": "{canDos} un saglabātās aktivitātes",
+    "canDoNofM": "{canDo} {index} no {count}",
+    "xpOfThresholdTowardCanDo": "{xp} no {threshold} XP šim {canDo}",
+    "courseCompleteCanDosDesc": "Jūs esat pabeidzis visus {count} {canDos} šajā kursā. Turpiniet praktizēties, lai saglabātu apgūto.",
+    "practiceCanDo": "Praktizēt šo {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: pabeigts",
+    "canDoCircleUpNext": "{canDo} {index}: nākamais",
+    "canDoOtherLanguageNotice": "Šis {canDo} ir no kursa valodā {language}. Jūsu progress tajā tiek ieskaitīts tikai tad, ja mācāties valodu {language}.",
+    "canDoLanguageMismatchDesc": "Šis {canDo} ir no kursa valodā {language}. Vai pārslēgt mērķa valodu uz {language}?",
+    "noCanDoActivitiesYet": "Jūs vēl neesat pabeidzis nevienu aktivitāti šim {canDo}. Sāciet to no sava kursa.",
+    "canDoNotInYourCourses": "Šis {canDo} nav nevienā no jūsu kursiem.",
+    "currentCanDo": "Pašreizējais {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP šim {canDo}",
+    "endActivityGoalsLeftTitle": "Beigt aktivitāti?",
+    "endActivityGoalsLeftMessage": "Daži no jūsu mērķiem nav atzīmēti kā pabeigti.",
+    "endActivityFinishedAllGoals": "Es pabeidzu visus savus mērķus",
+    "endActivityJustEnd": "Tomēr beigt",
+    "endActivityClaimFailed": "Mēs nevarējām nosūtīt informāciju par jūsu mērķu pabeigšanu.",
+    "emptyCoursePlan": "Šim kursam vēl nav aktivitāšu",
+    "practiceChooseAType": "Izvēlieties prakses veidu, lai sāktu",
+    "protectedUnavailable": "Tas pašlaik nav pieejams, mēģiniet vēlreiz vēlāk.",
+    "managedByCourse": "Pārvalda {course}",
+    "graduatedTitle": "Absolvējis",
+    "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies.",
+    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos.",
+    "graduatedFromCourse": "Jūs pabeidzāt kursu {course}",
+    "graduatedYouKeep": "Jūs saglabājat savu līmeni, zvaigznes un vārdu krājumu. Šī kursa tērzēšanas joprojām varat lasīt.",
+    "graduatedYouCanNow": "Tagad varat pievienoties publiskiem kursiem un mainīt savus iestatījumus.",
+    "protectedInCourse": "Šajā kursā",
+    "protectedOutsideCourse": "Ārpus šī kursa",
+    "protectedCourseChatsControl": "Kursa tērzēšanas un sesijas",
+    "protectedOtherCoursesControl": "Pievienošanās citiem kursiem",
+    "graduatedNextCanDo": "Doties uz nākamo {canDo}",
+    "seatInviteOtherEmailTitle": "Nelietojat {email}?",
+    "seatInviteAppleApprovalNote": "Ja slēpsiet savu e-pastu ar Apple, jūsu skolotājam tas būs jāapstiprina.",
+    "seatInviteOtherEmailApprovalMessage": "Jūs joprojām pievienosities kursam, taču jūsu skolotājam šī adrese būs jāapstiprina.",
+    "seatInviteUseInvitedEmail": "Izmantot {email}",
+    "seatInviteContinueAnyway": "Turpināt tik un tā",
+    "protectedRefusedMessagesOutside": "Ziņojumi ārpus šī kursa ir izslēgti.",
+    "protectedRefusedCallsOutside": "Zvani ārpus šī kursa ir izslēgti.",
+    "protectedRefusedCoursesOutside": "Pievienošanās citiem kursiem ir izslēgta.",
+    "protectedRefusedMessages": "Ziņojumi ir izslēgti.",
+    "protectedRefusedCalls": "Zvani ir izslēgti.",
+    "protectedRefusedCourseChats": "Kursa tērzēšanas un sesijas ir izslēgtas.",
+    "courseChatsTurnedOff": "Kursa tērzēšanas ir izslēgtas. Tās ir bloķētas, līdz tās atkal tiek ieslēgtas vai jūs pabeidzat kursu.",
+    "protectedRefusedTheirMessages": "Ziņojumi šai personai ir izslēgti.",
+    "protectedRefusedTheirCalls": "Zvani šai personai ir izslēgti.",
+    "protectedRefusedTheirCourseChats": "Kursa tērzēšanas un sesijas šai personai ir izslēgtas.",
+    "protectedRefusedTheirCourses": "Pievienošanās citiem kursiem šai personai ir izslēgta.",
+    "callTranscriptReasonNotCarrier": "{name} zvans tika ierakstīts citā ierīcē, nevis šajā, tāpēc no šīs ierīces nav saņemts atšifrējums.",
+    "callTranscriptReasonTapFailed": "{name} ierīce nevarēja ierakstīt savu audio šī zvana laikā, tāpēc nekas no teiktā netika atšifrēts.",
+    "callTranscriptReasonTapFailedPartial": "{name} ierīce pārtrauca ierakstīt savu audio zvana laikā, tāpēc trūkst pārējās teiktā daļas.",
+    "callTranscriptReasonRecoveredPartial": "Lietotne aizvērās {name} ierīcē zvana laikā. Šeit ir tikai tas, kas tika saglabāts pirms tās aizvēršanās.",
+    "playLevelTitle": "Kā vēlaties spēlēt?",
+    "playLevelEasy": "Viegli",
+    "playLevelMedium": "Vidēji",
+    "playLevelHard": "Grūti",
+    "activityCallFull": "Šī aktivitāte jau ir pilna, tāpēc zvans tika atteikts.",
+    "activityCallJoinFailed": "Šī zvana aktivitāti nevarēja atvērt, tāpēc zvans tika atteikts.",
+    "activityCallIncoming": "Aktivitāte: {title}",
+    "activityCallRecordingNotice": "Šis zvans tiek atšifrēts un saglabāts aktivitātē. Ikviens aktivitātes dalībnieks, ieskaitot skolotājus, var to lasīt un klausīties.",
+    "activityCallSaving": "Saglabājam jūsu zvanu un pārbaudām jūsu mērķus",
+    "activityCallStillSaving": "Jūsu zvans joprojām tiek saglabāts. Varat doties prom; tas pabeigsies pats.",
+    "activityCallPartner": "Zvans",
+    "activityCallAgain": "Zvanīt vēlreiz",
+    "activityCallAFriend": "Zvanīt draugam",
+    "activityCallImDone": "Esmu pabeidzis",
+    "activityCallPangeaBot": "Zvanīt Pangea Bot",
+    "botCallSayHello": "Pasveicinieties, lai sāktu",
+    "botCallShowCaptions": "Paraksti",
+    "botCallHideCaptions": "Paslēpt parakstus",
+    "botCallRepeatTooltip": "Pangea Bot atkārto savu pēdējo rindu vēlreiz, lēnāk",
+    "botCallHint": "Padoms",
+    "botCallHintTooltip": "Parādīt teikumu, ko varētu teikt tālāk",
+    "callTimeLeft": "Atlicis {time}",
+    "botCallDailyCap": "Esat izmantojis šodienas 3 botu zvanus. Mēģiniet vēlreiz rīt vai zvaniet draugam.",
+    "botCallNotThisActivity": "Šo aktivitāti nevar spēlēt ar botu.",
+    "botCallUnavailable": "Bots pašlaik nevar pieņemt zvanus. Mēģiniet vēlreiz drīz.",
+    "activityCallNotScoredTitle": "Jūsu runa netiks vērtēta",
+    "activityCallNotScoredMessage": "Lai vērtētu jūsu teikto zvanā, ir nepieciešams Pro. Jūs joprojām varat zvanīt un spēlēt.",
+    "activityCallAnyway": "Zvanīt tik un tā",
+    "activityCallNotReachable": "Viņiem vēl nevar zvanīt. Mēģiniet vēlreiz, kad viņi atvērs lietotni.",
+    "activityCallNoFriends": "Vēl nav kontaktu, kam zvanīt. Vispirms sāciet sarunu ar kādu.",
+    "playLevelEasyDescription": "Teksta un balss ziņas ar tulkojumu, gramatikas un vārdu palīdzību.",
+    "playLevelMediumDescription": "Teksta un balss ziņas tikai ar vārdu palīdzību.",
+    "playLevelHardDescription": "Reāllaika balss zvani.",
+    "tutorialSequenceTitlePlayLevels": "Līmeņa izvēle",
+    "tutorialPlayLevels": "Nopelniet vairāk XP augstākos grūtības līmeņos.",
+    "proFeatureListening": "Klausīšanās prakse un izrunas ceļveži",
+    "proFeatureSpeaking": "Autentiska runas prakse",
+    "proFeatureVoiceCalls": "Reāllaika AI balss zvani",
+    "proFeatureTranslationGrammar": "Interaktīvs tulkošanas un gramatikas atbalsts",
+    "leaveThisActivity": "Pamest šo aktivitāti?",
+    "subscriptionFreeUntilNoCard": "Bezmaksas līdz {date}. Nav pievienota karte, tāpēc jūsu plāns beigsies tad.",
+    "subscriptionNoCardEndsOn": "Nav pievienota karte, tāpēc jūsu plāns beigsies {date}.",
+    "subscriptionFullPriceFrom": "Pilna cena ({price}) no {date}",
+    "subscriptionFullPriceFromDate": "Pilna cena no {date}",
+    "addACard": "Pievienot karti",
+    "fullPriceStruck": "Pilna cena {price}",
+    "goals": "Mērķi",
+    "activityQuestions": "Jautājumi",
+    "goalXpEach": "+{xp} XP par katru",
+    "jumpToActivityMedia": "Pāriet uz fotoattēlu vai video",
+    "allGoalsCompletedHint": "Visi mērķi izpildīti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
+    "allGoalsCompletedHintTouch": "Visi mērķi izpildīti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
+    "allQuestionsAnsweredHint": "Visi jautājumi atbildēti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
+    "allQuestionsAnsweredHintTouch": "Visi jautājumi atbildēti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
+    "protectedRefusedMediaOutside": "Attēli un video ārpus šī kursa ir izslēgti.",
+    "protectedRefusedMedia": "Attēli un video ir izslēgti.",
+    "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā {canDo} saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "coursePlanSavedCanDoListNotSaved": "Kursa plāns tika saglabāts, bet tā {canDo} saraksts netika. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}.",
+    "whoCanJoin": "Kas var pievienoties?",
+    "approvalRequired": "Nepieciešams apstiprinājums",
+    "courseAccessCodeNote": "Studenti ar jūsu kursa kodu vai ielūgumu var pievienoties nekavējoties, neatkarīgi no jūsu izvēles.",
+    "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas.",
+    "courseAccessProtected": "Aizsargāts",
+    "courseKindPublicDesc": "Globālām mācību kopienām.\nUzskaitīts kursu meklēšanā. Ikviens var pievienoties.",
+    "courseKindApprovalRequiredDesc": "Tiešsaistes skolām ar ierobežotu uzņemšanu.\nUzskaitīts kursu meklēšanā. Jūs apstiprināt, kurš pievienojas.",
+    "courseKindPrivateDesc": "Iestādēm bez atklātas uzņemšanas.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas.",
+    "courseKindProtectedDesc": "Iestādēm ar nepilngadīgajiem.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas. Studentu kontus pārvalda šis kurss.",
+    "courseKindProtectedHow": "Tikai verificēts pedagogs var izveidot aizsargātu kursu no pedagoga informācijas paneļa.",
+    "courseKindProtectedLocked": "Šis kurss ir aizsargāts. Tā veidu var mainīt tikai no pedagoga informācijas paneļa.",
+    "signedInAs": "Pierakstījies kā {account}",
+    "notYou": "Vai tas neesi tu?",
+    "userRole": "Loma",
+    "showEmojis": "Rādīt emocijzīmes",
+    "showTranscriptions": "Rādīt transkripcijas",
+    "readAloudMicUnavailableTitle": "Mikrofons nav pieejams",
+    "readAloudMicUnavailableBody": "Runas praksei ir nepieciešams mikrofons. Atlikušajā sesijas daļā vārdi, kurus jūs lasītu skaļi, tiks aizstāti ar nozīmes vingrinājumiem.",
+    "practiceSkillPausedToday": "Šodien tu šos vārdus praktizēji šādi. Mēģini vēlreiz rīt.",
+    "practiceSkillNeedsConnection": "Nepieciešams interneta savienojums.",
+    "practiceSkillMeaningOnly": "Šī prakse aptver tikai nozīmes.",
+    "playLevelEasyTileLine": "Pilna palīdzība",
+    "playLevelMediumTileLine": "Vārdu palīdzība",
+    "playLevelHardTileLine": "Balss zvans",
+    "moderationRefusedName": "Automātiskais filtrs neatļauj šo vārdu. Lūdzu, izvēlieties citu vārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam.",
+    "moderationRefusedUsername": "Automātiskais filtrs neatļauj šo lietotājvārdu. Lūdzu, izvēlieties citu lietotājvārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam.",
+    "accountPausedSendRetry": "Neizdevās nosūtīt. Mēģiniet vēlreiz pēc brīža.",
+    "translationOffInMedium": "Tulkošana ir izslēgta līmenī {level}.",
+    "writingHelpOffInMedium": "Rakstīšanas palīdzība ir izslēgta līmenī {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Šis kods dod jums 1 mēnesi Pro bez maksas.} other{Šis kods dod jums {months} mēnešus Pro bez maksas.}}",
+    "claimFreePro": "Saņemt Pro bez maksas",
+    "claimFreeProOnWeb": "Saņemt tīmeklī",
+    "freeProClaimed": "Jums ir Pro līdz {date}.",
+    "alreadyHaveProUntil": "Jums jau ir Pro līdz {date}. Šis kods joprojām nav izmantots, tāpēc varat to nodot tālāk.",
+    "alreadyHavePro": "Jums jau ir Pro. Šis kods joprojām nav izmantots, tāpēc varat to nodot tālāk.",
+    "practiceGrammarName": "Gramatikas nosaukums",
+    "practiceCorrectionReview": "Korekciju pārskats",
+    "practiceGrammarTypeNothingNow": "Šobrīd nav ko praktizēt. Turpiniet tērzēt vai mēģiniet vēlreiz rīt.",
+    "grammarPractice": "Gramatikas prakse",
+    "vocabPractice": "Vārdu krājuma prakse",
+    "courseInviteOtherEmailMessage": "Jūs joprojām pievienosities kursam.",
+    "accountPausedByCourse": "{course} ir apturējis jūsu kontu. Lai uzzinātu vairāk, sazinieties ar kursa administratoriem.",
+    "accountPausedByYourCourse": "Jūsu kurss ir apturējis jūsu kontu. Lai uzzinātu vairāk, sazinieties ar kursa administratoriem.",
+    "accountPausedByPangea": "Pangea ir apturējusi jūsu kontu. Lai uzzinātu vairāk, sazinieties ar Pangea atbalsta dienestu.",
+    "voiceMessageHoldOrTap": "Turiet vai pieskarieties, lai ierakstītu balss ziņojumu",
+    "recordingHoldHint": "Atlaidiet, lai nosūtītu, velciet pa kreisi, lai atceltu",
+    "recordingSending": "Jūsu balss ziņojums tiek sūtīts…",
+    "recordingSent": "Balss ziņojums nosūtīts",
+    "recordingCanceled": "Ierakstīšana atcelta",
+    "recordingCheckWords": "Ierakstīšana apturēta. Pārbaudiet vārdus un pēc tam nosūtiet.",
+    "recordingLetGoTooSoon": "Nekas netika ierakstīts. Turiet nospiestu, kamēr runājat, vai pieskarieties vienreiz, lai ierakstītu brīvroku režīmā.",
+    "recordingNoSound": "Netika ierakstīta skaņa, tāpēc nekas netika nosūtīts. Pārbaudiet mikrofonu un mēģiniet vēlreiz.",
+    "recordingSendFailed": "Jūsu balss ziņojums netika nosūtīts. Varat mēģināt vēlreiz.",
+    "recordingLiveWordsStopped": "Tiešraides transkripcija apturēta, taču jūs joprojām ierakstāt. Jūsu ziņojums tiks pārrakstīts, kad to nosūtīsiet.",
+    "recordingLimitReached": "Ierakstīšana apturēta pie 5 minūšu ierobežojuma. Jūs joprojām varat nosūtīt to, ko teicāt.",
+    "recordingInterrupted": "Zvans vai cita lietotne apturēja ierakstīšanu. Jūs joprojām varat nosūtīt to, ko teicāt.",
+    "recordingMicrophoneStopped": "Mikrofons pārstāja darboties. Jūs joprojām varat nosūtīt to, ko teicāt.",
+    "recordingMicrophoneOffTitle": "Mikrofons ir izslēgts",
+    "recordingMicrophoneOffApp": "Lai ierakstītu balss ziņojumu, atļaujiet Pangea Chat izmantot mikrofonu ierīces iestatījumos. Pēc tam mēģiniet vēlreiz.",
+    "recordingMicrophoneOffWeb": "Lai ierakstītu balss ziņojumu, atļaujiet mikrofonu šai vietnei pārlūkprogrammas iestatījumos. Pēc tam mēģiniet vēlreiz.",
+    "recordingMicrophoneUnavailable": "Mikrofons nesāka darboties. Pārbaudiet, vai tas ir pievienots un vai to neizmanto cita lietotne, pēc tam mēģiniet vēlreiz.",
+    "recordingPaused": "Ierakstīšana apturēta",
+    "activityCallSendChatRequest": "Sūtīt tērzēšanas pieprasījumu",
+    "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
+    "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu",
+    "cancelDescriptionPlanNotStarted": "Jūsu apmaksātais plāns vēl nav sācies, tāpēc maksa netiks iekasēta. Jūsu bezmaksas izmēģinājuma periods turpināsies līdz {date}.",
+    "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu.",
+    "courseInviteWelcomeHint": "Jūsu kurss gaida. Reģistrējieties vai piesakieties ar {email}.",
+    "courseInviteSetUpForHint": "Jūsu kurss tika iestatīts uz {email}.",
+    "invitedEmailFieldHint": "Šī ir adrese, uz kuru tika nosūtīts jūsu kursa ielūgums.",
+    "modeTipVoiceMessage": "Mēģiniet nosūtīt balss ziņu: runātie vārdi nopelna papildu XP.",
+    "modeTipWordEmoji": "Pieskarieties vārdam un piešķiriet tam emocijzīmi, lai nopelnītu papildu XP.",
+    "voiceAuto": "Automātiski",
+    "voiceAutoDescription": "Labākā balss, ko varam atrast",
+    "deviceVoicesHeader": "Šajā ierīcē",
+    "deviceVoicesNote": "Vārdiem un lasīšanai. Klausīšanās poga saglabā Pangea balsi.",
+    "serverVoicesHeader": "Pangea balsis",
+    "voiceSample": "Sveiki! Tā es skanu.",
+    "playVoiceSample": "Atskaņot paraugu",
+    "noDeviceVoices": "Šajā ierīcē nav {language} balsu.",
+    "addYourPhoto": "Pievienojiet savu fotoattēlu",
+    "safeProfilePhotoTip": "Izvēlieties fotoattēlu, ko vēlaties, lai redzētu klasesbiedri. Tam nav jābūt jūsu sejai.",
+    "aboutMeSuggestion": "Par ko tev patīk runāt? Hobiji, ēdiens, mūzika, ceļojumu plāni...",
+    "completeProfileNudge": "Pievienojiet fotoattēlu un biogrāfiju, lai partneri varētu jūs iepazīt.",
+    "orPickAnAvatar": "vai izvēlieties iemiesojumu",
+    "deviceOutOfStorageTitle": "Jūsu ierīcē nav vietas",
+    "deviceOutOfStorageBody": "Lai atvērtu jūsu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Izdzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, pēc tam pieskarieties {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nevar atvērt jūsu tērzēšanas sarunas",
+    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat.",
+    "owner": "Īpašnieks",
+    "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
+    "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus.",
+    "sessionXpBoardOpen": "Visu dalībnieku XP šajā sesijā",
+    "sessionXpBoardTitle": "XP šajā sesijā",
+    "sessionXpNotShown": "XP netiek rādīts",
+    "sessionXpBoardLoadFailed": "Neizdevās ielādēt visu dalībnieku XP. Katra audzēkņa XP parādās, tiklīdz viņš nopelna vairāk.",
+    "goalMet": "Mērķis sasniegts",
+    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
+    "courseCanDoListMissing": "Šim kursam nav {canDo} saraksta.",
+    "confirmCourseQuestPrompt": "Iestatīt to no šī kursa plāna, “{planName}”?",
+    "confirmCourseQuest": "Izmantot šo kursa plānu",
+    "botCallMicrophoneOffApp": "Lai zvanītu Pangea Bot, atļaujiet Pangea Chat izmantot mikrofonu ierīces iestatījumos. Pēc tam mēģiniet vēlreiz.",
+    "botCallMicrophoneOffWeb": "Lai zvanītu Pangea Bot, atļaujiet šai vietnei izmantot mikrofonu pārlūkprogrammas iestatījumos. Pēc tam mēģiniet vēlreiz.",
+    "activitySummaryReadingChat": "Lasu sarunu",
+    "activitySummaryCheckingGoals": "Pārbaudu mērķus",
+    "activitySummaryCheckingAnswers": "Pārbaudu atbildes",
+    "activitySummaryWritingFeedback": "Rakstu atsauksmi",
+    "courseLanguageLocked": "Šim kursam ir pievienojušies studenti, tāpēc tā plānu var mainīt tikai uz citu plānu tajā pašā valodā.",
+    "courseLanguageLockedTo": "Šim kursam ir pievienojušies studenti, tāpēc tiek rādīti tikai {language} plāni.",
+    "proGiftTitle": "Jums ir Pro!",
+    "proGiftFromTeacher": "Dāvana no jūsu skolotāja",
+    "proGiftFromPangeaChat": "Dāvana no Pangea Chat",
+    "proGiftUntil": "Jūsu līdz {date}",
+    "proGiftNoEnd": "Jūsu uz visiem laikiem, bez beigu datuma",
+    "showAllLevels": "Rādīt visus līmeņus",
+    "noCoursesAtLevel": "Vēl nav kursu {level} līmenī.",
+    "emailSentTo": "Nosūtīts uz {address}",
+    "emailGroupPeople": "Kad cilvēki ar jums sazinās",
+    "emailGroupPangea": "Atgādinājumi un jaunumi no Pangea",
+    "emailGroupTeachers": "Skolotājiem",
+    "emailPauseAllTitle": "Apturēt visus atgādinājumus un jaunumus",
+    "emailPauseAllDesc": "Jūs joprojām saņemsiet e-pastu, ja kāds jums rakstīs vai uzaicinās uz kursu.",
+    "emailNotSentWhilePaused": "Netiek sūtīts, kamēr apturēts.",
+    "emailMissedMessagesTitle": "Neatbildētas ziņas",
+    "emailMissedMessagesDesc": "Kad kāds jums raksta un jūs neesat atvēris lietotni.",
+    "emailCourseInvitesTitle": "Kursu ielūgumi",
+    "emailCourseInvitesDesc": "Kad skolotājs jūs uzaicina uz kursu.",
+    "emailActivityRemindersTitle": "Aktivitātes atgādinājumi",
+    "emailActivityRemindersDesc": "Atgādinājums atgriezties pie iesāktās aktivitātes vai atvērtās sesijas.",
+    "emailSuggestionsTitle": "Ieteikumi",
+    "emailSuggestionsDesc": "Idejas, ko praktizēt tālāk.",
+    "emailClassMessagesTitle": "Ziņas no jūsu klases",
+    "emailClassMessagesDesc": "Piezīmes, ko jūsu skolotājs jums sūta caur Pangea, piemēram, iknedēļas atskaite.",
+    "emailGettingStartedTitle": "Darba sākšana",
+    "emailGettingStartedDesc": "Padomi, kamēr iestatāt savu kontu.",
+    "emailProOffersTitle": "Pangea Pro piedāvājumi",
+    "emailProOffersDesc": "Pangea Pro izmēģinājumi un piedāvājumi.",
+    "emailNewsTitle": "Jaunumi no Pangea",
+    "emailNewsDesc": "Jaunas funkcijas un paziņojumi.",
+    "emailCourseSetupTitle": "Kursu iestatīšanas palīdzība",
+    "emailCourseSetupDesc": "Palīdzība kursa izveidē un iestatīšanā.",
+    "emailWeeklyClassReportTitle": "Iknedēļas klases atskaite",
+    "emailWeeklyClassReportDesc": "Jūsu klases nedēļas kopsavilkums.",
+    "emailAccountAlwaysSent": "E-pasts par jūsu kontu, piemēram, paroles atiestatīšana, vienmēr tiek nosūtīts.",
+    "emailNoAddressTitle": "Šim kontam nav e-pasta adreses",
+    "emailNoAddressBody": "Pievienojiet e-pasta adresi, lai saņemtu e-pastus no Pangea, piemēram, piezīmi, kad kāds jums raksta.",
+    "emailAddAddress": "Pievienot e-pasta adresi",
+    "emailUndeliverableTitle": "Dažas e-pasta vēstules ir aizturētas",
+    "emailUndeliverableBody": "Mēs esam pārtraukuši sūtīt lielāko daļu e-pasta vēstuļu uz jūsu adresi, tāpēc, iespējams, nesaņemsiet visu, kas ir ieslēgts zemāk. Ja adrese ir nepareiza, mainiet to.",
+    "emailChangeAddress": "Mainīt e-pasta adresi",
+    "emailLoadErrorTitle": "Mēs nevarējām ielādēt jūsu e-pasta iestatījumus",
+    "emailLoadErrorBody": "Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "writingAssistanceChoicesDescription": "Izvēlieties atbildi: dažas ir pareizas, dažas ir nepareizas, un dažreiz pareizas ir vairākas.",
+    "translatingLabel": "Tulkojam…",
+    "botCallRepeat": "Atkārtot",
+    "contentByCreator": "Autors: {name}",
+    "turnPhoneUpright": "Pagrieziet tālruni vertikāli, lai izmantotu Pangea Chat",
+    "goalHint": "Padoms",
+    "goalProgress": "Mērķa progress",
+    "protectedNowManages": "{course} tagad pārvalda jūsu kontu",
+    "protectedNowManagesWho": "{teacher} padarīja to par aizsargātu kursu. Tā skolotāji izlemj, ko jūs varat darīt ārpus kursa, un tikai viņi var jūs pabeigt.",
+    "protectedAlsoManagedBy": "Jūsu kontu pārvalda arī {courses}. Ja to iestatījumi atšķiras, tiek piemērots stingrākais.",
+    "reviewRequest": "Pārskatīt",
+    "lockedItemLabel": "{name}, bloķēts",
+    "welcomeSlideOfCount": "Slaids {index} no {count}",
+    "welcomePauseSlides": "Apturēt slaidus",
+    "welcomePlaySlides": "Atskaņot slaidus",
+    "courseCanDoListNewerFormat": "Šī kursa {canDo} saraksts tika saglabāts ar jaunāku lietotnes versiju. Atjauniniet lietotni, lai to redzētu.",
+    "goalStatusInProgress": "Mērķis tiek sasniegts",
+    "goalStatusNotStarted": "Mērķis nav sākts",
+    "courseNumberLabel": "Gaida tevi: {count}",
+    "missionConversation": "Saruna",
+    "xpToNextStar": "{xp} / {threshold} XP līdz nākamajai zvaigznei",
+    "canDoCompletedActivities": "Pabeigtās aktivitātes ({num})",
+    "canDoIncludedIn": "Iekļauts",
+    "courseItinerary": "Maršruts",
+    "changeCoursePlan": "Mainīt kursa plānu",
+    "changeCoursePlanConfirmTitle": "Mainīt kursa plānu?",
+    "changeCoursePlanConfirmMessage": "Šim kursam ir pievienojušies studenti, un viņiem tajā jau var būt progress. Mainot plānu, tiek aizstāti {canDos}, pie kuriem viņi strādā.",
+    "editCurriculumInDashboard": "Vai esat pedagogs? Jūs varat rediģēt sava kursa mācību programmu {dashboard}.",
+    "xpKindGoals": "Komunikatīvie mērķi",
+    "xpKindTextMessaging": "Īsziņu sūtīšana",
+    "xpKindVoiceMessages": "Balss ziņas",
+    "xpKindCalls": "Balss/video zvani",
+    "xpKindPracticeExercises": "Praktiskie vingrinājumi",
+    "openCanDoPage": "Atvērt {canDo} lapu",
+    "sessionClosedToNewPlayers": "Par vēlu! Šai sesijai nevar pievienoties jauni spēlētāji.",
+    "missionNotYetOpen": "Vēl nav atvērts",
+    "missionOpensOn": "Atveras {date}",
+    "enterCityEarly": "Ieiet ātrāk",
+    "enterCityEarlyTitle": "Ieiet pilsētā {city} ātrāk?",
+    "enterCityEarlyBody": "Šī pilsēta jums vēl nav atvērta. Ceļošana pirms klases ir saistīta ar izmaksām; to, cik tas maksā, vēl tiek lemts, tāpēc pagaidām nekas netiek iekasēts.",
+    "worldShipLabel": "{course}, kurss pilsētā {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, apmeklēta",
     "worldPublicShipLabel": "{course}, publisks kurss pilsētā {city}, atvērts pievienošanai",
     "worldCardClose": "Aizvērt kartīti {name}",
     "worldCardSlide": "{index} no {count}",
@@ -10063,15 +10133,7 @@
     "worldShipOpenCourse": "Atvērts kurss",
     "worldCityLockedLabel": "{city}, jums vēl nav atvērta",
     "worldCityNoCourseHere": "Pievienojieties kursam šeit, lai to izpētītu",
-    "subscriptionGracePeriodEndsOn": "Maksājums neizdevās. Atliktais periods beidzas {date}",
-    "changeBaseLanguageTitle": "Mainīt pamatvalodu?",
-    "changeBaseLanguageDesc": "Lietotnes izvēlnes un pogas pārslēgsies uz {language}.",
-    "accountSetupFailedHelp": "Mēs nevarējām pabeigt jūsu konta iestatīšanu. Pārbaudiet savienojumu un mēģiniet vēlreiz, vai izrakstieties un pierakstieties vēlāk.",
-    "onboardingOfflineError": "Jūs esat bezsaistē. Mēģiniet vēlreiz, kad būsiet tiešsaistē.",
-    "activitySavedTo": "Aktivitāte saglabāta mapē {page}",
-    "joinWithYourCode": "Pievienoties ar savu kodu",
-    "joinCodeJoinExplanation": "Piesakieties vai reģistrējieties, un mēs izmantosim jūsu kodu, lai jūs automātiski pievienotu.",
-    "joinCodeLabel": "Kods",
-    "joinCodeSaved": "Kods {code} saglabāts",
-    "joinCodeSavedExplanation": "Reģistrējieties vai piesakieties, un mēs jūs pievienosim."
+    "focusMission": "Koncentrējies uz šī {canDo} aktivitātēm",
+    "objectiveCircleClosed": "{canDo} {index}, vēl nav atvērts",
+    "missionOpensAfter": "Atveras pēc {canDo} {index}"
 }

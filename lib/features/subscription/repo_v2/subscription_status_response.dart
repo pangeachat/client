@@ -4,9 +4,12 @@ import 'package:fluffychat/features/subscription/enums/manage_account_kind_enum.
 import 'package:fluffychat/features/subscription/enums/subscription_access_level_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_duration_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_type_enum.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift.dart';
+import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
 import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
+import 'package:fluffychat/pangea/common/utils/price_formatter.dart';
 
 class SubscriptionStatusResponse extends BaseResponse {
   final SubscriptionAccessLevel accessLevel;
@@ -75,6 +78,23 @@ class SubscriptionStatusResponse extends BaseResponse {
 
   bool get isTrialOfferable => trialEligible == true && trialClaimed != true;
 
+  /// Access the account already has without spending its free trial: a paid
+  /// plan, a seat or a comp.
+  bool get hasActiveNonTrialAccess =>
+      entitlements.any((e) => e.isActive && e.type != SubscriptionType.trial);
+
+  /// The Pro this account was given and still has, for the one-time notice.
+  List<ProGift> get proGifts => [
+    for (final e in entitlements)
+      if (e.isActive)
+        if (ProGiver.of(e.type) case final giver?)
+          ProGift(
+            entitlementRef: e.entitlementRef,
+            giver: giver,
+            endsAt: e.hasNoEnd ? null : e.endsAt,
+          ),
+  ];
+
   /// A billable entitlement whose `planId` is missing. The catalog plan is
   /// reverse-mapped from the Stripe price the CMS stored, so a paid winner
   /// without one is an anomaly (CLIENT-EMJ, #8842).
@@ -101,6 +121,37 @@ class SubscriptionStatusResponse extends BaseResponse {
   SubscriptionEntitlement? get activeTrial => entitlements.firstWhereOrNull(
     (e) => e.type == SubscriptionType.trial && e.isActive,
   );
+
+  /// Whether [entitlement] is a paid plan bought during the free trial that
+  /// has not started. Checkout sets such a plan to begin when the trial ends,
+  /// so its first period ends with the trial and nothing has been charged. A
+  /// plan charged at once, or one running after the trial, ends later.
+  bool hasNotStarted(SubscriptionEntitlement entitlement) {
+    if (entitlement.type != SubscriptionType.paid) return false;
+    final trialEndsAt = activeTrial?.endsAt;
+    final planEndsAt = entitlement.endsAt;
+    if (trialEndsAt == null || planEndsAt == null) return false;
+    return planEndsAt.difference(trialEndsAt).abs() <= _trialEndTolerance;
+  }
+
+  /// Stripe keeps the trial's end in whole seconds.
+  static const _trialEndTolerance = Duration(minutes: 1);
+
+  /// The cancel confirmation's text for [cancelableEntitlement].
+  String cancelDescription(L10n l10n) {
+    final entitlement = cancelableEntitlement;
+    final endsAt = entitlement?.endsAt;
+    if (entitlement == null || endsAt == null) {
+      return l10n.cancelDescriptionWithoutRenewalDate;
+    }
+    final trialEndsAt = activeTrial?.endsAt;
+    if (trialEndsAt != null && hasNotStarted(entitlement)) {
+      return l10n.cancelDescriptionPlanNotStarted(
+        DateFormatter.format(trialEndsAt),
+      );
+    }
+    return l10n.cancelDescriptionWithRenewalDate(DateFormatter.format(endsAt));
+  }
 
   SubscriptionEntitlement? get _winningEntitlement {
     final winning = this.winning;
@@ -204,6 +255,18 @@ class SubscriptionEntitlement {
   final String? planId;
   final bool cancelAtPeriodEnd;
 
+  /// The discount on the subscription's coming invoices, for a user's own
+  /// Stripe subscription; null when there is none or it is unknown.
+  final EntitlementDiscount? discount;
+
+  /// Whether Stripe has a card to charge at renewal; null when unknown.
+  final bool? hasPaymentMethod;
+
+  /// The renewal of the first full-price payment, worked out by the server
+  /// (2-step-choreographer#3452) so the app computes no billing dates; null
+  /// with no discount, a discount that never ends, or no data.
+  final DateTime? fullPriceFrom;
+
   /// The statuses the server gives a subscription whose renewal payment
   /// failed: access lasts until [graceEndsAt] unless a payment goes through.
   static const _gracePeriodStatuses = {'past_due', 'grace'};
@@ -220,6 +283,9 @@ class SubscriptionEntitlement {
     this.manageAction,
     this.planId,
     this.cancelAtPeriodEnd = false,
+    this.discount,
+    this.hasPaymentMethod,
+    this.fullPriceFrom,
   });
 
   factory SubscriptionEntitlement.fromJson(Map<String, dynamic> json) {
@@ -242,6 +308,15 @@ class SubscriptionEntitlement {
           ? DateTime.tryParse(json['grace_ends_at'] as String)
           : null,
       cancelAtPeriodEnd: json['cancel_at_period_end'] as bool? ?? false,
+      discount: json['discount'] is Map<String, dynamic>
+          ? EntitlementDiscount.fromJson(
+              json['discount'] as Map<String, dynamic>,
+            )
+          : null,
+      hasPaymentMethod: json['has_payment_method'] as bool?,
+      fullPriceFrom: json['full_price_from'] != null
+          ? DateTime.tryParse(json['full_price_from'] as String)
+          : null,
     );
   }
 
@@ -258,10 +333,21 @@ class SubscriptionEntitlement {
       'ends_at': endsAt?.toIso8601String(),
       'grace_ends_at': graceEndsAt?.toIso8601String(),
       'cancel_at_period_end': cancelAtPeriodEnd,
+      'discount': discount?.toJson(),
+      'has_payment_method': hasPaymentMethod,
+      'full_price_from': fullPriceFrom?.toIso8601String(),
     };
   }
 
   bool get isInGracePeriod => _gracePeriodStatuses.contains(status);
+
+  /// A lifetime grant is stored with no end or one far in the future.
+  static final _lifetimeEndsAfter = DateTime(2100);
+
+  bool get hasNoEnd {
+    final endsAt = this.endsAt;
+    return endsAt == null || endsAt.isAfter(_lifetimeEndsAfter);
+  }
 
   bool get isActive {
     if (status != 'active') return false;
@@ -283,7 +369,9 @@ class SubscriptionEntitlement {
     };
   }
 
-  String? paymentPeriodDescription(L10n l10n) {
+  /// The line beneath the plan on the plan card. [plan] is the price of this
+  /// entitlement's plan, when known, for the discount lines.
+  String? paymentPeriodDescription(L10n l10n, {ProductPlan? plan}) {
     final endsAt = this.endsAt;
     switch (type) {
       case SubscriptionType.paid:
@@ -296,13 +384,13 @@ class SubscriptionEntitlement {
           );
         }
         if (endsAt == null) return null;
-        return cancelAtPeriodEnd
-            ? l10n.subscriptionEndsOn(DateFormatter.format(endsAt))
-            : l10n.subscriptionRenewsOn(DateFormatter.format(endsAt));
-      case SubscriptionType.comp:
-        if (endsAt == null || endsAt.isAfter(DateTime(2100))) {
-          return l10n.lifetimeSubscription;
+        if (cancelAtPeriodEnd) {
+          return l10n.subscriptionEndsOn(DateFormatter.format(endsAt));
         }
+        return _renewalLine(l10n, endsAt, plan) ??
+            l10n.subscriptionRenewsOn(DateFormatter.format(endsAt));
+      case SubscriptionType.comp:
+        if (endsAt == null || hasNoEnd) return l10n.lifetimeSubscription;
         return l10n.subscriptionEndsOn(DateFormatter.format(endsAt));
       case SubscriptionType.trial:
         if (endsAt == null) return l10n.freeTrialDescription;
@@ -311,6 +399,111 @@ class SubscriptionEntitlement {
         if (endsAt == null) return null;
         return l10n.subscriptionEndsOn(DateFormatter.format(endsAt));
     }
+  }
+
+  /// The renewal line for a renewing paid subscription whose discount or card
+  /// state changes what happens next, or null for the plain renewal date.
+  String? _renewalLine(L10n l10n, DateTime nextRenewal, ProductPlan? plan) {
+    if (type != SubscriptionType.paid) return null;
+    final fullPriceFrom = this.fullPriceFrom;
+    if (hasPaymentMethod == false) {
+      // With no card, the first payment that costs something fails and the
+      // plan ends. When the next payment's cost can't be told, the plain
+      // renewal line stands rather than a warning that may be wrong.
+      if (_nextPaymentDiscounted == false) {
+        return l10n.subscriptionNoCardEndsOn(DateFormatter.format(nextRenewal));
+      }
+      final amount = _nextPaymentAmount(plan);
+      if (amount == null) return null;
+      if (amount > 0) {
+        return l10n.subscriptionNoCardEndsOn(DateFormatter.format(nextRenewal));
+      }
+      // Free next payment: the plan ends at full price, or never if the
+      // discount never ends.
+      if (fullPriceFrom == null) return null;
+      return l10n.subscriptionFreeUntilNoCard(
+        DateFormatter.format(fullPriceFrom),
+      );
+    }
+    if (fullPriceFrom == null || !fullPriceFrom.isAfter(nextRenewal)) {
+      return null;
+    }
+    return plan == null
+        ? l10n.subscriptionFullPriceFromDate(
+            DateFormatter.format(fullPriceFrom),
+          )
+        : l10n.subscriptionFullPriceFrom(
+            plan.priceDisplay,
+            DateFormatter.format(fullPriceFrom),
+          );
+  }
+
+  /// Whether the next payment gets the discount, or null when it can't be
+  /// told: a discount that ends, with no full-price date from the server.
+  bool? get _nextPaymentDiscounted {
+    final discount = this.discount;
+    if (discount == null || type != SubscriptionType.paid) return false;
+    final fullPriceFrom = this.fullPriceFrom;
+    final endsAt = this.endsAt;
+    if (fullPriceFrom != null && endsAt != null) {
+      return fullPriceFrom.isAfter(endsAt);
+    }
+    if (discount.duration == 'forever') return true;
+    return null;
+  }
+
+  /// The next payment's amount in [plan]'s minor units, or null when it can't
+  /// be worked out (no plan price, an amount off in another currency, or a
+  /// discount whose end is unknown). A 100% discount needs no plan price.
+  int? _nextPaymentAmount(ProductPlan? plan) {
+    final discounted = _nextPaymentDiscounted;
+    if (discounted == null) return null;
+    if (!discounted) return plan?.amount;
+    final discount = this.discount!;
+    final percentOff = discount.percentOff;
+    final amountOff = discount.amountOff;
+    if (percentOff == 100) return 0;
+    if (plan == null) return null;
+    if (percentOff != null) {
+      // Stripe rounds the amount taken off, then subtracts it.
+      final off = (plan.amount * percentOff / 100).round();
+      return (plan.amount - off).clamp(0, plan.amount);
+    }
+    if (amountOff != null &&
+        discount.currency?.toLowerCase() == plan.currency.toLowerCase()) {
+      return (plan.amount - amountOff).clamp(0, plan.amount);
+    }
+    return null;
+  }
+
+  /// Whether to offer adding a card: a renewing paid plan with none on file.
+  /// A plan set to cancel renews no more, so a card changes nothing.
+  bool get needsCard =>
+      type == SubscriptionType.paid &&
+      hasPaymentMethod == false &&
+      !cancelAtPeriodEnd;
+
+  /// The next payment's price for the plan card, and the full price to strike
+  /// through beside it when a discount lowers it; null for a paid plan with
+  /// no plan price. A plan that is cancelling or past due shows its plain
+  /// price, since no discounted payment is coming.
+  PlanCardPrice? planCardPrice(L10n l10n, ProductPlan? plan) {
+    final renewing = !cancelAtPeriodEnd && !isInGracePeriod;
+    final amount = _nextPaymentAmount(plan);
+    if (renewing &&
+        plan != null &&
+        _nextPaymentDiscounted == true &&
+        amount != null &&
+        amount < plan.amount) {
+      return PlanCardPrice(
+        price: amount == 0
+            ? l10n.freeSubscription
+            : PriceFormatter.format(currency: plan.currency, amount: amount),
+        struckPrice: plan.priceDisplay,
+      );
+    }
+    final price = plan?.priceDisplay ?? priceDisplay(l10n);
+    return price == null ? null : PlanCardPrice(price: price);
   }
 
   String? priceDisplay(L10n l10n) {
@@ -323,6 +516,53 @@ class SubscriptionEntitlement {
   }
 
   bool get canCancel => cancelable && !cancelAtPeriodEnd;
+}
+
+/// A discount on a subscription's coming invoices, in Stripe's terms: a
+/// percentage, or an amount in minor units with its currency.
+class EntitlementDiscount {
+  final double? percentOff;
+  final int? amountOff;
+  final String? currency;
+  final String? duration;
+  final DateTime? endsAt;
+
+  const EntitlementDiscount({
+    this.percentOff,
+    this.amountOff,
+    this.currency,
+    this.duration,
+    this.endsAt,
+  });
+
+  factory EntitlementDiscount.fromJson(Map<String, dynamic> json) {
+    return EntitlementDiscount(
+      percentOff: (json['percent_off'] as num?)?.toDouble(),
+      amountOff: json['amount_off'] as int?,
+      currency: json['currency'] as String?,
+      duration: json['duration'] as String?,
+      endsAt: json['ends_at'] != null
+          ? DateTime.tryParse(json['ends_at'] as String)
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'percent_off': percentOff,
+    'amount_off': amountOff,
+    'currency': currency,
+    'duration': duration,
+    'ends_at': endsAt?.toIso8601String(),
+  };
+}
+
+/// What the plan card shows as the price: the next payment's, and the full
+/// price struck through beside it when a discount lowers it.
+class PlanCardPrice {
+  final String price;
+  final String? struckPrice;
+
+  const PlanCardPrice({required this.price, this.struckPrice});
 }
 
 class BillingIssue {

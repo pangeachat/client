@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_card_dismiss_button.dart';
+import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_pin_budget.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_selection.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// A large map pin drawn as the activity's own card (under
 /// [kMapActivityCards]): the course plan's [ActivitySuggestionCard] with a
@@ -39,10 +47,17 @@ class WorldMapActivityCard extends StatelessWidget {
   /// A coursemate pinged the course to fill its open session.
   final bool pinged;
 
+  /// The session level the card names after its language level, or null for
+  /// none ([PlayLevel.shownOnCard]).
+  final PlayLevel? playLevel;
+
   /// The course can't fill this activity's roles yet: the card dims to 50%,
   /// like its mid pin — purely cosmetic, it still taps and opens the plan
   /// (world-map.instructions.md, "Understaffed pins").
   final bool understaffed;
+
+  /// The card shows its original text while the translation is on its way.
+  final bool translating;
   final bool isFocused;
   final VoidCallback onTap;
   final VoidCallback? onClose;
@@ -57,7 +72,9 @@ class WorldMapActivityCard extends StatelessWidget {
     required this.played,
     this.xpEarned = 0,
     this.pinged = false,
+    this.playLevel,
     this.understaffed = false,
+    this.translating = false,
     required this.onTap,
     this.isFocused = false,
     this.onClose,
@@ -73,7 +90,9 @@ class WorldMapActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     // The pointer continues the card's frame (#9559): the live state's hue,
     // else the not-started pin's colour a resting map card is outlined in —
-    // the same colour as the mid pin or dot it stands for.
+    // the same colour as the mid pin or dot it stands for. A resting card
+    // keeps a frame at all because a card floating over the tiles would
+    // otherwise melt into them.
     final frameColor = _live
         ? state.bodyColor(context)
         : ActivityPinState.available.bodyColor(context);
@@ -87,25 +106,63 @@ class WorldMapActivityCard extends StatelessWidget {
     final title = plan?.title ?? card.title;
 
     final body = plan == null
-        ? _PlainCard(title: title, live: _live, selected: isFocused)
-        : ActivitySuggestionCard(
-            activity: plan,
-            width: PinSize.mapCardWidth,
-            height: PinSize.mapCardHeight,
-            imageHeight: PinSize.mapCardImageHeight,
-            fontSize: 12.0,
-            fontSizeSmall: 9.0,
-            iconSize: 9.0,
-            pinState: _live ? state : null,
-            openSessions: openSessions,
-            participants: participants,
-            openSlots: openSlots,
-            pinged: pinged && _live,
-            frameWhenResting: true,
+        ? _PlainCard(
+            title: title,
+            live: _live,
             selected: isFocused,
-            timesCompleted: played ? 1 : 0,
-            xpEarned: played ? xpEarned : 0,
-          );
+            translating: translating,
+          )
+        // The loaded plan's mode: the thin card's projection can lack the
+        // mode or roles and read a discussion as a roleplay.
+        : switch (plan.activityMode.cardStyle) {
+            // Its pills and unread bubble follow the learner's room in the
+            // course on show, so it rebuilds on sync.
+            ActivityCardStyle.discussion => StreamBuilder(
+              stream: Matrix.of(context).client.onSync.stream,
+              builder: (context, _) {
+                final client = Matrix.of(context).client;
+                return DiscussionCard(
+                  plan: plan,
+                  standing: client.discussionStandingFor(
+                    plan.activityId,
+                    courseId: client
+                        .joinedCourseFor(MapContextController.notifier.value)
+                        ?.id,
+                  ),
+                  width: PinSize.mapCardWidth,
+                  height: PinSize.mapCardHeight,
+                  imageHeight: PinSize.mapCardImageHeight,
+                  fontSize: 12.0,
+                  fontSizeSmall: 9.0,
+                  iconSize: 9.0,
+                  xpEarned: xpEarned,
+                  translating: translating,
+                  frameWhenResting: true,
+                  selected: isFocused,
+                );
+              },
+            ),
+            ActivityCardStyle.activity => ActivitySuggestionCard(
+              activity: plan,
+              width: PinSize.mapCardWidth,
+              height: PinSize.mapCardHeight,
+              imageHeight: PinSize.mapCardImageHeight,
+              fontSize: 12.0,
+              fontSizeSmall: 9.0,
+              iconSize: 9.0,
+              pinState: _live ? state : null,
+              openSessions: openSessions,
+              participants: participants,
+              openSlots: openSlots,
+              pinged: pinged && _live,
+              frameWhenResting: true,
+              selected: isFocused,
+              timesCompleted: played ? 1 : 0,
+              xpEarned: played ? xpEarned : 0,
+              playLevel: playLevel,
+              translating: translating,
+            ),
+          };
 
     final cardWithTail = Column(
       mainAxisSize: MainAxisSize.min,
@@ -169,10 +226,13 @@ class _PlainCard extends StatelessWidget {
   /// Focused: the outline darkens, as the loaded card's frame does.
   final bool selected;
 
+  final bool translating;
+
   const _PlainCard({
     required this.title,
     required this.live,
     required this.selected,
+    required this.translating,
   });
 
   @override
@@ -197,11 +257,11 @@ class _PlainCard extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(8.0),
       alignment: Alignment.bottomLeft,
-      child: Text(
+      child: TranslatingTitle(
         title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
+        translating: translating,
         style: theme.textTheme.labelLarge,
+        maxLines: 2,
       ),
     );
   }

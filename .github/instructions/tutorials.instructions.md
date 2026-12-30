@@ -14,7 +14,7 @@ A tutorial is a short guided overlay: the screen darkens around what is lit, and
 1. On first reaching the map or a course, the bot greets the learner with one target-language word to tap and collect, once ever.
 2. On the world map, one card shows the map, the next lights an easy activity; a tap opens it.
 3. In a course, one card welcomes the learner.
-4. On an activity's start page, the open-sessions list and role picker each get one card.
+4. On an activity's start page, the open-sessions list and role picker each get one card; the level choice gets one for all levels, then one per level.
 5. After a first finished activity, the next map visit offers a tour of Chats, Courses, Analytics, Practice and World; World hands a course-code arrival to the world-map tutorial.
 6. In chat, the first target-language message with a new word starts the reading- and writing-assistance tutorials.
 
@@ -41,8 +41,8 @@ By who re-decides them.
 - **Never on an empty or still-loading screen.** Pointing at nothing is worse than nothing.
 - **Veterans skip what they have already lived.** An account with a finished activity at sign-in skips the greeting, map, tour and role tutorials, which annoyed veterans; the rest may be new. Accepted: a reset then sign-out re-skips them; leaving every old activity room makes an account look new.
 - **The tour comes before the map introduction, never before the greeting.** The tour answers "what now?", but "great job!" before any hello (after a reset, or on a pre-tutorial account) seems forgetful.
-- **Skip ends the whole walkthrough, named beside it.** The learner refused the walkthrough, not the card; the name tells consecutive ones apart.
-- **No Skip on a single-card run (skipping is finishing), the greeting (Skip there is ambiguous), or the tour offer (its "no" is the skip).**
+- **Skip ends the whole walkthrough, and is quieter than Next.** The learner refused the walkthrough, not the card. A single-card run, the greeting and the tour offer have none: skipping there is finishing, ambiguous, or the offer's own "no".
+- **A card with nothing to tap shows Next.** With only the message to tap, a teacher couldn't see how to go on. A card that highlights something to tap, like a role, the map's pin, a tour stop or a chat tool, keeps that as the way forward. The greeting shows Next too, since tapping its word only opens the word's card.
 - **Walking away keeps the learner's place; only finishing or skipping counts as done.**
 - **One walkthrough at a time; later ones wait, even behind a start-page card.** There is one spotlight; a dropped one never appears.
 - **A card does what it describes only when plainly wanted; otherwise it just shows.** The tour's Practice stop only shows: Practice unlocks at ten words.
@@ -53,7 +53,8 @@ By who re-decides them.
 - **The greeting word is the app's existing, already-translated "Welcome!", above the sentence, not inside it.** It needs no new translation or AI call; inside, it would force English word order.
 - **The greeting always shows,** as plain text if the word can't be looked up, styled new only if word analysis says so.
 - **The open-sessions card behaves like the role picker's;** tapping a session joins it.
+- **Level cards only show, and only where all three levels are offered.**
 
 ### Accessibility
 
-- **Screen-reader and keyboard users can do everything a tap does.** The message is the continue button (no Next button), and a start-page card leaves its lit target reachable. Trapping a screen-reader user blocks launch ([accessibility](accessibility.instructions.md)). Unassigned.
+- **Screen-reader and keyboard users can do everything a tap does.** Next and the message both continue, and a start-page card leaves its lit target reachable. Trapping a screen-reader user blocks launch ([accessibility](accessibility.instructions.md)). Unassigned.

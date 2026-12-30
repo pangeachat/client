@@ -14,15 +14,7 @@ import 'package:fluffychat/routes/settings/settings_learning/app_language_settin
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #8353 — the immersion toggle ("show the app in the language I'm learning")
 /// keeps its own copy in the learner's base language, so a learner who turned
@@ -59,7 +51,7 @@ void main() {
     // needs a controller to reach through MatrixState.
     client = await prepareTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
 
     // Loading a translation is real async work (deferred libraries), so it

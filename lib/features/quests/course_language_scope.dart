@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -79,12 +81,23 @@ class CourseLanguageScope {
 
   /// [course]'s language when the learner could switch to it — not their
   /// current target and not their base language, the same rule the language
-  /// chip uses (profile.instructions.md, "Switching from context"). Null
+  /// chip uses (language-switching.instructions.md). Null
   /// when there is nothing to offer: the course is in their current
   /// language, in their base language (a switch there is refused), or has no
   /// language.
-  static LanguageModel? courseSwitchLanguage(Room? course) {
-    final language = courseLanguage(course);
+  static LanguageModel? courseSwitchLanguage(Room? course) =>
+      _switchLanguage(courseLanguage(course));
+
+  /// [session]'s activity's language when the learner could switch to it, as
+  /// [courseSwitchLanguage]. Null until its plan has loaded.
+  static LanguageModel? sessionSwitchLanguage(Room session) {
+    final code = session.activityPlan?.req.targetLanguage;
+    return code == null
+        ? null
+        : _switchLanguage(PLanguageStore.byLangCode(code));
+  }
+
+  static LanguageModel? _switchLanguage(LanguageModel? language) {
     if (language == null || !MatrixState.isPangeaControllerInitialized) {
       return null;
     }
@@ -98,11 +111,18 @@ class CourseLanguageScope {
         : null;
   }
 
+  /// Test seam for the learner's target language (a short code): tests have
+  /// no [MatrixState] to set it on.
+  @visibleForTesting
+  static String? debugTargetLanguage;
+
   /// A content language [langCode] against the learner's target language,
   /// short-code compared. No code counts; with no target language set,
   /// nothing does.
   static bool _inTargetLanguage(String? langCode) {
     if (langCode == null) return true;
+    final debugL2 = debugTargetLanguage;
+    if (debugL2 != null) return langCode.split('-').first == debugL2;
     if (!MatrixState.isPangeaControllerInitialized) return true;
     final userL2 = MatrixState.pangeaController.userController.userL2;
     if (userL2 == null) return false;

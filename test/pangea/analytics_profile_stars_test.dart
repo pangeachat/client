@@ -8,7 +8,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// count can be wrong makes it too LOW — a device part-way through its first
 /// sync is missing rooms, and a session's language only arrives once its
 /// activity plan has been fetched — so a smaller number never wins. See
-/// profile.instructions.md.
+/// public-profile.instructions.md.
 void main() {
   AnalyticsProfileModel withStars(String langCode, int stars) {
     final profile = AnalyticsProfileModel();
@@ -75,6 +75,24 @@ void main() {
       expect(profile.levelByLanguage('fr'), 4);
       expect(profile.starsByLanguage('fr'), 9);
     });
+  });
+
+  // client#10087: the learner's stars have a field of their own, because what
+  // [AnalyticsProfileModel.raiseStars] publishes is their banked goals.
+  test('Can-Do stars are apart from banked goals, and only go up', () {
+    final profile = withStars('fr', 12);
+    expect(profile.raiseCanDoStars('fr', 3), isTrue);
+    expect(profile.raiseCanDoStars('fr', 2), isFalse);
+    expect(profile.raiseCanDoStars('it', 0), isFalse);
+    expect(
+      (profile.toJson()[AnalyticsConstants.analytics] as Map)['fr'],
+      allOf(containsPair('stars', 12), containsPair('can_do_stars', 3)),
+    );
+    final read = AnalyticsProfileModel.fromJson({
+      PangeaEventTypes.profileAnalytics: profile.toJson(),
+    });
+    expect(read.languageAnalytics!['fr']!.canDoStars, 3);
+    expect(read.starsByLanguage('fr'), 12);
   });
 
   group('serialization', () {

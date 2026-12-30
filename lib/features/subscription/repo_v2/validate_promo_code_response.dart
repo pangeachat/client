@@ -14,6 +14,12 @@ class ValidatePromoCodeResponse extends BaseResponse {
   final DateTime? expiresAt;
   final String? reason;
 
+  /// A free-year code: the choreographer grants Pro for [claimMonths] when
+  /// it is claimed, with no checkout (subscriptions.instructions.md § Gift
+  /// link).
+  final bool claimable;
+  final int? claimMonths;
+
   const ValidatePromoCodeResponse({
     this.valid,
     this.code,
@@ -26,6 +32,8 @@ class ValidatePromoCodeResponse extends BaseResponse {
     this.discountedPrice,
     this.expiresAt,
     this.reason,
+    this.claimable = false,
+    this.claimMonths,
   });
 
   factory ValidatePromoCodeResponse.fromJson(Map<String, dynamic> json) {
@@ -53,6 +61,8 @@ class ValidatePromoCodeResponse extends BaseResponse {
             )
           : null,
       reason: json['reason'] as String?,
+      claimable: (json['claimable'] as bool?) ?? false,
+      claimMonths: (json['claim_months'] as num?)?.toInt(),
     );
   }
 
@@ -73,6 +83,8 @@ class ValidatePromoCodeResponse extends BaseResponse {
           ? expiresAt.millisecondsSinceEpoch ~/ 1000
           : null,
       'reason': reason,
+      'claimable': claimable,
+      'claim_months': claimMonths,
     };
   }
 

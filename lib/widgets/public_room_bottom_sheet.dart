@@ -9,6 +9,8 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_rooms_chunk_extension.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
@@ -22,11 +24,17 @@ class PublicRoomBottomSheet extends StatefulWidget {
   final PublishedRoomsChunk? chunk;
   final List<String>? via;
 
+  /// Why a Protected course's controls refuse joining this room, shown in
+  /// place of Join; null when nothing is known to refuse it. Asked again
+  /// whenever the account's controls are read again.
+  final ProtectedRefusal? Function()? refusal;
+
   PublicRoomBottomSheet({
     this.roomAlias,
     required this.outerContext,
     this.chunk,
     this.via,
+    this.refusal,
     super.key,
   }) {
     assert(roomAlias != null || chunk != null);
@@ -37,6 +45,7 @@ class PublicRoomBottomSheet extends StatefulWidget {
     String? roomAlias,
     PublishedRoomsChunk? chunk,
     List<String>? via,
+    ProtectedRefusal? Function()? refusal,
   }) async {
     final room = MatrixState.pangeaController.matrixState.client.getRoomById(
       chunk!.roomId,
@@ -55,6 +64,7 @@ class PublicRoomBottomSheet extends StatefulWidget {
         roomAlias: roomAlias,
         chunk: chunk,
         via: via,
+        refusal: refusal,
         outerContext: context,
       ),
     );
@@ -77,10 +87,18 @@ class PublicRoomBottomSheetState extends State<PublicRoomBottomSheet> {
   void initState() {
     super.initState();
     client = Matrix.of(outerContext).client;
+    // The refusal follows the account's controls, which change on their own
+    // read of `/mine`.
+    ProtectedCourseStatusStore.instance.addListener(_onControls);
+  }
+
+  void _onControls() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    ProtectedCourseStatusStore.instance.removeListener(_onControls);
     _codeController.dispose();
     super.dispose();
   }
@@ -240,96 +258,104 @@ class PublicRoomBottomSheetState extends State<PublicRoomBottomSheet> {
                     ),
                   ],
                 ),
-                Column(
-                  spacing: 8.0,
-                  children: _isKnockRoom
-                      ? [
-                          Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Theme.of(context).colorScheme.outline,
-                              ),
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: TextField(
-                                    controller: _codeController,
-                                    decoration: InputDecoration(
-                                      border: InputBorder.none,
-                                      focusedBorder: InputBorder.none,
-                                      enabledBorder: InputBorder.none,
-                                      errorBorder: InputBorder.none,
-                                      disabledBorder: InputBorder.none,
-                                      hintText: L10n.of(context).enterSpaceCode,
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                            horizontal: 16.0,
-                                          ),
-                                      hintStyle: TextStyle(
-                                        color: Theme.of(context).hintColor,
-                                      ),
-                                    ),
-                                  ),
+                if (widget.refusal?.call() case final refusal?)
+                  Text(
+                    refusal.message(L10n.of(context), viewer: client.userID),
+                    textAlign: TextAlign.center,
+                  )
+                else
+                  Column(
+                    spacing: 8.0,
+                    children: _isKnockRoom
+                        ? [
+                            Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.outline,
                                 ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      left: BorderSide(
-                                        color: Theme.of(
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: TextField(
+                                      controller: _codeController,
+                                      decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        focusedBorder: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        errorBorder: InputBorder.none,
+                                        disabledBorder: InputBorder.none,
+                                        hintText: L10n.of(
                                           context,
-                                        ).colorScheme.outline,
-                                      ),
-                                    ),
-                                  ),
-                                  child: ElevatedButton(
-                                    onPressed: _joinWithCode,
-                                    style: ElevatedButton.styleFrom(
-                                      shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.only(
-                                          topLeft: Radius.zero,
-                                          bottomLeft: Radius.zero,
-                                          topRight: Radius.circular(24),
-                                          bottomRight: Radius.circular(24),
+                                        ).enterSpaceCode,
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                              horizontal: 16.0,
+                                            ),
+                                        hintStyle: TextStyle(
+                                          color: Theme.of(context).hintColor,
                                         ),
                                       ),
                                     ),
-                                    child: Text(L10n.of(context).join),
                                   ),
-                                ),
-                              ],
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        left: BorderSide(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.outline,
+                                        ),
+                                      ),
+                                    ),
+                                    child: ElevatedButton(
+                                      onPressed: _joinWithCode,
+                                      style: ElevatedButton.styleFrom(
+                                        shape: const RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.zero,
+                                            bottomLeft: Radius.zero,
+                                            topRight: Radius.circular(24),
+                                            bottomRight: Radius.circular(24),
+                                          ),
+                                        ),
+                                      ),
+                                      child: Text(L10n.of(context).join),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          ElevatedButton(
-                            onPressed: _knockRoom,
-                            child: Row(
-                              spacing: 8.0,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Symbols.door_open, size: 20.0),
-                                Text(L10n.of(context).askToJoin),
-                              ],
+                            ElevatedButton(
+                              onPressed: _knockRoom,
+                              child: Row(
+                                spacing: 8.0,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Symbols.door_open, size: 20.0),
+                                  Text(L10n.of(context).askToJoin),
+                                ],
+                              ),
                             ),
-                          ),
-                        ]
-                      : [
-                          ElevatedButton(
-                            onPressed: _joinRoom,
-                            child: Row(
-                              spacing: 8.0,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.join_full_outlined,
-                                  size: 20.0,
-                                ),
-                                Text(L10n.of(context).join),
-                              ],
+                          ]
+                        : [
+                            ElevatedButton(
+                              onPressed: _joinRoom,
+                              child: Row(
+                                spacing: 8.0,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.join_full_outlined,
+                                    size: 20.0,
+                                  ),
+                                  Text(L10n.of(context).join),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
-                ),
+                          ],
+                  ),
               ],
             ),
           );

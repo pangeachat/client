@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
@@ -11,6 +13,7 @@ import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/token_params/token_param.dart';
 import 'package:fluffychat/features/navigation/token_params/vocab_analytics_token.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// One open-panel token from a workspace URL list (`left=` / `right=`).
 ///
@@ -52,16 +55,16 @@ sealed class PanelToken<T extends TokenParam> {
       return null;
     }
 
-    try {
-      return _byType(parsedType, param);
-    } catch (e) {
-      // A parse method (TokenFields.decode, enum fromRoute, etc.) threw on
-      // malformed input — skip this token rather than aborting route parse.
-      return null;
-    }
+    return _byType(parsedType, param);
   }
 
   PanelToken? get popped => null;
+
+  /// A link to a settings page that does not exist opens the `settings` menu
+  /// on its own. As a page it would show the menu a second time beside the
+  /// menu; the list parser drops the repeat when the link names both.
+  static PanelToken _settingsPage(SettingsTokenParam param) =>
+      param.isKnownPage ? SettingsPagePanelToken(param) : SettingsPanelToken();
 
   String get screenName {
     final param = this.param;
@@ -98,7 +101,7 @@ sealed class PanelToken<T extends TokenParam> {
           AddCoursePageTokenParam.parse(param!),
         ),
         PanelTypesEnum.settings => SettingsPanelToken(),
-        PanelTypesEnum.settingspage => SettingsPagePanelToken(
+        PanelTypesEnum.settingspage => _settingsPage(
           SettingsTokenParam.parse(param!),
         ),
         PanelTypesEnum.analytics => AnalyticsPanelToken(
@@ -121,7 +124,24 @@ sealed class PanelToken<T extends TokenParam> {
         PanelTypesEnum.archive => ArchivePanelToken(),
       };
       return token;
-    } catch (e) {
+    } catch (e, s) {
+      // A param parser threw: a hand-edited or truncated URL, or a parser that
+      // cannot read what our own builder wrote. The token is skipped rather
+      // than aborting the route parse. Once per panel type, because a URL is
+      // parsed again on every navigation. The error is wrapped so that no
+      // param content (a lemma, a room id) can ride its message.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'panel-token-param-${type.name}',
+          e: StateError('Panel token param did not parse'),
+          s: s,
+          data: {
+            'panelType': type.name,
+            'errorType': e.runtimeType.toString(),
+            'paramLength': param?.length,
+          },
+        ),
+      );
       return null;
     }
   }
@@ -301,8 +321,8 @@ class AnalyticsPracticePanelToken
   const AnalyticsPracticePanelToken(AnalyticsPracticeTokenParam param)
     : super(PanelTypesEnum.practice, param);
 
-  /// The section is navigational; a Mission's id is identity, so a Mission's
-  /// session names the same screen as the usual one
+  /// The section is navigational; a scope's id (a Mission's, a session's room)
+  /// is identity, so a scoped session names the same screen as the usual one
   /// (google-analytics.instructions.md).
   @override
   String get screenName {

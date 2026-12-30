@@ -85,6 +85,7 @@ class LemmaUseExampleMessagesState extends State<LemmaUseExampleMessages> {
       final eventId = use.metadata.eventId;
       final form = use.form;
       if (eventId == null || form == null) continue;
+      if (use.useType.isIgnoredChatUse) continue;
 
       final resolved = examples[eventId];
       if (resolved != null) {

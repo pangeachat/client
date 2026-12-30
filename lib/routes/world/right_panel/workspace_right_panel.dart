@@ -82,17 +82,15 @@ class WorkspaceRightPanel extends StatelessWidget {
     String? closeButtonLabel;
     if (token is SettingsPagePanelToken) {
       final settingsToken = token as SettingsPagePanelToken;
-      closeButtonLabel = SettingsPageEnum.fromString(
-        settingsToken.param?.subpage,
+      closeButtonLabel = SettingsPageEnum.fromParam(
+        settingsToken.param,
       ).title(l10n);
     }
-    // An analytics drilldown (Level / Vocab / Grammar / Activities) is named
+    // An analytics drilldown (Level / Vocab / Grammar / Can-Dos) is named
     // by its own visible title, like a settings page — "Stats page" for the
     // Level drilldown mislabeled both its group and its close control (#8729).
     if (token is AnalyticsPanelToken) {
-      closeButtonLabel = (token as AnalyticsPanelToken).param?.subpage.tooltip(
-        context,
-      );
+      closeButtonLabel = (token as AnalyticsPanelToken).param?.title(context);
     }
 
     final leadingTooltip = aff.showBack
@@ -133,7 +131,7 @@ class WorkspaceRightPanel extends StatelessWidget {
         ),
       ),
       SettingsPagePanelToken(param: final param) => () {
-        final settingsPage = SettingsPageEnum.fromString(param?.subpage);
+        final settingsPage = SettingsPageEnum.fromParam(param);
         final settingsCloseButton = IconButton(
           tooltip: leadingTooltip,
           icon: Icon(leadingIcon),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -14,6 +15,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/vocab_analytics_
 import 'package:fluffychat/routes/chat_list/chat_list_item.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 
@@ -36,15 +38,6 @@ class _Item extends StatelessWidget {
       child: SizedBox(height: 40, width: 200, child: Text(id)),
     );
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
 }
 
 void main() {
@@ -273,7 +266,7 @@ void main() {
             child: ListView.builder(
               // Build only what is visible, so the row below the viewport
               // does not exist yet.
-              cacheExtent: 0,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(0),
               itemCount: ids.length,
               itemExtent: 40,
               itemBuilder: (context, i) => _Item(ids[i], onTap: (_) {}),
@@ -336,7 +329,7 @@ void main() {
           supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             body: Provider<MatrixState>.value(
-              value: _FakeMatrixState(client),
+              value: FakeMatrixState(client),
               child: Column(
                 children: [
                   TextButton(onPressed: () {}, child: const Text('before')),

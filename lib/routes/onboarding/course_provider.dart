@@ -1,7 +1,9 @@
 import 'package:async/async.dart';
+import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_plans_repo.dart';
@@ -28,6 +30,12 @@ abstract class CourseProvider {
   Future<void> clearCachedJoinCode();
 
   Future<String> joinSpaceWithCode(String code);
+
+  /// A course this account is already in, or null. An emailed invitation is
+  /// claimed by the server at sign-up or sign-in, with no link and no code on
+  /// this device (#10384), so onboarding carries on from that course as it
+  /// does after a join of its own (onboarding.instructions.md).
+  String? getJoinedCourseRoomId();
 
   /// The joined course's quest, or null when it cannot be resolved — a space
   /// pointing at a retired plan id, or a content service that didn't answer.
@@ -72,6 +80,18 @@ class ClientCourseProvider implements CourseProvider {
   }
 
   @override
+  String? getJoinedCourseRoomId() {
+    final joined = client.rooms.where(
+      (r) => r.isSpace && r.membership == Membership.join,
+    );
+    // A space that records its course plan comes first. One whose plan has
+    // not synced yet still counts: the join stands either way.
+    return (joined.firstWhereOrNull((r) => r.coursePlan != null) ??
+            joined.firstOrNull)
+        ?.id;
+  }
+
+  @override
   Future<CoursePlanModel?> getCourseByRoomId(String roomId) async {
     try {
       final courseId = await client.getCourseIdByRoomId(roomId);
@@ -108,6 +128,9 @@ class MockCourseProvider implements CourseProvider {
   @override
   Future<String> joinSpaceWithCode(String code) async =>
       '!aeSvkSZmeiXqgwLVNS:staging.pangea.chat';
+
+  @override
+  String? getJoinedCourseRoomId() => null;
 
   @override
   Future<CoursePlanModel?> getCourseByRoomId(String roomId) async =>

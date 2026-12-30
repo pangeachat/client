@@ -6,7 +6,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_paywall_status_enum.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/autocorrect_span.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
@@ -23,8 +23,6 @@ class PangeaTextController extends TextEditingController {
   PangeaTextController({required this.choreographer}) {
     addListener(_onTextChanged);
   }
-
-  bool get exceededMaxLength => text.length >= ChoreoConstants.maxLength;
 
   @visibleForTesting
   static TextStyle underlineStyleForTesting(Color color, bool isSelected) =>
@@ -53,6 +51,9 @@ class PangeaTextController extends TextEditingController {
   void setSystemText(String newText, EditTypeEnum type) {
     editType = type;
     text = newText;
+    // The listeners have read it. Left set when the text did not change, it
+    // would mark the learner's next edit as the system's.
+    editType = EditTypeEnum.keyboard;
   }
 
   void _onTextChanged() {
@@ -78,7 +79,7 @@ class PangeaTextController extends TextEditingController {
         e: e,
         s: s,
         level: SentryLevel.warning,
-        data: {"match": match.toJson()},
+        data: {"match": ReportData.scrub(match.toJson())},
       );
       MatrixState.pAnyState.closeOverlay();
       choreographer.clearMatches(e);

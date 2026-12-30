@@ -1,7 +1,7 @@
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 
 /// The surface a TTS request comes from, mapping each request to the
-/// per-surface audio toggle that gates it in learning settings.
+/// per-surface audio toggle that gates it in Audio settings.
 enum TtsUseCase {
   /// Tap-a-word audio: word cards, word selection, vocab lists.
   words,

@@ -14,6 +14,7 @@ import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/navigation/token_fields.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_request.dart';
@@ -54,7 +55,7 @@ class ConstructIdentifier {
 
     if (type == null) {
       Sentry.addBreadcrumb(Breadcrumb(message: "type is: ${json['type']}"));
-      Sentry.addBreadcrumb(Breadcrumb(data: json));
+      Sentry.addBreadcrumb(Breadcrumb(data: ReportData.scrub(json)));
       throw Exception("Matching construct type not found");
     }
 
@@ -119,8 +120,7 @@ class ConstructIdentifier {
   /// collections never reached `==` for differing categories and so already
   /// behaved strictly; only direct comparisons saw the wildcard. Strict `==`
   /// makes both agree (#8441). `'other'` means "unclassifiable" and is
-  /// filtered out of aggregations by [isInvalid] — see
-  /// analytics-system.instructions.md, Key Contracts.
+  /// filtered out of every aggregation and display by [isInvalid].
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
@@ -248,6 +248,17 @@ class ConstructIdentifier {
       lemmaInfoRequest(const {}),
       if (l2Code != null) wordCardLemmaInfoRequest(l2Code, const {}),
     ].map(LemmaInfoRepo.instance.getCached).nonNulls;
+  }
+
+  /// Whether this word's card can open with no network: the dictionary entry
+  /// the word card reads is saved on this device.
+  bool get wordCardSaved {
+    final l2Code = MatrixState.pangeaController.userController.userL2Code;
+    if (l2Code == null) return false;
+    return LemmaInfoRepo.instance.getCached(
+          wordCardLemmaInfoRequest(l2Code, const {}),
+        ) !=
+        null;
   }
 
   String? get userSetEmoji => _userLemmaInfo.emojis?.firstOrNull;

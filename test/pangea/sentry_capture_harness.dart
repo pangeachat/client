@@ -31,6 +31,7 @@ class SentryCaptureHarness {
     await Sentry.init((options) {
       captured = options;
       options.dsn = 'https://public@sentry.invalid/1';
+      _stripEnricher(options);
       options.beforeSend = (event, hint) {
         events.add(event);
         // Never let a completer throw out of here. Sentry catches an exception
@@ -54,16 +55,6 @@ class SentryCaptureHarness {
       };
     });
     _options = captured;
-    // Strip the enricher. On Linux it shells out (`cat /proc/meminfo`) BEFORE
-    // beforeSend, so two captures can spawn separate processes and finish out of
-    // order — which would silently break the barrier [expectNoReport] relies on,
-    // on CI only, where nobody watches a green run. With it gone, the path from
-    // `captureException` to `beforeSend` is pure microtask work.
-    for (final processor in captured.eventProcessors) {
-      if (processor.runtimeType.toString().contains('Enricher')) {
-        captured.removeEventProcessor(processor);
-      }
-    }
   }
 
   Future<void> close() async {
@@ -131,6 +122,19 @@ class _NoReportSentinel implements Exception {
   String toString() => 'SentryCaptureHarness.expectNoReport sentinel';
 }
 
+/// Takes out Sentry's enricher. On Linux, so in CI, it runs `cat /proc/meminfo`
+/// BEFORE `beforeSend`, and a report arrives only when that process ends. That
+/// can be after the test has read its result, or after a later report. With it
+/// gone, the path from `captureException` to `beforeSend` is pure microtask
+/// work.
+void _stripEnricher(SentryOptions options) {
+  for (final processor in options.eventProcessors) {
+    if (processor.runtimeType.toString().contains('Enricher')) {
+      options.removeEventProcessor(processor);
+    }
+  }
+}
+
 /// Counts the Sentry events a stretch of work produces, without letting any
 /// leave the test.
 ///
@@ -138,6 +142,9 @@ class _NoReportSentinel implements Exception {
 /// carried. The question here is how MANY, and it is the only way to pin a
 /// throttle: a report that fires per failure and a report that fires once are
 /// the same single event when you only look at the first one.
+///
+/// A report is counted by the next turn of the event loop, so [pumpEventQueue]
+/// is enough of a wait before reading [events].
 class SentryEventCounter {
   int events = 0;
 
@@ -150,6 +157,7 @@ class SentryEventCounter {
     levels.clear();
     return Sentry.init((options) {
       options.dsn = 'https://public@sentry.invalid/1';
+      _stripEnricher(options);
       // OFF, so this counts what the CODE emits rather than what the SDK
       // happens to swallow. Sentry drops a repeat of the same exception by
       // default, which quietly makes an unthrottled report look throttled —

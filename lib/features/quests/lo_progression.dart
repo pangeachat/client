@@ -4,22 +4,8 @@
 // network. Nothing is locked anymore; progression only ranks (#7186). Design:
 // quests.instructions.md.
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
-
-/// The XP a learner must earn under a Mission for it to count as complete
-/// (#9420) when the course sets no override: the Standard preset. Lowered
-/// together with [kGoalXp] (#9601) to stay generally balanced. The instructor
-/// picks a preset or a custom value in the admin dashboard (org
-/// quests-and-learning-objectives doc, "XP per objective").
-const int kDefaultXpToCompleteObjective = 1000;
-
-/// What one awarded activity goal — a checkmark — pays into the session's
-/// activity XP, flat. Goals guide the conversation and reward it; the XP is
-/// what completes the Mission (quests.instructions.md, "What fills a
-/// Mission"). Lowered
-/// together with [kDefaultXpToCompleteObjective] (#9601) to stay generally
-/// balanced.
-const int kGoalXp = 50;
 
 /// One course's ordered objective sequence and the activities that satisfy each
 /// objective, plus the XP threshold that completes an objective. Built from a
@@ -59,6 +45,9 @@ class CourseLoOutline {
   /// a course without a copy, where only [activityIdsByLo] counts.
   final CourseCredit credit;
 
+  /// When each Mission is due, for those the teacher dated in this course.
+  final Map<String, DateTime> dueAtByLo;
+
   const CourseLoOutline({
     required this.courseId,
     this.questId,
@@ -67,5 +56,67 @@ class CourseLoOutline {
     this.lemmasByLo = const {},
     this.xpToComplete = kDefaultXpToCompleteObjective,
     this.credit = CourseCredit.none,
+    this.dueAtByLo = const {},
   });
+
+  /// This outline asking for [xpToComplete] XP on each Mission.
+  CourseLoOutline withXpToComplete(int xpToComplete) => CourseLoOutline(
+    courseId: courseId,
+    questId: questId,
+    orderedLoIds: orderedLoIds,
+    activityIdsByLo: activityIdsByLo,
+    lemmasByLo: lemmasByLo,
+    xpToComplete: xpToComplete,
+    credit: credit,
+    dueAtByLo: dueAtByLo,
+  );
+
+  /// The Missions this course counts a session of [activityId] toward: those
+  /// that show it, or with a course Can-Do list any member of its family,
+  /// hidden activities included (activity_family.dart).
+  Set<String> missionsCrediting(String activityId) {
+    if (!credit.isEmpty && !credit.family.containsKey(activityId)) return {};
+    final canonical = credit.canonicalOf(activityId);
+    return {
+      for (final MapEntry(key: missionId, value: shown)
+          in activityIdsByLo.entries)
+        if (shown
+            .followedBy(credit.removedByLo[missionId] ?? const [])
+            .any((id) => credit.canonicalOf(id) == canonical))
+          missionId,
+    };
+  }
+
+  /// The position in [dueDates] (each Mission's due date, in course order) of
+  /// the first still due at [now]: the Mission the class is on. Null when no
+  /// date is still ahead.
+  static int? firstStillDue(List<DateTime?> dueDates, DateTime now) {
+    final index = dueDates.indexWhere((dueAt) => dueAt?.isAfter(now) ?? false);
+    return index < 0 ? null : index;
+  }
+
+  /// The position in [dueDates] (each shown Mission's due date, in course
+  /// order) of the Mission a course opens on without the learner's resolved
+  /// progress: the one the class is on, else the first. The course page and
+  /// the course map both read it, so the map shows the Mission the circles do
+  /// (world-map.instructions.md).
+  ///
+  /// [completed] says which of them the progress saved for a course in
+  /// another language leaves finished, the same rule the resolver keeps
+  /// (quests.instructions.md, The next Can-Do): the one the class is on until
+  /// it is complete, else the first incomplete one. Null when the saved
+  /// progress leaves every one complete: a finished course has no next
+  /// Can-Do, because naming one sent a finished learner back to completed
+  /// work.
+  static int? openingIndexWithoutProgress(
+    List<DateTime?> dueDates,
+    DateTime now, {
+    List<bool>? completed,
+  }) {
+    final classIsOn = firstStillDue(dueDates, now);
+    if (completed == null) return classIsOn ?? 0;
+    if (classIsOn != null && !completed[classIsOn]) return classIsOn;
+    final firstIncomplete = completed.indexOf(false);
+    return firstIncomplete < 0 ? null : firstIncomplete;
+  }
 }

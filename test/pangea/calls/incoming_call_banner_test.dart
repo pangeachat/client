@@ -877,6 +877,114 @@ void main() {
       expect(screen.toldMicrophoneOff, [r'$ring']);
     });
 
+    MethodCall answerWithoutMicrophone() =>
+        MethodCall('answerWithoutMicrophone', {
+          'uuid': 'CALL-1',
+          'roomId': roomId,
+          'eventId': '\$ring',
+          'account': client.clientName,
+        });
+
+    bool declineSent() => FakeMatrixApi.calledEndpoints.keys.any(
+      (k) => k.contains('/send/${PangeaEventTypes.callDecline}/'),
+    );
+
+    // iOS asks for the microphone at its first use and cannot ask with the
+    // app out of sight, so the call screen refuses an answer made before any
+    // ask. The learner is told how to allow it, and the ring stays up in the
+    // app so they can still answer once they have.
+    testWidgets('an answer refused for the microphone keeps the ring', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen();
+      await pumpBanner(tester, callScreen: screen);
+      await showOnCallScreen(tester, screen);
+      final matrix = tester.state<MatrixState>(find.byType(_TestMatrix));
+      expect(find.byKey(const ValueKey(r'$ring')), findsNothing);
+
+      await tester.runAsync(() => screen.receive(answerWithoutMicrophone()));
+      await tester.pumpAndSettle();
+
+      expect(screen.toldMicrophoneOff, [r'$ring']);
+      expect(find.byKey(const ValueKey(r'$ring')), findsOneWidget);
+      expect(matrix.activeCall.value, isNull, reason: 'no call was started');
+      expect(screen.audio, isEmpty);
+      expect(screen.ended, isEmpty, reason: 'the call screen already ended it');
+      expect(matrix.syncKeptForRing, isEmpty);
+      expect(declineSent(), isFalse, reason: 'the learner did not decline');
+    });
+
+    testWidgets('an answer refused while the ring is read keeps the ring', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen();
+      await pumpBanner(tester, callScreen: screen);
+
+      await tester.runAsync(() async {
+        // In one turn, so the refusal lands before the ring is read.
+        unawaited(
+          screen.receive(
+            MethodCall('incoming', {
+              'uuid': 'CALL-1',
+              'roomId': roomId,
+              'eventId': '\$ring',
+              'account': client.clientName,
+            }),
+          ),
+        );
+        await screen.receive(answerWithoutMicrophone());
+      });
+      await settleRead(tester);
+
+      expect(screen.toldMicrophoneOff, [r'$ring']);
+      expect(find.byKey(const ValueKey(r'$ring')), findsOneWidget);
+      final matrix = tester.state<MatrixState>(find.byType(_TestMatrix));
+      expect(matrix.activeCall.value, isNull);
+      expect(screen.ended, isEmpty);
+      expect(matrix.syncKeptForRing, isEmpty);
+      expect(declineSent(), isFalse);
+    });
+
+    // Sync can put the ring up in the app before the call screen's own read
+    // is done; the refusal must still outlast that read.
+    testWidgets('an answer refused after sync put the ring up keeps it', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen();
+      await pumpBanner(tester, callScreen: screen);
+      await tester.runAsync(() async {
+        unawaited(
+          screen.receive(
+            MethodCall('incoming', {
+              'uuid': 'CALL-1',
+              'roomId': roomId,
+              'eventId': '\$ring',
+              'account': client.clientName,
+            }),
+          ),
+        );
+      });
+      client.onTimelineEvent.add(ring(room));
+      await tester.pump();
+      await tester.runAsync(() => screen.receive(answerWithoutMicrophone()));
+      await settleRead(tester);
+      await tester.pumpAndSettle();
+
+      expect(screen.toldMicrophoneOff, [r'$ring']);
+      expect(find.byKey(const ValueKey(r'$ring')), findsOneWidget);
+
+      callerMembership(room, present: false, id: r'$mem2');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey(r'$ring')), findsNothing);
+      expect(screen.ended, isEmpty, reason: 'the call screen already ended it');
+    });
+
     // iOS turns the session off the moment the learner hangs up. LiveKit
     // touching it then, with the call still running, crashed WebRTC.
     testWidgets('a call answered there leaves the audio session to it', (
@@ -950,6 +1058,148 @@ void main() {
         isEmpty,
         reason: 'the learner already took it off the call screen',
       );
+    });
+
+    // The call screen goes up from the push alone, so the learner can act on
+    // it before the ring has been read.
+    group('acted on while the ring is still being read', () {
+      Future<void> send(
+        WidgetTester tester,
+        _FakeCallScreen screen,
+        String m, {
+        bool answered = false,
+      }) => tester.runAsync(
+        () => screen.receive(
+          MethodCall(m, {
+            'uuid': 'CALL-1',
+            'roomId': roomId,
+            'eventId': '\$ring',
+            'account': client.clientName,
+            'answered': answered,
+          }),
+        ),
+      );
+
+      bool declined() => FakeMatrixApi.calledEndpoints.keys.any(
+        (k) => k.contains('/send/${PangeaEventTypes.callDecline}/'),
+      );
+
+      testWidgets('answered, then hung up: no call, and the caller is told', (
+        tester,
+      ) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await send(tester, screen, 'end', answered: true);
+        expect(screen.audio, [
+          'return',
+        ], reason: 'the answer took the audio engine for no call');
+        await settleRead(tester);
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNull, reason: 'they hung up');
+        expect(declined(), isTrue);
+      });
+
+      testWidgets('answered, and the read finishes: the call starts', (
+        tester,
+      ) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNotNull);
+        expect(screen.audio, ['take']);
+        expect(declined(), isFalse);
+      });
+
+      testWidgets('answered, and the ring is already over: audio goes back', (
+        tester,
+      ) async {
+        heldChat(age: const Duration(minutes: 2));
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:unanswered']);
+        expect(screen.audio, ['return']);
+      });
+
+      testWidgets('answered, and the ring cannot be found: audio goes back', (
+        tester,
+      ) async {
+        // Held, but the server has no such ring: the read fails.
+        client.rooms.add(directChat());
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:failed']);
+        expect(screen.audio, ['return']);
+      });
+
+      testWidgets('but not while another call is live', (tester) async {
+        final room = heldChat(age: const Duration(minutes: 2));
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        state.activeCall.value = _AnsweredCall(ring(room, id: r'$other'));
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:unanswered']);
+        expect(screen.audio, isEmpty, reason: 'the live call still uses it');
+      });
+    });
+
+    // The app ends the call screen as the caller gives up, and the learner's
+    // answer can cross that on its way back.
+    group('answered just after the ring went away', () {
+      testWidgets('starts no call and gives the audio back', (tester) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+        await showOnCallScreen(tester, screen);
+
+        callerMembership(room, present: false, id: r'$mem2');
+        await tester.pumpAndSettle();
+        expect(screen.ended, ['CALL-1:remoteEnded']);
+
+        await tester.runAsync(
+          () => screen.receive(
+            MethodCall('answer', {
+              'uuid': 'CALL-1',
+              'roomId': roomId,
+              'eventId': '\$ring',
+              'account': client.clientName,
+            }),
+          ),
+        );
+        await tester.pump();
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNull);
+        expect(screen.audio, ['return']);
+      });
     });
   });
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-11-10 13:06:18.059154",
+    "@@last_modified": "2026-12-30 10:03:02.382530",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -2800,8 +2800,6 @@
     "@commandHint_ignore": {},
     "commandHint_unignore": "Не игнорировать данный matrix ID",
     "@commandHint_unignore": {},
-    "restricted": "Запрещено",
-    "@restricted": {},
     "knockRestricted": "Стук запрещен",
     "@knockRestricted": {},
     "searchIn": "Поиск в чате \"{chat}\"...",
@@ -3432,8 +3430,6 @@
     "gaTooltip": "Использование L2 с грамматической помощью",
     "taTooltip": "Использование L2 с переводческой помощью",
     "unTooltip": "Другое",
-    "interactiveTranslatorSliderHeader": "Интерактивный переводчик",
-    "interactiveGrammarSliderHeader": "Интерактивная проверка грамматики",
     "interactiveTranslatorNotAllowed": "Отключено",
     "interactiveTranslatorAllowed": "Выбор студента",
     "notYetSet": "Ещё не установлено",
@@ -3496,18 +3492,12 @@
     "paymentHistory": "История платежей",
     "emptyChatDownloadWarning": "Невозможно скачать пустой чат",
     "update": "Обновить",
-    "toggleImmersionMode": "Режим погружения",
-    "toggleImmersionModeDesc": "При включении все сообщения отображаются на вашем целевом языке. Эта настройка особенно полезна при языковом обмене.",
-    "itToggleDescription": "Этот инструмент изучения языка определит слова на вашем базовом языке и поможет вам перевести их на целевой язык. Хотя это редкость, ИИ может допускать ошибки перевода.",
-    "igcToggleDescription": "Этот инструмент изучения языка определит распространённые орфографические, грамматические и пунктуационные ошибки в вашем сообщении и предложит исправления. Хотя это редкость, ИИ может допускать ошибки исправления.",
     "originalMessage": "Исходное сообщение",
     "sentMessage": "Отправленное сообщение",
     "useType": "Тип использования",
     "notAvailable": "Недоступно",
     "taAndGaTooltip": "Использование уровня 2 с помощью переводческой и грамматической помощи",
-    "definitionsToolName": "Определения слов",
     "messageTranslationsToolName": "Переводы сообщений",
-    "definitionsToolDescription": "При включении слова, подчеркнутые синим, можно щелкнуть для получения определений. Щелкните сообщение для доступа к определениям.",
     "translationsToolDescrption": "При включении щелкните сообщение и значок перевода, чтобы увидеть сообщение на вашем основном языке.",
     "welcomeBack": "С возвращением! Если вы участвовали в пилоте 2023-2024 годов, свяжитесь с нами для получения вашей специальной подписки пилота. Если вы учитель, у которого (или у вашей организации) есть лицензии для вашего класса, свяжитесь с нами для получения учительской подписки.",
     "promotionalSubscriptionDesc": "У вас в настоящее время пожизненная промо-подписка. Обратитесь в поддержку@pangea.chat для помощи в изменении вашей подписки.",
@@ -3769,7 +3759,6 @@
     "defaultSubscription": "Подписка Pangea Chat",
     "freeTrial": "Бесплатный пробный период",
     "total": "Итого: ",
-    "noDataFound": "Данные не найдены",
     "blurMeansTranslateTitle": "Почему сообщение размыто?",
     "blurMeansTranslateBody": "Когда включен режим погружения, сообщения, отправленные на вашем основном языке, будут размыты, пока Pangea Bot переводит их на ваш целевой язык. Режим погружения можно включать и выключать в настройках отдельного курса и профиля.",
     "bestCorrectionFeedback": "Это правильно!",
@@ -3906,9 +3895,7 @@
     "excelFile": "Excel",
     "fileType": "Тип файла",
     "download": "Скачать",
-    "analyticsNotAvailable": "Аналитика пользователя недоступна",
     "downloading": "Загрузка...",
-    "failedFetchUserAnalytics": "Не удалось загрузить аналитику пользователя",
     "downloadComplete": "Загрузка завершена!",
     "whatIsTheMorphTag": "Что такое {morphologicalFeature} для '{wordForm}'?",
     "dataAvailable": "Доступность данных",
@@ -4007,17 +3994,8 @@
     "introductions": "Вступительные слова",
     "announcements": "Объявления",
     "activities": "Мероприятия",
-    "access": "Доступ",
-    "howSpaceCanBeFound": "Как можно найти этот курс",
     "private": "Частный",
-    "cannotBeFoundInSearch": "Не может быть найден в поиске",
     "public": "Публичный",
-    "visibleToCommunity": "Видим для широкой аудитории сообщества Pangea Chat через \"Найти курс\"",
-    "howSpaceCanBeJoined": "Как можно присоединиться к этому курсу",
-    "canBeFoundVia": "Можно найти через:",
-    "canBeFoundViaInvitation": "• приглашение",
-    "canBeFoundViaCodeOrLink": "• код или ссылка",
-    "canBeFoundViaKnock": "• запрос на присоединение, с последующим одобрением администратором",
     "youHaveLeveledUp": "Вы повысили уровень!",
     "sendActivities": "Отправить мероприятия",
     "groupChat": "Групповой чат",
@@ -4027,7 +4005,6 @@
     "noChatsFoundHereYet": "Здесь пока нет чатов",
     "duration": "Длительность",
     "transcriptionFailed": "Не удалось расшифровать аудио",
-    "aUserIsKnocking": "1 пользователь запрашивает присоединиться к вашему курсу",
     "usersAreKnocking": "{users} пользователей запрашивают присоединиться к вашему курсу",
     "failedToFetchTranscription": "Не удалось получить транскрипцию",
     "deleteEmptySpaceDesc": "Курс будет удален для всех участников. Это действие нельзя отменить.",
@@ -4051,9 +4028,7 @@
     "check": "Проверить",
     "unableToFindRoom": "Чат или курс с этим кодом не найден. Пожалуйста, попробуйте снова.",
     "numCompletedActivities": "Количество завершённых активностей",
-    "viewingAnalytics": "Просмотр аналитики {visible}/{users}",
     "request": "Запрос",
-    "requestAll": "Запросить всё",
     "confirmMessageUnpin": "Вы уверены, что хотите открепить это сообщение?",
     "pending": "В ожидании",
     "inactive": "Неактивно",
@@ -4062,10 +4037,6 @@
     "archiveToAnalytics": "Добавить в мои завершённые активности",
     "activitySummaryError": "Сводки по активности недоступны",
     "requestSummaries": "Запросить сводки",
-    "requestAccessTitle": "Запросить доступ к аналитике?",
-    "requestAccessDesc": "Хотите запросить доступ к просмотру аналитики участников?\n\nЕсли участники согласятся, администраторы этого курса смогут видеть:\n    • общий словарный запас\n    • общие грамматические концепции\n    • общее количество завершённых сессий\n    • конкретные грамматические концепции, использованные правильно и неправильно\n\nОни не смогут видеть:\n    • сообщения в чатах вне курса\n    • список словарных запасов",
-    "analyticsInactiveTitle": "Запросы не могут быть отправлены неактивным пользователям",
-    "analyticsInactiveDesc": "Неактивные пользователи, которые не входили в систему с момента внедрения этой функции, не увидят вашу заявку.\n\nКнопка «Запрос» появится, когда они вернутся. Вы можете повторно отправить запрос позже, нажав кнопку «Запрос» под их именем, когда она станет доступна.",
     "accessRequestedTitle": "Запрос доступа к аналитике",
     "accessRequestedDesc": "Запрашивающие администраторы: {admin} \n\nАдминистраторы из “{space}” запрашивают доступ к вашим учебным аналитическим данным.\n\nЕсли вы согласны, они смогут видеть ваши:\n    • общий словарный запас\n    • общие грамматические концепции\n    • общее количество завершенных сессий активности\n    • конкретные грамматические концепции, использованные правильно и неправильно\n\nОни не смогут видеть ваши:\n    • сообщения в чатах вне курса\n    • список словарного запаса",
     "adminRequestedAccess": "Администраторы запросили доступ к вашей аналитике.",
@@ -4081,8 +4052,7 @@
     "inviteDesc": "По имени пользователя, по коду или ссылке",
     "editCourseDesc": "Здесь вы можете редактировать название курса, описание и т.д.",
     "permissionsDesc": "Настройте разрешения: кто может приглашать пользователей, отправлять сообщения, создавать чаты и т.д.",
-    "accessDesc": "Вы можете сделать ваш курс открытым для всех! Или сделать его приватным и безопасным.",
-    "deleteDesc": "Только администраторы могут удалить курс. Это разрушительное действие, которое удаляет всех пользователей и удаляет все выбранные чаты внутри курса. Будьте осторожны.",
+    "deleteDesc": "Только владелец курса может удалить курс. Это необратимое действие, которое удаляет всех пользователей и все выбранные чаты в рамках курса. Действуйте с осторожностью.",
     "directMessages": "Личные сообщения",
     "whatNow": "Что дальше?",
     "chooseNextActivity": "Выберите следующую активность!",
@@ -4095,7 +4065,6 @@
     "inviteFriends": "Пригласить друзей",
     "waitNotDone": "Подожди, я еще не закончил!",
     "waitingForOthersToFinish": "Ждём, пока остальные закончат...",
-    "generatingSummary": "Анализ чата и генерация результатов",
     "pingParticipantsNotification": "{user} ищет участников для присоединения к сессии в {room}",
     "course": "Курс",
     "courses": "Курсы",
@@ -4104,7 +4073,6 @@
     "goToCourse": "Перейти к курсу: {course}",
     "activityComplete": "Эта активность завершена. Обзор активности должен быть доступен ниже.",
     "joinOpenSession": "Присоединиться к открытому сеансу",
-    "less": "меньше",
     "activityNotFound": "Активность не найдена",
     "myActivities": "Мои активности",
     "openToJoin": "Открыто для присоединения",
@@ -4202,14 +4170,6 @@
         "placeholders": {}
     },
     "@unTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -4465,22 +4425,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4501,15 +4445,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@messageTranslationsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5575,10 +5511,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@blurMeansTranslateTitle": {
         "type": "String",
         "placeholders": {}
@@ -6169,15 +6101,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6600,47 +6524,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6677,10 +6565,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -6788,22 +6672,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6840,22 +6709,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6934,10 +6787,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6991,10 +6840,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -7263,7 +7108,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Загляните завтра за обновлениями заданий.",
     "languageMismatchTitle": "Несовпадение языка",
     "languageMismatchDesc": "Ваш целевой язык не совпадает с языком этого мероприятия. Обновить ваш целевой язык?",
     "reportWordIssueTooltip": "Сообщить о проблеме с информацией о слове",
@@ -7275,10 +7119,6 @@
     "leaveDesc": "Покинуть это пространство и все чаты внутри него",
     "selectAll": "Выбрать все",
     "deselectAll": "Снять выделение со всего",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -7350,7 +7190,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Нет личных сообщений или чатов. Убедитесь, что ваш запрос написан правильно.",
-    "activityAnalyticsTooltipBody": "Здесь собраны сохранённые задания для повторения и практики.",
     "numSavedActivities": "Количество сохраненных заданий",
     "saveActivityTitle": "Сохранить задание",
     "saveActivityDesc": "Хорошая работа! Сохраните это задание для дальнейшего обзора и практики",
@@ -7585,10 +7424,6 @@
     "zhTWDisplayName": "Китайский (традиционный)",
     "zuDisplayName": "Зулу",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8855,11 +8690,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "По умолчанию курсы являются приватными и для присоединения к ним требуется одобрение администратора. Эти настройки можно изменить в любое время.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Какой язык вы изучаете?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8881,11 +8711,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Запись не удалась. Пожалуйста, проверьте свои аудиоразрешения и попробуйте снова.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -9201,11 +9026,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Включить уведомления по электронной почте",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "alreadySpeak": "Я уже говорю...",
     "@alreadySpeak": {
         "type": "String",
@@ -9213,7 +9033,6 @@
     },
     "welcomeBackLogin": "С возвращением! Вы ранее входили с помощью {platform}.",
     "emailLoginMethod": "электронная почта",
-    "clickToAddEmail": "Нажмите здесь, чтобы добавить адрес электронной почты.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9223,10 +9042,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9550,11 +9365,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Разрешить другим искать ваш курс",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Никогда не пропустите чат!",
     "enableNotificationsDesc": "Разрешите уведомления для Pangea Chat и оставайтесь на связи с вашими языковыми друзьями!",
     "enableNotifications": "Разрешить уведомления",
@@ -9647,7 +9457,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Выберите слова, чтобы узнать о них больше",
     "requireAnalyticsAccessTitle": "Требуется доступ к аналитике для участия",
-    "requireAnalyticsAccessDesc": "Участники должны предоставить доступ к своей учебной аналитике, чтобы присоединиться к этому курсу",
     "analyticsAccessNoticeTitle": "Требуется доступ к аналитике",
     "analyticsAccessNoticeDesc": "Присоединяясь к этому курсу, вы соглашаетесь предоставить администраторам доступ к вашей учебной аналитике.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9655,10 +9464,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9819,7 +9624,6 @@
     },
     "chatDownloadDesc": "Скачивает полную историю сообщений, включая отправителя, дату отправки, оригинальное сообщение, отправленное сообщение и тип использования.",
     "analyticsDownloadDesc": "Скачивает личную лексику и грамматическую аналитику для выбранного языка.",
-    "courseAnalyticsDownloadDesc": "Скачивает леммы и использование грамматики на выбранном языке для всех участников курса с общей аналитикой.",
     "cefrLevelMatch": "Этот курс соответствует вашему уровню языка",
     "cefrLevelBelow": "Этот курс ниже вашего уровня языка.",
     "cefrLevelAbove": "Этот курс выше вашего уровня языка.",
@@ -9828,10 +9632,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9896,28 +9696,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Инструменты произношения",
-    "audioTranscription": "AI транскрипция аудио",
-    "visualLearnerSupport": "Поддержка визуальных учащихся",
-    "instantWritingTranslation": "Мгновенный перевод написанного",
     "personalizedPracticeExercises": "Персонализированные практические упражнения",
     "vocabularyFlashcards": "Карточки со словарным запасом",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10250,7 +10030,6 @@
     },
     "pageLabel": "{title} страница",
     "closeHint": "Закрыть подсказку",
-    "starListLabel": "Сохраненные активности и звезды",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10260,10 +10039,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10363,7 +10138,6 @@
     "welcome": "Добро пожаловать",
     "courseRequest": "Запрос на курс",
     "onboarding": "Введение",
-    "selectImageFromDevice": "Выбрать изображение с устройства",
     "dinoAvatarLabel": "Динозавр в солнечных очках",
     "bearAvatarLabel": "Дружелюбный медведь",
     "squidAvatarLabel": "Кальмар в наушниках",
@@ -10398,10 +10172,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10523,8 +10293,8 @@
     "rateActivityThanks": "Спасибо за ваш отзыв!",
     "activityRatingMeterLabel": "{percent}% положительных ({count, plural, =1{1 оценка} other{{count} оценок}})",
     "newActivityBadge": "НОВОЕ",
-    "exitVocabPracticeSession": "Прогресс текущей сессии по практике словарного запаса не будет сохранен.",
-    "exitGrammarPracticeSession": "Прогресс текущей сессии по практике грамматики не будет сохранен.",
+    "exitVocabPracticeSession": "Это завершит текущую практику по лексике. Вы сохраните заработанный опыт, но потеряете бонус за завершение.",
+    "exitGrammarPracticeSession": "Это завершит текущую практику по грамматике. Вы сохраните заработанный опыт, но потеряете бонус за завершение.",
     "activityFilterButtonsLabel": "Кнопки фильтра по уровню, игрокам и статусу",
     "mapFilterAllLevels": "Все уровни",
     "mapFilterAllPlayers": "Все игроки",
@@ -10558,7 +10328,6 @@
     "readAloudNoVoiceAndroid": "На вашем устройстве еще нет высококачественного голоса {language}. Установите голосовые данные для вашего движка преобразования текста в речь, затем попробуйте снова.",
     "readAloudOpenVoiceSettings": "Открыть настройки голоса",
     "streamingSttDegradedLiveBanner": "Прямая транскрипция работает через резервный сервис. Качество может отличаться, пожалуйста, проверьте текст.",
-    "streamingSttDegradedToBatchBanner": "Прямая транскрипция сейчас недоступна. Ваше сообщение было транскрибировано стандартным способом, без редактирования в реальном времени. Мы работаем над восстановлением.",
     "streamingSttLanguageUnsupportedBanner": "Прямая транскрипция пока недоступна для этого языка. Мы работаем над этим.",
     "formLabel": "Форма {name}",
     "botDisplayName": "Бот Pangea",
@@ -10580,7 +10349,6 @@
     "selectImageLabel": "Выбрать изображение",
     "userSearchTagsLabel": "Искать в...",
     "courseDetails": "Детали курса",
-    "objective": "Цель",
     "pingedLabel": "Упомянут",
     "mapFilterPlayerCount": "{count} игроков",
     "practiceFeedbackButtonTooltip": "Сообщить о проблеме с этим упражнением",
@@ -10595,7 +10363,7 @@
     "audioOnMessageClickToolName": "При нажатии на сообщение",
     "audioOnMessageClickDescription": "Читать сообщение вслух на вашем целевом языке при нажатии на него.",
     "audioSettingDisabledTitle": "Аудио {toolName} отключено",
-    "audioSettingDisabledBody": "Вы можете включить аудио {toolName} в настройках обучения",
+    "audioSettingDisabledBody": "Вы можете включить звук {toolName} в настройках звука",
     "audioSettingDisabledEnable": "Включить",
     "rejoinedTheActivity": "🔄 {username} снова присоединился к занятию",
     "shareAnalytics": "Поделиться аналитикой",
@@ -10621,11 +10389,6 @@
     "courseSectionLearning": "Изучение",
     "showMore": "Показать больше",
     "showLess": "Показать меньше",
-    "countNewMessages": "{count, plural, =1{1 новое сообщение} other{{count} новых сообщений}}",
-    "markAllRead": "Отметить все как прочитанное",
-    "usersAreTryingToJoinCourse": "Пользователи пытаются присоединиться к вашему курсу",
-    "denyAllUsers": "Отклонить всех пользователей",
-    "denyAllKnocksDescription": "Эти пользователи будут отклонены от курса. Они могут попытаться присоединиться снова в любое время.",
     "courseNameHint": "Название курса",
     "typeCourseCodeToConfirm": "Для подтверждения введите код курса {code} ниже.",
     "typeCourseNameToConfirm": "Для подтверждения введите название курса {name} ниже.",
@@ -10793,7 +10556,6 @@
     "tutorialOpenSessions": "Это задания, в которые играют другие люди. Присоединяйтесь к одному, чтобы пообщаться, но имейте в виду, что они могут не ответить сразу.",
     "tutorialActivityRoles": "Это роли, которые вы можете играть в этом задании. Выберите ту, которая вас интересует!",
     "unlockActivitySummaries": "Разблокировать сводки активности",
-    "upNext": "Далее",
     "writingAssistanceSuggestion": "Предложение",
     "errorFetchingWordInfo": "Не удалось получить информацию о слове",
     "contentCreatedBy": "Создано",
@@ -10881,17 +10643,9 @@
     "reportSent": "Жалоба отправлена",
     "reportNotSent": "Не удалось отправить жалобу. Проверьте подключение и повторите попытку.",
     "reportPointerMessage": "Сообщение было отправлено в {courseName} — см. раздел «Безопасность»",
-    "learningObjective": "Цель обучения",
-    "learningObjectives": "Цели обучения",
-    "missionNofM": "Миссия {index} из {count}",
-    "xpTowardObjective": "{xp} из {threshold} XP до цели",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Курс завершен!",
-    "courseCompleteDesc": "Вы выполнили все {count} цели этого курса. Продолжайте практиковаться, чтобы закрепить изученное.",
-    "practiceObjective": "Практиковать эту цель",
     "otherActivities": "Другие занятия",
-    "objectiveCircleComplete": "Миссия {index}: выполнена",
-    "objectiveCircleUpNext": "Миссия {index}: следующая",
     "useActivityImageAsChatBackground": "Использовать изображение активности в качестве фона чата",
     "andCertifyIMeetTheMinimumAge": " и подтверждаю, что мне не менее 13 лет или минимальный возраст, требуемый в моей стране, если он выше.",
     "filteredNetworkBlockedTitle": "Эта сеть блокирует Pangea Chat",
@@ -10911,8 +10665,6 @@
     "filteredNetworkMapBlocked": "Эта сеть блокирует карту.",
     "callFullScreenTitle": "Разрешить звонкам отображаться на весь экран",
     "callFullScreenMessage": "Вам звонили, пока Pangea Chat был закрыт, но на телефоне отобразилось только небольшое уведомление. Разрешите звонки на весь экран, чтобы следующий звонок отображался на всём экране, даже когда телефон заблокирован.",
-    "callMicrophoneTitle": "Использовать микрофон для звонков",
-    "callMicrophoneMessage": "Pangea Chat требуется доступ к микрофону для звонков, включая звонки, на которые вы отвечаете с экрана блокировки.",
     "callMicrophoneOffTitle": "Не удалось подключиться к звонку",
     "callMicrophoneOffMessage": "Pangea Chat не может использовать ваш микрофон. Нажмите, чтобы включить его в настройках.",
     "goalsCompletedOfTotal": "{earned} из {total} целей выполнено",
@@ -10941,7 +10693,6 @@
     "offlinePracticeNote": "Офлайн. Ваши ответы загрузятся, когда вы вернетесь в сеть.",
     "offlinePracticeSavedNote": "Сохранено на этом устройстве. Ваш опыт загрузится, когда вы снова будете онлайн.",
     "offlinePracticeNothingSaved": "На этом устройстве недостаточно сохранено для практики в автономном режиме. Повторите попытку, когда снова будете в сети.",
-    "missionNumber": "Миссия {index}",
     "xpToYourStar": "{xp} XP до вашей звезды",
     "missionStarEarned": "Звезда получена!",
     "xpFromChats": "Чаты {xp}",
@@ -10950,8 +10701,6 @@
     "playMission": "Играть",
     "wordCount": "{count, plural, =1{1 слово} few{{count} слова} many{{count} слов} other{{count} слов}}",
     "continueActivity": "Продолжить",
-    "noObjectiveActivitiesYet": "Вы еще не выполнили задание для этой цели. Начните его из своего курса.",
-    "objectiveNotInYourCourses": "Этой цели нет ни в одном из ваших курсов.",
     "objectiveActivityCount": "{count, plural, =0{Пока нет заданий} =1{Выполнено 1 задание} few{Выполнено {count} задания} many{Выполнено {count} заданий} other{Выполнено {count} заданий}}",
     "activityCompleted": "Выполнено",
     "completedTimes": "Выполнено {count} раз",
@@ -10959,8 +10708,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Разговор {xp}",
     "xpIncludingGoals": "включая {xp} за цели",
-    "missionOtherLanguageNotice": "Эта миссия из курса на {language}. Ваш прогресс по ней учитывается только при изучении {language}.",
-    "missionLanguageMismatchDesc": "Эта миссия из курса на {language}. Переключить целевой язык на {language}?",
     "xpBySkillTitle": "По навыкам",
     "missionNextActivity": "Следующее задание",
     "missionContinueActivity": "Продолжить задание",
@@ -10970,7 +10717,6 @@
     "otherCoursesSessions": "Другие курсы ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, получено {xp} XP",
-    "currentMission": "Текущая миссия",
     "constructUseCorRADesc": "Прочитано вслух и услышано",
     "constructUseIncRADesc": "Прочитано вслух, но не услышано",
     "hearItFirstToolName": "Сначала послушать",
@@ -10982,39 +10728,25 @@
     "readAloudHeardAll": "Все слова услышаны!",
     "readAloudNotHeard": "{count, plural, =1{1 слово не услышано} other{{count} слов не услышано}}",
     "readAloudTriesLeft": "{count, plural, =1{Осталась 1 попытка} other{Осталось {count} попыток}}",
-    "readAloudHeardTranscript": "Услышано: {transcript}",
     "readAloudTranscribeFailed": "Не удалось расшифровать вашу запись. Проверьте подключение и попробуйте снова.",
-    "readAloudMicUnavailable": "Микрофон недоступен, поэтому это слово будет упражнением на значение.",
     "readAloudExample": "Пример",
     "readAloudStartOver": "Начать сначала",
     "readAloudStarting": "Подготовка микрофона…",
     "readAloudListening": "Слушаю…",
-    "readAloudTake": "Попытка {number}",
     "videoWontPlayHere": "Это видео здесь не воспроизводится.",
     "watchOnYoutube": "Смотреть на YouTube",
-    "xpTowardMission": "{xp} XP для этой миссии",
     "practiceStartWordCount": "{count, plural, =1{слово для практики} other{слов для практики}}",
     "practiceStartGrammarCount": "{count, plural, =1{грамматическая тема для практики} other{грамматических тем для практики}}",
     "practiceStartExerciseTypes": "Типы упражнений",
     "analyticsSharedOnJoin": "Ваши преподаватели в курсе «{course}» теперь могут видеть ваш прогресс в обучении.",
     "sharedAnalyticsTitle": "Совместный прогресс в обучении",
     "sharedAnalyticsDesc": "Преподаватели этих курсов могут видеть ваш прогресс в обучении. Чтобы прекратить делиться, покиньте курс.",
+    "sharedAnalyticsDescNoLeave": "Преподаватели этих курсов могут видеть ваш прогресс в обучении.",
     "sharedAnalyticsNone": "Вы не делитесь своим прогрессом в обучении ни с одним курсом.",
     "sharedAnalyticsOthersTitle": "Другие пользователи, которые видят ваш прогресс",
     "removeAnalyticsAccess": "Удалить доступ",
     "removeAnalyticsAccessDesc": "{name} больше не сможет видеть ваш прогресс в обучении.",
     "suggestMobileSignInSameAccount": "Затем войдите в приложение с этой учетной записью.",
-    "focusMission": "Сосредоточьтесь на заданиях этой миссии",
-    "missionNotYetOpen": "Ещё не открыто",
-    "objectiveCircleClosed": "Миссия {index} ещё не открыта",
-    "missionOpensOn": "Открытие: {date}",
-    "missionOpensAfter": "Открывается после миссии {index}",
-    "enterCityEarly": "Войти раньше",
-    "enterCityEarlyTitle": "Войти в {city} раньше?",
-    "enterCityEarlyBody": "Этот город для вас ещё не открыт. Путешествие раньше группы имеет свою цену; что именно будет взиматься, ещё решается, поэтому пока плата не взимается.",
-    "worldShipLabel": "{course}, курс в {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, посещено",
     "botJoinsIn": "Бот Pangea присоединится через {duration}",
     "botIsJoining": "Бот Pangea присоединяется…",
     "playWithBotNowTitle": "Играть с ботом Pangea сейчас?",
@@ -11022,6 +10754,342 @@
     "keepWaiting": "Продолжить ждать",
     "botTookSeatAfterAnHour": "Эта сессия была открыта в течение часа, поэтому бот Pangea занял свободное место.",
     "botTookSeatAfterADay": "Эта сессия была открыта более суток, поэтому бот Pangea занял свободное место. Отправьте сообщение, чтобы начать.",
+    "seatInviteTitle": "Присоединяйтесь к курсу «{course}»",
+    "seatInviteYourCourse": "ваш курс",
+    "seatInviteEmailHint": "Используйте {email}, чтобы ваш класс вас нашел.",
+    "seatInviteClaimed": "Вы на курсе «{course}».",
+    "seatInvitePendingApproval": "Ожидание одобрения учителя.",
+    "seatInviteDenied": "Ваш учитель не одобрил эту учетную запись для курса. Вы все еще можете использовать код класса.",
+    "yourTeacher": "Ваш учитель",
+    "seatInviteNotLive": "Это приглашение больше недействительно. Вы все еще можете использовать код класса.",
+    "seatInviteAlreadyClaimed": "Вы уже присоединились к этому курсу по другому приглашению.",
+    "seatInviteFailed": "Не удалось открыть приглашение. Пожалуйста, попробуйте еще раз позже.",
+    "subscriptionGracePeriodEndsOn": "Платёж не прошёл. Льготный период заканчивается {date}",
+    "changeBaseLanguageTitle": "Изменить базовый язык?",
+    "changeBaseLanguageDesc": "Меню и кнопки приложения переключатся на {language}.",
+    "accountSetupFailedHelp": "Не удалось завершить настройку вашей учетной записи. Проверьте подключение и повторите попытку, либо выйдите из системы и войдите позже.",
+    "onboardingOfflineError": "Вы не в сети. Повторите попытку, когда снова будете в сети.",
+    "activitySavedTo": "Занятие сохранено в разделе «{page}»",
+    "joinCodeSaved": "Код {code} сохранен",
+    "joinCodeSavedExplanation": "Зарегистрируйтесь или войдите, и мы добавим вас.",
+    "discussionLabel": "Обсуждение",
+    "discussionCardSemantics": "Обсуждение: {title}",
+    "discussionJoined": "Присоединились",
+    "discussionAnswered": "Ответили",
+    "joinTheDiscussion": "Присоединиться к обсуждению",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 одноклассник участвует в этом обсуждении} other{{count} одноклассников участвуют в этом обсуждении}}",
+    "discussionStartIt": "Будьте первым, кто начнет это обсуждение",
+    "discussionRemoved": "Вы не можете присоединиться к этому обсуждению.",
+    "discussionJoinArriving": "Вы внутри! Обсуждение начнется, как только оно появится.",
+    "canDoAnalyticsTooltipBody": "Действия и практика добавляют XP.\n{xp} XP за {canDo} приносят 1 звезду.",
+    "canDoStarListLabel": "{canDos} и сохраненные действия",
+    "canDoNofM": "{canDo} {index} из {count}",
+    "xpOfThresholdTowardCanDo": "{xp} из {threshold} XP для этого {canDo}",
+    "courseCompleteCanDosDesc": "Вы завершили все {count} {canDos} в этом курсе. Продолжайте практиковаться, чтобы сохранить то, что вы выучили.",
+    "practiceCanDo": "Практиковать этот {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: завершено",
+    "canDoCircleUpNext": "{canDo} {index}: далее",
+    "canDoOtherLanguageNotice": "Этот {canDo} из курса на {language}. Ваш прогресс по нему учитывается только тогда, когда вы изучаете {language}.",
+    "canDoLanguageMismatchDesc": "Этот {canDo} из курса на {language}. Переключить целевой язык на {language}?",
+    "noCanDoActivitiesYet": "Вы еще не выполнили ни одного действия для этого {canDo}. Начните одно из вашего курса.",
+    "canDoNotInYourCourses": "Этот {canDo} не входит ни в один из ваших курсов.",
+    "currentCanDo": "Текущий {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP для этого {canDo}",
+    "endActivityGoalsLeftTitle": "Завершить занятие?",
+    "endActivityGoalsLeftMessage": "Некоторые из ваших целей не отмечены как выполненные.",
+    "endActivityFinishedAllGoals": "Я выполнил все свои цели",
+    "endActivityJustEnd": "Всё равно завершить",
+    "endActivityClaimFailed": "Не удалось отправить информацию о выполнении ваших целей.",
+    "emptyCoursePlan": "В этом курсе пока нет заданий",
+    "practiceChooseAType": "Выберите тип тренировки, чтобы начать",
+    "protectedUnavailable": "Сейчас это недоступно, попробуйте позже.",
+    "managedByCourse": "Управляется курсом «{course}»",
+    "graduatedTitle": "Курс завершен",
+    "sessionFinished": "Слишком поздно! Это занятие завершено.",
+    "scanQrCodeCameraDenied": "Pangea Chat не может использовать вашу камеру. Введите код вручную или разрешите доступ к камере в настройках телефона.",
+    "graduatedFromCourse": "Вы окончили курс «{course}»",
+    "graduatedYouKeep": "Ваш уровень, звёзды и словарь остаются с вами. Чаты этого курса по-прежнему можно читать.",
+    "graduatedYouCanNow": "Теперь вы можете вступать в открытые курсы и менять собственные настройки.",
+    "protectedInCourse": "В этом курсе",
+    "protectedOutsideCourse": "Вне этого курса",
+    "protectedCourseChatsControl": "Чаты и занятия курса",
+    "protectedOtherCoursesControl": "Вступление в другие курсы",
+    "graduatedNextCanDo": "Перейти к следующему {canDo}",
+    "seatInviteOtherEmailTitle": "Используете другой адрес, не {email}?",
+    "seatInviteAppleApprovalNote": "Если вы скрыли свою электронную почту с помощью Apple, вашему преподавателю потребуется ее одобрить.",
+    "seatInviteOtherEmailApprovalMessage": "Вы все равно присоединитесь к курсу, но вашему преподавателю потребуется одобрить этот адрес.",
+    "seatInviteUseInvitedEmail": "Использовать {email}",
+    "seatInviteContinueAnyway": "Все равно продолжить",
+    "protectedRefusedMessagesOutside": "Сообщения вне этого курса отключены.",
+    "protectedRefusedCallsOutside": "Звонки вне этого курса отключены.",
+    "protectedRefusedCoursesOutside": "Присоединение к другим курсам отключено.",
+    "protectedRefusedMessages": "Сообщения отключены.",
+    "protectedRefusedCalls": "Звонки отключены.",
+    "protectedRefusedCourseChats": "Чаты и сессии курса отключены.",
+    "courseChatsTurnedOff": "Чаты курса отключены. Они заблокированы, пока их не включат снова или вы не закончите курс.",
+    "protectedRefusedTheirMessages": "Сообщения для этого пользователя отключены.",
+    "protectedRefusedTheirCalls": "Звонки для этого пользователя отключены.",
+    "protectedRefusedTheirCourseChats": "Чаты и сессии курса для этого пользователя отключены.",
+    "protectedRefusedTheirCourses": "Присоединение к другим курсам для этого пользователя отключено.",
+    "callTranscriptReasonNotCarrier": "Звонок {name} был записан на другое устройство, не на это, поэтому расшифровка с этого устройства отсутствует.",
+    "callTranscriptReasonTapFailed": "Устройство {name} не смогло записать свой собственный звук во время этого звонка, поэтому ничего из сказанного не было расшифровано.",
+    "callTranscriptReasonTapFailedPartial": "Устройство {name} перестало записывать свой собственный звук в середине звонка, поэтому остальная часть сказанного отсутствует.",
+    "callTranscriptReasonRecoveredPartial": "Приложение закрылось на устройстве {name} во время звонка. Здесь есть только то, что было сохранено до закрытия.",
+    "playLevelTitle": "Как вы хотите играть?",
+    "playLevelEasy": "Легко",
+    "playLevelMedium": "Средне",
+    "playLevelHard": "Сложно",
+    "activityCallFull": "Это занятие уже заполнено, поэтому звонок был отклонен.",
+    "activityCallJoinFailed": "Не удалось открыть занятие для этого звонка, поэтому звонок был отклонен.",
+    "activityCallIncoming": "Занятие: {title}",
+    "activityCallRecordingNotice": "Этот звонок расшифровывается и сохраняется в занятии. Все участники занятия, включая учителей, могут читать и слушать его.",
+    "activityCallSaving": "Сохраняем ваш звонок и проверяем ваши цели",
+    "activityCallStillSaving": "Ваш звонок все еще сохраняется. Вы можете уйти; он завершится сам.",
+    "activityCallPartner": "Звонок",
+    "activityCallAgain": "Позвонить снова",
+    "activityCallAFriend": "Позвонить другу",
+    "activityCallImDone": "Я закончил",
+    "activityCallPangeaBot": "Позвонить боту Pangea",
+    "botCallSayHello": "Поздоровайтесь, чтобы начать",
+    "botCallShowCaptions": "Субтитры",
+    "botCallHideCaptions": "Скрыть субтитры",
+    "botCallRepeatTooltip": "Бот Pangea повторяет свою последнюю реплику медленнее",
+    "botCallHint": "Подсказка",
+    "botCallHintTooltip": "Показать предложение, которое вы могли бы сказать следующим",
+    "callTimeLeft": "Осталось {time}",
+    "botCallDailyCap": "Вы использовали 3 звонка боту на сегодня. Попробуйте снова завтра или позвоните другу.",
+    "botCallNotThisActivity": "Это занятие нельзя играть с ботом.",
+    "botCallUnavailable": "Бот сейчас не может принимать звонки. Попробуйте снова позже.",
+    "activityCallNotScoredTitle": "Ваша речь не будет оценена",
+    "activityCallNotScoredMessage": "Оценка вашей речи во время звонка требует Pro. Вы все еще можете звонить и играть.",
+    "activityCallAnyway": "Все равно позвонить",
+    "activityCallNotReachable": "Им пока нельзя позвонить. Попробуйте снова, как только они откроют приложение.",
+    "activityCallNoFriends": "Пока нет контактов для звонка. Сначала начните разговор с кем-нибудь.",
+    "playLevelEasyDescription": "Текстовые и голосовые сообщения с переводом, грамматикой и помощью со словами.",
+    "playLevelMediumDescription": "Текстовые и голосовые сообщения только с помощью со словами.",
+    "playLevelHardDescription": "Голосовые вызовы в реальном времени.",
+    "tutorialSequenceTitlePlayLevels": "Выбор уровня",
+    "tutorialPlayLevels": "Зарабатывайте больше XP на более высоких уровнях сложности.",
+    "proFeatureListening": "Практика аудирования и руководства по произношению",
+    "proFeatureSpeaking": "Практика разговорной речи",
+    "proFeatureVoiceCalls": "Голосовые вызовы с ИИ в реальном времени",
+    "proFeatureTranslationGrammar": "Интерактивный перевод и помощь с грамматикой",
+    "leaveThisActivity": "Покинуть это занятие?",
+    "subscriptionFreeUntilNoCard": "Бесплатно до {date}. Карта не привязана, поэтому ваш план закончится тогда.",
+    "subscriptionNoCardEndsOn": "Карта не привязана, поэтому ваш план закончится {date}.",
+    "subscriptionFullPriceFrom": "Полная стоимость ({price}) с {date}",
+    "subscriptionFullPriceFromDate": "Полная стоимость с {date}",
+    "addACard": "Добавить карту",
+    "fullPriceStruck": "Полная стоимость {price}",
+    "goals": "Цели",
+    "activityQuestions": "Вопросы",
+    "goalXpEach": "+{xp} XP за каждое",
+    "jumpToActivityMedia": "Перейти к фото или видео",
+    "allGoalsCompletedHint": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
+    "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
+    "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "protectedRefusedMediaOutside": "Изображения и видео вне этого курса отключены.",
+    "protectedRefusedMedia": "Изображения и видео отключены.",
+    "coursePlanNotChanged": "План курса не изменен. Проверьте подключение и повторите попытку.",
+    "coursePlanSavedCanDoListNotSaved": "План курса сохранен, но список {canDo} — нет. Проверьте подключение и повторите попытку.",
+    "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
+    "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
+    "whoCanJoin": "Кто может присоединиться?",
+    "approvalRequired": "Требуется одобрение",
+    "courseAccessCodeNote": "Студенты с вашим кодом курса или приглашением могут присоединиться сразу, независимо от вашего выбора.",
+    "requireAnalyticsAccessSummary": "Учащиеся делятся с вами своим прогрессом в обучении, когда присоединяются.",
+    "courseAccessProtected": "Защищено",
+    "courseKindPublicDesc": "Для глобальных обучающихся сообществ.\nОтображается в поиске курсов. Любой может присоединиться.",
+    "courseKindApprovalRequiredDesc": "Для онлайн-школ с ограниченным набором.\nОтображается в поиске курсов. Вы одобряете, кто присоединяется.",
+    "courseKindPrivateDesc": "Для учреждений без открытой регистрации.\nНе отображается в поиске курсов. Вы контролируете, кто присоединяется.",
+    "courseKindProtectedDesc": "Для учреждений с несовершеннолетними.\nНе отображается в поиске курсов. Вы контролируете, кто присоединяется. Учетные записи студентов управляются этим курсом.",
+    "courseKindProtectedHow": "Только проверенный преподаватель может создать защищенный курс из панели преподавателя.",
+    "courseKindProtectedLocked": "Этот курс защищен. Его тип можно изменить только из панели преподавателя.",
+    "signedInAs": "Вы вошли как {account}",
+    "notYou": "Это не вы?",
+    "showEmojis": "Показать эмодзи",
+    "showTranscriptions": "Показывать транскрипции",
+    "readAloudMicUnavailableTitle": "Микрофон недоступен",
+    "readAloudMicUnavailableBody": "Для разговорной практики нужен микрофон. До конца этой сессии упражнения на чтение вслух будут заменены на упражнения на понимание.",
+    "practiceSkillPausedToday": "Сегодня вы практиковали эти слова таким образом. Попробуйте снова завтра.",
+    "practiceSkillNeedsConnection": "Требуется подключение к интернету.",
+    "practiceSkillMeaningOnly": "Эта практика охватывает только значения.",
+    "playLevelEasyTileLine": "Полная помощь",
+    "playLevelMediumTileLine": "Помощь со словами",
+    "playLevelHardTileLine": "Голосовой вызов",
+    "moderationRefusedName": "Автоматический фильтр не разрешает это имя. Пожалуйста, выберите другое имя. Если вы считаете, что это ошибка, сообщите учителю.",
+    "moderationRefusedUsername": "Автоматический фильтр не разрешает это имя пользователя. Пожалуйста, выберите другое имя пользователя. Если вы считаете, что это ошибка, сообщите учителю.",
+    "accountPausedSendRetry": "Не удалось отправить. Повторите попытку через некоторое время.",
+    "translationOffInMedium": "Перевод отключен в {level}.",
+    "writingHelpOffInMedium": "Помощь в написании отключена в {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Этот код дает вам 1 месяц Pro бесплатно.} other{Этот код дает вам {months} месяцев Pro бесплатно.}}",
+    "claimFreePro": "Получить Pro бесплатно",
+    "claimFreeProOnWeb": "Получить в интернете",
+    "freeProClaimed": "У вас есть Pro до {date}.",
+    "alreadyHaveProUntil": "У вас уже есть Pro до {date}. Этот код еще не использован, так что вы можете передать его.",
+    "alreadyHavePro": "У вас уже есть Pro. Этот код еще не использован, так что вы можете передать его.",
+    "practiceGrammarName": "Название грамматики",
+    "practiceCorrectionReview": "Проверка исправлений",
+    "practiceGrammarTypeNothingNow": "Сейчас нечего практиковать таким образом. Продолжайте общаться или попробуйте снова завтра.",
+    "grammarPractice": "Практика грамматики",
+    "vocabPractice": "Практика лексики",
+    "courseInviteOtherEmailMessage": "Вы все равно присоединитесь к курсу.",
+    "accountPausedByCourse": "{course} приостановил вашу учетную запись. Чтобы узнать подробности, свяжитесь с администраторами курса.",
+    "accountPausedByYourCourse": "Ваш курс приостановил вашу учетную запись. Чтобы узнать подробности, свяжитесь с администраторами курса.",
+    "accountPausedByPangea": "Pangea приостановила вашу учетную запись. Чтобы узнать подробности, свяжитесь со службой поддержки Pangea.",
+    "voiceMessageHoldOrTap": "Нажмите и удерживайте или коснитесь, чтобы записать голосовое сообщение",
+    "recordingHoldHint": "Отпустите, чтобы отправить; проведите влево, чтобы отменить",
+    "recordingSending": "Отправка голосового сообщения…",
+    "recordingSent": "Голосовое сообщение отправлено",
+    "recordingCanceled": "Запись отменена",
+    "recordingCheckWords": "Запись остановлена. Проверьте свои слова, затем отправьте.",
+    "recordingLetGoTooSoon": "Ничего не записано. Продолжайте удерживать во время разговора или нажмите один раз для записи без рук.",
+    "recordingNoSound": "Звук не записан, поэтому ничего не отправлено. Проверьте микрофон и попробуйте снова.",
+    "recordingSendFailed": "Ваше голосовое сообщение не отправлено. Можете попробовать снова.",
+    "recordingLiveWordsStopped": "Прямая транскрипция остановлена, но вы все еще записываете. Ваше сообщение будет транскрибировано при отправке.",
+    "recordingLimitReached": "Запись остановлена по достижении 5-минутного лимита. Вы все еще можете отправить то, что сказали.",
+    "recordingInterrupted": "Звонок или другое приложение остановили запись. Вы все еще можете отправить то, что сказали.",
+    "recordingMicrophoneStopped": "Микрофон перестал работать. Вы все еще можете отправить то, что сказали.",
+    "recordingMicrophoneOffTitle": "Микрофон выключен",
+    "recordingMicrophoneOffApp": "Чтобы записать голосовое сообщение, разрешите Pangea Chat использовать микрофон в настройках вашего устройства. Затем попробуйте снова.",
+    "recordingMicrophoneOffWeb": "Чтобы записать голосовое сообщение, разрешите использование микрофона для этого сайта в настройках вашего браузера. Затем попробуйте снова.",
+    "recordingMicrophoneUnavailable": "Микрофон не запустился. Убедитесь, что он подключен и не используется другим приложением, затем попробуйте снова.",
+    "recordingPaused": "Запись приостановлена",
+    "activityCallSendChatRequest": "Отправить запрос на чат",
+    "activityCallChatRequestSent": "Запрос на чат отправлен",
+    "activityCallAcceptChatRequest": "Принять запрос чата",
+    "cancelDescriptionPlanNotStarted": "Ваш платный план еще не начался, поэтому с вас не будет взиматься плата. Ваша бесплатная пробная версия действует до {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat нужен ваш микрофон для звонков. Нажмите, чтобы разрешить.",
+    "courseInviteWelcomeHint": "Ваш курс ждет. Зарегистрируйтесь или войдите с помощью {email}.",
+    "courseInviteSetUpForHint": "Ваш курс был настроен для {email}.",
+    "invitedEmailFieldHint": "Это адрес, на который было отправлено приглашение на курс.",
+    "modeTipVoiceMessage": "Попробуйте отправить голосовое сообщение: произнесенные слова приносят дополнительные очки опыта.",
+    "modeTipWordEmoji": "Нажмите на слово и добавьте к нему эмодзи, чтобы заработать дополнительные очки опыта.",
+    "voiceAuto": "Авто",
+    "voiceAutoDescription": "Лучший голос, который мы можем найти для вас",
+    "deviceVoicesHeader": "На этом устройстве",
+    "deviceVoicesNote": "Для слов и чтения вслух. Кнопка «Слушать» сохраняет голос Pangea.",
+    "serverVoicesHeader": "Голоса Pangea",
+    "voiceSample": "Привет! Вот как я звучу.",
+    "playVoiceSample": "Воспроизвести образец",
+    "noDeviceVoices": "На этом устройстве нет голосов {language}.",
+    "addYourPhoto": "Добавьте свою фотографию",
+    "safeProfilePhotoTip": "Выберите фотографию, которую не стыдно показать одноклассникам. Это не обязательно должно быть ваше лицо.",
+    "aboutMeSuggestion": "О чём вы любите говорить? Хобби, еда, музыка, планы на путешествия…",
+    "completeProfileNudge": "Добавьте фото и биографию, чтобы партнёры могли узнать вас.",
+    "orPickAnAvatar": "или выберите аватар",
+    "deviceOutOfStorageTitle": "На вашем устройстве недостаточно места",
+    "deviceOutOfStorageBody": "Pangea Chat нужно свободное место для открытия чатов. Удалите ненужные фотографии, видео или приложения, затем нажмите «{button}».",
+    "deviceStorageFailedTitle": "Pangea Chat не может открыть ваши чаты",
+    "deviceStorageFailedBody": "Что-то на этом устройстве помешало Pangea Chat открыть сохраненные данные. Нажмите «{button}». Если это не сработает, перезагрузите устройство и снова откройте Pangea Chat.",
+    "owner": "Владелец",
+    "makeOwnerDescription": "Как только вы сделаете этого пользователя владельцем, он сможет удалять администраторов и назначать других владельцев, и вы, возможно, не сможете отменить это действие.",
+    "removeOwnerDescription": "Понижение уровня разрешений этого пользователя приведет к удалению привилегий владельца, поэтому он больше не сможет удалять администраторов или назначать других владельцев.",
+    "sessionXpBoardOpen": "Опыт всех участников за эту сессию",
+    "sessionXpBoardTitle": "Опыт за эту сессию",
+    "sessionXpNotShown": "Опыт не отображается",
+    "sessionXpBoardLoadFailed": "Не удалось загрузить опыт всех участников. Опыт каждого учащегося отображается после того, как он заработает больше.",
+    "goalMet": "Цель достигнута",
+    "courseCanDoListUnavailable": "Список «{canDo}» для этого курса сейчас недоступен. Повторите попытку через некоторое время.",
+    "courseCanDoListUnreadable": "Список «{canDo}» для этого курса невозможно прочитать.",
+    "courseCanDoListMissing": "У этого курса нет списка «{canDo}».",
+    "confirmCourseQuestPrompt": "Настроить его из плана этого курса, «{planName}»?",
+    "confirmCourseQuest": "Использовать этот план курса",
+    "botCallMicrophoneOffApp": "Чтобы позвонить Pangea Bot, разрешите Pangea Chat использовать микрофон в настройках вашего устройства. Затем повторите попытку.",
+    "botCallMicrophoneOffWeb": "Чтобы позвонить Pangea Bot, разрешите микрофон для этого сайта в настройках вашего браузера. Затем повторите попытку.",
+    "activitySummaryReadingChat": "Чтение беседы",
+    "activitySummaryCheckingGoals": "Проверка целей",
+    "activitySummaryCheckingAnswers": "Проверка ответов",
+    "activitySummaryWritingFeedback": "Написание отзыва",
+    "courseLanguageLocked": "К этому курсу присоединились студенты, поэтому его план можно изменить только на другой план на том же языке.",
+    "courseLanguageLockedTo": "К этому курсу присоединились студенты, поэтому отображаются только планы на {language}.",
+    "proGiftTitle": "У вас Pro!",
+    "proGiftFromTeacher": "Подарок от вашего учителя",
+    "proGiftFromPangeaChat": "Подарок от Pangea Chat",
+    "proGiftUntil": "Ваш до {date}",
+    "proGiftNoEnd": "Ваш навсегда, без срока действия",
+    "showAllLevels": "Показать все уровни",
+    "noCoursesAtLevel": "На уровне {level} пока нет курсов.",
+    "emailSentTo": "Отправлено на {address}",
+    "emailGroupPeople": "Когда люди связываются с вами",
+    "emailGroupPangea": "Напоминания и новости от Pangea",
+    "emailGroupTeachers": "Для преподавателей",
+    "emailPauseAllTitle": "Приостановить все напоминания и новости",
+    "emailPauseAllDesc": "Вы по-прежнему будете получать электронные письма, когда кто-то пишет вам или приглашает вас на курс.",
+    "emailNotSentWhilePaused": "Не отправляется, пока приостановлено.",
+    "emailMissedMessagesTitle": "Пропущенные сообщения",
+    "emailMissedMessagesDesc": "Когда кто-то пишет вам, а вы не открыли приложение.",
+    "emailCourseInvitesTitle": "Приглашения на курс",
+    "emailCourseInvitesDesc": "Когда преподаватель приглашает вас на курс.",
+    "emailActivityRemindersTitle": "Напоминания об активности",
+    "emailActivityRemindersDesc": "Напоминание вернуться к начатому занятию или открытой сессии.",
+    "emailSuggestionsTitle": "Предложения",
+    "emailSuggestionsDesc": "Идеи, что практиковать дальше.",
+    "emailClassMessagesTitle": "Сообщения из вашего класса",
+    "emailClassMessagesDesc": "Заметки, которые ваш преподаватель отправляет вам через Pangea, например, еженедельный отчет.",
+    "emailGettingStartedTitle": "Начало работы",
+    "emailGettingStartedDesc": "Советы по настройке вашей учетной записи.",
+    "emailProOffersTitle": "Предложения Pangea Pro",
+    "emailProOffersDesc": "Пробные версии и предложения для Pangea Pro.",
+    "emailNewsTitle": "Новости от Pangea",
+    "emailNewsDesc": "Новые функции и объявления.",
+    "emailCourseSetupTitle": "Помощь в настройке курса",
+    "emailCourseSetupDesc": "Помощь в создании и настройке курса.",
+    "emailWeeklyClassReportTitle": "Еженедельный отчет по классу",
+    "emailWeeklyClassReportDesc": "Краткий обзор недели вашего класса.",
+    "emailAccountAlwaysSent": "Электронные письма, касающиеся вашей учетной записи, например, сброс пароля, отправляются всегда.",
+    "emailNoAddressTitle": "На этом аккаунте нет адреса электронной почты",
+    "emailNoAddressBody": "Добавьте адрес электронной почты, чтобы получать письма от Pangea, например, уведомления, когда кто-то пишет вам.",
+    "emailAddAddress": "Добавить адрес электронной почты",
+    "emailUndeliverableTitle": "Некоторые письма приостановлены",
+    "emailUndeliverableBody": "Мы перестали отправлять большинство писем на ваш адрес, поэтому вы можете не получить всё, что включено ниже. Если адрес указан неверно, измените его.",
+    "emailChangeAddress": "Изменить адрес электронной почты",
+    "emailLoadErrorTitle": "Не удалось загрузить ваши настройки электронной почты",
+    "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
+    "writingAssistanceChoicesDescription": "Выберите вариант: некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
+    "translatingLabel": "Перевод…",
+    "botCallRepeat": "Повторить",
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Поверните телефон вертикально, чтобы использовать Pangea Chat",
+    "goalHint": "Подсказка",
+    "goalProgress": "Прогресс цели",
+    "protectedNowManages": "{course} теперь управляет вашей учетной записью",
+    "protectedNowManagesWho": "{teacher} сделал это защищенным курсом. Его преподаватели решают, что вы можете делать вне курса, и только они могут выпустить вас.",
+    "protectedAlsoManagedBy": "Вашей учетной записью также управляют {courses}. Если их настройки различаются, применяется более строгая.",
+    "reviewRequest": "Просмотр",
+    "lockedItemLabel": "{name}, заблокировано",
+    "welcomeSlideOfCount": "Слайд {index} из {count}",
+    "welcomePauseSlides": "Приостановить слайды",
+    "welcomePlaySlides": "Воспроизвести слайды",
+    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его.",
+    "goalStatusInProgress": "Цель в процессе",
+    "goalStatusNotStarted": "Цель не начата",
+    "courseNumberLabel": "Ждет вас: {count}",
+    "missionConversation": "Разговор",
+    "xpToNextStar": "{xp} / {threshold} XP до следующей звезды",
+    "canDoCompletedActivities": "Завершенные действия ({num})",
+    "canDoIncludedIn": "Включено в",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Изменить план курса",
+    "changeCoursePlanConfirmTitle": "Изменить план курса?",
+    "changeCoursePlanConfirmMessage": "Студенты присоединились к этому курсу и, возможно, уже достигли прогресса. Изменение плана заменяет {canDos}, над которыми они работают.",
+    "editCurriculumInDashboard": "Вы преподаватель? Вы можете изменить учебную программу курса в {dashboard}.",
+    "xpKindGoals": "Коммуникативные цели",
+    "xpKindTextMessaging": "Текстовые сообщения",
+    "xpKindVoiceMessages": "Голосовые сообщения",
+    "xpKindCalls": "Голосовые/видеозвонки",
+    "xpKindPracticeExercises": "Практические упражнения",
+    "openCanDoPage": "Открыть страницу {canDo}",
+    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
+    "missionNotYetOpen": "Ещё не открыто",
+    "missionOpensOn": "Открытие: {date}",
+    "enterCityEarly": "Войти раньше",
+    "enterCityEarlyTitle": "Войти в {city} раньше?",
+    "enterCityEarlyBody": "Этот город для вас ещё не открыт. Путешествие раньше группы имеет свою цену; что именно будет взиматься, ещё решается, поэтому пока плата не взимается.",
+    "worldShipLabel": "{course}, курс в {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, посещено",
     "worldPublicShipLabel": "{course}, публичный курс в {city}, открыт для присоединения",
     "worldCardClose": "Закрыть карточку {name}",
     "worldCardSlide": "{index} из {count}",
@@ -11035,15 +11103,7 @@
     "worldShipOpenCourse": "Открытый курс",
     "worldCityLockedLabel": "{city}, пока не открыт для вас",
     "worldCityNoCourseHere": "Присоединитесь к курсу здесь, чтобы исследовать его",
-    "subscriptionGracePeriodEndsOn": "Платёж не прошёл. Льготный период заканчивается {date}",
-    "changeBaseLanguageTitle": "Изменить базовый язык?",
-    "changeBaseLanguageDesc": "Меню и кнопки приложения переключатся на {language}.",
-    "accountSetupFailedHelp": "Не удалось завершить настройку вашей учетной записи. Проверьте подключение и повторите попытку, либо выйдите из системы и войдите позже.",
-    "onboardingOfflineError": "Вы не в сети. Повторите попытку, когда снова будете в сети.",
-    "activitySavedTo": "Занятие сохранено в разделе «{page}»",
-    "joinWithYourCode": "Присоединиться по коду",
-    "joinCodeJoinExplanation": "Войдите или зарегистрируйтесь, и мы автоматически добавим вас по вашему коду.",
-    "joinCodeLabel": "Код",
-    "joinCodeSaved": "Код {code} сохранен",
-    "joinCodeSavedExplanation": "Зарегистрируйтесь или войдите, и мы добавим вас."
+    "focusMission": "Сосредоточьтесь на заданиях {canDo}",
+    "objectiveCircleClosed": "{canDo} {index}, еще не открыто",
+    "missionOpensAfter": "Откроется после {canDo} {index}"
 }

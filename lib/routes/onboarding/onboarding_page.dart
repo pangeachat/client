@@ -1,16 +1,19 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/subscription/models/subscription_state.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_header.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_navigation_button_state.dart';
@@ -20,7 +23,13 @@ import 'package:fluffychat/routes/onboarding/onboarding_page_group.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_resume.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_state_controller.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_step_view.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/course_code_onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/custom_course_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_cefr_level_onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_language_onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/profile_setup_onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/user_type_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -32,7 +41,7 @@ class Onboarding extends StatefulWidget {
 }
 
 class OnboardingController extends State<Onboarding> {
-  late final OnboardingNavigationController _navigation;
+  late OnboardingNavigationController _navigation;
   late final OnboardingStateController _state;
 
   late final ValueNotifier<OnboardingStep> _step;
@@ -56,36 +65,67 @@ class OnboardingController extends State<Onboarding> {
         client: client,
         inTrialWindow: MatrixState.pangeaController.userController
             .inTrialWindow(),
+        subscriptionStatus: () => MatrixState
+            .pangeaController
+            .subscriptionController
+            .subscriptionStatus,
+        invitationWaiting: () => SpaceCodeRepo.seatInvitationWaiting,
       ),
       userType: client.selfIdentifiedRole,
     );
 
     final path = resumedOnboardingPath(client, _state);
-    unawaited(_saveMark('started', client.markOnboardingStarted()));
+    unawaited(
+      client.saveOnboardingMark('started', client.markOnboardingStarted()),
+    );
 
     _step = ValueNotifier(path.last);
-    _navigation = OnboardingNavigationController(
-      initialStep: path.last,
-      previousSteps: path.sublist(0, path.length - 1),
-    );
+    _openOn(path);
     _updateNavigationButton();
+    _subscription.addListener(_reopenResumedRun);
   }
 
-  /// The marks never hold the person up: a failed one is reported, the start
-  /// mark's run then finishes with its L2 as runs before the marks did, and an
-  /// unsaved finished mark resumes onboarding on the next app open.
-  static Future<void> _saveMark(String mark, Future<void> write) async {
-    try {
-      await write;
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'mark': mark});
+  final ValueListenable<SubscriptionState> _subscription =
+      MatrixState.pangeaController.subscriptionController.state;
+
+  /// Whether the person has moved off the page the run opened on.
+  bool _moved = false;
+
+  void _openOn(List<OnboardingStep> path) =>
+      _navigation = OnboardingNavigationController(
+        initialStep: path.last,
+        previousSteps: path.sublist(0, path.length - 1),
+      );
+
+  /// A resumed run can open on its closing page, which is decided from the
+  /// subscription status, and the status is often still loading then. Once
+  /// it loads, a run the person has not moved in opens again on the page the
+  /// status gives: the notice of given Pro, not the free-trial offer.
+  void _reopenResumedRun() {
+    if (!mounted || _moved || _loading.value) return;
+    // Working out the path puts the saved level back into the run's state.
+    // A level the person has just picked is kept, and the run stays on the
+    // level page: only its Next saves the level, and it leads to the page
+    // the status gives anyway.
+    final pickedLevel = _state.languageLevel;
+    final path = resumedOnboardingPath(_step.value.client, _state);
+    if (pickedLevel != null && pickedLevel != _state.languageLevel) {
+      _state.setLanguageLevel(pickedLevel);
+      return;
     }
+    if (path.last.runtimeType == _step.value.runtimeType) return;
+    _openOn(path);
+    _step.value = path.last;
+    _updateNavigationButton();
   }
 
   NavigationResult _finishAtEnd(NavigationResult result) {
     if (result is ReachedEndNavigationResult) {
       unawaited(
-        _saveMark('finished', _navigation.step.client.markOnboardingFinished()),
+        _navigation.step.client.saveOnboardingMark(
+          'finished',
+          _navigation.step.client.markOnboardingFinished(),
+        ),
       );
     }
     return result;
@@ -93,6 +133,7 @@ class OnboardingController extends State<Onboarding> {
 
   @override
   void dispose() {
+    _subscription.removeListener(_reopenResumedRun);
     _step.dispose();
     _loading.dispose();
     _error.dispose();
@@ -111,31 +152,34 @@ class OnboardingController extends State<Onboarding> {
       'onboarding',
       _navigation.currentStepIndex,
     );
+    _moved = true;
     _loading.value = true;
     _dispatchNavigationResult(_finishAtEnd(await _navigation.forward()));
   }
 
-  void _skip() => _dispatchNavigationResult(_finishAtEnd(_navigation.skip()));
+  void _skip() {
+    _moved = true;
+    _dispatchNavigationResult(_finishAtEnd(_navigation.skip()));
+  }
 
-  void _back() => _dispatchNavigationResult(_navigation.back());
+  void _back() {
+    _moved = true;
+    _dispatchNavigationResult(_navigation.back());
+  }
 
-  String labelByStepIndex(int i) {
-    switch (i) {
-      case 1:
-        return L10n.of(context).editProfile;
-      case 2:
-        return L10n.of(context).useType;
-      case 3:
-        return L10n.of(context).joinWithClassCode;
-      case 4:
-        return L10n.of(context).languages;
-      case 5:
-        return L10n.of(context).level;
-      case 6:
-        return L10n.of(context).courseRequest;
-      default:
-        return L10n.of(context).onboarding;
-    }
+  /// The page's name for a screen reader, from what the page is rather than
+  /// where it sits in the run.
+  String _stepLabel(OnboardingStep step) {
+    final l10n = L10n.of(context);
+    return switch (step) {
+      ProfileSetupOnboardingStep() => l10n.editProfile,
+      UserTypeOnboardingStep() => l10n.userRole,
+      CourseCodeOnboardingStep() => l10n.joinWithClassCode,
+      PickLanguageOnboardingStep() => l10n.languages,
+      PickCefrLevelOnboardingStep() => l10n.level,
+      CustomCourseOnboardingStep() => l10n.courseRequest,
+      _ => l10n.onboarding,
+    };
   }
 
   void _dispatchNavigationResult(NavigationResult result) {
@@ -185,7 +229,6 @@ class OnboardingController extends State<Onboarding> {
           builder: (context, _) {
             return OnboardingStepView(
               step: step,
-              updateNavigationButton: _updateNavigationButton,
               error: _error.value,
               loading: _loading.value,
               hasNextStep: _navigation.hasNextStep,
@@ -203,9 +246,7 @@ class OnboardingController extends State<Onboarding> {
         // focus for the screen reader (OnboardingPageGroup).
         return OnboardingPageGroup(
           stepKey: step,
-          label: L10n.of(
-            context,
-          ).pageLabel(labelByStepIndex(_navigation.currentStepIndex)),
+          label: L10n.of(context).pageLabel(_stepLabel(step)),
           child: Scaffold(
             appBar: OnboardingHeader(
               hasPrevStep: _navigation.hasPrevStep,
@@ -214,20 +255,32 @@ class OnboardingController extends State<Onboarding> {
               totalSteps: _navigation.totalSteps,
               onBack: _back,
             ),
-            body: Center(
-              // Cap the column at the step's width and pad the sides, so it
-              // never runs into the edges on a narrow window (the norm the rest
-              // of the app uses, e.g. `MaxWidthBody`). `width: infinity` makes
-              // the column fill up to the cap rather than shrink to its content.
-              child: Container(
-                width: double.infinity,
-                constraints: BoxConstraints(maxWidth: step.contentMaxWidth),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 48.0,
+            body: Column(
+              children: [
+                OnboardingAccountLine(client: step.client),
+                Expanded(
+                  child: Center(
+                    // Cap the column at the step's width and pad the sides, so
+                    // it never runs into the edges on a narrow window (the norm
+                    // the rest of the app uses, e.g. `MaxWidthBody`).
+                    // `width: infinity` makes the column fill up to the cap
+                    // rather than shrink to its content.
+                    child: Container(
+                      width: double.infinity,
+                      constraints: BoxConstraints(
+                        maxWidth: step.contentMaxWidth,
+                      ),
+                      padding: const EdgeInsets.only(
+                        left: 16.0,
+                        right: 16.0,
+                        bottom: 48.0,
+                        top: 8.0,
+                      ),
+                      child: content,
+                    ),
+                  ),
                 ),
-                child: content,
-              ),
+              ],
             ),
           ),
         );

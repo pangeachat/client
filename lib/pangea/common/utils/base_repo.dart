@@ -41,11 +41,19 @@ abstract class BaseRepo<
   final TResponse Function(Map<String, dynamic>) responseFromJson;
   final ErrorResponseParser? errorResponseParser;
 
-  late final Future<void> _cacheInit = cache.init();
+  late final Future<void> _cacheInit = cache.init().then((_) {
+    _cacheLoaded = true;
+  });
+
+  bool _cacheLoaded = false;
 
   /// Completes once [getCached] can see what is on disk. A persistent cache
   /// loads asynchronously, and a read before then misses.
   Future<void> get cacheReady => _cacheInit;
+
+  /// Whether [cacheReady] has already completed, for a caller that must
+  /// decide within one frame and cannot wait on it.
+  bool get isCacheReady => _cacheLoaded;
 
   BaseRepo({
     required this.cache,

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-10 13:06:11.949580",
+    "@@last_modified": "2026-12-30 10:02:58.804296",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -2412,8 +2412,6 @@
     },
     "files": "Berkas",
     "@files": {},
-    "restricted": "Dibatasi",
-    "@restricted": {},
     "knockRestricted": "Ketukan dibatasi",
     "@knockRestricted": {},
     "alwaysUse24HourFormat": "tidak",
@@ -2785,8 +2783,6 @@
     "holdForInfo": "Klik dan tahan untuk info kata.",
     "gaTooltip": "Penggunaan L2 dengan bantuan tata bahasa",
     "taTooltip": "Penggunaan L2 dengan bantuan terjemahan",
-    "interactiveTranslatorSliderHeader": "Penerjemah Interaktif",
-    "interactiveGrammarSliderHeader": "Pemeriksa Tata Bahasa Interaktif",
     "waTooltip": "Penggunaan L2 tanpa bantuan",
     "interactiveTranslator": "Bantuan Terjemahan",
     "noIdenticalLanguages": "Harap pilih bahasa dasar dan target yang berbeda",
@@ -2842,17 +2838,11 @@
     "paymentHistory": "Riwayat Pembayaran",
     "emptyChatDownloadWarning": "Tidak dapat mengunduh obrolan kosong",
     "update": "Perbarui",
-    "toggleImmersionMode": "Mode Imersi",
-    "toggleImmersionModeDesc": "Ketika diaktifkan, semua pesan ditampilkan dalam bahasa target Anda. Pengaturan ini paling berguna dalam pertukaran bahasa.",
-    "itToggleDescription": "Alat pembelajaran bahasa ini akan mengidentifikasi kata dalam bahasa dasar Anda dan membantu Anda menerjemahkannya ke bahasa target Anda. Meskipun jarang, AI dapat membuat kesalahan terjemahan.",
-    "igcToggleDescription": "Alat pembelajaran bahasa ini akan mengidentifikasi kesalahan ejaan, tata bahasa, dan tanda baca umum dalam pesan Anda dan menyarankan koreksi. Meskipun jarang, AI dapat membuat kesalahan koreksi.",
     "originalMessage": "Pesan Asli",
     "sentMessage": "Pesan Terkirim",
     "useType": "Jenis Penggunaan",
     "notAvailable": "Tidak Tersedia",
     "taAndGaTooltip": "Penggunaan L2 dengan bantuan terjemahan dan bantuan tata bahasa",
-    "definitionsToolName": "Definisi Kata",
-    "definitionsToolDescription": "Ketika diaktifkan, kata yang digarisbawahi berwarna biru dapat diklik untuk melihat definisi. Klik pesan untuk mengakses definisi.",
     "welcomeBack": "Selamat datang kembali! Jika Anda bagian dari pilot 2023-2024, silakan hubungi kami untuk langganan pilot khusus Anda. Jika Anda seorang guru yang telah (atau institusi Anda telah) membeli lisensi untuk kelas Anda, hubungi kami untuk langganan guru.",
     "promotionalSubscriptionDesc": "Anda saat ini memiliki langganan promosi seumur hidup. Pesan ke support@pangea.chat untuk bantuan mengubah langganan Anda.",
     "originalSubscriptionPlatform": "Langganan dibeli melalui {purchasePlatform}",
@@ -3113,7 +3103,6 @@
     "defaultSubscription": "Langganan Pangea Chat",
     "freeTrial": "Percobaan Gratis",
     "total": "Total: ",
-    "noDataFound": "Data tidak ditemukan",
     "bestCorrectionFeedback": "Itu benar!",
     "distractorFeedback": "Itu tidak sepenuhnya benar.",
     "bestAnswerFeedback": "Itu benar!",
@@ -3229,9 +3218,7 @@
     "excelFile": "Excel",
     "fileType": "Jenis file",
     "download": "Unduh",
-    "analyticsNotAvailable": "Analitik pengguna tidak tersedia",
     "downloading": "Mengunduh...",
-    "failedFetchUserAnalytics": "Gagal mengunduh analitik pengguna",
     "whatIsTheMorphTag": "Apa {morphologicalFeature} dari '{wordForm}'?",
     "dataAvailable": "Ketersediaan data",
     "available": "Tersedia",
@@ -3324,24 +3311,14 @@
     "introductions": "Perkenalan",
     "announcements": "Pengumuman",
     "activities": "Kegiatan",
-    "access": "Akses",
-    "howSpaceCanBeFound": "Bagaimana kursus ini dapat ditemukan",
     "private": "Pribadi",
-    "cannotBeFoundInSearch": "Tidak dapat ditemukan dalam pencarian",
     "public": "Publik",
-    "visibleToCommunity": "Terlihat oleh komunitas Pangea Chat yang lebih luas melalui \"Cari kursus\"",
-    "howSpaceCanBeJoined": "Bagaimana kursus ini dapat bergabung",
-    "canBeFoundVia": "Dapat ditemukan melalui:",
-    "canBeFoundViaInvitation": "• undangan",
-    "canBeFoundViaCodeOrLink": "• kode atau tautan",
-    "canBeFoundViaKnock": "• permintaan bergabung dan persetujuan admin",
     "sendActivities": "Kirim kegiatan",
     "directMessage": "Pesan Langsung",
     "newDirectMessage": "Pesan langsung baru",
     "speakingExercisesTooltip": "Berbicara",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal menyalin audio",
-    "aUserIsKnocking": "1 pengguna meminta bergabung dengan kursus Anda",
     "usersAreKnocking": "{users} pengguna meminta bergabung dengan kursus Anda",
     "failedToFetchTranscription": "Gagal mengambil transkripsi",
     "deleteEmptySpaceDesc": "Kursus akan dihapus untuk semua peserta. Tindakan ini tidak dapat dibatalkan.",
@@ -3363,9 +3340,7 @@
     "check": "Periksa",
     "unableToFindRoom": "Tidak ditemukan obrolan atau kursus dengan kode tersebut. Silakan coba lagi.",
     "numCompletedActivities": "Jumlah aktivitas yang telah diselesaikan",
-    "viewingAnalytics": "Melihat {visible}/{users} Analitik",
     "request": "Permintaan",
-    "requestAll": "Permintaan Semua",
     "confirmMessageUnpin": "Apakah Anda yakin ingin melepas pin pesan ini?",
     "pending": "Menunggu",
     "inactive": "Tidak aktif",
@@ -3373,10 +3348,6 @@
     "finishedTheActivity": "🎯 {username} menyelesaikan aktivitas ini",
     "activitySummaryError": "Ringkasan aktivitas tidak tersedia",
     "requestSummaries": "Minta ringkasan",
-    "requestAccessTitle": "Minta akses analitik?",
-    "requestAccessDesc": "Apakah Anda ingin meminta akses untuk melihat analitik peserta?\n\nJika peserta setuju, admin kursus ini akan dapat melihat:\n    • total kosakata\n    • total konsep tata bahasa\n    • total sesi aktivitas yang diselesaikan\n    • konsep tata bahasa tertentu yang digunakan, dengan benar dan salah\n\nMereka tidak akan dapat melihat:\n    • pesan dalam obrolan di luar kursus\n    • daftar kosakata",
-    "analyticsInactiveTitle": "Permintaan ke pengguna tidak aktif tidak dapat dikirim",
-    "analyticsInactiveDesc": "Pengguna tidak aktif yang belum masuk sejak fitur ini diperkenalkan tidak akan melihat permintaan Anda.\n\nTombol Permintaan akan muncul setelah mereka kembali. Anda dapat mengirim ulang permintaan nanti dengan mengklik tombol Permintaan di bawah nama mereka saat tersedia.",
     "accessRequestedTitle": "Permintaan Akses Analitik",
     "accessRequestedDesc": "Meminta admin(s): {admin} \n\nAdmin dari “{space}” meminta untuk melihat analitik pembelajaran Anda.\n\nJika Anda setuju, mereka akan dapat melihat:\n    • total kosakata\n    • total konsep tata bahasa\n    • total sesi aktivitas yang diselesaikan\n    • konsep tata bahasa spesifik yang digunakan, dengan benar dan salah\n\nMereka tidak akan dapat melihat:\n    • pesan di obrolan di luar kursus\n    • daftar kosakata",
     "adminRequestedAccess": "Admin meminta untuk melihat analitik Anda.",
@@ -3392,8 +3363,7 @@
     "inviteDesc": "Undang dengan nama pengguna, kode, atau tautan",
     "editCourseDesc": "Di sini Anda dapat mengedit judul kursus, deskripsi, dll.",
     "permissionsDesc": "Atur izin seperti siapa yang dapat mengundang pengguna, mengirim pesan, membuat obrolan, dll.",
-    "accessDesc": "Anda dapat membuat kursus Anda terbuka untuk dunia! Atau, buat kursus Anda pribadi dan aman.",
-    "deleteDesc": "Hanya admin yang dapat menghapus kursus. Ini adalah tindakan destruktif yang menghapus semua pengguna dan menghapus semua obrolan yang dipilih dalam kursus. Lanjutkan dengan hati-hati.",
+    "deleteDesc": "Hanya pemilik kursus yang dapat menghapus kursus. Ini adalah tindakan destruktif yang menghapus semua pengguna dan menghapus semua obrolan yang dipilih dalam kursus. Lanjutkan dengan hati-hati.",
     "whatNow": "Apa sekarang?",
     "chooseNextActivity": "Pilih aktivitas berikutnya!",
     "letsGo": "Ayo mulai",
@@ -3405,7 +3375,6 @@
     "inviteFriends": "Undang teman",
     "waitNotDone": "Tunggu, saya belum selesai!",
     "waitingForOthersToFinish": "Menunggu yang lain selesai...",
-    "generatingSummary": "Menganalisis obrolan dan menghasilkan hasil",
     "pingParticipantsNotification": "{user} sedang mencari pengguna untuk bergabung dalam sesi aktivitas di {room}",
     "course": "Kursus",
     "courses": "Kursus",
@@ -3474,14 +3443,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3709,22 +3670,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3742,14 +3687,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -4811,10 +4748,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5305,15 +5238,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5704,47 +5629,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5769,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -5872,22 +5757,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5920,22 +5790,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6014,10 +5868,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6067,10 +5917,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -6279,7 +6125,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Periksa kembali besok untuk pembaruan aktivitas.",
     "languageMismatchTitle": "Ketidaksesuaian bahasa",
     "languageMismatchDesc": "Bahasa target Anda tidak cocok dengan bahasa aktivitas ini. Perbarui bahasa target Anda?",
     "reportWordIssueTooltip": "Laporkan masalah informasi kata",
@@ -6291,10 +6136,6 @@
     "leaveDesc": "Keluar dari ruang ini dan semua obrolan di dalamnya",
     "selectAll": "Pilih semua",
     "deselectAll": "Batalkan pilihan semua",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6365,7 +6206,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Tidak ada DM atau obrolan yang ditemukan. Pastikan pencarian Anda dieja dengan benar.",
-    "activityAnalyticsTooltipBody": "Ini adalah aktivitas yang Anda simpan untuk ditinjau dan dipraktikkan.",
     "numSavedActivities": "Jumlah aktivitas yang disimpan",
     "saveActivityTitle": "Simpan aktivitas",
     "saveActivityDesc": "Kerja bagus! Simpan aktivitas ini untuk ditinjau dan dipraktikkan nanti",
@@ -6600,10 +6440,6 @@
     "zhTWDisplayName": "Cina (Tradisional)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -7802,11 +7638,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Secara default, kursus dapat dicari secara publik dan memerlukan persetujuan admin untuk bergabung. Anda dapat mengedit pengaturan ini kapan saja.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Bahasa apa yang Anda pelajari?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -7824,11 +7655,6 @@
         "placeholders": {}
     },
     "@autoIGCToolDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emptyAudioError": "Perekaman gagal. Silakan periksa izin audio Anda dan coba lagi.",
-    "@emptyAudioError": {
         "type": "String",
         "placeholders": {}
     },
@@ -8293,11 +8119,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktifkan notifikasi email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitik pembelajaran",
     "@learningAnalytics": {
         "type": "String",
@@ -8314,7 +8135,6 @@
     },
     "welcomeBackLogin": "Selamat datang kembali! Anda sebelumnya masuk dengan {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Klik di sini untuk menambahkan alamat email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8324,10 +8144,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -8651,11 +8467,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Izinkan orang lain mencari kursus Anda",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Jangan lewatkan obrolan!",
     "enableNotificationsDesc": "Izinkan notifikasi untuk Pangea Chat dan tetap terhubung dengan teman bahasa Anda!",
     "enableNotifications": "Izinkan notifikasi",
@@ -8748,7 +8559,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Pilih kata untuk mempelajari lebih lanjut tentangnya",
     "requireAnalyticsAccessTitle": "Memerlukan akses analitik untuk bergabung",
-    "requireAnalyticsAccessDesc": "Peserta harus memberikan akses ke analitik pembelajaran mereka untuk bergabung dengan kursus ini",
     "analyticsAccessNoticeTitle": "Akses Analitik Diperlukan",
     "analyticsAccessNoticeDesc": "Dengan bergabung dengan kursus ini, Anda setuju untuk memberikan akses kepada admin ke analitik pembelajaran Anda.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8756,10 +8566,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8920,16 +8726,11 @@
     },
     "chatDownloadDesc": "Mengunduh seluruh riwayat pesan, termasuk pengirim, tanggal dikirim, pesan asli, pesan yang dikirim, dan jenis penggunaan.",
     "analyticsDownloadDesc": "Mengunduh analitik kosakata dan tata bahasa pribadi untuk bahasa yang dipilih.",
-    "courseAnalyticsDownloadDesc": "Mengunduh lema dan penggunaan tata bahasa dalam bahasa yang dipilih untuk semua peserta kursus dengan analitik yang dibagikan.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8997,28 +8798,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alat pengucapan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan pembelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik yang dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9351,7 +9132,6 @@
     },
     "pageLabel": "halaman {title}",
     "closeHint": "Tutup petunjuk",
-    "starListLabel": "Aktivitas dan bintang yang disimpan",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9361,10 +9141,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9464,7 +9240,6 @@
     "welcome": "Selamat datang",
     "courseRequest": "Permintaan kursus",
     "onboarding": "Pengenalan",
-    "selectImageFromDevice": "Pilih gambar dari perangkat",
     "dinoAvatarLabel": "Seekor dinosaurus dengan kacamata hitam",
     "bearAvatarLabel": "Seekor beruang yang ramah",
     "squidAvatarLabel": "Seekor cumi-cumi yang mengenakan headphone",
@@ -9499,10 +9274,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9624,8 +9395,8 @@
     "rateActivityThanks": "Terima kasih atas masukan Anda!",
     "activityRatingMeterLabel": "{percent}% positif ({count, plural, =1{1 penilaian} other{{count} penilaian}})",
     "newActivityBadge": "BARU",
-    "exitVocabPracticeSession": "Progres sesi latihan kosakata Anda saat ini tidak akan disimpan.",
-    "exitGrammarPracticeSession": "Progres sesi latihan tata bahasa Anda saat ini tidak akan disimpan.",
+    "exitVocabPracticeSession": "Ini akan mengakhiri latihan kosakata Anda saat ini. Anda akan mempertahankan XP yang telah Anda peroleh, tetapi kehilangan bonus karena menyelesaikan.",
+    "exitGrammarPracticeSession": "Ini akan mengakhiri latihan tata bahasa Anda saat ini. Anda akan mempertahankan XP yang telah Anda peroleh, tetapi kehilangan bonus karena menyelesaikan.",
     "activityFilterButtonsLabel": "Tombol filter level, pemain, dan status",
     "mapFilterAllLevels": "Semua level",
     "mapFilterAllPlayers": "Semua pemain",
@@ -9659,7 +9430,6 @@
     "readAloudNoVoiceAndroid": "Perangkat Anda belum memiliki suara {language} berkualitas tinggi. Instal data suara untuk mesin text-to-speech Anda, lalu coba lagi.",
     "readAloudOpenVoiceSettings": "Buka pengaturan suara",
     "streamingSttDegradedLiveBanner": "Transkripsi langsung berjalan di layanan cadangan. Kualitas mungkin bervariasi, harap periksa teksnya.",
-    "streamingSttDegradedToBatchBanner": "Transkripsi langsung tidak tersedia saat ini. Pesan Anda ditranskripsikan dengan cara standar, tanpa pengeditan langsung. Kami sedang berupaya memulihkannya.",
     "streamingSttLanguageUnsupportedBanner": "Transkripsi langsung belum tersedia untuk bahasa ini. Kami sedang mengupayakannya.",
     "formLabel": "Formulir {name}",
     "botDisplayName": "Bot Pangea",
@@ -9681,7 +9451,6 @@
     "selectImageLabel": "Pilih gambar",
     "userSearchTagsLabel": "Cari di...",
     "courseDetails": "Detail kursus",
-    "objective": "Tujuan",
     "pingedLabel": "Di-ping",
     "mapFilterPlayerCount": "{count} pemain",
     "practiceFeedbackButtonTooltip": "Laporkan masalah dengan latihan ini",
@@ -9696,7 +9465,7 @@
     "audioOnMessageClickToolName": "Pada klik pesan",
     "audioOnMessageClickDescription": "Membacakan pesan dalam bahasa target Anda saat Anda mengekliknya.",
     "audioSettingDisabledTitle": "Audio {toolName} dinonaktifkan",
-    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan belajar Anda",
+    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan audio Anda",
     "audioSettingDisabledEnable": "Aktifkan",
     "rejoinedTheActivity": "🔄 {username} bergabung kembali dengan aktivitas ini",
     "shareAnalytics": "Bagikan Analitik",
@@ -9722,11 +9491,6 @@
     "courseSectionLearning": "Belajar",
     "showMore": "Tampilkan lebih banyak",
     "showLess": "Tampilkan lebih sedikit",
-    "countNewMessages": "{count, plural, =1{1 pesan baru} other{{count} pesan baru}}",
-    "markAllRead": "Tandai semua sudah dibaca",
-    "usersAreTryingToJoinCourse": "Pengguna mencoba bergabung ke kursus Anda",
-    "denyAllUsers": "Tolak semua pengguna",
-    "denyAllKnocksDescription": "Pengguna ini akan ditolak dari kursus. Mereka dapat mencoba bergabung lagi kapan saja.",
     "courseNameHint": "Nama kursus",
     "typeCourseCodeToConfirm": "Untuk mengonfirmasi, ketik kode kursus {code} di bawah.",
     "typeCourseNameToConfirm": "Untuk mengonfirmasi, ketik nama kursus {name} di bawah.",
@@ -9894,7 +9658,6 @@
     "tutorialOpenSessions": "Ini adalah aktivitas yang dimainkan orang lain. Bergabunglah untuk mengobrol, tetapi perlu diingat mereka mungkin tidak langsung merespons.",
     "tutorialActivityRoles": "Ini adalah peran yang dapat Anda mainkan dalam aktivitas ini. Pilih yang menarik bagi Anda!",
     "unlockActivitySummaries": "Buka ringkasan aktivitas",
-    "upNext": "Berikutnya",
     "writingAssistanceSuggestion": "Saran",
     "errorFetchingWordInfo": "Gagal mengambil info kata",
     "contentCreatedBy": "Dibuat oleh",
@@ -9982,17 +9745,9 @@
     "reportSent": "Laporan terkirim",
     "reportNotSent": "Laporan Anda tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.",
     "reportPointerMessage": "Sebuah pesan dilaporkan di {courseName} — lihat Keamanan",
-    "learningObjective": "Tujuan Pembelajaran",
-    "learningObjectives": "Tujuan Pembelajaran",
-    "missionNofM": "Misi {index} dari {count}",
-    "xpTowardObjective": "{xp} dari {threshold} XP untuk tujuan ini",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kursus selesai!",
-    "courseCompleteDesc": "Anda telah menyelesaikan semua {count} tujuan dalam kursus ini. Teruslah berlatih untuk mempertahankan apa yang telah Anda pelajari.",
-    "practiceObjective": "Latih tujuan ini",
     "otherActivities": "Aktivitas lain",
-    "objectiveCircleComplete": "Misi {index}: selesai",
-    "objectiveCircleUpNext": "Misi {index}: selanjutnya",
     "useActivityImageAsChatBackground": "Gunakan gambar aktivitas sebagai latar belakang obrolan",
     "andCertifyIMeetTheMinimumAge": " dan menyatakan bahwa saya berusia minimal 13 tahun, atau usia minimum yang disyaratkan di negara saya jika lebih tinggi.",
     "filteredNetworkBlockedTitle": "Jaringan ini memblokir Pangea Chat",
@@ -10012,8 +9767,6 @@
     "filteredNetworkMapBlocked": "Jaringan ini memblokir peta.",
     "callFullScreenTitle": "Biarkan panggilan berdering layar penuh",
     "callFullScreenMessage": "Panggilan masuk saat Pangea Chat ditutup, tetapi ponsel Anda hanya dapat menampilkan notifikasi kecil untuk itu. Izinkan panggilan layar penuh agar panggilan berikutnya berdering di seluruh layar Anda, bahkan saat ponsel Anda terkunci.",
-    "callMicrophoneTitle": "Gunakan mikrofon Anda untuk panggilan",
-    "callMicrophoneMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan, termasuk panggilan yang Anda jawab dari layar kunci.",
     "callMicrophoneOffTitle": "Panggilan Anda tidak tersambung",
     "callMicrophoneOffMessage": "Pangea Chat tidak dapat menggunakan mikrofon Anda. Ketuk untuk mengaktifkannya di Pengaturan.",
     "goalsCompletedOfTotal": "{earned} dari {total} tujuan selesai",
@@ -10042,7 +9795,6 @@
     "offlinePracticeNote": "Offline. Jawaban Anda akan diunggah saat Anda kembali online.",
     "offlinePracticeSavedNote": "Tersimpan di perangkat ini. XP Anda akan diunggah saat Anda kembali online.",
     "offlinePracticeNothingSaved": "Tidak cukup data tersimpan di perangkat ini untuk berlatih secara offline. Coba lagi saat Anda kembali online.",
-    "missionNumber": "Misi {index}",
     "xpToYourStar": "{xp} XP untuk bintangmu",
     "missionStarEarned": "Bintang didapatkan!",
     "xpFromChats": "Obrolan {xp}",
@@ -10051,8 +9803,6 @@
     "playMission": "Main",
     "wordCount": "{count, plural, =1{1 kata} other{{count} kata}}",
     "continueActivity": "Lanjutkan",
-    "noObjectiveActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk tujuan ini. Mulai salah satu dari kursusmu.",
-    "objectiveNotInYourCourses": "Tujuan ini tidak ada di kursusmu.",
     "objectiveActivityCount": "{count, plural, =0{Belum ada aktivitas} =1{1 aktivitas dimainkan} other{{count} aktivitas dimainkan}}",
     "activityCompleted": "Selesai",
     "completedTimes": "Selesai {count} kali",
@@ -10060,8 +9810,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Percakapan {xp}",
     "xpIncludingGoals": "termasuk {xp} dari sasaran",
-    "missionOtherLanguageNotice": "Misi ini berasal dari kursus dalam bahasa {language}. Kemajuan Anda hanya dihitung saat Anda mempelajari bahasa {language}.",
-    "missionLanguageMismatchDesc": "Misi ini berasal dari kursus dalam bahasa {language}. Ganti bahasa target Anda ke bahasa {language}?",
     "xpBySkillTitle": "Berdasarkan keahlian",
     "missionNextActivity": "Aktivitas berikutnya",
     "missionContinueActivity": "Lanjutkan aktivitas",
@@ -10071,7 +9819,6 @@
     "otherCoursesSessions": "Kursus lain ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP diperoleh",
-    "currentMission": "Misi saat ini",
     "constructUseCorRADesc": "Dibaca nyaring dan terdengar",
     "constructUseIncRADesc": "Dibaca nyaring, tidak terdengar",
     "hearItFirstToolName": "Dengar dulu",
@@ -10083,39 +9830,25 @@
     "readAloudHeardAll": "Semua kata terdengar!",
     "readAloudNotHeard": "{count, plural, =1{1 kata tidak terdengar} other{{count} kata tidak terdengar}}",
     "readAloudTriesLeft": "{count, plural, =1{Sisa 1 kali coba} other{Sisa {count} kali coba}}",
-    "readAloudHeardTranscript": "Terdengar: {transcript}",
     "readAloudTranscribeFailed": "Tidak dapat menyalin rekaman Anda. Periksa koneksi Anda dan coba lagi.",
-    "readAloudMicUnavailable": "Tidak ada mikrofon yang tersedia, jadi kata ini menjadi latihan makna.",
     "readAloudExample": "Contoh",
     "readAloudStartOver": "Mulai lagi",
     "readAloudStarting": "Menyiapkan mikrofon…",
     "readAloudListening": "Mendengarkan…",
-    "readAloudTake": "Ambil {number}",
     "videoWontPlayHere": "Video ini tidak dapat diputar di sini.",
     "watchOnYoutube": "Tonton di YouTube",
-    "xpTowardMission": "{xp} XP untuk Misi ini",
     "practiceStartWordCount": "{count, plural, =1{kata untuk dilatih} other{kata untuk dilatih}}",
     "practiceStartGrammarCount": "{count, plural, =1{poin tata bahasa untuk dilatih} other{poin tata bahasa untuk dilatih}}",
     "practiceStartExerciseTypes": "Jenis latihan",
     "analyticsSharedOnJoin": "Pengajar Anda di {course} kini dapat melihat progres belajar Anda.",
     "sharedAnalyticsTitle": "Progres belajar yang dibagikan",
     "sharedAnalyticsDesc": "Pengajar di kursus ini dapat melihat progres belajar Anda. Keluar dari kursus untuk berhenti berbagi.",
+    "sharedAnalyticsDescNoLeave": "Pengajar di kursus ini dapat melihat progres belajar Anda.",
     "sharedAnalyticsNone": "Anda tidak membagikan progres belajar Anda dengan kursus mana pun.",
     "sharedAnalyticsOthersTitle": "Orang lain yang dapat melihat progres Anda",
     "removeAnalyticsAccess": "Hapus akses",
     "removeAnalyticsAccessDesc": "{name} tidak akan lagi dapat melihat progres belajar Anda.",
     "suggestMobileSignInSameAccount": "Lalu masuk ke aplikasi dengan akun ini.",
-    "focusMission": "Fokus pada aktivitas Misi ini",
-    "missionNotYetOpen": "Belum dibuka",
-    "objectiveCircleClosed": "Misi {index}, belum dibuka",
-    "missionOpensOn": "Dibuka {date}",
-    "missionOpensAfter": "Dibuka setelah Misi {index}",
-    "enterCityEarly": "Masuk lebih awal",
-    "enterCityEarlyTitle": "Masuk {city} lebih awal?",
-    "enterCityEarlyBody": "Kota ini belum terbuka untukmu. Bepergian mendahului kelas ada biayanya; biayanya masih ditentukan, jadi untuk saat ini tidak ada yang dikenakan.",
-    "worldShipLabel": "{course}, kursus di {city}",
-    "worldCityLabel": "{city}",
-    "worldCityVisitedLabel": "{city}, dikunjungi",
     "botJoinsIn": "Pangea Bot bergabung dalam {duration}",
     "botIsJoining": "Pangea Bot bergabung…",
     "playWithBotNowTitle": "Main dengan Pangea Bot sekarang?",
@@ -10123,6 +9856,343 @@
     "keepWaiting": "Terus menunggu",
     "botTookSeatAfterAnHour": "Sesi ini terbuka selama satu jam, jadi Pangea Bot mengambil kursi kosong.",
     "botTookSeatAfterADay": "Sesi ini terbuka selama lebih dari sehari, jadi Pangea Bot mengambil kursi kosong. Kirim pesan untuk memulai.",
+    "seatInviteTitle": "Gabung {course}",
+    "seatInviteYourCourse": "kursus Anda",
+    "seatInviteEmailHint": "Gunakan {email} agar kelas Anda menemukan Anda.",
+    "seatInviteClaimed": "Anda sudah masuk {course}.",
+    "seatInvitePendingApproval": "Menunggu persetujuan guru Anda.",
+    "seatInviteDenied": "Guru Anda tidak menyetujui akun ini untuk kursus. Anda masih bisa menggunakan kode kelas.",
+    "yourTeacher": "Guru Anda",
+    "seatInviteNotLive": "Undangan ini tidak lagi tersedia. Anda masih bisa menggunakan kode kelas.",
+    "seatInviteAlreadyClaimed": "Anda sudah bergabung dengan kursus ini dengan undangan lain.",
+    "seatInviteFailed": "Kami tidak dapat membuka undangan. Silakan coba lagi nanti.",
+    "subscriptionGracePeriodEndsOn": "Pembayaran gagal. Masa tenggang berakhir pada {date}",
+    "changeBaseLanguageTitle": "Ganti bahasa dasar?",
+    "changeBaseLanguageDesc": "Menu dan tombol aplikasi akan beralih ke {language}.",
+    "accountSetupFailedHelp": "Kami tidak dapat menyelesaikan penyiapan akun Anda. Periksa koneksi Anda dan coba lagi, atau keluar dan masuk nanti.",
+    "onboardingOfflineError": "Anda sedang offline. Coba lagi setelah Anda online.",
+    "activitySavedTo": "Aktivitas disimpan ke {page}",
+    "joinCodeSaved": "Kode {code} tersimpan",
+    "joinCodeSavedExplanation": "Daftar atau masuk dan kami akan menambahkan Anda.",
+    "discussionLabel": "Diskusi",
+    "discussionCardSemantics": "Diskusi: {title}",
+    "discussionJoined": "Bergabung",
+    "discussionAnswered": "Terjawab",
+    "joinTheDiscussion": "Gabung diskusi",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 teman sekelas ada di diskusi ini} other{{count} teman sekelas ada di diskusi ini}}",
+    "discussionStartIt": "Jadilah yang pertama memulai diskusi ini",
+    "discussionRemoved": "Anda tidak dapat bergabung dengan diskusi ini.",
+    "discussionJoinArriving": "Anda masuk! Diskusi akan dibuka segera setelah tiba.",
+    "canDoAnalyticsTooltipBody": "Aktivitas dan latihan menambah XP.\n{xp} XP pada {canDo} menghasilkan 1 bintang.",
+    "canDoStarListLabel": "{canDos} dan aktivitas tersimpan",
+    "canDoNofM": "{canDo} {index} dari {count}",
+    "xpOfThresholdTowardCanDo": "{xp} dari {threshold} XP untuk {canDo} ini",
+    "courseCompleteCanDosDesc": "Kamu telah menyelesaikan semua {count} {canDos} di kursus ini. Teruslah berlatih untuk mempertahankan apa yang telah kamu pelajari.",
+    "practiceCanDo": "Latih {canDo} ini",
+    "canDoCircleComplete": "{canDo} {index}: selesai",
+    "canDoCircleUpNext": "{canDo} {index}: berikutnya",
+    "canDoOtherLanguageNotice": "{canDo} ini berasal dari kursus dalam bahasa {language}. Kemajuanmu hanya akan dihitung saat kamu belajar bahasa {language}.",
+    "canDoLanguageMismatchDesc": "{canDo} ini berasal dari kursus dalam bahasa {language}. Ganti bahasa targetmu ke bahasa {language}?",
+    "noCanDoActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk {canDo} ini. Mulai satu dari kursusmu.",
+    "canDoNotInYourCourses": "{canDo} ini tidak ada di kursusmu.",
+    "currentCanDo": "{canDo} saat ini",
+    "xpGainedTowardCanDo": "{xp} XP untuk {canDo} ini",
+    "endActivityGoalsLeftTitle": "Akhiri aktivitas?",
+    "endActivityGoalsLeftMessage": "Beberapa tujuan Anda belum ditandai selesai.",
+    "endActivityFinishedAllGoals": "Saya sudah menyelesaikan semua tujuan saya",
+    "endActivityJustEnd": "Tetap akhiri",
+    "endActivityClaimFailed": "Kami tidak dapat mengirimkan bahwa Anda telah menyelesaikan tujuan Anda.",
+    "emptyCoursePlan": "Kursus ini belum memiliki aktivitas",
+    "practiceChooseAType": "Pilih jenis latihan untuk memulai",
+    "protectedUnavailable": "Ini tidak tersedia saat ini, coba lagi nanti.",
+    "managedByCourse": "Dikelola oleh {course}",
+    "graduatedTitle": "Lulus",
+    "sessionFinished": "Terlambat! Aktivitas ini sudah selesai.",
+    "scanQrCodeCameraDenied": "Pangea Chat tidak dapat menggunakan kamera Anda. Ketik kode Anda, atau izinkan akses kamera di pengaturan ponsel Anda.",
+    "graduatedFromCourse": "Kamu telah lulus dari {course}",
+    "graduatedYouKeep": "Level, bintang, dan kosakatamu tetap milikmu. Kamu masih bisa membaca obrolan kursus ini.",
+    "graduatedYouCanNow": "Sekarang kamu bisa bergabung dengan kursus yang terdaftar dan mengubah pengaturanmu sendiri.",
+    "protectedInCourse": "Di kursus ini",
+    "protectedOutsideCourse": "Di luar kursus ini",
+    "protectedCourseChatsControl": "Obrolan dan sesi kursus",
+    "protectedOtherCoursesControl": "Bergabung dengan kursus lain",
+    "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya",
+    "seatInviteOtherEmailTitle": "Tidak menggunakan {email}?",
+    "seatInviteAppleApprovalNote": "Jika Anda menyembunyikan email Anda dengan Apple, guru Anda perlu menyetujuinya.",
+    "seatInviteOtherEmailApprovalMessage": "Anda akan tetap bergabung dengan kursus, tetapi guru Anda perlu menyetujui alamat ini.",
+    "seatInviteUseInvitedEmail": "Gunakan {email}",
+    "seatInviteContinueAnyway": "Lanjutkan saja",
+    "protectedRefusedMessagesOutside": "Pesan di luar kursus ini dimatikan.",
+    "protectedRefusedCallsOutside": "Panggilan di luar kursus ini dimatikan.",
+    "protectedRefusedCoursesOutside": "Bergabung dengan kursus lain dimatikan.",
+    "protectedRefusedMessages": "Pesan dimatikan.",
+    "protectedRefusedCalls": "Panggilan dimatikan.",
+    "protectedRefusedCourseChats": "Obrolan dan sesi kursus dimatikan.",
+    "courseChatsTurnedOff": "Obrolan kursus dimatikan. Obrolan terkunci sampai diaktifkan kembali atau Anda lulus.",
+    "protectedRefusedTheirMessages": "Pesan dimatikan untuk orang ini.",
+    "protectedRefusedTheirCalls": "Panggilan dimatikan untuk orang ini.",
+    "protectedRefusedTheirCourseChats": "Obrolan dan sesi kursus dimatikan untuk orang ini.",
+    "protectedRefusedTheirCourses": "Bergabung dengan kursus lain dimatikan untuk orang ini.",
+    "callTranscriptReasonNotCarrier": "Panggilan {name} direkam di perangkat lain, bukan yang ini, jadi tidak ada transkrip dari perangkat ini.",
+    "callTranscriptReasonTapFailed": "Perangkat {name} tidak dapat merekam audionya sendiri selama panggilan ini, jadi tidak ada yang mereka katakan yang ditranskripsi.",
+    "callTranscriptReasonTapFailedPartial": "Perangkat {name} berhenti merekam audionya sendiri di tengah panggilan, jadi sisa yang mereka katakan hilang.",
+    "callTranscriptReasonRecoveredPartial": "Aplikasi tertutup di perangkat {name} selama panggilan. Hanya yang disimpan sebelum tertutup yang ada di sini.",
+    "playLevelTitle": "Bagaimana Anda ingin bermain?",
+    "playLevelEasy": "Mudah",
+    "playLevelMedium": "Sedang",
+    "playLevelHard": "Sulit",
+    "activityCallFull": "Aktivitas ini sudah penuh, jadi panggilan ditolak.",
+    "activityCallJoinFailed": "Aktivitas untuk panggilan ini tidak dapat dibuka, jadi panggilan ditolak.",
+    "activityCallIncoming": "Aktivitas: {title}",
+    "activityCallRecordingNotice": "Panggilan ini ditranskripsi dan disimpan dalam aktivitas. Semua orang dalam aktivitas, termasuk guru, dapat membacanya dan mendengarkannya.",
+    "activityCallSaving": "Menyimpan panggilan Anda dan memeriksa tujuan Anda",
+    "activityCallStillSaving": "Panggilan Anda masih disimpan. Anda bisa pergi; itu akan selesai dengan sendirinya.",
+    "activityCallPartner": "Panggilan",
+    "activityCallAgain": "Telepon lagi",
+    "activityCallAFriend": "Telepon teman",
+    "activityCallImDone": "Saya selesai",
+    "activityCallPangeaBot": "Telepon Pangea Bot",
+    "botCallSayHello": "Ucapkan halo untuk memulai",
+    "botCallShowCaptions": "Teks",
+    "botCallHideCaptions": "Sembunyikan teks",
+    "botCallRepeatTooltip": "Pangea Bot mengatakan baris terakhirnya lagi, lebih lambat",
+    "botCallHint": "Petunjuk",
+    "botCallHintTooltip": "Tampilkan kalimat yang bisa Anda katakan selanjutnya",
+    "callTimeLeft": "Sisa {time}",
+    "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Coba lagi besok, atau telepon teman.",
+    "botCallNotThisActivity": "Aktivitas ini tidak dapat dimainkan dengan bot.",
+    "botCallUnavailable": "Bot tidak dapat menerima panggilan saat ini. Coba lagi nanti.",
+    "activityCallNotScoredTitle": "Ucapan Anda tidak akan dinilai",
+    "activityCallNotScoredMessage": "Penilaian ucapan Anda dalam panggilan membutuhkan Pro. Anda masih bisa menelepon dan bermain.",
+    "activityCallAnyway": "Telepon saja",
+    "activityCallNotReachable": "Mereka belum bisa dihubungi. Coba lagi setelah mereka membuka aplikasi.",
+    "activityCallNoFriends": "Belum ada kontak untuk dihubungi. Mulai percakapan dengan seseorang terlebih dahulu.",
+    "playLevelEasyDescription": "Pesan teks dan suara dengan bantuan terjemahan, tata bahasa, dan kata.",
+    "playLevelMediumDescription": "Pesan teks dan suara hanya dengan bantuan kata.",
+    "playLevelHardDescription": "Panggilan suara waktu nyata.",
+    "tutorialSequenceTitlePlayLevels": "Memilih level",
+    "tutorialPlayLevels": "Dapatkan lebih banyak XP di level kesulitan yang lebih tinggi.",
+    "proFeatureListening": "Latihan mendengarkan dan panduan pengucapan",
+    "proFeatureSpeaking": "Latihan berbicara otentik",
+    "proFeatureVoiceCalls": "Panggilan suara AI waktu nyata",
+    "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tata bahasa",
+    "leaveThisActivity": "Tinggalkan aktivitas ini?",
+    "subscriptionFreeUntilNoCard": "Gratis hingga {date}. Tidak ada kartu yang terdaftar, jadi paket Anda berakhir saat itu.",
+    "subscriptionNoCardEndsOn": "Tidak ada kartu yang terdaftar, jadi paket Anda berakhir pada {date}.",
+    "subscriptionFullPriceFrom": "Harga penuh ({price}) mulai {date}",
+    "subscriptionFullPriceFromDate": "Harga penuh mulai {date}",
+    "addACard": "Tambahkan kartu",
+    "fullPriceStruck": "Harga penuh {price}",
+    "goals": "Tujuan",
+    "activityQuestions": "Pertanyaan",
+    "goalXpEach": "+{xp} XP setiap",
+    "jumpToActivityMedia": "Lompat ke foto atau video",
+    "allGoalsCompletedHint": "Semua tujuan selesai. Klik di sini setelah Anda selesai mengobrol.",
+    "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol.",
+    "protectedRefusedMediaOutside": "Gambar dan video di luar kursus ini dimatikan.",
+    "protectedRefusedMedia": "Gambar dan video dimatikan.",
+    "coursePlanNotChanged": "Rencana kursus tidak diubah. Periksa koneksi Anda dan coba lagi.",
+    "courseCanDoListNotSaved": "Kursus Anda telah dibuat, tetapi daftar {canDo} tidak disimpan. Periksa koneksi Anda dan coba lagi.",
+    "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpan, tetapi daftar {canDo} tidak. Periksa koneksi Anda dan coba lagi.",
+    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
+    "whoCanJoin": "Siapa yang bisa bergabung?",
+    "approvalRequired": "Persetujuan diperlukan",
+    "courseAccessCodeNote": "Siswa dengan kode kursus atau undangan Anda dapat langsung bergabung, apa pun pilihan Anda.",
+    "requireAnalyticsAccessSummary": "Siswa membagikan progres belajar mereka kepada Anda saat mereka bergabung.",
+    "courseAccessProtected": "Terlindungi",
+    "courseKindPublicDesc": "Untuk komunitas belajar global.\nTerdaftar dalam pencarian kursus. Siapa pun bisa bergabung.",
+    "courseKindApprovalRequiredDesc": "Untuk sekolah online dengan pendaftaran terbatas.\nTerdaftar dalam pencarian kursus. Anda menyetujui siapa yang bergabung.",
+    "courseKindPrivateDesc": "Untuk institusi tanpa pendaftaran terbuka.\nTidak terdaftar dalam pencarian kursus. Anda mengontrol siapa yang bergabung.",
+    "courseKindProtectedDesc": "Untuk institusi dengan anak di bawah umur.\nTidak terdaftar dalam pencarian kursus. Anda mengontrol siapa yang bergabung. Akun siswa dikelola oleh kursus ini.",
+    "courseKindProtectedHow": "Hanya pendidik terverifikasi yang dapat membuat kursus Terlindungi, dari dasbor pendidik.",
+    "courseKindProtectedLocked": "Kursus ini Terlindungi. Jenisnya hanya dapat diubah dari dasbor pendidik.",
+    "signedInAs": "Masuk sebagai {account}",
+    "notYou": "Bukan Anda?",
+    "userRole": "Peran",
+    "showEmojis": "Tampilkan emoji",
+    "showTranscriptions": "Tampilkan transkripsi",
+    "readAloudMicUnavailableTitle": "Mikrofon tidak tersedia",
+    "readAloudMicUnavailableBody": "Latihan berbicara memerlukan mikrofon. Untuk sisa sesi ini, kata-kata yang seharusnya Anda baca dengan lantang akan menjadi latihan makna.",
+    "practiceSkillPausedToday": "Anda melatih kata-kata ini dengan cara ini hari ini. Coba lagi besok.",
+    "practiceSkillNeedsConnection": "Membutuhkan koneksi internet.",
+    "practiceSkillMeaningOnly": "Latihan ini hanya mencakup makna.",
+    "playLevelEasyTileLine": "Bantuan penuh",
+    "playLevelMediumTileLine": "Bantuan kata",
+    "playLevelHardTileLine": "Panggilan suara",
+    "moderationRefusedName": "Filter otomatis tidak mengizinkan nama ini. Harap pilih nama lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
+    "moderationRefusedUsername": "Filter otomatis tidak mengizinkan nama pengguna ini. Harap pilih nama pengguna lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
+    "accountPausedSendRetry": "Tidak dapat mengirim. Coba lagi sebentar lagi.",
+    "translationOffInMedium": "Terjemahan dimatikan di {level}.",
+    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Kode ini memberi Anda 1 bulan Pro secara gratis.} other{Kode ini memberi Anda {months} bulan Pro secara gratis.}}",
+    "claimFreePro": "Klaim Pro gratis",
+    "claimFreeProOnWeb": "Klaim di web",
+    "freeProClaimed": "Anda memiliki Pro hingga {date}.",
+    "alreadyHaveProUntil": "Anda sudah memiliki Pro hingga {date}. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain.",
+    "alreadyHavePro": "Anda sudah memiliki Pro. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain.",
+    "practiceGrammarName": "Nama tata bahasa",
+    "practiceCorrectionReview": "Tinjauan koreksi",
+    "practiceGrammarTypeNothingNow": "Tidak ada yang bisa dilatih dengan cara ini sekarang. Teruslah mengobrol, atau coba lagi besok.",
+    "grammarPractice": "Latihan tata bahasa",
+    "vocabPractice": "Latihan kosakata",
+    "courseInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus.",
+    "accountPausedByCourse": "{course} telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus.",
+    "accountPausedByYourCourse": "Kursus Anda telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus Anda.",
+    "accountPausedByPangea": "Pangea telah menjeda akun Anda. Untuk menanyakannya, hubungi dukungan Pangea.",
+    "voiceMessageHoldOrTap": "Tahan atau ketuk untuk merekam pesan suara",
+    "recordingHoldHint": "Lepas untuk mengirim, geser ke kiri untuk membatalkan",
+    "recordingSending": "Mengirim pesan suara Anda…",
+    "recordingSent": "Pesan suara terkirim",
+    "recordingCanceled": "Perekaman dibatalkan",
+    "recordingCheckWords": "Perekaman dihentikan. Periksa kata-kata Anda, lalu kirim.",
+    "recordingLetGoTooSoon": "Tidak ada yang direkam. Tetap tahan saat Anda berbicara, atau ketuk sekali untuk merekam tanpa memegang.",
+    "recordingNoSound": "Tidak ada suara yang direkam, jadi tidak ada yang dikirim. Periksa mikrofon Anda dan coba lagi.",
+    "recordingSendFailed": "Pesan suara Anda tidak terkirim. Anda bisa mencoba lagi.",
+    "recordingLiveWordsStopped": "Transkripsi langsung dihentikan, tetapi Anda masih merekam. Pesan Anda akan ditranskripsi saat Anda mengirimnya.",
+    "recordingLimitReached": "Perekaman berhenti pada batas 5 menit. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingInterrupted": "Panggilan atau aplikasi lain menghentikan perekaman. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingMicrophoneStopped": "Mikrofon berhenti berfungsi. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingMicrophoneOffTitle": "Mikrofon mati",
+    "recordingMicrophoneOffApp": "Untuk merekam pesan suara, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
+    "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
+    "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
+    "recordingPaused": "Perekaman dijeda",
+    "activityCallSendChatRequest": "Kirim permintaan obrolan",
+    "activityCallChatRequestSent": "Permintaan obrolan terkirim",
+    "activityCallAcceptChatRequest": "Terima permintaan obrolan",
+    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan.",
+    "courseInviteWelcomeHint": "Kursus Anda menunggu. Daftar atau masuk dengan {email}.",
+    "courseInviteSetUpForHint": "Kursus Anda telah disiapkan untuk {email}.",
+    "invitedEmailFieldHint": "Ini adalah alamat tempat undangan kursus Anda dikirim.",
+    "modeTipVoiceMessage": "Coba kirim pesan suara: kata-kata yang diucapkan akan mendapatkan XP ekstra.",
+    "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra.",
+    "voiceAuto": "Otomatis",
+    "voiceAutoDescription": "Suara terbaik yang dapat kami temukan untuk Anda",
+    "deviceVoicesHeader": "Di perangkat ini",
+    "deviceVoicesNote": "Untuk kata dan baca-nyaring. Tombol Dengar tetap menggunakan suara Pangea.",
+    "serverVoicesHeader": "Suara Pangea",
+    "voiceSample": "Halo! Begini suara saya.",
+    "playVoiceSample": "Putar contoh",
+    "noDeviceVoices": "Perangkat ini tidak memiliki suara {language}.",
+    "addYourPhoto": "Tambahkan fotomu",
+    "safeProfilePhotoTip": "Pilih foto yang kamu tidak keberatan dilihat teman sekelas. Tidak harus wajahmu.",
+    "aboutMeSuggestion": "Apa yang ingin kamu bicarakan? Hobi, makanan, musik, rencana perjalanan...",
+    "completeProfileNudge": "Tambahkan foto dan bio agar teman bisa mengenalmu.",
+    "orPickAnAvatar": "atau pilih avatar",
+    "deviceOutOfStorageTitle": "Penyimpanan perangkat Anda penuh",
+    "deviceOutOfStorageBody": "Pangea Chat membutuhkan ruang kosong untuk membuka obrolan Anda. Hapus foto, video, atau aplikasi yang tidak Anda butuhkan, lalu ketuk {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat tidak dapat membuka obrolan Anda",
+    "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk {button}. Jika itu tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi.",
+    "owner": "Pemilik",
+    "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini.",
+    "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik.",
+    "sessionXpBoardOpen": "XP semua orang di sesi ini",
+    "sessionXpBoardTitle": "XP sesi ini",
+    "sessionXpNotShown": "Tidak ada XP yang ditampilkan",
+    "sessionXpBoardLoadFailed": "Tidak dapat memuat XP semua orang. XP setiap pelajar akan muncul setelah mereka mendapatkan lebih banyak.",
+    "goalMet": "Target tercapai",
+    "courseCanDoListUnavailable": "Daftar {canDo} kursus ini tidak tersedia saat ini. Coba lagi sebentar lagi.",
+    "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca.",
+    "courseCanDoListMissing": "Kursus ini tidak memiliki daftar {canDo}.",
+    "confirmCourseQuestPrompt": "Atur dari rencana kursus ini, “{planName}”?",
+    "confirmCourseQuest": "Gunakan rencana kursus ini",
+    "botCallMicrophoneOffApp": "Untuk menelepon Bot Pangea, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
+    "botCallMicrophoneOffWeb": "Untuk menelepon Bot Pangea, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
+    "activitySummaryReadingChat": "Membaca percakapan",
+    "activitySummaryCheckingGoals": "Memeriksa tujuan",
+    "activitySummaryCheckingAnswers": "Memeriksa jawaban",
+    "activitySummaryWritingFeedback": "Menulis masukan",
+    "courseLanguageLocked": "Siswa telah bergabung dengan kursus ini, jadi rencananya hanya dapat diubah ke rencana lain dalam bahasa yang sama.",
+    "courseLanguageLockedTo": "Siswa telah bergabung dengan kursus ini, jadi hanya rencana {language} yang ditampilkan.",
+    "proGiftTitle": "Anda memiliki Pro!",
+    "proGiftFromTeacher": "Hadiah dari guru Anda",
+    "proGiftFromPangeaChat": "Hadiah dari Pangea Chat",
+    "proGiftUntil": "Milik Anda hingga {date}",
+    "proGiftNoEnd": "Milik Anda selamanya, tanpa tanggal kedaluwarsa",
+    "showAllLevels": "Tampilkan semua level",
+    "noCoursesAtLevel": "Belum ada kursus di level {level}.",
+    "emailSentTo": "Dikirim ke {address}",
+    "emailGroupPeople": "Saat orang menghubungi Anda",
+    "emailGroupPangea": "Pengingat dan berita dari Pangea",
+    "emailGroupTeachers": "Untuk pengajar",
+    "emailPauseAllTitle": "Jeda semua pengingat dan berita",
+    "emailPauseAllDesc": "Anda masih akan menerima email saat seseorang menulis kepada Anda atau mengundang Anda ke kursus.",
+    "emailNotSentWhilePaused": "Tidak dikirim saat dijeda.",
+    "emailMissedMessagesTitle": "Pesan yang terlewat",
+    "emailMissedMessagesDesc": "Saat seseorang menulis kepada Anda dan Anda belum membuka aplikasi.",
+    "emailCourseInvitesTitle": "Undangan kursus",
+    "emailCourseInvitesDesc": "Saat pengajar mengundang Anda ke kursus.",
+    "emailActivityRemindersTitle": "Pengingat aktivitas",
+    "emailActivityRemindersDesc": "Dorongan untuk kembali ke aktivitas yang Anda mulai atau sesi yang terbuka.",
+    "emailSuggestionsTitle": "Saran",
+    "emailSuggestionsDesc": "Ide untuk apa yang akan dipraktikkan selanjutnya.",
+    "emailClassMessagesTitle": "Pesan dari kelas Anda",
+    "emailClassMessagesDesc": "Catatan yang dikirim pengajar kepada Anda melalui Pangea, seperti laporan mingguan.",
+    "emailGettingStartedTitle": "Memulai",
+    "emailGettingStartedDesc": "Tips saat Anda menyiapkan akun Anda.",
+    "emailProOffersTitle": "Penawaran Pangea Pro",
+    "emailProOffersDesc": "Uji coba dan penawaran untuk Pangea Pro.",
+    "emailNewsTitle": "Berita dari Pangea",
+    "emailNewsDesc": "Fitur dan pengumuman baru.",
+    "emailCourseSetupTitle": "Bantuan pengaturan kursus",
+    "emailCourseSetupDesc": "Bantuan untuk membuat dan menyiapkan kursus.",
+    "emailWeeklyClassReportTitle": "Laporan kelas mingguan",
+    "emailWeeklyClassReportDesc": "Ringkasan minggu kelas Anda.",
+    "emailAccountAlwaysSent": "Email tentang akun Anda, seperti pengaturan ulang kata sandi, selalu dikirim.",
+    "emailNoAddressTitle": "Tidak ada alamat email di akun ini",
+    "emailNoAddressBody": "Tambahkan alamat email untuk menerima email dari Pangea, seperti catatan saat seseorang menulis kepada Anda.",
+    "emailAddAddress": "Tambahkan alamat email",
+    "emailUndeliverableTitle": "Beberapa email ditahan",
+    "emailUndeliverableBody": "Kami telah berhenti mengirim sebagian besar email ke alamat Anda, jadi Anda mungkin tidak mendapatkan semua yang diaktifkan di bawah ini. Jika alamatnya salah, ubah.",
+    "emailChangeAddress": "Ubah alamat email",
+    "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
+    "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
+    "writingAssistanceChoicesDescription": "Pilih salah satu: beberapa benar, beberapa salah, dan terkadang lebih dari satu benar.",
+    "translatingLabel": "Menerjemahkan…",
+    "botCallRepeat": "Ulangi",
+    "contentByCreator": "Oleh {name}",
+    "turnPhoneUpright": "Posisikan ponsel Anda tegak untuk menggunakan Pangea Chat",
+    "goalHint": "Petunjuk",
+    "goalProgress": "Progres tujuan",
+    "protectedNowManages": "{course} sekarang mengelola akun Anda",
+    "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindungi. Pengajarnya memutuskan apa yang dapat Anda lakukan di luar kursus, dan hanya mereka yang dapat meluluskan Anda.",
+    "protectedAlsoManagedBy": "Akun Anda juga dikelola oleh {courses}. Jika pengaturan mereka berbeda, yang lebih ketat akan berlaku.",
+    "reviewRequest": "Tinjau",
+    "lockedItemLabel": "{name}, terkunci",
+    "welcomeSlideOfCount": "Slide {index} dari {count}",
+    "welcomePauseSlides": "Jeda slide",
+    "welcomePlaySlides": "Putar slide",
+    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "goalStatusInProgress": "Sasaran sedang berjalan",
+    "goalStatusNotStarted": "Sasaran belum dimulai",
+    "courseNumberLabel": "Menunggu Anda: {count}",
+    "missionConversation": "Percakapan",
+    "xpToNextStar": "{xp} / {threshold} XP menuju bintang berikutnya",
+    "canDoCompletedActivities": "Aktivitas selesai ({num})",
+    "canDoIncludedIn": "Termasuk dalam",
+    "courseItinerary": "Jadwal",
+    "changeCoursePlan": "Ubah rencana kursus",
+    "changeCoursePlanConfirmTitle": "Ubah rencana kursus?",
+    "changeCoursePlanConfirmMessage": "Siswa telah bergabung dengan kursus ini dan mungkin sudah memiliki kemajuan di dalamnya. Mengubah rencana akan mengganti {canDos} yang sedang mereka kerjakan.",
+    "editCurriculumInDashboard": "Apakah Anda seorang pendidik? Anda dapat mengedit kurikulum kursus Anda di {dashboard}.",
+    "xpKindGoals": "Tujuan komunikatif",
+    "xpKindTextMessaging": "Pesan teks",
+    "xpKindVoiceMessages": "Pesan suara",
+    "xpKindCalls": "Panggilan suara/video",
+    "xpKindPracticeExercises": "Latihan praktik",
+    "openCanDoPage": "Buka halaman {canDo}",
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru.",
+    "missionNotYetOpen": "Belum dibuka",
+    "missionOpensOn": "Dibuka {date}",
+    "enterCityEarly": "Masuk lebih awal",
+    "enterCityEarlyTitle": "Masuk {city} lebih awal?",
+    "enterCityEarlyBody": "Kota ini belum terbuka untukmu. Bepergian mendahului kelas ada biayanya; biayanya masih ditentukan, jadi untuk saat ini tidak ada yang dikenakan.",
+    "worldShipLabel": "{course}, kursus di {city}",
+    "worldCityLabel": "{city}",
+    "worldCityVisitedLabel": "{city}, dikunjungi",
     "worldPublicShipLabel": "{course}, kursus publik di {city}, terbuka untuk bergabung",
     "worldCardClose": "Tutup kartu {name}",
     "worldCardSlide": "{index} dari {count}",
@@ -10136,15 +10206,7 @@
     "worldShipOpenCourse": "Buka kursus",
     "worldCityLockedLabel": "{city}, belum terbuka untuk Anda",
     "worldCityNoCourseHere": "Ikuti kursus di sini untuk menjelajahinya",
-    "subscriptionGracePeriodEndsOn": "Pembayaran gagal. Masa tenggang berakhir pada {date}",
-    "changeBaseLanguageTitle": "Ganti bahasa dasar?",
-    "changeBaseLanguageDesc": "Menu dan tombol aplikasi akan beralih ke {language}.",
-    "accountSetupFailedHelp": "Kami tidak dapat menyelesaikan penyiapan akun Anda. Periksa koneksi Anda dan coba lagi, atau keluar dan masuk nanti.",
-    "onboardingOfflineError": "Anda sedang offline. Coba lagi setelah Anda online.",
-    "activitySavedTo": "Aktivitas disimpan ke {page}",
-    "joinWithYourCode": "Gabung dengan kode Anda",
-    "joinCodeJoinExplanation": "Masuk atau daftar, dan kami akan menggunakan kode Anda untuk menambahkan Anda secara otomatis.",
-    "joinCodeLabel": "Kode",
-    "joinCodeSaved": "Kode {code} tersimpan",
-    "joinCodeSavedExplanation": "Daftar atau masuk dan kami akan menambahkan Anda."
+    "focusMission": "Fokus pada aktivitas {canDo} ini",
+    "objectiveCircleClosed": "{canDo} {index}, belum terbuka",
+    "missionOpensAfter": "Terbuka setelah {canDo} {index}"
 }

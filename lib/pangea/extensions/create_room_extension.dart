@@ -52,15 +52,19 @@ extension CreateRoomExtension on Client {
     }
   }
 
+  /// [skipExistingChat] starts a new direct chat even when one with [mxid]
+  /// exists, as for one they have left.
   Future<String> createPangeaDirectChat(
     String mxid, {
     List<StateEvent>? initialState,
+    bool skipExistingChat = false,
   }) => createPangeaRoom(
     startDirectChat(
       mxid,
       initialState: initialState,
       enableEncryption: false,
       waitForSync: false,
+      skipExistingChat: skipExistingChat,
     ),
   );
 

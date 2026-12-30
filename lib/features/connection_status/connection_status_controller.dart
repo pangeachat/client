@@ -64,10 +64,16 @@ class ConnectionStatusController {
   /// Whether the app cannot reach Pangea now: the connection is lost, or this
   /// network blocks the chat server or the Pangea API. Either way a banner is
   /// up, and practice started now runs offline. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   bool get cannotReachPangea =>
       status.value.isLost ||
       FilteredNetworkController.instance.blocked.value.any((c) => c.stopsApp);
+
+  /// Whether the device is known to have no connection at all: it reports no
+  /// network, or the neutral addresses do not answer either. Narrower than
+  /// [cannotReachPangea], which also holds while only Pangea's servers are
+  /// down or blocked.
+  bool get deviceOffline => status.value == ConnectionStatus.offline;
 
   /// Notifies when [cannotReachPangea] may have changed.
   late final Listenable reachability = Listenable.merge([
@@ -76,6 +82,10 @@ class ConnectionStatusController {
   ]);
 
   int _consecutiveFailures = 0;
+
+  /// Whether failed syncs are counted toward a loss, which an answer from
+  /// the chat server cancels.
+  bool get hasFailedSyncs => _consecutiveFailures > 0;
   bool _deviceReportsNoNetwork = false;
 
   /// Whether an account's sync loop is reporting in. Before sign-in none is,
@@ -153,10 +163,11 @@ class ConnectionStatusController {
     }
   }
 
-  /// A request to the chat server got an answer before sign-in: the
-  /// connection is back.
+  /// A request to the chat server got an answer: the connection is back.
+  /// Signed in, this is not left to the next sync alone, which may be stuck
+  /// and never report again (#9851).
   void onChatServerAnswered() {
-    if (_syncReporting) return;
+    _consecutiveFailures = 0;
     _onConnected();
   }
 

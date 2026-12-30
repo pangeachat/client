@@ -4,14 +4,18 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_discovery.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
@@ -19,6 +23,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/activity_map_repo.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -26,7 +31,9 @@ import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/trailing_throttle.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_signals.dart';
@@ -86,7 +93,9 @@ bool shouldRebuildObjectiveCacheNow({
 /// thin v3 ref's seat count through plan hydration, which lands AFTER the pass
 /// that fetched the preview; a fact frozen then kept a full session's pin green
 /// while its card row and its start page — both reading the same gate live —
-/// showed no seats and no Join. Rooms the learner [isJoined] carry their own
+/// showed no seats and no Join. While hydration is pending the seats are
+/// unknown and the gate is presence-only, so it only ever tightens as data
+/// arrives, never loosens. Rooms the learner [isJoined] carry their own
 /// local facts, so they are skipped. One fact per open session, all stamped
 /// [nowMs] — the recompute that derived it; a discovered session carries no
 /// recency of its own. Under a course scope, [listedRoomIds] — the sessions
@@ -116,6 +125,15 @@ List<ActivitySessionFacts> discoveredSessionFacts(
 ];
 
 class WorldMapPinsManager {
+  WorldMapPinsManager({this.onPinsReread, this.isMapShowing});
+
+  /// The pins were read again and may carry new text, or stopped being read
+  /// and so stopped [isTranslating], with no load behind it.
+  final VoidCallback? onPinsReread;
+
+  /// Whether the learner can see the map ([PendingTranslationReread.isShowing]).
+  final bool Function()? isMapShowing;
+
   static final ValueNotifier<bool> notifier = ValueNotifier<bool>(false);
 
   static void set(bool open) {
@@ -125,12 +143,27 @@ class WorldMapPinsManager {
   /// Clears the process-global [pingedActivityIds] so a later map, or a
   /// course page opened without one, never reads this map's stale pings.
   void dispose() {
+    // A load still running must not start a re-read nobody would cancel.
+    _courseLoad = Object();
+    _translationReread?.cancel();
     pingedActivityIds.value = const {};
   }
 
   /// The activity pins currently shown — the active context's set (the whole
   /// world, or a selected quest's activities). Thin: id, title, point.
   List<QuestActivityCard> _pins = [];
+
+  /// The course load [_pins] is waiting for, null on the world map. Course
+  /// reads can finish out of order, so one the learner has since left must not
+  /// put its pins on the map.
+  Object? _courseLoad;
+
+  /// Counts the world reads, and the latest one whose answer reached the map.
+  int _worldLoads = 0;
+  int _worldLoadShown = 0;
+
+  /// Repeats the read behind [_pins] while its cards are being translated.
+  PendingTranslationReread<Object>? _translationReread;
 
   Map<String, PinSignals> _signals = {};
 
@@ -143,18 +176,19 @@ class WorldMapPinsManager {
   /// the progression.
   Map<String, int> _creditedStars = {};
 
-  /// Activity XP per activity (saved sessions' credited XP plus goal
-  /// checkmarks) — what resolves Mission completion.
+  /// Activity XP per activity (its sessions' credited XP plus goal
+  /// checkmarks, saved or still running) — what a finished card's coin shows.
   Map<String, int> _xpByActivity = {};
 
-  /// Activities the learner has a saved session of — what the completed stamp
+  /// Activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — what the completed stamp
   /// marks: finishing an activity, not filling every goal. Precomputed once
-  /// per sync (a single rooms pass) so a pin's display state is a set lookup
-  /// rather than a rooms rescan per pin.
+  /// per sync so a pin's display state is a set lookup rather than a rooms
+  /// rescan per pin.
   Set<String> _savedActivityIds = {};
 
   /// The shared next-Mission resolution the relevance band ranks toward, resolved
-  /// from the objective cache's outlines + [_xpByActivity]. Recomputed where its
+  /// from the objective cache's outlines and the learner's XP. Recomputed where its
   /// inputs change — the objective cache rebuilds (course join/leave) and the
   /// learner's XP changes on room sync — NOT per frame. See
   /// world-map.instructions.md.
@@ -191,6 +225,7 @@ class WorldMapPinsManager {
   /// Guards against overlapping objective-cache rebuilds (and stops a
   /// persistently-failing course from rebuilding on every single sync).
   bool _objectiveCacheRebuilding = false;
+  bool _objectiveCacheRebuildQueued = false;
 
   /// When the last objective-cache rebuild completed — the empty-cache
   /// self-heal retry waits [kEmptyObjectiveCacheRetryCooldown] from here, so a
@@ -198,9 +233,11 @@ class WorldMapPinsManager {
   /// re-log) on every rate-limited sync (#8083).
   DateTime? _lastObjectiveCacheRebuildAt;
 
-  /// The course-plan id [_scopedCourseOutline] was resolved for, so a re-scope to
-  /// the same course doesn't re-fetch and a re-scope away clears it.
-  String? _scopedCourseOutlineId;
+  /// The scope [_scopedCourseOutline] was resolved for, so a re-scope to the
+  /// same course doesn't re-fetch and a re-scope away clears it. A scope, not
+  /// a plan id: two previewed courses built from one plan show their own
+  /// lists (client#9848).
+  CourseMapContext? _scopedCourseOutlineScope;
 
   /// The viewed course's outline when the map is scoped to a course the learner
   /// has NOT joined: a course-scoped map ranks toward that course's next Mission
@@ -210,7 +247,7 @@ class WorldMapPinsManager {
 
   /// Activity ids with a recently-pinged open session (best-effort, scanned from
   /// joined course-space messages). Folded into [_signals], and read off the
-  /// map by the course page's Mission circles, which bell a Mission whose
+  /// map by the course page's Mission stars, which bell a Mission whose
   /// pinged session the Mission-scoped map doesn't show. Reset to empty when
   /// the map's pins manager is disposed.
   static final ValueNotifier<Set<String>> pingedActivityIds = ValueNotifier(
@@ -260,6 +297,24 @@ class WorldMapPinsManager {
 
   ProgressionResolution get progression => _progression;
 
+  /// The Mission [scope]'s map shows ([CourseMapContext.selectedMissionIn]):
+  /// read from the course's progress, else from its outline. A course in
+  /// another language than the learner's resolves no progress, so its
+  /// outline is looked up by room id in every language (#9784).
+  String? selectedMissionFor(CourseMapContext scope) {
+    final courseId = scope.spaceId;
+    final course = courseId == null ? null : _client?.getRoomById(courseId);
+    return scope.selectedMissionIn(
+      _progression.forCourse(courseId),
+      outline: _objectiveCache.outlines
+          .where((outline) => outline.courseId == courseId)
+          .firstOrNull,
+      savedCompleted: course == null
+          ? null
+          : _client?.savedCompletedCanDos(course),
+    );
+  }
+
   /// Resolve a [MapFocus] to a map coordinate, or null if not resolvable yet.
   /// Exhaustive over the sealed [MapFocus]: adding a focus kind makes this a
   /// compile error until its arm is added — that is the extension seam.
@@ -282,17 +337,20 @@ class WorldMapPinsManager {
     bool Function(QuestActivityCard) filter,
   ) => _pins.where(filter).toList();
 
-  /// The activities the learner has finished — XP from a saved session in
-  /// their current language (#9559) — every completed stamp the map draws,
-  /// whether or not its pin made the tier budget.
+  /// The activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — every completed stamp
+  /// the map draws, whether or not its pin made the tier budget.
   Set<String> get savedActivityIds => _savedActivityIds;
 
   /// Whether [card] wears the completed stamp: the learner has finished it
   /// ([savedActivityIds]). A set lookup, never a rooms rescan.
   ActivityStarLevel starLevelOf(QuestActivityCard card) =>
-      _savedActivityIds.contains(card.activityId)
-      ? ActivityStarLevel.star
-      : ActivityStarLevel.none;
+      switch (card.activityMode.completionMark) {
+        CompletionMark.stamp when _savedActivityIds.contains(card.activityId) =>
+          ActivityStarLevel.star,
+        CompletionMark.stamp ||
+        CompletionMark.xpBadge => ActivityStarLevel.none,
+      };
 
   /// The activity's resolved display [ActivityPinState]: a live-session state
   /// (from [_signals]) wins the colour, else a saved session layers in
@@ -307,9 +365,12 @@ class WorldMapPinsManager {
         : ActivityPinState.inProgress;
   }
 
-  /// The learner's total XP from [activityId]'s saved sessions in their
-  /// current language — what a played card's coin shows (#9559).
-  int? activityXpEarned(String activityId) => _xpByActivity[activityId];
+  /// The learner's total XP from [activityId]'s sessions in their current
+  /// language, once they have finished it — what a played card's coin shows
+  /// (#9559). Null before then: a session still running adds to its
+  /// Missions, and the map shows no XP for it until it is saved.
+  int? activityXpEarned(String activityId) =>
+      _savedActivityIds.contains(activityId) ? _xpByActivity[activityId] : null;
 
   /// Every played activity's XP at once, for the world view's city dots.
   Map<String, int> get xpByActivity => _xpByActivity;
@@ -322,9 +383,9 @@ class WorldMapPinsManager {
   };
 
   void resetScopedCourseOutline() {
-    if (_scopedCourseOutline != null || _scopedCourseOutlineId != null) {
+    if (_scopedCourseOutline != null || _scopedCourseOutlineScope != null) {
       _scopedCourseOutline = null;
-      _scopedCourseOutlineId = null;
+      _scopedCourseOutlineScope = null;
       resolveProgression();
     }
   }
@@ -375,8 +436,15 @@ class WorldMapPinsManager {
           if (id is String && id.isNotEmpty) pinged.add(id);
         }
         timeline.cancelSubscriptions();
-      } catch (_) {
-        // A space whose timeline won't load just contributes no pings.
+      } catch (e, s) {
+        // A space whose timeline won't load just contributes no pings. The
+        // scan reruns on every sync, so one report per space and error type.
+        ErrorHandler.logErrorOnce(
+          key: 'world-map-pinged-timeline:${space.id}:${e.runtimeType}',
+          e: e,
+          s: s,
+          data: {'roomId': space.id},
+        );
       }
     }
 
@@ -438,6 +506,10 @@ class WorldMapPinsManager {
     var filled = false;
     try {
       for (final room in pending) {
+        // The map outlives sign-out, and so can a sweep it started: the rooms
+        // after a sign-out would each send a request with no access token
+        // (CLIENT-F0R, CLIENT-DVN). A signed-out account has no seats to fill.
+        if (!client.isLogged()) break;
         try {
           // `cache: true` is load-bearing: it defaults to `encrypted`, and
           // without it the SDK returns the members without writing them into
@@ -451,6 +523,9 @@ class WorldMapPinsManager {
           _participantsLoadedAtCount[room.id] = room.summary.mJoinedMemberCount;
           filled = true;
         } catch (e, s) {
+          // silent-ok: sign-out landed while this room's members were loading,
+          // so the request went out with no token; nothing in code can fix it.
+          if (!client.isLogged()) break;
           // A room that won't load its members keeps the fallback seats it
           // already had; the throttle above paces the retry.
           ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
@@ -463,7 +538,7 @@ class WorldMapPinsManager {
   }
 
   /// Discover open sessions the learner is not yet in — BOTH reads of
-  /// world-map.instructions.md ("Discovering joinable sessions"):
+  /// world-map.instructions.md ("Open sessions"):
   ///
   ///  * **coursemate sessions** — one batched read of the joined course spaces
   ///    against the space-scoped activity_session_previews module, which
@@ -508,8 +583,12 @@ class WorldMapPinsManager {
             return;
           }
           try {
+            // Live sessions only: the map derives joinable facts and
+            // nothing else from this read, and finished sessions (with their
+            // summaries) made it megabytes on every pass.
             courseSessions = await client.loadActivitySessionPreviews(
               courseSpaceIds,
+              live: true,
               l1Code: null,
             );
           } catch (e, s) {
@@ -530,12 +609,12 @@ class WorldMapPinsManager {
       ]);
       // Rooms the learner is already in flow through the client.rooms path, so
       // drop those from the module's course-wide result.
-      final summaries = <String, RoomSummaryResponse>{
+      final summaries = client.openToInvitees({
         for (final entry in (courseSessions ?? const {}).entries)
           if (client.getRoomById(entry.key)?.membership != Membership.join)
             entry.key: entry.value,
         ...invitedPreviews,
-      };
+      });
 
       if (summaries.isEmpty) {
         if (courseSessions == null) return; // failed read — keep stale previews
@@ -592,27 +671,36 @@ class WorldMapPinsManager {
     // current, and the map re-resolves when it changes.
     MissionXpCache.instance.ensureWired();
 
-    _signals = signals;
+    final withDiscussions = {...signals};
+    for (final MapEntry(key: id, value: standing)
+        in client.discussionStandingsIn(course?.id).entries) {
+      final state = DiscussionCard.stateOf(standing);
+      if (state == null) continue;
+      withDiscussions[id] = PinSignals(
+        state: state,
+        completionFraction: signals[id]?.completionFraction ?? 0,
+        pinged: signals[id]?.pinged ?? false,
+      );
+    }
+    _signals = withDiscussions;
     _userStars = userStars;
     _client = client;
     _xpByActivity = client.userXpByActivity(
       MissionXpCache.instance.creditedXpByRoom,
     );
-    // Finished is XP from a saved session in the current language — the
-    // one rule every completed stamp reads (#9559).
-    _savedActivityIds = _xpByActivity.keys.toSet();
+    _savedActivityIds = client.finishedActivityIds;
     resolveProgression();
   }
 
-  /// The client [recomputeProgress] last read, for [resolveProgression]'s
-  /// language scope.
+  /// The client last read, whose progress [resolveProgression] resolves. Null
+  /// until the first [recomputeProgress] or [rebuildObjectiveCache], which
+  /// resolve once they have it.
   Client? _client;
 
   /// Re-resolve the cached [_progression] from the objective cache's outlines
-  /// (+ any course-scoped outline) and the learner's current per-activity XP.
+  /// (+ any course-scoped outline) and the learner's current XP.
   /// Called where the inputs change — XP and goals on room sync, the objective
   /// cache on course join/leave, and a course re-scope — never per frame.
-
   void resolveProgression() {
     _creditedStars = _objectiveCache.creditedStars(
       _userStars,
@@ -620,16 +708,11 @@ class WorldMapPinsManager {
           ? const []
           : [_scopedCourseOutline!],
     );
-    _progression = _objectiveCache.resolution(
-      _xpByActivity,
-      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-      recordedByCourse: MissionXpCache.instance.recordedByCourse,
-      extraOutlines: _scopedCourseOutline == null
-          ? const []
-          : [_scopedCourseOutline!],
-      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-        _client?.getRoomById(courseId),
-      ),
+    final client = _client;
+    if (client == null) return;
+    _progression = client.progressionOver(
+      _objectiveCache.outlines,
+      viewed: [?_scopedCourseOutline],
     );
     // One shared answer (quests.instructions.md): the course panel and the
     // analytics bar read what the map resolved, and the map resolves first in
@@ -637,10 +720,8 @@ class WorldMapPinsManager {
     // Only once the outlines it resolves from are in: before that the
     // resolution is empty, and publishing it would read as zero stars
     // (#9559). A learner with no joined course publishes their real zero.
-    final client = _client;
     if (_objectiveCache.ids.isNotEmpty ||
-        (_objectiveCacheBuilt &&
-            (client == null || client.joinedCourseRooms.isEmpty))) {
+        (_objectiveCacheBuilt && client.joinedCourseRooms.isEmpty)) {
       QuestObjectivesLoader.publishProgression(_progression);
     }
   }
@@ -653,25 +734,44 @@ class WorldMapPinsManager {
   /// Logged once per course per session — the self-heal retry re-attempts the
   /// same failing course for as long as the map is open, and each repeat
   /// carries no new signal (#8083).
-  Future<void> rebuildObjectiveCache(Client client) async {
-    if (_objectiveCacheRebuilding) return;
+  /// A call during a rebuild does nothing, unless [queue] asks for one more
+  /// after it: a learner's retry must not be lost to a rebuild that may
+  /// already have failed to read their course (client#9828).
+  Future<void> rebuildObjectiveCache(
+    Client client, {
+    bool queue = false,
+  }) async {
+    if (_objectiveCacheRebuilding) {
+      if (queue) _objectiveCacheRebuildQueued = true;
+      return;
+    }
     _objectiveCacheRebuilding = true;
+    _client = client;
     try {
       final rooms = client.joinedCourseRooms;
+      // Read before the rebuild, which reads each course's list at this same
+      // moment: a list that moves while the outlines are being read, as one
+      // can on a course just joined, must still count as changed, or the
+      // outlines built from the older list are kept (#9932).
+      final copyRevisions = {
+        for (final r in rooms) r.id: r.courseListRules.revision,
+      };
       await _objectiveCache.rebuildFromJoinedCourses(
         client,
         onError: reportCourseOutlineFailure,
       );
       _objectiveCacheRoomIds = rooms.map((r) => r.id).toSet();
-      _objectiveCacheCopyRevisions = {
-        for (final r in rooms) r.id: r.courseListRules.revision,
-      };
+      _objectiveCacheCopyRevisions = copyRevisions;
       _objectiveCacheQuestIds = rooms.map((r) => r.coursePlan!.uuid).toSet();
       _objectiveCacheBuilt = true;
       resolveProgression(); // re-resolve the band with the loaded outlines
     } finally {
       _objectiveCacheRebuilding = false;
       _lastObjectiveCacheRebuildAt = DateTime.now();
+    }
+    if (_objectiveCacheRebuildQueued) {
+      _objectiveCacheRebuildQueued = false;
+      await rebuildObjectiveCache(client);
     }
   }
 
@@ -710,73 +810,148 @@ class WorldMapPinsManager {
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  Future<void> ensureScopedCourseOutline(String coursePlanId) async {
-    if (_scopedCourseOutlineId == coursePlanId) return;
-    _scopedCourseOutlineId = coursePlanId;
+  /// [rules] is the course's own list: a previewed course's, from its
+  /// room preview; none for a plan picked in "Start my own". [courseRoomId] is
+  /// the course's room when the learner is in it but the joined-course cache is
+  /// not built yet, so this shares the course page's read.
+  Future<void> ensureScopedCourseOutline(
+    CourseMapContext scope, {
+    String? courseRoomId,
+    CourseListRules rules = CourseListRules.none,
+  }) async {
+    if (_scopedCourseOutlineScope == scope) return;
+    _scopedCourseOutlineScope = scope;
     _scopedCourseOutline = null;
-    if (_objectiveCacheQuestIds.contains(coursePlanId)) {
+    final coursePlanId = scope.coursePlanId;
+    // A preview reads its own list even when a joined course uses its plan.
+    if (scope is! CoursePreviewMapContext &&
+        _objectiveCacheQuestIds.contains(coursePlanId)) {
       resolveProgression(); // joined: the cache already carries it
       return;
     }
     try {
+      // Not joined: the course's own list from its preview, else (no course)
+      // the shared quest with the plan's selections.
       final outline = (await QuestRepo.outline(
         coursePlanId,
-      )).result?.toCourseLoOutline();
+        courseRoomId: courseRoomId,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      )).result?.forRules(rules).toCourseLoOutline();
       // A re-scope may have raced ahead; only apply if still the active scope.
-      if (_scopedCourseOutlineId != coursePlanId) return;
+      if (_scopedCourseOutlineScope != scope) return;
       _scopedCourseOutline = outline;
-    } catch (_) {
-      // Fail soft: the band falls back to the joined-quest resolution.
+    } catch (e, s) {
+      // Fail soft: the band falls back to the joined-quest resolution. The
+      // outline read reports its own failures and returns a result, so what
+      // lands here is a bug resolving the outline, which nothing else reports.
+      ErrorHandler.logErrorOnce(
+        key: 'world-map-scoped-outline:$coursePlanId:${e.runtimeType}',
+        e: e,
+        s: s,
+        data: {'coursePlanId': coursePlanId, 'courseRoomId': courseRoomId},
+      );
     }
     resolveProgression();
   }
 
-  /// The course copy revision the course-scoped pins were filtered with
-  /// (0 = no copy) — the world map re-loads them when it moves.
+  /// The course Can-Do list revision the course-scoped pins were filtered
+  /// with (0 = none) — the world map re-loads them when it moves.
   int get courseScopedCopyRevision => _courseScopedCopyRevision;
   int _courseScopedCopyRevision = 0;
 
-  Future<void> loadCourseScopedPins(
+  /// False when the learner moved on before the read finished, and the pins
+  /// were left alone.
+  Future<bool> loadCourseScopedPins(
     String courseId, {
     CourseListRules rules = CourseListRules.none,
     String? courseRoomId,
   }) async {
+    _translationReread?.cancel();
+    final load = _courseLoad = Object();
     _courseScopedCopyRevision = rules.revision;
-    // One choreo read: the quest's activities at its own L2, LO-grouped
-    // server-side. [courseRoomId] admits the quest owner's private activities
-    // when this learner is a joined member of the course.
-    // A copy that adds a Can-Do the quest does not carry is asked for by id,
-    // so its activities get pins too. The outline read is cached by the course
-    // panel; a failed one only means no extras.
-    final copyLoIds = rules.missions?.allLoIds ?? const <String>{};
-    final questLoIds = copyLoIds.isEmpty
-        ? const <String>[]
-        : ((await QuestRepo.outline(
-                courseId,
-                courseRoomId: courseRoomId,
-                courseLoIds: copyLoIds,
-                copyRevision: rules.revision,
-              )).result?.quest.learningObjectiveIds ??
-              const <String>[]);
-    final activityCardsResult = await QuestRepo.questActivityCards(
+    // The outline the course page reads, so the two share one read.
+    // [courseRoomId] admits the quest owner's private activities when this
+    // learner is a joined member of the course.
+    final outlineResult = await QuestRepo.outline(
       courseId,
       courseRoomId: courseRoomId,
-      extraLoIds: QuestRepo.extraLoIdsFor(copyLoIds, questLoIds),
+      courseLoIds: rules.missions?.allLoIds ?? const {},
+      copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
-    final activityCards = activityCardsResult.result;
-    if (activityCards == null) {
+    if (!identical(_courseLoad, load)) return false;
+    final outline = outlineResult.result;
+    if (outline == null) {
       // A rate-limit pause means we never asked (#8360), so the course is not
       // known to be empty — hold the pins we have instead of blanking the map
       // for the length of the pause. Any real failure still empties it.
-      if (activityCardsResult.error is RateLimitedException) return;
+      if (outlineResult.error is RateLimitedException) return true;
       _pins = [];
-      return;
+      return true;
     }
 
-    // The course's own list: its copy's per-Mission activities, else the
-    // fail-open per-Mission pins (client#7748). Not joined → no rules → every
-    // card; the WORLD-scoped map is deliberately never filtered.
-    _pins = restrictCardsForCourse(activityCards, rules);
+    _pins = _coursePins(outline, rules);
+    _translationReread = PendingTranslationReread<QuestOutline>(
+      read: () => QuestRepo.rereadOutline(
+        courseId,
+        courseRoomId: courseRoomId,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      ),
+      pendingCount: (outline) => outline.translationsPending,
+      onRead: (outline) => _showReread(_coursePins(outline, rules)),
+      isShowing: isMapShowing,
+    )..follow(outline);
+    return true;
+  }
+
+  /// The course's own list: its copy's per-Mission activities, none when it
+  /// has no list it can read, else (no course) the plan's selections, as on
+  /// the course page. The WORLD-scoped map is deliberately never filtered.
+  /// Restricted over the whole listing, then the unplaced dropped, so the
+  /// course map agrees with the course page on what a Can-Do shows.
+  static List<QuestActivityCard> _coursePins(
+    QuestOutline outline,
+    CourseListRules rules,
+  ) => restrictCardsForCourse(
+    outline.listedCards,
+    rules,
+    selections: outline.quest.activitySelections,
+    listedLoIds: outline.quest.learningObjectiveIds.toSet(),
+  ).where((card) => card.point != null).toList();
+
+  /// Whether [card], drawn with [plan]'s text once that has loaded, shows the
+  /// original while its translation is on its way. The plan can be translated
+  /// before the listing is, and nothing is on its way once the re-reads stop.
+  bool isTranslating(QuestActivityCard card, ActivityPlanModel? plan) =>
+      card.translationPending &&
+      (_translationReread?.isActive ?? false) &&
+      (plan == null || plan.title == card.title);
+
+  void _showReread(List<QuestActivityCard> pins) {
+    _pins = pins;
+    onPinsReread?.call();
+  }
+
+  /// The full plan a large card draws, loading it when it is not in memory.
+  ///
+  /// The card shows the plan's title over the listing's, so a plan that does
+  /// not match a listing that is no longer being translated may still hold the
+  /// original text, and is read again. Asked on every rebuild, so it does not
+  /// matter whether the plan or the listing arrived first; the repo limits the
+  /// second read to once per activity per session.
+  static ActivityPlanModel? largeCardPlan(QuestActivityCard card) {
+    final plans = ActivityPlanRepo.instance;
+    final plan = plans.cachedPlan(card.activityId);
+    plans.ensure(
+      card.activityId,
+      revalidate:
+          plan != null && !card.translationPending && plan.title != card.title,
+    );
+    return plan;
   }
 
   Future<void> loadWorldScopedPins({
@@ -784,6 +959,11 @@ class WorldMapPinsManager {
     String? l2,
     String? l1,
   }) async {
+    // A course's re-read ends here. The last viewport's runs on until this
+    // one answers, since its pins stay if this read fails.
+    if (_courseLoad != null) _translationReread?.cancel();
+    _courseLoad = null;
+    final load = ++_worldLoads;
     final pins = (await ActivityMapRepo.bboxPins(
       bounds: bounds,
       l2: l2,
@@ -795,7 +975,27 @@ class WorldMapPinsManager {
     // on a transient network blip is worse than holding the last good
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
-    if (pins == null) return;
-    _pins = pins;
+    if (pins == null || _courseLoad != null) return;
+    // A slow answer for a viewport the learner has since moved on from must
+    // not replace the newer one, nor keep being read again.
+    if (load < _worldLoadShown) return;
+    _worldLoadShown = load;
+    _pins = _worldPins(pins);
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread<List<QuestActivityCard>>(
+      read: () => ActivityMapRepo.bboxPins(bounds: bounds, l2: l2, l1: l1),
+      pendingCount: (pins) =>
+          pins.where((pin) => pin.translationPending).length,
+      onRead: (pins) => _showReread(_worldPins(pins)),
+      isShowing: isMapShowing,
+    )..follow(pins);
   }
+
+  /// A discussion is a course's activity: it shows on a course's map, never
+  /// the world map. The bbox read leaves discussions out too; this keeps the
+  /// rule if an older server sends one.
+  static List<QuestActivityCard> _worldPins(List<QuestActivityCard> pins) => [
+    for (final pin in pins)
+      if (pin.activityMode != ActivityMode.discussion) pin,
+  ];
 }

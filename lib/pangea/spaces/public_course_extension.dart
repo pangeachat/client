@@ -5,9 +5,12 @@ import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/quests/course_itinerary.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
+import 'package:fluffychat/pangea/common/utils/search_text.dart';
 
 extension PublicCourseExtension on Api {
   Future<PublicCoursesResponse> getPublicCourses({
@@ -28,15 +31,25 @@ extension PublicCourseExtension on Api {
     request.headers['authorization'] = 'Bearer ${bearerToken!}';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
+      // Browsing refused by a Protected course: the refusal, so the list can
+      // say why. Malformed bytes are not a refusal, and fall to the typed
+      // failure below.
+      final refused = ProtectedRefusal.exceptionFromBody(
+        utf8.decode(responseBody, allowMalformed: true),
+      );
+      if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,
         response,
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return PublicCoursesResponse.fromJson(json);
   }
 }
@@ -95,7 +108,6 @@ class PublicCoursesResponse extends GetPublicRoomsResponse {
   /// broken cards. The catalog should never send one — a room with no plan id
   /// is not a course — but during a rollout an older homeserver still can, and
   /// one bad entry must not fail the whole page.
-  @override
   PublicCoursesResponse.fromJson(super.json)
     : courses = (json['chunk'] as List)
           .map((e) => PublicCoursesChunk.tryParse(e))
@@ -121,9 +133,10 @@ class PublicCoursesResponse extends GetPublicRoomsResponse {
   }
 }
 
-/// The course search's one match and order, shared by the add-course list
-/// and the world view so the two can't drift: a course matches when its
-/// name contains [query] (case-folded); matches whose name starts with it
+/// The course search's one order, shared by the add-course list and the world
+/// view so the two can't drift: a course matches when its name contains
+/// [query], whatever its case and accents, as the add-course list matches
+/// what it has loaded; matches whose name starts with it
 /// come first, then more members, then an open course before one you ask
 /// to join. An empty [query] keeps every course, in the same order after
 /// the first rule.
@@ -134,15 +147,16 @@ List<T> rankCoursesByName<T>(
   required int Function(T) members,
   required String? Function(T) joinRule,
 }) {
-  final q = query.trim().toLowerCase();
+  final q = SearchTextUtil.normalize(query.trim());
+  String normalized(T course) => SearchTextUtil.normalize(name(course));
   final matches = [
     for (final c in courses)
-      if (q.isEmpty || name(c).toLowerCase().contains(q)) c,
+      if (q.isEmpty || normalized(c).contains(q)) c,
   ];
   matches.sort((a, b) {
     if (q.isNotEmpty) {
-      final aStarts = name(a).toLowerCase().startsWith(q);
-      final bStarts = name(b).toLowerCase().startsWith(q);
+      final aStarts = normalized(a).startsWith(q);
+      final bStarts = normalized(b).startsWith(q);
       if (aStarts != bStarts) return aStarts ? -1 : 1;
     }
     final byMembers = members(b) - members(a);

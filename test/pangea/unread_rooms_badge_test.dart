@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/widgets/unread_rooms_badge.dart';
 import 'get_test_client.dart';
@@ -64,6 +65,26 @@ void main() {
       expect(ids, isNot(contains('!space:x')));
     },
   );
+
+  // #10323: the Chats icon counts every unread chat. A course's picture no
+  // longer counts its own, so a chat is not dropped for having a course.
+  test('unreadRooms keeps an unread chat that belongs to a course', () {
+    addRoom('!course:x', space: true);
+    final chat = addRoom('!inCourse:x', notificationCount: 1);
+    chat.setState(
+      StrippedStateEvent(
+        type: EventTypes.SpaceParent,
+        content: {
+          'via': ['x'],
+        },
+        stateKey: '!course:x',
+        senderId: client.userID!,
+      ),
+    );
+
+    expect(chat.firstSpaceParent?.id, '!course:x');
+    expect(client.unreadRooms.map((r) => r.id), ['!inCourse:x']);
+  });
 
   Future<b.BadgeStyle> pumpBadge(WidgetTester tester, List<Room> rooms) async {
     await tester.pumpWidget(

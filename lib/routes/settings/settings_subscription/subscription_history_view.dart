@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:cached_network_image/cached_network_image.dart';
-
-import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/subscription/models/subscription_state.dart';
 import 'package:fluffychat/features/subscription/repo_v2/invoice_history_response.dart';
 import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
-import 'package:fluffychat/features/subscription/subscription_constants.dart';
 import 'package:fluffychat/features/subscription/widgets/frame_container.dart';
+import 'package:fluffychat/features/subscription/widgets/star_background.dart';
 import 'package:fluffychat/features/subscription/widgets/subscription_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
@@ -61,18 +58,7 @@ class SubscriptionHistoryView extends StatelessWidget {
       ),
       body: Stack(
         children: [
-          SizedBox.expand(
-            child: ExcludeSemantics(
-              child: CachedNetworkImage(
-                imageUrl:
-                    "${AppConfig.assetsBaseURL}/${SubscriptionConstants.starBackground}",
-                fit: BoxFit.cover,
-                alignment: Alignment.center,
-                placeholder: (context, url) => const SizedBox(),
-                errorWidget: (context, url, error) => const SizedBox(),
-              ),
-            ),
-          ),
+          const StarBackground(),
           SingleChildScrollView(
             child: Container(
               alignment: Alignment.topCenter,
@@ -108,6 +94,9 @@ class SubscriptionHistoryView extends StatelessWidget {
                                   final trialDescription = activeTrial
                                       ?.paymentPeriodDescription(l10n);
 
+                                  final price = displayEntitlement
+                                      ?.planCardPrice(l10n, subscriptionPlan);
+
                                   return Column(
                                     spacing: 20.0,
                                     children: [
@@ -142,12 +131,23 @@ class SubscriptionHistoryView extends StatelessWidget {
                                                   displayEntitlement
                                                       ?.paymentPeriodDescription(
                                                         l10n,
+                                                        plan: subscriptionPlan,
                                                       ),
-                                              priceDisplay:
-                                                  subscriptionPlan
-                                                      ?.priceDisplay ??
+                                              paymentPeriodIsError:
                                                   displayEntitlement
-                                                      ?.priceDisplay(l10n),
+                                                      ?.isInGracePeriod ??
+                                                  false,
+                                              priceDisplay: price?.price,
+                                              struckPriceDisplay:
+                                                  price?.struckPrice,
+                                              // The same Stripe page adds a
+                                              // card when none is on file.
+                                              manageLabel:
+                                                  displayEntitlement
+                                                          ?.needsCard ==
+                                                      true
+                                                  ? l10n.addACard
+                                                  : null,
                                               showCancel: true,
                                               canCancelNotifier:
                                                   canCancelSubscriptionNotifier,

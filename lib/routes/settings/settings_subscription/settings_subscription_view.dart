@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/subscription/models/subscription_state.dart';
 import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
-import 'package:fluffychat/features/subscription/subscription_constants.dart';
+import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/features/subscription/utils/storefront_gate.dart';
 import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
+import 'package:fluffychat/features/subscription/widgets/star_background.dart';
 import 'package:fluffychat/features/subscription/widgets/subscription_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
@@ -63,18 +62,7 @@ class SettingsSubscriptionView extends StatelessWidget {
       ),
       body: Stack(
         children: [
-          SizedBox.expand(
-            child: ExcludeSemantics(
-              child: CachedNetworkImage(
-                imageUrl:
-                    "${AppConfig.assetsBaseURL}/${SubscriptionConstants.starBackground}",
-                fit: BoxFit.cover,
-                alignment: Alignment.center,
-                placeholder: (context, url) => const SizedBox(),
-                errorWidget: (context, url, error) => const SizedBox(),
-              ),
-            ),
-          ),
+          const StarBackground(),
           SingleChildScrollView(
             child: Container(
               alignment: Alignment.topCenter,
@@ -151,10 +139,17 @@ class SettingsSubscriptionView extends StatelessWidget {
                                     ) ??
                                     l10n.currentSubscription,
                                 paymentPeriodDescription: displayEntitlement
-                                    ?.paymentPeriodDescription(l10n),
-                                priceDisplay:
-                                    displayPlan?.priceDisplay ??
-                                    displayEntitlement?.priceDisplay(l10n),
+                                    ?.paymentPeriodDescription(
+                                      l10n,
+                                      plan: displayPlan,
+                                    ),
+                                paymentPeriodIsError:
+                                    displayEntitlement?.isInGracePeriod ??
+                                    false,
+                                price: displayEntitlement?.planCardPrice(
+                                  l10n,
+                                  displayPlan,
+                                ),
                                 manageEligible:
                                     subscriptionStatus.manageEligible,
                                 onTapSubscription: onTapSubscription,
@@ -192,7 +187,8 @@ class FullAccessContent extends StatelessWidget {
   final bool showSubscriptionCard;
   final String? subscriptionTitle;
   final String? paymentPeriodDescription;
-  final String? priceDisplay;
+  final bool paymentPeriodIsError;
+  final PlanCardPrice? price;
 
   final bool manageEligible;
   final bool showSubscriptionOptions;
@@ -211,7 +207,8 @@ class FullAccessContent extends StatelessWidget {
     this.showSubscriptionCard = true,
     this.subscriptionTitle,
     this.paymentPeriodDescription,
-    this.priceDisplay,
+    this.paymentPeriodIsError = false,
+    this.price,
     this.manageEligible = false,
     this.showSubscriptionOptions = false,
     required this.onEnterDiscountCode,
@@ -244,8 +241,10 @@ class FullAccessContent extends StatelessWidget {
         if (showSubscriptionCard && subscriptionTitle != null)
           UserSubscriptionPlanCard(
             subscriptionTitle: subscriptionTitle,
-            priceDisplay: priceDisplay,
+            priceDisplay: price?.price,
+            struckPriceDisplay: price?.struckPrice,
             paymentPeriodDescription: paymentPeriodDescription,
+            paymentPeriodIsError: paymentPeriodIsError,
           ),
         if (manageEligible)
           InkWell(
