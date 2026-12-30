@@ -564,6 +564,22 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// to be a stop of its own.
   static const double _minHalfGain = 120.0;
 
+  /// The sheet's height as last drawn, on its way to a rest stop or at it.
+  /// Null with no sheet.
+  double? _drawnCavityPx;
+
+  /// Whether the box is at its collapsed rest, [restPx] tall, and has
+  /// arrived: what [MobileNavWidget.topAttachmentWhileCollapsedOnly] waits
+  /// for. A sheet closing from full height is at the collapsed stop by name
+  /// at once, while still drawn tall with no room above it (#10372).
+  bool _restsCollapsed(double restPx) {
+    final collapsed =
+        _restState == NavCavityHeight.collapsed ||
+        (_restState == NavCavityHeight.half && _halfIsPeek);
+    final drawn = _drawnCavityPx;
+    return collapsed && (drawn == null || drawn <= restPx + 1.0);
+  }
+
   /// The course's half stop is no taller than its peek, so they are one stop:
   /// the collapsed one, whose body opens the sheet when tapped.
   bool get _halfIsPeek =>
@@ -866,6 +882,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     // The cavity's rest/drag height, WITHOUT the keyboard. This is the value
     // that animates on section snaps. The keyboard trim is applied separately,
     // instantly, in the builder below (#7754) — see [_cavityBox].
+    if (widget.cavityChild == null) _drawnCavityPx = null;
     final baseCavityPx = widget.cavityChild == null
         ? 0.0
         : (maxHeightPx * _currentFraction).clamp(0.0, maxHeightPx);
@@ -914,9 +931,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // as the widget expands.
                 if (widget.topAttachment != null &&
                     (!widget.topAttachmentWhileCollapsedOnly ||
-                        _restState == NavCavityHeight.collapsed ||
-                        (_restState == NavCavityHeight.half &&
-                            _halfIsPeek))) ...[
+                        _restsCollapsed(baseCavityPx))) ...[
                   widget.topAttachment!,
                   const SizedBox(height: 8.0),
                 ],
@@ -1008,7 +1023,16 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                   ),
                                 ),
                               ),
+                              // The attachment for the collapsed rest
+                              // waits for this ([_restsCollapsed]).
+                              // It is called before the last frame is
+                              // built, so the arrival is recorded here.
+                              onEnd: () {
+                                if (!mounted) return;
+                                setState(() => _drawnCavityPx = baseCavityPx);
+                              },
                               builder: (context, animatedHeight, child) {
+                                _drawnCavityPx = animatedHeight;
                                 final trimmed =
                                     (animatedHeight - widget.keyboardInset)
                                         .clamp(0.0, animatedHeight);

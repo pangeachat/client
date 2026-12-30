@@ -1927,6 +1927,28 @@ void main() {
       expect(find.byKey(rider), findsOneWidget);
     });
 
+    testWidgets('waits for a sheet closing from full to reach the peek', (
+      tester,
+    ) async {
+      await pumpCourse(tester, whileCollapsedOnly: true);
+      final peek = cavityHeightOf(tester);
+      await tester.tap(find.text('Course card'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(rider), findsNothing);
+
+      // The handle closes it: collapsed by name at once, still drawn tall.
+      await tester.tap(handleFinder());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(cavityHeightOf(tester), greaterThan(peek + 1.0));
+      expect(find.byKey(rider), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpAndSettle();
+      expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      expect(find.byKey(rider), findsOneWidget);
+    });
+
     testWidgets('the search bar\'s kind of attachment rides at every height', (
       tester,
     ) async {
