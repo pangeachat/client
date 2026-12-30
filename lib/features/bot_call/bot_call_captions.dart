@@ -27,17 +27,25 @@ class BotCallCaptions extends StatefulWidget {
 
   static const minLines = 3;
   static const maxLines = 6;
-  static const _lineHeight = 1.35;
+  static const double _fontSize = 20;
+  static const _lineHeight = 1.4;
   static const double _gutter = 12;
 
-  static TextStyle _style(BuildContext context) =>
-      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle(fontSize: 16))
-          .copyWith(color: Colors.white, height: _lineHeight);
+  /// The space kept clear at each side of the call's words.
+  static const double margin = 20;
+
+  /// The style of the call's words, the bot's here and the hint's.
+  static TextStyle styleOf(BuildContext context) =>
+      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle()).copyWith(
+        color: Colors.white,
+        fontSize: _fontSize,
+        height: _lineHeight,
+        letterSpacing: 0,
+      );
 
   /// The height of one caption line at the reader's text size.
   static double lineHeightOf(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(_style(context).fontSize ?? 16) *
-      _lineHeight;
+      MediaQuery.textScalerOf(context).scale(_fontSize) * _lineHeight;
 
   @override
   State<BotCallCaptions> createState() => _BotCallCaptionsState();
@@ -49,12 +57,14 @@ class _BotCallCaptionsState extends State<BotCallCaptions>
 
   @override
   Widget build(BuildContext context) {
-    final style = BotCallCaptions._style(context);
+    final style = BotCallCaptions.styleOf(context);
     final still = reduceMotion;
-    // The text keeps a 32 margin and a 480 width; [_gutter] of each is
+    // The text keeps [margin] and a 480 width; [_gutter] of each is
     // inside the box, clear of the text, for the scroll bar.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32 - _gutter),
+      padding: const EdgeInsets.symmetric(
+        horizontal: BotCallCaptions.margin - _gutter,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480 + 2 * _gutter),
         child: SizedBox(

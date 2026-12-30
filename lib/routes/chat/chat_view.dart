@@ -262,98 +262,106 @@ class ChatView extends StatelessWidget {
                       ),
                     ),
                 ];
-                return Scaffold(
-                  appBar: AppBar(
-                    automaticallyImplyLeading: false,
-                    // A live session's title row holds only its media chip, so
-                    // it runs slimmer than a chat's (#9929).
-                    toolbarHeight: showGoalBand
-                        ? (FluffyThemes.isColumnMode(context) ? 56.0 : 48.0)
-                        : null,
-                    leading: controller.selectMode
-                        ? IconButton(
-                            icon: const Icon(Icons.close),
-                            onPressed: controller.clearSelectedEvents,
-                            tooltip: L10n.of(context).close,
-                          )
-                        : activeThreadId != null
-                        ? IconButton(
-                            icon: const Icon(Icons.close),
-                            onPressed: controller.closeThread,
-                            tooltip: L10n.of(context).backToMainChat,
-                          )
-                        // #Pangea
-                        : controller.widget.backButton != null
-                        // Center so the injected close/back control keeps its
-                        // natural square size instead of being stretched to the
-                        // leading slot's tight height (72 in column mode, per
-                        // appBarTheme.toolbarHeight). A stretched M3 IconButton's
-                        // StadiumBorder hover overlay renders as a tall pill rather
-                        // than a circle (#7656). Mirrors the default BackButton
-                        // branch below, which is likewise Center-wrapped.
-                        ? Center(child: controller.widget.backButton!)
-                        // : FluffyThemes.isColumnMode(context)
-                        // ? null
-                        // Pangea#
-                        : StreamBuilder<Object>(
-                            stream: Matrix.of(context).client.onSync.stream
-                                .where(
-                                  (syncUpdate) => syncUpdate.hasRoomUpdate,
+                // Dark while a bot call's panel fills the pane below.
+                Widget headerTheme(Widget child) => BotCallHeaderTheme(
+                  roomId: controller.room.id,
+                  docksUnderGoals: controller.room.docksCallUnderGoals,
+                  child: child,
+                );
+                final appBar = AppBar(
+                  automaticallyImplyLeading: false,
+                  // A live session's title row holds only its media chip, so
+                  // it runs slimmer than a chat's (#9929).
+                  toolbarHeight: showGoalBand
+                      ? (FluffyThemes.isColumnMode(context) ? 56.0 : 48.0)
+                      : null,
+                  leading: controller.selectMode
+                      ? IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: controller.clearSelectedEvents,
+                          tooltip: L10n.of(context).close,
+                        )
+                      : activeThreadId != null
+                      ? IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: controller.closeThread,
+                          tooltip: L10n.of(context).backToMainChat,
+                        )
+                      // #Pangea
+                      : controller.widget.backButton != null
+                      // Center so the injected close/back control keeps its
+                      // natural square size instead of being stretched to the
+                      // leading slot's tight height (72 in column mode, per
+                      // appBarTheme.toolbarHeight). A stretched M3 IconButton's
+                      // StadiumBorder hover overlay renders as a tall pill rather
+                      // than a circle (#7656). Mirrors the default BackButton
+                      // branch below, which is likewise Center-wrapped.
+                      ? Center(child: controller.widget.backButton!)
+                      // : FluffyThemes.isColumnMode(context)
+                      // ? null
+                      // Pangea#
+                      : StreamBuilder<Object>(
+                          stream: Matrix.of(context).client.onSync.stream.where(
+                            (syncUpdate) => syncUpdate.hasRoomUpdate,
+                          ),
+                          // #Pangea
+                          // builder: (context, _) => UnreadRoomsBadge(
+                          //   filter: (r) => r.id != controller.roomId,
+                          //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
+                          //   child: const Center(child: BackButton()),
+                          // ),
+                          builder: (context, _) => Center(
+                            child: SizedBox(
+                              height: kToolbarHeight,
+                              child: UnreadRoomsBadge(
+                                rooms: Matrix.of(context).client.unreadRooms
+                                    .where((r) => r.id != controller.roomId)
+                                    .toList(),
+                                badgePosition: BadgePosition.topEnd(
+                                  end: 8,
+                                  top: 9,
                                 ),
-                            // #Pangea
-                            // builder: (context, _) => UnreadRoomsBadge(
-                            //   filter: (r) => r.id != controller.roomId,
-                            //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
-                            //   child: const Center(child: BackButton()),
-                            // ),
-                            builder: (context, _) => Center(
-                              child: SizedBox(
-                                height: kToolbarHeight,
-                                child: UnreadRoomsBadge(
-                                  rooms: Matrix.of(context).client.unreadRooms
-                                      .where((r) => r.id != controller.roomId)
-                                      .toList(),
-                                  badgePosition: BadgePosition.topEnd(
-                                    end: 8,
-                                    top: 9,
-                                  ),
-                                  child: const Center(child: BackButton()),
-                                ),
+                                child: const Center(child: BackButton()),
                               ),
                             ),
-                            // Pangea#
                           ),
-                    titleSpacing: 0,
-                    title: ChatAppBarTitle(controller),
-                    actions: _appBarActions(context),
-                    bottom: PreferredSize(
-                      preferredSize: Size.fromHeight(
-                        barRowsHeight + goalBandHeight,
-                      ),
-                      child: Column(
-                        mainAxisSize: .min,
-                        children: [
-                          if (showGoalBand)
-                            ActivityGoalBand(
-                              room: controller.room,
-                              activeGoalNotifier: controller.activeGoalNotifier,
-                              visibilityNotifier: controller
-                                  .activityController
-                                  .showActivityDropdown,
-                              setShowDropdown:
-                                  controller.activityController.setShowDropdown,
-                              expandedNotifier: controller
-                                  .activityController
-                                  .goalTextExpanded,
-                              callSaving: callSaving,
-                              height: goalBandHeight,
-                              sessionXpBoard:
-                                  controller.activityController.sessionXpBoard,
-                            ),
-                          if (!showGoalBand) ...barRows,
-                        ],
-                      ),
+                          // Pangea#
+                        ),
+                  titleSpacing: 0,
+                  title: ChatAppBarTitle(controller),
+                  actions: _appBarActions(context),
+                  bottom: PreferredSize(
+                    preferredSize: Size.fromHeight(
+                      barRowsHeight + goalBandHeight,
                     ),
+                    child: Column(
+                      mainAxisSize: .min,
+                      children: [
+                        if (showGoalBand)
+                          ActivityGoalBand(
+                            room: controller.room,
+                            activeGoalNotifier: controller.activeGoalNotifier,
+                            visibilityNotifier: controller
+                                .activityController
+                                .showActivityDropdown,
+                            setShowDropdown:
+                                controller.activityController.setShowDropdown,
+                            expandedNotifier:
+                                controller.activityController.goalTextExpanded,
+                            callSaving: callSaving,
+                            height: goalBandHeight,
+                            sessionXpBoard:
+                                controller.activityController.sessionXpBoard,
+                          ),
+                        if (!showGoalBand) ...barRows,
+                      ],
+                    ),
+                  ),
+                );
+                return Scaffold(
+                  appBar: PreferredSize(
+                    preferredSize: appBar.preferredSize,
+                    child: headerTheme(appBar),
                   ),
                   // #Pangea
                   // floatingActionButton:
@@ -640,13 +648,16 @@ class ChatView extends StatelessWidget {
                       ),
                       // The goal list drops over the chat, and over a call
                       // played for this activity.
-                      ActivityStatsMenu(
-                        room: controller.room,
-                        visibilityNotifier:
-                            controller.activityController.showActivityDropdown,
-                        setShowDropdown:
-                            controller.activityController.setShowDropdown,
-                        activeGoalNotifier: controller.activeGoalNotifier,
+                      headerTheme(
+                        ActivityStatsMenu(
+                          room: controller.room,
+                          visibilityNotifier: controller
+                              .activityController
+                              .showActivityDropdown,
+                          setShowDropdown:
+                              controller.activityController.setShowDropdown,
+                          activeGoalNotifier: controller.activeGoalNotifier,
+                        ),
                       ),
                       // Pangea#
                     ],

@@ -46,6 +46,15 @@ abstract class FluffyThemes {
   static const Duration animationDuration = Duration(milliseconds: 250);
   static const Curve animationCurve = Curves.easeInOut;
 
+  /// The app's dark theme, whatever mode the learner is in, for a surface that
+  /// is always dark: the app's own, so it follows the colour they chose.
+  static ThemeData darkOf(BuildContext context) {
+    final theme = Theme.of(context);
+    if (theme.brightness == Brightness.dark) return theme;
+    return context.findAncestorWidgetOfExactType<MaterialApp>()?.darkTheme ??
+        buildTheme(context, Brightness.dark);
+  }
+
   static ThemeData buildTheme(
     BuildContext context,
     Brightness brightness, [
