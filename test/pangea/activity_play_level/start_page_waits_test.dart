@@ -768,6 +768,8 @@ void main() {
     expect(label('Waiter'), findsWidgets);
     expect(roles.canSelectRole('Waiter'), isFalse);
     expect(roles.canSelectRole('Customer'), isFalse);
+    expect(roles.roleCardOpacity, lessThan(1), reason: 'not shown as open');
+    expect(label(l10n.chooseRoleToParticipate), findsNothing);
     expect(label(l10n.confirm), findsNothing);
     expect(ctaLoading(), findsOneWidget);
 
@@ -775,6 +777,8 @@ void main() {
     await until(tester, () => label(l10n.confirm).evaluate().isNotEmpty);
     expect(roles.canSelectRole('Waiter'), isFalse, reason: 'taken');
     expect(roles.canSelectRole('Customer'), isTrue);
+    expect(roles.roleCardOpacity, 1);
+    expect(label(l10n.chooseRoleToParticipate), findsOneWidget);
     await leave(tester);
   });
 }
