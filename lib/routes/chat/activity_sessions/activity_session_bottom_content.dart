@@ -136,7 +136,9 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
                 // wants a session of their own for others to join gets a
                 // deliberately quiet way to start one.
                 TextButton(
-                  onPressed: controller.startOwnSession,
+                  onPressed: controller.awaitingCourse
+                      ? null
+                      : controller.startOwnSession,
                   style: TextButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelMedium,
                     foregroundColor: Theme.of(
@@ -199,6 +201,11 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
             onTap: controller.joinActivityByRoomId,
             sessionXpOf: (roomId) =>
                 _sessionXpOf(client, saved[roomId], credited),
+          ),
+        if (controller.otherCompletedLoading)
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+            child: LinearProgressIndicator(),
           ),
       ],
     );

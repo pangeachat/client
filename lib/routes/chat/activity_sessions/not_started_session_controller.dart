@@ -70,6 +70,9 @@ class NotStartedSession extends StatefulWidget {
   /// courses" (#9559).
   final Map<String, RoomSummaryResponse> otherCompletedSessions;
 
+  /// Some of [otherCompletedSessions] are still being read.
+  final bool otherCompletedLoading;
+
   /// The open-session summaries are still being fetched (a cache miss), so the
   /// CTA should show a loading indicator rather than the join/start choice.
   final bool summariesLoading;
@@ -83,6 +86,7 @@ class NotStartedSession extends StatefulWidget {
     required this.activity,
     required this.summaries,
     this.otherCompletedSessions = const {},
+    this.otherCompletedLoading = false,
     required this.summariesLoading,
     required this.scrollController,
     required this.controller,
@@ -162,7 +166,9 @@ class NotStartedSessionController extends State<NotStartedSession>
 
   /// The learner's room for this activity: their discussion seat, ended or
   /// not, in the course (in any course, with none), else a live roleplay.
+  /// None while the course is being looked up, since it decides which room.
   String? get joinedActivityRoomId {
+    if (awaitingCourse) return null;
     final course = widget.course;
     final client = Matrix.of(context).client;
     final standing = course == null
@@ -172,6 +178,10 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   Room? get course => widget.course;
+
+  /// The course is still being looked up: every choice on this screen depends
+  /// on it, so none is offered yet.
+  bool get awaitingCourse => widget.controller.widget.parentPending;
 
   /// Whether Continue, back into the learner's own room, takes the play
   /// choice's place. Not while a start is under way: the room it has just
@@ -269,10 +279,14 @@ class NotStartedSessionController extends State<NotStartedSession>
   Map<String, RoomSummaryResponse> get otherCompletedSessions =>
       widget.otherCompletedSessions;
 
+  bool get otherCompletedLoading => widget.otherCompletedLoading;
+
   /// Whether [visibleCompletedSessions] or [otherCompletedSessions] has anything — tested cheaply (no build
   /// or sort of the collection) since it gates several CTAs on every rebuild.
+  /// Sessions still being read count, so Completed doesn't arrive after the
+  /// other buttons and move them.
   bool get hasCompletedSessions {
-    if (otherCompletedSessions.isNotEmpty) return true;
+    if (otherCompletedLoading || otherCompletedSessions.isNotEmpty) return true;
     if (isCourseAdmin) return _completedSessions.isNotEmpty;
     final userId = _ownUserId;
     return userId != null &&

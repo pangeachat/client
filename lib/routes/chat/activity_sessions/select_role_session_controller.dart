@@ -161,7 +161,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
   @override
   bool canSelectRole(String id) {
-    if (widget.activity == null) return false;
+    if (widget.activity == null || widget.controller.awaitingLinkedSession) {
+      return false;
+    }
     return !widget.controller.assignedRoles.containsKey(id);
   }
 

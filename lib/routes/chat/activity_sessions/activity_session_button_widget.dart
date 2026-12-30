@@ -243,8 +243,10 @@ class _SelectRoleSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A seat may not be there, so the choice can't be offered yet.
-    if (controller.widget.controller.awaitingLinkedSession) {
+    // A seat may not be there, or a new session not be ready to make, so the
+    // choice can't be offered yet.
+    final page = controller.widget.controller;
+    if (page.awaitingLinkedSession || page.awaitingLaunch) {
       return const LinearProgressIndicator();
     }
 
@@ -265,6 +267,11 @@ class _FullSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Where these buttons lead depends on the course.
+    if (controller.widget.controller.widget.parentPending) {
+      return const LinearProgressIndicator();
+    }
+
     if (controller.isInvited) {
       return Column(
         spacing: 16.0,
@@ -314,6 +321,8 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (controller.awaitingCourse) return const LinearProgressIndicator();
+
     final activity = controller.widget.activity;
     if (activity?.activityMode.opensSharedRoom ?? false) {
       return DiscussionJoinCta(

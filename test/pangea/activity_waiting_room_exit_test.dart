@@ -205,6 +205,9 @@ void main() {
     expect(find.text(l10n.leave), findsOneWidget);
     expect(find.text(l10n.delete), findsOneWidget);
     expect(find.text(l10n.share), findsNothing);
+    // The page's read of the session runs out its 30 s, never answered.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
   });
 
   testWidgets('Leave closes the panel once the leave lands in sync', (

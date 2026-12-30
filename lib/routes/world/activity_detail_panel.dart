@@ -2,19 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:go_router/go_router.dart';
-
-import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
-import 'package:fluffychat/features/navigation/panel_types_enum.dart';
-import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
-import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/world/activity_course_resolver.dart';
-import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// Activity detail, rendered as a first-class `left=activity:<id>` panel over the
@@ -53,7 +45,7 @@ class LeftPanelActivityDetailsSubpage extends StatefulWidget {
 class _LeftPanelActivityDetailsSubpageState
     extends State<LeftPanelActivityDetailsSubpage> {
   String? _parentId;
-  bool _loading = true;
+  bool _parentPending = true;
 
   /// Monotonic id for the in-flight parent resolve. Bumped on every
   /// [_resolveParent]; a completion whose captured generation no longer matches
@@ -73,7 +65,7 @@ class _LeftPanelActivityDetailsSubpageState
     if (oldWidget.param.activityId != widget.param.activityId ||
         oldWidget.parentSpaceId != widget.parentSpaceId) {
       setState(() {
-        _loading = true;
+        _parentPending = true;
         _parentId = null;
       });
       _resolveParent();
@@ -89,24 +81,17 @@ class _LeftPanelActivityDetailsSubpageState
     if (widget.parentSpaceId != null) {
       setState(() {
         _parentId = widget.parentSpaceId;
-        _loading = false;
+        _parentPending = false;
       });
       return;
-    }
-    // Read the plan now rather than once the start page mounts, so the read
-    // and the resolve below wait out a dead connection together instead of
-    // one after the other (#9883). The start page's own read joins this one:
-    // with no session room it asks for the same unpinned plan.
-    if (widget.param.roomId == null) {
-      unawaited(ActivityPlanRepo.instance.lookup(activityId));
     }
     // No course selected (e.g. opened from World): find a joined course that
     // includes this activity. Null L2 skips the language filter.
     //
     // Bounded: matchingCourseSpaces reads each joined course's quest outline
     // from the CMS, and those reads are sequential within a course, so a slow
-    // or stalled backend could leave this resolve spinner up far longer than a
-    // user will wait (#7085, #7159). A miss just means the activity opens
+    // or stalled backend could hold the start buttons far longer than a user
+    // will wait (#7085, #7159). A miss just means the activity opens
     // unscoped, so cap the whole resolve and fall through on timeout. Mirrors
     // launch_activity_session's bound on the same call.
     try {
@@ -128,107 +113,29 @@ class _LeftPanelActivityDetailsSubpageState
         // course's eligibility couldn't be resolved — is left unscoped rather
         // than attributing source_course_id to a possibly-wrong space.
         _parentId = ActivityCourseResolver.unambiguousCourseId(matches);
-        _loading = false;
+        _parentPending = false;
       });
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {'activityId': activityId});
       if (mounted && generation == _resolveGeneration) {
-        setState(() => _loading = false);
+        setState(() => _parentPending = false);
       }
     }
   }
 
-  void _close() {
-    final uri = GoRouter.of(context).routeInformationProvider.value.uri;
-    // Drop the activity token (and any legacy loose activity params) via the
-    // one shared sweeper — the course context survives a close.
-    context.go(WorkspaceNav.dropActivityOverlay(uri));
-  }
-
+  /// The page shows at once, with or without its course: you no longer need
+  /// to be in a course to do an activity. It holds its own start until the
+  /// lookup ends (#10363).
   @override
-  Widget build(BuildContext context) {
-    // Once resolved, render the activity — with or without a parent course.
-    // You no longer need to be in a course to do an activity, so a null parent
-    // is fine; the session launches standalone. The activity view brings its
-    // own AppBar (the back/X nav row when embedded), so it renders directly.
-    if (!_loading) {
-      return ActivitySessionStartPage(
-        activityId: widget.param.activityId,
-        parentId: _parentId,
-        roomId: widget.param.roomId,
-        launch: widget.param.launch,
-        // Only a course the URL names scopes the join list; a resolved parent
-        // is a guess for attributing a new session, not the map's scope
-        // (#9026).
-        scopeSessionsToCourse: widget.parentSpaceId != null,
-      );
-    }
-
-    // While resolving, a minimal close row over a spinner. ONE control only,
-    // matching the loaded start view's rule (activity_sessions_start_view.dart):
-    // a back-arrow when the activity is still course-scoped (the `?c=` context),
-    // so it returns toward the course; an X otherwise (a map pin / standalone),
-    // so it dismisses to the map. Rendering both ← and X here was a redundant
-    // pair that did the same thing in the pin case (#7115).
-    final uri = GoRouter.of(context).routeInformationProvider.value.uri;
-    final embedded = parseOpenPanels(
-      uri,
-    ).left.any((t) => t.type == PanelTypesEnum.activity);
-    final courseScoped = activeSpaceIdFor(uri) != null;
-    final showBack = embedded && courseScoped;
-    return Scaffold(
-      body: Column(
-        children: [
-          ActivityLoadingHeader(
-            showBack: showBack,
-            // The same back as the loaded plan's, so the arrow lands on the
-            // same page whether or not the plan has finished resolving.
-            onBack: () => NavigationUtil.backFromActivityPlan(context),
-            onClose: _close,
-          ),
-          const Expanded(
-            child: Center(child: CircularProgressIndicator.adaptive()),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The single close control shown over the activity-resolve spinner. Exactly ONE
-/// control, mirroring the loaded start view's rule (activity_sessions_start_view
-/// and routing.instructions.md → Closing a panel): a back-arrow
-/// when [showBack] (the activity is still course-scoped, so it returns toward the
-/// course), an X otherwise (a map pin / standalone, so it dismisses to the map).
-/// Rendering both ← and X here was a redundant pair doing the same thing (#7115).
-class ActivityLoadingHeader extends StatelessWidget {
-  final bool showBack;
-  final VoidCallback onBack;
-  final VoidCallback onClose;
-
-  const ActivityLoadingHeader({
-    super.key,
-    required this.showBack,
-    required this.onBack,
-    required this.onClose,
-  });
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 4.0),
-    child: Align(
-      alignment: Alignment.centerLeft,
-      child: showBack
-          ? IconButton(
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-              icon: const Icon(Icons.arrow_back),
-              onPressed: onBack,
-            )
-          : IconButton(
-              tooltip: L10n.of(context).closeActivity,
-              icon: const Icon(Icons.close),
-              onPressed: onClose,
-            ),
-    ),
+  Widget build(BuildContext context) => ActivitySessionStartPage(
+    activityId: widget.param.activityId,
+    parentId: _parentId,
+    parentPending: _parentPending,
+    roomId: widget.param.roomId,
+    launch: widget.param.launch,
+    // Only a course the URL names scopes the join list; a resolved parent
+    // is a guess for attributing a new session, not the map's scope
+    // (#9026).
+    scopeSessionsToCourse: widget.parentSpaceId != null,
   );
 }

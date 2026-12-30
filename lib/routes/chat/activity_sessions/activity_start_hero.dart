@@ -116,6 +116,15 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
   ActivityPlanModel get _activity => widget.activity;
   ActivityMediaBlock? get _hero => _activity.visibleHeroBlock;
 
+  /// The lead media's address is on its way: its place is held empty, since
+  /// the plan's stand-in picture would be swapped a moment later.
+  bool get _awaitingHero {
+    final hero = _hero;
+    return _controller.planReadPending &&
+        hero?.uploadId != null &&
+        hero?.resolvedUrl == null;
+  }
+
   void _openMedia() {
     final hero = _hero;
     // Native mobile: the player is a webview that can't live in the plan's
@@ -326,7 +335,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
     }
 
     final poster = ImageByUrl(
-      imageUrl: _activity.heroDisplayUrl,
+      imageUrl: _awaitingHero ? null : _activity.heroDisplayUrl,
       borderRadius: BorderRadius.zero,
       width: width,
       // Open, the image shows whole instead of the poster's crop.
@@ -349,7 +358,7 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
       ),
     );
 
-    if (hero == null) return poster;
+    if (hero == null || _awaitingHero) return poster;
 
     if (!_activity.heroIsPlayable) {
       return FocusRingTapTarget(
