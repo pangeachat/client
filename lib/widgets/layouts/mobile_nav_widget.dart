@@ -914,7 +914,9 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // as the widget expands.
                 if (widget.topAttachment != null &&
                     (!widget.topAttachmentWhileCollapsedOnly ||
-                        _restState == NavCavityHeight.collapsed)) ...[
+                        _restState == NavCavityHeight.collapsed ||
+                        (_restState == NavCavityHeight.half &&
+                            _halfIsPeek))) ...[
                   widget.topAttachment!,
                   const SizedBox(height: 8.0),
                 ],
