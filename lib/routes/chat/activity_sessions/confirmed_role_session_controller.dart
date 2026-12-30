@@ -263,17 +263,16 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
       return;
     }
     _rereadingSession = true;
-    try {
-      do {
-        _rereadSessionAgain = false;
+    do {
+      _rereadSessionAgain = false;
+      try {
         await widget.controller.refreshSummaries();
-      } while (_rereadSessionAgain && mounted);
-      if (mounted) setState(() {});
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
-    } finally {
-      _rereadingSession = false;
-    }
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
+      }
+    } while (_rereadSessionAgain && mounted);
+    _rereadingSession = false;
+    if (mounted) setState(() {});
   }
 
   bool _carriesMemberChange(SyncUpdate sync) {

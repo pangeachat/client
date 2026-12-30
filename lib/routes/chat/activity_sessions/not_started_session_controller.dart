@@ -753,7 +753,6 @@ class NotStartedSessionController extends State<NotStartedSession>
       ActivitySessionStartView(widget.controller, sessionController: this);
 }
 
-/// Where a learner stands in a session after trying for its seat.
 /// The server refused a join to a session: it is not this learner's to join.
 class _JoinRefused implements Exception {
   final MatrixException cause;
@@ -763,6 +762,7 @@ class _JoinRefused implements Exception {
   String toString() => cause.toString();
 }
 
+/// Where a learner stands in a session after trying for its seat.
 enum _SeatOutcome {
   /// They hold a role and can go into the session.
   seated,

@@ -630,7 +630,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     // Written first, so the join list below is that same read scoped to the
     // course in context (#9026).
     if (courseSpaceIds.isNotEmpty) {
-      DiscoveredSessionsCache.instance.updateActivity(activityId, results[0]);
+      DiscoveredSessionsCache.instance.updateActivity(
+        activityId,
+        client.openToInvitees(results[0]),
+      );
     }
     // Opened from a course, the join list offers only the sessions that
     // course lists ([_sessionScope]); a bare pin or link offers every joined
