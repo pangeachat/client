@@ -10993,7 +10993,7 @@
     "emailChangeAddress": "Skift e-mailadresse",
     "emailLoadErrorTitle": "Vi kunne ikke indlæse dine e-mailindstillinger",
     "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen.",
-    "writingAssistanceChoicesDescription": "Pangea Chat retter eller oversætter ikke bare din besked. Den giver dig valgmuligheder. Nogle er rigtige, og nogle er forkerte, og nogle gange er mere end én rigtig.",
+    "writingAssistanceChoicesDescription": "Vælg et svar: nogle er rigtige, nogle er forkerte, og nogle gange er flere end ét rigtigt.",
     "translatingLabel": "Oversætter…",
     "contentByCreator": "Af {name}",
     "turnPhoneUpright": "Drej din telefon oprejst for at bruge Pangea Chat",

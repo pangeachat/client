@@ -11018,7 +11018,7 @@
     "emailChangeAddress": "Spremeni e-poštni naslov",
     "emailLoadErrorTitle": "Nastavitev e-pošte ni bilo mogoče naložiti",
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
+    "writingAssistanceChoicesDescription": "Izberite možnost: nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
     "translatingLabel": "Prevajanje…",
     "contentByCreator": "Avtor: {name}",
     "turnPhoneUpright": "Obrnite telefon pokončno za uporabo Pangea Chat",

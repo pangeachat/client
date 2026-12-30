@@ -11009,7 +11009,7 @@
     "emailChangeAddress": "Cambiar adresse de e-mail",
     "emailLoadErrorTitle": "Nos non poteva cargar tu configurationes de e-mail",
     "emailLoadErrorBody": "Verifica tu connexion e reprova.",
-    "writingAssistanceChoicesDescription": "Pangea Chat non solmente corrige o traduce tu message. Illo te da optiones. Alicunes es correcte e alicunes es incorrecte, e a vices plus de un es correcte.",
+    "writingAssistanceChoicesDescription": "Selige un selection: alcun es correcte, alcun es false, e a vices plus de un es correcte.",
     "translatingLabel": "Traducente…",
     "contentByCreator": "Per {name}",
     "turnPhoneUpright": "Torna tu telephono vertical pro usar Pangea Chat",

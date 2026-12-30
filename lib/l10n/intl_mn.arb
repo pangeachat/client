@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Имэйл хаягийг өөрчлөх",
     "emailLoadErrorTitle": "Бид таны имэйлийн тохиргоог ачаалж чадсангүй",
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
-    "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
+    "writingAssistanceChoicesDescription": "Сонголтоо хийнэ үү: зарим нь зөв, зарим нь буруу, заримдаа нэгээс илүү нь зөв байдаг.",
     "translatingLabel": "Орчуулж байна…",
     "contentByCreator": "{name} бүтээсэн",
     "turnPhoneUpright": "Пангеа чатыг ашиглахын тулд утсаа босоо байрлалд эргүүлнэ үү",

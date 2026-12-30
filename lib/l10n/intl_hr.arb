@@ -10512,7 +10512,7 @@
     "emailChangeAddress": "Promijeni adresu e-pošte",
     "emailLoadErrorTitle": "Nismo mogli učitati vaše postavke e-pošte",
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam opcije. Neke su točne, neke netočne, a ponekad je više njih točno.",
+    "writingAssistanceChoicesDescription": "Odaberite opciju: neke su točne, neke su pogrešne, a ponekad je više njih točno.",
     "translatingLabel": "Prevođenje…",
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno za korištenje Pangea Chata",

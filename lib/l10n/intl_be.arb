@@ -10093,7 +10093,7 @@
     "emailChangeAddress": "Змяніць адрас электроннай пошты",
     "emailLoadErrorTitle": "Не ўдалося загрузіць вашыя налады электроннай пошты",
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
+    "writingAssistanceChoicesDescription": "Выберыце варыянт: некаторыя правільныя, некаторыя няправільныя, а часам правільных некалькі.",
     "translatingLabel": "Перакладаецца…",
     "contentByCreator": "Ад {name}",
     "turnPhoneUpright": "Павярніце тэлефон вертыкальна, каб выкарыстоўваць Pangea Chat",

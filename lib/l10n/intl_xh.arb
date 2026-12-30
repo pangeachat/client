@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Guqula idilesi ye-imeyile",
     "emailLoadErrorTitle": "Asikwazanga ukulayisha useto lwakho lwe-imeyile",
     "emailLoadErrorBody": "Jonga uqhagamshelwano lwakho uze uzame kwakhona.",
-    "writingAssistanceChoicesDescription": "I-Pangea Chat ayilungisi okanye iguqule umyalezo wakho. Ikunika ukhetho. Olunye lulungile kwaye olunye alulunganga, kwaye ngamanye amaxesha ngaphezu kolunye lulungile.",
+    "writingAssistanceChoicesDescription": "Khetha ukhetho: ezinye zilungile, ezinye azilunganga, kwaye ngamanye amaxesha ngaphezu kwesinye silungile.",
     "translatingLabel": "Iyaguqulela…",
     "contentByCreator": "Ngu {name}",
     "turnPhoneUpright": "Misa ifowuni yakho nkqo ukuze usebenzise i-Pangea Chat",

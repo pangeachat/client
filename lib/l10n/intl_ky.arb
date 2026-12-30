@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Электрондук почта дарегин өзгөртүү",
     "emailLoadErrorTitle": "Электрондук почта жөндөөлөрүңүздү жүктөй алган жокпуз",
     "emailLoadErrorBody": "Байланышыңызды текшерип, кайра аракет кылыңыз.",
-    "writingAssistanceChoicesDescription": "Pangea Chat билдирүүңүздү оңдоп же которуп гана тим болбойт. Ал сизге тандоолорду берет. Кээ бирлери туура, кээ бирлери туура эмес, кээде бир нечеси туура болот.",
+    "writingAssistanceChoicesDescription": "Тандоо жасаңыз: кээ бирлери туура, кээ бирлери туура эмес, кээде бирден ашык туура болот.",
     "translatingLabel": "Которууда…",
     "contentByCreator": "{name} тарабынан",
     "turnPhoneUpright": "Pangea Chat колдонуу үчүн телефонуңузду тик кармаңыз",

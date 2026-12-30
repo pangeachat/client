@@ -10182,7 +10182,7 @@
     "emailChangeAddress": "E-mail cím módosítása",
     "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
-    "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
+    "writingAssistanceChoicesDescription": "Válassz egy lehetőséget: némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
     "contentByCreator": "Írta: {name}",
     "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",

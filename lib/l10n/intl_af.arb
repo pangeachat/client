@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Verander e-posadres",
     "emailLoadErrorTitle": "Ons kon nie jou e-posinstellings laai nie",
     "emailLoadErrorBody": "Kontroleer jou verbinding en probeer weer.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigeer of vertaal nie net jou boodskap nie. Dit gee jou keuses. Sommige is reg en sommige is verkeerd, en soms is meer as een reg.",
+    "writingAssistanceChoicesDescription": "Kies 'n opsie: sommige is reg, sommige is verkeerd, en soms is meer as een reg.",
     "translatingLabel": "Vertaal tans…",
     "contentByCreator": "Deur {name}",
     "turnPhoneUpright": "Draai jou foon regop om Pangea Chat te gebruik",

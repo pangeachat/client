@@ -7430,7 +7430,7 @@
     "emailChangeAddress": "Thay đổi địa chỉ email",
     "emailLoadErrorTitle": "Chúng tôi không thể tải cài đặt email của bạn",
     "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại.",
-    "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
+    "writingAssistanceChoicesDescription": "Chọn một đáp án: một số đúng, một số sai và đôi khi có nhiều hơn một đáp án đúng.",
     "translatingLabel": "Đang dịch…",
     "contentByCreator": "Bởi {name}",
     "turnPhoneUpright": "Xoay điện thoại thẳng đứng để sử dụng Pangea Chat",

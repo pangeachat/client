@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Ganti alamat email",
     "emailLoadErrorTitle": "Kita ora bisa ngemot setelan email sampeyan",
     "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ora mung mbenerake utawa nerjemahake pesenmu. Nanging menehi pilihan. Sawetara bener lan sawetara salah, lan kadhangkala luwih saka siji bener.",
+    "writingAssistanceChoicesDescription": "Pilih salah siji: ana sing bener, ana sing salah, lan kadhangkala luwih saka siji sing bener.",
     "translatingLabel": "Nerjemahake…",
     "contentByCreator": "Dening {name}",
     "turnPhoneUpright": "Jejegake telponmu kanggo nggunakake Pangea Chat",

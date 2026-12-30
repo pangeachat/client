@@ -10990,7 +10990,7 @@
     "emailChangeAddress": "Alterar endereço de e-mail",
     "emailLoadErrorTitle": "Não foi possível carregar as suas definições de e-mail",
     "emailLoadErrorBody": "Verifique a sua ligação e tente novamente.",
-    "writingAssistanceChoicesDescription": "O Pangea Chat não se limita a corrigir ou traduzir a sua mensagem. Oferece-lhe escolhas. Algumas estão certas e outras erradas, e por vezes mais do que uma está certa.",
+    "writingAssistanceChoicesDescription": "Escolha uma opção: algumas estão certas, outras erradas, e por vezes mais do que uma está certa.",
     "translatingLabel": "A traduzir…",
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Vire o telemóvel na vertical para usar o Pangea Chat",

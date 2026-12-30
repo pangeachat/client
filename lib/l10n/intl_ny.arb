@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Sinthani imelo adilesi",
     "emailLoadErrorTitle": "Sitinathe kukweza zokonda zanu za imelo",
     "emailLoadErrorBody": "Onetsetsani intaneti yanu ndikuyesanso.",
-    "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
+    "writingAssistanceChoicesDescription": "Sankhani yankho: ena ndi olondola, ena ndi olakwika, ndipo nthawi zina mayankho angapo amakhala olondola.",
     "translatingLabel": "Kumasulira…",
     "contentByCreator": "Wolemba {name}",
     "turnPhoneUpright": "Imitsani foni yanu chilili kuti mugwiritse ntchito Pangea Chat",

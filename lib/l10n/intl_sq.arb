@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Ndrysho adresën e emailit",
     "emailLoadErrorTitle": "Nuk mundëm të ngarkonim cilësimet tuaja të emailit",
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
+    "writingAssistanceChoicesDescription": "Zgjidhni një opsion: disa janë të sakta, disa janë të gabuara dhe ndonjëherë më shumë se një është i saktë.",
     "translatingLabel": "Po përkthehet…",
     "contentByCreator": "Nga {name}",
     "turnPhoneUpright": "Kthejeni telefonin drejt për të përdorur Pangea Chat",

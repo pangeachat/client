@@ -8352,7 +8352,7 @@
     "emailChangeAddress": "Cambiar dirección de correo electrónico",
     "emailLoadErrorTitle": "No pudimos cargar tu configuración de correo electrónico",
     "emailLoadErrorBody": "Comprueba tu conexión e inténtalo de nuevo.",
-    "writingAssistanceChoicesDescription": "Pangea Chat no solo corrige o traduce tu mensaje. Te da opciones. Algunas son correctas y otras incorrectas, y a veces más de una es correcta.",
+    "writingAssistanceChoicesDescription": "Elige una opción: algunas son correctas, otras no, y a veces más de una es correcta.",
     "translatingLabel": "Traduciendo…",
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Pon el teléfono en vertical para usar Pangea Chat",

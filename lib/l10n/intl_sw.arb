@@ -2733,7 +2733,7 @@
     "emailChangeAddress": "Badilisha anwani ya barua pepe",
     "emailLoadErrorTitle": "Hatukuweza kupakia mipangilio yako ya barua pepe",
     "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
-    "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
+    "writingAssistanceChoicesDescription": "Chagua jibu: mengine ni sahihi, mengine si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
     "translatingLabel": "Inatafsiri…",
     "contentByCreator": "Na {name}",
     "turnPhoneUpright": "Weka simu yako wima ili kutumia Pangea Chat",

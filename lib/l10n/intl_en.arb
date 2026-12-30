@@ -3447,10 +3447,10 @@
         "type": "text",
         "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in Audio settings."
     },
-    "writingAssistanceChoicesDescription": "Pangea Chat doesn't just correct or translate your message. It gives you choices. Some are right and some are wrong, and sometimes more than one is right.",
+    "writingAssistanceChoicesDescription": "Pick a choice: some are right, some are wrong, and sometimes more than one is right.",
     "@writingAssistanceChoicesDescription": {
         "type": "text",
-        "description": "Dismissable instruction shown under the choices in the writing assistance card until the learner closes it, explaining that writing assistance offers choices to pick from, some right and some wrong, instead of correcting or translating the message for them."
+        "description": "Dismissable instruction shown under the choices in the writing assistance card until the learner closes it, telling the learner to pick a choice and that some choices are right, some are wrong, and sometimes more than one is right."
     },
     "listenFirstNeedsChoiceAudio": "Turn on Choices audio to use Listen First.",
     "@listenFirstNeedsChoiceAudio": {
