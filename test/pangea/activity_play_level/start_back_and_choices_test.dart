@@ -85,6 +85,26 @@ void main() {
     await leave(tester);
   });
 
+  testWidgets('a second back tap delivered after the role step has gone '
+      'throws nothing', (tester) async {
+    await h.openStartPage(tester, twoSeatId);
+    await tapText(tester, h.l10n(tester).playWithOthers);
+    await pick(tester, PlayLevel.easy);
+    final page = tester.state<ActivitySessionStartState>(
+      find.byType(ActivitySessionStartPage),
+    );
+    final roleStepBack = page.stepBack.value!;
+
+    roleStepBack();
+    await h.settle(tester);
+    roleStepBack();
+    await h.settle(tester);
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(PlayLevelChoices), findsOneWidget);
+    await leave(tester);
+  });
+
   testWidgets('the line under the title fills in as the learner chooses, and '
       'empties on the way back', (tester) async {
     await h.openStartPage(tester, twoSeatId);

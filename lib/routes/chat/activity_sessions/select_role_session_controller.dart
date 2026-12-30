@@ -113,6 +113,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   void _backToLevelStep() {
+    // The bar can deliver a second tap after the first has left this step.
+    if (!mounted) return;
     final activityId = widget.controller.widget.activityId;
     PlayChoiceIntent.resumeLevelStep(activityId);
     final from = PlayChoiceIntent.takeLaunchedFrom(activityId);
