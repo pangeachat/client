@@ -290,6 +290,9 @@ void main() {
         roomId: sessionRoomId,
       ),
     );
+    // The row acts on the ping itself: with that session's page already
+    // open, going to it again builds nothing that would.
+    expect(find.widgetWithText(FilledButton, l10n.join), findsNothing);
   });
 
   testWidgets('another course\'s ping does not appear here', (tester) async {

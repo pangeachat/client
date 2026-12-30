@@ -371,6 +371,56 @@ void main() {
       expect(store.pingOf(course)?.sessionRoomId, id('!b'));
     });
 
+    test('acted on by a Catch up row, then asked for by the page it opens: '
+        'the page still gets the ping', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([
+        pingEvent(id('\$a'), session: id('!a'), day: 2),
+      ]);
+
+      final row = await store.actOn('activity-1', courseId: course);
+      final page = await store.actOn(
+        'activity-1',
+        courseId: course,
+        sessionRoomId: id('!a'),
+      );
+
+      expect(row?.sessionRoomId, id('!a'));
+      expect(page?.sessionRoomId, id('!a'));
+      expect(await store.actOn('activity-1', courseId: id('!another')), isNull);
+    });
+
+    test('a ping whose own push was tapped is acted on when read, however '
+        'slow the device clock', () async {
+      sessions.previews[id('!a')] = sessionPreview();
+      final course = await courseWith([]);
+
+      await store.actOn(
+        'activity-1',
+        courseId: course,
+        sessionRoomId: id('!a'),
+        pingEventId: id('\$a'),
+      );
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [
+              pingEvent(
+                id('\$a'),
+                session: id('!a'),
+                day: 0,
+                sentAt: DateTime.now().add(const Duration(minutes: 5)),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      expect(store.countOf(course), 0);
+      expect(await markedRead(course), id('\$a'));
+    });
+
     test('a ping long after its session was opened waits', () async {
       CoursePingStore.openedSessionWindow = Duration.zero;
       addTearDown(
@@ -504,10 +554,29 @@ void main() {
       await sync(course, JoinedRoomUpdate());
       expect(sessions.requests, requests, reason: 'not asked at each sync');
 
+      // It does not hold up another session's new ping.
+      sessions.previews[id('!b')] = sessionPreview(activityId: 'activity-2');
+      await sync(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [
+              pingEvent(
+                id('\$b'),
+                session: id('!b'),
+                day: 3,
+                activityId: 'activity-2',
+              ),
+            ],
+          ),
+        ),
+      );
+      expect(store.pingOf(course)?.sessionRoomId, id('!b'));
+
       sessions.previews[id('!a')] = sessionPreview();
       await nextSeatCheck();
 
-      expect(store.countOf(course), 1);
+      expect(store.countOf(course), 2);
       expect(await markedRead(course), isNull);
     });
 

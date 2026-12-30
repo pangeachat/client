@@ -159,6 +159,19 @@ class CoursePingStore extends ChangeNotifier {
   @visibleForTesting
   static Duration openedSessionWindow = const Duration(minutes: 2);
 
+  /// Pings whose own push the learner tapped, by event id: acted on when
+  /// read, whatever the device's clock says.
+  final Set<String> _tappedPingEventIds = {};
+
+  /// Per activity, the last ping acted on and when. A Catch up row or a
+  /// tapped push acts before the page it opens does, and that page still
+  /// needs the ping to point at its session.
+  final Map<String, (CoursePing, DateTime)> _lastActed = {};
+
+  /// Sessions whose last preview named no member. Asked again at the next
+  /// seat check.
+  final Set<String> _unreadablePreview = {};
+
   /// How far ahead of the device's clock the server's may be for a ping
   /// still to count as sent before its session was opened.
   static const Duration _clockAllowance = Duration(seconds: 30);
@@ -264,8 +277,10 @@ class CoursePingStore extends ChangeNotifier {
   /// was opened in; without one (the world map) every course's ping for the
   /// activity is acted on. [sessionRoomId] is the session the page was opened
   /// on, if any: a ping for it that is read only later is acted on too.
-  /// Returns the newest ping acted on, so the page the learner opened can
-  /// still point at the session it named.
+  /// [pingEventId] is the ping whose own push was tapped.
+  /// Returns the newest ping acted on, now or a moment ago by whatever led
+  /// here, so the page the learner opened can still point at the session it
+  /// named.
   ///
   /// A ping already hidden, its session full or gone, is not acted on: it
   /// would take a course's older, still waiting pings with it.
@@ -273,10 +288,13 @@ class CoursePingStore extends ChangeNotifier {
     String activityId, {
     String? courseId,
     String? sessionRoomId,
+    String? pingEventId,
   }) async {
     if (sessionRoomId != null) _openedSessions[sessionRoomId] = DateTime.now();
+    if (pingEventId != null) _tappedPingEventIds.add(pingEventId);
     // A turn later, since a page calls this as it is being built.
     await null;
+    if (_fixedForTest) return _actOnFixed(activityId, courseId);
     // What is known is acted on at once: a read under way can wait on
     // another session's seats for as long as [readTimeout].
     var newest = _actOnKnown(activityId, courseId);
@@ -291,7 +309,35 @@ class CoursePingStore extends ChangeNotifier {
         newest = later;
       }
     }
-    return newest;
+    if (newest != null) return newest;
+    final (last, actedAt) = _lastActed[activityId] ?? (null, null);
+    if (last == null ||
+        actedAt == null ||
+        (courseId != null && last.courseId != courseId) ||
+        DateTime.now().difference(actedAt) > openedSessionWindow) {
+      return null;
+    }
+    return last;
+  }
+
+  /// In a widget test: [debugSetWaiting]'s pings clear when acted on.
+  CoursePing? _actOnFixed(String activityId, String? courseId) {
+    final acted = [
+      for (final MapEntry(key: course, value: pings) in _waiting.entries)
+        if (courseId == null || course == courseId)
+          ...pings.where((ping) => ping.activityId == activityId),
+    ];
+    if (acted.isEmpty) return null;
+    _waiting = {
+      for (final MapEntry(key: course, value: pings) in _waiting.entries)
+        if (pings.any((ping) => !acted.contains(ping)))
+          course: [
+            for (final ping in pings)
+              if (!acted.contains(ping)) ping,
+          ],
+    };
+    notifyListeners();
+    return acted.first;
   }
 
   CoursePing? _actOnKnown(String activityId, String? courseId) {
@@ -311,6 +357,7 @@ class CoursePingStore extends ChangeNotifier {
 
   void _act(CoursePing ping) {
     _actedUpTo[ping.courseId] = ping.sentAt;
+    _lastActed[ping.activityId] = (ping, DateTime.now());
     unawaited(_markRead(ping));
   }
 
@@ -396,13 +443,16 @@ class CoursePingStore extends ChangeNotifier {
       _previews.removeWhere((id, _) => !pinged.contains(id));
       _noSeat.removeWhere((id) => !pinged.contains(id));
       _missingOnce.removeWhere((id) => !pinged.contains(id));
+      _unreadablePreview.removeWhere((id) => !pinged.contains(id));
       if (!_seatCheckFailed) {
         await _checkSeats(
           pinged.where(
             (id) =>
                 !_noSeat.contains(id) &&
                 (checkEverySeat ||
-                    (!_previews.containsKey(id) && !_missingOnce.contains(id))),
+                    (!_previews.containsKey(id) &&
+                        !_missingOnce.contains(id) &&
+                        !_unreadablePreview.contains(id))),
           ),
         );
       }
@@ -473,8 +523,7 @@ class CoursePingStore extends ChangeNotifier {
         final summary = summaries[id];
         if (summary != null) {
           _missingOnce.remove(id);
-          // Not asked for again until the next seat check.
-          if (!_keepPreview(id, summary)) _seatCheckFailed = true;
+          _keepPreview(id, summary);
         } else if (!_missingOnce.add(id)) {
           // Left out twice: the server no longer has it.
           _previews[id] = null;
@@ -499,12 +548,14 @@ class CoursePingStore extends ChangeNotifier {
 
   /// A preview that names no member at all is the server failing to read the
   /// room, not an empty session: an abandoned one still lists who left. What
-  /// was known is kept, and false is returned.
-  bool _keepPreview(String sessionRoomId, RoomSummaryResponse preview) {
+  /// was known is kept, and the next seat check asks again.
+  void _keepPreview(String sessionRoomId, RoomSummaryResponse preview) {
     if (preview.membershipSummary.isNotEmpty) {
+      _unreadablePreview.remove(sessionRoomId);
       _previews[sessionRoomId] = preview;
-      return true;
+      return;
     }
+    _unreadablePreview.add(sessionRoomId);
     unawaited(
       ErrorHandler.logErrorOnce(
         key: 'course-ping-preview-no-members',
@@ -512,7 +563,6 @@ class CoursePingStore extends ChangeNotifier {
         data: {'sessionRoomId': sessionRoomId},
       ),
     );
-    return false;
   }
 
   /// The map's discovery pass previews every open session it finds, which
@@ -583,12 +633,14 @@ class CoursePingStore extends ChangeNotifier {
     for (final MapEntry(key: course, value: pings) in _unread.entries) {
       final opened = pings.firstWhereOrNull((ping) {
         final openedAt = _openedSessions[ping.sessionRoomId];
-        return openedAt != null &&
-            !ping.sentAt.isAfter(openedAt.add(_clockAllowance)) &&
-            !_actedOn(ping) &&
-            _hasSeat(ping);
+        final openedBeforeRead =
+            _tappedPingEventIds.contains(ping.eventId) ||
+            (openedAt != null &&
+                !ping.sentAt.isAfter(openedAt.add(_clockAllowance)));
+        return openedBeforeRead && !_actedOn(ping) && _hasSeat(ping);
       });
       if (opened != null) {
+        _tappedPingEventIds.remove(opened.eventId);
         _openedSessions.remove(opened.sessionRoomId);
         _act(opened);
       }

@@ -289,14 +289,18 @@ class NotificationTapUtil {
       // Tapping a ping's push acts on it, here as well as in the page it
       // opens: with that page already open on this session, going to it
       // again builds nothing.
-      unawaited(
-        CoursePingStore.of(room.client).actOn(
-          activityId,
-          // A notice in the bot's chat names no course.
-          courseId: room.isSpace ? room.id : null,
-          sessionRoomId: sessionRoomId,
-        ),
-      );
+      // Only a course's own ping: the bot's notice about a session names
+      // none.
+      if (room.isSpace) {
+        unawaited(
+          CoursePingStore.of(room.client).actOn(
+            activityId,
+            courseId: room.id,
+            sessionRoomId: sessionRoomId,
+            pingEventId: notification?['event_id'] as String?,
+          ),
+        );
+      }
       _navigateToActivitySession(
         router: router,
         room: room,
