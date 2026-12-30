@@ -104,6 +104,14 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
     });
   }
 
+  @override
+  void didUpdateWidget(covariant ConfirmedRoleSession oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The plan can load or be translated after the room opens; the role named
+    // on the line follows it.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartChoices());
+  }
+
   /// The waiting room keeps the line under the title, read from the session
   /// itself, so a learner who comes back later still sees how it is played
   /// and which role is theirs (#10149).

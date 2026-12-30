@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -247,6 +249,53 @@ void main() {
     expect(find.textContaining(l10n.startChoiceWithOthers), findsNothing);
     expect(find.textContaining(l10n.startChoiceWithBot), findsNothing);
     await leave(tester);
+  });
+
+  testWidgets('a session opened before its preview arrives says how it is '
+      'played once the preview lands', (tester) async {
+    const linked = '!linked:fakeServer.notExisting';
+    final held = Completer<void>();
+    h.api.roomPreviews = {
+      linked: StartPageHarness.openSessionJson(twoSeatId, PlayLevel.medium),
+    };
+    h.api.roomPreviewsHeldUntil = held.future;
+    await h.openStartPage(tester, twoSeatId, roomId: linked);
+    await h.settle(tester);
+    final l10n = h.l10n(tester);
+    final line = find.text(
+      '${l10n.startChoiceWithOthers} · ${PlayLevel.medium.title(l10n)}',
+    );
+    expect(find.textContaining(l10n.startChoiceWithOthers), findsNothing);
+
+    held.complete();
+    for (var i = 0; i < 100 && line.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(line, findsOneWidget);
+    await leave(tester);
+  });
+
+  test('the page a start was made from is given back once, and only while '
+      'the location is still the launch\'s own', () {
+    final from = Uri.parse('/?left=activity:$twoSeatId');
+    const to = '/?c=abc&left=activity:$twoSeatId.l';
+
+    PlayChoiceIntent.launched(twoSeatId, from: from, to: to);
+    expect(PlayChoiceIntent.takeLaunchedFrom(twoSeatId, Uri.parse(to)), from);
+    expect(PlayChoiceIntent.takeLaunchedFrom(twoSeatId, Uri.parse(to)), isNull);
+
+    // A panel opened on the role step: only the launch is undone.
+    PlayChoiceIntent.launched(twoSeatId, from: from, to: to);
+    expect(
+      PlayChoiceIntent.takeLaunchedFrom(
+        twoSeatId,
+        Uri.parse('$to&right=analytics'),
+      ),
+      isNull,
+    );
   });
 
   test('backFromActivityLaunch drops only the launch flag', () {

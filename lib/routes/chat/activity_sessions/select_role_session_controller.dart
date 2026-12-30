@@ -175,11 +175,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       });
       widget.controller.pickedRoleNotifier.value = null;
     }
-    // A session's preview can land after this step opens, and the session
-    // shown can change; the line follows either.
-    if (widget.roomId != null || oldWidget.roomId != widget.roomId) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
-    }
+    // A session's preview or the activity's translation can land after this
+    // step opens, and the session shown can change; the line follows each.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
   }
 
   Room? get activityRoom => widget.roomId != null
@@ -337,13 +335,13 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Peeked, not taken: a failed launch leaves Confirm retryable with the
       // same choice.
       final level = PlayLevelIntent.peek(activity.activityId);
-      // Read once, so the bot's seat below matches the launch even if the
-      // intent expires during it.
       // The choice this step opened with still stands, however long the
       // learner took to pick a role.
       if (_startWithBot) {
         PlayWithBotIntent.set(activity.activityId, withBot: true);
       }
+      // Read once, so the bot's seat below matches the launch even if the
+      // intent expires during it.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
       // The Can-Do on show in the course the activity was opened from.
       final openedFromCanDoId = selectedMissionIdFor(
