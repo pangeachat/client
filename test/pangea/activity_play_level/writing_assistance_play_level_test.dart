@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -221,6 +222,74 @@ void main() {
       expect(find.byType(FocusRingTapTarget), findsNothing);
       await tester.tap(find.text('ring'));
       expect(pressed, 1);
+    });
+
+    // On the web with semantics on from startup, a row whose semantics nodes
+    // were swapped by the first typed letter lost that letter and every one
+    // after it (the browser's text box was rebuilt mid-keystroke).
+    testWidgets('a medium ring keeps one semantics node as a hint comes and '
+        'goes, so typing beside it is not interrupted', (tester) async {
+      final handle = tester.ensureSemantics();
+      final hint = ValueNotifier('Say why you like it.');
+      addTearDown(hint.dispose);
+      final medium =
+          await tester.runAsync(() => room(PlayLevel.medium)) as Room;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: Row(
+              children: [
+                const Expanded(child: TextField()),
+                WritingAssistanceRingGate(
+                  room: medium,
+                  hintWaiting: () => hint.value.isNotEmpty,
+                  hintChanges: hint,
+                  builder: (_) =>
+                      TextButton(onPressed: () {}, child: const Text('ring')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // The ring's own node: the outermost one the gate marks as a container.
+      SemanticsNode ring() => tester.getSemantics(
+        find
+            .descendant(
+              of: find.byType(WritingAssistanceRingGate),
+              matching: find.byWidgetPredicate(
+                (w) => w is Semantics && w.container,
+              ),
+            )
+            .first,
+      );
+      int ringId() => ring().id;
+      List<int> rowIds() {
+        final ids = <int>[];
+        ring().parent!.visitChildren((n) {
+          ids.add(n.id);
+          return true;
+        });
+        return ids;
+      }
+
+      final live = ringId();
+      final liveRow = rowIds();
+      expect(liveRow, contains(live));
+
+      hint.value = '';
+      await tester.pumpAndSettle();
+      expect(ringId(), live);
+      expect(rowIds(), liveRow);
+
+      hint.value = 'Ask a question.';
+      await tester.pumpAndSettle();
+      expect(ringId(), live);
+      expect(rowIds(), liveRow);
+      handle.dispose();
     });
 
     testWidgets('a medium session shows the ring disabled and says why', (

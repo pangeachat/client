@@ -56,10 +56,12 @@ class _RingGate extends StatelessWidget {
     final builder = gate.builder;
     final level = room.playLevel;
     if (level.writingAssistanceOn) return builder(context);
-    if (level == PlayLevel.medium && (gate.hintWaiting?.call() ?? false)) {
-      return builder(context);
-    }
     if (level != PlayLevel.medium) return const SizedBox.shrink();
+    // The ring keeps one place in the tree whether or not a hint is waiting.
+    // The first letter typed ends the wait; were the ring rebuilt under a
+    // different parent at that moment, a browser running the app with
+    // semantics on would drop the letter and every one after it.
+    final live = gate.hintWaiting?.call() ?? false;
     final l10n = L10n.of(context);
     final notice = l10n.writingHelpOffInMedium(PlayLevel.medium.title(l10n));
     void explain() {
@@ -70,22 +72,46 @@ class _RingGate extends StatelessWidget {
       );
     }
 
-    // Pointer, keyboard and screen reader all reach [explain] and nothing
-    // else: the ring inside takes no taps, no focus and no semantics actions,
-    // so it can never run a check or open the paywall from here. The shared
-    // target paints the keyboard-only focus ring, outside the faded ring.
-    return FocusRingTapTarget(
-      onTap: explain,
-      shape: const CircleBorder(),
-      label: notice,
-      child: ExcludeFocus(
-        child: AbsorbPointer(
-          // Disabled, so it stays still: no pulse or spin.
-          child: TickerMode(
-            enabled: false,
-            child: Opacity(opacity: 0.5, child: builder(context)),
+    // Disabled, pointer, keyboard and screen reader all reach [explain] and
+    // nothing else: the ring underneath takes no taps, no focus and no
+    // semantics actions, so it can never run a check or open the paywall from
+    // here. The shared target paints the keyboard-only focus ring over the
+    // faded ring.
+    //
+    // The container is the ring's one fixed place among the message row's
+    // semantics nodes: what changes between the two states changes inside it.
+    return Semantics(
+      container: true,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          ExcludeFocus(
+            excluding: !live,
+            child: AbsorbPointer(
+              absorbing: !live,
+              child: ExcludeSemantics(
+                excluding: !live,
+                // Disabled, it stays still: no pulse or spin.
+                child: TickerMode(
+                  enabled: live,
+                  child: Opacity(
+                    opacity: live ? 1 : 0.5,
+                    child: builder(context),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
+          if (!live)
+            Positioned.fill(
+              child: FocusRingTapTarget(
+                onTap: explain,
+                shape: const CircleBorder(),
+                label: notice,
+                child: const SizedBox.expand(),
+              ),
+            ),
+        ],
       ),
     );
   }
