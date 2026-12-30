@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-29 12:25:11.012470",
+    "@@last_modified": "2026-12-30 10:03:00.229366",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Stëmmmeldungen",
     "xpKindCalls": "Stëmm-/Video-Uriff",
     "xpKindPracticeExercises": "Übungsaufgaben",
-    "openCanDoPage": "Säit {canDo} opmaachen"
+    "openCanDoPage": "Säit {canDo} opmaachen",
+    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen."
 }

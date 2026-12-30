@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:07.415223",
+    "@@last_modified": "2026-12-30 10:02:56.020834",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10234,5 +10234,6 @@
     "xpKindVoiceMessages": "Missatges de veu",
     "xpKindCalls": "Trucades de veu/vídeo",
     "xpKindPracticeExercises": "Exercicis de pràctica",
-    "openCanDoPage": "Obre la pàgina {canDo}"
+    "openCanDoPage": "Obre la pàgina {canDo}",
+    "sessionClosedToNewPlayers": "Massa tard! Aquesta sessió no pot acceptar nous jugadors."
 }

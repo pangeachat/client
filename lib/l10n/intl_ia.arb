@@ -1323,7 +1323,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-29 12:25:09.625284",
+    "@@last_modified": "2026-12-30 10:02:58.915747",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11037,5 +11037,6 @@
     "xpKindVoiceMessages": "Messages vocal",
     "xpKindCalls": "Appellos vocal/video",
     "xpKindPracticeExercises": "Exercitios de practica",
-    "openCanDoPage": "Aperir pagina de {canDo}"
+    "openCanDoPage": "Aperir pagina de {canDo}",
+    "sessionClosedToNewPlayers": "Troppo tarde! Iste session non pote prender nove jocatores."
 }

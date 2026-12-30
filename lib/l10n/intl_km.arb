@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-29 12:25:10.766311",
+    "@@last_modified": "2026-12-30 10:02:59.816882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "សារជាសំឡេង",
     "xpKindCalls": "ការហៅជាសំឡេង/វីដេអូ",
     "xpKindPracticeExercises": "លំហាត់អនុវត្ត",
-    "openCanDoPage": "បើកទំព័រ {canDo}"
+    "openCanDoPage": "បើកទំព័រ {canDo}",
+    "sessionClosedToNewPlayers": "យឺតពេលហើយ! វគ្គនេះមិនអាចទទួលអ្នកលេងថ្មីបានទេ"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:15.026720",
+    "@@last_modified": "2026-12-30 10:03:04.678647",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7458,5 +7458,6 @@
     "xpKindVoiceMessages": "Tin nhắn thoại",
     "xpKindCalls": "Cuộc gọi thoại/video",
     "xpKindPracticeExercises": "Bài tập thực hành",
-    "openCanDoPage": "Mở trang {canDo}"
+    "openCanDoPage": "Mở trang {canDo}",
+    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới."
 }

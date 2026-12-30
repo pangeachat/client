@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:08.294420",
+    "@@last_modified": "2026-12-30 10:02:56.936516",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10195,5 +10195,6 @@
     "xpKindVoiceMessages": "پیام‌های صوتی",
     "xpKindCalls": "تماس‌های صوتی/تصویری",
     "xpKindPracticeExercises": "تمرینات عملی",
-    "openCanDoPage": "باز کردن صفحه {canDo}"
+    "openCanDoPage": "باز کردن صفحه {canDo}",
+    "sessionClosedToNewPlayers": "دیر شد! این جلسه نمی‌تواند بازیکنان جدید بپذیرد."
 }

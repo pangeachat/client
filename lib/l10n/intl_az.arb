@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-29 12:25:06.996474",
+    "@@last_modified": "2026-12-30 10:02:58.781370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Səsli mesajlar",
     "xpKindCalls": "Səsli/video zənglər",
     "xpKindPracticeExercises": "Təcrübə tapşırıqları",
-    "openCanDoPage": "{canDo} səhifəsini açın"
+    "openCanDoPage": "{canDo} səhifəsini açın",
+    "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz."
 }

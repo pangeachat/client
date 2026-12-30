@@ -75,6 +75,23 @@ extension RoomSummaryRequest on Client {
   }
 }
 
+extension SessionInviteeExtension on Client {
+  /// [summaries] as this learner can act on them: a session closed to new
+  /// members is still theirs to join while they hold an invite to it. The
+  /// server's mark does not depend on who asks.
+  Map<String, RoomSummaryResponse> openToInvitees(
+    Map<String, RoomSummaryResponse> summaries,
+  ) {
+    for (final entry in summaries.entries) {
+      if (entry.value.closedToNewMembers &&
+          getRoomById(entry.key)?.membership == Membership.invite) {
+        entry.value.closedToNewMembers = false;
+      }
+    }
+    return summaries;
+  }
+}
+
 class RoomSummariesResponse {
   Map<String, RoomSummaryResponse> summaries;
 
@@ -140,8 +157,16 @@ class RoomSummaryResponse {
   final String? displayName;
   final String? avatarUrl;
 
+  /// No new member can join the room: nobody in it may let one in, so a join
+  /// can only fail. The server's call (`closed_to_new_members`,
+  /// synapse-pangea-chat room-preview.instructions.md): a preview names seat
+  /// holders only, so the app cannot tell. An invitee can still accept, so
+  /// [SessionInviteeExtension.openToInvitees] clears it for one.
+  bool closedToNewMembers;
+
   RoomSummaryResponse({
     required this.membershipSummary,
+    this.closedToNewMembers = false,
     this.activityId,
     this.playLevel = PlayLevel.easy,
     this.goalXp = kGoalXp,
@@ -276,6 +301,7 @@ class RoomSummaryResponse {
     // attempting it errors. The preview's membership summary keeps role-holders
     // who left (value "leave"), so presence — not map emptiness — is the test.
     if (!hasPresentNonBotMember) return false;
+    if (closedToNewMembers) return false;
     if (isDiscussionRoom) return false;
     if (resolvedActivityPlan?.activityMode.listsOpenSessions == false) {
       return false;
@@ -430,6 +456,7 @@ class RoomSummaryResponse {
       membershipSummary: Map<String, String>.from(
         json['membership_summary'] ?? {},
       ),
+      closedToNewMembers: json['closed_to_new_members'] == true,
       displayName: displayName,
       avatarUrl: avatarUrl,
     );

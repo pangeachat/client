@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-29 12:25:07.649147",
+    "@@last_modified": "2026-12-30 10:02:56.151433",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Mga mensahe sa tingog",
     "xpKindCalls": "Mga tawag sa tingog/video",
     "xpKindPracticeExercises": "Mga ehersisyo sa pagpraktis",
-    "openCanDoPage": "Ablihi ang panid sa {canDo}"
+    "openCanDoPage": "Ablihi ang panid sa {canDo}",
+    "sessionClosedToNewPlayers": "Ulahi na! Kini nga sesyon dili na makadawat og bag-ong mga magdudula."
 }

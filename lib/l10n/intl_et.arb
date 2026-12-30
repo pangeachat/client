@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-29 12:25:08.237333",
+    "@@last_modified": "2026-12-30 10:02:57.645578",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10104,5 +10104,6 @@
     "xpKindVoiceMessages": "Häälsõnumid",
     "xpKindCalls": "Kõned/videokõned",
     "xpKindPracticeExercises": "Harjutused",
-    "openCanDoPage": "Ava {canDo} leht"
+    "openCanDoPage": "Ava {canDo} leht",
+    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta."
 }

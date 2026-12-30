@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-29 12:25:12.959166",
+    "@@last_modified": "2026-12-30 10:03:02.475373",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10192,5 +10192,6 @@
     "xpKindVoiceMessages": "Wiadomości głosowe",
     "xpKindCalls": "Rozmowy głosowe/wideo",
     "xpKindPracticeExercises": "Ćwiczenia praktyczne",
-    "openCanDoPage": "Otwórz stronę {canDo}"
+    "openCanDoPage": "Otwórz stronę {canDo}",
+    "sessionClosedToNewPlayers": "Za późno! Ta sesja nie może przyjmować nowych graczy."
 }

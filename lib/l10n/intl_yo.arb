@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-29 12:25:15.805810",
+    "@@last_modified": "2026-12-30 10:03:05.215186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Àwọn ìránṣẹ́ ohùn",
     "xpKindCalls": "Àwọn ìpe ohùn/fídíò",
     "xpKindPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́",
-    "openCanDoPage": "Ṣí ojúewé {canDo}"
+    "openCanDoPage": "Ṣí ojúewé {canDo}",
+    "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun."
 }

@@ -2879,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-29 12:25:07.296629",
+    "@@last_modified": "2026-12-30 10:02:55.684711",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9716,5 +9716,6 @@
     "xpKindVoiceMessages": "སྐད་འཕྲིན།",
     "xpKindCalls": "སྐད་དང་བརྙན་འཕྲིན།",
     "xpKindPracticeExercises": "སྦྱོང་ཚན།",
-    "openCanDoPage": "{canDo} ཤོག་ངོས་ཁ་ཕྱེ།"
+    "openCanDoPage": "{canDo} ཤོག་ངོས་ཁ་ཕྱེ།",
+    "sessionClosedToNewPlayers": "དུས་ཚོད་འདས་ཟིན། འདིའི་ནང་མི་གསར་པ་ཞུགས་མི་ཐུབ།"
 }

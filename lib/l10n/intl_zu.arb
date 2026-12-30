@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-29 12:25:16.004956",
+    "@@last_modified": "2026-12-30 10:03:05.641803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Imiyalezo yezwi",
     "xpKindCalls": "Izingcingo zezwi/zevidiyo",
     "xpKindPracticeExercises": "Izivivinyo zokuzijwayeza",
-    "openCanDoPage": "Vula ikhasi le-{canDo}"
+    "openCanDoPage": "Vula ikhasi le-{canDo}",
+    "sessionClosedToNewPlayers": "Sekwephuze kakhulu! Lesi sigameko asikwazi ukuthatha abadlali abasha."
 }

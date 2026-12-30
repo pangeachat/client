@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-29 12:25:15.175830",
+    "@@last_modified": "2026-12-30 10:03:04.859020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "صوتی پیغامات",
     "xpKindCalls": "صوتی/ویڈیو کالز",
     "xpKindPracticeExercises": "مشقیں",
-    "openCanDoPage": "{canDo} صفحہ کھولیں"
+    "openCanDoPage": "{canDo} صفحہ کھولیں",
+    "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.285730",
+    "@@last_modified": "2026-12-30 10:02:57.757179",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11015,5 +11015,6 @@
     "xpKindVoiceMessages": "הודעות קוליות",
     "xpKindCalls": "שיחות קול/וידאו",
     "xpKindPracticeExercises": "תרגולי תרגול",
-    "openCanDoPage": "פתח את דף {canDo}"
+    "openCanDoPage": "פתח את דף {canDo}",
+    "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים."
 }

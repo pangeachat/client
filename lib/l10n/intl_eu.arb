@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-29 12:25:08.408818",
+    "@@last_modified": "2026-12-30 10:02:56.890316",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10107,5 +10107,6 @@
     "xpKindVoiceMessages": "Ahots-mezuak",
     "xpKindCalls": "Ahots/bideo deiak",
     "xpKindPracticeExercises": "Praktika-ariketak",
-    "openCanDoPage": "Ireki {canDo} orria"
+    "openCanDoPage": "Ireki {canDo} orria",
+    "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu."
 }

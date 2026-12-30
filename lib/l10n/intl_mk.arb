@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-29 12:25:11.608594",
+    "@@last_modified": "2026-12-30 10:03:00.771085",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Гласовни пораки",
     "xpKindCalls": "Гласовни/видео повици",
     "xpKindPracticeExercises": "Вежби за пракса",
-    "openCanDoPage": "Отвори ја страницата {canDo}"
+    "openCanDoPage": "Отвори ја страницата {canDo}",
+    "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи."
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -48,7 +50,7 @@ class SelectRoleSession extends StatefulWidget {
 class SelectRoleSessionController extends State<SelectRoleSession>
     implements ActivitySessionStateController {
   String? _selectedRoleId;
-  bool _confirmed = false;
+  bool _confirming = false;
   final _goalsHandler = GoalsSubscriptionHandler();
 
   /// Whether the role cards have had their one scroll into view.
@@ -93,7 +95,6 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     if (oldWidget.roomId != widget.roomId) {
       setState(() {
         _selectedRoleId = null;
-        _confirmed = false;
         _goalsHandler.clearCache();
       });
       widget.controller.pickedRoleNotifier.value = null;
@@ -177,12 +178,20 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   Future<void> confirmRoleSelection() async {
-    // Idempotency guard: a fast double-tap (before the loading dialog mounts)
-    // would otherwise create two session rooms with two independent version
-    // pins. The `_confirmed` flag was set here but never read.
-    if (_confirmed) return;
-    _confirmed = true;
+    // One confirm at a time: a fast double-tap (before the loading dialog
+    // mounts) would otherwise create two session rooms with two independent
+    // version pins. Whatever the outcome, Confirm works again afterwards, so a
+    // failed launch or join can be retried.
+    if (_confirming) return;
+    _confirming = true;
+    try {
+      await _confirmRoleSelection();
+    } finally {
+      _confirming = false;
+    }
+  }
 
+  Future<void> _confirmRoleSelection() async {
     final activity = widget.activity;
     if (activity == null) {
       ErrorHandler.logError(
@@ -216,7 +225,25 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         ),
       );
     } else if (widget.roomId != null) {
-      await showFutureLoadingDialog(context: context, future: _joinActivity);
+      final resp = await showFutureLoadingDialog(
+        context: context,
+        future: _joinActivity,
+      );
+      // The session may have closed since the page read it: the next look
+      // says so in place of another join that fails. Not awaited, so a slow
+      // read does not hold Confirm.
+      if (resp.isError && mounted) {
+        unawaited(
+          widget.controller.refreshSummaries().then<void>(
+            (_) {},
+            onError: (Object e, StackTrace s) => ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'roomId': widget.roomId},
+            ),
+          ),
+        );
+      }
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);
@@ -243,9 +270,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       );
       if (resp.isError || resp.result == null) {
         // No session was made: drop any bot choice so it can't carry into a
-        // later launch, and let Confirm work again.
+        // later launch.
         PlayWithBotIntent.consume(activity.activityId);
-        _confirmed = false;
       }
 
       if (!resp.isError && resp.result != null) {

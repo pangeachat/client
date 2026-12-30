@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.486490",
+    "@@last_modified": "2026-12-30 10:03:01.521047",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10107,5 +10107,6 @@
     "xpKindVoiceMessages": "Spraakberichten",
     "xpKindCalls": "Spraak-/videogesprekken",
     "xpKindPracticeExercises": "Oefeningen",
-    "openCanDoPage": "Open {canDo}-pagina"
+    "openCanDoPage": "Open {canDo}-pagina",
+    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren."
 }

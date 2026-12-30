@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-29 12:25:07.526565",
+    "@@last_modified": "2026-12-30 10:02:58.025448",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10595,5 +10595,6 @@
     "xpKindVoiceMessages": "Hlasové zprávy",
     "xpKindCalls": "Hlasové/video hovory",
     "xpKindPracticeExercises": "Cvičení",
-    "openCanDoPage": "Otevřít stránku {canDo}"
+    "openCanDoPage": "Otevřít stránku {canDo}",
+    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči."
 }

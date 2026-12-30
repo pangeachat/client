@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-29 12:25:12.202370",
+    "@@last_modified": "2026-12-30 10:03:01.230419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Дуут мессеж",
     "xpKindCalls": "Дуут/видео дуудлага",
     "xpKindPracticeExercises": "Дасгал ажил",
-    "openCanDoPage": "{canDo} хуудсыг нээх"
+    "openCanDoPage": "{canDo} хуудсыг нээх",
+    "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй."
 }

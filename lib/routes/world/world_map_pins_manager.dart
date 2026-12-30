@@ -606,12 +606,12 @@ class WorldMapPinsManager {
       ]);
       // Rooms the learner is already in flow through the client.rooms path, so
       // drop those from the module's course-wide result.
-      final summaries = <String, RoomSummaryResponse>{
+      final summaries = client.openToInvitees({
         for (final entry in (courseSessions ?? const {}).entries)
           if (client.getRoomById(entry.key)?.membership != Membership.join)
             entry.key: entry.value,
         ...invitedPreviews,
-      };
+      });
 
       if (summaries.isEmpty) {
         if (courseSessions == null) return; // failed read — keep stale previews

@@ -3495,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-29 12:25:06.821905",
+    "@@last_modified": "2026-12-30 10:02:55.396701",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10121,5 +10121,6 @@
     "xpKindVoiceMessages": "Галасавыя паведамленні",
     "xpKindCalls": "Галасавыя/відэа званкі",
     "xpKindPracticeExercises": "Практыкаванні",
-    "openCanDoPage": "Адкрыць старонку {canDo}"
+    "openCanDoPage": "Адкрыць старонку {canDo}",
+    "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў."
 }

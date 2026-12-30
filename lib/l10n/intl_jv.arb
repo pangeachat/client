@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-29 12:25:10.552171",
+    "@@last_modified": "2026-12-30 10:03:00.062167",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Pesen swara",
     "xpKindCalls": "Telpon swara/video",
     "xpKindPracticeExercises": "Latihan praktik",
-    "openCanDoPage": "Bukak kaca {canDo}"
+    "openCanDoPage": "Bukak kaca {canDo}",
+    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar."
 }

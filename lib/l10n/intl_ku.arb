@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-29 12:25:11.297595",
+    "@@last_modified": "2026-12-30 10:03:00.193481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "نامە دەنگییەکان",
     "xpKindCalls": "پەیوەندییە دەنگی/ڤیدیۆییەکان",
     "xpKindPracticeExercises": "ڕاهێنانە پراکتیکییەکان",
-    "openCanDoPage": "پەڕەی {canDo} بکەرەوە"
+    "openCanDoPage": "پەڕەی {canDo} بکەرەوە",
+    "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.884083",
+    "@@last_modified": "2026-12-30 10:03:02.218579",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11045,5 +11045,6 @@
     "xpKindVoiceMessages": "Mensagens de voz",
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercícios de prática",
-    "openCanDoPage": "Abrir página {canDo}"
+    "openCanDoPage": "Abrir página {canDo}",
+    "sessionClosedToNewPlayers": "Tarde demais! Esta sessão não pode aceitar novos jogadores."
 }

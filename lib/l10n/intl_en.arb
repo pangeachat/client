@@ -6759,6 +6759,10 @@
         "description": "Title of the dialog telling a student they graduated from a Protected course."
     },
     "sessionFinished": "Too late! This activity has finished.",
+    "sessionClosedToNewPlayers": "Too late! This session can't take new players.",
+    "@sessionClosedToNewPlayers": {
+        "description": "Shown on an activity's page in place of Join when the learner opened a session (from a ping, a notification or a link) that nobody new can join, even though it may still show empty seats."
+    },
     "graduatedFromCourse": "You graduated from {course}",
     "@graduatedFromCourse": {
         "description": "Title of the notice telling a student they graduated from a Protected course. {course} is the course's name.",

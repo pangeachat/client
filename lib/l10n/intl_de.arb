@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-29 12:25:07.887835",
+    "@@last_modified": "2026-12-30 10:02:56.225232",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10094,5 +10094,6 @@
     "xpKindVoiceMessages": "Sprachnachrichten",
     "xpKindCalls": "Sprach-/Videoanrufe",
     "xpKindPracticeExercises": "Übungsaufgaben",
-    "openCanDoPage": "{canDo}-Seite öffnen"
+    "openCanDoPage": "{canDo}-Seite öffnen",
+    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen."
 }

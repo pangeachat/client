@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-29 12:25:08.849444",
+    "@@last_modified": "2026-12-30 10:02:57.763823",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "વોઇસ મેસેજ",
     "xpKindCalls": "વોઇસ/વિડિયો કૉલ્સ",
     "xpKindPracticeExercises": "પ્રેક્ટિસ કસરતો",
-    "openCanDoPage": "{canDo} પેજ ખોલો"
+    "openCanDoPage": "{canDo} પેજ ખોલો",
+    "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી."
 }

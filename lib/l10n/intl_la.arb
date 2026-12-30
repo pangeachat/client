@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-29 12:25:11.167433",
+    "@@last_modified": "2026-12-30 10:03:00.445316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Nuntii vocis",
     "xpKindCalls": "Voces/video vocat",
     "xpKindPracticeExercises": "Exercitationes practicae",
-    "openCanDoPage": "Aperi paginam {canDo}"
+    "openCanDoPage": "Aperi paginam {canDo}",
+    "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest."
 }

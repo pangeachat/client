@@ -422,6 +422,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// seat, so the page can't offer one.
   bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
 
+  /// The preview hasn't said yet whether the session a ping, a push or a
+  /// link led to can still be joined, so the page can't offer a seat in it.
+  bool get awaitingLinkedSession =>
+      widget.roomId != null &&
+      activityRoom?.membership != Membership.join &&
+      !_sessionReadEnded;
+
   /// The session this learner is invited to has finished. Only the preview
   /// can say, because an invite's local state carries no roles. Finished is
   /// asked apart from full, since a finished session can still have a seat
@@ -434,6 +441,20 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// for every joined course's — so a pin the map showed joinable always finds
   /// its session here, never a green pin that dead-ends at Start (#9026).
   Room? get _sessionScope => widget.scopeSessionsToCourse ? courseParent : null;
+
+  /// Whether nobody new can join the session on show
+  /// ([RoomSummaryResponse.closedToNewMembers]), as of the page's last read.
+  bool get sessionClosedToNewMembers {
+    final roomId = widget.roomId;
+    return roomId != null &&
+        _roomSummariesModel.getRoomSummary(roomId)?.closedToNewMembers == true;
+  }
+
+  /// Whether a ping, a push or a link led to a session this learner cannot
+  /// join: closed to new members, and they hold no invite to it (the page's
+  /// read clears the mark for an invitee, [openToInvitees]).
+  bool get linkedSessionClosed =>
+      sessionClosedToNewMembers && activityRoom?.membership != Membership.join;
 
   Map<String, ActivityRoleModel> get assignedRoles {
     final roomId = widget.roomId;
@@ -609,7 +630,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     // Written first, so the join list below is that same read scoped to the
     // course in context (#9026).
     if (courseSpaceIds.isNotEmpty) {
-      DiscoveredSessionsCache.instance.updateActivity(activityId, results[0]);
+      DiscoveredSessionsCache.instance.updateActivity(
+        activityId,
+        client.openToInvitees(results[0]),
+      );
     }
     // Opened from a course, the join list offers only the sessions that
     // course lists ([_sessionScope]); a bare pin or link offers every joined
@@ -628,10 +652,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       inScope: {...courseSessions.keys, ...results[1].keys},
       l1Code: l1Code,
     );
-    final summaries = ActivitySessionSummariesModel({
-      ...courseSessions,
-      ...results[1],
-    }, activityId: activityId);
+    final summaries = ActivitySessionSummariesModel(
+      client.openToInvitees({...courseSessions, ...results[1]}),
+      activityId: activityId,
+    );
     if (!_stillShows(activityId, roomId)) return summaries;
     setState(() {
       _roomSummariesModel = summaries;
@@ -881,7 +905,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       final total = activity?.roles.length ?? 0;
       final canSelectRole = assigned < total;
 
-      if (!canSelectRole || invitedSessionFinished) {
+      if (!canSelectRole || invitedSessionFinished || linkedSessionClosed) {
         return SessionState.selectedSessionFull;
       }
 
@@ -1048,7 +1072,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     // empty or still-loading surface.
     final state = _sessionState;
     if (state == SessionState.selectRole &&
-        !awaitingInvitedSession &&
+        !awaitingLinkedSession &&
         _tutorials.isPending(TutorialEnum.activityRoles) &&
         _targetOnScreen(TutorialTargetIds.activityRolesList)) {
       _requestOrResume(TutorialSequences.activityRolesSequence);

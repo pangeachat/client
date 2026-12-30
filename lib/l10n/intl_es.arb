@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-29 12:25:07.958616",
+    "@@last_modified": "2026-12-30 10:02:56.627514",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8380,5 +8380,6 @@
     "xpKindVoiceMessages": "Mensajes de voz",
     "xpKindCalls": "Llamadas de voz/video",
     "xpKindPracticeExercises": "Ejercicios de práctica",
-    "openCanDoPage": "Abrir página de {canDo}"
+    "openCanDoPage": "Abrir página de {canDo}",
+    "sessionClosedToNewPlayers": "¡Demasiado tarde! Esta sesión no puede aceptar nuevos jugadores."
 }

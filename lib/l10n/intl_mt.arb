@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-29 12:25:12.068882",
+    "@@last_modified": "2026-12-30 10:03:01.601319",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2761,5 +2761,6 @@
     "xpKindVoiceMessages": "Messaġġi bil-vuċi",
     "xpKindCalls": "Sejħiet bil-vuċi/video",
     "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
-    "openCanDoPage": "Iftaħ il-paġna {canDo}"
+    "openCanDoPage": "Iftaħ il-paġna {canDo}",
+    "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda."
 }

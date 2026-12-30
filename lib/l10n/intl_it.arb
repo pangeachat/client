@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.945537",
+    "@@last_modified": "2026-12-30 10:03:00.010148",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10180,5 +10180,6 @@
     "xpKindVoiceMessages": "Messaggi vocali",
     "xpKindCalls": "Chiamate vocali/video",
     "xpKindPracticeExercises": "Esercizi pratici",
-    "openCanDoPage": "Apri la pagina {canDo}"
+    "openCanDoPage": "Apri la pagina {canDo}",
+    "sessionClosedToNewPlayers": "Troppo tardi! Questa sessione non può accettare nuovi giocatori."
 }

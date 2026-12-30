@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.299740",
+    "@@last_modified": "2026-12-30 10:03:01.409025",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10164,5 +10164,6 @@
     "xpKindVoiceMessages": "Talemeldinger",
     "xpKindCalls": "Tale-/videoanrop",
     "xpKindPracticeExercises": "Øvelser",
-    "openCanDoPage": "Åpne {canDo}-side"
+    "openCanDoPage": "Åpne {canDo}-side",
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
 }

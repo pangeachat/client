@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-29 12:25:25.832118",
+    "@@last_modified": "2026-12-30 10:03:02.382530",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11077,5 +11077,6 @@
     "xpKindVoiceMessages": "Голосовые сообщения",
     "xpKindCalls": "Голосовые/видеозвонки",
     "xpKindPracticeExercises": "Практические упражнения",
-    "openCanDoPage": "Открыть страницу {canDo}"
+    "openCanDoPage": "Открыть страницу {canDo}",
+    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков."
 }
