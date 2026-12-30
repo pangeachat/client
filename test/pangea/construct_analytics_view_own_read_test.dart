@@ -99,6 +99,21 @@ void main() {
     expect(page(tester).loadingAnalytics, isFalse);
   });
 
+  testWidgets('a word opened after start-up draws no spinner first', (
+    tester,
+  ) async {
+    analytics.initializing = false;
+    await tester.pumpWidget(_app(analytics, word));
+    // One frame: the page is built in it, and nothing it waits on through a
+    // future can have answered yet.
+    await tester.pump(_textLoad);
+    // The detail view's own content needs the whole app behind it and fails
+    // to build here. Only that the page hands over to it is under test.
+    tester.takeException();
+
+    expect(find.byType(VocabDetailsView), findsOneWidget);
+  });
+
   testWidgets('a word opened while analytics start is shown when they finish', (
     tester,
   ) async {
