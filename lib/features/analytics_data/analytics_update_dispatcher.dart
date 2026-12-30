@@ -19,7 +19,15 @@ class LevelUpdate {
   final int prevLevel;
   final int newLevel;
 
-  const LevelUpdate({required this.prevLevel, required this.newLevel});
+  /// The short code of the language that levelled up. Not always the
+  /// learner's target language: see [LevelUpEvent.language].
+  final String language;
+
+  const LevelUpdate({
+    required this.prevLevel,
+    required this.newLevel,
+    required this.language,
+  });
 }
 
 class AnalyticsUpdate {
@@ -233,7 +241,7 @@ class AnalyticsUpdateDispatcher {
   void _dispatch(AnalyticsUpdateEvent event) {
     switch (event) {
       case final LevelUpEvent e:
-        _onLevelUp(e.from, e.to);
+        _onLevelUp(e.from, e.to, e.language);
         break;
       case final MorphUnlockedEvent e:
         _onUnlockMorphLemmas(e.unlocked, e.targetId);
@@ -250,9 +258,17 @@ class AnalyticsUpdateDispatcher {
     }
   }
 
-  void _onLevelUp(final int lowerLevel, final int upperLevel) {
+  void _onLevelUp(
+    final int lowerLevel,
+    final int upperLevel,
+    final String language,
+  ) {
     levelUpdateStream.add(
-      LevelUpdate(prevLevel: lowerLevel, newLevel: upperLevel),
+      LevelUpdate(
+        prevLevel: lowerLevel,
+        newLevel: upperLevel,
+        language: language,
+      ),
     );
   }
 
