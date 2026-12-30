@@ -739,9 +739,11 @@ void main() {
       xp: 150,
     );
     final levels = <int>[];
-    service.updateDispatcher.levelUpdateStream.stream.listen(
-      (update) => levels.add(update.newLevel),
-    );
+    final levelLanguages = <String>[];
+    service.updateDispatcher.levelUpdateStream.stream.listen((update) {
+      levels.add(update.newLevel);
+      levelLanguages.add(update.language);
+    });
     final records = [for (var goal = 1; goal <= 8; goal++) record(goal)];
     final level = DerivedAnalyticsDataModel.calculateLevelWithXp(8 * 150);
 
@@ -762,6 +764,9 @@ void main() {
     expect(stats.level, level);
     expect(level, greaterThan(1));
     expect(levels, [level]);
+    expect(levelLanguages, [
+      testLang,
+    ], reason: 'the level badge celebrates only its own language (#10398)');
     expect(
       (api.puts.last['analytics'] as Map)[testLang]['level'],
       level,
