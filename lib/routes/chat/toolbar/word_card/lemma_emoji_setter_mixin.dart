@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -43,15 +45,23 @@ mixin LemmaEmojiSetter {
     );
   }
 
+  /// How long a practice pick waits for its emoji to be saved.
+  static const Duration savePickLimit = Duration(seconds: 10);
+
   /// Claims [constructId]'s emoji XP and runs [save], and returns whether the
   /// emoji was saved and whether this pick earns the XP. A pick that is not
   /// saved gives its claim back, so the word can be offered, and earn, again.
+  ///
+  /// Past [savePickLimit] the pick counts as not saved, but the save may still
+  /// land. The claim is kept until it ends, and [onSavedLate] runs if it
+  /// lands, so that the word's one-time XP is not lost.
   static Future<({bool saved, bool earns})> saveEmojiPick(
     ConstructIdentifier constructId, {
     required String accountId,
     required String language,
     required bool alreadySet,
     required Future<bool> Function() save,
+    required Future<void> Function() onSavedLate,
   }) async {
     final claimed = claimEmojiXP(
       constructId,
@@ -59,19 +69,36 @@ mixin LemmaEmojiSetter {
       language: language,
       alreadySet: alreadySet,
     );
-    var saved = false;
+    var late = false;
+
+    /// The save to its end, whenever that is; never an error.
+    Future<bool> settle() async {
+      var saved = false;
+      try {
+        saved = await save();
+        if (saved && late && claimed) await onSavedLate();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }
+      if (claimed && !saved) {
+        _claimedEmojiXP.remove(
+          '$accountId|$language|${constructId.storageKey}',
+        );
+      }
+      return saved;
+    }
+
     try {
-      saved = await save().timeoutNamed(
-        const Duration(seconds: 10),
+      final saved = await settle().timeoutNamed(
+        savePickLimit,
         'save emoji pick',
       );
-    } catch (e, s) {
+      return (saved: saved, earns: claimed && saved);
+    } on TimeoutException catch (e, s) {
+      late = true;
       ErrorHandler.logError(e: e, s: s, data: {});
+      return (saved: false, earns: false);
     }
-    if (claimed && !saved) {
-      _claimedEmojiXP.remove('$accountId|$language|${constructId.storageKey}');
-    }
-    return (saved: saved, earns: claimed && saved);
   }
 
   /// Whether the learner has given [constructId] an emoji, counting one chosen

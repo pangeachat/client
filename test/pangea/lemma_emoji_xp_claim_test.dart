@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -63,12 +65,14 @@ void main() {
       ConstructIdentifier id,
       Future<bool> Function() save, {
       bool alreadySet = false,
+      Future<void> Function()? onSavedLate,
     }) => LemmaEmojiSetter.saveEmojiPick(
       id,
       accountId: '@alex:staging',
       language: 'es',
       alreadySet: alreadySet,
       save: save,
+      onSavedLate: onSavedLate ?? () async => fail('was not late'),
     );
     test('that is saved earns once', () async {
       final id = idFor('cantar');
@@ -86,6 +90,35 @@ void main() {
       }
       expect(await pick(id, () async => true), (saved: true, earns: true));
     });
+
+    for (final lands in [true, false]) {
+      testWidgets(
+        'that outlasts the wait ${lands ? 'earns if' : 'can earn again if not'} '
+        'saved in the end',
+        (tester) async {
+          final id = idFor('late $lands');
+          final save = Completer<bool>();
+          var late = 0;
+          ({bool saved, bool earns})? result;
+          unawaited(
+            pick(
+              id,
+              () => save.future,
+              onSavedLate: () async => late++,
+            ).then((r) => result = r),
+          );
+          await tester.pump(LemmaEmojiSetter.savePickLimit);
+          expect(result, (saved: false, earns: false));
+          // Undecided, so another pick must not earn as well.
+          expect(claim(id), isFalse);
+
+          save.complete(lands);
+          await tester.pump();
+          expect(late, lands ? 1 : 0);
+          expect(claim(id), !lands);
+        },
+      );
+    }
 
     test('that is not saved leaves an earlier claim alone', () async {
       final id = idFor('nadar');

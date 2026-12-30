@@ -557,23 +557,22 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       // A word's emoji earns once, so one given on its word card since the
       // session was picked has already earned.
       final language = _l2!.langCodeShort;
+      // For an emoji saved once its exercise is gone: the word has its emoji,
+      // so this is its one chance to earn.
+      final emojiUses = uses;
+      Future<void> earnAlone() => _analyticsController
+          .addCompletedExerciseAnalytics(emojiUses, null, language);
       final pick = await LemmaEmojiSetter.saveEmojiPick(
         word,
         accountId: MatrixState.pangeaController.matrixState.client.userID ?? '',
         language: language,
         alreadySet: word.userSetEmoji != null,
         save: () => _analyticsController.saveEmoji(word, choiceContent),
+        onSavedLate: earnAlone,
       );
-      // Flagged, or the session replaced, while the emoji was being saved. The
-      // word has its emoji, so this is its one chance to earn.
+      // Flagged, or the session replaced, while the emoji was being saved.
       if (!identical(practiceExercise, exercise)) {
-        if (pick.earns) {
-          await _analyticsController.addCompletedExerciseAnalytics(
-            uses,
-            null,
-            language,
-          );
-        }
+        if (pick.earns) await earnAlone();
         return;
       }
       // Not saved: it earns nothing, and a spare takes its place, as for any

@@ -114,7 +114,7 @@ void main() {
         {_error, _name},
       );
 
-      expect(s.practiceTargets.length, 15);
+      expect(s.practiceTargets.length, 20);
       final planned = typesOf(s).take(10);
       expect(planned.where((t) => t == _error).length, 5);
       expect(planned.where((t) => t == _name).length, 5);
@@ -127,9 +127,9 @@ void main() {
         {_error, _name},
       );
 
-      expect(s.practiceTargets.length, 15);
+      expect(s.practiceTargets.length, 17);
       expect(typesOf(s).where((t) => t == _error).length, 2);
-      expect(typesOf(s).where((t) => t == _name).length, 13);
+      expect(typesOf(s).where((t) => t == _name).length, 15);
     });
 
     test('a type turned off is left out', () {
