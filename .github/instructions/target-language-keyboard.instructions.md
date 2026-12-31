@@ -1,6 +1,7 @@
 ---
 applyTo: "lib/features/keyboards/**,lib/routes/chat/chat_input_bar.dart,lib/routes/chat/composer_keyboard_context.dart,lib/routes/chat/input_bar.dart,lib/routes/chat/keyboard_prompt_banner.dart,lib/routes/settings/settings_learning/enable_autocorrect_dialog.dart,lib/routes/settings/settings_learning/autocorrect_settings_tile.dart,pangea_packages/keyboard_languages/**,pangea_packages/text_input_context/**"
 description: "How the app helps a learner set up and use a keyboard for their target language: how the app detects one, how the keyboard switches to that language on each platform, the prompts to add or switch to one, and the autocorrect setting's defaults."
+public: true
 ---
 
 # Target Language Keyboard (Client)
@@ -31,13 +32,13 @@ A learner who still has something to set up sees a prompt above the composer, a 
 
 A prompt goes away by itself once the learner has done what it asks. The learner can also dismiss it, which is remembered on that device for that target language, so a new target language asks again.
 
-The prompt to add a keyboard has a button that opens a dialog with the steps. No dialog opens on its own, and nothing is added to the row the learner types in, the most crowded part of a narrow screen. On Android the dialog leads to the device's keyboard settings. On iOS it can only open the Settings app and list the path, like the [read-aloud voice popup](message-read-aloud.instructions.md), because Apple offers no public link to keyboard settings and using the private one risks App Store rejection.
+The prompt to add a keyboard has a button that opens a dialog with the steps. No dialog opens on its own, and nothing is added to the row the learner types in<!-- private -->, the most crowded part of a narrow screen<!-- /private -->. On Android the dialog leads to the device's keyboard settings. On iOS it can only open the Settings app and list the path, like the [read-aloud voice popup](message-read-aloud.instructions.md)<!-- private -->, because Apple offers no public link to keyboard settings and using the private one risks App Store rejection<!-- /private -->.
 
-The prompts are advice, and a learner can type on any keyboard. When the app cannot tell which keyboards a learner has, it shows no prompt: a missed prompt costs one learner some autocorrect, while a wrong one bothers every learner on that kind of device. That is why web has no prompts.
+The prompts are advice, and a learner can type on any keyboard. When the app cannot tell which keyboards a learner has, it shows no prompt<!-- private -->: a missed prompt costs one learner some autocorrect, while a wrong one bothers every learner on that kind of device<!-- /private -->. That is why web has no prompts.
 
 ## When autocorrect turns on
 
-The learner's autocorrect setting (`enableAutocorrect`) allows the device's keyboard to autocorrect in the composer. Its default depends on the device:
+The learner's autocorrect setting<!-- private --> (`enableAutocorrect`)<!-- /private --> allows the device's keyboard to autocorrect in the composer. Its default depends on the device:
 
 - **Android**: on, because the app can tell the keyboard which language to correct in.
 - **iOS**: off until the app has seen the learner using a keyboard for the target language in the composer, then on. With only an English keyboard, autocorrect could turn the learner's Spanish into English, and being shown a prompt does not mean the learner acted on it.
