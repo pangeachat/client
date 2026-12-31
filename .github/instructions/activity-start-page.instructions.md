@@ -32,7 +32,7 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 
 ## The CTA row
 
-- **In a session**: once full, opening goes straight to the chat; until then Continue to its waiting room<!-- private -->, nothing to start or join<!-- /private -->.
+- **In a session**: once full, opening goes straight to the chat; until then Continue to its waiting room<!-- private -->, in place of the start and join buttons; the open sessions list stays at full<!-- /private -->.
 - **Two players**: equal tiles, Play with Pangea Bot (always the learner's own session) and Play with others<!-- private -->, on the right for a right thumb<!-- /private -->.
 - **Three or more**: Join open session when one waits, else Start.
 - **Picking a role**: the goals sit above the buttons as centred diamonds over the next goal; a tap opens the list upward, role cards still in view. The gold XP each pays shows in the learner's current language<!-- private -->, above the diamonds on a narrow phone so they stay full size<!-- /private -->.

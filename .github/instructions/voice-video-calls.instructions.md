@@ -16,9 +16,7 @@ Two learners in a direct chat can talk by voice or video, and each person's spee
 2. A call rings the other person's devices, even a locked phone; unanswered, it becomes "Missed call".
 3. Leaving the chat mid-call keeps the call, as a floating tile.
 4. Afterwards the chat shows one card and a transcript that reads like the chat.
-<!-- private -->
-5. Calls are recorded and saved for learning; the privacy policy says so, and the call screen shows no notice.
-<!-- /private -->
+5. Calls are recorded and saved for learning; the privacy policy says so<!-- private -->, and the call screen shows no notice<!-- /private -->.
 
 ## Decisions
 
@@ -50,24 +48,25 @@ Decision; reason. Who re-decides is unassigned throughout.
 - One card per call when either side survived, worded the same in the chat list; a call both people reloaded out of leaves none<!-- private --> ([.github#410](https://github.com/pangeachat/.github/issues/410))<!-- /private -->.
 - Talk time (card, analytics) excludes stretches nobody could hear; the on-screen length does not.
 
-<!-- private -->
 ### Recording
 
-- Each device records only its own speaker, after echo cancellation, so nobody is credited with another's voice.
+- Each device records only its own speaker<!-- private -->, after echo cancellation<!-- /private -->, so nobody is credited with another's voice.
 - Nothing is recorded while ringing, while the other person is gone or offline, or while muted.
-- One device per account records, so speech never counts twice; a call moved between devices has two recordings.
+- One device per account records, so speech never counts twice<!-- private -->; a call moved between devices has two recordings<!-- /private -->.
+<!-- private -->
 - Silence is not transcribed; providers invent words for it ([call-silence-trim-design](call-silence-trim-design.instructions.md)).
 - The call screen shows no recording notice; the privacy policy says that calls are recorded and who can hear them.
-- Call audio, never video, is saved like a voice message, with the same retention; unsent, it waits on the device, even on web.
-- A whole-call recording is shown only when every piece is accounted for.
 <!-- /private -->
+- Call audio, never video, is saved in the chat like a voice message<!-- private -->, with the same retention; unsent, it waits on the device, even on web<!-- /private -->.
+- Both people in the call can play the recordings, with or without Pro. When the call is part of an activity, everyone in the session and the course's teachers can too.
+- A whole-call recording is shown only when every piece is accounted for.
 
 ### The transcript
 
 <!-- private -->
 - The saved recording is transcribed after the call, live transcription is the fallback, and each side succeeds or fails alone.
 <!-- /private -->
-- Transcription is paid: a subscriber's app also fills in the other person's side. With no subscriber nothing is transcribed<!-- private -->, though audio is kept<!-- /private -->; others see a locked placeholder.
+- Transcription is paid: a subscriber's app also fills in the other person's side. With no subscriber nothing is transcribed, though the audio is kept; anyone without Pro sees a locked placeholder.
 - Each side may use either of its speaker's languages<!-- private -->, fixed at call start; others usually come back empty<!-- /private -->.
 <!-- private -->
 - Only the two chat members get a section, so a forged card cannot add a speaker.
