@@ -21,10 +21,18 @@ class DevicesSettings extends StatefulWidget {
 }
 
 class DevicesSettingsController extends State<DevicesSettings> {
-  List<Device>? devices;
+  /// The account's devices, split and sorted once per load: an account can
+  /// have thousands, and every visible row reads them.
+  ({Device? thisDevice, List<Device> others})? devices;
+
   Future<bool> loadUserDevices(BuildContext context) async {
     if (devices != null) return true;
-    devices = await Matrix.of(context).client.getDevices();
+    final loaded = await Matrix.of(context).client.getDevices() ?? [];
+    devices = (
+      thisDevice: loaded.firstWhereOrNull(_isOwnDevice),
+      others: loaded.whereNot(_isOwnDevice).toList()
+        ..sort((a, b) => (b.lastSeenTs ?? 0).compareTo(a.lastSeenTs ?? 0)),
+    );
     return true;
   }
 
@@ -52,6 +60,9 @@ class DevicesSettingsController extends State<DevicesSettings> {
     }
   }
 
+  @visibleForTesting
+  static const removeBatchSize = 100;
+
   void removeDevicesAction(List<Device> devices) async {
     final client = Matrix.of(context).client;
 
@@ -74,18 +85,31 @@ class DevicesSettingsController extends State<DevicesSettings> {
       return;
     }
     final matrix = Matrix.of(context);
-    final deviceIds = <String>[];
-    for (final userDevice in devices) {
-      deviceIds.add(userDevice.deviceId);
-    }
+    final deviceIds = devices.map((device) => device.deviceId).toList();
 
+    // The homeserver records each removal in every room of the account, so
+    // thousands in one request outlast the request timeout. It accepts the
+    // same sign-in confirmation for every batch, so the user is asked once.
+    var removed = 0;
     await showFutureLoadingDialog(
       context: context,
       delay: false,
-      future: () => matrix.client.uiaRequestBackground(
-        (auth) => matrix.client.deleteDevices(deviceIds, auth: auth),
-      ),
+      futureWithProgress: (setProgress) => matrix.client.uiaRequestBackground((
+        auth,
+      ) async {
+        // The first batch is refused until the user confirms, and then
+        // this runs again; it goes on from what is already removed.
+        while (removed < deviceIds.length) {
+          final batch = deviceIds.skip(removed).take(removeBatchSize).toList();
+          await matrix.client.deleteDevices(batch, auth: auth);
+          removed += batch.length;
+          if (removed < deviceIds.length) {
+            setProgress(removed / deviceIds.length);
+          }
+        }
+      }),
     );
+    if (!mounted) return;
     reload();
   }
 
@@ -158,11 +182,9 @@ class DevicesSettingsController extends State<DevicesSettings> {
   bool _isOwnDevice(Device userDevice) =>
       userDevice.deviceId == Matrix.of(context).client.deviceID;
 
-  Device? get thisDevice => devices!.firstWhereOrNull(_isOwnDevice);
+  Device? get thisDevice => devices!.thisDevice;
 
-  List<Device> get notThisDevice => List<Device>.from(devices!)
-    ..removeWhere(_isOwnDevice)
-    ..sort((a, b) => (b.lastSeenTs ?? 0).compareTo(a.lastSeenTs ?? 0));
+  List<Device> get notThisDevice => devices!.others;
 
   @override
   Widget build(BuildContext context) => DevicesSettingsView(this);
