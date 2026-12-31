@@ -106,6 +106,54 @@ void main() {
     expect(ended, 0);
   });
 
+  // A choice's XP anchor is named after the choice alone, so a choice the next
+  // exercise repeats has the same one.
+  for (final repeated in ['a', 'b']) {
+    testWidgets('focus goes to the first choice when the next exercise '
+        'repeats choice $repeated', (tester) async {
+      Future<void> pumpChoices(
+        String exercise,
+        List<String> choices, {
+        bool complete = false,
+      }) => tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: PracticeExerciseFocus(
+              exercise: exercise,
+              isComplete: complete,
+              child: PracticeFocusTarget.choices(
+                child: Column(
+                  children: [
+                    for (final choice in choices)
+                      GameChoiceCard(
+                        key: ValueKey('$exercise$choice'),
+                        targetId: 'repeated-$choice',
+                        onPressed: () => picked.add('$exercise$choice'),
+                        isCorrect: true,
+                        isEnabled: !complete,
+                        child: Text('$exercise$choice'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await pumpChoices('1', ['a', 'b']);
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(picked, ['1a']);
+      await pumpChoices('1', ['a', 'b'], complete: true);
+      await tester.pump();
+
+      await pumpChoices('2', ['c', 'd', repeated]);
+      await tester.pump();
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(picked, ['1a', '2c']);
+    });
+  }
+
   testWidgets('focus goes from an answer to Continue, then on', (tester) async {
     await pump(tester, exercise: '1', hasContinue: true);
     await tabToSecond(tester);

@@ -145,6 +145,10 @@ class _GameChoiceCardState extends State<GameChoiceCard>
       key: anchor.key,
       link: anchor.link,
       child: HoverBuilder(
+        // The anchor is named after the choice alone, so an exercise that
+        // repeats a choice takes over its anchor. It must not take over what
+        // is inside, whose place in the focus order is the old card's.
+        key: ObjectKey(this),
         builder: (context, hovered) => SizedBox(
           width: widget.shrinkWrap ? null : double.infinity,
           height: widget.shrinkWrap ? null : widget.height,
