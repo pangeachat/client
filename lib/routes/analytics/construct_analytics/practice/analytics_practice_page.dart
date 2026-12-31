@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -401,7 +402,11 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
   /// The start page's slider, as it moves: the page follows at once, and the
   /// first exercise waits for [saveSize], or for Start.
   void setSize(int size) {
-    if (size == session.session?.plannedSize) return;
+    // The slider's last step can ask for more than there is material for.
+    final current = session.session;
+    if (current != null && min(size, current.maxSize) == current.plannedSize) {
+      return;
+    }
     _sizeMoved = true;
     PracticeSessionHolder.instance.markInteraction();
     session.resize(size);

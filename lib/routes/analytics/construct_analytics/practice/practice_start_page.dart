@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -15,6 +17,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_emojis.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_settled.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_timer_widget.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 
 /// What a fresh practice session shows before its clock starts: how many
@@ -30,6 +33,10 @@ class PracticeStartPage extends StatelessWidget {
   final int size;
   final int maxSize;
   final int maxXp;
+
+  /// The time goal: the longest it can take and still earn the speed bonus,
+  /// which the XP goal, [maxXp], counts on.
+  final int secondsForBonus;
   final ValueChanged<int> onSizeChanged;
   final ValueChanged<int> onSizeChosen;
 
@@ -61,6 +68,7 @@ class PracticeStartPage extends StatelessWidget {
     required this.size,
     required this.maxSize,
     required this.maxXp,
+    required this.secondsForBonus,
     required this.onSizeChanged,
     required this.onSizeChosen,
     required this.emojiWords,
@@ -141,11 +149,14 @@ class PracticeStartPage extends StatelessWidget {
         _ => l10n.meaning,
       };
 
-  /// How many exercises to practise, over the most XP they can pay. With no
-  /// more to offer than the least the slider allows, it is dimmed.
+  /// How many exercises to practise, in steps of ten and then all there are,
+  /// over the goals for them: the time that earns the speed bonus, and the most
+  /// XP they can pay (Will, 2026-12-30). With no more than one step to offer,
+  /// it is dimmed.
   Widget _sizeSlider(ThemeData theme, L10n l10n) {
-    const least = AnalyticsPracticeConstants.minGroupSize;
-    final adjustable = maxSize > least;
+    const step = AnalyticsPracticeConstants.groupSizeStep;
+    final steps = (maxSize / step).ceil();
+    final adjustable = steps > 1;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: MergeSemantics(
@@ -155,26 +166,38 @@ class PracticeStartPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Slider(
-                min: least.toDouble(),
-                max: (adjustable ? maxSize : least + 1).toDouble(),
-                divisions: adjustable ? maxSize - least : null,
+                min: adjustable ? 1.0 : 0.0,
+                max: adjustable ? steps.toDouble() : 1.0,
+                divisions: adjustable ? steps - 1 : null,
                 value: adjustable
-                    ? size.clamp(least, maxSize).toDouble()
-                    : least + 1.0,
-                semanticFormatterCallback: (value) =>
-                    '${adjustable ? value.round() : count}',
+                    ? (size / step).ceil().clamp(1, steps).toDouble()
+                    : 1.0,
+                semanticFormatterCallback: (value) => adjustable
+                    ? '${min(value.round() * step, maxSize)}'
+                    : '$count',
                 onChanged: adjustable
-                    ? (value) => onSizeChanged(value.round())
+                    ? (value) => onSizeChanged(value.round() * step)
                     : null,
-                onChangeEnd: (value) => onSizeChosen(value.round()),
+                onChangeEnd: (value) => onSizeChosen(value.round() * step),
               ),
-              Text(
-                l10n.practiceMaxXp(maxXp),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.pangea.gold,
-                  fontWeight: FontWeight.bold,
-                ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 24.0,
+                children: [
+                  _goal(
+                    theme,
+                    icon: Icons.alarm,
+                    iconLabel: l10n.time,
+                    text: PracticeTimerWidget.formatTime(secondsForBonus),
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  _goal(
+                    theme,
+                    icon: Symbols.trophy,
+                    text: l10n.xpAmount(maxXp),
+                    color: theme.pangea.gold,
+                  ),
+                ],
               ),
             ],
           ),
@@ -182,6 +205,27 @@ class PracticeStartPage extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _goal(
+    ThemeData theme, {
+    required IconData icon,
+    String? iconLabel,
+    required String text,
+    required Color color,
+  }) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 6.0,
+    children: [
+      Icon(icon, size: 24.0, color: color, semanticLabel: iconLabel),
+      Text(
+        text,
+        style: theme.textTheme.titleMedium?.copyWith(
+          color: color,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ],
+  );
 
   static const double _tileSpacing = 12.0;
 
@@ -337,8 +381,8 @@ class PracticeStartPage extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(16.0),
           // Full width like an exercise's Continue, but filled in the primary
-          // colour, taller and with a play mark: it is the page's one action
-          // (Will, 2026-12-13).
+          // colour, taller and with the practice mark: it is the page's one
+          // action (Will, 2026-12-13 and 2026-12-30).
           child: SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
@@ -350,7 +394,7 @@ class PracticeStartPage extends StatelessWidget {
                 ),
                 elevation: 3.0,
               ),
-              icon: const Icon(Icons.play_arrow_rounded, size: 28.0),
+              icon: const Icon(Symbols.fitness_center, size: 24.0),
               label: Text(l10n.start),
             ),
           ),

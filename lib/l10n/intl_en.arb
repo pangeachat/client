@@ -4780,16 +4780,6 @@
             }
         }
     },
-    "practiceMaxXp": "Up to {xp} XP",
-    "@practiceMaxXp": {
-        "description": "Under the slider on the practice start page that sets how many exercises to do: the most XP a session that long can earn.",
-        "type": "String",
-        "placeholders": {
-            "xp": {
-                "type": "int"
-            }
-        }
-    },
     "practiceSizeSlider": "Number of exercises",
     "@practiceSizeSlider": {
         "description": "Screen-reader name for the slider on the practice start page that sets how many exercises to do."

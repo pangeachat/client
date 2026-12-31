@@ -10467,6 +10467,5 @@
     "selectEmoji": "Choisissez un émoji pour ce mot",
     "practiceEmojiChoice": "Choix d'émoji",
     "practiceEmojiAllChosen": "Vous avez déjà choisi des émojis pour ces mots",
-    "practiceMaxXp": "Jusqu'à {xp} XP",
     "practiceSizeSlider": "Nombre d'exercices"
 }

@@ -10627,6 +10627,5 @@
     "selectEmoji": "Välj en emoji för det här ordet",
     "practiceEmojiChoice": "Val av emoji",
     "practiceEmojiAllChosen": "Du har redan valt emojis för dessa ord",
-    "practiceMaxXp": "Upp till {xp} XP",
     "practiceSizeSlider": "Antal övningar"
 }

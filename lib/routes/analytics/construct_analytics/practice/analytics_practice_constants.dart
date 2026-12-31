@@ -4,11 +4,11 @@ class AnalyticsPracticeConstants {
   static const int bonusSecondsPerExercise = 6;
 
   /// How many exercises a session has until the learner picks another number
-  /// on the start page's slider, which runs from [minGroupSize] to
+  /// on the start page's slider, which moves in steps of [groupSizeStep] up to
   /// [maxGroupSize], or to as many as there is material for (Will,
   /// 2026-12-30).
   static const int practiceGroupSize = 10;
-  static const int minGroupSize = 5;
+  static const int groupSizeStep = 10;
   static const int maxGroupSize = 50;
 
   /// How many exercises are made ready ahead of the one on screen, so a long

@@ -98,8 +98,9 @@ class PracticeSkillsStore {
       );
       return AnalyticsPracticeConstants.practiceGroupSize;
     }
-    return stored.clamp(
-      AnalyticsPracticeConstants.minGroupSize,
+    const step = AnalyticsPracticeConstants.groupSizeStep;
+    return ((stored / step).ceil() * step).clamp(
+      step,
       AnalyticsPracticeConstants.maxGroupSize,
     );
   }

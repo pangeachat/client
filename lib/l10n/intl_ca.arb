@@ -10242,6 +10242,5 @@
     "selectEmoji": "Tria un emoji per a aquesta paraula",
     "practiceEmojiChoice": "Elecció d'emoji",
     "practiceEmojiAllChosen": "Ja has triat emojis per a aquestes paraules",
-    "practiceMaxXp": "Fins a {xp} XP",
     "practiceSizeSlider": "Nombre d'exercicis"
 }

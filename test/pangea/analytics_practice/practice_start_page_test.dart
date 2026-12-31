@@ -43,6 +43,7 @@ void main() {
             size: 8,
             maxSize: maxSize,
             maxXp: 56,
+            secondsForBonus: 138,
             onSizeChanged: sizes.add,
             onSizeChosen: chosen.add,
             emojiWords: const [],
@@ -75,22 +76,35 @@ void main() {
   });
 
   // Will, 2026-12-30.
-  testWidgets('the slider picks a size and the most XP shows under it', (
-    tester,
-  ) async {
-    await pump(tester);
-    expect(find.text('Up to 56 XP'), findsOneWidget);
+  testWidgets('the slider moves in tens, then to all there are, over the time '
+      'and XP goals', (tester) async {
+    await pump(tester, maxSize: 23);
+    expect(find.text('02:18'), findsOneWidget);
+    expect(find.text('56 XP'), findsOneWidget);
+    final slider = tester.widget<Slider>(find.byType(Slider));
+    expect(slider.divisions, 2);
+    expect(
+      [
+        for (final step in [1.0, 2.0, 3.0])
+          slider.semanticFormatterCallback!(step),
+      ],
+      ['10', '20', '23'],
+    );
 
-    await tester.drag(find.byType(Slider), const Offset(2000, 0));
+    await tester.tap(find.byType(Slider));
     expect(sizes.last, 20);
-    expect(chosen, hasLength(1));
+    await tester.drag(find.byType(Slider), const Offset(2000, 0));
+    expect(sizes.last, 30);
+    expect(chosen, [20, 30]);
   });
 
-  testWidgets('the slider is dimmed with no more words than its least', (
+  testWidgets('the slider is dimmed with no more than one step of words', (
     tester,
   ) async {
-    await pump(tester, maxSize: 5);
-    expect(tester.widget<Slider>(find.byType(Slider)).onChanged, isNull);
+    for (final maxSize in [4, 10]) {
+      await pump(tester, maxSize: maxSize);
+      expect(tester.widget<Slider>(find.byType(Slider)).onChanged, isNull);
+    }
   });
 
   testWidgets('Start spans the page at its foot', (tester) async {
@@ -298,6 +312,7 @@ void main() {
               size: 8,
               maxSize: 20,
               maxXp: 56,
+              secondsForBonus: 138,
               onSizeChanged: (_) {},
               onSizeChosen: (_) {},
               emojiWords: const [],

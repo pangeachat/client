@@ -10878,6 +10878,5 @@
     "selectEmoji": "この単語の絵文字を選択",
     "practiceEmojiChoice": "絵文字の選択",
     "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
-    "practiceMaxXp": "最大{xp} XP",
     "practiceSizeSlider": "問題数"
 }

@@ -77,6 +77,7 @@ void main() {
               size: session.plannedSize,
               maxSize: session.maxSize,
               maxXp: session.maxXp,
+              secondsForBonus: session.secondsForBonus,
               onSizeChanged: (_) {},
               onSizeChosen: (_) {},
               emojiWords: const [],

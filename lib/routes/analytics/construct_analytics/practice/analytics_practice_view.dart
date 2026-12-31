@@ -232,6 +232,7 @@ class AnalyticsPracticeView extends StatelessWidget {
             size: session.plannedSize,
             maxSize: session.maxSize,
             maxXp: session.maxXp,
+            secondsForBonus: session.secondsForBonus,
             onSizeChanged: controller.setSize,
             onSizeChosen: controller.saveSize,
             emojiWords: session.type == ConstructTypeEnum.vocab
