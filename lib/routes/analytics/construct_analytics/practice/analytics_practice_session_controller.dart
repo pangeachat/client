@@ -65,7 +65,7 @@ class PracticeSessionController {
     }
   }
 
-  /// No exercise loaded and none was done. Offline, what is missing is data
+  /// No exercise loaded. Offline, what is missing is data
   /// saved on this device, which only being online can add.
   Never _throwNothingLoaded(AnalyticsPracticeSessionModel session) {
     final error = _loadError;
@@ -278,7 +278,15 @@ class PracticeSessionController {
   Future<MultipleChoicePracticeExerciseModel?> _fetchExercise(
     MessagePracticeExerciseRequest req,
     Future Function(MultipleChoicePracticeExerciseModel) onFetch,
-  ) => loadUsable(req, _generateExercise, onFetch);
+  ) {
+    final generation = _generation;
+    return loadUsable(
+      req,
+      _generateExercise,
+      onFetch,
+      isCurrent: () => generation == _generation,
+    );
+  }
 
   /// How many of a word's messages a listening exercise tries. Each may cost
   /// a new audio request, and the learner may be waiting.
@@ -287,7 +295,8 @@ class PracticeSessionController {
   /// The exercise for [req], generated and with what it shows loaded by
   /// [onFetch]. A listening exercise whose message cannot be used tries the
   /// word's other messages, then becomes a meaning exercise for the word
-  /// (practice-exercises.instructions.md, "Loading").
+  /// (practice-exercises.instructions.md, "Loading"). Once [isCurrent] is
+  /// false the session was replaced, so nothing more is tried.
   @visibleForTesting
   static Future<MultipleChoicePracticeExerciseModel> loadUsable(
     MessagePracticeExerciseRequest req,
@@ -295,8 +304,9 @@ class PracticeSessionController {
       MessagePracticeExerciseRequest,
     )
     generate,
-    Future Function(MultipleChoicePracticeExerciseModel) onFetch,
-  ) async {
+    Future Function(MultipleChoicePracticeExerciseModel) onFetch, {
+    required bool Function() isCurrent,
+  }) async {
     final unusable = <String>{};
     var request = req;
     for (var tried = 1; ; tried++) {
@@ -313,6 +323,7 @@ class PracticeSessionController {
           data: {'language': req.userL2, 'tried': tried},
           level: SentryLevel.warning,
         );
+        if (!isCurrent()) rethrow;
         final eventId = exercise is VocabAudioPracticeExerciseModel
             ? exercise.eventId
             : null;
@@ -361,7 +372,7 @@ class PracticeSessionController {
 
     if (!session.isComplete && _queue.isEmpty) {
       final initialExercise = await _initExerciseData(onSkip, onFetch);
-      if (initialExercise == null && session.state.currentIndex == 0) {
+      if (initialExercise == null && session.nothingShown) {
         _throwNothingLoaded(session);
       }
       return initialExercise;
@@ -375,7 +386,7 @@ class PracticeSessionController {
       if (exercise != null) return exercise;
     }
 
-    if (session.state.currentIndex == 0) {
+    if (session.nothingShown) {
       _throwNothingLoaded(session);
     }
 

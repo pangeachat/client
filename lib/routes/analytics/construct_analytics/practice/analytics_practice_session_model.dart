@@ -512,9 +512,13 @@ class AnalyticsPracticeSessionModel {
     return complete;
   }
 
-  /// Every exercise was used up and none was done: nothing loaded, which is
+  /// No exercise has been done or even shown. One the learner was shown and
+  /// skipped did load.
+  bool get nothingShown => state.currentIndex == 0 && startedAt == null;
+
+  /// Every exercise was used up and none was shown: nothing loaded, which is
   /// not a session the learner finished.
-  bool get loadFailed => isComplete && state.currentIndex == 0;
+  bool get loadFailed => isComplete && nothingShown;
 
   /// The distinct words (vocab) or grammar points among the exercises the
   /// session plans to show, which the start page counts. A spare standing in

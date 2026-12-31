@@ -114,6 +114,7 @@ void main() {
             throw const UnusableListeningMessageException('too_short');
           }
         },
+        isCurrent: () => true,
       );
       return (exercise, loaded);
     }
@@ -157,10 +158,32 @@ void main() {
             tries++;
             throw Exception('network');
           },
+          isCurrent: () => true,
         ),
         throwsException,
       );
       expect(tries, 1);
+    });
+
+    test('a session replaced meanwhile tries no other message', () async {
+      var current = true;
+      var generated = 0;
+      await expectLater(
+        PracticeSessionController.loadUsable(
+          _listening,
+          (_) async {
+            generated++;
+            return _heardIn('a');
+          },
+          (_) async {
+            current = false;
+            throw const UnusableListeningMessageException('too_short');
+          },
+          isCurrent: () => current,
+        ),
+        throwsA(isA<UnusableListeningMessageException>()),
+      );
+      expect(generated, 1);
     });
   });
 
@@ -215,6 +238,18 @@ void main() {
 
       state.practiceExerciseState.value = AsyncState.error(Exception());
       expect(state.awaitingStart, isFalse);
+    });
+
+    test('is not one whose exercises the learner skipped', () async {
+      final controller = PracticeSessionController()
+        ..session = (_session()..markStarted());
+      controller
+        ..skipExercise()
+        ..skipExercise();
+      expect(controller.session!.isComplete, isTrue);
+      expect(controller.session!.loadFailed, isFalse);
+      // Nothing left, so the page finishes the session.
+      expect(await failToLoad(controller), isNull);
     });
 
     test('a finished session does not go back to its start page', () {
