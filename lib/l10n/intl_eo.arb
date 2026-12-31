@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.153719",
+    "@@last_modified": "2026-12-31 09:33:08.873793",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11052,5 +11052,7 @@
     "selectEmoji": "Elektu piktogramon por ĉi tiu vorto",
     "practiceEmojiChoice": "Elekto de piktogramo",
     "practiceEmojiAllChosen": "Vi jam elektis piktogramojn por ĉi tiuj vortoj",
-    "practiceSizeSlider": "Nombro de ekzercoj"
+    "practiceSizeSlider": "Nombro de ekzercoj",
+    "practiceChoiceCorrect": "Ĝuste",
+    "practiceChoiceIncorrect": "Malĝuste"
 }

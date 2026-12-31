@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -22,6 +23,9 @@ class ListeningTranscript extends StatelessWidget {
   /// ([ExampleMessageWords.highlightWords]).
   final Set<String> answerWords;
 
+  /// See [ExampleMessageWords.holdsRoom].
+  final bool holdsRoom;
+
   const ListeningTranscript({
     super.key,
     required this.example,
@@ -30,6 +34,7 @@ class ListeningTranscript extends StatelessWidget {
     required this.showHint,
     required this.textColor,
     required this.answerWords,
+    this.holdsRoom = false,
   });
 
   @override
@@ -41,11 +46,7 @@ class ListeningTranscript extends StatelessWidget {
         .map((s) => s is TextSpan ? s.text : null)
         .whereType<String>()
         .join();
-    final textStyle =
-        (FluffyThemes.isColumnMode(context)
-                ? Theme.of(context).textTheme.titleMedium
-                : Theme.of(context).textTheme.titleSmall)
-            ?.copyWith(color: textColor);
+    final textStyle = practiceExampleStyle(context)?.copyWith(color: textColor);
 
     return Padding(
       padding: const EdgeInsets.only(top: 8.0),
@@ -82,6 +83,7 @@ class ListeningTranscript extends StatelessWidget {
             langCode: langCode,
             wordHelp: true,
             highlightWords: answerWords,
+            holdsRoom: holdsRoom,
             style: textStyle,
           ),
           if (translation.isNotEmpty)
@@ -96,4 +98,64 @@ class ListeningTranscript extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens [transcript] under a listening item's player once there is one.
+///
+/// A short screen has no room to hold for it, and a learner who scrolled down
+/// to the last choice would have it open out of sight above them. The page
+/// then scrolls up to the message (Will, 2026-12-31), once per answered item.
+class OpeningTranscript extends StatefulWidget {
+  /// The answered item's transcript; null until then.
+  final Widget? transcript;
+
+  const OpeningTranscript({super.key, required this.transcript});
+
+  @override
+  State<OpeningTranscript> createState() => _OpeningTranscriptState();
+}
+
+class _OpeningTranscriptState extends State<OpeningTranscript> {
+  bool _opening = false;
+
+  @override
+  void didUpdateWidget(OpeningTranscript oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.transcript == null) {
+      _opening = false;
+    } else if (oldWidget.transcript == null) {
+      _opening = true;
+    }
+  }
+
+  void _onEnd() {
+    if (!_opening) return;
+    _opening = false;
+    // The transcript's full size is laid out later in this frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.transcript == null) return;
+      // The whole message comes into view, not the transcript alone.
+      RenderObject? message;
+      context.visitAncestorElements((element) {
+        if (element.widget is! ExampleMessageBubble) return true;
+        message = element.findRenderObject();
+        return false;
+      });
+      // Scrolls only as far as it must, and not at all when all is in view.
+      message?.showOnScreen(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : FluffyThemes.animationDuration,
+        curve: FluffyThemes.animationCurve,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: FluffyThemes.animationDuration,
+    alignment: Alignment.topCenter,
+    onEnd: _onEnd,
+    child: widget.transcript ?? const SizedBox(width: 0),
+  );
 }

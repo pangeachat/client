@@ -133,7 +133,11 @@ class AnalyticsPracticeExerciseChoiceCard extends StatelessWidget {
             isEnabled: enabled,
             isSelected: isSelected,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.symmetric(
+                horizontal: GameChoiceCard.markRoom(
+                  slot: GameChoiceCard.emojiSlot(cardHeight),
+                ),
+              ),
               child: Text(choiceText),
             ),
           ),
@@ -152,7 +156,11 @@ class AnalyticsPracticeExerciseChoiceCard extends StatelessWidget {
           isEnabled: enabled,
           isSelected: isSelected,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8.0),
+            padding: EdgeInsets.symmetric(
+              horizontal: GameChoiceCard.markRoom(
+                slot: GameChoiceCard.emojiSlot(cardHeight),
+              ),
+            ),
             child: Text(choiceText),
           ),
         );

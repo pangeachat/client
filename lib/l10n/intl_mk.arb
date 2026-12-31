@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-30 15:36:11.346817",
+    "@@last_modified": "2026-12-31 09:33:12.316290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Изберете емоџи за овој збор",
     "practiceEmojiChoice": "Избор на емоџи",
     "practiceEmojiAllChosen": "Веќе избравте емоџи за овие зборови",
-    "practiceSizeSlider": "Број на вежби"
+    "practiceSizeSlider": "Број на вежби",
+    "practiceChoiceCorrect": "Точно",
+    "practiceChoiceIncorrect": "Неточно"
 }

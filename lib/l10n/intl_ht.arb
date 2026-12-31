@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 15:36:09.206029",
+    "@@last_modified": "2026-12-31 09:33:10.270214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Chwazi yon emoji pou mo sa a",
     "practiceEmojiChoice": "Chwa emoji",
     "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
-    "practiceSizeSlider": "Kantite egzèsis"
+    "practiceSizeSlider": "Kantite egzèsis",
+    "practiceChoiceCorrect": "Kòrèk",
+    "practiceChoiceIncorrect": "Malgre"
 }

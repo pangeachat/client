@@ -55,6 +55,7 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
             icon: Icons.lightbulb_outline,
             onPressed: enabled ? onPressed : () {},
             depressed: !enabled,
+            enabled: enabled,
           ),
           secondChild: MorphMeaningWidget(
             feature: exercise.morphFeature.name,
@@ -71,6 +72,8 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
           icon: Icons.lightbulb_outline,
           onPressed: !enabled ? () {} : onPressed,
           depressed: hintPressed || !enabled,
+          enabled: enabled,
+          showing: hintPressed,
         ),
       ),
       _ => SizedBox(),

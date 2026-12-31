@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 15:36:16.028760",
+    "@@last_modified": "2026-12-31 09:33:16.832892",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
     "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",
     "practiceEmojiAllChosen": "איר האָט שוין אויסגעקליבן עמאָדזשיס פֿאַר די ווערטער",
-    "practiceSizeSlider": "צאָל איבונגען"
+    "practiceSizeSlider": "צאָל איבונגען",
+    "practiceChoiceCorrect": "ריכטיק",
+    "practiceChoiceIncorrect": "אומריכטיק"
 }

@@ -2879,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-30 15:36:06.951482",
+    "@@last_modified": "2026-12-31 09:33:08.012735",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9722,5 +9722,7 @@
     "selectEmoji": "ཚིག་འདིར་ཨི་མོ་ཇི་ཞིག་འདེམས་རོགས།",
     "practiceEmojiChoice": "ཨི་མོ་ཇི་འདེམས་པ།",
     "practiceEmojiAllChosen": "ཁྱེད་ཀྱིས་ཚིག་འདི་དག་ལ་ཨི་མོ་ཇི་བདམས་ཚར་འདུག",
-    "practiceSizeSlider": "སྦྱོང་ཚན་གྱི་གྲངས།"
+    "practiceSizeSlider": "སྦྱོང་ཚན་གྱི་གྲངས།",
+    "practiceChoiceCorrect": "འགྲིག",
+    "practiceChoiceIncorrect": "ནོར།"
 }

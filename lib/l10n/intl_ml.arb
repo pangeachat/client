@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-30 15:36:11.484581",
+    "@@last_modified": "2026-12-31 09:33:12.382501",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "ഈ വാക്കിന് ഒരു ഇമോജി തിരഞ്ഞെടുക്കുക",
     "practiceEmojiChoice": "ഇമോജി തിരഞ്ഞെടുക്കൽ",
     "practiceEmojiAllChosen": "ഈ വാക്കുകൾക്ക് നിങ്ങൾ ഇതിനകം ഇമോജികൾ തിരഞ്ഞെടുത്തിട്ടുണ്ട്",
-    "practiceSizeSlider": "വ്യായാമങ്ങളുടെ എണ്ണം"
+    "practiceSizeSlider": "വ്യായാമങ്ങളുടെ എണ്ണം",
+    "practiceChoiceCorrect": "ശരിയാണ്",
+    "practiceChoiceIncorrect": "തെറ്റാണ്"
 }

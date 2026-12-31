@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-30 15:36:12.672210",
+    "@@last_modified": "2026-12-31 09:33:13.055695",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Agħżel emoji għal din il-kelma",
     "practiceEmojiChoice": "Għażla tal-emoji",
     "practiceEmojiAllChosen": "Diġà għażilt emojis għal dawn il-kliem",
-    "practiceSizeSlider": "Numru ta' eżerċizzji"
+    "practiceSizeSlider": "Numru ta' eżerċizzji",
+    "practiceChoiceCorrect": "Korrett",
+    "practiceChoiceIncorrect": "Żbaljat"
 }

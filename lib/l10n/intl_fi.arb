@@ -3483,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-30 15:36:07.717646",
+    "@@last_modified": "2026-12-31 09:33:09.319714",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10150,5 +10150,7 @@
     "selectEmoji": "Valitse emoji tälle sanalle",
     "practiceEmojiChoice": "Emojin valinta",
     "practiceEmojiAllChosen": "Olet jo valinnut emojit näille sanoille",
-    "practiceSizeSlider": "Harjoitusten määrä"
+    "practiceSizeSlider": "Harjoitusten määrä",
+    "practiceChoiceCorrect": "Oikein",
+    "practiceChoiceIncorrect": "Väärin"
 }

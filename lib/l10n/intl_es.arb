@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-30 15:36:07.582611",
+    "@@last_modified": "2026-12-31 09:33:09.454928",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8386,5 +8386,7 @@
     "selectEmoji": "Elige un emoji para esta palabra",
     "practiceEmojiChoice": "Elección de emoji",
     "practiceEmojiAllChosen": "Ya has elegido emojis para estas palabras",
-    "practiceSizeSlider": "Número de ejercicios"
+    "practiceSizeSlider": "Número de ejercicios",
+    "practiceChoiceCorrect": "Correcto",
+    "practiceChoiceIncorrect": "Incorrecto"
 }

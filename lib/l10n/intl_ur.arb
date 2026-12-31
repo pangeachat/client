@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-30 15:36:15.389017",
+    "@@last_modified": "2026-12-31 09:33:16.326400",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "اس لفظ کے لیے ایک ایموجی منتخب کریں",
     "practiceEmojiChoice": "ایموجی کا انتخاب",
     "practiceEmojiAllChosen": "آپ پہلے ہی ان الفاظ کے لیے ایموجیز منتخب کر چکے ہیں",
-    "practiceSizeSlider": "مشقوں کی تعداد"
+    "practiceSizeSlider": "مشقوں کی تعداد",
+    "practiceChoiceCorrect": "درست",
+    "practiceChoiceIncorrect": "غلط"
 }

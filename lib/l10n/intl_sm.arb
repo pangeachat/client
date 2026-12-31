@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-30 15:36:14.108091",
+    "@@last_modified": "2026-12-31 09:33:14.661757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Filifili se emoji mo lenei upu",
     "practiceEmojiChoice": "Filifiliga o emoji",
     "practiceEmojiAllChosen": "Ua uma ona e filifilia emojis mo nei upu",
-    "practiceSizeSlider": "Numera o faʻamalositino"
+    "practiceSizeSlider": "Numera o faʻamalositino",
+    "practiceChoiceCorrect": "Sa'o",
+    "practiceChoiceIncorrect": "Sese"
 }

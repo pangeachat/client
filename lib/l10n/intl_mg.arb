@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 15:36:11.580852",
+    "@@last_modified": "2026-12-31 09:33:12.498921",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
     "practiceEmojiChoice": "Safidy emoji",
     "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
-    "practiceSizeSlider": "Isan'ny fanazaran-tena"
+    "practiceSizeSlider": "Isan'ny fanazaran-tena",
+    "practiceChoiceCorrect": "Marina",
+    "practiceChoiceIncorrect": "Diso"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-30 15:36:06.040760",
+    "@@last_modified": "2026-12-31 09:33:07.905648",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "ለዚህ ቃል ገላጭ ምስል ይምረጡ",
     "practiceEmojiChoice": "የገላጭ ምስል ምርጫ",
     "practiceEmojiAllChosen": "ለእነዚህ ቃላት አስቀድመው ገላጭ ምስሎችን መርጠዋል",
-    "practiceSizeSlider": "የልምምዶች ብዛት"
+    "practiceSizeSlider": "የልምምዶች ብዛት",
+    "practiceChoiceCorrect": "ትክክል",
+    "practiceChoiceIncorrect": "ስህተት"
 }

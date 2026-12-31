@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -85,10 +84,7 @@ class GrammarErrorExampleWidget extends StatelessWidget {
     final trimmedBefore = split.trimmedBefore;
     final trimmedAfter = split.trimmedAfter;
 
-    final isColumnMode = FluffyThemes.isColumnMode(context);
-    final textStyle = isColumnMode
-        ? Theme.of(context).textTheme.titleMedium
-        : Theme.of(context).textTheme.titleSmall;
+    final textStyle = practiceExampleStyle(context);
 
     return ExampleMessageBubble(
       source: analyticsPracticeExercise.source,
@@ -107,7 +103,7 @@ class GrammarErrorExampleWidget extends StatelessWidget {
                   WidgetSpan(
                     child: Container(
                       height: 4.0,
-                      width: (errorLength * 8).toDouble(),
+                      width: errorLength * (textStyle?.fontSize ?? 16.0) / 2,
                       padding: const EdgeInsets.only(bottom: 2.0),
                       decoration: BoxDecoration(
                         color: textColor.withAlpha(200),

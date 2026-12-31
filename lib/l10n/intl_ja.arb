@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-30 15:36:09.846727",
+    "@@last_modified": "2026-12-31 09:33:11.257047",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10876,5 +10876,7 @@
     "selectEmoji": "この単語の絵文字を選択",
     "practiceEmojiChoice": "絵文字の選択",
     "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
-    "practiceSizeSlider": "問題数"
+    "practiceSizeSlider": "問題数",
+    "practiceChoiceCorrect": "正解",
+    "practiceChoiceIncorrect": "不正解"
 }

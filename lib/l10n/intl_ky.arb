@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-30 15:36:10.412853",
+    "@@last_modified": "2026-12-31 09:33:11.811803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Бул сөз үчүн эмодзи тандаңыз",
     "practiceEmojiChoice": "Эмодзи тандоо",
     "practiceEmojiAllChosen": "Бул сөздөр үчүн эмодзилерди тандап койгонсуз",
-    "practiceSizeSlider": "Көнүгүүлөрдүн саны"
+    "practiceSizeSlider": "Көнүгүүлөрдүн саны",
+    "practiceChoiceCorrect": "Туура",
+    "practiceChoiceIncorrect": "Туура эмес"
 }

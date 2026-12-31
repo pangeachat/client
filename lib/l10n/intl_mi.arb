@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-30 15:36:11.364519",
+    "@@last_modified": "2026-12-31 09:33:12.379203",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Kōwhiria he emoji mō tēnei kupu",
     "practiceEmojiChoice": "Kōwhiringa emoji",
     "practiceEmojiAllChosen": "Kua kōwhiria kē e koe he emoji mō ēnei kupu",
-    "practiceSizeSlider": "Tau o ngā mahi"
+    "practiceSizeSlider": "Tau o ngā mahi",
+    "practiceChoiceCorrect": "Tika",
+    "practiceChoiceIncorrect": "Hē"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-30 15:36:13.531728",
+    "@@last_modified": "2026-12-31 09:33:14.260941",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11083,5 +11083,7 @@
     "selectEmoji": "Выберите эмодзи для этого слова",
     "practiceEmojiChoice": "Выбор эмодзи",
     "practiceEmojiAllChosen": "Вы уже выбрали эмодзи для этих слов",
-    "practiceSizeSlider": "Количество упражнений"
+    "practiceSizeSlider": "Количество упражнений",
+    "practiceChoiceCorrect": "Правильно",
+    "practiceChoiceIncorrect": "Неправильно"
 }

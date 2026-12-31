@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-30 15:36:15.794582",
+    "@@last_modified": "2026-12-31 09:33:16.322491",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "بۇ سۆز ئۈچۈن بىر ئېموجى تاللاڭ",
     "practiceEmojiChoice": "ئېموجى تاللاش",
     "practiceEmojiAllChosen": "بۇ سۆزلەر ئۈچۈن ئېموجى تاللاپ بولدىڭىز",
-    "practiceSizeSlider": "مەشقلەر سانى"
+    "practiceSizeSlider": "مەشقلەر سانى",
+    "practiceChoiceCorrect": "توغرا",
+    "practiceChoiceIncorrect": "خاتالىق"
 }

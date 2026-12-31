@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-30 15:36:14.567246",
+    "@@last_modified": "2026-12-31 09:33:15.238971",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Chagua emoji kwa neno hili",
     "practiceEmojiChoice": "Chaguo la emoji",
     "practiceEmojiAllChosen": "Tayari umechagua emoji kwa maneno haya",
-    "practiceSizeSlider": "Idadi ya mazoezi"
+    "practiceSizeSlider": "Idadi ya mazoezi",
+    "practiceChoiceCorrect": "Sahihi",
+    "practiceChoiceIncorrect": "Si sahihi"
 }

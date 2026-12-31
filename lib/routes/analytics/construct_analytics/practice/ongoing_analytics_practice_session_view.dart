@@ -16,10 +16,13 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/audio_analytics_practice_continue_button_widget.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/offline_practice_note.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_scroll.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_load_failed_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_parts.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -35,7 +38,8 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isColumnMode = FluffyThemes.isColumnMode(context);
-    TextStyle? titleStyle = isColumnMode
+    // Never smaller than the example under it.
+    TextStyle? titleStyle = isColumnMode || practiceHasRoom(context)
         ? Theme.of(context).textTheme.titleLarge
         : Theme.of(context).textTheme.titleMedium;
     titleStyle = titleStyle?.copyWith(fontWeight: FontWeight.bold);
@@ -80,7 +84,8 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                 child: readAloud != null
                     ? _readAloud(readAloud)
                     : LayoutBuilder(
-                        builder: (context, constraints) => SingleChildScrollView(
+                        builder: (context, constraints) => PracticeExerciseScroll(
+                          exercise: exercise,
                           child: ConstrainedBox(
                             constraints: BoxConstraints(
                               minHeight: constraints.maxHeight,
@@ -90,280 +95,276 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                               builder: (context, _) {
                                 final selectedMorphChoice = controller.notifier
                                     .selectedMorphChoice(exercise);
-                                return Column(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        // The feedback flag lives in the practice header
-                                        // (AnalyticsPracticeView), right-justified.
-                                        const SizedBox(height: 8.0),
-                                        const Center(
-                                          child: OfflinePracticeNote.session(),
+                                final content = exercise == null
+                                    ? null
+                                    : AnalyticsPracticeExerciseContent(
+                                        analyticsPracticeExercise: exercise,
+                                        showHint: controller.notifier.showHint,
+                                        exampleMessage:
+                                            controller.exampleMessage,
+                                        audioFile: controller.data.getAudioFile(
+                                          exercise,
                                         ),
-                                        //Hints counter bar for grammar activities only
-                                        if (controller.widget.type ==
-                                            ConstructTypeEnum.morph)
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              bottom: 16.0,
-                                            ),
-                                            child:
-                                                AnalyticsPracticeExerciseHintsProgress(
-                                                  hintsUsed: controller
-                                                      .session
-                                                      .hintsUsed,
-                                                ),
-                                          ),
-                                        // Listening and speaking have no heading: in
-                                        // listening the word is what the learner
-                                        // listens for, and speaking practises the whole
-                                        // sentence (Will, 2026-12-12).
-                                        if (exercise
-                                                is! VocabAudioPracticeExerciseModel &&
+                                        playbackSpeedController: controller
+                                            .audioPlaybackSpeedController,
+                                        isComplete: controller.notifier
+                                            .exerciseComplete(exercise),
+                                        offline:
+                                            controller
+                                                .session
+                                                .session
+                                                ?.offline ==
+                                            true,
+                                        audioTranslation:
                                             exercise
-                                                is! ReadAloudPracticeExerciseModel)
-                                          SizedBox(
-                                            height: 75.0,
-                                            child: Builder(
-                                              builder: (context) {
-                                                if (exercise == null) {
-                                                  return const SizedBox.shrink();
-                                                }
-
-                                                final isAudioExercise =
-                                                    exercise.exerciseType ==
-                                                    PracticeExerciseTypeEnum
-                                                        .lemmaAudio;
-                                                final isVocabType =
-                                                    controller.widget.type ==
-                                                    ConstructTypeEnum.vocab;
-                                                // The pronunciation needs the network, so an offline
-                                                // session leaves it out.
-                                                final showPronunciation =
-                                                    isVocabType &&
-                                                    !isAudioExercise &&
-                                                    controller
-                                                            .session
-                                                            .session
-                                                            ?.offline !=
-                                                        true;
-
-                                                final token =
-                                                    exercise.tokens.first;
-
-                                                return Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Text(
-                                                      isAudioExercise &&
-                                                              isVocabType
-                                                          ? L10n.of(
-                                                              context,
-                                                            ).selectAllWords
-                                                          : exercise
-                                                                .practiceTarget
-                                                                .promptText(
-                                                                  context,
-                                                                ),
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: titleStyle,
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
-                                                    if (showPronunciation)
-                                                      PhoneticTranscriptionWidget(
-                                                        exposure: ListeningExposureDeclaration.ofTokens(
-                                                          [token],
-                                                          langCode: MatrixState
-                                                              .pangeaController
-                                                              .userController
-                                                              .userL2!
-                                                              .langCode,
-                                                        ),
-                                                        text: token
-                                                            .vocabConstructID
-                                                            .lemma,
-                                                        pos: token.pos,
-                                                        morph: token.morph.map(
-                                                          (k, v) => MapEntry(
-                                                            k.name,
-                                                            v,
-                                                          ),
-                                                        ),
-                                                        // Analytics practice runs outside any room, so
-                                                        // a pronunciation tap here belongs to none.
-                                                        roomId: null,
-                                                        textLanguage: MatrixState
-                                                            .pangeaController
-                                                            .userController
-                                                            .userL2!,
-                                                        style: const TextStyle(
-                                                          fontSize: 14.0,
-                                                        ),
-                                                      ),
-                                                  ],
-                                                );
-                                              },
-                                            ),
+                                                is VocabAudioPracticeExerciseModel
+                                            ? controller.data
+                                                  .getAudioTranslation(exercise)
+                                            : null,
+                                      );
+                                return PracticeParts(
+                                  heading: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      // The feedback flag lives in the practice header
+                                      // (AnalyticsPracticeView), right-justified.
+                                      const SizedBox(height: 8.0),
+                                      const Center(
+                                        child: OfflinePracticeNote.session(),
+                                      ),
+                                      //Hints counter bar for grammar activities only
+                                      if (controller.widget.type ==
+                                          ConstructTypeEnum.morph)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 16.0,
                                           ),
-                                      ],
-                                    ),
-                                    Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        if (exercise != null)
-                                          Center(
-                                            child: AnalyticsPracticeExerciseContent(
-                                              analyticsPracticeExercise:
-                                                  exercise,
-                                              showHint:
-                                                  controller.notifier.showHint,
-                                              exampleMessage:
-                                                  controller.exampleMessage,
-                                              audioFile: controller.data
-                                                  .getAudioFile(exercise),
-                                              playbackSpeedController: controller
-                                                  .audioPlaybackSpeedController,
-                                              isComplete: controller.notifier
-                                                  .exerciseComplete(exercise),
-                                              offline:
+                                          child:
+                                              AnalyticsPracticeExerciseHintsProgress(
+                                                hintsUsed: controller
+                                                    .session
+                                                    .hintsUsed,
+                                              ),
+                                        ),
+                                      // Listening and speaking have no heading: in
+                                      // listening the word is what the learner
+                                      // listens for, and speaking practises the whole
+                                      // sentence (Will, 2026-12-12).
+                                      if (exercise
+                                              is! VocabAudioPracticeExerciseModel &&
+                                          exercise
+                                              is! ReadAloudPracticeExerciseModel)
+                                        SizedBox(
+                                          height: 75.0,
+                                          child: Builder(
+                                            builder: (context) {
+                                              if (exercise == null) {
+                                                return const SizedBox.shrink();
+                                              }
+
+                                              final isAudioExercise =
+                                                  exercise.exerciseType ==
+                                                  PracticeExerciseTypeEnum
+                                                      .lemmaAudio;
+                                              final isVocabType =
+                                                  controller.widget.type ==
+                                                  ConstructTypeEnum.vocab;
+                                              // The pronunciation needs the network, so an offline
+                                              // session leaves it out.
+                                              final showPronunciation =
+                                                  isVocabType &&
+                                                  !isAudioExercise &&
                                                   controller
-                                                      .session
-                                                      .session
-                                                      ?.offline ==
-                                                  true,
-                                              audioTranslation:
-                                                  exercise
-                                                      is VocabAudioPracticeExerciseModel
-                                                  ? controller.data
-                                                        .getAudioTranslation(
-                                                          exercise,
-                                                        )
-                                                  : null,
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                    Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        // Directly above the choices it acts on
-                                        // (Will, 2026-12-12); listening's sits below.
-                                        if (exercise != null &&
-                                            exercise
-                                                is! VocabAudioPracticeExerciseModel)
-                                          AnalyticsPracticeExerciseHintSection(
-                                            analyticsPracticeExercise: exercise,
-                                            onPressed: controller.onHintPressed,
-                                            hintPressed:
-                                                controller.notifier.showHint,
-                                            enabled: controller.notifier
-                                                .enableHintPress(
-                                                  exercise,
-                                                  controller.session.hintsUsed,
-                                                ),
-                                          ),
-                                        switch (state) {
-                                          AsyncError(
-                                            error: InsufficientDataException(
-                                              :final offline,
-                                            ),
-                                          ) =>
-                                            InsufficientDataIndicator(
-                                              offline: offline,
-                                            ),
-                                          AsyncLoaded(value: final exercise) =>
-                                            Builder(
-                                              builder: (context) {
-                                                return PracticeFocusTarget.choices(
-                                                  child: AnalyticsPracticeExerciseChoices(
-                                                    analyticsPracticeExercise:
-                                                        exercise,
-                                                    choices: controller.data
-                                                        .filteredChoices(
-                                                          exercise,
-                                                          controller
-                                                              .widget
-                                                              .type,
-                                                        ),
-                                                    type:
-                                                        controller.widget.type,
-                                                    isComplete: controller
-                                                        .notifier
-                                                        .exerciseComplete(
-                                                          exercise,
-                                                        ),
-                                                    showHint: controller
-                                                        .notifier
-                                                        .showHint,
-                                                    onSelectChoice: controller
-                                                        .onSelectChoice,
-                                                    selectedChoices: controller
-                                                        .notifier
-                                                        .selectedChoices,
+                                                          .session
+                                                          .session
+                                                          ?.offline !=
+                                                      true;
+
+                                              final token =
+                                                  exercise.tokens.first;
+
+                                              return Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    isAudioExercise &&
+                                                            isVocabType
+                                                        ? L10n.of(
+                                                            context,
+                                                          ).selectAllWords
+                                                        : exercise
+                                                              .practiceTarget
+                                                              .promptText(
+                                                                context,
+                                                              ),
+                                                    textAlign: TextAlign.center,
+                                                    style: titleStyle,
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
-                                                );
-                                              },
-                                            ),
-                                          _ => Center(
-                                            child: SizedBox(
-                                              width: 24,
-                                              height: 24,
-                                              child:
-                                                  CircularProgressIndicator.adaptive(),
-                                            ),
+                                                  if (showPronunciation)
+                                                    PhoneticTranscriptionWidget(
+                                                      exposure:
+                                                          ListeningExposureDeclaration.ofTokens(
+                                                            [token],
+                                                            langCode: MatrixState
+                                                                .pangeaController
+                                                                .userController
+                                                                .userL2!
+                                                                .langCode,
+                                                          ),
+                                                      text: token
+                                                          .vocabConstructID
+                                                          .lemma,
+                                                      pos: token.pos,
+                                                      morph: token.morph.map(
+                                                        (k, v) =>
+                                                            MapEntry(k.name, v),
+                                                      ),
+                                                      // Analytics practice runs outside any room, so
+                                                      // a pronunciation tap here belongs to none.
+                                                      roomId: null,
+                                                      textLanguage: MatrixState
+                                                          .pangeaController
+                                                          .userController
+                                                          .userL2!,
+                                                      style: const TextStyle(
+                                                        fontSize: 14.0,
+                                                      ),
+                                                    ),
+                                                ],
+                                              );
+                                            },
                                           ),
-                                        },
-                                        const SizedBox(height: 16.0),
-                                        if (exercise != null &&
-                                            selectedMorphChoice != null)
-                                          AnalyticsPracticeExerciseFeedback(
-                                            analyticsPracticeExercise: exercise,
-                                            selectedChoice: selectedMorphChoice,
+                                        ),
+                                    ],
+                                  ),
+                                  message: content == null
+                                      ? const SizedBox.shrink()
+                                      : Center(
+                                          heightFactor: 1.0,
+                                          child: content,
+                                        ),
+                                  messageRoom: content?.room,
+                                  choices: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      // Directly above the choices it acts on
+                                      // (Will, 2026-12-12); listening's sits below.
+                                      if (exercise != null &&
+                                          exercise
+                                              is! VocabAudioPracticeExerciseModel)
+                                        AnalyticsPracticeExerciseHintSection(
+                                          analyticsPracticeExercise: exercise,
+                                          onPressed: controller.onHintPressed,
+                                          hintPressed:
+                                              controller.notifier.showHint,
+                                          enabled: controller.notifier
+                                              .enableHintPress(
+                                                exercise,
+                                                controller.session.hintsUsed,
+                                              ),
+                                        ),
+                                      switch (state) {
+                                        AsyncError(
+                                          error: InsufficientDataException(
+                                            :final offline,
                                           ),
-                                        if (exercise
-                                            is VocabAudioPracticeExerciseModel)
-                                          AnalyticsPracticeExerciseHintSection(
-                                            analyticsPracticeExercise: exercise,
-                                            onPressed: controller.onHintPressed,
-                                            hintPressed:
-                                                controller.notifier.showHint,
-                                            enabled: controller.notifier
-                                                .enableHintPress(
-                                                  exercise,
-                                                  controller.session.hintsUsed,
-                                                ),
+                                        ) =>
+                                          InsufficientDataIndicator(
+                                            offline: offline,
                                           ),
-                                        // Per-exercise instructions sit under the
-                                        // choices, so the prompt, the example and the
-                                        // choices keep their places whether or not a
-                                        // tip shows (Will, 2026-12-11).
-                                        if (switch (exercise) {
-                                              VocabMeaningPracticeExerciseModel() =>
-                                                InstructionsEnum.selectMeaning,
-                                              VocabEmojiPracticeExerciseModel() =>
-                                                InstructionsEnum.selectEmoji,
-                                              VocabAudioPracticeExerciseModel() =>
-                                                InstructionsEnum
-                                                    .selectHeardWords,
-                                              _ => null,
-                                            }
-                                            case final InstructionsEnum tip)
-                                          InstructionsInlineTooltip(
+                                        AsyncLoaded(value: final exercise) =>
+                                          Builder(
+                                            builder: (context) {
+                                              return PracticeFocusTarget.choices(
+                                                child:
+                                                    AnalyticsPracticeExerciseChoices(
+                                                      analyticsPracticeExercise:
+                                                          exercise,
+                                                      choices: controller.data
+                                                          .filteredChoices(
+                                                            exercise,
+                                                            controller
+                                                                .widget
+                                                                .type,
+                                                          ),
+                                                      type: controller
+                                                          .widget
+                                                          .type,
+                                                      isComplete: controller
+                                                          .notifier
+                                                          .exerciseComplete(
+                                                            exercise,
+                                                          ),
+                                                      showHint: controller
+                                                          .notifier
+                                                          .showHint,
+                                                      onSelectChoice: controller
+                                                          .onSelectChoice,
+                                                      selectedChoices:
+                                                          controller
+                                                              .notifier
+                                                              .selectedChoices,
+                                                    ),
+                                              );
+                                            },
+                                          ),
+                                        _ => Center(
+                                          child: SizedBox(
+                                            width: 24,
+                                            height: 24,
+                                            child:
+                                                CircularProgressIndicator.adaptive(),
+                                          ),
+                                        ),
+                                      },
+                                      const SizedBox(height: 16.0),
+                                      if (exercise != null &&
+                                          selectedMorphChoice != null)
+                                        AnalyticsPracticeExerciseFeedback(
+                                          analyticsPracticeExercise: exercise,
+                                          selectedChoice: selectedMorphChoice,
+                                        ),
+                                      if (exercise
+                                          is VocabAudioPracticeExerciseModel)
+                                        AnalyticsPracticeExerciseHintSection(
+                                          analyticsPracticeExercise: exercise,
+                                          onPressed: controller.onHintPressed,
+                                          hintPressed:
+                                              controller.notifier.showHint,
+                                          enabled: controller.notifier
+                                              .enableHintPress(
+                                                exercise,
+                                                controller.session.hintsUsed,
+                                              ),
+                                        ),
+                                      // Per-exercise instructions sit under the
+                                      // choices, so the prompt, the example and the
+                                      // choices keep their places whether or not a
+                                      // tip shows (Will, 2026-12-11).
+                                      if (switch (exercise) {
+                                            VocabMeaningPracticeExerciseModel() =>
+                                              InstructionsEnum.selectMeaning,
+                                            VocabEmojiPracticeExerciseModel() =>
+                                              InstructionsEnum.selectEmoji,
+                                            VocabAudioPracticeExerciseModel() =>
+                                              InstructionsEnum.selectHeardWords,
+                                            _ => null,
+                                          }
+                                          case final InstructionsEnum tip)
+                                        PracticeFocusTarget.tip(
+                                          child: InstructionsInlineTooltip(
                                             instructionsEnum: tip,
                                             padding: const EdgeInsets.symmetric(
                                               vertical: 8.0,
                                             ),
                                           ),
-                                      ],
-                                    ),
-                                  ],
+                                        ),
+                                    ],
+                                  ),
                                 );
                               },
                             ),
@@ -424,9 +425,11 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
         exercise.heardAnswer,
         controller.widget.type,
       ),
-      footer: const InstructionsInlineTooltip(
-        instructionsEnum: InstructionsEnum.readAloud,
-        padding: EdgeInsets.symmetric(vertical: 8.0),
+      footer: const PracticeFocusTarget.tip(
+        child: InstructionsInlineTooltip(
+          instructionsEnum: InstructionsEnum.readAloud,
+          padding: EdgeInsets.symmetric(vertical: 8.0),
+        ),
       ),
     );
   }

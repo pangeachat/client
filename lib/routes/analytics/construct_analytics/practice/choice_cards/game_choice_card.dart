@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -25,6 +29,12 @@ class GameChoiceCard extends StatefulWidget {
   /// it by [isCorrect].
   final Color? pickedFill;
 
+  /// The width of the space at a full-width card's end that the right or wrong
+  /// mark is centred in, and how wide the mark looks. A card that starts with
+  /// an emoji or icon gives that one's, so the two ends mirror each other.
+  final double? markSlot;
+  final double markSize;
+
   const GameChoiceCard({
     required this.child,
     required this.onPressed,
@@ -37,6 +47,8 @@ class GameChoiceCard extends StatefulWidget {
     this.shrinkWrap = false,
     this.isSelected = false,
     this.pickedFill,
+    this.markSlot,
+    this.markSize = 22.0,
     super.key,
   });
 
@@ -57,6 +69,19 @@ class GameChoiceCard extends StatefulWidget {
   /// The wash [answerFill] gives a card, in any [mark] colour.
   static Color markFill(ThemeData theme, Color mark) =>
       Color.alphaBlend(mark.withValues(alpha: 0.2), theme.colorScheme.surface);
+
+  /// What a full-width card's content leaves free at its end, where the right
+  /// or wrong mark appears without moving it.
+  static double markRoom({required double slot, double size = 22.0}) =>
+      (slot + size) / 2 + 4.0;
+
+  /// Half a flip, down to flat, and the whole of it, over and back up, with
+  /// the frames it takes to start.
+  static const Duration halfFlip = Duration(milliseconds: 220);
+  static const Duration flip = Duration(milliseconds: 500);
+
+  /// The width of the space a card's emoji is centred in at its start.
+  static double emojiSlot(double height) => height * .7;
 
   @override
   State<GameChoiceCard> createState() => _GameChoiceCardState();
@@ -81,7 +106,7 @@ class _GameChoiceCardState extends State<GameChoiceCard>
     super.initState();
 
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 220),
+      duration: GameChoiceCard.halfFlip,
       vsync: this,
     );
 
@@ -137,6 +162,18 @@ class _GameChoiceCardState extends State<GameChoiceCard>
         widget.pickedFill ??
         GameChoiceCard.answerFill(theme, isCorrect: widget.isCorrect);
 
+    final markSlot = widget.markSlot ?? GameChoiceCard.emojiSlot(widget.height);
+    final answered = _clicked || _revealed;
+    // Said and drawn, so right or wrong is not left to the colour. Not where
+    // no choice is right or wrong.
+    final mark = answered && widget.pickedFill == null
+        ? widget.isCorrect
+        : null;
+    final result = switch (mark) {
+      true => L10n.of(context).practiceChoiceCorrect,
+      false => L10n.of(context).practiceChoiceIncorrect,
+      null => null,
+    };
     // The XP burst is hosted in the overlay nearest this anchor, found
     // through the registry's key; a card that gives only the link gets no
     // burst ([PointsGainedAnimation.show]).
@@ -155,7 +192,15 @@ class _GameChoiceCardState extends State<GameChoiceCard>
           child: Semantics(
             button: true,
             enabled: widget.isEnabled,
-            selected: _clicked || _revealed,
+            selected: answered,
+            // In the app's language, whatever language the choice is in.
+            attributedValue: result != null
+                ? LanguageSemantics.labelWithPart(
+                    result,
+                    part: result,
+                    langCode: Localizations.localeOf(context).languageCode,
+                  )
+                : null,
             child: FocusableActionDetector(
               enabled: widget.isEnabled,
               actions: _actions,
@@ -179,6 +224,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                                   : (hovered ? hoverFill : neutralFill),
                               shrinkWrap: widget.shrinkWrap,
                               focused: _focused,
+                              mark: mark,
+                              markSlot: markSlot,
+                              markSize: widget.markSize,
                               child: Opacity(
                                 opacity: showContent ? 1 : 0,
                                 child: _revealed
@@ -196,6 +244,9 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                             : (hovered ? hoverFill : neutralFill),
                         shrinkWrap: widget.shrinkWrap,
                         focused: _focused,
+                        mark: mark,
+                        markSlot: markSlot,
+                        markSize: widget.markSize,
                         child: widget.child,
                       ),
               ),
@@ -214,17 +265,27 @@ class _CardContainer extends StatelessWidget {
   final bool shrinkWrap;
   final bool focused;
 
+  /// Whether to mark the card right or wrong; null for neither.
+  final bool? mark;
+  final double markSlot;
+  final double markSize;
+
   const _CardContainer({
     required this.height,
     required this.fill,
     required this.child,
+    required this.markSlot,
+    required this.markSize,
     this.shrinkWrap = false,
     this.focused = false,
+    this.mark,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final theme = Theme.of(context);
+    final mark = this.mark;
+    final card = Container(
       height: shrinkWrap ? null : height,
       padding: shrinkWrap
           ? const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0)
@@ -240,13 +301,35 @@ class _CardContainer extends StatelessWidget {
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: focused
-            ? Border.all(
-                color: Theme.of(context).colorScheme.primary,
-                width: 2.0,
-              )
+            ? Border.all(color: theme.colorScheme.primary, width: 2.0)
             : null,
       ),
       child: child,
+    );
+    // Over the card, in room its content leaves free: the end of a full-width
+    // card, or the corner of a chip's padding.
+    return Stack(
+      children: [
+        card,
+        if (mark != null)
+          PositionedDirectional(
+            top: shrinkWrap ? 4.0 : 0.0,
+            bottom: shrinkWrap ? null : 0.0,
+            end: shrinkWrap ? 4.0 : 0.0,
+            width: shrinkWrap ? null : markSlot,
+            child: Center(
+              widthFactor: shrinkWrap ? 1.0 : null,
+              child: Icon(
+                mark ? Icons.check_circle : Icons.cancel,
+                // The circle fills 20 of the icon's 24.
+                size: shrinkWrap ? 12.0 : math.min(markSize, markSlot) * 1.2,
+                color: mark
+                    ? theme.pangea.successGraphic
+                    : theme.pangea.errorGraphic,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

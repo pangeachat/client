@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:08.597217",
+    "@@last_modified": "2026-12-31 09:33:26.747835",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11021,5 +11021,7 @@
     "selectEmoji": "בחר אימוג'י למילה זו",
     "practiceEmojiChoice": "בחירת אימוג'י",
     "practiceEmojiAllChosen": "כבר בחרת אימוג'י למילים אלה",
-    "practiceSizeSlider": "מספר התרגילים"
+    "practiceSizeSlider": "מספר התרגילים",
+    "practiceChoiceCorrect": "נכון",
+    "practiceChoiceIncorrect": "לא נכון"
 }

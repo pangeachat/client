@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-30 15:36:05.713388",
+    "@@last_modified": "2026-12-31 09:33:08.192636",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Kies 'n emoji vir hierdie woord",
     "practiceEmojiChoice": "Emoji-keuse",
     "practiceEmojiAllChosen": "Jy het reeds emoji's vir hierdie woorde gekies",
-    "practiceSizeSlider": "Aantal oefeninge"
+    "practiceSizeSlider": "Aantal oefeninge",
+    "practiceChoiceCorrect": "Korrek",
+    "practiceChoiceIncorrect": "Verkeerd"
 }

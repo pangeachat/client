@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 15:36:09.431791",
+    "@@last_modified": "2026-12-31 09:33:10.428799",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
     "practiceEmojiChoice": "Էմոջիի ընտրություն",
     "practiceEmojiAllChosen": "Դուք արդեն ընտրել եք էմոջիներ այս բառերի համար",
-    "practiceSizeSlider": "Վարժությունների քանակը"
+    "practiceSizeSlider": "Վարժությունների քանակը",
+    "practiceChoiceCorrect": "Ճիշտ է",
+    "practiceChoiceIncorrect": "Սխալ է"
 }

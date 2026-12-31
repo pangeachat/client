@@ -4804,6 +4804,14 @@
         "description": "Name of an exercise type tile on the grammar practice start page: exercises where the learner picks the grammar label (for example Past tense) that fits a word."
     },
     "practiceCorrectionReview": "Correction review",
+    "practiceChoiceCorrect": "Correct",
+    "@practiceChoiceCorrect": {
+        "description": "Said by a screen reader after an answer choice the learner picked in a practice exercise, when it is right."
+    },
+    "practiceChoiceIncorrect": "Incorrect",
+    "@practiceChoiceIncorrect": {
+        "description": "Said by a screen reader after an answer choice the learner picked in a practice exercise, when it is wrong."
+    },
     "@practiceCorrectionReview": {
         "description": "Name of an exercise type tile on the grammar practice start page: exercises where the learner picks the right fix for a grammar mistake they made in one of their own messages."
     },

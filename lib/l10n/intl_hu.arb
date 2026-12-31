@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 15:36:09.303669",
+    "@@last_modified": "2026-12-31 09:33:10.402056",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10216,5 +10216,7 @@
     "selectEmoji": "Válassz emojit ehhez a szóhoz",
     "practiceEmojiChoice": "Emoji választás",
     "practiceEmojiAllChosen": "Már választottál emojit ezekhez a szavakhoz",
-    "practiceSizeSlider": "Gyakorlatok száma"
+    "practiceSizeSlider": "Gyakorlatok száma",
+    "practiceChoiceCorrect": "Helyes",
+    "practiceChoiceIncorrect": "Helytelen"
 }

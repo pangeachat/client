@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:13.431808",
+    "@@last_modified": "2026-12-31 09:33:14.028957",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10839,5 +10839,7 @@
     "selectEmoji": "Alege un emoji pentru acest cuvânt",
     "practiceEmojiChoice": "Alegere emoji",
     "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
-    "practiceSizeSlider": "Număr de exerciții"
+    "practiceSizeSlider": "Număr de exerciții",
+    "practiceChoiceCorrect": "Corect",
+    "practiceChoiceIncorrect": "Incorect"
 }

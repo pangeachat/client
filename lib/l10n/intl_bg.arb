@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-30 15:36:05.739512",
+    "@@last_modified": "2026-12-31 09:33:08.109696",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Изберете емоджи за тази дума",
     "practiceEmojiChoice": "Избор на емоджи",
     "practiceEmojiAllChosen": "Вече сте избрали емоджита за тези думи",
-    "practiceSizeSlider": "Брой упражнения"
+    "practiceSizeSlider": "Брой упражнения",
+    "practiceChoiceCorrect": "Вярно",
+    "practiceChoiceIncorrect": "Грешно"
 }

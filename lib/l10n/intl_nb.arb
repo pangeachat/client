@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:12.196790",
+    "@@last_modified": "2026-12-31 09:33:13.072454",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10170,5 +10170,7 @@
     "selectEmoji": "Velg en emoji for dette ordet",
     "practiceEmojiChoice": "Emoji-valg",
     "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
-    "practiceSizeSlider": "Antall øvelser"
+    "practiceSizeSlider": "Antall øvelser",
+    "practiceChoiceCorrect": "Riktig",
+    "practiceChoiceIncorrect": "Feil"
 }

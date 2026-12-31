@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-30 15:36:15.907815",
+    "@@last_modified": "2026-12-31 09:33:23.010739",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10113,5 +10113,7 @@
     "selectEmoji": "为这个词选择一个表情符号",
     "practiceEmojiChoice": "表情符号选择",
     "practiceEmojiAllChosen": "您已经为这些词选择了表情符号",
-    "practiceSizeSlider": "练习数量"
+    "practiceSizeSlider": "练习数量",
+    "practiceChoiceCorrect": "正确",
+    "practiceChoiceIncorrect": "不正确"
 }

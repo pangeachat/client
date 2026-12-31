@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 15:36:15.046401",
+    "@@last_modified": "2026-12-31 09:33:16.201625",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10113,5 +10113,7 @@
     "selectEmoji": "Виберіть емодзі для цього слова",
     "practiceEmojiChoice": "Вибір емодзі",
     "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
-    "practiceSizeSlider": "Кількість вправ"
+    "practiceSizeSlider": "Кількість вправ",
+    "practiceChoiceCorrect": "Правильно",
+    "practiceChoiceIncorrect": "Неправильно"
 }

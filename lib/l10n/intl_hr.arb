@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 15:36:08.621953",
+    "@@last_modified": "2026-12-31 09:33:10.080200",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10546,5 +10546,7 @@
     "selectEmoji": "Odaberite emoji za ovu riječ",
     "practiceEmojiChoice": "Odabir emojija",
     "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
-    "practiceSizeSlider": "Broj vježbi"
+    "practiceSizeSlider": "Broj vježbi",
+    "practiceChoiceCorrect": "Točno",
+    "practiceChoiceIncorrect": "Netočno"
 }

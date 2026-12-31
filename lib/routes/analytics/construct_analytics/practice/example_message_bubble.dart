@@ -4,12 +4,14 @@ import 'package:intl/intl.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/string_color.dart';
+import 'package:fluffychat/utils/text_scaler_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -25,6 +27,25 @@ String _sentAt(BuildContext context, DateTime sent) {
     'yy',
   );
   return DateFormat(pattern, locale).format(sent);
+}
+
+/// Whether the screen is tall enough for an example in larger text, with the
+/// choices under it still in view (Will, 2026-12-31). The height is counted in
+/// lines of the reader's own text size, so large text does not grow twice.
+bool practiceHasRoom(BuildContext context) =>
+    MediaQuery.sizeOf(context).height /
+        MediaQuery.textScalerOf(context).factorAt(AppConfig.messageFontSize) >=
+    780.0;
+
+/// The text of a practice example, larger where there is room for it.
+TextStyle? practiceExampleStyle(BuildContext context) {
+  final textTheme = Theme.of(context).textTheme;
+  if (practiceHasRoom(context)) {
+    return textTheme.titleMedium?.copyWith(fontSize: 20.0);
+  }
+  return FluffyThemes.isColumnMode(context)
+      ? textTheme.titleMedium
+      : textTheme.titleSmall;
 }
 
 /// The bubble itself, in the chat's colours for the learner's own message or

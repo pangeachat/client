@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
@@ -76,6 +77,79 @@ void main() {
       expect(
         _plays(_meaning(), isComplete: true, messageAudioPlaying: false),
         isFalse,
+      );
+    });
+  });
+
+  for (final leaves in [false, true]) {
+    testWidgets(
+      'a finished exercise ${leaves ? 'the session has left does not '
+                'go' : 'goes'} on after its hold',
+      (tester) async {
+        const hold = Duration(seconds: 1);
+        var on = true;
+        var advanced = 0;
+        final done = AnalyticsPracticeUiController.advanceAfterHold(
+          hold: hold,
+          isStillOn: () => on,
+          advance: () async => advanced++,
+        );
+        await tester.pump(hold * 0.9);
+        expect(advanced, 0);
+        if (leaves) on = false;
+        await tester.pump(hold);
+        await done;
+        expect(advanced, leaves ? 0 : 1);
+      },
+    );
+  }
+
+  group('an answer earns once its card has turned over', () {
+    Future<List<String>> award(
+      WidgetTester tester, {
+      required Duration wait,
+      bool leaves = false,
+      required List<String> beforeTheFlipEnds,
+    }) async {
+      final log = <String>[];
+      var on = true;
+      final stillOn = AnalyticsPracticeUiController.awardAnswer(
+        wait: wait,
+        isStillOn: () => on,
+        addToSession: () => log.add('session'),
+        record: () async => log.add('record'),
+      );
+      await tester.pump(wait * 0.9);
+      expect(log, beforeTheFlipEnds);
+      if (leaves) on = false;
+      await tester.pump(wait);
+      expect(await stillOn, !leaves);
+      return log;
+    }
+
+    const flip = GameChoiceCard.flip;
+    testWidgets('and not before', (tester) async {
+      final log = await award(tester, wait: flip, beforeTheFlipEnds: []);
+      expect(log, ['session', 'record']);
+    });
+
+    testWidgets('and still earns, once, when the learner leaves meanwhile', (
+      tester,
+    ) async {
+      final log = await award(
+        tester,
+        wait: flip,
+        leaves: true,
+        beforeTheFlipEnds: [],
+      );
+      expect(log, ['record']);
+    });
+
+    testWidgets('and at once where no card turns', (tester) async {
+      await award(
+        tester,
+        wait: Duration.zero,
+        beforeTheFlipEnds: ['session', 'record'],
       );
     });
   });

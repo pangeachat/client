@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-30 15:36:12.004427",
+    "@@last_modified": "2026-12-31 09:33:12.616811",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "या शब्दासाठी इमोजी निवडा",
     "practiceEmojiChoice": "इमोजी निवड",
     "practiceEmojiAllChosen": "तुम्ही या शब्दांसाठी आधीच इमोजी निवडले आहेत",
-    "practiceSizeSlider": "व्यायामांची संख्या"
+    "practiceSizeSlider": "व्यायामांची संख्या",
+    "practiceChoiceCorrect": "बरोबर",
+    "practiceChoiceIncorrect": "चूक"
 }

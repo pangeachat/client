@@ -3,14 +3,20 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
+import '../sync_l10n.dart';
 
 /// After a keyboard answer, focus stays with the exercises and never lands on
 /// the header's End practice.
 void main() {
+  late List<LocalizationsDelegate<dynamic>> l10n;
+  setUpAll(() async => l10n = await SyncL10n.delegates());
+
   late int ended;
   late List<String> picked;
   late int continued;
@@ -28,6 +34,8 @@ void main() {
     bool hasContinue = false,
   }) => tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: l10n,
+      supportedLocales: L10n.supportedLocales,
       home: Scaffold(
         body: Column(
           children: [
@@ -117,6 +125,8 @@ void main() {
         bool complete = false,
       }) => tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: l10n,
+          supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             body: PracticeExerciseFocus(
               exercise: exercise,
@@ -178,7 +188,7 @@ void main() {
     var skipped = 0;
     Future<void> pumpRow({required bool complete}) => tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: L10n.localizationsDelegates,
+        localizationsDelegates: l10n,
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: PracticeExerciseFocus(
@@ -210,6 +220,8 @@ void main() {
       var played = 0;
       Future<void> pumpMic({required bool busy}) => tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: l10n,
+          supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             body: Column(
               children: [
@@ -270,6 +282,8 @@ void main() {
     var taps = 0;
     Future<void> pumpMic({required bool busy}) => tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: l10n,
+        supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: Column(
             children: [
@@ -322,5 +336,167 @@ void main() {
     await press(tester, LogicalKeyboardKey.enter);
     expect(ended, 1);
     expect(picked, ['1a']);
+  });
+
+  /// The panel under its Close, with a Start [exercise] then replaces.
+  Future<void> pumpPanel(
+    WidgetTester tester, {
+    required bool started,
+    String? exercise,
+  }) => tester.pumpWidget(
+    MaterialApp(
+      localizationsDelegates: l10n,
+      supportedLocales: L10n.supportedLocales,
+      home: Scaffold(
+        body: Column(
+          children: [
+            TextButton(onPressed: () => ended++, child: const Text('Close')),
+            PracticePanelFocus(
+              child: started
+                  ? PracticeExerciseFocus(
+                      exercise: exercise,
+                      isComplete: false,
+                      child: exercise == null
+                          ? const Text('Loading')
+                          : PracticeFocusTarget.choices(
+                              child: TextButton(
+                                onPressed: () => picked.add(exercise),
+                                child: Text(exercise),
+                              ),
+                            ),
+                    )
+                  : TextButton(onPressed: () {}, child: const Text('Start')),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  for (final loads in [false, true]) {
+    testWidgets('focus goes from Start to the first choice'
+        '${loads ? ', after it loads' : ''}', (tester) async {
+      await pumpPanel(tester, started: false);
+      // Close had focus before Start, and would get it back.
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.tab);
+      expect(
+        Focus.of(tester.element(find.text('Start'))).hasPrimaryFocus,
+        isTrue,
+      );
+      if (loads) {
+        await pumpPanel(tester, started: true);
+        await tester.pump();
+        await press(tester, LogicalKeyboardKey.enter);
+      }
+      await pumpPanel(tester, started: true, exercise: '1');
+      await tester.pump();
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(ended, 0);
+      expect(picked, ['1']);
+    });
+  }
+
+  testWidgets('an exercise opened without focus on Start takes none', (
+    tester,
+  ) async {
+    await pumpPanel(tester, started: false);
+    await press(tester, LogicalKeyboardKey.tab);
+    await pumpPanel(tester, started: true, exercise: '1');
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 1);
+    expect(picked, isEmpty);
+  });
+
+  group('closing the hint', () {
+    Future<void> pumpHint(WidgetTester tester, {bool complete = false}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: l10n,
+            supportedLocales: L10n.supportedLocales,
+            theme: ThemeData(extensions: [PangeaColors.of(Brightness.light)]),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  PracticeExerciseFocus(
+                    exercise: '1',
+                    isComplete: complete,
+                    child: Column(
+                      children: [
+                        PracticeFocusTarget.choices(
+                          child: Column(
+                            children: [
+                              for (final choice in ['a', 'b'])
+                                TextButton(
+                                  onPressed: complete
+                                      ? null
+                                      : () => picked.add(choice),
+                                  child: Text(choice),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const PracticeFocusTarget.tip(
+                          child: InlineTooltip(
+                            message: 'Pick one',
+                            isClosed: false,
+                          ),
+                        ),
+                        PracticeFocusTarget.continueButton(
+                          child: TextButton(
+                            onPressed: complete ? () => continued++ : null,
+                            child: const Text('Continue'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => ended++,
+                    child: const Text('Settings'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+    FocusNode nodeOf(WidgetTester tester, Finder finder) =>
+        Focus.of(tester.element(finder));
+
+    for (final complete in [false, true]) {
+      testWidgets('goes from its X to '
+          '${complete ? 'Continue' : 'the first choice'}', (tester) async {
+        await pumpHint(tester, complete: complete);
+        await tester.pumpAndSettle();
+        nodeOf(tester, find.byIcon(Icons.close_outlined)).requestFocus();
+        await tester.pump();
+        await press(tester, LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await press(tester, LogicalKeyboardKey.enter);
+        expect(picked, complete ? isEmpty : ['a']);
+        expect(continued, complete ? 1 : 0);
+
+        // The closed hint's X is no longer a stop on the way out.
+        if (!complete) {
+          await press(tester, LogicalKeyboardKey.tab);
+          await press(tester, LogicalKeyboardKey.tab);
+          expect(nodeOf(tester, find.text('Settings')).hasPrimaryFocus, isTrue);
+        }
+      });
+    }
+
+    testWidgets('with a pointer leaves focus on the choice that has it', (
+      tester,
+    ) async {
+      await pumpHint(tester);
+      await tester.pumpAndSettle();
+      nodeOf(tester, find.text('b')).requestFocus();
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.close_outlined));
+      await tester.pumpAndSettle();
+      expect(nodeOf(tester, find.text('b')).hasPrimaryFocus, isTrue);
+    });
   });
 }

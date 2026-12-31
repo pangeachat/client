@@ -15,6 +15,37 @@ class AnalyticsPracticeUiController {
   static String getChoiceTargetId(String choiceId, ConstructTypeEnum type) =>
       '${type.name}-choice-card-${choiceId.replaceAll(' ', '_')}';
 
+  /// Give a picked choice its XP once its card has turned over ([wait]), so
+  /// the XP lands on the answer and its work does not make the flip stutter
+  /// (Will, 2026-12-31). The learner can leave meanwhile: the answer still
+  /// earns, but a session it is no longer on does not count it. Returns
+  /// whether the session is still on the exercise.
+  static Future<bool> awardAnswer({
+    required Duration wait,
+    required bool Function() isStillOn,
+    required void Function() addToSession,
+    required Future<void> Function() record,
+  }) async {
+    if (wait > Duration.zero) await Future.delayed(wait);
+    final stillOn = isStillOn();
+    if (stillOn) addToSession();
+    await record();
+    return stillOn;
+  }
+
+  /// Go on from a finished exercise once its answer has been on show for
+  /// [hold]. Not when the session has left the exercise by then, as a change
+  /// of target language restarts it: that would skip one of the new session's
+  /// exercises unanswered.
+  static Future<void> advanceAfterHold({
+    required Duration hold,
+    required bool Function() isStillOn,
+    required Future<void> Function() advance,
+  }) async {
+    await Future.delayed(hold);
+    if (isStillOn()) await advance();
+  }
+
   /// The finished session's XP figure.
   static String earnedXpTargetId(ConstructTypeEnum type) =>
       '${type.name}-practice-earned-xp';

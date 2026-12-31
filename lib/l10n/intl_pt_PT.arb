@@ -2519,7 +2519,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-30 15:36:13.242016",
+    "@@last_modified": "2026-12-31 09:33:14.039004",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11024,5 +11024,7 @@
     "selectEmoji": "Escolha um emoji para esta palavra",
     "practiceEmojiChoice": "Escolha de emoji",
     "practiceEmojiAllChosen": "Já escolheu emojis para estas palavras",
-    "practiceSizeSlider": "Número de exercícios"
+    "practiceSizeSlider": "Número de exercícios",
+    "practiceChoiceCorrect": "Correto",
+    "practiceChoiceIncorrect": "Incorreto"
 }

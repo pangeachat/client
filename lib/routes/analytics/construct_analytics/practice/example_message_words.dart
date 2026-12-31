@@ -49,6 +49,10 @@ class ExampleMessageWords extends StatelessWidget {
   /// for, so the transcript marks all of them or none (Will, 2026-12-12).
   final Set<String>? highlightWords;
 
+  /// An unseen copy that only holds the example's room, whose words need
+  /// anchors of their own.
+  final bool holdsRoom;
+
   const ExampleMessageWords({
     required this.info,
     required this.langCode,
@@ -56,6 +60,7 @@ class ExampleMessageWords extends StatelessWidget {
     this.offline = false,
     this.concealTarget = false,
     this.highlightWords,
+    this.holdsRoom = false,
     this.style,
     super.key,
   });
@@ -133,7 +138,8 @@ class ExampleMessageWords extends StatelessWidget {
           (
             token: token,
             overlayId:
-                'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
+                'practice-example-${holdsRoom ? 'room' : 'word'}-'
+                '${identityHashCode(info)}-${token.text.offset}',
             isTarget: highlighted(token),
             conceal:
                 concealTarget &&

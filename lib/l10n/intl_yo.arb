@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-30 15:36:15.746878",
+    "@@last_modified": "2026-12-31 09:33:17.098229",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Yan emoji kan fun ọrọ yii",
     "practiceEmojiChoice": "Aṣayan emoji",
     "practiceEmojiAllChosen": "O ti yan emoji tẹlẹ fun awọn ọrọ wọnyi",
-    "practiceSizeSlider": "Nọmba awọn adaṣe"
+    "practiceSizeSlider": "Nọmba awọn adaṣe",
+    "practiceChoiceCorrect": "Ó tọ́",
+    "practiceChoiceIncorrect": "Kò tọ́"
 }

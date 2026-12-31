@@ -265,7 +265,9 @@ class InlineTooltipState extends State<InlineTooltip>
         ? SizeTransition(
             sizeFactor: _animation!,
             alignment: AlignmentDirectional.topStart,
-            child: content,
+            // Closed, it stays in the tree with no height, where its X must
+            // not keep focus or be a stop that shows nothing.
+            child: ExcludeFocus(excluding: _isClosed, child: content),
           )
         : (_isClosed ? const SizedBox.shrink() : content);
   }

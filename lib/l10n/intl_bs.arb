@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-30 15:36:05.754388",
+    "@@last_modified": "2026-12-31 09:33:07.957137",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "Odaberite emoji za ovu riječ",
     "practiceEmojiChoice": "Izbor emojija",
     "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
-    "practiceSizeSlider": "Broj vježbi"
+    "practiceSizeSlider": "Broj vježbi",
+    "practiceChoiceCorrect": "Tačno",
+    "practiceChoiceIncorrect": "Netačno"
 }

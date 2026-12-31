@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-30 15:36:12.162912",
+    "@@last_modified": "2026-12-31 09:33:23.267823",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "अदुम्वुगी वाहै असीदा इमोजी अम खन्निबियु",
     "practiceEmojiChoice": "इमोजी खन्निबा",
     "practiceEmojiAllChosen": "नखोईना वाहै असीगी इमोजी खन्नख्रे",
-    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि"
+    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि",
+    "practiceChoiceCorrect": "চুম্নবা",
+    "practiceChoiceIncorrect": "চুমদ্রবা"
 }

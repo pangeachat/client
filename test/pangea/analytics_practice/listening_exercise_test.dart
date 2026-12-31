@@ -24,12 +24,14 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_message_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/audio_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -81,6 +83,27 @@ void main() {
     );
     return (container.decoration! as BoxDecoration).color!;
   }
+
+  // The tip sits under the choices, so its spent X would send the next Tab
+  // out of the exercise.
+  testWidgets('closing the tip with the keyboard goes to the first choice', (
+    tester,
+  ) async {
+    await pumpListening(tester, client: client, store: store);
+    final close = find.byTooltip('Close hint');
+    Focus.of(tester.element(find.byIcon(Icons.close_outlined))).requestFocus();
+    await tester.pump();
+    expect(close, findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+
+    expect(tester.getSize(find.byType(InstructionsInlineTooltip)).height, 0);
+    final focused = FocusManager.instance.primaryFocus!.context!;
+    expect(
+      focused.findAncestorWidgetOfExactType<GameChoiceCard>(),
+      tester.widget(find.byType(GameChoiceCard).first),
+    );
+  });
 
   for (final brightness in Brightness.values) {
     testWidgets(
@@ -188,7 +211,7 @@ void main() {
         senderId: senderId,
       );
 
-      final avatar = find.byType(Avatar);
+      final avatar = _seen(find.byType(Avatar));
       expect(tester.widget<Avatar>(avatar).userId, senderId);
       final avatarRect = tester.getRect(avatar);
       final player = tester.getRect(find.byType(AudioPlayerWidget));
@@ -197,6 +220,84 @@ void main() {
       senderId == client.userID
           ? expect(avatarRect.left, greaterThan(player.right))
           : expect(avatarRect.right, lessThan(player.left));
+    });
+  }
+
+  testWidgets('the play button is named', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpListening(tester, client: client, store: store);
+    // The clip is playing.
+    expect(find.bySemanticsLabel('Pause'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets("the last word's message leaves with it, and one word's stays "
+      'through a rebuild', (tester) async {
+    final first = otherExercises['meaning']!;
+    final next = VocabMeaningPracticeExerciseModel(
+      tokens: [_tokens[3]],
+      langCode: 'zh',
+      multipleChoiceContent: first.multipleChoiceContent,
+    );
+    Future<void> show(
+      MultipleChoicePracticeExerciseModel exercise,
+      Future<ExampleMessageInfo?> message,
+    ) => pumpListening(
+      tester,
+      client: client,
+      store: store,
+      child: AnalyticsPracticeExerciseContent(
+        analyticsPracticeExercise: exercise,
+        showHint: false,
+        exampleMessage: message,
+        playbackSpeedController: AudioPlaybackSpeedController(),
+        isComplete: false,
+      ),
+    );
+    final message = find.byType(ExampleMessageWords);
+    await show(first, Future.value(_message(_learnerId)));
+    expect(message, findsOneWidget);
+    // Each rebuild asks for the message again.
+    await show(first, Completer<ExampleMessageInfo?>().future);
+    expect(message, findsOneWidget);
+
+    await show(next, Completer<ExampleMessageInfo?>().future);
+    expect(message, findsNothing);
+    expect(
+      tester.getSize(find.byKey(exampleMessageSlotKey)).height,
+      greaterThanOrEqualTo(100.0),
+    );
+  });
+
+  for (final (size, scale, fontSize) in const [
+    (Size(679, 922), 1.0, 20.0),
+    (Size(390, 844), 1.0, 20.0),
+    (Size(1280, 800), 1.0, 20.0),
+    // Too short, wide and narrow, and tall but with large text.
+    (Size(1366, 600), 1.0, 16.0),
+    (Size(390, 664), 1.0, 14.0),
+    (Size(390, 844), 1.5, 14.0),
+  ]) {
+    testWidgets('an example is $fontSize at $size with text at $scale', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        size: size,
+        child: AnalyticsPracticeExerciseExampleMessage(
+          Future.value(_message(_learnerId)),
+          langCode: 'zh',
+          wordHelp: true,
+        ),
+      );
+      final words = tester.widget<ExampleMessageWords>(
+        find.byType(ExampleMessageWords),
+      );
+      expect(words.style!.fontSize, fontSize);
     });
   }
 
@@ -233,13 +334,88 @@ void main() {
       'translation in italics', (tester) async {
     await pumpListening(tester, client: client, store: store);
     await showTranscriptions(tester);
-    expect(find.text(messageTranscription), findsNothing);
+    expect(_seen(find.text(messageTranscription)), findsNothing);
     await answerAll(tester);
 
     FontStyle? styleOf(String text) =>
-        tester.widget<Text>(find.text(text)).style!.fontStyle;
+        tester.widget<Text>(_seen(find.text(text))).style!.fontStyle;
     expect(styleOf(messageTranscription), isNot(FontStyle.italic));
     expect(styleOf(messageTranslation), FontStyle.italic);
+  });
+
+  for (final size in const [Size(360, 740), Size(700, 900)]) {
+    testWidgets('answering moves nothing on the page at $size', (tester) async {
+      await pumpListening(tester, client: client, store: store, size: size);
+      List<Offset> places() => [
+        tester.getTopLeft(find.byType(AudioPlayerWidget)),
+        for (final word in listeningWords.keys)
+          tester.getTopLeft(_choice(word)),
+        tester.getTopLeft(find.text('Show transcriptions')),
+      ];
+      final before = places();
+      for (final token in _tokens) {
+        await tester.tap(_choice(token.text.content));
+      }
+      // While the bubble grows, and after.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(places(), before);
+      }
+      expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+    });
+  }
+
+  for (final still in [false, true]) {
+    testWidgets('a transcript that opens out of view is scrolled to on a '
+        'short screen, reduced motion $still', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: still);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        size: const Size(360, 420),
+      );
+      final page = _page(tester);
+      page.jumpTo(page.maxScrollExtent);
+      await tester.pump();
+      expect(tester.getTopLeft(find.byType(AudioPlayerWidget)).dy, lessThan(0));
+
+      await _answerInPlace(tester);
+      expect(
+        tester.getTopLeft(_seen(find.byType(ExampleMessageBubble))).dy,
+        greaterThanOrEqualTo(0),
+      );
+      expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+
+      // Only as the item is answered: the page is the learner's after that.
+      page.jumpTo(page.maxScrollExtent);
+      await tester.pump();
+      final before = page.pixels;
+      await showTranscriptions(tester);
+      expect(page.pixels, greaterThanOrEqualTo(before));
+    });
+  }
+
+  testWidgets('a transcript that opens in view scrolls nothing', (
+    tester,
+  ) async {
+    await pumpListening(
+      tester,
+      client: client,
+      store: store,
+      size: const Size(360, 520),
+    );
+    final page = _page(tester);
+    expect(page.maxScrollExtent, greaterThan(5));
+    page.jumpTo(5);
+    await tester.pump();
+    await _answerInPlace(tester);
+    expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+    expect(page.pixels, 5);
   });
 
   testWidgets('an answered item starts its transcript at the side its '
@@ -249,7 +425,7 @@ void main() {
       await pumpListening(tester, client: client, store: store);
       await answerAll(tester);
       return (
-        tester.getRect(find.byType(ExampleMessageWords)),
+        tester.getRect(_seen(find.byType(ExampleMessageWords))),
         tester.getRect(find.byType(AudioPlayerWidget)),
       );
     }
@@ -274,6 +450,34 @@ void main() {
     expect(find.byIcon(Icons.pause_outlined), findsOneWidget);
     expect(find.text('00:03'), findsOneWidget);
   });
+}
+
+/// Leaves out the unseen copy that holds the answered message's room.
+Finder _seen(Finder finder) {
+  final unseen = find
+      .descendant(of: find.byKey(listeningRoomKey), matching: finder)
+      .evaluate()
+      .toSet();
+  return find.byElementPredicate(
+    (element) =>
+        finder.evaluate().contains(element) && !unseen.contains(element),
+  );
+}
+
+Finder _choice(String word) => find.byWidgetPredicate(
+  (widget) => widget is AudioChoiceCard && widget.choiceId == word,
+);
+
+ScrollPosition _page(WidgetTester tester) =>
+    Scrollable.of(tester.element(find.byType(AudioPlayerWidget))).position;
+
+/// Picks every right word without moving the page to reach it.
+Future<void> _answerInPlace(WidgetTester tester) async {
+  for (final token in _tokens) {
+    tester.widget<AudioChoiceCard>(_choice(token.text.content)).onPressed();
+    await tester.pump();
+  }
+  await settle(tester);
 }
 
 /// The choices and their transcriptions; 我想喝茶 is the message.
@@ -437,10 +641,11 @@ Future<void> pumpListening(
   required SharedPreferences store,
   Brightness brightness = Brightness.light,
   String? senderId = '@mei:fakeServer.notExisting',
+  Size size = const Size(360, 740),
   Widget? child,
 }) async {
   tester.view.devicePixelRatio = 2.0;
-  tester.view.physicalSize = const Size(360, 740) * 2.0;
+  tester.view.physicalSize = size * 2.0;
   addTearDown(tester.view.reset);
 
   final practice = _ListeningPractice(senderId);
@@ -615,6 +820,12 @@ class _Learner implements UserController {
     userSettings: UserSettings(),
     instructionSettings: InstructionSettings(instructions: {}),
   );
+
+  @override
+  Future<void> updateProfile(
+    Profile Function(Profile) update, {
+    waitForDataInSync = false,
+  }) async => profile = update(profile);
 
   @override
   String get accessToken => 'syt_test_token';

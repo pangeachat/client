@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-30 15:36:13.230028",
+    "@@last_modified": "2026-12-31 09:33:13.773408",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2767,5 +2767,7 @@
     "selectEmoji": "دې کلمې لپاره یو ایموجي وټاکئ",
     "practiceEmojiChoice": "د ایموجي انتخاب",
     "practiceEmojiAllChosen": "تاسو لا دمخه د دې کلمو لپاره ایموجي غوره کړي دي",
-    "practiceSizeSlider": "د تمرینونو شمیر"
+    "practiceSizeSlider": "د تمرینونو شمیر",
+    "practiceChoiceCorrect": "سم",
+    "practiceChoiceIncorrect": "غلط"
 }
