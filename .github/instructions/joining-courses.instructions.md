@@ -55,11 +55,11 @@ The app joins a learner without asking when the invite comes from their own clas
 
 A shared link reaches the app in one of three ways:
 
-1. **App installed.** iOS Universal Links and Android App Links open the app from the tap, link intact. Both leave the web sign-in pages to the browser, so a sign-in that started there finishes there.
+1. **App installed.** iOS Universal Links and Android App Links open the app from the tap, link intact. A sign-in that started in the browser finishes there.
 2. **App not installed.** The link opens in the browser and works as on a computer. Nothing carries it through a store install<!-- private --> (no deferred deep linking)<!-- /private -->, so a teacher's course-claim email says to tap its button again after signing in, unless their verified email already matches the invitation ([create course space](../../../synapse-pangea-chat/.github/instructions/create-course-space.instructions.md)).
 3. **In-app browsers** often do not fire app links; the browser version works there.
 
-Install prompts wait for a tap<!-- private -->, because browsers block a page from opening an app or store by itself; an automatic bounce failed silently and lost the link<!-- /private -->. A small bar offers the app on every page, hidden for two weeks once dismissed. On Android it opens the installed app on the same page, or the Play Store. On iOS it links to the App Store without carrying the page, and its button says it gets the app. It shows on iOS because Safari's Smart App Banner, which opens an installed app with the link, is hidden in Private Browsing and absent from other iOS browsers.
+Install prompts wait for a tap<!-- private -->, because browsers block a page from opening an app or store by itself; an automatic bounce failed silently and lost the link<!-- /private -->. A small bar offers the app on every page, hidden for two weeks once dismissed. In Chrome and similar Android browsers it opens the installed app on the same page, or the Play Store if the app is not installed; other Android browsers, such as Firefox, go to the Play Store. On iOS it links to the App Store without carrying the page, and its button says it gets the app. It shows on iOS because Safari's Smart App Banner, which opens an installed app with the link, is hidden in Private Browsing and absent from other iOS browsers.
 
 <!-- private -->
 ## Future work
