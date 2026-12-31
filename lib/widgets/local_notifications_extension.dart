@@ -14,6 +14,7 @@ import 'package:universal_html/html.dart' as html;
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/join_codes/knock_notification_utils.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/notifications/app_in_front_rule.dart';
 import 'package:fluffychat/features/notifications/enable_notifications_dialog.dart';
 import 'package:fluffychat/features/notifications/notifications_request_repo.dart';
 import 'package:fluffychat/features/notifications/suggest_mobile_dialog.dart';
@@ -33,10 +34,12 @@ extension LocalNotificationsExtension on MatrixState {
 
   void showLocalNotification(Event event) async {
     final roomId = event.room.id;
-    if (activeRoomId == roomId) {
-      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
-        return;
-      }
+    if (staysQuietWhileAppInFront(
+      event: event,
+      appInFront: appIsInFront(),
+      activeRoomId: activeRoomId,
+    )) {
+      return;
     }
 
     final title = event.room.getLocalizedDisplayname(

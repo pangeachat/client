@@ -37,7 +37,7 @@ A course ping is exempt too. A ping is an offer of a seat that someone else can 
 
 A learner who is looking at the app is told inside the app, by the badges, and gets no notification on that device. A notification is for a learner who is somewhere else. A call rings wherever the learner is.
 
-**Intended — not yet implemented.** Today the hold only delays a phone's notification: after two minutes unread it arrives as a banner even with the app in front. The app itself drops a notification only for the chat open on screen, and with two chats side by side only one counts. On the web nothing is held: an open tab notifies at once, with a sound, for every other chat.
+A device takes the learner to be looking when the app is in front of them: the open app on a phone, the visible and focused tab on the web. A phone left unlocked with the app open, or a focused tab the learner has walked away from, shows nothing.
 
 ## What clears a notification
 

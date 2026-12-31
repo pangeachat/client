@@ -13,6 +13,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/join_codes/knock_notification_utils.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/notifications/app_in_front_rule.dart';
 import 'package:fluffychat/features/notifications/notification_avatar_attachment.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -53,6 +54,13 @@ Future<void> pushHelper(
     );
   } catch (e, s) {
     Logs().e('Push Helper has crashed! Writing into temporary file', e, s);
+
+    if (fallbackStaysQuietWhileAppInFront(
+      pushedEventType: notification.type,
+      appInFront: appIsInFront(),
+    )) {
+      rethrow;
+    }
 
     l10n ??= await lookupL10n(PlatformDispatcher.instance.locale);
     // Awaited, inside its own guard. This fallback fails for exactly the
@@ -161,6 +169,17 @@ Future<void> _tryPushHelper(
     return;
   }
 
+  // After the clearing branch above: a clearing push carries no event and
+  // must still remove notifications while the app is in front.
+  if (staysQuietWhileAppInFront(
+    event: event,
+    appInFront: appIsInFront(),
+    activeRoomId: activeRoomId,
+  )) {
+    Logs().v('App is in front. The badges tell the learner. Do not display.');
+    return;
+  }
+
   if (event.type == EventTypes.RoomMember) {
     final membership = event.content.tryGet<String>('membership');
     if (membership == 'invite') {
@@ -173,8 +192,9 @@ Future<void> _tryPushHelper(
             'Failed to join room ${event.room.id} after receiving join event',
           );
           // Once per session: this runs for every invite push. In the
-          // background isolate Sentry is not started, so this reaches only
-          // pushes handled while the app is open.
+          // background isolate Sentry is not started, and a push handled with
+          // the app in front returns before here, so this reaches only pushes
+          // handled while the app is running but not in front.
           ErrorHandler.logErrorOnce(
             key: 'push-invite-room-missing',
             e: Exception('Invite room not found after waiting for it in sync'),
