@@ -1,4 +1,5 @@
 import { test as base, expect } from "@playwright/test";
+import { recordSignIns } from "./sessions";
 
 /**
  * Shared test fixture for Pangea Chat E2E tests.
@@ -8,6 +9,9 @@ import { test as base, expect } from "@playwright/test";
  */
 export const test = base.extend({
   page: async ({ page }, use) => {
+    // Recorded for auth.teardown.ts, which signs them out after the run.
+    const signInsRecorded = recordSignIns(page);
+
     // Choreo reads `mock` and `mock_llm_latency_override_s` from the JSON
     // request body, so set them there on every choreo POST. A GET has no body
     // to carry them and goes through unchanged.
@@ -52,6 +56,7 @@ export const test = base.extend({
     await page.waitForTimeout(3000);
 
     await use(page);
+    await signInsRecorded();
   },
 });
 

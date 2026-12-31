@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import { expect, test } from "./fixtures";
+import { recordedSessionFiles } from "./sessions";
 
 /**
  * Authentication setup - logs in once and saves auth state for all tests.
@@ -59,6 +60,12 @@ test("authenticate", async ({ page }) => {
   // Let the post-login navigation and the IndexedDB session write settle before
   // capturing storage state.
   await page.waitForTimeout(3000);
+
+  // The run signs this session out at the end (auth.teardown.ts). If the
+  // sign-in was not recorded, fail here rather than leave a device behind.
+  await expect
+    .poll(() => recordedSessionFiles().length, { message: "The sign-in was not recorded for auth.teardown.ts." })
+    .toBeGreaterThan(0);
 
   // Save authentication state (indexedDB: true captures Flutter/Matrix
   // session tokens stored in IndexedDB, not just cookies + localStorage)
