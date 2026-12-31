@@ -146,6 +146,11 @@ class ReportIssueDialog extends StatefulWidget {
     if (chatId == null) return;
     final uri = router.routeInformationProvider.value.uri;
     if (uri.path == PRoutes.world) {
+      // The chat opens in the page below. What the report was about, such as a
+      // loading dialog that never ends, would stay in front of it.
+      router.routerDelegate.navigatorKey.currentState?.popUntil(
+        (route) => route is! PopupRoute,
+      );
       router.go(WorkspaceNav.openRoomById(uri, chatId));
     } else if (context.mounted) {
       // Still setting up the account: chats are not reachable yet, and going

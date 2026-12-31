@@ -247,7 +247,7 @@ void main() {
     late Completer<String> server;
     late List<(String, Uint8List?)> sends;
 
-    Future<void> openAndSend(WidgetTester tester) async {
+    Future<void> openAndSend(WidgetTester tester, {Widget? over}) async {
       server = Completer();
       sends = [];
       final router = GoRouter(
@@ -267,6 +267,15 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      if (over != null) {
+        unawaited(
+          showDialog<void>(
+            context: router.routerDelegate.navigatorKey.currentContext!,
+            builder: (_) => over,
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
       unawaited(
         ReportIssueDialog.open(
           router,
@@ -314,6 +323,30 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Your report was sent to support'), findsOneWidget);
       expect(sends, hasLength(1));
+    });
+
+    testWidgets('a sent report closes the dialog it was about', (tester) async {
+      const stuck = AlertDialog(title: Text('Stuck'));
+      await openAndSend(tester, over: stuck);
+      expect(find.text('Stuck'), findsOneWidget);
+      server.complete('!support:server');
+      await tester.pumpAndSettle();
+      expect(find.byType(ReportIssueDialog), findsNothing);
+      expect(find.text('Stuck'), findsNothing);
+      expect(find.text('App'), findsOneWidget);
+    });
+
+    testWidgets('a report that was not sent leaves that dialog open', (
+      tester,
+    ) async {
+      const stuck = AlertDialog(title: Text('Stuck'));
+      await openAndSend(tester, over: stuck);
+      await leaveAfterTenSeconds(tester);
+      expect(find.byType(ReportIssueDialog), findsNothing);
+      expect(find.text('Stuck'), findsOneWidget);
+      server.complete('!support:server');
+      await tester.pumpAndSettle();
+      expect(find.text('Stuck'), findsOneWidget);
     });
 
     testWidgets('can be left with Back too', (tester) async {
