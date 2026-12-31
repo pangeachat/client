@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Wicitaanada codka/fiidiyowga",
     "xpKindPracticeExercises": "Layliyada tababarka",
     "openCanDoPage": "Fur bogga {canDo}",
+    "askToGraduate": "Weydiiso inaad qalinjabiso",
+    "askToGraduateMessage": "Waxaan jeclaan lahaa inaan ka qalinjabiyo {course}.",
     "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub.",
     "selectEmoji": "Dooro emoji ereygan",
     "practiceEmojiChoice": "Xulashada emoji",

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Nā kelepona leo/wikiō",
     "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
     "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}",
+    "askToGraduate": "Noi e puka",
+    "askToGraduateMessage": "Makemake au e puka mai {course}.",
     "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou.",
     "selectEmoji": "E koho i kahi emoji no kēia huaʻōlelo",
     "practiceEmojiChoice": "Koho emoji",

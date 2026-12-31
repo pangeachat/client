@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Àwọn ìpe ohùn/fídíò",
     "xpKindPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́",
     "openCanDoPage": "Ṣí ojúewé {canDo}",
+    "askToGraduate": "Béèrè fún ìyíká ẹ̀kọ́",
+    "askToGraduateMessage": "Mo fẹ́ parí ẹ̀kọ́ mi ní {course}.",
     "sessionClosedToNewPlayers": "Pẹ ju! Ìpàdé yìí kò lè gba àwọn agbábọ́ọ̀lù tuntun.",
     "selectEmoji": "Yan emoji kan fun ọrọ yii",
     "practiceEmojiChoice": "Aṣayan emoji",

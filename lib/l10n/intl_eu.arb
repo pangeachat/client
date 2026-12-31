@@ -10109,6 +10109,8 @@
     "xpKindCalls": "Ahots/bideo deiak",
     "xpKindPracticeExercises": "Praktika-ariketak",
     "openCanDoPage": "Ireki {canDo} orria",
+    "askToGraduate": "Graduatzeko eskatu",
+    "askToGraduateMessage": "{course} ikastaroan graduatu nahiko nuke.",
     "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu.",
     "selectEmoji": "Aukeratu emoji bat hitz honetarako",
     "practiceEmojiChoice": "Emoji aukeraketa",

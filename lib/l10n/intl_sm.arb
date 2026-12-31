@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Valaau leo/vitio",
     "xpKindPracticeExercises": "Faʻataʻitaʻiga faʻamalositino",
     "openCanDoPage": "Tatala le itulau {canDo}",
+    "askToGraduate": "Fesili e fa'au'u",
+    "askToGraduateMessage": "Ou te fia fa'au'u mai le {course}.",
     "sessionClosedToNewPlayers": "Ua tuai tele! E le mafai e lenei sauniga ona talia ni tagata taaalo fou.",
     "selectEmoji": "Filifili se emoji mo lenei upu",
     "practiceEmojiChoice": "Filifiliga o emoji",

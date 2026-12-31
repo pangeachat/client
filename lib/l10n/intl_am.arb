@@ -2763,6 +2763,8 @@
     "xpKindCalls": "የድምጽ/የቪዲዮ ጥሪዎች",
     "xpKindPracticeExercises": "የልምምድ ልምምዶች",
     "openCanDoPage": "የ{canDo} ገጽ ክፈት",
+    "askToGraduate": "ለመመረቅ ይጠይቁ",
+    "askToGraduateMessage": "ከ{course} ለመመረቅ እፈልጋለሁ።",
     "sessionClosedToNewPlayers": "በጣም ዘግይቷል! ይህ ክፍለ ጊዜ አዲስ ተጫዋቾችን መቀበል አይችልም።",
     "selectEmoji": "ለዚህ ቃል ገላጭ ምስል ይምረጡ",
     "practiceEmojiChoice": "የገላጭ ምስል ምርጫ",

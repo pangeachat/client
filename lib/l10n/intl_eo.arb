@@ -11048,6 +11048,8 @@
     "xpKindCalls": "Voĉaj/video-vokoj",
     "xpKindPracticeExercises": "Ekzercoj",
     "openCanDoPage": "Malfermi paĝon de {canDo}",
+    "askToGraduate": "Peti diplomiĝon",
+    "askToGraduateMessage": "Mi ŝatus diplomiĝi el {course}.",
     "sessionClosedToNewPlayers": "Tro malfrue! Ĉi tiu sesio ne povas akcepti novajn ludantojn.",
     "selectEmoji": "Elektu piktogramon por ĉi tiu vorto",
     "practiceEmojiChoice": "Elekto de piktogramo",

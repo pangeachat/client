@@ -10109,6 +10109,8 @@
     "xpKindCalls": "Balss/video zvani",
     "xpKindPracticeExercises": "Praktiskie vingrinājumi",
     "openCanDoPage": "Atvērt {canDo} lapu",
+    "askToGraduate": "Lūgt absolvēšanu",
+    "askToGraduateMessage": "Es vēlētos absolvēties no {course}.",
     "sessionClosedToNewPlayers": "Par vēlu! Šai sesijai nevar pievienoties jauni spēlētāji.",
     "selectEmoji": "Izvēlies emocijzīmi šim vārdam",
     "practiceEmojiChoice": "Emocijzīmes izvēle",

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Voys/vidio kɔl dɛn",
     "xpKindPracticeExercises": "Pratkis ɛksasayz dɛn",
     "openCanDoPage": "Ɔpen {canDo} pej",
+    "askToGraduate": "Aks fɔ graduet",
+    "askToGraduateMessage": "A go lɛk fɔ graduet frɔm {course}.",
     "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas.",
     "selectEmoji": "Pik wan emoji fɔ dis wɔd",
     "practiceEmojiChoice": "Emoji we yu pik",

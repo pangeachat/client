@@ -8,13 +8,15 @@ import 'package:fluffychat/features/protected_courses/protected_courses_extensio
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/routes/settings/protected_courses/ask_to_graduate_button.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// Read-only settings page: who manages the account through one Protected
 /// course, and which of its controls are on (managed-accounts.instructions.md,
 /// "What the course admin controls"). The student cannot change them, so each
-/// switch only shows its state. It draws its own app bar, like the
+/// switch only shows its state; under them, a managed student can ask to
+/// graduate. It draws its own app bar, like the
 /// subscription pages (`SettingsPageEnum.managed.addHeader` is false).
 class ManagedByPage extends StatefulWidget {
   /// The managing course's room id, from the `managed` settings token.
@@ -44,7 +46,7 @@ class _ManagedByPageState extends State<ManagedByPage> {
   /// Fresh controls, and the name when the account no longer has the room.
   Future<void> _load() async {
     if (!mounted) return;
-    final names = protectedCourseNames(context, [widget.roomId]);
+    final names = protectedCourseKnownNames(context, [widget.roomId]);
     setState(() {
       _names = names;
     });
@@ -98,17 +100,20 @@ class _ManagedByPageState extends State<ManagedByPage> {
     return ListenableBuilder(
       listenable: _store,
       builder: (context, _) {
-        final controls = _store
-            .statusOf(client.userID)
-            ?.courses
-            .firstWhereOrNull((c) => c.roomId == widget.roomId);
+        final status = _store.statusOf(client.userID);
+        final controls = status?.courses.firstWhereOrNull(
+          (c) => c.roomId == widget.roomId,
+        );
+        final managed = status?.managedBy.contains(widget.roomId) ?? false;
         return FutureBuilder<Map<String, String>>(
           future: _names,
           builder: (context, snapshot) {
-            final name =
+            // Unknown while the preview of a course the student has left is
+            // out, and when it fails.
+            final knownName =
                 snapshot.data?[widget.roomId] ??
-                course?.getLocalizedDisplayname() ??
-                l10n.course;
+                course?.getLocalizedDisplayname();
+            final name = knownName ?? l10n.course;
             return Scaffold(
               appBar: AppBar(
                 leading: Center(child: widget.closeButton),
@@ -131,6 +136,10 @@ class _ManagedByPageState extends State<ManagedByPage> {
                     ProtectedControls.outside,
                     l10n.protectedOtherCoursesControl,
                   ),
+                  // The request has to say which course, so it waits for
+                  // the name.
+                  if (managed && knownName != null)
+                    AskToGraduateButton(courseName: knownName),
                 ],
               ),
             );

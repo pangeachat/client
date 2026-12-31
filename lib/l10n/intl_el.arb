@@ -10978,6 +10978,8 @@
     "xpKindCalls": "Φωνητικές/βιντεοκλήσεις",
     "xpKindPracticeExercises": "Ασκήσεις εξάσκησης",
     "openCanDoPage": "Άνοιγμα σελίδας {canDo}",
+    "askToGraduate": "Ζητήστε να αποφοιτήσετε",
+    "askToGraduateMessage": "Θα ήθελα να αποφοιτήσω από το {course}.",
     "sessionClosedToNewPlayers": "Πολύ αργά! Αυτή η συνεδρία δεν μπορεί να δεχτεί νέους παίκτες.",
     "selectEmoji": "Διάλεξε ένα emoji για αυτή τη λέξη",
     "practiceEmojiChoice": "Επιλογή emoji",

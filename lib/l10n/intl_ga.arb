@@ -10120,6 +10120,8 @@
     "xpKindCalls": "Glaonna gutha/físe",
     "xpKindPracticeExercises": "Cleachtaí cleachtaidh",
     "openCanDoPage": "Oscail leathanach {canDo}",
+    "askToGraduate": "Iarr céim a bhaint amach",
+    "askToGraduateMessage": "Ba mhaith liom céim a bhaint amach ó {course}.",
     "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir le himreoirí nua a bheith páirteach sa seisiún seo.",
     "selectEmoji": "Roghnaigh emoji don fhocal seo",
     "practiceEmojiChoice": "Rogha emoji",

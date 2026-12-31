@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Ձայնային/տեսազանգեր",
     "xpKindPracticeExercises": "Գործնական վարժություններ",
     "openCanDoPage": "Բացել {canDo} էջը",
+    "askToGraduate": "Խնդրել ավարտել",
+    "askToGraduateMessage": "Ես կցանկանայի ավարտել {course} դասընթացը։",
     "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:",
     "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
     "practiceEmojiChoice": "Էմոջիի ընտրություն",

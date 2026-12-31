@@ -10407,6 +10407,8 @@
     "xpKindCalls": "Sesli/görüntülü aramalar",
     "xpKindPracticeExercises": "Alıştırma egzersizleri",
     "openCanDoPage": "{canDo} sayfasını aç",
+    "askToGraduate": "Mezuniyet talebi",
+    "askToGraduateMessage": "{course} bölümünden mezun olmak istiyorum.",
     "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez.",
     "selectEmoji": "Bu kelime için bir emoji seçin",
     "practiceEmojiChoice": "Emoji seçimi",

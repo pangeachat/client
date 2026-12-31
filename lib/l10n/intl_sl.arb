@@ -11048,6 +11048,8 @@
     "xpKindCalls": "Glasovni/video klici",
     "xpKindPracticeExercises": "Vaje za vadbo",
     "openCanDoPage": "Odpri stran {canDo}",
+    "askToGraduate": "Prosi za diplomo",
+    "askToGraduateMessage": "Želim diplomirati iz {course}.",
     "sessionClosedToNewPlayers": "Prepozno! Ta seja ne more sprejeti novih igralcev.",
     "selectEmoji": "Izberite emoji za to besedo",
     "practiceEmojiChoice": "Izbira emojija",

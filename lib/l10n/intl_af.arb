@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Stem-/video-oproepe",
     "xpKindPracticeExercises": "Oefeninge",
     "openCanDoPage": "Maak {canDo}-bladsy oop",
+    "askToGraduate": "Vra om te gradueer",
+    "askToGraduateMessage": "Ek wil graag van {course} gradueer.",
     "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie.",
     "selectEmoji": "Kies 'n emoji vir hierdie woord",
     "practiceEmojiChoice": "Emoji-keuse",

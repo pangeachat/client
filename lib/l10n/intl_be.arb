@@ -10123,6 +10123,8 @@
     "xpKindCalls": "Галасавыя/відэа званкі",
     "xpKindPracticeExercises": "Практыкаванні",
     "openCanDoPage": "Адкрыць старонку {canDo}",
+    "askToGraduate": "Запытаць выпуск",
+    "askToGraduateMessage": "Я хацеў бы скончыць курс {course}.",
     "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў.",
     "selectEmoji": "Выберыце эмодзі для гэтага слова",
     "practiceEmojiChoice": "Выбар эмодзі",

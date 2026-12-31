@@ -10146,6 +10146,8 @@
     "xpKindCalls": "Ääni-/videopuhelut",
     "xpKindPracticeExercises": "Harjoitustehtävät",
     "openCanDoPage": "Avaa {canDo}-sivu",
+    "askToGraduate": "Pyydä valmistumaan",
+    "askToGraduateMessage": "Haluaisin valmistua kurssilta {course}.",
     "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia.",
     "selectEmoji": "Valitse emoji tälle sanalle",
     "practiceEmojiChoice": "Emojin valinta",

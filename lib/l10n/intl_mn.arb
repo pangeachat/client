@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Дуут/видео дуудлага",
     "xpKindPracticeExercises": "Дасгал ажил",
     "openCanDoPage": "{canDo} хуудсыг нээх",
+    "askToGraduate": "Төгсөх хүсэлт илгээх",
+    "askToGraduateMessage": "Би {course} хичээлийг төгсөх хүсэлтэй байна.",
     "sessionClosedToNewPlayers": "Хэтэрхий оройтлоо! Энэ хичээлд шинэ тоглогч нэмэх боломжгүй.",
     "selectEmoji": "Энэ үгэнд эможи сонгоно уу",
     "practiceEmojiChoice": "Эможи сонголт",

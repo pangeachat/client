@@ -13,8 +13,18 @@ Future<Map<String, String>> protectedCourseNames(
   BuildContext context,
   List<String> roomIds,
 ) async {
-  final Client client = Matrix.of(context).client;
   final fallback = L10n.of(context).course;
+  final names = await protectedCourseKnownNames(context, roomIds);
+  return {for (final roomId in roomIds) roomId: names[roomId] ?? fallback};
+}
+
+/// The names that could be read, for where "Course" would not do: a message
+/// that has to say which course.
+Future<Map<String, String>> protectedCourseKnownNames(
+  BuildContext context,
+  List<String> roomIds,
+) async {
+  final Client client = Matrix.of(context).client;
   final names = <String, String>{};
   final missing = <String>[];
   for (final roomId in roomIds) {
@@ -36,12 +46,12 @@ Future<Map<String, String>> protectedCourseNames(
         if (name != null && name.isNotEmpty) names[roomId] = name;
       }
     } catch (e, s) {
-      // The name is informational: "Course" stands in, and the failure is
-      // reported.
+      // The name is left out, for the caller to stand "Course" in or do
+      // without, and the failure is reported.
       ErrorHandler.logError(e: e, s: s, data: {'room_ids': missing});
     }
   }
-  return {for (final roomId in roomIds) roomId: names[roomId] ?? fallback};
+  return names;
 }
 
 /// The one place the settings line naming who manages the account is built,

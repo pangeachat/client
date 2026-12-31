@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Voces/video vocat",
     "xpKindPracticeExercises": "Exercitationes practicae",
     "openCanDoPage": "Aperi paginam {canDo}",
+    "askToGraduate": "Roga ut gradum capias",
+    "askToGraduateMessage": "Gradum capere velim in {course}.",
     "sessionClosedToNewPlayers": "Sero! Haec sessio novos lusores accipere non potest.",
     "selectEmoji": "Elige emoji huic verbo",
     "practiceEmojiChoice": "Electio emoji",

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Kev hu xov tooj/video",
     "xpKindPracticeExercises": "Cov kev tawm dag zog",
     "openCanDoPage": "Qhib {canDo} nplooj ntawv",
+    "askToGraduate": "Thov kawm tiav",
+    "askToGraduateMessage": "Kuv xav kawm tiav ntawm {course}.",
     "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab.",
     "selectEmoji": "Xaiv ib lub emoji rau lo lus no",
     "practiceEmojiChoice": "Xaiv emoji",

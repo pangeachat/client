@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Səsli/video zənglər",
     "xpKindPracticeExercises": "Təcrübə tapşırıqları",
     "openCanDoPage": "{canDo} səhifəsini açın",
+    "askToGraduate": "Məzun olmaq üçün soruşun",
+    "askToGraduateMessage": "Mən {course} kursundan məzun olmaq istərdim.",
     "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz.",
     "selectEmoji": "Bu söz üçün bir emoji seçin",
     "practiceEmojiChoice": "Emoji seçimi",

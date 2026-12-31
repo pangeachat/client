@@ -9718,6 +9718,8 @@
     "xpKindCalls": "སྐད་དང་བརྙན་འཕྲིན།",
     "xpKindPracticeExercises": "སྦྱོང་ཚན།",
     "openCanDoPage": "{canDo} ཤོག་ངོས་ཁ་ཕྱེ།",
+    "askToGraduate": "སློབ་མཐར་ཕྱིན་པར་ཞུ་བ།",
+    "askToGraduateMessage": "ངས་ {course} ནས་སློབ་མཐར་ཕྱིན་པར་འདོད་ཀྱི་ཡོད།",
     "sessionClosedToNewPlayers": "དུས་ཚོད་འདས་ཟིན། འདིའི་ནང་མི་གསར་པ་ཞུགས་མི་ཐུབ།",
     "selectEmoji": "ཚིག་འདིར་ཨི་མོ་ཇི་ཞིག་འདེམས་རོགས།",
     "practiceEmojiChoice": "ཨི་མོ་ཇི་འདེམས་པ།",

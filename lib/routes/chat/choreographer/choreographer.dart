@@ -24,6 +24,7 @@ import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enu
 import 'package:fluffychat/routes/chat/choreographer/pangea_message_content_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/text_editing/edit_type_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/text_editing/pangea_text_controller.dart';
+import 'package:fluffychat/routes/chat/choreographer/writing_assistance_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/routes/chat/events/repo/token_api_models.dart';
 import 'package:fluffychat/routes/chat/events/repo/tokens_repo.dart';
@@ -246,6 +247,9 @@ class Choreographer extends ChangeNotifier {
       }
 
       _resetDebounceTimer();
+      // No check after a pause either, where sending skips it (the chat with
+      // support): a check asked for by hand still runs.
+      if (!room.enableAutomaticWritingAssistance) return;
       _debounceTimer ??= Timer(
         const Duration(milliseconds: ChoreoConstants.msBeforeIGCStart),
         () => requestWritingAssistance(),

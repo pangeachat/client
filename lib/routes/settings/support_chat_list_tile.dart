@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:go_router/go_router.dart';
-
-import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/features/support/support_client_extension.dart';
+import 'package:fluffychat/features/support/open_support_chat.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
-import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class SupportChatListTile extends StatefulWidget {
@@ -38,18 +34,7 @@ class SupportChatListTileState extends State<SupportChatListTile> {
           : () async {
               setState(() => _loading = true);
               try {
-                final resp = await showFutureLoadingDialog(
-                  context: context,
-                  future: Matrix.of(context).client.startChatWithSupport,
-                );
-                if (!mounted) return;
-                if (resp.isError) return;
-                context.go(
-                  WorkspaceNav.openRoomById(
-                    GoRouterState.of(context).uri,
-                    resp.result!,
-                  ),
-                );
+                await openSupportChat(context);
               } finally {
                 if (mounted) setState(() => _loading = false);
               }

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Telpon swara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Bukak kaca {canDo}",
+    "askToGraduate": "Nyuwun lulus",
+    "askToGraduateMessage": "Kula badhe lulus saking {course}.",
     "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar.",
     "selectEmoji": "Pilih emoji kanggo tembung iki",
     "practiceEmojiChoice": "Pilihan emoji",

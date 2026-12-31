@@ -2763,6 +2763,8 @@
     "xpKindCalls": "ئاۋازلىق/سىنلىق تېلېفونلار",
     "xpKindPracticeExercises": "مەشقىي كۆنۈكمىلەر",
     "openCanDoPage": "{canDo} بېتىنى ئېچىڭ",
+    "askToGraduate": "ئوقۇش پۈتتۈرۈشنى تەلەپ قىلىش",
+    "askToGraduateMessage": "مەن {course} دىن ئوقۇش پۈتتۈرۈشنى خالايمەن.",
     "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ.",
     "selectEmoji": "بۇ سۆز ئۈچۈن بىر ئېموجى تاللاڭ",
     "practiceEmojiChoice": "ئېموجى تاللاش",

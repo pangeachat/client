@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Stim-/fideoproppen",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Iepenje {canDo}-side",
+    "askToGraduate": "Freegje om ôf te studearjen",
+    "askToGraduateMessage": "Ik wol graach ôfstudearje fan {course}.",
     "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme.",
     "selectEmoji": "Kies in emoji foar dit wurd",
     "practiceEmojiChoice": "Emoji-kar",

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Waea reo/ataata",
     "xpKindPracticeExercises": "Ngā mahi whakaharatau",
     "openCanDoPage": "Whakatuwheratia te whārangi {canDo}",
+    "askToGraduate": "Tono kia puta",
+    "askToGraduateMessage": "E hiahia ana ahau kia puta i te {course}.",
     "sessionClosedToNewPlayers": "Kua roa rawa! Kāore e taea e tēnei hui te tango i ngā kaitākaro hōu.",
     "selectEmoji": "Kōwhiria he emoji mō tēnei kupu",
     "practiceEmojiChoice": "Kōwhiringa emoji",

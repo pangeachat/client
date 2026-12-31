@@ -10735,6 +10735,8 @@
     "xpKindCalls": "การโทรด้วยเสียง/วิดีโอ",
     "xpKindPracticeExercises": "แบบฝึกหัด",
     "openCanDoPage": "เปิดหน้า {canDo}",
+    "askToGraduate": "ขอจบการศึกษา",
+    "askToGraduateMessage": "ฉันต้องการจบการศึกษาจาก {course}",
     "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้",
     "selectEmoji": "เลือกอิโมจิสำหรับคำนี้",
     "practiceEmojiChoice": "เลือกอิโมจิ",

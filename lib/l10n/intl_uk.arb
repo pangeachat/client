@@ -10109,6 +10109,8 @@
     "xpKindCalls": "Голосові/відеодзвінки",
     "xpKindPracticeExercises": "Практичні вправи",
     "openCanDoPage": "Відкрити сторінку {canDo}",
+    "askToGraduate": "Запитати про випуск",
+    "askToGraduateMessage": "Я хотів би закінчити курс {course}.",
     "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців.",
     "selectEmoji": "Виберіть емодзі для цього слова",
     "practiceEmojiChoice": "Вибір емодзі",

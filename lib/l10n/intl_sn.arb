@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Kufona/kufona kwevhidhiyo",
     "xpKindPracticeExercises": "Zviitwa zvekuita",
     "openCanDoPage": "Vhura peji re{canDo}",
+    "askToGraduate": "Kumbira kupedza kudzidza",
+    "askToGraduateMessage": "Ndinoda kupedza kudzidza kubva ku {course}.",
     "sessionClosedToNewPlayers": "Wanona! Chikamu ichi hachigone kutora vatambi vatsva.",
     "selectEmoji": "Sarudza emoji yezwi iri",
     "practiceEmojiChoice": "Sarudzo ye emoji",

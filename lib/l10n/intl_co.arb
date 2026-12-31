@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Chjame vucali/video",
     "xpKindPracticeExercises": "Esercizii di pratica",
     "openCanDoPage": "Apre a pagina {canDo}",
+    "askToGraduate": "Dumandà à graduassi",
+    "askToGraduateMessage": "Vogliu graduami da {course}.",
     "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori.",
     "selectEmoji": "Sceglite un emoji per sta parolla",
     "practiceEmojiChoice": "Scelta di l'emoji",

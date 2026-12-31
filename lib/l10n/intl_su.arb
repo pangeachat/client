@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Telepon sora/video",
     "xpKindPracticeExercises": "Latihan prakték",
     "openCanDoPage": "Buka halaman {canDo}",
+    "askToGraduate": "Nanya lulus",
+    "askToGraduateMessage": "Abdi hoyong lulus ti {course}.",
     "sessionClosedToNewPlayers": "Kacida telat! Sési ieu teu tiasa nampi pamaén énggal.",
     "selectEmoji": "Pilih emoji pikeun kecap ieu",
     "practiceEmojiChoice": "Pilihan emoji",

@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Sejħiet bil-vuċi/video",
     "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
     "openCanDoPage": "Iftaħ il-paġna {canDo}",
+    "askToGraduate": "Staqsi biex tiggradwa",
+    "askToGraduateMessage": "Nixtieq niggradwa minn {course}.",
     "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda.",
     "selectEmoji": "Agħżel emoji għal din il-kelma",
     "practiceEmojiChoice": "Għażla tal-emoji",

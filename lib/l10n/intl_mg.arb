@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Antso am-peo/video",
     "xpKindPracticeExercises": "Fanazaran-tena",
     "openCanDoPage": "Sokafy ny pejy {canDo}",
+    "askToGraduate": "Mangataka ny hivoaka",
+    "askToGraduateMessage": "Te-hivoaka amin'ny {course} aho.",
     "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!",
     "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
     "practiceEmojiChoice": "Safidy emoji",

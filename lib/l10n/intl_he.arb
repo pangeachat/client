@@ -11017,6 +11017,8 @@
     "xpKindCalls": "שיחות קול/וידאו",
     "xpKindPracticeExercises": "תרגולי תרגול",
     "openCanDoPage": "פתח את דף {canDo}",
+    "askToGraduate": "בקש לסיים",
+    "askToGraduateMessage": "אני רוצה לסיים את הקורס {course}.",
     "sessionClosedToNewPlayers": "מאוחר מדי! סשן זה אינו יכול לקבל שחקנים חדשים.",
     "selectEmoji": "בחר אימוג'י למילה זו",
     "practiceEmojiChoice": "בחירת אימוג'י",

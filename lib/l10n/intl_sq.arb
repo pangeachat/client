@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Thirrje zanore/video",
     "xpKindPracticeExercises": "Ushtrime praktike",
     "openCanDoPage": "Hap faqen {canDo}",
+    "askToGraduate": "Kërko të diplomosh",
+    "askToGraduateMessage": "Do të doja të diplomoja nga {course}.",
     "sessionClosedToNewPlayers": "Shumë vonë! Kjo seancë nuk mund të pranojë lojtarë të rinj.",
     "selectEmoji": "Zgjidh një emoji për këtë fjalë",
     "practiceEmojiChoice": "Zgjedhja e emojis",

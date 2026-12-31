@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Гласовни/видео повици",
     "xpKindPracticeExercises": "Вежби за пракса",
     "openCanDoPage": "Отвори ја страницата {canDo}",
+    "askToGraduate": "Побарај дипломирање",
+    "askToGraduateMessage": "Би сакал да дипломирам од {course}.",
     "sessionClosedToNewPlayers": "Предоцна! Оваа сесија не може да прима нови играчи.",
     "selectEmoji": "Изберете емоџи за овој збор",
     "practiceEmojiChoice": "Избор на емоџи",

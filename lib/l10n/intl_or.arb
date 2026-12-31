@@ -2763,6 +2763,8 @@
     "xpKindCalls": "ଭଏସ୍/ଭିଡିଓ କଲ୍",
     "xpKindPracticeExercises": "ଅଭ୍ୟାସ ଅଭ୍ୟାସ",
     "openCanDoPage": "{canDo} ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
+    "askToGraduate": "ସ୍ନାତକ ହେବାକୁ ଅନୁରୋଧ କରନ୍ତୁ",
+    "askToGraduateMessage": "ମୁଁ {course} ରୁ ସ୍ନାତକ ହେବାକୁ ଚାହେଁ।",
     "sessionClosedToNewPlayers": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି ସେସନ୍ ନୂଆ ଖେଳାଳିଙ୍କୁ ନେଇପାରିବ ନାହିଁ।",
     "selectEmoji": "ଏହି ଶବ୍ଦ ପାଇଁ ଏକ ଇମୋଜି ବାଛନ୍ତୁ",
     "practiceEmojiChoice": "ଇମୋଜି ପସନ୍ଦ",

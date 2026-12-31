@@ -10835,6 +10835,8 @@
     "xpKindCalls": "Apeluri voce/video",
     "xpKindPracticeExercises": "Exerciții de practică",
     "openCanDoPage": "Deschide pagina {canDo}",
+    "askToGraduate": "Cere să absolvi",
+    "askToGraduateMessage": "Aș dori să absolv cursul {course}.",
     "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
     "selectEmoji": "Alege un emoji pentru acest cuvânt",
     "practiceEmojiChoice": "Alegere emoji",

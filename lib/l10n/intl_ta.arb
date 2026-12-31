@@ -10201,6 +10201,8 @@
     "xpKindCalls": "குரல்/வீடியோ அழைப்புகள்",
     "xpKindPracticeExercises": "பயிற்சிப் பயிற்சிகள்",
     "openCanDoPage": "{canDo} பக்கத்தைத் திறக்கவும்",
+    "askToGraduate": "பட்டமளிப்புக்குக் கோருங்கள்",
+    "askToGraduateMessage": "நான் {course} படிப்பில் பட்டம்பெற விரும்புகிறேன்.",
     "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது.",
     "selectEmoji": "இந்த வார்த்தைக்கு ஒரு ஈமோஜியைத் தேர்ந்தெடுக்கவும்",
     "practiceEmojiChoice": "ஈமோஜி தேர்வு",

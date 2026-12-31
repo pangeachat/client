@@ -2763,6 +2763,8 @@
     "xpKindCalls": "ভইচ/ভিডিঅ' কল",
     "xpKindPracticeExercises": "অনুশীলনৰ ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খোলক",
+    "askToGraduate": "স্নাতক হ'বলৈ সোধক",
+    "askToGraduateMessage": "মই {course} ৰ পৰা স্নাতক হ'ব বিচাৰো।",
     "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।",
     "selectEmoji": "এই শব্দটোৰ বাবে এটা ইমোজি বাছনি কৰক",
     "practiceEmojiChoice": "ইমোজি বাছনি",

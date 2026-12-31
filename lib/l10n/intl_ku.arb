@@ -2763,6 +2763,8 @@
     "xpKindCalls": "پەیوەندییە دەنگی/ڤیدیۆییەکان",
     "xpKindPracticeExercises": "ڕاهێنانە پراکتیکییەکان",
     "openCanDoPage": "پەڕەی {canDo} بکەرەوە",
+    "askToGraduate": "داوای دەرچوون بکە",
+    "askToGraduateMessage": "حەزدەکەم لە {course} دەربچم.",
     "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت.",
     "selectEmoji": "ئیمۆجییەک بۆ ئەم وشەیە هەڵبژێرە",
     "practiceEmojiChoice": "هەڵبژاردنی ئیمۆجی",

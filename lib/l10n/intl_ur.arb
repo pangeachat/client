@@ -2763,6 +2763,8 @@
     "xpKindCalls": "صوتی/ویڈیو کالز",
     "xpKindPracticeExercises": "مشقیں",
     "openCanDoPage": "{canDo} صفحہ کھولیں",
+    "askToGraduate": "گریجویٹ ہونے کی درخواست کریں",
+    "askToGraduateMessage": "میں {course} سے گریجویٹ ہونا چاہوں گا۔",
     "sessionClosedToNewPlayers": "بہت دیر ہو گئی! یہ سیشن نئے کھلاڑیوں کو نہیں لے سکتا۔",
     "selectEmoji": "اس لفظ کے لیے ایک ایموجی منتخب کریں",
     "practiceEmojiChoice": "ایموجی کا انتخاب",

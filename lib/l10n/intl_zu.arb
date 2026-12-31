@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Izingcingo zezwi/zevidiyo",
     "xpKindPracticeExercises": "Izivivinyo zokuzijwayeza",
     "openCanDoPage": "Vula ikhasi le-{canDo}",
+    "askToGraduate": "Cela ukuphothula",
+    "askToGraduateMessage": "Ngingathanda ukuphothula {course}.",
     "sessionClosedToNewPlayers": "Sekwephuze kakhulu! Lesi sigameko asikwazi ukuthatha abadlali abasha.",
     "selectEmoji": "Khetha i-emoji yaleli gama",
     "practiceEmojiChoice": "Ukukhetha i-emoji",

@@ -6770,6 +6770,19 @@
             }
         }
     },
+    "askToGraduate": "Ask to graduate",
+    "@askToGraduate": {
+        "description": "Small button on a managed student's settings page for the Protected course that manages their account. It opens their chat with Pangea support with a request to graduate from that course."
+    },
+    "askToGraduateMessage": "I would like to graduate from {course}.",
+    "@askToGraduateMessage": {
+        "description": "Message put in a managed student's chat with Pangea support, for them to send, asking to graduate from the named Protected course. Written in the student's voice.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
     "graduatedTitle": "Graduated",
     "@graduatedTitle": {
         "description": "Title of the dialog telling a student they graduated from a Protected course."

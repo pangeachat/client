@@ -2763,6 +2763,8 @@
     "xpKindCalls": "Stëmm-/Video-Uriff",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "Säit {canDo} opmaachen",
+    "askToGraduate": "Fro fir ofzeschléissen",
+    "askToGraduateMessage": "Ech wéilt de Cours {course} ofschléissen.",
     "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen.",
     "selectEmoji": "Wiel en Emoji fir dëst Wuert",
     "practiceEmojiChoice": "Emoji Wiel",

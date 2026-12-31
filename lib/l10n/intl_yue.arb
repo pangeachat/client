@@ -11060,6 +11060,8 @@
     "xpKindCalls": "語音/視像通話",
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "打開 {canDo} 頁面",
+    "askToGraduate": "申請畢業",
+    "askToGraduateMessage": "我想從 {course} 畢業。",
     "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。",
     "selectEmoji": "揀個表情符號畀呢個字",
     "practiceEmojiChoice": "表情符號選擇",

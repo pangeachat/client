@@ -10542,6 +10542,8 @@
     "xpKindCalls": "Glasovni/video pozivi",
     "xpKindPracticeExercises": "Vježbe za praksu",
     "openCanDoPage": "Otvori stranicu {canDo}",
+    "askToGraduate": "Zatraži diplomiranje",
+    "askToGraduateMessage": "Želio/željela bih diplomirati na tečaju {course}.",
     "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače.",
     "selectEmoji": "Odaberite emoji za ovu riječ",
     "practiceEmojiChoice": "Odabir emojija",
