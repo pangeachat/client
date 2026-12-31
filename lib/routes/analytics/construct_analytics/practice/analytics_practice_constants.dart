@@ -42,6 +42,11 @@ class AnalyticsPracticeConstants {
   /// The most words a listening item asks for besides its own.
   static const int listeningMaxOtherAnswers = 3;
 
+  /// How likely an item is to be picked, next to the one ranked just above
+  /// it. At 0.85 the best ranked of 55 is in 9 of 10 sessions of ten,
+  /// and the fifteenth in 1 of 4 (Will, 2026-12-31).
+  static const double rankWeight = 0.85;
+
   static int get targetsToGenerate => practiceGroupSize + errorBufferSize;
 
   /// Enough material for the longest session to practise only one type.

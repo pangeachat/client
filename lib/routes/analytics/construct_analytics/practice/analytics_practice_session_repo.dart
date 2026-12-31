@@ -16,11 +16,13 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
+import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_match_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_tier_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_extra_target_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_target_generator.dart';
@@ -157,17 +159,19 @@ class AnalyticsPracticeSessionRepo {
         await LemmaInfoRepo.instance.cacheReady;
         // Offline a session has meaning exercises only
         // (practice-exercises.instructions.md, "Offline practice").
-        for (final target in await VocabMeaningTargetGenerator.get(
+        final ranked = await VocabMeaningTargetGenerator.get(
           vocabConstructs,
           offline: true,
-        )) {
-          words.add(
-            PracticeWord(
-              token: target.target.tokens.first,
-              types: {PracticeExerciseTypeEnum.lemmaMeaning},
-            ),
-          );
-        }
+        );
+        words.addAll(
+          pickVocabWords([
+            for (final target in ranked)
+              PracticeWord(
+                token: target.target.tokens.first,
+                types: {PracticeExerciseTypeEnum.lemmaMeaning},
+              ),
+          ], vocabConstructs),
+        );
       } else {
         final accountId =
             MatrixState.pangeaController.matrixState.client.userID ?? '';
@@ -198,38 +202,33 @@ class AnalyticsPracticeSessionRepo {
 
         final meaning = await VocabMeaningTargetGenerator.get(vocabConstructs);
         final listening = await VocabAudioTargetGenerator.get(vocabConstructs);
-        // Shuffled once, so a session is a random pick of the best ranked
-        // rather than always the top ones, which seldom include the words a
-        // learner has given an emoji to. The order is then fixed: the start
-        // page takes the first words that suit the types on.
-        words.addAll(
-          rankVocabWords(
-            [meaning, listening],
-            typesOf: typesOf,
-            total: AnalyticsPracticeConstants.targetsToGenerate,
-          )..shuffle(),
+        final best = rankVocabWords(
+          [meaning, listening],
+          typesOf: typesOf,
+          total: AnalyticsPracticeConstants.targetsToGenerate,
         );
         // Behind them, enough words to fill a longer session, or one with only
         // some of the types on (Will, 2026-12-30).
-        words.addAll(
-          rankVocabWords(
-            [
-              meaning,
-              listening,
-              VocabExtraTargetGenerator.get(
-                vocabConstructs,
-                PracticeExerciseTypeEnum.lemmaEmoji,
-                canTake: (construct) => !hasEmoji(construct.id),
-              ),
-              VocabExtraTargetGenerator.get(
-                vocabConstructs,
-                PracticeExerciseTypeEnum.readAloud,
-              ),
-            ],
-            typesOf: typesOf,
-            except: {for (final word in words) word.token.vocabConstructID},
-          ),
+        final others = rankVocabWords(
+          [
+            meaning,
+            listening,
+            VocabExtraTargetGenerator.get(
+              vocabConstructs,
+              PracticeExerciseTypeEnum.lemmaEmoji,
+              canTake: (construct) => !hasEmoji(construct.id),
+            ),
+            VocabExtraTargetGenerator.get(
+              vocabConstructs,
+              PracticeExerciseTypeEnum.readAloud,
+            ),
+          ],
+          typesOf: typesOf,
+          except: {for (final word in best) word.token.vocabConstructID},
         );
+        // Picked once, and the order is then fixed: the start page takes the
+        // first words that suit the types on.
+        words.addAll(pickVocabWords([...best, ...others], vocabConstructs));
         // The words not used yet come behind the learner's own, in a new order
         // each time so that sessions vary.
         addPlanWords(
@@ -247,7 +246,6 @@ class AnalyticsPracticeSessionRepo {
         );
       }
 
-      if (offline) words.shuffle();
       // startedAt is deliberately left unset here — selection is not the
       // start of practice. The clock is stamped when the first exercise
       // paints.
@@ -275,8 +273,12 @@ class AnalyticsPracticeSessionRepo {
       GrammarMatchTargetGenerator.get(morphConstructs, offline: offline),
     ]);
     final pools = {
+      // Corrections come unranked, so any of them may come first.
       PracticeExerciseTypeEnum.grammarError: picked[0]..shuffle(),
-      PracticeExerciseTypeEnum.grammarCategory: picked[1]..shuffle(),
+      PracticeExerciseTypeEnum.grammarCategory: pickGrammar(
+        picked[1],
+        morphConstructs,
+      ),
     };
     if (pools.values.every((pool) => pool.isEmpty)) {
       throw InsufficientDataException(offline: offline);
@@ -289,6 +291,72 @@ class AnalyticsPracticeSessionRepo {
       userL1: userL1Code,
       userL2: userL2Code,
       offline: offline,
+    );
+  }
+
+  /// [ranked], best first, in a random order that favours the top: each item is
+  /// [AnalyticsPracticeConstants.rankWeight] times as likely to be picked next
+  /// as the one above it. Those that [isSuppressed] come last. See
+  /// practice-targets.instructions.md, "Which words come first".
+  ///
+  /// The weight goes by rank, not score: most scores tie, so in a long list
+  /// the few weakest would be lost among the rest.
+  @visibleForTesting
+  static List<T> pickByRank<T>(
+    List<T> ranked, {
+    required bool Function(T item) isSuppressed,
+    Random? random,
+  }) {
+    final source = random ?? Random();
+    final step = -log(AnalyticsPracticeConstants.rankWeight);
+    // Sorting by these keys is a weighted draw without replacement (the
+    // Gumbel trick), and stays exact however long the list is.
+    final keyed = [
+      for (final (rank, item) in ranked.indexed)
+        if (!isSuppressed(item))
+          (key: rank * step + log(-log(source.nextDouble())), item: item),
+    ]..sort((a, b) => a.key.compareTo(b.key));
+    return [for (final k in keyed) k.item, ...ranked.where(isSuppressed)];
+  }
+
+  /// The learner's own words, [ranked] best first, in the order a session
+  /// takes them. [constructs] are those they were ranked from.
+  @visibleForTesting
+  static List<PracticeWord> pickVocabWords(
+    List<PracticeWord> ranked,
+    List<ConstructUses> constructs,
+  ) {
+    final suppressed = {
+      for (final construct in constructs)
+        if (construct.practiceTier == PracticeTier.suppressed) construct.id,
+    };
+    return pickByRank(
+      ranked,
+      isSuppressed: (word) => suppressed.contains(word.token.vocabConstructID),
+    );
+  }
+
+  /// The grammar values picked from [constructs], [ranked] weakest first, in
+  /// the order a session takes them.
+  @visibleForTesting
+  static List<AnalyticsPracticeTarget> pickGrammar(
+    List<AnalyticsPracticeTarget> ranked,
+    List<ConstructUses> constructs,
+  ) {
+    final suppressed = {
+      for (final construct in constructs)
+        if (construct.practiceTier == PracticeTier.suppressed)
+          (MorphFeaturesEnum.fromString(construct.category), construct.lemma),
+    };
+    return pickByRank(
+      ranked,
+      isSuppressed: (target) {
+        final feature = target.target.morphFeature;
+        return suppressed.contains((
+          feature,
+          target.target.tokens.first.morph[feature],
+        ));
+      },
     );
   }
 
