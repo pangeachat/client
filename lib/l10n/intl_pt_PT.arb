@@ -2519,7 +2519,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-30 10:03:02.426182",
+    "@@last_modified": "2026-12-30 15:36:13.242016",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11022,5 +11022,9 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercícios práticos",
     "openCanDoPage": "Abrir página {canDo}",
-    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sessão não pode aceitar novos jogadores."
+    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sessão não pode aceitar novos jogadores.",
+    "selectEmoji": "Escolha um emoji para esta palavra",
+    "practiceEmojiChoice": "Escolha de emoji",
+    "practiceEmojiAllChosen": "Já escolheu emojis para estas palavras",
+    "practiceSizeSlider": "Número de exercícios"
 }

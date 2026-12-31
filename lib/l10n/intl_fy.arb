@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 10:02:57.094601",
+    "@@last_modified": "2026-12-30 15:36:07.825585",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Stim-/fideoproppen",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Iepenje {canDo}-side",
-    "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme."
+    "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme.",
+    "selectEmoji": "Kies in emoji foar dit wurd",
+    "practiceEmojiChoice": "Emoji-kar",
+    "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
+    "practiceSizeSlider": "Oantal oefeningen"
 }

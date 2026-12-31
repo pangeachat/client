@@ -1,6 +1,7 @@
 ---
 applyTo: "lib/widgets/unread_rooms_badge.dart,lib/pangea/common/widgets/course_avatar.dart,lib/routes/chat/chat_details/course_overview/course_catch_up.dart,lib/widgets/navigation_rail.dart,lib/widgets/layouts/mobile_nav_widget.dart"
 description: "Where the app tells a learner that something wants their attention: the kinds of signal, the one place each is acted on, the badges that lead there, the Catch up rows and the order of the Chats list."
+public: true
 ---
 
 # Badges and attention
@@ -44,11 +45,11 @@ Unread chats are listed in the course's Chats section and counted on the Chats i
 
 ## The Chats list
 
-The list puts unanswered invitations first, then favourites, then chats with unread messages, most unread first, then the rest by newest. Newest-first alone buried an unread chat under read ones. A muted chat keeps its place by time.
+The list puts unanswered invitations first, then favourites (pinned chats), then chats with unread messages, most unread first, then the rest by newest.<!-- private --> Newest-first alone buried an unread chat under read ones.<!-- /private --> A muted chat keeps its place by time.
 
 ## When a badge clears
 
-A badge clears when the learner acts on its signal: reading the chat, answering the invitation or request, opening the pinged activity. Looking at the page a badge sits on leaves it in place. A ping's marks also clear when there is no longer a seat to take: its session filled, the bot took the last seat, about an hour in ([bot modes](../../../pangea-bot/.github/instructions/bot-modes.instructions.md)), or the session is gone.
+A badge clears when the learner acts on its signal: reading the chat, answering the invitation or request<!-- private -->, opening the pinged activity. Looking at the page a badge sits on leaves it in place. A ping's marks also clear when there is no longer a seat to take: its session filled, the bot took the last seat, about an hour in ([bot modes](../../../pangea-bot/.github/instructions/bot-modes.instructions.md)), or the session is gone<!-- /private -->.
 
 ## Push
 
@@ -56,4 +57,4 @@ Which of these also reach a phone, and where a tapped push lands, is in [what re
 
 ## Future Work
 
-**Intended — not yet implemented.** On main today a ping's marks clear when the course page opens ([#10326](https://github.com/pangeachat/client/issues/10326)).
+**Intended — not yet implemented.** On main today a ping leaves the course's number as soon as the course page opens. Its other marks clear when the learner opens the pinged activity and comes back to the course page. A session with no seat left clears neither ([#10326](https://github.com/pangeachat/client/issues/10326)).

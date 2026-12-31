@@ -142,7 +142,10 @@ class AnalyticsPracticeUiController {
     ConstructTypeEnum type,
     String language,
   ) {
-    if (exercise is! VocabMeaningPracticeExerciseModel) return;
+    if (exercise is! VocabMeaningPracticeExerciseModel &&
+        exercise is! VocabEmojiPracticeExerciseModel) {
+      return;
+    }
 
     final token = exercise.tokens.first;
     TtsController.tryToSpeak(

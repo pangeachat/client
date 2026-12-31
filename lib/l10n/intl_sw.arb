@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-30 10:03:04.190701",
+    "@@last_modified": "2026-12-30 15:36:14.567246",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Simu za sauti/video",
     "xpKindPracticeExercises": "Mazoezi ya kufanya",
     "openCanDoPage": "Fungua ukurasa wa {canDo}",
-    "sessionClosedToNewPlayers": "Umechelewa! Kipindi hiki hakiwezi kupokea wachezaji wapya."
+    "sessionClosedToNewPlayers": "Umechelewa! Kipindi hiki hakiwezi kupokea wachezaji wapya.",
+    "selectEmoji": "Chagua emoji kwa neno hili",
+    "practiceEmojiChoice": "Chaguo la emoji",
+    "practiceEmojiAllChosen": "Tayari umechagua emoji kwa maneno haya",
+    "practiceSizeSlider": "Idadi ya mazoezi"
 }

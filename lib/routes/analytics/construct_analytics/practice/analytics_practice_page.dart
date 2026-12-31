@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -16,7 +17,6 @@ import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_analytics_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
@@ -43,6 +43,7 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practi
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -325,12 +326,13 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
         widget.type,
         missionId: widget.missionId,
         activityRoomId: widget.activityRoomId,
-        skills: widget.type == ConstructTypeEnum.vocab
+        vocabTypes: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
-            : PracticeSkillsStore.vocabSkills,
+            : PracticeSkillsStore.vocabTypes,
         grammarTypes: widget.type == ConstructTypeEnum.morph
             ? await PracticeSkillsStore.loadGrammar()
             : PracticeSkillsStore.grammarTypes,
+        size: await PracticeSkillsStore.loadSize(),
       );
       if (!current) return;
       if (mounted) setState(() {});
@@ -373,16 +375,16 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
     await _continueSession();
   }
 
-  /// The start page's chips: deal the same words for the new choice, keep
+  /// The start page's chips: deal the session's words for the new choice, keep
   /// the choice on this device, and generate the new first exercise.
-  Future<void> setSkills(Set<LearningSkillsEnum> skills) async {
+  Future<void> setVocabTypes(Set<PracticeExerciseTypeEnum> vocabTypes) async {
     PracticeSessionHolder.instance.markInteraction();
-    session.dealSkills(skills);
+    session.dealVocabTypes(vocabTypes);
     data.clear();
     progress.value = session.progress;
     _prefetchFirstExercise();
     if (mounted) setState(() {});
-    await PracticeSkillsStore.save(skills);
+    await PracticeSkillsStore.save(vocabTypes);
   }
 
   /// The grammar start page's tiles: share the same targets for the new
@@ -395,6 +397,37 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
     _prefetchFirstExercise();
     if (mounted) setState(() {});
     await PracticeSkillsStore.saveGrammar(types);
+  }
+
+  /// The start page's slider, as it moves: the page follows at once, and the
+  /// first exercise waits for [saveSize], or for Start.
+  void setSize(int size) {
+    // The slider's last step can ask for more than there is material for.
+    final current = session.session;
+    if (current != null && min(size, current.maxSize) == current.plannedSize) {
+      return;
+    }
+    _sizeMoved = true;
+    PracticeSessionHolder.instance.markInteraction();
+    session.resize(size);
+    data.clear();
+    progress.value = session.progress;
+    _holderState.firstExercise = null;
+    if (mounted) setState(() {});
+  }
+
+  /// Whether the slider has moved since it was last let go.
+  bool _sizeMoved = false;
+
+  /// The slider let go: keep the size on this device and generate the first
+  /// exercise. A touch that moves nothing keeps nothing, since the slider may
+  /// show less than the learner chose where a session has fewer words.
+  Future<void> saveSize(int size) async {
+    setSize(size);
+    if (!_sizeMoved) return;
+    _sizeMoved = false;
+    if (_holderState.firstExercise == null) _prefetchFirstExercise();
+    await PracticeSkillsStore.saveSize(size);
   }
 
   Future<void> _completeSession() async {
@@ -450,7 +483,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       return;
     }
 
-    if (session.session?.isComplete == true) {
+    final current = session.session;
+    if (current != null && current.isComplete && !current.loadFailed) {
       await _completeSession();
       return;
     }
@@ -518,9 +552,45 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
 
     // Mark this choice as clicked so it can't be clicked again
     if (notifier.hasSelectedChoice(choiceContent)) return;
+    final isEmojiChoice = exercise is VocabEmojiPracticeExerciseModel;
+    // One emoji a word: a second tap before the cards lock is not another.
+    if (isEmojiChoice && notifier.exerciseComplete(exercise)) return;
     notifier.selectChoice(choiceContent);
 
-    final uses = session.ownUses(exercise.constructUses(choiceContent));
+    var uses = session.ownUses(exercise.constructUses(choiceContent));
+    if (isEmojiChoice) {
+      final word = exercise.tokens.first.vocabConstructID;
+      // A word's emoji earns once, so one given on its word card since the
+      // session was picked has already earned.
+      final language = _l2!.langCodeShort;
+      // For an emoji saved once its exercise is gone: the word has its emoji,
+      // so this is its one chance to earn.
+      final emojiUses = uses;
+      Future<void> earnAlone() => _analyticsController
+          .addCompletedExerciseAnalytics(emojiUses, null, language);
+      final pick = await LemmaEmojiSetter.saveEmojiPick(
+        word,
+        accountId: MatrixState.pangeaController.matrixState.client.userID ?? '',
+        language: language,
+        alreadySet: word.userSetEmoji != null,
+        save: () => _analyticsController.saveEmoji(word, choiceContent),
+        onSavedLate: earnAlone,
+      );
+      // Flagged, or the session ended or replaced, while the emoji was being
+      // saved. The learner's language may have changed with it.
+      if (!_holderState.isStillOn(exercise)) {
+        if (pick.earns) await earnAlone();
+        return;
+      }
+      // Not saved: it earns nothing, and a spare takes its place, as for any
+      // exercise that fails.
+      if (!pick.saved) {
+        await skipExercise(exercise.practiceTarget);
+        await _continueSession();
+        return;
+      }
+      if (!pick.earns) uses = const [];
+    }
     session.submitAnswer(uses);
     await _analyticsController.addCompletedExerciseAnalytics(
       uses,

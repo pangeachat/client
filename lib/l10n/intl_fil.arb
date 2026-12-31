@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-30 10:02:56.881314",
+    "@@last_modified": "2026-12-30 15:36:07.705940",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10965,5 +10965,9 @@
     "xpKindCalls": "Mga tawag sa boses/video",
     "xpKindPracticeExercises": "Mga pagsasanay",
     "openCanDoPage": "Buksan ang pahina ng {canDo}",
-    "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito."
+    "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito.",
+    "selectEmoji": "Pumili ng emoji para sa salitang ito",
+    "practiceEmojiChoice": "Pagpili ng emoji",
+    "practiceEmojiAllChosen": "Nakapili ka na ng mga emoji para sa mga salitang ito",
+    "practiceSizeSlider": "Bilang ng mga ehersisyo"
 }

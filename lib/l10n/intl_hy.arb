@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 10:02:58.797344",
+    "@@last_modified": "2026-12-30 15:36:09.431791",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Ձայնային/տեսազանգեր",
     "xpKindPracticeExercises": "Գործնական վարժություններ",
     "openCanDoPage": "Բացել {canDo} էջը",
-    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:"
+    "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:",
+    "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
+    "practiceEmojiChoice": "Էմոջիի ընտրություն",
+    "practiceEmojiAllChosen": "Դուք արդեն ընտրել եք էմոջիներ այս բառերի համար",
+    "practiceSizeSlider": "Վարժությունների քանակը"
 }

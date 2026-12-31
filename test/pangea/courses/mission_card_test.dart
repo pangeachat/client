@@ -68,8 +68,6 @@ void main() {
     Widget? activities,
     bool loading = false,
     String? languageTargetId,
-    int? starsEarned,
-    int? starsTotal,
     MissionProgress? progress = const MissionProgress(
       breakdown: MissionXpBreakdown(chat: 200, goals: 200),
       threshold: 1000,
@@ -101,8 +99,6 @@ void main() {
               activities: activities,
               loading: loading,
               languageTargetId: languageTargetId,
-              starsEarned: starsEarned,
-              starsTotal: starsTotal,
             ),
           ),
         ),
@@ -241,12 +237,12 @@ void main() {
   });
 
   testWidgets('the summary\'s last line is the XP over the XP asked for, '
-      'finished or not, read aloud as a sentence, and the course\'s stars', (
+      'finished or not, read aloud as a sentence, and this Can-Do\'s stars', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     Future<void> open(MissionProgress progress) async {
-      await pump(tester, progress: progress, starsEarned: 2, starsTotal: 5);
+      await pump(tester, progress: progress);
       await openSummary(tester);
     }
 
@@ -271,7 +267,7 @@ void main() {
     expect(inSummary(find.textContaining('toward')), findsNothing);
     // The stars close the same line, with a star after the count.
     final xp = tester.getRect(inSummary(find.text('13 / 1,000 XP')));
-    final stars = tester.getRect(inSummary(find.text('2 / 5')));
+    final stars = tester.getRect(inSummary(find.text('0 / 1')));
     final star = tester.getRect(inSummary(find.byType(RoundedMark)));
     expect(stars.center.dy, closeTo(xp.center.dy, 4.0));
     expect(xp.right, lessThanOrEqualTo(stars.left));
@@ -297,11 +293,85 @@ void main() {
     expect(inSummary(find.textContaining('toward')), findsNothing);
     await closeSummary(tester);
 
-    // With no count of stars handed over, the line is the XP alone.
-    await pump(tester);
-    await openSummary(tester);
-    expect(inSummary(find.byType(RoundedMark)), findsNothing);
     semantics.dispose();
+  });
+
+  testWidgets('the summary counts this Can-Do\'s stars out of those its '
+      'course asks for', (tester) async {
+    for (final (:xp, :asked, :best, :saved, :xpText, :starsText, :spoken) in [
+      (
+        xp: 21,
+        asked: 1000,
+        best: 0,
+        saved: false,
+        xpText: '21 / 1,000 XP',
+        starsText: '0 / 1',
+        spoken: '0 of 1 stars earned',
+      ),
+      (
+        xp: 1000,
+        asked: 1000,
+        best: 0,
+        saved: false,
+        xpText: '1,000 / 1,000 XP',
+        starsText: '1 / 1',
+        spoken: '1 of 1 stars earned',
+      ),
+      (
+        xp: 21,
+        asked: 4000,
+        best: 0,
+        saved: false,
+        xpText: '21 / 4,000 XP',
+        starsText: '0 / 4',
+        spoken: '0 of 4 stars earned',
+      ),
+      // Past what the course asks, both numbers keep counting.
+      (
+        xp: 2655,
+        asked: 1000,
+        best: 0,
+        saved: false,
+        xpText: '2,655 / 1,000 XP',
+        starsText: '2 / 1',
+        spoken: '2 of 1 stars earned',
+      ),
+      // An earned star is kept when the XP drops.
+      (
+        xp: 900,
+        asked: 2000,
+        best: 1100,
+        saved: false,
+        xpText: '900 / 2,000 XP',
+        starsText: '1 / 2',
+        spoken: '1 of 2 stars earned',
+      ),
+      (
+        xp: 1200,
+        asked: 3000,
+        best: 2100,
+        saved: true,
+        xpText: '1,200 / 3,000 XP',
+        starsText: '2 / 3',
+        spoken: '2 of 3 stars earned',
+      ),
+    ]) {
+      await pump(
+        tester,
+        progress: MissionProgress(
+          breakdown: MissionXpBreakdown(chat: xp),
+          threshold: asked,
+          recordedBest: best,
+          saved: saved,
+        ),
+      );
+      await openSummary(tester);
+      expect(inSummary(find.text(xpText)), findsOneWidget);
+      final stars = inSummary(find.text(starsText));
+      expect(stars, findsOneWidget, reason: xpText);
+      expect(tester.widget<Text>(stars).semanticsLabel, spoken);
+      await closeSummary(tester);
+    }
   });
 
   testWidgets('progress saved for a course in another language shows its '

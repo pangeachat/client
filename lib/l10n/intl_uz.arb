@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-30 10:03:05.055033",
+    "@@last_modified": "2026-12-30 15:36:15.395999",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10115,5 +10115,9 @@
     "xpKindCalls": "Ovozli/video qo'ng'iroqlar",
     "xpKindPracticeExercises": "Amaliy mashqlar",
     "openCanDoPage": "{canDo} sahifasini ochish",
-    "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi."
+    "sessionClosedToNewPlayers": "Juda kech! Bu sessiyaga yangi o'yinchilar qo'shila olmaydi.",
+    "selectEmoji": "Bu soʻz uchun emojini tanlang",
+    "practiceEmojiChoice": "Emoji tanlovi",
+    "practiceEmojiAllChosen": "Bu soʻzlar uchun emojilarni allaqachon tanlagansiz",
+    "practiceSizeSlider": "Mashqlar soni"
 }

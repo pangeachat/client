@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-30 10:02:58.025448",
+    "@@last_modified": "2026-12-30 15:36:06.770917",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10599,5 +10599,9 @@
     "xpKindCalls": "Hlasové/video hovory",
     "xpKindPracticeExercises": "Cvičení",
     "openCanDoPage": "Otevřít stránku {canDo}",
-    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči."
+    "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči.",
+    "selectEmoji": "Vyberte emoji pro toto slovo",
+    "practiceEmojiChoice": "Výběr emoji",
+    "practiceEmojiAllChosen": "Pro tato slova už jste vybrali emoji",
+    "practiceSizeSlider": "Počet cvičení"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-30 10:02:55.507261",
+    "@@last_modified": "2026-12-30 15:36:06.037367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "ভইচ/ভিডিঅ' কল",
     "xpKindPracticeExercises": "অনুশীলনৰ ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খোলক",
-    "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।"
+    "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।",
+    "selectEmoji": "এই শব্দটোৰ বাবে এটা ইমোজি বাছনি কৰক",
+    "practiceEmojiChoice": "ইমোজি বাছনি",
+    "practiceEmojiAllChosen": "আপুনি এই শব্দবোৰৰ বাবে ইতিমধ্যে ইমোজি বাছনি কৰিছে",
+    "practiceSizeSlider": "অনুশীলনৰ সংখ্যা"
 }

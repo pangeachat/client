@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:03.848911",
+    "@@last_modified": "2026-12-30 15:36:14.514004",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10203,5 +10203,9 @@
     "xpKindCalls": "குரல்/வீடியோ அழைப்புகள்",
     "xpKindPracticeExercises": "பயிற்சிப் பயிற்சிகள்",
     "openCanDoPage": "{canDo} பக்கத்தைத் திறக்கவும்",
-    "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது."
+    "sessionClosedToNewPlayers": "மிகவும் தாமதம்! இந்த அமர்வில் புதிய வீரர்கள் சேர முடியாது.",
+    "selectEmoji": "இந்த வார்த்தைக்கு ஒரு ஈமோஜியைத் தேர்ந்தெடுக்கவும்",
+    "practiceEmojiChoice": "ஈமோஜி தேர்வு",
+    "practiceEmojiAllChosen": "இந்த வார்த்தைகளுக்கு நீங்கள் ஏற்கனவே ஈமோஜிகளைத் தேர்ந்தெடுத்துவிட்டீர்கள்",
+    "practiceSizeSlider": "பயிற்சிகளின் எண்ணிக்கை"
 }

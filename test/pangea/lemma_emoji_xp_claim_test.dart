@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -56,5 +58,102 @@ void main() {
     expect(claim(id), isTrue);
     expect(claim(id, accountId: '@sam:staging'), isTrue);
     expect(claim(id, language: 'fr'), isTrue);
+  });
+
+  group('a practice pick', () {
+    Future<({bool saved, bool earns})> pick(
+      ConstructIdentifier id,
+      Future<bool> Function() save, {
+      bool alreadySet = false,
+      Future<void> Function()? onSavedLate,
+    }) => LemmaEmojiSetter.saveEmojiPick(
+      id,
+      accountId: '@alex:staging',
+      language: 'es',
+      alreadySet: alreadySet,
+      save: save,
+      onSavedLate: onSavedLate ?? () async => fail('was not late'),
+    );
+    test('that is saved earns once', () async {
+      final id = idFor('cantar');
+      expect(await pick(id, () async => true), (saved: true, earns: true));
+      expect(await pick(id, () async => true), (saved: true, earns: false));
+    });
+
+    test('that is not saved earns nothing, and can earn later', () async {
+      final id = idFor('bailar');
+      for (final save in <Future<bool> Function()>[
+        () async => false,
+        () async => throw Exception('no room'),
+      ]) {
+        expect(await pick(id, save), (saved: false, earns: false));
+      }
+      expect(await pick(id, () async => true), (saved: true, earns: true));
+    });
+
+    for (final lands in [true, false]) {
+      testWidgets(
+        'that outlasts the wait ${lands ? 'earns if' : 'can earn again if not'} '
+        'saved in the end',
+        (tester) async {
+          final id = idFor('late $lands');
+          final save = Completer<bool>();
+          var late = 0;
+          ({bool saved, bool earns})? result;
+          unawaited(
+            pick(
+              id,
+              () => save.future,
+              onSavedLate: () async => late++,
+            ).then((r) => result = r),
+          );
+          await tester.pump(LemmaEmojiSetter.savePickLimit);
+          expect(result, (saved: false, earns: false));
+          // Undecided, so another pick must not earn as well.
+          expect(claim(id), isFalse);
+
+          save.complete(lands);
+          await tester.pump();
+          expect(late, lands ? 1 : 0);
+          expect(claim(id), !lands);
+        },
+      );
+    }
+
+    for (final saved in [true, false]) {
+      test(
+        'that is ${saved ? 'saved keeps' : 'not saved gives'} the XP '
+        '${saved ? 'from' : 'to'} a word card selection made meanwhile',
+        () async {
+          final id = idFor('meanwhile $saved');
+          final save = Completer<bool>();
+          final result = pick(id, () => save.future);
+          var awards = 0;
+          void select() => LemmaEmojiSetter.awardSelection(
+            id,
+            accountId: '@alex:staging',
+            language: 'es',
+            alreadySet: false,
+            award: () => awards++,
+          );
+          select();
+          select();
+          expect(awards, 0);
+
+          save.complete(saved);
+          expect(await result, (saved: saved, earns: saved));
+          expect(awards, saved ? 0 : 1);
+          select();
+          expect(awards, saved ? 0 : 1);
+        },
+      );
+    }
+
+    test('that is not saved leaves an earlier claim alone', () async {
+      final id = idFor('nadar');
+      expect(claim(id), isTrue);
+      await pick(id, () async => false);
+      expect(await pick(id, () async => true), (saved: true, earns: false));
+    });
   });
 }
