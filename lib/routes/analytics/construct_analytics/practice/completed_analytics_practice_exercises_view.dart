@@ -36,7 +36,7 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 16, right: 16, left: 16),
       child: SingleChildScrollView(
         child: Column(
-          spacing: 32.0,
+          spacing: 24.0,
           children: [
             Text(
               session.getCompletionMessage(context),
