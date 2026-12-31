@@ -53,8 +53,13 @@ class SubscriptionController {
           : SubscriptionPaywallStatus.dimissedPaywall,
   };
 
+  /// Whether the paywall takes the place of what the learner tapped. Never
+  /// where a purchase prompt may not appear: `PaywallCard.show` shows nothing
+  /// there, so nothing could be dismissed and Send would stay blocked.
   bool get shouldShowPaywall => switch (_state.value) {
-    SubscriptionInactive() => !SubscriptionManagementRepo.getDismissedPaywall(),
+    SubscriptionInactive() =>
+      _purchasePresentation == PurchasePresentation.full &&
+          !SubscriptionManagementRepo.getDismissedPaywall(),
     _ => false,
   };
 

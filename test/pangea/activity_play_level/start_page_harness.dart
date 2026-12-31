@@ -27,6 +27,7 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
+import 'package:fluffychat/features/subscription/controllers/subscription_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -506,14 +507,19 @@ class StartPageHarness {
   /// [textScale] below 1 fits menus whose longer rows the test font, which
   /// draws every glyph a full em wide, pushes past their fixed width.
   /// [theme] is Material's default unless given.
+  /// The learner is subscribed unless [subscription] says otherwise.
   Future<void> mountChat(
     WidgetTester tester,
     Room room, {
     String location = '/',
     double textScale = 1,
     ThemeData? theme,
+    SubscriptionController? subscription,
   }) {
-    MatrixState.pangeaController = ReadyPangeaController(client);
+    MatrixState.pangeaController = ReadyPangeaController(
+      client,
+      subscription: subscription,
+    );
     router = GoRouter(
       initialLocation: location,
       routes: [
@@ -555,6 +561,7 @@ class StartPageHarness {
     String location = '/',
     double textScale = 1,
     ThemeData? theme,
+    SubscriptionController? subscription,
   }) async {
     final room = activitySessionRoom(
       client,
@@ -605,6 +612,7 @@ class StartPageHarness {
       location: location,
       textScale: textScale,
       theme: theme,
+      subscription: subscription,
     );
     // The timeline loads on the real clock.
     for (var i = 0; i < 40; i++) {

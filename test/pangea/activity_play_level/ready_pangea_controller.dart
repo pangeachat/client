@@ -15,12 +15,18 @@ import '../fake_pangea_controller.dart';
 /// everything `requestWritingAssistance` checks before it runs a check, so the
 /// only thing that can stop it here is the session's play choice.
 class ReadyPangeaController extends FakePangeaController {
-  ReadyPangeaController(Client client, {bool loggedIn = true})
-    : _user = _ReadyUser(client, loggedIn),
-      super(client: client);
+  /// [subscription] replaces the subscribed learner, for a test of one who
+  /// is not.
+  ReadyPangeaController(
+    Client client, {
+    bool loggedIn = true,
+    SubscriptionController? subscription,
+  }) : _user = _ReadyUser(client, loggedIn),
+       _subscription = subscription ?? _SubscribedSubscription(),
+       super(client: client);
 
   final _ReadyUser _user;
-  final _subscription = _SubscribedSubscription();
+  final SubscriptionController _subscription;
 
   @override
   UserController get userController => _user;
@@ -86,6 +92,9 @@ class _ReadyUser implements UserController {
 
   @override
   bool isToolEnabled(ToolSetting setting) => true;
+
+  @override
+  bool inTrialWindow({int trialDays = 7}) => false;
 
   @override
   final StreamController<LanguageUpdate> languageStream =
