@@ -364,6 +364,59 @@ void main() {
     });
   }
 
+  for (final still in [false, true]) {
+    testWidgets('a transcript that opens out of view is scrolled to on a '
+        'short screen, reduced motion $still', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: still);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        size: const Size(360, 420),
+      );
+      final page = _page(tester);
+      page.jumpTo(page.maxScrollExtent);
+      await tester.pump();
+      expect(tester.getTopLeft(find.byType(AudioPlayerWidget)).dy, lessThan(0));
+
+      await _answerInPlace(tester);
+      expect(
+        tester.getTopLeft(find.byType(AudioPlayerWidget)).dy,
+        greaterThanOrEqualTo(0),
+      );
+      expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+
+      // Only as the item is answered: the page is the learner's after that.
+      page.jumpTo(page.maxScrollExtent);
+      await tester.pump();
+      final before = page.pixels;
+      await showTranscriptions(tester);
+      expect(page.pixels, greaterThanOrEqualTo(before));
+    });
+  }
+
+  testWidgets('a transcript that opens in view scrolls nothing', (
+    tester,
+  ) async {
+    await pumpListening(
+      tester,
+      client: client,
+      store: store,
+      size: const Size(360, 520),
+    );
+    final page = _page(tester);
+    expect(page.maxScrollExtent, greaterThan(5));
+    page.jumpTo(5);
+    await tester.pump();
+    await _answerInPlace(tester);
+    expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+    expect(page.pixels, 5);
+  });
+
   testWidgets('an answered item starts its transcript at the side its '
       'language reads from, beside the wider player', (tester) async {
     Future<(Rect, Rect)> transcriptAndPlayer(String langCode) async {
@@ -413,6 +466,18 @@ Finder _seen(Finder finder) {
 Finder _choice(String word) => find.byWidgetPredicate(
   (widget) => widget is AudioChoiceCard && widget.choiceId == word,
 );
+
+ScrollPosition _page(WidgetTester tester) =>
+    Scrollable.of(tester.element(find.byType(AudioPlayerWidget))).position;
+
+/// Picks every right word without moving the page to reach it.
+Future<void> _answerInPlace(WidgetTester tester) async {
+  for (final token in _tokens) {
+    tester.widget<AudioChoiceCard>(_choice(token.text.content)).onPressed();
+    await tester.pump();
+  }
+  await settle(tester);
+}
 
 /// The choices and their transcriptions; 我想喝茶 is the message.
 const listeningWords = {

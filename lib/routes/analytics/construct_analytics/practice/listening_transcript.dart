@@ -99,3 +99,70 @@ class ListeningTranscript extends StatelessWidget {
     );
   }
 }
+
+/// Opens [transcript] under a listening item's player once there is one.
+///
+/// A short screen has no room to hold for it, and a learner who scrolled down
+/// to the last choice would have it open out of sight above them. The page
+/// then scrolls up to the message (Will, 2026-12-31), once per answered item.
+class OpeningTranscript extends StatefulWidget {
+  /// The answered item's transcript; null until then.
+  final Widget? transcript;
+
+  /// The height of the player above, brought into view with the transcript.
+  final double playerHeight;
+
+  const OpeningTranscript({
+    super.key,
+    required this.transcript,
+    required this.playerHeight,
+  });
+
+  @override
+  State<OpeningTranscript> createState() => _OpeningTranscriptState();
+}
+
+class _OpeningTranscriptState extends State<OpeningTranscript> {
+  bool _opening = false;
+
+  @override
+  void didUpdateWidget(OpeningTranscript oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.transcript == null) {
+      _opening = false;
+    } else if (oldWidget.transcript == null) {
+      _opening = true;
+    }
+  }
+
+  void _onEnd() {
+    if (!_opening) return;
+    _opening = false;
+    // The transcript's full size is laid out later in this frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.transcript == null) return;
+      final box = context.findRenderObject()! as RenderBox;
+      // Scrolls only as far as it must, and not at all when all is in view.
+      box.showOnScreen(
+        rect: Rect.fromLTRB(
+          0,
+          -widget.playerHeight,
+          box.size.width,
+          box.size.height,
+        ),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : FluffyThemes.animationDuration,
+        curve: FluffyThemes.animationCurve,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: FluffyThemes.animationDuration,
+    alignment: Alignment.topCenter,
+    onEnd: _onEnd,
+    child: widget.transcript ?? const SizedBox(width: 0),
+  );
+}

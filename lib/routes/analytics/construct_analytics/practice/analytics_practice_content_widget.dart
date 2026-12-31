@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_message_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
@@ -56,6 +55,8 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
     this.offline = false,
   });
 
+  static const _playerHeight = 60.0;
+
   @override
   Widget build(BuildContext context) {
     final exercise = analyticsPracticeExercise;
@@ -103,12 +104,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
             playbackSpeedController: playbackSpeedController,
           ),
         ),
-        transcript: (textColor) => AnimatedSize(
-          duration: FluffyThemes.animationDuration,
-          alignment: Alignment.topCenter,
-          child: isComplete
-              ? _transcript(exercise, textColor)
-              : const SizedBox(width: 0),
+        transcript: (textColor) => OpeningTranscript(
+          playerHeight: _playerHeight,
+          transcript: isComplete ? _transcript(exercise, textColor) : null,
         ),
       ),
       // The example message scales with the device text size, so the slot it
@@ -181,7 +179,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       // starts at the side its language reads from.
       textDirection: exampleTextDirection(exercise.langCode),
       children: [
-        SizedBox(height: 60.0, child: player(textColor)),
+        SizedBox(height: _playerHeight, child: player(textColor)),
         transcript(textColor),
       ],
     ),
