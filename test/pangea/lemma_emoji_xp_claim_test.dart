@@ -120,6 +120,35 @@ void main() {
       );
     }
 
+    for (final saved in [true, false]) {
+      test(
+        'that is ${saved ? 'saved keeps' : 'not saved gives'} the XP '
+        '${saved ? 'from' : 'to'} a word card selection made meanwhile',
+        () async {
+          final id = idFor('meanwhile $saved');
+          final save = Completer<bool>();
+          final result = pick(id, () => save.future);
+          var awards = 0;
+          void select() => LemmaEmojiSetter.awardSelection(
+            id,
+            accountId: '@alex:staging',
+            language: 'es',
+            alreadySet: false,
+            award: () => awards++,
+          );
+          select();
+          select();
+          expect(awards, 0);
+
+          save.complete(saved);
+          expect(await result, (saved: saved, earns: saved));
+          expect(awards, saved ? 0 : 1);
+          select();
+          expect(awards, saved ? 0 : 1);
+        },
+      );
+    }
+
     test('that is not saved leaves an earlier claim alone', () async {
       final id = idFor('nadar');
       expect(claim(id), isTrue);

@@ -45,6 +45,35 @@ mixin LemmaEmojiSetter {
     );
   }
 
+  /// The practice picks being saved, each with the award of a word card
+  /// selection made meanwhile, if any.
+  static final Map<String, VoidCallback?> _pendingPicks = {};
+
+  /// Runs [award] if a word card selection earns [constructId]'s one-time XP.
+  /// While a practice pick of the word is being saved the XP is that pick's;
+  /// this selection earns it if the pick fails.
+  static void awardSelection(
+    ConstructIdentifier constructId, {
+    required String accountId,
+    required String language,
+    required bool alreadySet,
+    required VoidCallback award,
+  }) {
+    if (claimEmojiXP(
+      constructId,
+      accountId: accountId,
+      language: language,
+      alreadySet: alreadySet,
+    )) {
+      award();
+      return;
+    }
+    final key = '$accountId|$language|${constructId.storageKey}';
+    if (!alreadySet && _pendingPicks.containsKey(key)) {
+      _pendingPicks[key] = award;
+    }
+  }
+
   /// How long a practice pick waits for its emoji to be saved.
   static const Duration savePickLimit = Duration(seconds: 10);
 
@@ -69,6 +98,8 @@ mixin LemmaEmojiSetter {
       language: language,
       alreadySet: alreadySet,
     );
+    final key = '$accountId|$language|${constructId.storageKey}';
+    if (claimed) _pendingPicks[key] = null;
     var late = false;
 
     /// The save to its end, whenever that is; never an error.
@@ -80,10 +111,12 @@ mixin LemmaEmojiSetter {
       } catch (e, s) {
         ErrorHandler.logError(e: e, s: s, data: {});
       }
-      if (claimed && !saved) {
-        _claimedEmojiXP.remove(
-          '$accountId|$language|${constructId.storageKey}',
-        );
+      if (claimed) {
+        final selection = _pendingPicks.remove(key);
+        if (!saved) {
+          // A word card selection made meanwhile takes over the claim.
+          selection == null ? _claimedEmojiXP.remove(key) : selection();
+        }
       }
       return saved;
     }
@@ -131,23 +164,20 @@ mixin LemmaEmojiSetter {
       return false;
     }
 
-    final isFirstSelection = claimEmojiXP(
+    awardSelection(
       constructId,
       accountId: MatrixState.pangeaController.matrixState.client.userID ?? '',
       language: language,
       alreadySet: constructId.userSetEmoji != null,
-    );
-
-    if (isFirstSelection) {
-      _getEmojiAnalytics(
+      award: () => _getEmojiAnalytics(
         constructId,
         language: language,
         targetId: targetId,
         roomId: roomId,
         eventId: eventId,
         form: form,
-      );
-    }
+      ),
+    );
 
     return MatrixState
         .pangeaController
