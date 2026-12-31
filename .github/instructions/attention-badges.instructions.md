@@ -53,7 +53,3 @@ A badge clears when the learner acts on its signal: reading the chat, answering 
 ## Push
 
 Which of these also reach a phone, and where a tapped push lands, is in [what reaches a phone](push.instructions.md).
-
-## Future Work
-
-**Intended — not yet implemented.** On main today a ping's marks clear when the course page opens ([#10326](https://github.com/pangeachat/client/issues/10326)).

@@ -2,16 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
 import '../get_test_client.dart';
 
-/// #8610 — a learner's own course ping must not notify them. Every ping
-/// notifier (nav-rail bell, course-tile bell, and the CoursePingBadgeCache
-/// behind the course-plan badges) reads through [unreadCoursePingEvent], so
-/// the sender filter there is what keeps a host's own ping from badging their
-/// own surfaces while a coursemate's ping still does.
+/// #8610 — a learner's own course ping must not notify them. Every mark of a
+/// ping comes from the ping store, which reads through
+/// [loadUnreadCoursePingEvents], so the sender filter there is what keeps a
+/// host's own ping off their own surfaces while a coursemate's still shows.
 void main() {
   sqfliteFfiInit();
 
@@ -66,7 +64,7 @@ void main() {
     return client.getRoomById(roomId)!;
   }
 
-  group('unreadCoursePingEvent sender filter (#8610)', () {
+  group('unread course pings: sender filter (#8610)', () {
     test('the sender\'s own ping does not notify them', () async {
       final room = await syncRoomWithPings([
         ping(
@@ -76,7 +74,7 @@ void main() {
         ),
       ]);
 
-      expect(await room.unreadCoursePingEvent, isNull);
+      expect((await room.loadUnreadCoursePingEvents()).firstOrNull, isNull);
     });
 
     test('a coursemate\'s ping still notifies', () async {
@@ -88,7 +86,7 @@ void main() {
         ),
       ]);
 
-      final event = await room.unreadCoursePingEvent;
+      final event = (await room.loadUnreadCoursePingEvents()).firstOrNull;
       expect(event?.senderId, '@other:example.com');
     });
 
@@ -107,24 +105,20 @@ void main() {
         ),
       ]);
 
-      final event = await room.unreadCoursePingEvent;
+      final event = (await room.loadUnreadCoursePingEvents()).firstOrNull;
       expect(event?.eventId, otherEventId);
     });
   });
 
-  test('a failed timeline read is reported, and shows no badge', () async {
-    ErrorHandler.resetReportedOnceKeysForTest();
+  test('a failed timeline read throws, for the store to report', () async {
     final room = _TimelineFailsRoom(
       id: '!failing$testCounter:example.com',
       client: client,
     );
 
-    expect(await room.unreadCoursePingEvent, isNull);
-    expect(
-      ErrorHandler.reportedOnceKeysForTest,
-      contains('course-ping-unread'),
-      reason: 'a read that failed is not "no unread ping"',
-    );
+    // A read that failed is not "no unread ping": [CoursePingStore] reports
+    // it and keeps what it had.
+    await expectLater(room.loadUnreadCoursePingEvents(), throwsA(anything));
   });
 }
 

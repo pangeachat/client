@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -62,6 +63,10 @@ void main() {
   setUp(() async {
     client = await getTestClient();
     MatrixState.pangeaController = FakePangeaController(client: client);
+    // The start page acts on the store's pings as it opens; these tests
+    // have none, and the store's own read never answers under a widget
+    // test's clock.
+    CoursePingStore.of(client).debugSetWaiting(const []);
   });
 
   tearDown(() async => client.dispose());

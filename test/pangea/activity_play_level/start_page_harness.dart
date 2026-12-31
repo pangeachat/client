@@ -22,6 +22,7 @@ import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/navigation/panel_registry.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
@@ -362,6 +363,10 @@ class StartPageHarness {
     );
     api.client = client;
     MatrixState.pangeaController = FakePangeaController(client: client);
+    // The start page acts on the store's pings as it opens. Left to read
+    // them itself the store reads each course's messages from the database,
+    // which never answers under a widget test's clock.
+    CoursePingStore.of(client).debugSetWaiting(const []);
     FakeMatrixApi.calledEndpoints.clear();
     DiscoveredSessionsCache.instance.clear();
     PlayLevelIntent.clear();

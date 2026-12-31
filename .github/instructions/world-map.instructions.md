@@ -70,7 +70,7 @@ A pin has one state, the first that applies. Colour and icon carry it together, 
 | Available | light purple; the mode's icon | playable, nothing live, not yet finished |
 
 - Available is the quietest colour in both themes. On the dark map it is a deep muted purple, because the pale one made the least urgent state the loudest mark.
-- A bell marks an open session whose host [pinged the course](activities.instructions.md). The map finds pings by reading recent course messages, a best effort to judge before building a lasting signal. It clears the course's unread badge once the ping shows, because the pin is where the learner sees it.
+- A bell marks an open session whose host [pinged the course](activities.instructions.md). It shows and clears with the ping's other marks ([when a badge clears](attention-badges.instructions.md#when-a-badge-clears)).
 
 ### Understaffed pins
 
@@ -184,7 +184,6 @@ Pins are drawn on a canvas, so their keyboard and screen-reader access is author
 
 - Open sessions in courses the learner has not joined.
 - A signal that a session is still active, so an abandoned one stops scoring as joinable.
-- A lasting ping signal, if the best-effort one proves its worth.
 - Other content on the map: places, people who opt in, and [world feed](../../../.github/.github/instructions/world-feed.instructions.md) items.
 - Filters for theme and interests, and multiple target languages.
 - The chosen level sent to the server as a ranking preference.

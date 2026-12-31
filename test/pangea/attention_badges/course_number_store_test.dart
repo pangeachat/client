@@ -8,11 +8,13 @@ import 'package:badges/badges.dart' as b;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/attention_badges/course_number_badge.dart';
 import 'package:fluffychat/features/attention_badges/course_number_store.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
@@ -21,6 +23,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import '../get_test_client.dart';
 import '../sentry_capture_harness.dart';
+import 'course_ping_test_utils.dart';
 
 /// #10323 — a course's picture carries one number: what waits in that course.
 /// Which pings are unread is covered in `unread_course_pings_test.dart`; here,
@@ -59,12 +62,16 @@ void main() {
     client = await getTestClient();
     FakeMatrixApi.client = client;
     store = CourseNumberStore.of(client);
+    // Which pings wait is covered in `course_ping_store_test.dart`; here
+    // every pinged session has a seat.
+    FakeSessionPreviews(allOpen: true);
     notified = 0;
     testCounter++;
   });
   tearDown(() async {
     store.removeListener(onChange);
     // Let a read still running finish before the database closes.
+    await CoursePingStore.of(client).refresh();
     await store.refresh();
     await client.dispose();
   });
@@ -72,6 +79,7 @@ void main() {
   /// Starts the store watching, and waits for its first read.
   Future<void> watch() async {
     store.addListener(onChange);
+    await CoursePingStore.of(client).refresh();
     await store.refresh();
   }
 
@@ -544,27 +552,27 @@ void main() {
     );
   });
 
-  test('a read that takes too long is given up and tried again', () async {
-    CourseNumberStore.retryDelay = const Duration(milliseconds: 50);
+  test('a ping read that takes too long is given up and tried again', () async {
+    CoursePingStore.seatCheckInterval = const Duration(milliseconds: 50);
     addTearDown(
-      () => CourseNumberStore.retryDelay = const Duration(seconds: 30),
+      () => CoursePingStore.seatCheckInterval = const Duration(minutes: 1),
     );
     addTearDown(
-      () => CourseNumberStore.readTimeout = const Duration(seconds: 30),
+      () => CoursePingStore.readTimeout = const Duration(seconds: 30),
     );
     final pinged = course('!slow$testCounter:x');
     await watch();
 
     // No read can finish in no time at all: every one is given up, and the
     // refresh still ends.
-    CourseNumberStore.readTimeout = Duration.zero;
+    CoursePingStore.readTimeout = Duration.zero;
     await pingArrives(pinged, '!a:x', day: 2);
     expect(store.numberOf(pinged), 0);
 
-    // With time to answer, the store's own timer reads the room again.
-    CourseNumberStore.readTimeout = const Duration(seconds: 30);
+    // With time to answer, the ping store's own timer reads the room again.
+    CoursePingStore.readTimeout = const Duration(seconds: 30);
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    await store.refresh();
+    await CoursePingStore.of(client).refresh();
     expect(store.numberOf(pinged), 1);
   });
 
@@ -622,16 +630,15 @@ void main() {
     test('is not reported when sign-out landed during it '
         '(CLIENT-F0R)', () async {
       await courseMissingMembers('!signedOut$testCounter:x');
-      // The course's pings are counted between its two reads, so the member
-      // list is asked for with the token already gone.
+      // The token goes as the member list is asked for, so the server's
+      // refusal comes back to a signed-out account.
       var signedOut = false;
-      void signOut() {
+      final server = client.httpClient;
+      client.httpClient = _OnMemberRead(server, () {
         client.bearerToken = null;
         signedOut = true;
-      }
-
-      store.addListener(signOut);
-      addTearDown(() => store.removeListener(signOut));
+      });
+      addTearDown(() => client.httpClient = server);
 
       await sentry.expectNoReport(store.refresh);
 
@@ -741,5 +748,21 @@ Future<void> syncAndRefresh(Room course, JoinedRoomUpdate update) async {
   await client.handleSync(sync);
   client.onSync.add(sync);
   await Future<void>.delayed(Duration.zero);
+  await CoursePingStore.of(client).refresh();
   await CourseNumberStore.of(client).refresh();
+}
+
+/// Calls [onMemberRead] as a room's member list is asked for, and sends every
+/// request on to [_inner].
+class _OnMemberRead extends http.BaseClient {
+  _OnMemberRead(this._inner, this.onMemberRead);
+
+  final http.Client _inner;
+  final VoidCallback onMemberRead;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    if (request.url.path.endsWith('/members')) onMemberRead();
+    return _inner.send(request);
+  }
 }

@@ -18,6 +18,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_preview_r
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
@@ -48,7 +49,6 @@ import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/confirmed_role_session_controller.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
@@ -217,13 +217,29 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// step listens for the pick, which is the thing it asked for.
   final ValueNotifier<String?> pickedRoleNotifier = ValueNotifier(null);
 
+  /// The ping this page's opening answered, if any: its session keeps the
+  /// bell in the list of open sessions and is the one Join prefers (#8319).
+  CoursePing? followedPing;
+
+  /// Opening the pinged activity is acting on its ping, however the learner
+  /// got here: the Catch up row, the activity's card, a map pin or a push
+  /// (attention-badges.instructions.md, "When a badge clears").
+  Future<void> _actOnPing() async {
+    final activityId = widget.activityId;
+    final ping = await CoursePingStore.of(Matrix.of(context).client).actOn(
+      activityId,
+      // A bare map pin's course is a guess: the ping may be another's.
+      courseId: widget.scopeSessionsToCourse ? widget.parentId : null,
+      sessionRoomId: widget.roomId,
+    );
+    if (!mounted || ping == null || activityId != widget.activityId) return;
+    setState(() => followedPing = ping);
+  }
+
   @override
   void initState() {
     super.initState();
-    // Opening the pinged activity is what lets the next course-page visit
-    // clear the ping badges (#8319). The session tile badge still renders
-    // from the cache while this page is up.
-    CoursePingBadgeCache.markFollowed(widget.activityId);
+    unawaited(_actOnPing());
     _initSummariesFromCache();
     _load();
 
@@ -320,6 +336,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.roomId != widget.roomId ||
         oldWidget.activityId != widget.activityId) {
+      // The same activity opened on another session, as Join on a Catch up
+      // row or a tapped push does with its page already open, is acting too.
+      if (oldWidget.activityId != widget.activityId) followedPing = null;
+      unawaited(_actOnPing());
       setState(() {
         showInstructions = false;
         _initSummariesFromCache();

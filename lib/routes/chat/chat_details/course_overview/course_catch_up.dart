@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/attention_badges/course_ping_store.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
@@ -43,8 +46,16 @@ class CourseCatchUp extends StatelessWidget {
   /// learner lands on the seat the host was recruiting for rather than on a
   /// fresh session of the same activity. Immersive in-course open, the same
   /// producer the course plan's cards use.
-  void _openPingedActivity(BuildContext context, CoursePingBadgeData ping) {
-    CoursePingBadgeCache.markFollowed(ping.activityId);
+  void _openPingedActivity(BuildContext context, CoursePing ping) {
+    // Acted on here as well as by the page it opens: with that page already
+    // open on this session, going to it again builds nothing.
+    unawaited(
+      CoursePingStore.of(room.client).actOn(
+        ping.activityId,
+        courseId: room.id,
+        sessionRoomId: ping.sessionRoomId,
+      ),
+    );
     context.go(
       WorkspaceNav.openCourseActivity(
         room.id,
@@ -56,17 +67,16 @@ class CourseCatchUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: CoursePingBadgeCache.instance,
-      builder: (context, cachedPing, _) => AnalyticsRequestsBuilder(
+    final pings = CoursePingStore.of(room.client);
+    return ListenableBuilder(
+      listenable: pings,
+      builder: (context, _) => AnalyticsRequestsBuilder(
         room: room,
         builder: (context, analyticsRequests) => KnockingUsersBuilder(
           room: room,
           builder: (context, knockingUsers) {
-            // A learner's own ping never reaches the cache
-            // ([CoursePingRoomExtension.unreadCoursePingEvent] filters it),
-            // so this is always somebody else's.
-            final ping = cachedPing?.courseId == room.id ? cachedPing : null;
+            // Never the learner's own: the store holds only coursemates'.
+            final ping = pings.pingOf(room.id);
 
             // Keyed by what the row is about, so answering one row leaves the
             // others' state and focus where they were.
@@ -265,7 +275,7 @@ class _CatchUpPingRow extends StatelessWidget {
   static const String rovingId = 'ping';
 
   final Room room;
-  final CoursePingBadgeData ping;
+  final CoursePing ping;
   final VoidCallback onJoin;
 
   const _CatchUpPingRow({

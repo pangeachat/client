@@ -71,13 +71,16 @@ void main() {
       ping('b', session: '!b:example.com', day: 2),
     ]);
 
-    final pings = await room.unreadCoursePingEvents;
+    final pings = await room.loadUnreadCoursePingEvents();
 
     expect(pings.map((p) => p.coursePingSessionRoomId), [
       '!b:example.com',
       '!a:example.com',
     ]);
-    expect((await room.unreadCoursePingEvent)?.eventId, pings.first.eventId);
+    expect(
+      (await room.loadUnreadCoursePingEvents()).firstOrNull?.eventId,
+      pings.first.eventId,
+    );
   });
 
   test('a second ping for the same session is still one', () async {
@@ -86,7 +89,7 @@ void main() {
       ping('again', session: '!a:example.com', day: 2),
     ]);
 
-    expect(await room.unreadCoursePingEvents, hasLength(1));
+    expect(await room.loadUnreadCoursePingEvents(), hasLength(1));
   });
 
   test('a ping at or before the read marker is not counted', () async {
@@ -96,7 +99,7 @@ void main() {
       ping('new', session: '!c:example.com', day: 3),
     ], fullyRead: '\$read$testCounter:example.com');
 
-    final pings = await room.unreadCoursePingEvents;
+    final pings = await room.loadUnreadCoursePingEvents();
 
     expect(pings.map((p) => p.coursePingSessionRoomId), ['!c:example.com']);
   });

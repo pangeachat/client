@@ -33,7 +33,6 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/available_participants_loader.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_presence_tracker.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
@@ -572,13 +571,8 @@ class NotStartedSessionController extends State<NotStartedSession>
   }) async {
     final open = openSessionsPlayedAt(summaries, playLevel, exclude: exclude);
     if (open.isEmpty) return null;
-    final ping = CoursePingBadgeCache.instance.value;
-    if (ping != null &&
-        ping.courseId == widget.course?.id &&
-        ping.activityId == widget.activityId &&
-        open.containsKey(ping.sessionRoomId)) {
-      return ping.sessionRoomId;
-    }
+    final pingedRoomId = widget.controller.followedPing?.sessionRoomId;
+    if (open.containsKey(pingedRoomId)) return pingedRoomId;
     final presence = SessionPresenceTracker(Matrix.of(context).client);
     try {
       await presence.watch([
