@@ -116,11 +116,15 @@ class PangeaMessageEvent {
       .aggregatedEvents(timeline, PangeaEventTypes.representation)
       .map((e) {
         try {
-          return RepresentationEvent(
+          final representation = RepresentationEvent(
             event: e,
             parentMessageEvent: _latestEdit,
             timeline: timeline,
           );
+          // Parsed here, once, so content that cannot be read (no language or
+          // no text) is skipped below instead of throwing in every reader.
+          representation.content;
+          return representation;
         } catch (err, s) {
           // A malformed relation (e.g. a wrong-type event aggregated under the
           // representation relation) throws in RepresentationEvent's
@@ -129,7 +133,9 @@ class PangeaMessageEvent {
           reportMalformedRepresentation(
             err,
             s,
-            reason: 'wrong_relation_type',
+            reason: e.type == PangeaEventTypes.representation
+                ? 'unreadable_content'
+                : 'wrong_relation_type',
             representationEventId: e.eventId,
             parentEventId: _latestEdit.eventId,
           );

@@ -17,15 +17,18 @@ import 'package:fluffychat/features/navigation/token_params/add_course_token.dar
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
+import 'package:fluffychat/pangea/spaces/course_participants.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/own/course_creation_settings_widget.dart';
 import 'package:fluffychat/routes/courses/own/selected_course_view.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -89,6 +92,49 @@ class SelectedCourseController extends State<SelectedCourse>
     super.dispose();
   }
 
+  /// Whether the course already has a plan, so this page changes it and does
+  /// not add one.
+  bool get _hasPlan {
+    final spaceId = widget.spaceId;
+    if (spaceId == null) return false;
+    return Matrix.of(context).client.getRoomById(spaceId)?.coursePlan != null;
+  }
+
+  /// Asks before a plan change on a course students have joined, which
+  /// stands in here for "the course has progress". True when the change may
+  /// go ahead.
+  Future<bool> _confirmPlanChange() async {
+    final spaceId = widget.spaceId;
+    final space = spaceId == null
+        ? null
+        : Matrix.of(context).client.getRoomById(spaceId);
+    final current = space?.coursePlan;
+    if (space == null || current == null || current.uuid == widget.courseId) {
+      return true;
+    }
+    // Behind the loading dialog, which also shows a failure: the plan is not
+    // changed without knowing whether students would lose their place.
+    final lookup = await showFutureLoadingDialog(
+      context: context,
+      future: () =>
+          space.requestParticipants([sdk.Membership.join], false, true),
+    );
+    final joined = lookup.result;
+    if (!mounted || joined == null) return false;
+    if (CourseParticipants.from(joined).members.isEmpty) return true;
+    final l10n = L10n.of(context);
+    final answer = await showOkCancelAlertDialog(
+      useRootNavigator: false,
+      context: context,
+      title: l10n.changeCoursePlanConfirmTitle,
+      message: l10n.changeCoursePlanConfirmMessage(CanDoTerm.plural),
+      okLabel: l10n.changeCoursePlan,
+      cancelLabel: l10n.cancel,
+      isDestructive: true,
+    );
+    return answer == OkCancelResult.ok;
+  }
+
   String get title {
     switch (widget.mode) {
       case SelectedCourseMode.launch:
@@ -97,7 +143,9 @@ class SelectedCourseController extends State<SelectedCourse>
             ? L10n.of(context).newCourseWithTitle(quest.title)
             : L10n.of(context).newCourseWithoutTitle;
       case SelectedCourseMode.addToSpace:
-        return L10n.of(context).addCoursePlan;
+        return _hasPlan
+            ? L10n.of(context).changeCoursePlan
+            : L10n.of(context).addCoursePlan;
     }
   }
 
@@ -106,7 +154,9 @@ class SelectedCourseController extends State<SelectedCourse>
       case SelectedCourseMode.launch:
         return L10n.of(context).createCourse;
       case SelectedCourseMode.addToSpace:
-        return L10n.of(context).addCoursePlan;
+        return _hasPlan
+            ? L10n.of(context).changeCoursePlan
+            : L10n.of(context).addCoursePlan;
     }
   }
 
@@ -224,6 +274,7 @@ class SelectedCourseController extends State<SelectedCourse>
   /// Can-Do list is read first, which can take a while on a slow connection,
   /// and a failure stays on this page, so the admin can tap again.
   Future<void> addCourseToSpace(CoursePlanModel course) async {
+    if (!await _confirmPlanChange() || !mounted) return;
     final result = await showFutureLoadingDialog(
       context: context,
       future: () => _attachCourse(course),

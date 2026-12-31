@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import '../get_test_client.dart';
 
 void main() {
@@ -76,6 +77,15 @@ void main() {
     await pump(tester, card(status: EventStatus.error));
     expect(find.text('Call declined'), findsNothing);
     expect(find.byType(Icon), findsNothing, reason: 'nothing at all is drawn');
+  });
+
+  testWidgets("a card is where its call's XP animates", (tester) async {
+    await pump(tester, card(status: EventStatus.synced));
+    PointsGainedAnimation.show(r'$card', 3);
+    await tester.pump();
+    expect(find.byType(PointsGainedAnimation), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2100));
+    await tester.pump();
   });
 
   testWidgets('a card still in flight is drawn, because it may yet land', (

@@ -10,6 +10,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/discussions/discussion_record.dart';
 import 'package:fluffychat/features/dosage/dosage_session_outcome.dart';
@@ -112,6 +113,12 @@ class ActivityAutoSaveService {
 
   /// The goal records this run has written, is writing, or found written.
   final Set<String> _recordedGoals = {};
+
+  /// The rooms a write of goal records is under way for.
+  final Set<String> _recordingGoalsIn = {};
+
+  /// The rooms whose awards or progress changed while such a write ran.
+  final Set<String> _goalsChangedDuringWrite = {};
 
   /// Files and unfiles the learner's discussion seats ([DiscussionRecord]).
   late final DiscussionRecord _discussionRecord = DiscussionRecord(
@@ -253,24 +260,55 @@ class ActivityAutoSaveService {
         );
   }
 
-  /// Records what each goal the learner has met in [room] paid, once
-  /// (client#10088). Called as a goal is awarded, and again on every check of
-  /// the sessions for one that was not recorded then: its plan had not loaded,
-  /// or the learner was on another language.
+  /// Records what the learner's goals in [room] have paid beyond what their
+  /// records hold: a part as a goal fills, the rest when it is earned
+  /// (client#10088, .github#1098). Called as the orchestrator's awards or
+  /// progress change, and again on every check of the sessions for what was
+  /// not recorded then: its plan had not loaded, the learner was on another
+  /// language, or a write for the room was under way.
   Future<void> _recordGoals(Room room) async {
     if (_disposed) return;
-    final records = [
-      for (final record in room.ownGoalRecords(seenAt: DateTime.now()))
-        if (!_recordedGoals.contains(record.id)) record,
-    ];
+    if (_recordingGoalsIn.contains(room.id)) {
+      // What changed during the write is paid once it settles.
+      _goalsChangedDuringWrite.add(room.id);
+      return;
+    }
     final language = room.activityPlan?.req.targetLanguage.split('-').first;
-    if (records.isEmpty || language == null) return;
-    // Before the first await, so that a check during the write starts no
-    // second one.
-    final ids = {for (final record in records) ?record.id};
-    _recordedGoals.addAll(ids);
+    if (language == null) return;
+    // What the room could owe with nothing held. A record's id does not
+    // depend on what is held, so when every one of these is already recorded
+    // there is nothing to pay, and the store is not read: this runs for every
+    // session each time a plan loads.
+    final seenAt = DateTime.now();
+    final possible = room.ownGoalRecords(seenAt: seenAt);
+    if (possible.every((record) => _recordedGoals.contains(record.id))) {
+      return;
+    }
+    // Before the first await: a part is what is owed less what is held, so a
+    // second write for the room started during this one would pay it twice.
+    _recordingGoalsIn.add(room.id);
+    final ids = <String>{};
     var recorded = false;
     try {
+      final paid = GoalRecord.paidByGoal(
+        await analyticsService.getGoalRecords(language),
+        room.id,
+      );
+      final owed = room.ownGoalRecords(seenAt: seenAt, paid: paid);
+      // What the store already holds in full is found written: without this
+      // a session paid in an earlier run would read the store on every check.
+      final owedIds = {for (final record in owed) record.id};
+      _recordedGoals.addAll([
+        for (final record in possible)
+          if (!owedIds.contains(record.id)) ?record.id,
+      ]);
+      final records = [
+        for (final record in owed)
+          if (!_recordedGoals.contains(record.id)) record,
+      ];
+      if (records.isEmpty) return;
+      ids.addAll({for (final record in records) ?record.id});
+      _recordedGoals.addAll(ids);
       recorded = await analyticsService.updateService.addGoalRecords(
         records,
         language,
@@ -279,6 +317,10 @@ class ActivityAutoSaveService {
       ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
     } finally {
       if (!recorded) _recordedGoals.removeAll(ids);
+      _recordingGoalsIn.remove(room.id);
+      if (_goalsChangedDuringWrite.remove(room.id)) {
+        unawaited(_recordGoals(room));
+      }
     }
   }
 

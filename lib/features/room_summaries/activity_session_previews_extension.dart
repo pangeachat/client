@@ -4,6 +4,7 @@ import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 /// Consumer of the Synapse `activity_session_previews` module — space-scoped
@@ -34,9 +35,13 @@ extension ActivitySessionPreviewsApi on Api {
         if (live) 'live': 'true',
       },
     );
+    // Sign-out can land before a read the open page or the map starts
+    // (CLIENT-FD1).
+    final token = bearerToken;
+    if (token == null) throw const NotLoggedInException();
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.headers['authorization'] = 'Bearer $token';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
     if (response.statusCode != 200) {

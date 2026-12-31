@@ -96,12 +96,27 @@ class CourseLoOutline {
   }
 
   /// The position in [dueDates] (each shown Mission's due date, in course
-  /// order) of the Mission a course opens on without the learner's progress:
-  /// the one the class is on, else the first. The course page and the course
-  /// map both read it, so the map shows the Mission the circles do
+  /// order) of the Mission a course opens on without the learner's resolved
+  /// progress: the one the class is on, else the first. The course page and
+  /// the course map both read it, so the map shows the Mission the circles do
   /// (world-map.instructions.md).
-  static int openingIndexWithoutProgress(
+  ///
+  /// [completed] says which of them the progress saved for a course in
+  /// another language leaves finished, the same rule the resolver keeps
+  /// (quests.instructions.md, The next Can-Do): the one the class is on until
+  /// it is complete, else the first incomplete one. Null when the saved
+  /// progress leaves every one complete: a finished course has no next
+  /// Can-Do, because naming one sent a finished learner back to completed
+  /// work.
+  static int? openingIndexWithoutProgress(
     List<DateTime?> dueDates,
-    DateTime now,
-  ) => firstStillDue(dueDates, now) ?? 0;
+    DateTime now, {
+    List<bool>? completed,
+  }) {
+    final classIsOn = firstStillDue(dueDates, now);
+    if (completed == null) return classIsOn ?? 0;
+    if (classIsOn != null && !completed[classIsOn]) return classIsOn;
+    final firstIncomplete = completed.indexOf(false);
+    return firstIncomplete < 0 ? null : firstIncomplete;
+  }
 }

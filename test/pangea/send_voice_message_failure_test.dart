@@ -179,6 +179,52 @@ void main() {
     await tester.pump(const Duration(minutes: 1));
   });
 
+  // A Slider's value indicator lives in an OverlayPortal that is always
+  // shown, and the portal's semantics node is the size of the nearest Overlay.
+  // In a chat that was the whole chat panel, and on web the node took every
+  // mouse click there (#10411).
+  testWidgets("the seek bar's overlay layer is no bigger than the seek bar", (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final unsent = _UnsentEvent(Room(id: '!1:example.com', client: client));
+    await tester.pumpWidget(
+      TestMatrix(
+        clients: [client],
+        store: await SharedPreferences.getInstance(),
+        child: MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: AudioPlayerWidget(
+              unsent,
+              color: Colors.black,
+              linkColor: Colors.black,
+              fontSize: 12,
+              eventId: unsent.eventId,
+              roomId: unsent.room.id,
+              senderId: unsent.senderId,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final seekBar = find.byType(Slider);
+    final overlayLayer = find.descendant(
+      of: seekBar,
+      matching: find.byWidgetPredicate(
+        (widget) => '${widget.runtimeType}' == '_DeferredLayout',
+      ),
+    );
+    expect(overlayLayer, findsOneWidget);
+    expect(tester.getSize(overlayLayer), tester.getSize(seekBar));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
   test('opening an unsent message does not transcribe it', () async {
     TranscriptionLoader.readerLanguages = () => ('en', 'es');
     addTearDown(TranscriptionLoader.resetReaderLanguages);

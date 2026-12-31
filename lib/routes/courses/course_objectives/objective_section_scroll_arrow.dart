@@ -20,21 +20,22 @@ enum ArrowDirection {
 }
 
 class ObjectiveSectionScrollArrow extends StatelessWidget {
-  /// How wide the strip is: the chevron and its padding.
-  static const double width = 40.0;
+  /// How wide the strip is: the chevron and its padding, at the smallest
+  /// size a finger can press.
+  static const double width = 44.0;
 
   final ArrowDirection direction;
   final VoidCallback onTap;
 
-  /// Narrows the band the chevron centres in, for a strip that covers more
-  /// than the content it scrolls past (the Mission circles' row, #9602).
-  final EdgeInsets chevronInsets;
+  /// A round button floating over the row in place of a full-height bar, so
+  /// the cards show around it.
+  final bool floating;
 
   const ObjectiveSectionScrollArrow({
     super.key,
     required this.direction,
     required this.onTap,
-    this.chevronInsets = EdgeInsets.zero,
+    this.floating = false,
   });
 
   @override
@@ -57,17 +58,39 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
       hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
       button: true,
       label: direction.label(L10n.of(context)),
+      onTap: onTap,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Container(
-            width: width,
-            padding: const EdgeInsets.all(8.0) + chevronInsets,
-            decoration: BoxDecoration(color: theme.colorScheme.surface),
-            child: Center(child: Icon(direction.icon)),
-          ),
+          // The node above is the button: a second, unnamed one here was
+          // read out as a button with no name.
+          excludeFromSemantics: true,
+          child: floating
+              ? Container(
+                  width: width,
+                  height: width,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface.withValues(alpha: 0.92),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black38,
+                        blurRadius: 8.0,
+                        offset: Offset(0, 2.0),
+                      ),
+                    ],
+                  ),
+                  child: Center(child: Icon(direction.icon)),
+                )
+              : Container(
+                  width: width,
+                  padding: const EdgeInsets.all(8.0),
+                  decoration: BoxDecoration(color: theme.colorScheme.surface),
+                  child: Center(child: Icon(direction.icon)),
+                ),
         ),
       ),
     );

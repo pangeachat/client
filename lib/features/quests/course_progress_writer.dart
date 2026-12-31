@@ -42,6 +42,8 @@ class CourseProgressWriter {
   /// then holds each of the learner's uses in a language once. An upload holds
   /// its uses on the device twice until it ends (#9932), and one that never
   /// finished may leave them so until the next (#9964).
+  /// A device still reading the learner's history holds too few, which is no
+  /// safer: a word's XP limit then counts from too late (#10367).
   final Future<bool> Function(String language) _usesHeldOnce;
 
   CourseProgressWriter({
@@ -111,6 +113,15 @@ class CourseProgressWriter {
       return inflight;
     }
     return _inflight = _run(analyticsRoom, language, newCompletionsOnly);
+  }
+
+  /// Completes once no check is running or waiting its turn. A check reads the
+  /// local store, which answers from another isolate, so a test cannot count
+  /// event loop turns to know that it ended.
+  Future<void> get idle async {
+    while (_inflight != null) {
+      await _inflight;
+    }
   }
 
   Future<void> _run(

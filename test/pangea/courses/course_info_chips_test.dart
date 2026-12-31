@@ -282,17 +282,13 @@ void main() {
     expect(find.text('4 activities'), findsOneWidget);
   });
 
-  testWidgets("a non-admin's copy is a damaged list: nothing counts (#9828)", (
-    tester,
-  ) async {
+  testWidgets('a damaged list: nothing counts (#9828)', (tester) async {
     seedCourseRoom({
       'lo-1': ['a'],
     });
     final room = client.getRoomById(spaceId)!;
     putPowerLevels(room);
-    putCopy(room, {
-      'lo-2': ['d'],
-    }, sender: kStudent);
+    putDamagedCopy(room);
     await pumpChips(
       tester,
       outline([

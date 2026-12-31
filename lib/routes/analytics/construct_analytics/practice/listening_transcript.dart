@@ -52,6 +52,9 @@ class ListeningTranscript extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        // The translation can be wider than the transcript, which then
+        // starts at the side its language reads from.
+        textDirection: exampleTextDirection(langCode),
         children: [
           AnimatedSize(
             duration: FluffyThemes.animationDuration,
@@ -68,7 +71,7 @@ class ListeningTranscript extends StatelessWidget {
                       // renders no audio control here in any case.
                       roomId: null,
                       textOnly: true,
-                      style: textStyle?.copyWith(fontStyle: FontStyle.italic),
+                      style: textStyle,
                       maxLines: 2,
                     ),
                   )

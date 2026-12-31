@@ -129,6 +129,9 @@ class ChatView extends StatelessWidget {
           // themselves, so the chat does not rebuild.
           controller.activeGoalNotifier,
           controller.activityController.goalTextExpanded,
+          // Progress toward a goal fills its diamond in the band and in the
+          // open goal list.
+          controller.choreographer.orchestratorController.awardedGoalsVersion,
         ]),
         // A Hard session's call being saved changes what the band says, and
         // so its height: read once here for both.

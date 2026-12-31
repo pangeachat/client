@@ -17,6 +17,9 @@ import 'package:fluffychat/widgets/matrix.dart';
 class _ExampleMessageResult {
   final List<InlineSpan> displaySpans;
   final List<PangeaToken> includedTokens;
+
+  /// Every token of the message, [includedTokens] and the ones cut around them.
+  final List<PangeaToken> messageTokens;
   final String text;
   final int adjustedTargetIndex;
 
@@ -30,6 +33,7 @@ class _ExampleMessageResult {
     required this.source,
     required this.displaySpans,
     required this.includedTokens,
+    required this.messageTokens,
     required this.text,
     required this.adjustedTargetIndex,
     required this.textOffset,
@@ -47,6 +51,7 @@ class _ExampleMessageResult {
   );
   AudioExampleMessage toAudioExampleMessage() => AudioExampleMessage(
     tokens: includedTokens,
+    spokenTokens: messageTokens,
     eventId: eventId,
     roomId: roomId,
     exampleMessage: toInfo(),
@@ -84,18 +89,20 @@ class ExampleMessageUtil {
 
   /// [maxContextChars] is how much of the message around the target to keep;
   /// the read-aloud exercise asks for more so the target's whole sentence is
-  /// there to cut to.
+  /// there to cut to. [exceptIds] are messages not to use.
   static Future<AudioExampleMessage?> getAudioExampleMessage(
     ConstructUses construct, {
     String? form,
     bool noBold = false,
     int maxContextChars = defaultMaxContextChars,
+    Set<String> exceptIds = const {},
   }) async {
     final result = await _getExampleMessageResult(
       construct,
       form: form,
       noBold: noBold,
       maxContextChars: maxContextChars,
+      exceptIds: exceptIds,
     );
     return result?.toAudioExampleMessage();
   }
@@ -122,12 +129,19 @@ class ExampleMessageUtil {
 
   static const int defaultMaxContextChars = 100;
 
+  @visibleForTesting
+  static AudioExampleMessage? audioExampleFromEvent(
+    String form,
+    PangeaMessageEvent event,
+  ) => _buildExampleMessage(form, event)?.toAudioExampleMessage();
+
   static Future<_ExampleMessageResult?> _getExampleMessageResult(
     ConstructUses construct, {
     String? form,
     bool noBold = false,
     bool savedOnly = false,
     int maxContextChars = defaultMaxContextChars,
+    Set<String> exceptIds = const {},
   }) async {
     final uses = construct.exampleUses;
     uses.shuffle(); // Shuffle to get a random example message each time
@@ -139,7 +153,7 @@ class ExampleMessageUtil {
         use,
         savedOnly: savedOnly,
       );
-      if (event == null) continue;
+      if (event == null || exceptIds.contains(event.eventId)) continue;
 
       final result = _buildExampleMessage(
         use.form,
@@ -286,6 +300,7 @@ class ExampleMessageUtil {
     return _ExampleMessageResult(
       displaySpans: displaySpans,
       includedTokens: includedTokens,
+      messageTokens: tokens,
       text: text.characters
           .skip(beforeStartOffset)
           .take(afterEndOffset - beforeStartOffset)

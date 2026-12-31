@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -48,8 +50,11 @@ class SelectRoleSession extends StatefulWidget {
 class SelectRoleSessionController extends State<SelectRoleSession>
     implements ActivitySessionStateController {
   String? _selectedRoleId;
-  bool _confirmed = false;
+  bool _confirming = false;
   final _goalsHandler = GoalsSubscriptionHandler();
+
+  /// Whether the role cards have had their one scroll into view.
+  bool _revealedRoleCards = false;
 
   @override
   void initState() {
@@ -57,6 +62,18 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     // A fresh role selection starts unpicked — a stale pick from an earlier
     // visit would satisfy the roles tutorial's armed step instantly.
     widget.controller.pickedRoleNotifier.value = null;
+    _revealRoleCardsOnceLoaded();
+  }
+
+  /// On a short screen the role names sit below the picture, out of view. A
+  /// launch opened from its link gets here before the plan, and so the cards,
+  /// have loaded.
+  void _revealRoleCardsOnceLoaded() {
+    if (_revealedRoleCards || widget.controller.loading) return;
+    _revealedRoleCards = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.controller.revealRoleCards();
+    });
   }
 
   @override
@@ -74,10 +91,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   void didUpdateWidget(covariant SelectRoleSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _revealRoleCardsOnceLoaded();
     if (oldWidget.roomId != widget.roomId) {
       setState(() {
         _selectedRoleId = null;
-        _confirmed = false;
         _goalsHandler.clearCache();
       });
       widget.controller.pickedRoleNotifier.value = null;
@@ -124,17 +141,13 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   @override
-  bool showStarsCard(String id) {
-    if (_confirmed || isRoleSelected(id)) return false;
-    final assigned =
-        activityRoom?.assignedRoles ??
-        widget.summary?.joinedUsersWithRoles ??
-        {};
-    return !assigned.containsKey(id);
-  }
+  bool showStarsCard(String id) => false;
 
+  /// Faded, as on the page before a session is chosen, until the taken seats
+  /// are known: at full strength an unnamed card reads as an open seat.
   @override
-  double get roleCardOpacity => 1.0;
+  double get roleCardOpacity =>
+      widget.controller.awaitingLinkedSession ? 0.7 : 1.0;
 
   @override
   bool get showRoleCards => true;
@@ -151,7 +164,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
   @override
   bool canSelectRole(String id) {
-    if (widget.activity == null) return false;
+    if (widget.activity == null || widget.controller.awaitingLinkedSession) {
+      return false;
+    }
     return !widget.controller.assignedRoles.containsKey(id);
   }
 
@@ -168,12 +183,20 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   Future<void> confirmRoleSelection() async {
-    // Idempotency guard: a fast double-tap (before the loading dialog mounts)
-    // would otherwise create two session rooms with two independent version
-    // pins. The `_confirmed` flag was set here but never read.
-    if (_confirmed) return;
-    _confirmed = true;
+    // One confirm at a time: a fast double-tap (before the loading dialog
+    // mounts) would otherwise create two session rooms with two independent
+    // version pins. Whatever the outcome, Confirm works again afterwards, so a
+    // failed launch or join can be retried.
+    if (_confirming) return;
+    _confirming = true;
+    try {
+      await _confirmRoleSelection();
+    } finally {
+      _confirming = false;
+    }
+  }
 
+  Future<void> _confirmRoleSelection() async {
     final activity = widget.activity;
     if (activity == null) {
       ErrorHandler.logError(
@@ -207,7 +230,25 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         ),
       );
     } else if (widget.roomId != null) {
-      await showFutureLoadingDialog(context: context, future: _joinActivity);
+      final resp = await showFutureLoadingDialog(
+        context: context,
+        future: _joinActivity,
+      );
+      // The session may have closed since the page read it: the next look
+      // says so in place of another join that fails. Not awaited, so a slow
+      // read does not hold Confirm.
+      if (resp.isError && mounted) {
+        unawaited(
+          widget.controller.refreshSummaries().then<void>(
+            (_) {},
+            onError: (Object e, StackTrace s) => ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'roomId': widget.roomId},
+            ),
+          ),
+        );
+      }
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);
@@ -234,9 +275,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       );
       if (resp.isError || resp.result == null) {
         // No session was made: drop any bot choice so it can't carry into a
-        // later launch, and let Confirm work again.
+        // later launch.
         PlayWithBotIntent.consume(activity.activityId);
-        _confirmed = false;
       }
 
       if (!resp.isError && resp.result != null) {

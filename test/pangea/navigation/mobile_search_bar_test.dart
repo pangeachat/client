@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
@@ -316,5 +317,71 @@ void main() {
     await tester.pump();
     expect(field.text, isEmpty);
     expect(find.byIcon(Icons.close), findsNothing);
+  });
+
+  // #10319: the bar is drawn over the map, so the map's cards and mid pins keep
+  // clear of what it draws, and not of the room beside its right-aligned cards.
+  group('over the map', () {
+    bool isMarked(WidgetTester tester, Offset point) => MapPinObstacles.instance
+        .rectsIn(tester.renderObject<RenderBox>(find.byType(Scaffold)))
+        .any((rect) => rect.contains(point));
+
+    testWidgets('the field and the card are marked, the room left of the card '
+        'is not', (tester) async {
+      // Wide enough for the card's message on one line, so the card is
+      // narrower than the field (test text draws each letter as a square).
+      tester.view.physicalSize = const Size(2400, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pumpBar(
+        tester,
+        emptyVerdict: () => MapEmptyVerdict.matchesOffscreen,
+        canZoomOut: () => true,
+      );
+      final field = tester.getRect(find.byType(TextField));
+      final card = tester.getRect(find.byType(WorldMapEmptyViewCard));
+      expect(isMarked(tester, field.center), isTrue, reason: 'the field');
+      expect(isMarked(tester, card.center), isTrue, reason: 'the card');
+      expect(card.left, greaterThan(field.left + 20), reason: 'right-aligned');
+      expect(
+        isMarked(tester, Offset(card.left - 10, card.center.dy)),
+        isFalse,
+        reason: 'the room left of the card shows the map',
+      );
+      // The map's credits sit above the field, under the card beside them
+      // (#10375): the field is the part that spans the screen.
+      final menuTop = MapPinObstacles.instance.bottomMenuTopIn(
+        tester.renderObject<RenderBox>(find.byType(Scaffold)),
+      );
+      expect(menuTop, isNotNull);
+      expect(menuTop, lessThanOrEqualTo(field.top));
+      expect(menuTop, greaterThan(card.bottom));
+    });
+
+    testWidgets('the level notice is marked, the room left of it is not', (
+      tester,
+    ) async {
+      await pumpBar(
+        tester,
+        emptyVerdict: () => MapEmptyVerdict.none,
+        filter: () => const WorldMapFilter(
+          cefrFilter: {LanguageLevelTypeEnum.preA1},
+          cefrFallback: LanguageLevelTypeEnum.a1,
+        ),
+      );
+      final field = tester.getRect(find.byType(TextField));
+      final notice = tester.getRect(find.byType(WorldMapLevelFallbackNotice));
+      expect(isMarked(tester, notice.center), isTrue, reason: 'the notice');
+      expect(
+        notice.left,
+        greaterThan(field.left + 20),
+        reason: 'right-aligned',
+      );
+      expect(
+        isMarked(tester, Offset(notice.left - 10, notice.center.dy)),
+        isFalse,
+        reason: 'the room left of the notice shows the map',
+      );
+    });
   });
 }

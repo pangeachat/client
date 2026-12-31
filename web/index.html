@@ -451,7 +451,11 @@
        the bar installs and the route is not carried. The bar is here
        because the Smart App Banner (the meta in <head>) is Safari-only and
        Safari hides it in Private Browsing and after one dismissal; in
-       normal Safari both show. -->
+       normal Safari both show.
+       The bar lies over the top of the Flutter view. The app finds it by
+       its id and keeps its own content below it for as long as it is in the
+       page (open_in_app_bar_height_web.dart, #10373), so add it before the
+       engine starts and remove it, not hide it, when it is closed. -->
   <script>
     (function () {
       const ua = navigator.userAgent || '';

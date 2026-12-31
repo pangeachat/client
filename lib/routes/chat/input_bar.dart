@@ -534,7 +534,7 @@ class InputBar extends StatelessWidget {
                     text: _defaultHintText(context),
                     maxWidth: double.infinity,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: Theme.of(context).disabledColor,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),

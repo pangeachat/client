@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
@@ -60,6 +62,17 @@ class PanelHeader extends StatelessWidget {
   /// state its own height ([CourseContextBar.height]).
   static const double wideHeight =
       kMinInteractiveDimension + 2 * wideVerticalPadding;
+
+  /// How much taller than [wideHeight] a one-line title makes the header at
+  /// the device's text size: nothing until it outgrows the controls.
+  static double wideTextGrowth(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleLarge;
+    final fontSize = style?.fontSize ?? 22.0;
+    final line =
+        MediaQuery.textScalerOf(context).scale(fontSize) *
+        (style?.height ?? 1.27);
+    return math.max(0.0, line.ceilToDouble() - kMinInteractiveDimension);
+  }
 
   /// The canonical panel-title style. Published so chrome that IS a panel
   /// header with the panel closed — the course context bar — cannot drift

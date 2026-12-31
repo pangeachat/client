@@ -11,6 +11,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:matrix/matrix.dart' hide Profile;
 
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
@@ -19,6 +23,7 @@ import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -407,6 +412,8 @@ void main() {
     required int newer,
     bool withEdit = false,
     bool savedOnEdit = false,
+    int audioMillis = 3000,
+    int tokenCount = 1,
   }) async {
     var at = DateTime.now().millisecondsSinceEpoch - 100000;
     MatrixEvent e(String id, String type, Map<String, dynamic> content) =>
@@ -418,7 +425,7 @@ void main() {
           content: content,
         );
     final adiosTokens = PangeaMessageTokens(
-      tokens: [_adios],
+      tokens: [for (var i = 0; i < tokenCount; i++) _adios],
       detections: const [LanguageDetectionModel(langCode: 'es', confidence: 1)],
     ).toJson();
     final attached = [
@@ -427,7 +434,7 @@ void main() {
         'msgtype': 'm.audio',
         'body': 'a.mp3',
         'url': 'mxc://fakeServer.notExisting/audio',
-        'info': {'mimetype': 'audio/mpeg', 'duration': 3000},
+        'info': {'mimetype': 'audio/mpeg', 'duration': audioMillis},
         MessageConstants.transcription: PangeaAudioEventData(
           text: savedOnEdit ? 'Adios' : _text,
           langCode: 'es',
@@ -525,6 +532,88 @@ void main() {
       expect(homeserver.relationReads.single.queryParameters['limit'], '100');
     });
   }
+
+  final listening = VocabAudioPracticeExerciseModel(
+    tokens: [_adios],
+    langCode: 'es',
+    multipleChoiceContent: MultipleChoicePracticeExercise(
+      choices: {'adios'},
+      answers: {'adios'},
+    ),
+    roomId: _roomId,
+    eventId: _editId,
+    exampleMessage: const ExampleMessageInfo(exampleMessage: []),
+  );
+
+  for (final (millis, tokens, reason) in [
+    (2000, 1, 'too_short'),
+    (3000, 26, 'too_long'),
+    (2001, 25, null),
+  ]) {
+    test('a message of $tokens tokens and $millis ms is '
+        '${reason ?? 'usable'} for listening', () async {
+      await seed(
+        newer: 5,
+        withEdit: true,
+        savedOnEdit: true,
+        audioMillis: millis,
+        tokenCount: tokens,
+      );
+      learner.matrixState = FakePangeaController(client: client).matrixState;
+      final load = withChoreo(
+        () => AnalyticsPracticeDataService().prefetchExerciseInfo(listening),
+      );
+
+      reason == null
+          ? await load
+          : await expectLater(
+              load,
+              throwsA(
+                isA<UnusableListeningMessageException>().having(
+                  (e) => e.reason,
+                  'reason',
+                  reason,
+                ),
+              ),
+            );
+      await settle();
+    });
+  }
+
+  test('a message found unusable is not picked as the example again', () async {
+    await seed(newer: 5, withEdit: true);
+    learner.matrixState = FakePangeaController(client: client).matrixState;
+    final construct = ConstructUses(
+      uses: [
+        OneConstructUse(
+          useType: ConstructUseTypeEnum.wa,
+          constructType: ConstructTypeEnum.vocab,
+          lemma: 'adios',
+          form: 'Adios',
+          category: 'INTJ',
+          xp: 1,
+          metadata: ConstructUseMetaData(
+            roomId: _roomId,
+            eventId: _editId,
+            timeStamp: DateTime.now(),
+          ),
+        ),
+      ],
+      constructType: ConstructTypeEnum.vocab,
+      lemma: 'adios',
+      category: 'INTJ',
+    );
+
+    final example = await ExampleMessageUtil.getAudioExampleMessage(construct);
+    expect(example, isNotNull);
+    expect(
+      await ExampleMessageUtil.getAudioExampleMessage(
+        construct,
+        exceptIds: {example!.eventId!},
+      ),
+      isNull,
+    );
+  });
 
   for (final newer in [5, 40]) {
     test('a listening exercise made from an edit finds what is saved on the '

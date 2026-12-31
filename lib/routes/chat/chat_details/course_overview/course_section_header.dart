@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/themes.dart';
-
 /// A course-page section title row — sections are divided by [Divider]s (the
 /// settings-page convention), each headed by this: the section's [icon], its
 /// title, and the section's [actions].
@@ -12,9 +10,8 @@ import 'package:fluffychat/config/themes.dart';
 ///
 /// The action row holds the section's "See all" ([CourseSectionButton]) and,
 /// before it, any shortcut the section offers ([CourseSectionShortcut]:
-/// create a chat, invite a member). On a narrow screen the actions always sit
-/// under the title, so every section matches; on a wide screen they sit at the
-/// end of the title's line and wrap under it when they don't fit (#9492).
+/// create a chat, invite a member). On every width the actions sit at the end of the title's
+/// line and wrap under it only when they don't fit.
 class CourseSectionHeader extends StatelessWidget {
   final String title;
   final IconData? icon;
@@ -23,6 +20,10 @@ class CourseSectionHeader extends StatelessWidget {
   /// The section glyph's size, shared with the shortcut's so the row's icons
   /// match.
   static const double iconSize = 20.0;
+
+  /// The space that sets one section of the course page apart from the next,
+  /// in place of a divider line.
+  static const double sectionGap = 28.0;
 
   /// Between the icon and title, between two actions — each a full-size
   /// control since #8815, not a bare glyph that carried its own margin — and
@@ -42,7 +43,19 @@ class CourseSectionHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: _spacing,
       children: [
-        if (icon != null) Icon(icon, size: iconSize),
+        // The icon hangs to the start of the section's content edge, so the
+        // content under the heading lines up with the icon's far side.
+        if (icon != null)
+          SizedBox(
+            width: 0.0,
+            height: iconSize,
+            child: OverflowBox(
+              alignment: AlignmentDirectional.centerEnd,
+              minWidth: iconSize,
+              maxWidth: iconSize,
+              child: Icon(icon, size: iconSize),
+            ),
+          ),
         Flexible(
           child: Text(
             title,
@@ -60,19 +73,13 @@ class CourseSectionHeader extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: FluffyThemes.isColumnMode(context)
-          ? Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: _spacing,
-              runSpacing: _spacing,
-              children: [titleRow, if (actions.isNotEmpty) actionRow],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: _spacing,
-              children: [titleRow, if (actions.isNotEmpty) actionRow],
-            ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: _spacing,
+        runSpacing: _spacing,
+        children: [titleRow, if (actions.isNotEmpty) actionRow],
+      ),
     );
   }
 }

@@ -1,7 +1,9 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/analytics_access/grant_analytics_access_extension.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// The requests waiting on one of the learner's analytics rooms, and their
@@ -9,6 +11,39 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// `pangea.course_share` record, or knocks on the room with the course as the
 /// reason, which is all an older chat server or dashboard does.
 extension AnalyticsRequestExtension on Room {
+  /// On a course: each admin asking for the learner's analytics for it, with
+  /// the analytics rooms they asked for.
+  Map<User, List<Room>> get analyticsRequests =>
+      analyticsRequestsAmong(client.allMyAnalyticsRooms);
+
+  /// [analyticsRequests], given the learner's [analyticsRooms] by a caller
+  /// that reads them for several courses. Grouped by user ID — `User ==` also
+  /// compares room, so the same admin asking for several analytics rooms would
+  /// otherwise be listed once per room; the first-seen `User` stands in for
+  /// display and actions.
+  Map<User, List<Room>> analyticsRequestsAmong(Iterable<Room> analyticsRooms) {
+    final Map<String, User> adminsById = {};
+    final Map<String, List<Room>> roomsByAdminId = {};
+    for (final analyticsRoom in analyticsRooms) {
+      for (final admin in analyticsRoom.analyticsRequestsFor(this)) {
+        adminsById.putIfAbsent(admin.id, () => admin);
+        roomsByAdminId.putIfAbsent(admin.id, () => []).add(analyticsRoom);
+      }
+    }
+    return {
+      for (final entry in adminsById.entries)
+        entry.value: roomsByAdminId[entry.key]!,
+    };
+  }
+
+  /// On an analytics room: brings its requests into memory. The records are
+  /// not among the state every room loads at the start, and an older chat
+  /// server's requests are knocks, read from the member list.
+  Future<void> loadAnalyticsRequests() async {
+    await postLoad();
+    await loadMemberList();
+  }
+
   /// Who asked for [course], each once.
   List<User> analyticsRequestsFor(Room course) {
     final knocking = _knocksFor(course);

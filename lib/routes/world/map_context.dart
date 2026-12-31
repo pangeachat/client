@@ -40,17 +40,22 @@ class CourseMapContext extends MapContext {
   /// The Mission the map shows, given this course's resolved [progress]:
   /// [missionId] when it is one of the course's Missions, else the course's
   /// current (anchor) Mission — so a stale or filtered-out `?mission=` lands
-  /// on the same Mission the course page's circles fall back to.
+  /// on the same Mission the course page's stars fall back to.
   ///
   /// A course in another language than the learner's resolves no progress, yet
-  /// its circles still switch (#9784), so without [progress] the Mission is
+  /// its stars still switch (#9784), so without [progress] the Mission is
   /// read from the course's [outline] the way the course page reads it: the
   /// picked one, else the one the class is on at [now], else the first. Null
   /// when neither has landed yet.
+  ///
+  /// [savedCompleted] is the Missions the progress saved for that course
+  /// leaves complete, when there is a saved record: the course opens on the
+  /// first it leaves unfinished, as the course page does.
   String? selectedMissionIn(
     QuestProgress? progress, {
     CourseLoOutline? outline,
     DateTime? now,
+    Set<String>? savedCompleted,
   }) {
     final picked = missionId;
     if (progress != null) {
@@ -65,9 +70,16 @@ class CourseMapContext extends MapContext {
     ];
     if (shown.isEmpty) return null;
     if (picked != null && shown.contains(picked)) return picked;
-    return shown[CourseLoOutline.openingIndexWithoutProgress([
-      for (final id in shown) outline.dueAtByLo[id],
-    ], now ?? DateTime.now())];
+    final opening = CourseLoOutline.openingIndexWithoutProgress(
+      [for (final id in shown) outline.dueAtByLo[id]],
+      now ?? DateTime.now(),
+      completed: savedCompleted == null
+          ? null
+          : [for (final id in shown) savedCompleted.contains(id)],
+    );
+    // A course its saved progress leaves finished has no Mission to show,
+    // as a finished course with resolved progress has none.
+    return opening == null ? null : shown[opening];
   }
 
   @override
@@ -184,7 +196,7 @@ abstract class ActivitySheetCtaHeight {
     if ((notifier.value - height).abs() > 0.5) notifier.value = height;
   }
 
-  /// The cavity handle, the start page's app bar, and its info row: what the
+  /// The cavity handle, the start page's app bar, and its credit row: what the
   /// minimized sheet holds above the CTA area. An estimate, so a sliver of
   /// the content may peek below the buttons — preferred to snapping the sheet
   /// to a content boundary.

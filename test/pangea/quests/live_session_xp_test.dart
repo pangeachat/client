@@ -5,13 +5,13 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
-import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
@@ -95,6 +95,33 @@ void main() {
       sessionXp + 300,
     );
     expect(activityXp(), {testSessionActivityId: sessionXp + 300});
+  });
+
+  // .github#1098: the burst on earning a goal shows what earning it paid.
+  test('earning a goal adds only what its parts had not paid', () {
+    final room = session(role: seat(), saved: {'goal_xp': 150});
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1'],
+          },
+          'progress': {
+            'r1': {
+              'slug-2': {'done': 40, 'total': 100, 'hint': ''},
+            },
+          },
+        },
+        originServerTs: DateTime.utc(2026, 12, 28, 15),
+      ),
+    );
+    // Only goals not yet earned: an earned goal's progress has left.
+    expect(room.ownGoalXpPaidInPart, {'g2': 60, 'g3': 0});
+    expect(room.goalXpOnEarning(60), 90);
+    expect(room.goalXpOnEarning(0), 150);
+    expect(room.goalXpOnEarning(999), 0);
   });
 
   test('it finishes nothing until a session is saved', () {

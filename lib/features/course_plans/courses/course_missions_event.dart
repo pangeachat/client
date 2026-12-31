@@ -1,10 +1,10 @@
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// One Mission (Can-Do) in a course's own copy: which Learning Objective, the
@@ -74,6 +74,10 @@ class CourseMissionsEvent {
 
   final int revision;
   final String? timeZone;
+
+  /// The course's first day ("YYYY-MM-DD" in [timeZone]), where its first
+  /// Can-Do starts. Read only; null when the record has none.
+  final String? startDate;
   final List<CourseMission> missions;
 
   /// Can-Dos the teacher removed; empty on every v1 record. Readers that
@@ -85,6 +89,7 @@ class CourseMissionsEvent {
     required this.missions,
     this.removedMissions = const [],
     this.timeZone,
+    this.startDate,
   });
 
   /// Every Can-Do the record names: the shown ones and the removed ones.
@@ -186,6 +191,11 @@ class CourseMissionsEvent {
     return CourseMissionsEvent(
       revision: revision,
       timeZone: timeZone as String?,
+      startDate: switch (content['start_date']) {
+        final String day when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) =>
+          day,
+        _ => null,
+      },
       missions: missions,
       removedMissions: removedMissions,
     );
@@ -250,9 +260,13 @@ enum CourseListProblem {
   /// older app emptied it, as Matrix clears state.
   missing,
 
-  /// The course has a list the app cannot use: malformed, or sent by someone
-  /// who is not a course admin now.
+  /// The course has a list the app cannot use: it is malformed.
   damaged,
+
+  /// The course has a list in a format newer than this build reads
+  /// ([CourseMissionsEvent.schemaVersion]): a valid list, shown once the app
+  /// is updated.
+  newerFormat,
 }
 
 /// What a course says about its own Can-Do list: its copy, or why there is
@@ -274,19 +288,21 @@ class CourseListRules {
   static const none = CourseListRules();
 
   /// A course's rules from its `pangea.course_missions` state [content]: null
-  /// or empty when the course has none, and [sentByAdmin] whether its sender
-  /// is a course admin now.
-  factory CourseListRules.ofCourse(
-    Object? content, {
-    required bool sentByAdmin,
-  }) {
+  /// or empty when the course has none. Who sent it is not checked: a new
+  /// course takes one only from an admin (`default_power_level.dart`), and it
+  /// stays the course's list when they are no longer one (client#10313).
+  factory CourseListRules.ofCourse(Object? content) {
     if (content == null || content is Map && content.isEmpty) {
       return const CourseListRules.unreadable(CourseListProblem.missing);
     }
-    final missions = sentByAdmin ? CourseMissionsEvent.tryParse(content) : null;
-    return missions == null
-        ? const CourseListRules.unreadable(CourseListProblem.damaged)
-        : CourseListRules(missions: missions);
+    final missions = CourseMissionsEvent.tryParse(content);
+    if (missions != null) return CourseListRules(missions: missions);
+    final version = content is Map ? content['version'] : null;
+    return CourseListRules.unreadable(
+      version is int && version > CourseMissionsEvent.schemaVersion
+          ? CourseListProblem.newerFormat
+          : CourseListProblem.damaged,
+    );
   }
 
   /// The copy's revision, 0 when there is none — what a refresh compares.
@@ -307,22 +323,13 @@ class CourseListRules {
 }
 
 extension CourseMissionsRoomExtension on Room {
-  /// The course's own copy, or null when absent, malformed, or sent by
-  /// someone who is not a course admin (power level 100) in this room now — a
-  /// student can never forge their own list or due dates.
+  /// The course's own copy, or null when absent or malformed.
   CourseMissionsEvent? get courseMissions => courseListRules.missions;
 
   /// This course's list, or why it has none it can read.
-  CourseListRules get courseListRules {
-    final event = getState(PangeaEventTypes.courseMissions);
-    return CourseListRules.ofCourse(
-      event?.content,
-      sentByAdmin:
-          event != null &&
-          getPowerLevelByUserId(event.senderId) >=
-              SpaceConstants.powerLevelOfAdmin,
-    );
-  }
+  CourseListRules get courseListRules => CourseListRules.ofCourse(
+    getState(PangeaEventTypes.courseMissions)?.content,
+  );
 }
 
 /// The activity ids a course's Can-Do shows, out of what the listing returns
@@ -463,9 +470,14 @@ extension QuestOutlineForCourse on QuestOutline {
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
+    // Each Can-Do starts where the one before it ended, the first on the
+    // course's start date.
+    DateTime? previousEnd = courseStartInstant(copy.startDate, copy.timeZone);
     for (final mission in copy.missions) {
       final group = groupsById[mission.loId];
       if (group == null) continue;
+      final startAt = previousEnd;
+      previousEnd = mission.dueAt ?? previousEnd;
       // Shown in the record's order: a teacher can reorder a Can-Do's
       // activities (Content Studio v2). Records written before that listed
       // the library's order, so they read as they always did. An id the
@@ -492,6 +504,7 @@ extension QuestOutlineForCourse on QuestOutline {
       final pacing = MissionPacing(
         note: mission.note,
         dueAt: mission.dueAt,
+        startAt: mission.dueAt == null ? null : startAt,
         timeZone: copy.timeZone,
       );
       nextGroups.add(

@@ -5,19 +5,11 @@ description: "Accessibility design intent and audit-coverage strategy for the cl
 
 # Accessibility — Design Intent
 
-We build for screen-reader, keyboard, and low-vision users as a first-class requirement, not a retrofit. Institutional buyers and the WL360 studies treat accessibility as a procurement gate, so **audit-ready (WCAG 2.1 AA)** is a product target.
+We build for screen-reader, keyboard, and low-vision users as a first-class requirement, not a retrofit. Institutional buyers and the WL360 studies treat accessibility as a procurement gate, so **audit-ready (WCAG 2.1 AA)** is a product target. The shared [UI standard](../../../.github/.github/instructions/ui-standard.instructions.md#accessible) sets what holds on every screen for screen-reader, keyboard-only and low-vision users; this doc says how the app meets it.
 
 ## The one fact that shapes everything
 
 The app renders to a single opaque `<canvas>`. Nothing reaches assistive tech until we explicitly author a name and role for it, element by element as the UI is built — accessibility is an act of authoring, not a setting switched on later. The per-widget rules live in [playwright-testing.instructions.md § Widget testability](playwright-testing.instructions.md). The omission that hides an element from a test hides it from a real screen-reader user in the same way.
-
-## What "audit-ready" means
-
-Three independent checks; all must hold.
-
-- **Screen reader** — every interactive element announces what it is and does; images are described or marked decorative; reading order makes sense.
-- **Keyboard alone** — every action is reachable and triggerable without a mouse; focus is always visible and never trapped.
-- **Low vision** — sufficient contrast, text survives zoom/resize, nothing conveyed by color alone.
 
 ## Text scaling
 

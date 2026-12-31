@@ -100,6 +100,13 @@ class WorldUserClusterViewModel implements UserClusterViewModel {
               .pangeaController
               .subscriptionController
               .showSubscriptionGatedContent,
+        )
+        // The badge beside this shows the target language's level, so a
+        // level gained in another language is not its to celebrate (#10398).
+        .where(
+          (update) =>
+              update.language ==
+              MatrixState.pangeaController.userController.userL2?.langCodeShort,
         );
     ActivityPlanRepo.instance.addListener(_onPlanHydrate);
     // Stars are read from the shared progression the map and the course panel

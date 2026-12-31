@@ -20,6 +20,7 @@ import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
+import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/room_summaries/activity_sessions_status_model.dart';
 import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
@@ -70,6 +71,9 @@ class NotStartedSession extends StatefulWidget {
   /// courses" (#9559).
   final Map<String, RoomSummaryResponse> otherCompletedSessions;
 
+  /// Some of [otherCompletedSessions] are still being read.
+  final bool otherCompletedLoading;
+
   /// The open-session summaries are still being fetched (a cache miss), so the
   /// CTA should show a loading indicator rather than the join/start choice.
   final bool summariesLoading;
@@ -83,6 +87,7 @@ class NotStartedSession extends StatefulWidget {
     required this.activity,
     required this.summaries,
     this.otherCompletedSessions = const {},
+    this.otherCompletedLoading = false,
     required this.summariesLoading,
     required this.scrollController,
     required this.controller,
@@ -95,7 +100,6 @@ class NotStartedSession extends StatefulWidget {
 class NotStartedSessionController extends State<NotStartedSession>
     implements ActivitySessionStateController {
   NotStartedSubPage _subPage = NotStartedSubPage.main;
-  final _goalsHandler = GoalsSubscriptionHandler();
   final _participants = AvailableParticipantsLoader();
   bool _openedJoinedSession = false;
 
@@ -135,14 +139,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _goalsHandler.init(widget.course?.id, context, setState, () => mounted);
-  }
-
-  @override
   void dispose() {
-    _goalsHandler.cancel();
     _participants.dispose();
     _playLevelAnswer?.complete(null);
     // The page's bar is already built by now, and can't rebuild until after.
@@ -170,7 +167,9 @@ class NotStartedSessionController extends State<NotStartedSession>
 
   /// The learner's room for this activity: their discussion seat, ended or
   /// not, in the course (in any course, with none), else a live roleplay.
+  /// None while the course is being looked up, since it decides which room.
   String? get joinedActivityRoomId {
+    if (awaitingCourse) return null;
     final course = widget.course;
     final client = Matrix.of(context).client;
     final standing = course == null
@@ -180,6 +179,11 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   Room? get course => widget.course;
+
+  /// The course is still being looked up. A new session belongs to it, and it
+  /// says who there is to play with, so the ways to start wait. A session on
+  /// the list already has its own course and can be opened meanwhile.
+  bool get awaitingCourse => widget.controller.widget.parentPending;
 
   /// Whether Continue, back into the learner's own room, takes the play
   /// choice's place. Not while a start is under way: the room it has just
@@ -204,18 +208,13 @@ class NotStartedSessionController extends State<NotStartedSession>
   void selectRole(String id) {}
 
   @override
-  bool showStarsCard(String id) => true;
+  bool showStarsCard(String id) => false;
 
   @override
   double get roleCardOpacity => 0.7;
 
   @override
-  Set<String> completedGoalIdsForRole(String id) => _goalsHandler.scan(
-    id,
-    Matrix.of(context).client,
-    activityId: widget.activityId,
-    activity: widget.activity,
-  );
+  Set<String> completedGoalIdsForRole(String id) => {};
 
   @override
   bool get showRoleCards =>
@@ -282,15 +281,28 @@ class NotStartedSessionController extends State<NotStartedSession>
   Map<String, RoomSummaryResponse> get otherCompletedSessions =>
       widget.otherCompletedSessions;
 
+  bool get otherCompletedLoading => widget.otherCompletedLoading;
+
   /// Whether [visibleCompletedSessions] or [otherCompletedSessions] has anything — tested cheaply (no build
   /// or sort of the collection) since it gates several CTAs on every rebuild.
+  /// Sessions still being read count, so Completed doesn't arrive after the
+  /// other buttons and move them. It goes again if that read finds none.
   bool get hasCompletedSessions {
-    if (otherCompletedSessions.isNotEmpty) return true;
+    if (otherCompletedLoading || otherCompletedSessions.isNotEmpty) return true;
     if (isCourseAdmin) return _completedSessions.isNotEmpty;
     final userId = _ownUserId;
     return userId != null &&
         _completedSessions.values.any((s) => s.isCompleteByUserId(userId));
   }
+
+  /// Whether Completed is likely to be among the buttons once the sessions are
+  /// read: the learner has saved one of this activity.
+  bool get expectsCompletedSessions =>
+      hasCompletedSessions ||
+      (Matrix.of(
+            context,
+          ).client.savedSessionsByActivity[widget.activityId]?.isNotEmpty ??
+          false);
 
   /// The course whose members [neededCourseParticipants] counts: none until
   /// the activity is known, and none for a discussion, which has no
@@ -452,6 +464,8 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Open sessions "Play with others" tries before opening a new one.
   static const int _maxJoinAttempts = 3;
 
+  static const _refusalCodes = {'M_FORBIDDEN', 'M_NOT_FOUND', 'M_UNKNOWN'};
+
   /// Joins an open session, read fresh at the tap, trying the next one when a
   /// seat is gone on arrival. It gives up after [_maxJoinAttempts] tries, or
   /// when none is left, and starts a new session even if more are open.
@@ -484,7 +498,25 @@ class NotStartedSessionController extends State<NotStartedSession>
             exclude: tried,
           );
           if (roomId == null) return null;
-          final outcome = await _joinAndClaimSeat(roomId);
+          final _SeatOutcome outcome;
+          try {
+            outcome = await _joinAndClaimSeat(roomId);
+          } on _JoinRefused catch (refusal, s) {
+            // The session closed or changed since the read. The next one is
+            // still worth trying; logged.
+            ErrorHandler.logError(
+              e: refusal.cause,
+              s: s,
+              data: {'roomId': roomId},
+            );
+            tried.add(roomId);
+            continue;
+          } catch (_) {
+            // The join worked and a later step did not: the learner is not
+            // left a member of a session they hold no seat in.
+            await _leaveWithoutSeat(roomId);
+            rethrow;
+          }
           switch (outcome) {
             case _SeatOutcome.seated:
               return (roomId: roomId, seated: true);
@@ -660,12 +692,20 @@ class NotStartedSessionController extends State<NotStartedSession>
     final client = Matrix.of(context).client;
     final existing = client.getRoomById(roomId);
     if (existing == null || existing.membership != Membership.join) {
-      await client.joinRoom(
-        roomId,
-        via: widget.course?.spaceChildren
-            .firstWhereOrNull((child) => child.roomId == roomId)
-            ?.via,
-      );
+      try {
+        await client.joinRoom(
+          roomId,
+          via: widget.course?.spaceChildren
+              .firstWhereOrNull((child) => child.roomId == roomId)
+              ?.via,
+        );
+      } on MatrixException catch (e) {
+        // A join refused for this room: not allowed in, or nobody in it may
+        // let a member in (a 404 `M_UNKNOWN`, "No known servers"). Any other
+        // answer, a rate limit or an expired sign-in, is not about the room.
+        if (_refusalCodes.contains(e.errcode)) throw _JoinRefused(e);
+        rethrow;
+      }
       final joined = client.getRoomById(roomId);
       if (joined == null || joined.membership != Membership.join) {
         await client.waitForRoomInSync(roomId, join: true);
@@ -736,6 +776,15 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   Widget build(BuildContext context) =>
       ActivitySessionStartView(widget.controller, sessionController: this);
+}
+
+/// The server refused a join to a session: it is not this learner's to join.
+class _JoinRefused implements Exception {
+  final MatrixException cause;
+  const _JoinRefused(this.cause);
+
+  @override
+  String toString() => cause.toString();
 }
 
 /// Where a learner stands in a session after trying for its seat.

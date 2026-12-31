@@ -35,7 +35,7 @@ class ActivitySessionButtons extends StatelessWidget {
   final ActivitySessionStateController sessionController;
 
   /// Mobile minimized rest: render just the CTA, snug and left-aligned
-  /// under the info row (no divider, description, centering, or heavy padding),
+  /// under the credit row (no divider, description, centering, or heavy padding),
   /// so the minimized sheet reads as densely as the course card's compact peek.
   final bool compact;
 
@@ -62,7 +62,7 @@ class ActivitySessionButtons extends StatelessWidget {
     if (compact) {
       return _ReportsCtaHeight(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 8.0, 12.0),
+          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 12.0, 12.0),
           child: _SessionCTAButtons(sessionController, compact: compact),
         ),
       );
@@ -71,6 +71,10 @@ class ActivitySessionButtons extends StatelessWidget {
     return AnimatedSize(
       alignment: Alignment.bottomCenter,
       duration: FluffyThemes.animationDuration,
+      // The goals' own reveal runs while this is still growing over the cards.
+      onEnd: goals != null && goals.isNotEmpty
+          ? controller.revealRoleCards
+          : null,
       child: Container(
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: theme.dividerColor)),
@@ -109,16 +113,23 @@ class ActivitySessionButtons extends StatelessWidget {
                             ActivityMode.roleplay,
                       ),
                     if (description != null)
-                      Semantics(
-                        label: description,
-                        enabled: false,
-                        child: Text(
-                          description,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                      // A role isn't asked for until a seat can be offered, but
+                      // the line is held so nothing moves when it is.
+                      _HeldSpace(
+                        visible:
+                            sessionController is! SelectRoleSessionController ||
+                            !controller.awaitingLinkedSession,
+                        child: Semantics(
+                          label: description,
+                          enabled: false,
+                          child: Text(
+                            description,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
                         ),
                       ),
                     _SessionCTAButtons(sessionController, compact: compact),
@@ -196,6 +207,48 @@ class ActivitySessionCTAButton extends StatelessWidget {
   }
 }
 
+/// [child], or while not [visible] only the space it takes: unseen, untappable
+/// and unread.
+class _HeldSpace extends StatelessWidget {
+  final bool visible;
+  final Widget child;
+
+  const _HeldSpace({required this.visible, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Visibility(
+    visible: visible,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: child,
+  );
+}
+
+/// The loading bar shown until buttons can be offered. It takes the space of
+/// [buttons], the ones expected, so that what is above them stays put when they
+/// arrive, and a tap meant for it can't land on one.
+class _LoadingButtons extends StatelessWidget {
+  final Widget? buttons;
+  const _LoadingButtons({this.buttons});
+
+  @override
+  Widget build(BuildContext context) {
+    final bar = LinearProgressIndicator(
+      semanticsLabel: L10n.of(context).loadingPleaseWait,
+    );
+    final buttons = this.buttons;
+    if (buttons == null) return bar;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        _HeldSpace(visible: false, child: buttons),
+        Positioned(left: 0, right: 0, child: bar),
+      ],
+    );
+  }
+}
+
 class _SessionCTAButtons extends StatelessWidget {
   final ActivitySessionStateController controller;
 
@@ -239,15 +292,17 @@ class _SelectRoleSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A seat may not be there, so the choice can't be offered yet.
-    if (controller.widget.controller.awaitingInvitedSession) {
-      return const LinearProgressIndicator();
-    }
-
-    return ActivitySessionCTAButton(
+    // A seat may not be there, or a new session not be ready to make, so the
+    // choice can't be offered yet.
+    final page = controller.widget.controller;
+    final waiting = page.awaitingLinkedSession || page.awaitingLaunch;
+    final confirm = ActivitySessionCTAButton(
       L10n.of(context).confirm,
-      controller.canConfirmRole ? controller.confirmRoleSelection : null,
+      !waiting && controller.canConfirmRole
+          ? controller.confirmRoleSelection
+          : null,
     );
+    return waiting ? _LoadingButtons(buttons: confirm) : confirm;
   }
 }
 
@@ -261,6 +316,20 @@ class _FullSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Where these buttons lead depends on the course.
+    if (controller.widget.controller.widget.parentPending) {
+      return _LoadingButtons(
+        buttons: Column(
+          spacing: 16.0,
+          children: [
+            ActivitySessionCTAButton(L10n.of(context).returnToCourse, null),
+            if (controller.isInvited)
+              ActivitySessionCTAButton(L10n.of(context).openChat, null),
+          ],
+        ),
+      );
+    }
+
     if (controller.isInvited) {
       return Column(
         spacing: 16.0,
@@ -282,12 +351,24 @@ class _FullSessionCTAButtons extends StatelessWidget {
       );
     }
 
-    return ActivitySessionCTAButton(
+    final returnButton = ActivitySessionCTAButton(
       controller.course != null
           ? L10n.of(context).returnToCourse
           : L10n.of(context).returnHome,
       controller.returnFromFullSession,
     );
+    // A ping or a push led here: the learner is told why there is nothing to
+    // join, and the phone sheet opens minimized.
+    if (compact && controller.widget.controller.linkedSessionClosed) {
+      return Column(
+        spacing: 16.0,
+        children: [
+          Text(controller.descriptionText, textAlign: TextAlign.center),
+          returnButton,
+        ],
+      );
+    }
+    return returnButton;
   }
 }
 
@@ -298,6 +379,8 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (controller.awaitingCourse) return _loadingChoices(context);
+
     final activity = controller.widget.activity;
     if (activity?.activityMode.opensSharedRoom ?? false) {
       return DiscussionJoinCta(
@@ -317,6 +400,47 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
     return _browseChoices(context);
   }
 
+  /// The minimized phone sheet sizes itself to its buttons
+  /// ([_ReportsCtaHeight]), so there the bar holds no space.
+  Widget _loadingChoices(BuildContext context) {
+    if (compact) return const _LoadingButtons();
+    final l10n = L10n.of(context);
+    final mode = controller.widget.activity?.activityMode;
+    if (mode != null && mode.opensSharedRoom) {
+      return _LoadingButtons(
+        buttons: ActivitySessionCTAButton(
+          l10n.joinTheDiscussion,
+          null,
+          icon: mode.icon,
+        ),
+      );
+    }
+    return _LoadingButtons(
+      buttons: Column(
+        spacing: 16.0,
+        children: [
+          controller.offersBot
+              ? _PlayChoiceTiles(
+                  playWithBot: () {},
+                  playWithOthers: () {},
+                  coursemates: const [],
+                )
+              : ActivitySessionCTAButton(
+                  l10n.start,
+                  null,
+                  icon: ActivityPinState.available.icon,
+                ),
+          if (controller.expectsCompletedSessions)
+            ActivitySessionCTAButton(
+              l10n.mapFilterCompleted,
+              null,
+              icon: ActivityPinState.inProgress.icon,
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _browseChoices(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([
@@ -329,7 +453,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
         // join/start choice never flashes "Start" before the sessions land.
         if (availableParticipants is AsyncLoading<int> ||
             controller.summariesLoading) {
-          return const LinearProgressIndicator();
+          return _loadingChoices(context);
         }
 
         final int neededParticipants = controller.neededCourseParticipants;
@@ -543,13 +667,7 @@ class _PlayChoice extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Visibility(
-                visible: false,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: child,
-              ),
+              _HeldSpace(visible: false, child: child),
               PlayLevelChoices(
                 levels: levels,
                 picked: picked,

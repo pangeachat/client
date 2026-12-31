@@ -6,14 +6,17 @@ description: >-
   the loading spinner, when a code change isn't showing up, when port 8090 is
   dead, or when stray flutter/dart compilers have piled up. Covers the clean
   first-time startup procedure, the one-tab IndexedDB rule, the fifo control
-  channel, hot-reload vs clean-restart, and stuck-state recovery.
+  channel, reload by signal for a server shown in the desktop app's browser
+  pane, hot-reload vs clean-restart, and stuck-state recovery.
 ---
 
 # Local Flutter web dev — startup & restart
 
 The client runs as `fvm flutter run -d web-server --web-port=8090` and is viewed in an **external** Chrome (the Claude-in-Chrome extension), not a Flutter-launched Chrome. The broader stack (Synapse, Choreographer, CMS, bot) is brought up by the `pangea-local-setup` skill; this skill is the Flutter-specific nuance that one does not solve.
 
-> **Toolchain (do this first, every time).** The repo pins **Flutter 3.41.4** via `client/.fvmrc`, and CI hard-fails if `.fvmrc` disagrees with `.github/workflows/versions.env`. A bare `flutter` is whatever is global on the machine (often a *different* version → a build that doesn't match what ships, and subtle breakage). **Run everything through the pinned toolchain: `fvm flutter …` / `fvm dart …`.** fvm lives at `~/.pub-cache/bin` — if it's not on PATH, prefix `export PATH="$HOME/.pub-cache/bin:$PATH"`. If fvm is missing entirely: `dart pub global activate fvm && (cd <repo>/client && fvm install)`.
+An agent session in the Claude desktop app that shows the client in the app's own browser pane uses a different start and reload path, with no fifo: see [In the desktop app's browser pane](#in-the-desktop-apps-browser-pane-launchjson-and-reload-by-signal).
+
+> **Toolchain (do this first, every time).** The repo pins its Flutter version in `client/.fvmrc` (3.47.9 in December 2026), and CI hard-fails if `.fvmrc` disagrees with `.github/workflows/versions.env`. A bare `flutter` is whatever is global on the machine (often a *different* version → a build that doesn't match what ships, and subtle breakage). **Run everything through the pinned toolchain: `fvm flutter …` / `fvm dart …`.** fvm lives at `~/.pub-cache/bin` — if it's not on PATH, prefix `export PATH="$HOME/.pub-cache/bin:$PATH"`. If fvm is missing entirely: `dart pub global activate fvm && (cd <repo>/client && fvm install)`.
 
 ## First-time startup (the clean path)
 
@@ -27,11 +30,11 @@ curl -sf -o /dev/null -w "8090: %{http_code}\n" --max-time 2 http://localhost:80
 # compiler (frontend_server) carries both as its --packages path and a -D define,
 # so grep them straight out of the command lines:
 ps -eo command | grep -oE "[^ ]*/\.dart_tool/package_config\.json|FLUTTER_VERSION=[0-9.]+" | sort -u
-#   want: .../<your-checkout>/.dart_tool/...  AND  FLUTTER_VERSION=3.41.4
+#   want: .../<your-checkout>/.dart_tool/...  AND  FLUTTER_VERSION=<the version in .fvmrc>
 git -C <repo>/client branch --show-current   # is the checkout on the branch you want?
 ```
 
-Matches your checkout + branch + 3.41.4 → reuse it. Anything off → clean-restart (step 2-3).
+Matches your checkout + branch + the `.fvmrc` version → reuse it. Anything off → clean-restart (step 2-3).
 
 **2. Ensure the single fifo holder** (so we can send `r`/`q` from other shells). See [The fifo control channel](#the-fifo-control-channel) for why; the snippet:
 
@@ -76,6 +79,58 @@ python3 -m http.server 8090 --directory build/web   # or: npx serve build/web -l
 ```
 
 Trade-off: **no hot reload**, and **`?devlogin=1` does NOT work** in a profile/release build (it's gated on `kDebugMode`). Log in once through the real canvas login form using the `.env` `TEST_MATRIX_*` creds against your `SYNAPSE_URL` (the session then persists across reloads).
+
+## In the desktop app's browser pane: launch.json and reload by signal
+
+For an agent session in the Claude desktop app that shows the client in the app's browser pane, for example a review build someone is watching while you change the UI. The server is started by `preview_start`, so the app tracks it, and a reload is a signal to the process, so nothing needs stdin or the fifo. Checked on Flutter 3.47.9 in December 2026 against staging: 13 hot reloads and 2 hot restarts by signal, all applied.
+
+**1. Config.** The worktree needs its gitignored `.env` at the root; the dev server serves it at `/.env`. The tracked `pangea-web` entry in `.claude/launch.json` starts the server on port 8090 through `fvm` with a pid file. When 8090 is taken (another worktree's server), add a second entry with a free port and do not commit it:
+
+```json
+{
+  "name": "pangea-live",
+  "runtimeExecutable": "fvm",
+  "runtimeArgs": [
+    "flutter", "run", "-d", "web-server",
+    "--web-port", "8101",
+    "--web-hostname", "localhost",
+    "--pid-file", ".dart_tool/live-reload.pid"
+  ],
+  "port": 8101
+}
+```
+
+The steps below use that second entry's name and port; with the tracked entry they are `pangea-web` and 8090.
+
+**2. Start.** `preview_start {name: "pangea-live"}` returns at once, before the server is ready. It is ready when the pid file exists and its process is alive, about 75 to 95 seconds later:
+
+```bash
+kill -0 "$(cat .dart_tool/live-reload.pid)" && echo ready
+```
+
+**3. Load.** Open `http://localhost:8101/` in the one tab `preview_start` gave you. First paint takes about 35 seconds; do not reload during it. Use `localhost`, not `127.0.0.1`: started with `--web-hostname localhost` the server listens on IPv6 localhost only. To sign in, load `/?devlogin=1`, wait for "Successfully connected" in the console, then load plain `/` if the intro screen is still showing.
+
+**4. Reload after an edit.**
+
+```bash
+kill -USR1 "$(cat .dart_tool/live-reload.pid)"   # hot reload
+kill -USR2 "$(cat .dart_tool/live-reload.pid)"   # hot restart
+```
+
+It has finished when `preview_logs {serverId, search: "application in"}` shows a new `Reloaded application in …` or `Restarted application in …` line. The pane repaints by itself. `Recompile complete. No client connected.` means no tab has the app loaded yet; load it and the tab gets the new code. A compile error prints in the same log, the app stays as it was and the server stays up; fix the file and signal again.
+
+| Action | Time to visible | Lost |
+|---|---|---|
+| Hot reload, small widget edit | about 9 s | nothing: sign-in, open page and scroll are kept |
+| Hot restart | about 13 s | in-memory state (dialogs, typed text); sign-in and the page in the URL are kept |
+| Hot reload with a new file or an `intl_en.arb` change | about 35 s (it regenerates the l10n files itself) | nothing |
+| Hot restart after a branch switch (361 files, no pubspec change) | about 33 s | in-memory state |
+
+Hot reload first. Hot restart when a reload does not take (start-up code, statics, enums, the route tree) and after a branch switch; here it is safe, unlike `R` over the fifo with external Chrome. Stop and start the server for a `pubspec` or `.env` change.
+
+**5. Stop.** `preview_stop {serverId}` ends the tool and its compiler together and leaves no orphan. It leaves the pid file behind, so check the pid with `kill -0` before signalling a later run.
+
+**What differs from a static build**, for anyone judging the UI: the red DEBUG ribbon in the corner; first load and animation are slower, so judge layout, colour and copy and not smoothness; a path the app does not own (such as a separately built bundle a static server mounts under a folder) returns the app's index page; the compiler process holds about 3.4 GB, so run one of these per machine where you can. After a hot restart the console shows one "Trying to render a disposed EngineFlutterView" assertion and a Matrix sync timeout from the old app instance; neither is a product bug.
 
 ## Narrow / mobile (single-column) mode in the extension browser
 
@@ -130,7 +185,7 @@ done
 
 Run this in a separate terminal while `flutter run` is up. It watches the whole `lib/` tree and fires `r` on any change. **Subject to the same DWDS reliability ceiling as manual `r`:** when the log shows `received 0/1 responses`, the watcher is running but the change didn't land — the DWDS connection is stale. Do a clean restart (see below) to refresh it; the watcher then works again for the next batch of saves.
 
-**But `r`/`R` are unreliable over external Chrome (the DWDS trap).** Both `r` (hot reload) and `R` (hot restart) need a live DWDS (Dart debug) websocket to the browser. With the *external* extension Chrome that connection is frequently stale (attached to a previous/killed run, or the tab slept), so both time out with `received 0/1 responses`. Tell-tale: `grep "received 0/1 responses" /tmp/flutter_run_8090.log`.
+**But `r`/`R` are unreliable over external Chrome (the DWDS trap).** (In the desktop app's browser pane, reload by signal was reliable; see the section above.) Both `r` (hot reload) and `R` (hot restart) need a live DWDS (Dart debug) websocket to the browser. With the *external* extension Chrome that connection is frequently stale (attached to a previous/killed run, or the tab slept), so both time out with `received 0/1 responses`. Tell-tale: `grep "received 0/1 responses" /tmp/flutter_run_8090.log`.
 
 - `r` on a stale connection fails **harmlessly** (server stays up) but your change didn't land. It also can't apply **structural** changes (new enum value, route-tree change, new top-level file, `const`/generic) — those silently no-op. When `r` doesn't take, do a clean restart.
 - **Never send `R`** in this setup: on a stale connection its timeout **kills the `flutter run` process** (port 8090 goes dead). Prefer a clean restart over `R` entirely.

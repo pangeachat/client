@@ -165,8 +165,13 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                                       width: 40,
                                       alignment: Alignment.centerLeft,
                                       child: use is GoalRecord
-                                          ? const GoalDiamond(
-                                              earned: true,
+                                          ? GoalDiamond(
+                                              earned: use.part == null,
+                                              level: use.part == null
+                                                  ? null
+                                                  : GoalDiamond.levelFor(
+                                                      use.fill,
+                                                    ),
                                               size: 24.0,
                                             )
                                           : Icon(use.useType.icon),
@@ -176,7 +181,9 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                                   Expanded(
                                     child: Text(
                                       use is GoalRecord
-                                          ? L10n.of(context).goalMet
+                                          ? use.part == null
+                                                ? L10n.of(context).goalMet
+                                                : L10n.of(context).goalProgress
                                           : "\"$lemmaCopy\" - ${use.useType.description(context)}",
                                       style: const TextStyle(fontSize: 14),
                                     ),

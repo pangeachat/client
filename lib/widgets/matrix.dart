@@ -23,6 +23,7 @@ import 'package:fluffychat/features/activity_sessions/activity_call_seats.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_state_repair.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/activity_sessions/unlisted_session_repair.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
@@ -150,6 +151,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   final Map<String, ActivityAutoSaveService> _activityAutoSaveServices = {};
   final Map<String, ActivityCallFinisher> _activityCallFinishers = {};
   final Map<String, ActivityRolesStateRepair> _activityRolesStateRepairs = {};
+  final Map<String, UnlistedSessionRepair> _unlistedSessionRepairs = {};
   final Map<String, PendingReportReplay> _pendingReportReplays = {};
   final Map<String, CallService> _callServices = {};
 
@@ -460,6 +462,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         return;
       }
     }
+    // The call takes the microphone, and answering one may open another chat.
+    RecordingViewModelState.endForCall();
     // The services this call will use, resolved from the call's OWN account
     // rather than from whichever account happens to be active later.
     final accountName = room.client.clientName;
@@ -1332,6 +1336,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // itself starts (#8514).
       if (state == LoginState.loggedOut) {
         _clientsTearingDown.add(c.clientName);
+        RecordingViewModelState.dropKept(c);
       }
       // A failure reporting the state change (e.g. Firebase analytics) must NOT
       // skip the loggedOut teardown below — otherwise the account's services +
@@ -1481,6 +1486,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     }
     _activityRolesStateRepairs[name] ??= ActivityRolesStateRepair(client: c)
       ..start();
+    _unlistedSessionRepairs[name] ??= UnlistedSessionRepair(client: c)..start();
     _activityCallFinishers[name] ??= ActivityCallFinisher(
       client: c,
       // Bound to this account's analytics now, so a bot call turn is never
@@ -1592,6 +1598,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       try {
         _activityAutoSaveServices[clientName]?.dispose();
         _activityRolesStateRepairs[clientName]?.dispose();
+        _unlistedSessionRepairs[clientName]?.dispose();
         _pendingReportReplays[clientName]?.dispose();
         _activityCallFinishers[clientName]?.dispose();
         // The CALL first, and not just the service. Disposing the service
@@ -1618,6 +1625,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       } finally {
         _activityAutoSaveServices.remove(clientName);
         _activityRolesStateRepairs.remove(clientName);
+        _unlistedSessionRepairs.remove(clientName);
         _pendingReportReplays.remove(clientName);
         _activityCallFinishers.remove(clientName);
         // #Pangea

@@ -11,22 +11,32 @@ class GoalDiamondRow extends StatelessWidget {
   static const double spacing = 6.0;
 
   /// The row's width at full size.
-  static double widthFor(int goalCount) => goalCount == 0
+  static double widthFor(int goalCount, {bool hasActive = false}) =>
+      goalCount == 0
       ? 0.0
-      : goalCount * GoalStatusWidget.diamondBox + (goalCount - 1) * spacing;
+      : goalCount * GoalStatusWidget.diamondBox +
+            (goalCount - 1) * spacing +
+            (hasActive
+                ? GoalStatusWidget.activeDiamondBox -
+                      GoalStatusWidget.diamondBox
+                : 0.0);
 
   final List<ActivityRoleGoal> goals;
   final bool Function(ActivityRoleGoal) isGoalCompleted;
+
+  /// The gold share of an unearned goal, 0 to 1; none when null.
+  final double Function(ActivityRoleGoal)? fillFor;
   final String? activeGoalId;
 
-  /// Whether these diamonds are where an earned goal's star flies to
-  /// ([GoalStarAnimation]). Only one mounted row may be.
+  /// Whether these diamonds are what an earned goal is celebrated at: its
+  /// XP bursts from its diamond here. Only one mounted row may be.
   final bool isStarTarget;
 
   const GoalDiamondRow({
     super.key,
     required this.goals,
     required this.isGoalCompleted,
+    this.fillFor,
     this.activeGoalId,
     this.isStarTarget = false,
   });
@@ -43,6 +53,8 @@ class GoalDiamondRow extends StatelessWidget {
             goal: g,
             complete: isGoalCompleted(g),
             isActive: g.id == activeGoalId,
+            enlargeActive: true,
+            fill: fillFor?.call(g) ?? 0.0,
             showLabel: false,
             starTarget: isStarTarget
                 ? ActivitySessionConstants.goalMenuStarTargetId(g.id)

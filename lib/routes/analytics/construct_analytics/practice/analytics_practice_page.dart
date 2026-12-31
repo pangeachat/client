@@ -7,7 +7,6 @@ import 'package:record/record.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/journey_checklist/journey_moments.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -83,8 +82,7 @@ class AnalyticsPractice extends StatefulWidget {
   AnalyticsPracticeState createState() => AnalyticsPracticeState();
 }
 
-class AnalyticsPracticeState extends State<AnalyticsPractice>
-    with AnalyticsUpdater {
+class AnalyticsPracticeState extends State<AnalyticsPractice> {
   /// Session state lives in the holder, not this State, so it survives the
   /// panel closing and re-attaches on reopen.
   late final PracticeSessionState _holderState;
@@ -419,7 +417,11 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     final bonus = session.bonusUses;
     final language = _l2!.langCodeShort;
     try {
-      await _analyticsController.addSessionAnalytics(bonus, language);
+      await _analyticsController.addSessionAnalytics(
+        bonus,
+        AnalyticsPracticeUiController.earnedXpTargetId(widget.type),
+        language,
+      );
     } finally {
       // Measured even when the bonus write fails: the view then shows what
       // did count rather than waiting on a number that never comes.
@@ -448,7 +450,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       return;
     }
 
-    if (session.session?.isComplete == true) {
+    final current = session.session;
+    if (current != null && current.isComplete && !current.loadFailed) {
       await _completeSession();
       return;
     }

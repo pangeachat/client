@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/analytics_dowload_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -53,6 +54,7 @@ class AnalyticsMoreMenu extends StatelessWidget {
         }
       },
       itemBuilder: (context) => [
+        const PopupMenuKeyboardFocus(),
         if (showDeletedVocab)
           PopupMenuItem<_MoreMenuAction>(
             value: _MoreMenuAction.deletedVocab,

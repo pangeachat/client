@@ -40,6 +40,7 @@ void main() {
     PanelTypesEnum.analytics,
     PanelTypesEnum.vocab,
     PanelTypesEnum.grammar,
+    PanelTypesEnum.objective,
     PanelTypesEnum.practice,
     PanelTypesEnum.settings,
   ];

@@ -6,12 +6,12 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -32,10 +32,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// It exists so the scoped map always says WHICH course it is scoped to: with
 /// the card closed the only signal was the rail's course highlight, easy to
 /// miss, and a learner could start a course activity thinking they were on the
-/// world map. It is deliberately **not closeable** — the course context is
-/// what it reports, and `?c=` is cleared by the World control, not here — and
-/// tapping it anywhere but its actions reopens the course card, whose own
-/// header collapses it back the same way ([SpaceDetailsHeader], #8909).
+/// world map. Its X, the open card's own, leaves the course for the map with
+/// no course selected; tapping it anywhere else but its actions reopens the
+/// course card, whose own header collapses it back the same way
+/// ([SpaceDetailsHeader], #8909).
 ///
 /// **Wide only** (#8816). Narrow has no bar at all: the course panel there is
 /// always mounted at least at its peek, and that peek is this same header in
@@ -64,18 +64,22 @@ class CourseContextBar extends StatefulWidget {
     super.key,
   });
 
-  /// The space under the progress bar, closing the card at the height the
-  /// track needs to breathe.
+  /// The space under the stars, closing the card at the height they
+  /// need to breathe.
   static const double bottomInset = 6.0;
 
-  /// The bar's height on wide, stated from its parts: the panel header, the
-  /// card body's top inset, the progress track, and [bottomInset]. The course
+  /// The bar's height on wide at the default text size, stated from its parts: the panel header, the
+  /// card body's top inset, the stars and name, and [bottomInset]. The course
   /// card's reveal starts and ends at exactly this ([CourseCardReveal]), which
   /// is what lets the bar take over from the card without a visible jump.
   static const double height =
+      PanelHeader.wideHeight + CourseItineraryPeek.height + bottomInset;
+
+  /// [height] at the device's text size.
+  static double heightOf(BuildContext context) =>
       PanelHeader.wideHeight +
-      SpaceDetailsContent.bodyTopInset +
-      ObjectiveProgressCircles.labelledHeight +
+      PanelHeader.wideTextGrowth(context) +
+      CourseItineraryPeek.heightOf(context) +
       bottomInset;
 
   @override
@@ -193,8 +197,23 @@ class _CourseContextBarState extends State<CourseContextBar> {
               // rides the bar's semantics label above; PanelHeader excludes
               // its title from semantics already.
               PanelHeader(
-                leading: null,
+                // The open card's X, in the same place and at the same
+                // full size: leaves the course for home (the map with no
+                // course selected).
+                leading: IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => context.go(PRoutes.world),
+                ),
                 title: name,
+                titleWidget: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -220,8 +239,8 @@ class _CourseContextBarState extends State<CourseContextBar> {
                 ),
               ),
               Padding(
+                // No top inset: the stars sit close under the header.
                 padding: const EdgeInsets.only(
-                  top: SpaceDetailsContent.bodyTopInset,
                   bottom: CourseContextBar.bottomInset,
                 ),
                 child: CoursePeekProgressBar(

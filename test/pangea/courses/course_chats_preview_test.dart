@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
-import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
@@ -203,9 +202,10 @@ void main() {
   }
 
   Finder sectionHeader() => find.text('Chats');
-  Finder seeAll() => find.text('See all');
-  Finder createChat() =>
-      find.widgetWithText(BoldTonalButton, 'New course chat');
+
+  /// The header's expand button, named by its section.
+  Finder seeAll() => find.byTooltip(RegExp('^See all '));
+  Finder createChat() => find.widgetWithText(TextButton, 'New course chat');
 
   testWidgets('a learner with no chats gets no section at all', (tester) async {
     stubHierarchy([]);

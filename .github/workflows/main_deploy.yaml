@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+    # `.claude/` holds agent settings; the harness commits its settings sync to main
+    # by itself. Nothing the build reads is there, so a commit that changes only
+    # those files does not rebuild and deploy staging. This filter is on the push trigger only.
+    paths-ignore:
+      - ".claude/**"
   workflow_dispatch:
 
 env:

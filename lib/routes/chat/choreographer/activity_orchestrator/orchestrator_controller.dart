@@ -7,9 +7,11 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_role_suggestions.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -21,10 +23,15 @@ class OrchestratorController {
   final Room room;
 
   OrchestratorController({required this.room}) {
-    _seenAwardedGoals.addAll(room.ownCompletedGoals);
+    _seenAwardIds.addAll(_awardIdsInState());
     _setOrchestratorOutputSubscription();
     _setGoalCompletionSubscription();
     _setInitialSuggestion();
+    // After an app restart the plan lands later than the chat opens, and no
+    // room state event says so: read the goals and the hint again when it
+    // does.
+    ActivityPlanRepo.instance.addListener(_onPlanChanged);
+    _readHint();
   }
 
   late final StreamSubscription _orchestratorOutputSubscription;
@@ -37,7 +44,62 @@ class OrchestratorController {
       StreamController<Set<ActivityRoleGoal>>.broadcast();
 
   ActiveSuggestionModel? _activeSuggestion;
-  final Set<ActivityRoleGoal> _seenAwardedGoals = {};
+
+  /// The award ids already announced, as the room's state names them. Kept
+  /// as ids, not goals: a goal's wording can change under an open chat (a
+  /// fresh plan, a translation landing), and a goal compared by its wording
+  /// would then look newly earned. Read from the state when the chat opens,
+  /// which needs no plan, so what was earned before is never celebrated.
+  final Set<String> _seenAwardIds = {};
+
+  List<String> _awardIdsInState() {
+    final key = room.ownAwardKey;
+    final awarded = room.orchestratorAwardedGoals;
+    return [
+      ...?(key == null ? null : awarded.awards[key]),
+      ...awarded.legacyFlatGoalIds,
+    ];
+  }
+
+  void _onPlanChanged() {
+    if (_disposed) return;
+    // A goal earned while the plan was still loading could not be read then.
+    _onGoalCompletionEvent();
+    _readHint();
+  }
+
+  /// What is still missing from the learner's current goal, as the
+  /// orchestrator last put it (#10084); empty when it has said nothing, the
+  /// goal has no progress, or the learner's part is over.
+  final ValueNotifier<String> hint = ValueNotifier('');
+
+  /// Ticks when the room's awards or progress change, for what shows them
+  /// and does not otherwise rebuild: the header's diamonds and the open goal
+  /// list.
+  final ValueNotifier<int> awardedGoalsVersion = ValueNotifier(0);
+
+  bool _disposed = false;
+
+  /// Whether the hint strip opens for [hint]: only for the goal the header
+  /// shows. While an earned goal is still being celebrated the next goal's
+  /// hint waits, so the header and the message bar never name different
+  /// goals.
+  static bool hintShows({
+    required String hint,
+    required String? shownGoalId,
+    required String? currentGoalId,
+  }) => hint.isNotEmpty && shownGoalId == currentGoalId;
+
+  void _readHint() {
+    if (_disposed) return;
+    final goal = room.hasCompletedRole ? null : room.currentGoal;
+    hint.value = hintOf(goal == null ? null : room.ownGoalProgress(goal));
+  }
+
+  /// The hint a goal's stored progress carries: none for a goal with no
+  /// progress stored, or a quick one ([GoalProgress.hasBar]).
+  static String hintOf(GoalProgress? progress) =>
+      progress == null || !progress.hasBar ? '' : progress.hint;
 
   ActiveSuggestionModel? get activeSuggestion => _activeSuggestion;
 
@@ -48,8 +110,12 @@ class OrchestratorController {
   void dispose() {
     _orchestratorOutputSubscription.cancel();
     _goalCompletionSubscription.cancel();
+    _disposed = true;
+    ActivityPlanRepo.instance.removeListener(_onPlanChanged);
+    awardedGoalsVersion.dispose();
     suggestionStream.close();
     goalCompletionStream.close();
+    hint.dispose();
   }
 
   /// A room whose mode has no suggestions (a discussion, where every student
@@ -206,23 +272,45 @@ class OrchestratorController {
     return shouldPrompt ? roleSuggestion : null;
   }
 
+  static const _goalStateTypes = {
+    PangeaEventTypes.orchestratorAwardedGoals,
+    PangeaEventTypes.activityRole,
+    PangeaEventTypes.activityPlan,
+  };
+
   void _setGoalCompletionSubscription() {
     _goalCompletionSubscription = room.client.onRoomState.stream
-        .where(
-          (s) =>
-              s.roomId == room.id &&
-              s.state.type == PangeaEventTypes.orchestratorAwardedGoals,
-        )
-        .listen((_) => _onGoalCompletionEvent());
+        .where((s) => s.roomId == room.id)
+        .listen((s) {
+          // The goal and its hint change with an award, a role taken or a
+          // part finished, and the plan; no other state event touches them.
+          if (!_goalStateTypes.contains(s.state.type)) return;
+          _readHint();
+          if (s.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            awardedGoalsVersion.value++;
+            _onGoalCompletionEvent();
+          }
+        });
   }
 
   void _onGoalCompletionEvent() {
-    final updatedAwardedGoals = room.ownCompletedGoals.toSet();
-    if (_seenAwardedGoals.length < updatedAwardedGoals.length) {
-      final diff = updatedAwardedGoals.difference(_seenAwardedGoals);
-      goalCompletionStream.add(diff);
+    final key = room.ownAwardKey;
+    if (key == null) return;
+    final awarded = room.orchestratorAwardedGoals;
+    final earned = <ActivityRoleGoal>{};
+    // Without the plan no goal is read here, and its award stays unseen
+    // until the plan lands.
+    for (final goal in room.ownCompletedGoals) {
+      final awardId = awarded.awardedIdForRole(
+        key,
+        goal.id,
+        goalSlug: goal.goalSlug,
+      );
+      if (awardId != null && _seenAwardIds.add(awardId)) earned.add(goal);
     }
-    _seenAwardedGoals.addAll(updatedAwardedGoals);
+    if (earned.isNotEmpty && !goalCompletionStream.isClosed) {
+      goalCompletionStream.add(earned);
+    }
   }
 
   void clearSuggestionState() {

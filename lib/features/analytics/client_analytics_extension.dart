@@ -10,7 +10,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
-import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
@@ -440,12 +439,11 @@ extension AnalyticsClientExtension on Client {
     for (final analyticsRoom in analyticsRooms) {
       try {
         if (analyticsRoom.id == canonicalAnalyticsRoom.id) continue;
-        final roomConstructEvents = await analyticsRoom.getAnalyticsEvents(
+        // Throws unless it reads the room to its start, so a room is never
+        // marked merged with part of its history left behind (#10367).
+        final constructEvents = await analyticsRoom.getAnalyticsEvents(
           userId: userID!,
         );
-
-        final constructEvents =
-            roomConstructEvents ?? <ConstructAnalyticsEvent>[];
         final upload = await canonicalAnalyticsRoom.sendConstructsEvent(
           constructEvents
               .map((e) => [...e.content.uses, ...e.content.goalRecords])

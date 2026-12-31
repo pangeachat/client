@@ -33,7 +33,7 @@ Where the target language has live transcription, the learner sees their words a
 
 Recording stops after five minutes, and what was said can still be sent.
 
-A phone call or a microphone that stops working ends a recording too (**Intended — not yet implemented** for a call answered on Android without leaving the app). The app says why and keeps what was said, and the learner chooses whether to send it.
+A phone call, a call in the app or a microphone that stops working ends a recording too (**Intended — not yet implemented** for a phone call answered on Android without leaving the app). The app says why and keeps what was said, and the learner chooses whether to send it. Answering a call in the app opens the caller's chat, and the recording waits in the chat where it was made until the learner comes back.
 
 A recording with no sound is not sent, and the app says so.
 

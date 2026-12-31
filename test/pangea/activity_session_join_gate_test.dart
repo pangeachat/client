@@ -138,6 +138,35 @@ void main() {
       expect(summary.isActivityOpenToJoin, isTrue);
     });
 
+    test('a session the server marks closed to new members is not open to '
+        'join and is offered in no list, free seat or not (#10330)', () {
+      final json = {
+        'pangea.activity_plan': {
+          'default': {
+            'content': {'activity_id': 'act-1'},
+          },
+        },
+        'membership_summary': {ana: 'join'},
+      };
+      final open = RoomSummaryResponse.fromJson(json, l1Code: 'en');
+      final closed = RoomSummaryResponse.fromJson({
+        ...json,
+        'closed_to_new_members': true,
+      }, l1Code: 'en');
+
+      expect(open.closedToNewMembers, isFalse);
+      expect(open.isActivityOpenToJoin, isTrue);
+      expect(closed.closedToNewMembers, isTrue);
+      expect(closed.isActivityOpenToJoin, isFalse);
+      expect(
+        ActivitySessionsStatusModel({
+          'open': open,
+          'closed': closed,
+        }).getSessionsByStatus(ActivitySummaryStatus.notStarted).keys,
+        ['open'],
+      );
+    });
+
     test('a discussion\'s room is never open to join, known from its seats '
         'before its plan hydrates', () {
       final summary = RoomSummaryResponse(

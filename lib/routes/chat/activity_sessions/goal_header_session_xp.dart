@@ -21,8 +21,9 @@ class GoalHeaderSessionXp extends StatelessWidget {
   const GoalHeaderSessionXp({required this.room, super.key});
 
   /// Whether [room]'s XP is shown to the learner: they hold a role in it,
-  /// and it is in their current language. The goals' "+50 XP" labels follow
-  /// the same rule, so a session never shows goal XP without its total.
+  /// and it is in their current language. The burst on an earned goal
+  /// follows the same rule, so a session never shows goal XP without its
+  /// total.
   static bool shows(Room room) =>
       room.ownRole != null && CourseLanguageScope.sessionInTargetLanguage(room);
 

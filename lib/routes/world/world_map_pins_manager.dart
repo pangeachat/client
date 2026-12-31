@@ -15,6 +15,7 @@ import 'package:fluffychat/features/course_plans/courses/course_missions_event.d
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
@@ -246,7 +247,7 @@ class WorldMapPinsManager {
 
   /// Activity ids with a recently-pinged open session (best-effort, scanned from
   /// joined course-space messages). Folded into [_signals], and read off the
-  /// map by the course page's Mission circles, which bell a Mission whose
+  /// map by the course page's Mission stars, which bell a Mission whose
   /// pinged session the Mission-scoped map doesn't show. Reset to empty when
   /// the map's pins manager is disposed.
   static final ValueNotifier<Set<String>> pingedActivityIds = ValueNotifier(
@@ -302,11 +303,15 @@ class WorldMapPinsManager {
   /// outline is looked up by room id in every language (#9784).
   String? selectedMissionFor(CourseMapContext scope) {
     final courseId = scope.spaceId;
+    final course = courseId == null ? null : _client?.getRoomById(courseId);
     return scope.selectedMissionIn(
       _progression.forCourse(courseId),
       outline: _objectiveCache.outlines
           .where((outline) => outline.courseId == courseId)
           .firstOrNull,
+      savedCompleted: course == null
+          ? null
+          : _client?.savedCompletedCanDos(course),
     );
   }
 
@@ -601,12 +606,12 @@ class WorldMapPinsManager {
       ]);
       // Rooms the learner is already in flow through the client.rooms path, so
       // drop those from the module's course-wide result.
-      final summaries = <String, RoomSummaryResponse>{
+      final summaries = client.openToInvitees({
         for (final entry in (courseSessions ?? const {}).entries)
           if (client.getRoomById(entry.key)?.membership != Membership.join)
             entry.key: entry.value,
         ...invitedPreviews,
-      };
+      });
 
       if (summaries.isEmpty) {
         if (courseSessions == null) return; // failed read — keep stale previews

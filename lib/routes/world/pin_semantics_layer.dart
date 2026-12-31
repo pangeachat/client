@@ -9,6 +9,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/world_map_pin_budget.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
@@ -46,11 +47,12 @@ import 'package:fluffychat/routes/world/world_map_ranking.dart';
 /// Keyboard access (#8714) is the Google Maps model, per
 /// world-map.instructions.md → Keyboard access: the whole layer is a SINGLE
 /// Tab stop, and the arrow keys rove through the visible pins in the order
-/// [cards] arrives (ranking order). Enter/Space fires the roved pin's tap;
-/// Esc steps back to the group level. The pins draw to an opaque canvas, so
-/// the browser cannot show a focus ring — the layer paints its own double
-/// ring on the roved pin. Roving tracks the activity id, not a list index,
-/// so a settle re-rank moves the ring with its pin rather than to a stranger.
+/// [cards] arrives (cards, mid pins, then dots). Enter/Space fires the roved
+/// pin's tap; Esc steps back to the group level. The pins draw to an opaque
+/// canvas, so the browser cannot show a focus ring — the layer paints its
+/// own double ring on the roved pin. Roving tracks the activity id, not a
+/// list index, so a settle re-rank moves the ring with its pin rather than
+/// to a stranger.
 class PinSemanticsLayer extends StatefulWidget {
   final MapController mapController;
 
@@ -253,7 +255,7 @@ class PinSemanticsLayerState extends State<PinSemanticsLayer> {
                     for (final card in widget.cards) {
                       final point = card.point;
                       if (point == null) continue;
-                      final offset = camera.latLngToScreenOffset(point);
+                      final offset = camera.wrappedScreenOffset(point);
                       // Off-viewport pins (the camera moved since the last
                       // settle re-rank) publish nothing, like the marker
                       // layers' culling.

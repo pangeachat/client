@@ -125,9 +125,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     readUses: dataService.getUses,
     usesHeldOnce: (language) async {
       await _updateCompleter?.future;
-      return await dataService.getUnfinishedUpload(language) == null;
+      // Nor from part of the history: a word's XP limit counts from its
+      // first use, and a best taken without the early ones is too high.
+      return await dataService.getUnfinishedUpload(language) == null &&
+          await dataService.isHistoryComplete(language);
     },
   );
+
+  /// See [CourseProgressWriter.idle].
+  @visibleForTesting
+  Future<void> get courseProgressIdle => _courseProgress.idle;
 
   /// What the connection banner says. Uploads pause while it says the
   /// connection is lost, and run once when it returns.
@@ -336,10 +343,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// Whether this service's account is the one the app shows. The Mission XP
   /// a course check reads is held once for the app, for that account only, so
   /// a background account checking would file another account's figures.
-  bool get _isActiveAccount =>
-      MatrixState.isPangeaControllerInitialized &&
-      MatrixState.pangeaController.userController.client.userID ==
-          dataService.accountUserId;
+  bool get _isActiveAccount => dataService.isActiveAccount;
 
   Future<Room?> _getAnalyticsRoom({LanguageModel? l2Override}) async {
     final l2 = l2Override ?? _l2;

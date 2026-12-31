@@ -23,7 +23,7 @@ The more of the work the learner did, the more a use pays (`pointValue`).
 - A word writing assistance supplied or corrected, automatic fixes included, earns on the word only, at a reduced rate: the tool supplied the grammar. A flagged word left as written earns nothing.
 - Most correct practice answers pay more than any other use. A wrong multiple-choice answer usually costs a little, to discourage guessing.
 - Giving a word an emoji earns once per word. Looking up a new word earns a little, no more than accepting a translation.
-- Each activity goal met earns too, more on a harder level ([what a goal pays](../../../.github/.github/instructions/can-do-progress.instructions.md#what-a-goal-pays)). It belongs to no word, so the cap on a word's XP does not apply.
+- Each activity goal earns too, in part as it fills and the rest once met, more on a harder level ([what a goal pays](../../../.github/.github/instructions/can-do-progress.instructions.md#what-a-goal-pays)). It belongs to no word, so the cap on a word's XP does not apply.
 
 **Intended — not yet implemented** ([.github#1080](https://github.com/pangeachat/.github/issues/1080)). The [check that keeps doubtful messages out of practice](practice-targets.instructions.md#which-messages-practice-shows) could also flag a message to its writer, only when very sure, because wrongly flagging a correct message is worse than missing an error. A flagged message earns no XP until the learner taps the flag and chooses:
 
@@ -55,7 +55,7 @@ A learner can hide vocabulary words they find too easy or irrelevant (Delete in 
 
 ### Local-first, sync-later
 
-The device holds the record and does the counting, so XP shows at once. Uses upload to the learner's analytics room, where their other devices and their teachers ([course analytics access](../../../.github/.github/instructions/course-analytics-access.instructions.md)) read them. A use stays on the device until the server accepts it, and uploads pause while the [connection banner](connection-status.instructions.md#what-the-user-sees) says the connection is lost. The level a learner sees is the device's own; their public profile's can lag behind.
+The device holds the record and does the counting, so XP shows at once. Uses upload to the learner's analytics room, where their other devices and their teachers ([course analytics access](../../../.github/.github/instructions/course-analytics-access.instructions.md)) read them. A new device reads the learner's whole history from that room before it shows their progress. A use stays on the device until the server accepts it, and uploads pause while the [connection banner](connection-status.instructions.md#what-the-user-sees) says the connection is lost. The level a learner sees is the device's own; their public profile's can lag behind.
 
 ### Per-language isolation
 

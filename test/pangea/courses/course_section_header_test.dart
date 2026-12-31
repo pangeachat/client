@@ -6,9 +6,8 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_shortcut.dart';
 
-/// Coverage for #9492: on a narrow screen every section's actions sit on their
-/// own line under the title, so the sections match; on a wide screen they
-/// share the title's line when they fit and move under it when they don't.
+/// On every width a section's actions share the title's line when they fit and
+/// move under it when they don't.
 void main() {
   const narrowScreen = Size(400, 800);
   const wideScreen = Size(1200, 900);
@@ -67,8 +66,8 @@ void main() {
     );
   }
 
-  testWidgets('a narrow screen puts the actions under the title, even when '
-      'they would fit beside it', (tester) async {
+  testWidgets('a narrow screen keeps title and actions on one line when they '
+      'fit', (tester) async {
     await pump(
       tester,
       screen: narrowScreen,
@@ -77,6 +76,14 @@ void main() {
     );
 
     expect(FluffyThemes.isColumnModeByWidth(narrowScreen.width), isFalse);
+    expect(seeAll(tester).center.dy, moreOrLessEquals(title(tester).center.dy));
+  });
+
+  testWidgets('a narrow screen moves the actions under the title when they do '
+      'not fit', (tester) async {
+    await pump(tester, screen: narrowScreen, width: 300, labeledShortcut: true);
+
+    expect(tester.takeException(), isNull);
     expectActionsUnderTitle(tester);
   });
 

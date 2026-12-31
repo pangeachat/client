@@ -24,14 +24,15 @@ void main() {
         'graduations': [
           {'room_id': '!g:x', 'graduated_by': '@t:x', 'graduated_at_ms': 1},
         ],
-        'asked': [
-          {'room_id': '!q:x'},
+        'made_protected': [
+          {'room_id': '!a:x', 'protected_by': '@t:x'},
         ],
       });
 
       expect(status.managedBy, ['!a:x']);
       expect(status.graduations, ['!g:x']);
-      expect(status.asked, ['!q:x']);
+      expect(status.madeProtected.single.roomId, '!a:x');
+      expect(status.madeProtected.single.by, '@t:x');
     });
 
     test('a course the student admins does not manage them', () {
@@ -43,16 +44,19 @@ void main() {
       expect(status.managedBy, isEmpty);
     });
 
-    test('missing lists read as empty (asked is newer than /mine)', () {
-      final status = ProtectedCourseStatus.fromJson({
-        'courses': [],
-        'controls': {},
-        'graduations': [],
-      });
-      expect(status.managedBy, isEmpty);
-      expect(status.graduations, isEmpty);
-      expect(status.asked, isEmpty);
-    });
+    test(
+      'missing lists read as empty (made_protected is newer than /mine)',
+      () {
+        final status = ProtectedCourseStatus.fromJson({
+          'courses': [],
+          'controls': {},
+          'graduations': [],
+        });
+        expect(status.managedBy, isEmpty);
+        expect(status.graduations, isEmpty);
+        expect(status.madeProtected, isEmpty);
+      },
+    );
 
     test('entries without a string room_id are skipped', () {
       final status = ProtectedCourseStatus.fromJson({
@@ -61,13 +65,14 @@ void main() {
           'junk',
         ],
         'graduations': [{}],
-        'asked': [
-          {'room_id': null},
+        'made_protected': [
+          {'room_id': null, 'protected_by': '@t:x'},
+          {'room_id': '!q:x'},
         ],
       });
       expect(status.managedBy, isEmpty);
       expect(status.graduations, isEmpty);
-      expect(status.asked, isEmpty);
+      expect(status.madeProtected, isEmpty);
     });
   });
 

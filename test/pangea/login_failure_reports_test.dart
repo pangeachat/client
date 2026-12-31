@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
@@ -100,6 +103,48 @@ void main() {
       );
       expect(find.byType(SSODialog), findsNothing);
       expect(popped, [null]);
+      expect(reports, ['error message: Bad state: provider failed']);
+    });
+
+    // What flutter_web_auth_2 throws when the provider's tab never answers.
+    final timeout = PlatformException(
+      code: 'error',
+      message: 'Timeout waiting for callback value',
+    );
+
+    /// Opens the dialog, closes it with its button, then fails the sign-in.
+    Future<void> failAfterClosing(WidgetTester tester, Object failure) async {
+      final signIn = Completer<String?>();
+      await openDialog(tester, SSODialog(future: () => signIn.future));
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      expect(find.byType(SSODialog), findsNothing);
+      signIn.completeError(failure);
+      await tester.pumpAndSettle();
+    }
+
+    testReports('a timeout after the learner closed the dialog is not '
+        'reported', (tester) async {
+      await failAfterClosing(tester, timeout);
+      expect(reports, isEmpty);
+    });
+
+    testReports('a timeout with the dialog still open is reported', (
+      tester,
+    ) async {
+      final popped = await openDialog(
+        tester,
+        SSODialog(future: () async => throw timeout),
+      );
+      expect(find.byType(SSODialog), findsNothing);
+      expect(popped, [null]);
+      expect(reports, ['error message: $timeout']);
+    });
+
+    testReports('another failure after the dialog closed is reported', (
+      tester,
+    ) async {
+      await failAfterClosing(tester, StateError('provider failed'));
       expect(reports, ['error message: Bad state: provider failed']);
     });
 

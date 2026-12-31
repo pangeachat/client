@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/analytics/analytics_history_page.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -17,6 +18,7 @@ import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
@@ -93,6 +95,12 @@ class AnalyticsDataService {
   /// pinned value instead (otherwise disposeAccount would be handed '' and leak
   /// the account's open span + tracker).
   String? get accountUserId => _accountClient.userID;
+
+  /// Whether this is the account the app shows.
+  bool get isActiveAccount =>
+      MatrixState.isPangeaControllerInitialized &&
+      MatrixState.pangeaController.userController.client.userID ==
+          accountUserId;
 
   /// The account's current bearer, for the best-effort dosage lane. Read live
   /// for the same reason as [accountUserId]: tokens refresh mid-session, and a
@@ -1006,7 +1014,7 @@ class AnalyticsDataService {
     );
 
     if (newData.level > prevData.level) {
-      events.add(LevelUpEvent(prevData.level, newData.level));
+      events.add(LevelUpEvent(prevData.level, newData.level, language));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
       // Level protection (analytics-system.instructions.md, "Growth and
       // levels"): negative-XP uses are not meant to lower the level a learner
@@ -1100,6 +1108,16 @@ class AnalyticsDataService {
     List<ConstructAnalyticsEvent> events,
     String language,
   ) async {
+    await _storeServerAnalytics(events, language);
+    await _recomputeTotalXP(language);
+  }
+
+  Future<void> _storeServerAnalytics(
+    List<ConstructAnalyticsEvent> events,
+    String language, {
+    AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
+  }) async {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
@@ -1112,7 +1130,107 @@ class AnalyticsDataService {
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,
       language,
+      historyLoad: historyLoad,
+      buildTotals: buildTotals,
     );
+  }
+
+  /// The language's record of how far its history is read, made on first ask
+  /// for a store that keeps none yet.
+  Future<AnalyticsHistoryLoad> getHistoryLoad(String language) async {
+    final database = _analyticsClientGetter.database;
+    return await database.getHistoryLoad(language) ??
+        AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: await database.hasServerEvents(language),
+        );
+  }
+
+  /// Records the time a failed read of newer events asked from
+  /// ([AnalyticsHistoryLoad.newerOwedSince]). An earlier time already
+  /// recorded stays: the read it stands for has not been made good either.
+  Future<void> oweNewerEvents(String language, DateTime since) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null || stored.newerOwedSince != null) return;
+    await database.saveHistoryLoad(language, stored.owingNewerSince(since));
+  }
+
+  /// Clears that time, after a read from it has been stored.
+  Future<void> settleNewerEvents(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored?.newerOwedSince == null) return;
+    await database.saveHistoryLoad(language, stored!.owingNewerSince(null));
+  }
+
+  /// Whether the store holds the language's whole history. Until it does, a
+  /// word's early uses may be missing and its XP limit counts from too late,
+  /// so a figure that is kept for good must not be taken from it (#10367).
+  Future<bool> isHistoryComplete(String language) async =>
+      (await _analyticsClientGetter.database.getHistoryLoad(
+        language,
+      ))?.complete ??
+      false;
+
+  /// Stores one page of history with where the read goes on from. The XP
+  /// total waits for [finishHistoryLoad]: the level a page gives is not the
+  /// learner's, and is not published.
+  Future<void> storeHistoryPage(
+    AnalyticsHistoryPage page,
+    String language,
+    AnalyticsHistoryLoad load,
+  ) => _storeServerAnalytics(
+    page.events,
+    language,
+    historyLoad: load.continuingFrom(page.olderFrom),
+    buildTotals: false,
+  );
+
+  /// For a language with no analytics room: there is no history to read.
+  /// Pages a load stored before the room went away get their totals here.
+  Future<void> markHistoryComplete(String language) async {
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null) {
+      await database.saveHistoryLoad(
+        language,
+        const AnalyticsHistoryLoad.finished(),
+      );
+    } else if (!stored.complete) {
+      await finishHistoryLoad(language);
+    }
+  }
+
+  /// Builds the per-word totals from the pages stored, marks the language's
+  /// history complete and settles its XP total.
+  Future<void> finishHistoryLoad(String language) =>
+      _rebuildTotals(language, markComplete: true);
+
+  /// For a store already in use whose load stopped partway: the pages stored
+  /// so far have no per-word totals, and a word without them has no XP limit
+  /// (#10364). Builds them, and leaves the history incomplete.
+  Future<void> settlePartialHistory(String language) async {
+    final stored = await _analyticsClientGetter.database.getHistoryLoad(
+      language,
+    );
+    // No page was ever stored without its totals.
+    if (stored == null) return;
+    await _rebuildTotals(language, markComplete: false);
+  }
+
+  Future<void> _rebuildTotals(
+    String language, {
+    required bool markComplete,
+  }) async {
+    await _analyticsClientGetter.database.rebuildServerAggregates(
+      language,
+      markComplete: markComplete,
+    );
+    // The table was seeded from the totals as they were before the rebuild,
+    // which lacked the words of any page stored without them.
+    await _initMergeTable(language);
+    _invalidateCaches();
     await _recomputeTotalXP(language);
   }
 

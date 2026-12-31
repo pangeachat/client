@@ -138,35 +138,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "markAllRead": "Mark all read",
-    "@markAllRead": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "usersAreTryingToJoinCourse": "Users are trying to join your course",
-    "@usersAreTryingToJoinCourse": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllUsers": "Deny all users",
-    "@denyAllUsers": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllKnocksDescription": "These users will be rejected from the course. They may attempt to join again at any time.",
-    "@denyAllKnocksDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "countNewMessages": "{count, plural, =1{1 new message} other{{count} new messages}}",
-    "@countNewMessages": {
-        "type": "String",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "seeFullCoursePlan": "See full course plan",
     "@seeFullCoursePlan": {
         "type": "String",
@@ -3476,10 +3447,10 @@
         "type": "text",
         "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in Audio settings."
     },
-    "writingAssistanceChoicesDescription": "Pangea Chat doesn't just correct or translate your message. It gives you choices. Some are right and some are wrong, and sometimes more than one is right.",
+    "writingAssistanceChoicesDescription": "Pick a choice: some are right, some are wrong, and sometimes more than one is right.",
     "@writingAssistanceChoicesDescription": {
         "type": "text",
-        "description": "Dismissable instruction shown under the choices in the writing assistance card until the learner closes it, explaining that writing assistance offers choices to pick from, some right and some wrong, instead of correcting or translating the message for them."
+        "description": "Dismissable instruction shown under the choices in the writing assistance card until the learner closes it, telling the learner to pick a choice and that some choices are right, some are wrong, and sometimes more than one is right."
     },
     "listenFirstNeedsChoiceAudio": "Turn on Choices audio to use Listen First.",
     "@listenFirstNeedsChoiceAudio": {
@@ -4106,7 +4077,6 @@
     "speakingExercisesTooltip": "Speaking",
     "duration": "Duration",
     "transcriptionFailed": "Failed to transcribe audio",
-    "aUserIsKnocking": "1 user is requesting to join your course",
     "usersAreKnocking": "{users} users are requesting to join your course",
     "@usersAreKnocking": {
         "type": "int",
@@ -4225,10 +4195,6 @@
         }
     },
     "coursePlan": "Course Plan",
-    "upNext": "Up next",
-    "@upNext": {
-        "description": "Label on the course plan's next Can-Do header — the one the learner should work on next — and above the activity the Can-Do card's main button opens."
-    },
     "missionDueDate": "Due {date}, {time}",
     "@missionDueDate": {
         "description": "Soft due date a teacher set on a Can-Do, shown under its title on the course page, e.g. 'Due Oct 20, 5:00 PM'. Nothing is blocked after it.",
@@ -4852,6 +4818,16 @@
     "endPractice": "End practice",
     "practiceGrammar": "Practice grammar",
     "notEnoughToPractice": "Send more messages to unlock practice",
+    "lockedItemLabel": "{name}, locked",
+    "@lockedItemLabel": {
+        "description": "Read aloud by a screen reader, never shown. The name of a button the learner has not unlocked yet, such as a grammar point (Noun) or Practice grammar, followed by the word for locked.",
+        "type": "String",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "constructUseCorGCDesc": "Correct grammar category practice",
     "constructUseIncGCDesc": "Incorrect grammar category practice",
     "constructUseCorGEDesc": "Correct grammar error practice",
@@ -5250,6 +5226,7 @@
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
     "writingAssistanceSuggestion": "Suggestion",
+    "goalHint": "Hint",
     "viewError": "View error",
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
@@ -5323,6 +5300,15 @@
     "@courseImage": {},
     "contentCreatedBy": "Created by",
     "@contentCreatedBy": {},
+    "contentByCreator": "By {name}",
+    "@contentByCreator": {
+        "description": "Credit under an activity's title: the person who made it.",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "avatarPreview": "Avatar preview",
     "@avatarPreview": {},
     "emotePreview": "Emote preview: {name}",
@@ -6150,26 +6136,16 @@
     "@newCourseChat": {
         "description": "Label of the button in the course page's Chats section header that creates a new group chat in the course. Shown to course admins."
     },
-    "canDoNumber": "{canDo} {index}",
-    "@canDoNumber": {
-        "description": "Pill at the top of the course page's Can-Do card naming which Can-Do it shows. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            },
-            "index": {}
-        }
-    },
     "xpToYourStar": "{xp} XP to your star",
     "@xpToYourStar": {
-        "description": "Beside the Can-Do card's ring: how much more XP completes the Can-Do and earns its star.",
+        "description": "Beside the ring on the Can-Do's detail page: how much more XP completes the Can-Do and earns its star.",
         "placeholders": {
             "xp": {}
         }
     },
     "missionStarEarned": "Star earned!",
     "@missionStarEarned": {
-        "description": "Beside the Can-Do card's ring once the Can-Do is complete."
+        "description": "Beside the ring on the Can-Do's detail page once the Can-Do is complete."
     },
     "xpFromConversation": "Conversation {xp}",
     "@xpFromConversation": {
@@ -6330,7 +6306,7 @@
     },
     "classLocation": "Class location",
     "@classLocation": {
-        "description": "Above the Can-Do circle the teacher's due dates say the class is on now."
+        "description": "Label after the statement of the Can-Do the class is on by the teacher's due dates, in the full course plan; also said in its star's accessible name on the course page."
     },
     "xpThresholdSuffix": "/ {threshold} XP",
     "@xpThresholdSuffix": {
@@ -6768,24 +6744,6 @@
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {
         "description": "Shown when the server cannot confirm a Protected course allows an action."
-    },
-    "protectedAskedToManage": "Your teacher asked to manage your account in {course}",
-    "protectedDeclineLeaves": "If you decline, you'll leave {course}.",
-    "@protectedDeclineLeaves": {
-        "description": "Under the ask to manage a student's account: declining removes the student from the course.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
-    },
-    "@protectedAskedToManage": {
-        "description": "Asks a student whether a Protected course may manage their account; Accept and Decline follow.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
     },
     "managedByCourse": "Managed by {course}",
     "@managedByCourse": {
@@ -7271,9 +7229,21 @@
     "@sessionXpBoardLoadFailed": {
         "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
     },
+    "goalProgress": "Goal progress",
+    "@goalProgress": {
+        "description": "A row in the Level page's list of what earned the learner XP: a message of theirs got them part of the way to one of their goals in an activity, and paid part of the goal's XP. The XP it earned stands at the end of the row."
+    },
     "goalMet": "Goal met",
     "@goalMet": {
         "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
+    },
+    "goalStatusInProgress": "Goal in progress",
+    "@goalStatusInProgress": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has got part of the way to this goal."
+    },
+    "goalStatusNotStarted": "Goal not started",
+    "@goalStatusNotStarted": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has made no progress on this goal yet."
     },
     "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
     "@courseCanDoListUnavailable": {
@@ -7304,7 +7274,7 @@
     },
     "confirmCourseQuestPrompt": "Set it up from this course's plan, “{planName}”?",
     "@confirmCourseQuestPrompt": {
-        "description": "Asks a course admin to confirm the course plan its missing or damaged Can-Do list is rebuilt from. planName is the course plan's title.",
+        "description": "Asks a course admin to confirm the course plan its missing Can-Do list is built from. planName is the course plan's title.",
         "placeholders": {
             "planName": {
                 "type": "String"
@@ -7313,7 +7283,7 @@
     },
     "confirmCourseQuest": "Use this course plan",
     "@confirmCourseQuest": {
-        "description": "Button: rebuilds the course's Can-Do list from its course plan.",
+        "description": "Button: builds the Can-Do list of a course that has none from its course plan.",
         "placeholders": {}
     },
     "botCallMicrophoneOffApp": "To call Pangea Bot, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
@@ -7483,5 +7453,174 @@
     "translatingLabel": "Translating…",
     "@translatingLabel": {
         "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
+    },
+    "turnPhoneUpright": "Turn your phone upright to use Pangea Chat",
+    "@turnPhoneUpright": {
+        "description": "Covers the whole app while a phone is held sideways (landscape). It goes away when the phone is upright (portrait) again."
+    },
+    "protectedNowManages": "{course} now manages your account",
+    "@protectedNowManages": {
+        "description": "Title of the notice telling a student that a course they were already in was made Protected, so it now manages their account. It offers no choice.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedNowManagesWho": "{teacher} made it a Protected course. Its teachers decide what you can do outside the course, and only they can graduate you.",
+    "@protectedNowManagesWho": {
+        "description": "Under 'protectedNowManages': who made the course Protected, and what that means. A Protected course is a kind of course; to graduate a student is to end the course's management of their account. Written for students, often children: plain and calm.",
+        "placeholders": {
+            "teacher": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedAlsoManagedBy": "Your account is also managed by {courses}. Where their settings differ, the stricter one applies.",
+    "@protectedAlsoManagedBy": {
+        "description": "Added to the notice when other Protected courses already manage the student's account. courses is one course name or several, comma separated.",
+        "placeholders": {
+            "courses": {
+                "type": "String"
+            }
+        }
+    },
+    "reviewRequest": "Review",
+    "@reviewRequest": {
+        "description": "Button at the end of a row on the course page that shows a course admin has asked to see the learner's analytics. Pressing it opens a dialog where the learner looks over the request and allows or denies it. A verb: to look over and decide, not to study again or to write a rating."
+    },
+    "welcomeSlideOfCount": "Slide {index} of {count}",
+    "@welcomeSlideOfCount": {
+        "description": "Screen-reader name of one of the dots under the welcome page's slides. Each dot is a button that shows its slide.",
+        "placeholders": {
+            "index": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "welcomePauseSlides": "Pause slides",
+    "@welcomePauseSlides": {
+        "description": "Name of the button that stops the welcome page's slides from changing by themselves."
+    },
+    "welcomePlaySlides": "Play slides",
+    "@welcomePlaySlides": {
+        "description": "Name of the button that makes the welcome page's slides change by themselves again."
+    },
+    "courseCanDoListNewerFormat": "This course's {canDo} list was saved with a newer version of the app. Update the app to see it.",
+    "@courseCanDoListNewerFormat": {
+        "description": "Shown on a course page when the course's Can-Do list was saved in a format this version of the app cannot read. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "sessionClosedToNewPlayers": "Too late! This session can't take new players.",
+    "@sessionClosedToNewPlayers": {
+        "description": "Shown on an activity's page in place of Join when the learner opened a session (from a ping, a notification or a link) that nobody new can join, even though it may still show empty seats."
+    },
+    "courseNumberLabel": "Waiting for you: {count}",
+    "@courseNumberLabel": {
+        "description": "Screen reader label for the numbered badge on a course's picture. count is how many things in that course wait for the learner's answer: pings to join a session, an invitation, and requests.",
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "xpToNextStar": "{xp} / {threshold} XP to next star",
+    "@xpToNextStar": {
+        "description": "Under a Can-Do in the Can-Dos list: the XP earned toward its next star, out of the XP a star takes.",
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            },
+            "threshold": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "canDoCompletedActivities": "Completed activities ({num})",
+    "@canDoCompletedActivities": {
+        "description": "Section title on a Can-Do's page, above the activities for this Can-Do that the learner has completed. num is how many.",
+        "type": "String",
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "canDoIncludedIn": "Included in",
+    "@canDoIncludedIn": {
+        "description": "Section title on a Can-Do's page, above the learner's courses that include this Can-Do."
+    },
+    "missionConversation": "Conversation",
+    "@missionConversation": {
+        "type": "String",
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned in conversation activities, as opposed to practice. A noun."
+    },
+    "courseItinerary": "Itinerary",
+    "@courseItinerary": {
+        "description": "Heading of the course page's section that shows the course's Can-Dos in order with the dates the class is on each."
+    },
+    "changeCoursePlan": "Change course plan",
+    "@changeCoursePlan": {
+        "description": "Page title and button for a course admin picking a different plan for a course that already has one. Also the confirm button of the dialog that asks before changing."
+    },
+    "changeCoursePlanConfirmTitle": "Change course plan?",
+    "@changeCoursePlanConfirmTitle": {
+        "description": "Title of the dialog that asks a course admin to confirm changing the plan of a course students have joined."
+    },
+    "changeCoursePlanConfirmMessage": "Students have joined this course and may already have progress in it. Changing the plan replaces the {canDos} they are working through.",
+    "@changeCoursePlanConfirmMessage": {
+        "description": "Body of the dialog that asks a course admin to confirm changing the plan of a course students have joined. canDos is the product term Can-Dos, inserted in English in every language; keep it as one plural noun in the sentence.",
+        "placeholders": {
+            "canDos": {
+                "type": "String"
+            }
+        }
+    },
+    "editCurriculumInDashboard": "Are you an educator? You can edit your course curriculum in {dashboard}.",
+    "@editCurriculumInDashboard": {
+        "description": "Line on the edit-course page pointing a teacher to the educator dashboard. dashboard is the dashboard's product name, shown as a link; keep the placeholder as is.",
+        "placeholders": {
+            "dashboard": {
+                "type": "String"
+            }
+        }
+    },
+    "xpKindGoals": "Communicative goals",
+    "@xpKindGoals": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by meeting an activity's goals in conversation."
+    },
+    "xpKindTextMessaging": "Text messaging",
+    "@xpKindTextMessaging": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from typed messages."
+    },
+    "xpKindVoiceMessages": "Voice messages",
+    "@xpKindVoiceMessages": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from recorded voice messages."
+    },
+    "xpKindCalls": "Voice/video calls",
+    "@xpKindCalls": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by speaking in voice or video calls."
+    },
+    "xpKindPracticeExercises": "Practice exercises",
+    "@xpKindPracticeExercises": {
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned from practice exercises, as opposed to conversation."
+    },
+    "openCanDoPage": "Open {canDo} page",
+    "@openCanDoPage": {
+        "description": "Button in a Can-Do's XP breakdown dialog that opens that Can-Do's own page. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

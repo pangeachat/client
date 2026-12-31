@@ -195,6 +195,11 @@ class ActivityPlanRepo
   Future<bool> isConfirmedRemoved(String activityId) =>
       _confirmedRemoved.contains(activityId);
 
+  /// As [isConfirmedRemoved], for a caller that can't wait: on a cold start it
+  /// misses a verdict from an earlier session until those load.
+  bool isKnownRemoved(String activityId) =>
+      _confirmedRemoved.containsSync(activityId);
+
   /// Whether a read of this plan, keyed as [cachedPlan] keys it, is queued or
   /// in flight: accepted by [ensure] and not finished, whatever it finds. A
   /// read that fails or is dropped ends it without notifying listeners, so a

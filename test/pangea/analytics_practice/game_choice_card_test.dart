@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -30,32 +29,34 @@ void main() {
     ),
   );
 
-  /// The wrong-answer tint: the pumped theme's error mark at the card's
-  /// alpha.
-  Color errorTint(WidgetTester tester) => Theme.of(
-    tester.element(find.byType(GameChoiceCard)),
-  ).pangea.errorGraphic.withValues(alpha: 0.3);
+  ThemeData themeOf(WidgetTester tester) =>
+      Theme.of(tester.element(find.byType(GameChoiceCard)));
 
-  Color? tintOf(WidgetTester tester) {
+  Color wrongFill(WidgetTester tester) =>
+      GameChoiceCard.answerFill(themeOf(tester), isCorrect: false);
+
+  Color? fillOf(WidgetTester tester) {
     final container = tester.widget<Container>(
       find.descendant(
         of: find.byType(GameChoiceCard),
         matching: find.byType(Container),
       ),
     );
-    return (container.foregroundDecoration as BoxDecoration?)?.color;
+    // Nothing is painted over the card's text.
+    expect(container.foregroundDecoration, isNull);
+    return (container.decoration as BoxDecoration?)?.color;
   }
 
   group('GameChoiceCard', () {
     testWidgets('an unselected choice is untinted', (tester) async {
       await pumpCard(tester, isSelected: false);
-      expect(tintOf(tester), Colors.transparent);
+      expect(fillOf(tester), GameChoiceCard.neutralFill(themeOf(tester)));
     });
 
     testWidgets('a choice selected earlier in the session is tinted on first '
         'build', (tester) async {
       await pumpCard(tester, isSelected: true);
-      expect(tintOf(tester), errorTint(tester));
+      expect(fillOf(tester), wrongFill(tester));
     });
 
     testWidgets('a flip card selected earlier rebuilds already revealed', (
@@ -80,7 +81,7 @@ void main() {
       await pumpCard(tester, isSelected: false);
       await tester.tap(find.byType(GameChoiceCard));
       await tester.pump();
-      expect(tintOf(tester), errorTint(tester));
+      expect(fillOf(tester), wrongFill(tester));
     });
   });
 }

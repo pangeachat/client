@@ -7,6 +7,7 @@
 
 import 'dart:math';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
@@ -33,14 +34,27 @@ class MissionProgress {
   /// The best XP on the learner's own record of the Mission.
   final int recordedBest;
 
+  /// The stars on the learner's own record of the Mission. It can hold one
+  /// their XP alone would not give, from before stars were counted by XP
+  /// ([CanDoStars.current]).
+  final int recordedStars;
+
   /// What the Mission's meter counts against: the number the course asks for
   /// now.
   final int threshold;
+
+  /// Read from the record saved for a course in another language than the
+  /// learner's current one. Only [breakdown] is in that language: the finer
+  /// splits the app keeps are the current language's, so they are not shown
+  /// beside it.
+  final bool saved;
 
   const MissionProgress({
     required this.breakdown,
     required this.threshold,
     this.recordedBest = 0,
+    this.recordedStars = 0,
+    this.saved = false,
   });
 
   /// The most XP the learner has ever had on the Mission, which completes it.
@@ -52,6 +66,17 @@ class MissionProgress {
   /// the course asks for now, so a teacher's new number decides it again
   /// (#10086). See quests.instructions.md.
   bool get satisfied => bestXp >= threshold;
+
+  /// How many stars the course asks for on the Mission: [threshold] in stars.
+  /// Teachers set it in whole stars; in an older course that asks for part of
+  /// a star, the part counts as one.
+  int get starsAsked => max(1, (threshold / kXpPerStar).ceil());
+
+  /// The learner's own stars on the Mission: one per [kXpPerStar] of their
+  /// best, or more where their record holds more, whatever the course asks.
+  /// They are not capped at [starsAsked], as [xp] is not at [threshold]: 2,655
+  /// XP where the course asks for 1,000 is 2 stars of 1.
+  int get starsEarned => max(recordedStars, bestXp ~/ kXpPerStar);
 
   /// How full the Mission's meter is: full once complete, whatever the XP is
   /// now. Surplus XP shows raw in the count (e.g. 340/300).
@@ -316,6 +341,7 @@ ProgressionResolution resolveProgression({
           missionId: MissionProgress(
             breakdown: totals.xpOf(missionId),
             recordedBest: stars.bestXpOf(missionId),
+            recordedStars: stars.starsOf(missionId),
             threshold: outline.xpToComplete,
           ),
     };

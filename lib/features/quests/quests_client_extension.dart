@@ -4,7 +4,6 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
-import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
@@ -142,7 +141,7 @@ extension QuestsClientExtension on Client {
   /// counts ([countedSessionsByActivity]), each counting the XP credited to
   /// its room ([creditedXpByRoom] — the chat XP earned there plus practice
   /// credited to it, MissionXpCache) and what the goals the learner was
-  /// awarded in it pay ([SessionXpRoomExtension.goalXpOf]). Repeat sessions
+  /// awarded in it pay ([OrchestratorRoomExtension.goalXpOf]). Repeat sessions
   /// accumulate — XP is effort — and a session counts as its XP is earned,
   /// saved or not
   /// (quests.instructions.md, "What fills a Can-Do").
@@ -352,7 +351,7 @@ extension QuestsClientExtension on Client {
       (creditedXpByRoom[room.id] ?? 0) + _ownGoalXp(room);
 
   /// The learner's own goal XP in [room]: what their goals there pay
-  /// ([SessionXpRoomExtension.goalXpOf]) or what was recorded as they met them
+  /// ([OrchestratorRoomExtension.goalXpOf]) or what was recorded as they met them
   /// (`GoalRecord`), whichever is higher, so a goal once paid stays paid.
   int _ownGoalXp(Room room) {
     final userId = userID;

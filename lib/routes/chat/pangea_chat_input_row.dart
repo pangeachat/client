@@ -9,7 +9,9 @@ import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_exte
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
+import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_send_button.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
@@ -90,6 +92,7 @@ class PangeaChatInputRow extends StatelessWidget {
                             // them; the server refuses them anyway.
                             final media = controller.room.mediaRefusal == null;
                             return <PopupMenuEntry<AddPopupMenuActions>>[
+                              const PopupMenuKeyboardFocus(),
                               if (canPoll)
                                 PopupMenuItem(
                                   value: AddPopupMenuActions.poll,
@@ -268,12 +271,20 @@ class PangeaChatInputRow extends StatelessWidget {
                   // A session played without help has no check to show.
                   WritingAssistanceRingGate(
                     room: controller.room,
+                    hintWaiting: () =>
+                        controller.choreographer.assistanceState ==
+                        AssistanceStateEnum.hinting,
+                    hintChanges: Listenable.merge([
+                      controller.sendController,
+                      controller.choreographer.orchestratorController.hint,
+                    ]),
                     builder: (context) => CompositedTransformTarget(
                       link: controller.igcButtonLink.link,
                       child: StartIGCButton(
                         key: controller.igcButtonLink.key,
                         onPressed: controller.onManualWritingAssistance,
                         choreographer: controller.choreographer,
+                        hintOpen: controller.goalHintOpen,
                         initialState: state,
                         initialForegroundColor: state.stateColor(context),
                       ),

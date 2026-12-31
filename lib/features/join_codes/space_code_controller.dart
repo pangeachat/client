@@ -309,7 +309,7 @@ class SpaceCodeController {
         // A joined room without its state is an empty copy (#10078): fall
         // through so the room is taken from the server below.
         if (client.hasJoinedRoomWithState(roomId)) {
-          return JoinResponse(roomId: roomId);
+          return JoinResponse(roomId: roomId, alreadyJoined: true);
         } else if (room != null) {
           roomIdToJoin = roomId;
         }
@@ -331,7 +331,9 @@ class SpaceCodeController {
       // would wait for it forever (#10069). Take it from the server instead.
       if (alreadyJoined.contains(roomIdToJoin)) {
         final room = await client.loadJoinedRoomFromServer(roomIdToJoin);
-        if (room != null) return JoinResponse(roomId: roomIdToJoin);
+        if (room != null) {
+          return JoinResponse(roomId: roomIdToJoin, alreadyJoined: true);
+        }
       }
 
       final joinResp = await client.joinRoomByIdWithAccessCheck(roomIdToJoin);

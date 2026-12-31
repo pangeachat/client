@@ -6,6 +6,7 @@ import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_message_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_example_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/listening_transcript.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -82,6 +83,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
         builder: (context, textColor) => Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
+          // The player is usually wider than the transcript, which then
+          // starts at the side its language reads from.
+          textDirection: exampleTextDirection(exercise.langCode),
           children: [
             SizedBox(
               height: 60.0,
@@ -96,6 +100,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                 senderId: Matrix.of(context).client.userID!,
                 matrixFile: audioFile,
                 autoplay: true,
+                alwaysShowLength: true,
                 listeningCategory: DosageListeningCategory.practiceAudio,
                 playbackSpeedController: playbackSpeedController,
               ),

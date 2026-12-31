@@ -10,7 +10,11 @@ class LevelUpEvent extends AnalyticsUpdateEvent {
   final int from;
   final int to;
 
-  const LevelUpEvent(this.from, this.to);
+  /// The language whose record levelled up. A call credits the language its
+  /// speaker used, which need not be their target language (#10398).
+  final String language;
+
+  const LevelUpEvent(this.from, this.to, this.language);
 }
 
 class MorphUnlockedEvent extends AnalyticsUpdateEvent {

@@ -11,7 +11,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Visibility;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
@@ -38,6 +38,20 @@ import '../activity_session_fixtures.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import 'ready_pangea_controller.dart';
+
+/// [text] where the learner can see it, not where only its space is held.
+Finder shownText(String text) => find.byElementPredicate((element) {
+  final widget = element.widget;
+  if (widget is! Text) return false;
+  if ((widget.data ?? widget.textSpan?.toPlainText()) != text) return false;
+  var shown = true;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    shown = widget is! Visibility || widget.visible;
+    return shown;
+  });
+  return shown;
+}, skipOffstage: false);
 
 const twoSeatId = 'two-seat-activity';
 const threeSeatId = 'three-seat-activity';
@@ -78,12 +92,42 @@ class RecordingMatrixApi extends http.BaseClient {
   /// the read.
   Map<String, Object?>? sessionPreviews;
 
+  /// While set, that read is answered only once it completes.
+  Future<void>? sessionPreviewsHeldUntil;
+
+  /// The previews read room by room, by room id: the linked session, and
+  /// saved ones outside the courses. Null leaves them to [FakeMatrixApi].
+  Map<String, Object?>? roomPreviews;
+
+  /// While set, those reads are answered only once it completes.
+  Future<void>? roomPreviewsHeldUntil;
+
+  static const _sessionPreviewsPath =
+      '/_synapse/client/pangea/v1/activity_session_previews';
+  static const _roomPreviewPath =
+      '/_synapse/client/unstable/org.pangea/room_preview';
+
+  /// How many times the courses' sessions were read.
+  int get sessionPreviewReads => requests
+      .where((request) => request.endsWith(_sessionPreviewsPath))
+      .length;
+
+  /// The room ids each room-by-room read named, in order.
+  final List<List<String>> roomPreviewReads = [];
+
   /// The sessions the page offers, by room id, and the activity version they
   /// were started on.
   Map<String, RoomSummaryResponse> openSessions = {};
   String sessionVersion = 'v1';
 
   static const _joinPrefix = '/_matrix/client/v3/join/';
+
+  /// The rooms the server refuses a join to, as it does for a session nobody
+  /// in it may let a new member into.
+  final Set<String> refusedJoins = {};
+
+  /// The rooms a join to fails for a reason that is not about the room.
+  final Set<String> failedJoins = {};
 
   /// The rooms a join request named, in order.
   List<String> get joinedRoomIds => [
@@ -116,6 +160,9 @@ class RecordingMatrixApi extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     requests.add('${request.method} $path');
+    if (path == _roomPreviewPath) {
+      roomPreviewReads.add(request.url.queryParameters['rooms']!.split(','));
+    }
     final hold = this.hold;
     return hold == null
         ? _answer(request, path)
@@ -140,6 +187,23 @@ class RecordingMatrixApi extends http.BaseClient {
     }
     if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
       final roomId = path.substring(_joinPrefix.length);
+      if (refusedJoins.contains(roomId) || failedJoins.contains(roomId)) {
+        final refused = refusedJoins.contains(roomId);
+        return Future.value(
+          http.StreamedResponse(
+            Stream.value(
+              utf8.encode(
+                jsonEncode({
+                  'errcode': refused ? 'M_UNKNOWN' : 'M_LIMIT_EXCEEDED',
+                  'error': refused ? 'No known servers' : 'Too many requests',
+                }),
+              ),
+            ),
+            refused ? 404 : 429,
+            headers: {'content-type': 'application/json'},
+          ),
+        );
+      }
       final client = this.client!;
       final room = Room(
         id: roomId,
@@ -178,9 +242,15 @@ class RecordingMatrixApi extends http.BaseClient {
     )) {
       return Future.value(_json({'chunk': []}));
     }
-    if (path == '/_synapse/client/pangea/v1/activity_session_previews' &&
-        sessionPreviews != null) {
-      return Future.value(_json({'rooms': sessionPreviews}));
+    if (path == _sessionPreviewsPath && sessionPreviews != null) {
+      return (sessionPreviewsHeldUntil ?? Future<void>.value()).then(
+        (_) => _json({'rooms': sessionPreviews}),
+      );
+    }
+    if (path == _roomPreviewPath && roomPreviews != null) {
+      return (roomPreviewsHeldUntil ?? Future<void>.value()).then(
+        (_) => _json({'rooms': roomPreviews}),
+      );
     }
     return _inner.send(request);
   }
@@ -195,7 +265,7 @@ class StartPageHarness {
   late SharedPreferences store;
   GoRouter? router;
 
-  static Map<String, dynamic> _plan(
+  static Map<String, dynamic> planJson(
     String activityId,
     String mode,
     List<String> roles,
@@ -259,9 +329,9 @@ class StartPageHarness {
       accessToken: 'test-token',
     );
     final plans = {
-      twoSeatId: _plan(twoSeatId, 'Roleplay', ['Waiter', 'Customer']),
-      threeSeatId: _plan(threeSeatId, 'Roleplay', ['A', 'B', 'C']),
-      discussionId: _plan(discussionId, 'Discussion', ['participant']),
+      twoSeatId: planJson(twoSeatId, 'Roleplay', ['Waiter', 'Customer']),
+      threeSeatId: planJson(threeSeatId, 'Roleplay', ['A', 'B', 'C']),
+      discussionId: planJson(discussionId, 'Discussion', ['participant']),
     };
     await http.runWithClient(
       () async {
@@ -304,12 +374,15 @@ class StartPageHarness {
   }
 
   /// An open session of [activityId] played at [level]: one learner seated,
-  /// one seat free.
-  static RoomSummaryResponse openSession(String activityId, PlayLevel level) =>
-      RoomSummaryResponse.fromJson(
-        openSessionJson(activityId, level),
-        l1Code: 'en',
-      );
+  /// one seat free. [closed] is one the server says no new member can join.
+  static RoomSummaryResponse openSession(
+    String activityId,
+    PlayLevel level, {
+    bool closed = false,
+  }) => RoomSummaryResponse.fromJson({
+    ...openSessionJson(activityId, level),
+    if (closed) 'closed_to_new_members': true,
+  }, l1Code: 'en');
 
   /// [openSession] as the server sends it.
   static Map<String, dynamic> openSessionJson(
@@ -324,7 +397,9 @@ class StartPageHarness {
     'pangea.activity_roles': {
       'default': {
         'content': {
-          'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
+          'roles': {
+            'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
+          },
         },
       },
     },
@@ -344,12 +419,21 @@ class StartPageHarness {
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
   /// [parentId] opens it in that course, as the course plan does. [wide] opens
-  /// it in the wide layout's left panel.
+  /// it in the wide layout's left panel. [launch] opens it on the role picker,
+  /// as a launch link does. [wrap] puts the narrow page inside a widget of the
+  /// test's own. [roomId] opens it on that session, as a ping, a push or a
+  /// link does. [onFirstFrame] runs after the page's first frame, and
+  /// [whileOpening] once what can arrive without the plan's read has.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
+    String? roomId,
     bool wide = false,
+    bool launch = false,
+    Widget Function(Widget page)? wrap,
+    void Function()? onFirstFrame,
+    Future<void> Function()? whileOpening,
   }) async {
     if (wide) {
       tester.view.physicalSize = const Size(1280, 800);
@@ -357,17 +441,23 @@ class StartPageHarness {
       addTearDown(tester.view.reset);
     }
     router = GoRouter(
-      initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
+      initialLocation: WorkspaceNav.openActivity(
+        Uri.parse('/'),
+        activityId,
+        launch: launch,
+      ),
       routes: [
         GoRoute(
           path: '/',
           builder: (context, state) => wide
               ? _WideLeftPanel(state.uri)
-              : ActivitySessionStartPage(
-                  activityId: activityId,
-                  parentId: parentId,
-                  roomId: activityFor(state)?.roomId,
-                  launch: activityFor(state)?.launch ?? false,
+              : (wrap ?? (page) => page)(
+                  ActivitySessionStartPage(
+                    activityId: activityId,
+                    parentId: parentId,
+                    roomId: roomId ?? activityFor(state)?.roomId,
+                    launch: activityFor(state)?.launch ?? false,
+                  ),
                 ),
         ),
       ],
@@ -384,9 +474,19 @@ class StartPageHarness {
         ),
       ),
     );
+    // The app's own text loads before it draws a page.
+    final pageFinder = find.byType(
+      ActivitySessionStartPage,
+      skipOffstage: false,
+    );
+    for (var i = 0; i < 20 && pageFinder.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 1));
+    }
+    onFirstFrame?.call();
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+    await whileOpening?.call();
     // The plan comes out of the plan cache through file reads, which finish
     // only on the real clock, never on the test's fake one.
     final page = tester.state<ActivitySessionStartState>(
@@ -405,11 +505,13 @@ class StartPageHarness {
   /// The chat page of [room], as a route of its own, opened at [location].
   /// [textScale] below 1 fits menus whose longer rows the test font, which
   /// draws every glyph a full em wide, pushes past their fixed width.
+  /// [theme] is Material's default unless given.
   Future<void> mountChat(
     WidgetTester tester,
     Room room, {
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) {
     MatrixState.pangeaController = ReadyPangeaController(client);
     router = GoRouter(
@@ -426,6 +528,7 @@ class StartPageHarness {
         clients: [client],
         store: store,
         child: MaterialApp.router(
+          theme: theme,
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
@@ -451,6 +554,7 @@ class StartPageHarness {
     String partner = ana,
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) async {
     final room = activitySessionRoom(
       client,
@@ -495,7 +599,13 @@ class StartPageHarness {
       ),
     );
     client.rooms.add(room);
-    await mountChat(tester, room, location: location, textScale: textScale);
+    await mountChat(
+      tester,
+      room,
+      location: location,
+      textScale: textScale,
+      theme: theme,
+    );
     // The timeline loads on the real clock.
     for (var i = 0; i < 40; i++) {
       await tester.runAsync(

@@ -75,11 +75,13 @@ class PracticeStartPage extends StatelessWidget {
   }
 
   /// Why [skill] cannot be turned on, shown on its tile on hover and on tap
-  /// (Will, 2026-12-13). Offline and goal practice offer meaning only; past
-  /// those, a type is off because every word had it in the last 24 hours.
+  /// (Will, 2026-12-13). Offline offers meaning only, and so does a goal's or
+  /// an activity's practice when none of its words can be spoken, since every
+  /// word the learner has used can be. Past those, a type is off because every
+  /// word that takes it had it in the last 24 hours.
   String _unavailableReason(L10n l10n) => offline
       ? l10n.practiceSkillNeedsConnection
-      : scoped
+      : scoped && !availableSkills.contains(LearningSkillsEnum.speaking)
       ? l10n.practiceSkillMeaningOnly
       : l10n.practiceSkillPausedToday;
 
