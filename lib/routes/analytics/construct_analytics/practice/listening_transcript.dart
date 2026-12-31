@@ -109,14 +109,7 @@ class OpeningTranscript extends StatefulWidget {
   /// The answered item's transcript; null until then.
   final Widget? transcript;
 
-  /// The height of the player above, brought into view with the transcript.
-  final double playerHeight;
-
-  const OpeningTranscript({
-    super.key,
-    required this.transcript,
-    required this.playerHeight,
-  });
+  const OpeningTranscript({super.key, required this.transcript});
 
   @override
   State<OpeningTranscript> createState() => _OpeningTranscriptState();
@@ -141,15 +134,15 @@ class _OpeningTranscriptState extends State<OpeningTranscript> {
     // The transcript's full size is laid out later in this frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || widget.transcript == null) return;
-      final box = context.findRenderObject()! as RenderBox;
+      // The whole message comes into view, not the transcript alone.
+      RenderObject? message;
+      context.visitAncestorElements((element) {
+        if (element.widget is! ExampleMessageBubble) return true;
+        message = element.findRenderObject();
+        return false;
+      });
       // Scrolls only as far as it must, and not at all when all is in view.
-      box.showOnScreen(
-        rect: Rect.fromLTRB(
-          0,
-          -widget.playerHeight,
-          box.size.width,
-          box.size.height,
-        ),
+      message?.showOnScreen(
         duration: MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
             : FluffyThemes.animationDuration,

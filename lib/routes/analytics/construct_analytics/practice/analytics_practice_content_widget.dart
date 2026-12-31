@@ -55,8 +55,6 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
     this.offline = false,
   });
 
-  static const _playerHeight = 60.0;
-
   @override
   Widget build(BuildContext context) {
     final exercise = analyticsPracticeExercise;
@@ -105,7 +103,6 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
           ),
         ),
         transcript: (textColor) => OpeningTranscript(
-          playerHeight: _playerHeight,
           transcript: isComplete ? _transcript(exercise, textColor) : null,
         ),
       ),
@@ -179,7 +176,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       // starts at the side its language reads from.
       textDirection: exampleTextDirection(exercise.langCode),
       children: [
-        SizedBox(height: _playerHeight, child: player(textColor)),
+        SizedBox(height: 60.0, child: player(textColor)),
         transcript(textColor),
       ],
     ),

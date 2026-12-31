@@ -31,6 +31,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/audio_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -385,7 +386,7 @@ void main() {
 
       await _answerInPlace(tester);
       expect(
-        tester.getTopLeft(find.byType(AudioPlayerWidget)).dy,
+        tester.getTopLeft(_seen(find.byType(ExampleMessageBubble))).dy,
         greaterThanOrEqualTo(0),
       );
       expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
