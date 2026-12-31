@@ -20,6 +20,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/offline_practice_note.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_scroll.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_load_failed_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_parts.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
@@ -83,7 +84,8 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                 child: readAloud != null
                     ? _readAloud(readAloud)
                     : LayoutBuilder(
-                        builder: (context, constraints) => SingleChildScrollView(
+                        builder: (context, constraints) => PracticeExerciseScroll(
+                          exercise: exercise,
                           child: ConstrainedBox(
                             constraints: BoxConstraints(
                               minHeight: constraints.maxHeight,

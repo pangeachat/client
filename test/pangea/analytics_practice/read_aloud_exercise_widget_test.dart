@@ -225,6 +225,20 @@ void main() {
           .first,
     );
     expect((button.shape! as OutlinedBorder).side.width, 2.0);
+
+    // Not once the learner turns to touch, though the mic keeps its focus.
+    await tester.tapAt(const Offset(1.0, 1.0));
+    await tester.pumpAndSettle();
+    final touched = tester.widget<Material>(
+      find
+          .ancestor(of: find.byIcon(Icons.mic), matching: find.byType(Material))
+          .first,
+    );
+    expect(
+      Focus.of(tester.element(find.byIcon(Icons.mic))).hasPrimaryFocus,
+      isTrue,
+    );
+    expect((touched.shape! as OutlinedBorder).side, BorderSide.none);
   });
 
   testWidgets('says the mic is getting ready until it is live, and never '
@@ -639,6 +653,16 @@ void main() {
           lessThanOrEqualTo(tester.getRect(list).bottom),
         );
         expect(tester.getRect(mic), micRect);
+
+        // Recording brings the sentence back, to be read.
+        await tester.tap(mic);
+        await tester.pump();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(
+          tester.getRect(message).top,
+          greaterThanOrEqualTo(tester.getRect(list).top),
+        );
       });
     }
   });

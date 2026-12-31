@@ -148,17 +148,26 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
 
   /// Scrolls to what came of a take, which a short panel keeps below the
   /// message.
-  void _showResult() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    final takes = _takesKey.currentContext;
-    if (!mounted || takes == null) return;
-    Scrollable.ensureVisible(
-      takes,
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : FluffyThemes.animationDuration,
-      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-    );
-  });
+  void _showResult() =>
+      _scrollTo(_takesKey, ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
+
+  /// Scrolls back to the sentence, which the last take's result may have
+  /// scrolled away, so the learner can read it as they record.
+  void _showSentence() =>
+      _scrollTo(_messageKey, ScrollPositionAlignmentPolicy.keepVisibleAtStart);
+
+  void _scrollTo(GlobalKey part, ScrollPositionAlignmentPolicy policy) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = part.currentContext;
+        if (!mounted || target == null) return;
+        Scrollable.ensureVisible(
+          target,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : FluffyThemes.animationDuration,
+          alignmentPolicy: policy,
+        );
+      });
 
   Future<void> _onMicTap() async {
     if (_recorder.phase == ReadAloudPhase.recording) {
@@ -169,6 +178,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       _autoplayReference = false;
       _referencePlayer++;
     });
+    _showSentence();
     // A tapped word may still be speaking; the mic must not hear the app
     // (speaking-practice.instructions.md: the reference and the mic do not run
     // at once).
@@ -602,30 +612,32 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       width: 72.0,
       height: 72.0,
       child: PracticeFocusTarget.choices(
-        child: IconButton.filled(
-          iconSize: 36.0,
-          tooltip: micLabel,
-          onPressed: canRecord || recording ? _onMicTap : null,
-          icon: switch (phase) {
-            ReadAloudPhase.recording => const Icon(Icons.stop),
-            ReadAloudPhase.starting ||
-            ReadAloudPhase.finalizing => const SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator.adaptive(),
-            ),
-            // With a take made, the next recording replaces
-            // it, so the button says redo.
-            _ => Icon(lastTakeIndex >= 0 ? Icons.replay : Icons.mic),
-          },
-          style: IconButton.styleFrom(
-            backgroundColor: recording
-                ? theme.colorScheme.error
-                : theme.colorScheme.primary,
-            foregroundColor: recording
-                ? theme.colorScheme.onError
-                : theme.colorScheme.onPrimary,
-          ).copyWith(side: practiceFocusRing(context)),
+        child: PracticeFocusRing(
+          builder: (context, ring) => IconButton.filled(
+            iconSize: 36.0,
+            tooltip: micLabel,
+            onPressed: canRecord || recording ? _onMicTap : null,
+            icon: switch (phase) {
+              ReadAloudPhase.recording => const Icon(Icons.stop),
+              ReadAloudPhase.starting ||
+              ReadAloudPhase.finalizing => const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator.adaptive(),
+              ),
+              // With a take made, the next recording replaces
+              // it, so the button says redo.
+              _ => Icon(lastTakeIndex >= 0 ? Icons.replay : Icons.mic),
+            },
+            style: IconButton.styleFrom(
+              backgroundColor: recording
+                  ? theme.colorScheme.error
+                  : theme.colorScheme.primary,
+              foregroundColor: recording
+                  ? theme.colorScheme.onError
+                  : theme.colorScheme.onPrimary,
+            ).copyWith(side: ring),
+          ),
         ),
       ),
     );
@@ -842,12 +854,14 @@ class ReadAloudContinueRow extends StatelessWidget {
           TextButton(onPressed: onSkip, child: Text(l10n.skip)),
           Expanded(
             child: PracticeFocusTarget.continueButton(
-              child: ElevatedButton(
-                style: ButtonStyle(side: practiceFocusRing(context)),
-                onPressed: complete ? onContinue : null,
-                child: Text(
-                  l10n.continueText,
-                  style: const TextStyle(fontSize: 16.0),
+              child: PracticeFocusRing(
+                builder: (context, ring) => ElevatedButton(
+                  style: ButtonStyle(side: ring),
+                  onPressed: complete ? onContinue : null,
+                  child: Text(
+                    l10n.continueText,
+                    style: const TextStyle(fontSize: 16.0),
+                  ),
                 ),
               ),
             ),

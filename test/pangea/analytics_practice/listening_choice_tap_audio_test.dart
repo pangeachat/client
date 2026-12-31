@@ -81,6 +81,29 @@ void main() {
     });
   });
 
+  for (final leaves in [false, true]) {
+    testWidgets(
+      'a finished exercise ${leaves ? 'the session has left does not '
+                'go' : 'goes'} on after its hold',
+      (tester) async {
+        const hold = Duration(seconds: 1);
+        var on = true;
+        var advanced = 0;
+        final done = AnalyticsPracticeUiController.advanceAfterHold(
+          hold: hold,
+          isStillOn: () => on,
+          advance: () async => advanced++,
+        );
+        await tester.pump(hold * 0.9);
+        expect(advanced, 0);
+        if (leaves) on = false;
+        await tester.pump(hold);
+        await done;
+        expect(advanced, leaves ? 0 : 1);
+      },
+    );
+  }
+
   group('an answer earns once its card has turned over', () {
     Future<List<String>> award(
       WidgetTester tester, {

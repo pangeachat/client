@@ -33,6 +33,19 @@ class AnalyticsPracticeUiController {
     return stillOn;
   }
 
+  /// Go on from a finished exercise once its answer has been on show for
+  /// [hold]. Not when the session has left the exercise by then, as a change
+  /// of target language restarts it: that would skip one of the new session's
+  /// exercises unanswered.
+  static Future<void> advanceAfterHold({
+    required Duration hold,
+    required bool Function() isStillOn,
+    required Future<void> Function() advance,
+  }) async {
+    await Future.delayed(hold);
+    if (isStillOn()) await advance();
+  }
+
   /// The finished session's XP figure.
   static String earnedXpTargetId(ConstructTypeEnum type) =>
       '${type.name}-practice-earned-xp';

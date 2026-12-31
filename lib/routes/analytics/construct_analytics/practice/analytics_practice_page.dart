@@ -635,9 +635,10 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
 
     if (stillOn && isComplete && _autoLaunchNextExercise(exercise)) {
       // The flip is part of the hold, so it does not slow the session.
-      await Future.delayed(
-        AnalyticsPracticeConstants.correctAnswerHold - flip,
-        startNextExercise,
+      await AnalyticsPracticeUiController.advanceAfterHold(
+        hold: AnalyticsPracticeConstants.correctAnswerHold - flip,
+        isStillOn: () => _holderState.isStillOn(exercise),
+        advance: startNextExercise,
       );
     }
   }

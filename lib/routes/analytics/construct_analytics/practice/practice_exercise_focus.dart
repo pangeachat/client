@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+
 /// Keeps keyboard focus with the exercises. An answered exercise's choices
 /// can no longer hold focus, which would then fall back to whatever had it
 /// before, such as the header's End practice. Focus waits here instead, where
@@ -226,13 +228,52 @@ class PracticeFocusTarget extends StatelessWidget {
   }
 }
 
-/// The ring around a practice button that has the keyboard's focus, set off
-/// from its edge: the button's own focus shade is too faint to see.
-WidgetStateBorderSide practiceFocusRing(BuildContext context) {
-  final color = Theme.of(context).colorScheme.primary;
-  return WidgetStateBorderSide.resolveWith(
-    (states) => states.contains(WidgetState.focused)
-        ? BorderSide(color: color, width: 2.0, strokeAlign: 3.0)
-        : null,
-  );
+/// Gives a practice button the ring it wears while it has the keyboard's
+/// focus, set off from its edge: the button's own focus shade is too faint to
+/// see. The button is rebuilt as the learner moves between keyboard and touch,
+/// so the ring never stays on after a touch (accessibility.instructions.md,
+/// Focus rings).
+class PracticeFocusRing extends StatefulWidget {
+  final Widget Function(BuildContext context, WidgetStateBorderSide ring)
+  builder;
+
+  const PracticeFocusRing({required this.builder, super.key});
+
+  @override
+  State<PracticeFocusRing> createState() => _PracticeFocusRingState();
+}
+
+class _PracticeFocusRingState extends State<PracticeFocusRing> {
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_onHighlightModeChanged);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_onHighlightModeChanged);
+    super.dispose();
+  }
+
+  void _onHighlightModeChanged(FocusHighlightMode _) {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final side = FocusRingTapTarget.ringSide(
+      context,
+    ).copyWith(strokeAlign: 3.0);
+    return widget.builder(
+      context,
+      WidgetStateBorderSide.resolveWith(
+        (states) =>
+            states.contains(WidgetState.focused) &&
+                FocusRingTapTarget.highlightsEnabled
+            ? side
+            : null,
+      ),
+    );
+  }
 }
