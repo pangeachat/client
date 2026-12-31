@@ -53,15 +53,15 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
   void _onFocusMoved() {
     final previous = _focused;
     _focused = null;
-    if (_all.hasPrimaryFocus) return;
-    _setBusy(null);
     // Focus that a disabled button gave up may have landed on another control
-    // of the exercise as well as outside it.
+    // of the exercise, outside it, or here, where it last waited.
     if (previous?.context != null && !previous!.canRequestFocus) {
       _setBusy(previous);
-      _all.requestFocus();
+      if (!_all.hasPrimaryFocus) _all.requestFocus();
       return;
     }
+    if (_all.hasPrimaryFocus) return;
+    _setBusy(null);
     if (_all.hasFocus) _focused = FocusManager.instance.primaryFocus;
   }
 

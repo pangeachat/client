@@ -216,6 +216,55 @@ void main() {
     });
   }
 
+  testWidgets('a busy button gets focus back when focus waited before it', (
+    tester,
+  ) async {
+    var taps = 0;
+    Future<void> pumpMic({required bool busy}) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              TextButton(onPressed: () => ended++, child: const Text('End')),
+              PracticeExerciseFocus(
+                exercise: 'spoken',
+                isComplete: false,
+                child: IconButton(
+                  onPressed: busy ? null : () => taps++,
+                  icon: const Icon(Icons.mic),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    // An answered choice leaves focus waiting, and a spoken exercise has no
+    // choice for it to move to.
+    await pump(tester, exercise: '1');
+    await tabToSecond(tester);
+    await pump(tester, exercise: '1', complete: true);
+    await tester.pump();
+    await pumpMic(busy: false);
+    await tester.pump();
+    for (var i = 0; i < 3 && taps == 0; i++) {
+      await press(tester, LogicalKeyboardKey.tab);
+      if (Focus.of(tester.element(find.byIcon(Icons.mic))).hasPrimaryFocus) {
+        await press(tester, LogicalKeyboardKey.enter);
+      }
+    }
+    expect(taps, 1);
+
+    await pumpMic(busy: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    await pumpMic(busy: false);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(taps, 2);
+    expect(ended, 0);
+  });
+
   testWidgets('focus outside the exercises stays where it is', (tester) async {
     await pump(tester, exercise: '1');
     await press(tester, LogicalKeyboardKey.tab);
