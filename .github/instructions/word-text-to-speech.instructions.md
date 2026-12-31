@@ -85,4 +85,4 @@ Backend audio is cached client-side in [`text_to_speech_repo.dart`](../../lib/ro
 Automatic routing (above) is the default, **Auto**, and needs no user action; a setting the user must discover would leave the common case unaddressed. In Audio settings a learner can instead pick one voice for their target language:
 
 - **A device voice** counts as known-good whatever its quality, as long as the device still has it.
-- **A server voice** plays from the backend every time. Server voices are a **Pro feature**: they are listed only with Pro or a trial, and without it a picked one counts as Auto.
+- **A server voice** plays from the backend, with the usual fallback to the device if that fails. Server voices are a **Pro feature**: they are listed only with Pro or a trial, and without it a picked one counts as Auto.
