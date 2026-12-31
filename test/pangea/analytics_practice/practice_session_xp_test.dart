@@ -261,11 +261,13 @@ void main() {
       expect(xp.possible, 1);
     });
 
-    test('a right answer for a word that earns nothing was never possible', () {
+    test('a blocked word could never have paid, answered or missed', () {
       final casa = use('casa', 5);
       final xp = PracticeSessionXp.measure(
-        sessionUses: [casa, use('blocked', 5)],
+        sessionUses: [casa, use('perro', 5)],
         learnerUses: [casa],
+        missedUses: [use('perro', 4, type: ConstructUseTypeEnum.pvm)],
+        blocked: {use('perro', 5).identifier},
       );
       expect(xp.possible, 7);
     });

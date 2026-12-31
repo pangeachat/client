@@ -580,15 +580,17 @@ class ReadAloudPracticeExerciseModel
   }
 
   /// What a perfect read would have earned beyond [earned], one take's uses.
+  /// Matched by kind of use too: the target can come up twice in a sentence,
+  /// and hearing its other occurrence does not earn the target's own use.
   List<OneConstructUse> missedUses(List<OneConstructUse> earned) {
     final paid = [
       for (final use in earned)
-        if (use.xp > 0) use.identifier,
+        if (use.xp > 0) (use.identifier, use.useType),
     ];
     return takeUses(
       targetHeard: true,
       heard: List.filled(referenceTokens.length, true),
-    ).where((use) => !paid.remove(use.identifier)).toList();
+    ).where((use) => !paid.remove((use.identifier, use.useType))).toList();
   }
 
   /// Submitted for a miss. An empty string is never a spoken word, so it can

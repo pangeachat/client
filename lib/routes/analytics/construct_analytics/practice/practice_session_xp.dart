@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -63,13 +64,15 @@ class PracticeSessionXp {
   /// learner's uses in its language as `AnalyticsDataService.getUses` returns
   /// them, cap-filtered and including the session's. [missionLemmas] is the
   /// Mission's credited word list, for Objective practice. [missedUses] are
-  /// what better reads would have added, and [accuracyBonus] and [speedBonus]
+  /// what better reads would have added, [blocked] the words the learner's
+  /// analytics leave out, and [accuracyBonus] and [speedBonus]
   /// say which bonuses the session earned.
   factory PracticeSessionXp.measure({
     required Iterable<OneConstructUse> sessionUses,
     required Iterable<OneConstructUse> learnerUses,
     Set<String>? missionLemmas,
     Iterable<OneConstructUse> missedUses = const [],
+    Set<ConstructIdentifier> blocked = const {},
     bool accuracyBonus = false,
     bool speedBonus = false,
   }) {
@@ -119,14 +122,10 @@ class PracticeSessionXp {
         ? bonuses ~/ 2
         : bonuses;
 
-    // A right answer that did not count is one past its word's cap; below the
-    // cap, it is of a word that earns nothing, which could not have paid.
-    final countedKeys = counted.map(_key).toSet();
-    final payable = sessionUses.where(
-      (use) =>
-          isRight(use) &&
-          (countedKeys.contains(_key(use)) ||
-              (wordXp[use.identifier.string] ?? 0) >= kXpForFlower),
+    // What a word the learner's analytics leave out was given or missed could
+    // never have paid.
+    final payable = [...sessionUses.where(isRight), ...missedUses].where(
+      (use) => !use.identifier.isInvalid && !blocked.contains(use.identifier),
     );
 
     int? missionGain;
@@ -150,7 +149,7 @@ class PracticeSessionXp {
       hints: source(isHint),
       accuracyBonus: bonuses - speed,
       speedBonus: speed,
-      possible: _perfectXp([...payable, ...missedUses], before: others),
+      possible: _perfectXp(payable, before: others),
       missionGain: missionGain,
     );
   }
@@ -160,7 +159,7 @@ class PracticeSessionXp {
   /// earning once it has reached its flower cap, and the use that crosses the
   /// cap counts whole, as in [ConstructUses.cappedUses].
   static int _perfectXp(
-    List<OneConstructUse> answers, {
+    Iterable<OneConstructUse> answers, {
     required Iterable<OneConstructUse> before,
   }) {
     final wordXp = <String, int>{};

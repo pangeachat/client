@@ -231,6 +231,7 @@ class PracticeSessionController {
         accuracyBonus: session.state.earnsAccuracyBonus,
         speedBonus: session.earnsTimeBonus,
         learnerUses: await analytics.getUses(language),
+        blocked: analytics.blockedConstructs,
         // The words the Mission's total counts: every joined course's for it,
         // not only this one's (`CanDoTotals`).
         missionLemmas: mission == null
