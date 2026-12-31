@@ -12,7 +12,7 @@ A practice target is the word or grammar point an exercise drills. Every [practi
 
 All practice ranks words by one score<!-- private -->: days since the word was last practised in that exercise type (20 if never), times 10 for a content word or 7 for a function word<!-- /private -->. Words then fall into three tiers by how the learner last used them in chat, so words they needed help with get far more practice than words they already produce:
 
-- **Suppressed**: last written correctly with writing assistance, and not missed in practice since. Scored zero, so it comes last.
+- **Suppressed**: last typed in a chat with no help offered, whether or not writing assistance ran, and not missed in practice since. Scored zero, so it comes last.
 - **Active**: last offered a translation, a grammar correction or a suggestion, taken or not, or missed in practice since. Score doubled.
 - **Maintenance**: everything else, by age.
 
@@ -22,7 +22,7 @@ A vocab session shares its words, one exercise each, as evenly as it can among t
 
 <!-- private -->
 
-**Intended — not yet implemented:** a word typed with no writing assistance run is suppressed too, and a few correct practice answers in a row move an active word to maintenance.
+**Intended — not yet implemented:** a few correct practice answers in a row move an active word to maintenance.
 
 <!-- /private -->
 
