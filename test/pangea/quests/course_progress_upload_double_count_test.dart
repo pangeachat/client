@@ -131,7 +131,7 @@ void main() {
     // goes on to clear the sent batches.
     server.onAccepted = (eventId, uses) async {
       await data.storeServerCopy(eventId, uses);
-      await pumpEventQueue();
+      await cache.refresh();
       expect(cache.practiceXpByLemma, {
         'casa': 12,
       }, reason: 'the store holds the sent uses twice until they are cleared');
@@ -166,9 +166,17 @@ void main() {
     for (final entry in postedEntries()) entry['completed'] as bool,
   ];
 
+  /// Every course progress check asked for so far has ended. The turns let the
+  /// cache announce an XP change, which starts a check; the check itself waits
+  /// on the local store, which no number of turns is sure to cover.
+  Future<void> checksDone() async {
+    await pumpEventQueue();
+    await service.courseProgressIdle;
+  }
+
   test('the check after an upload posts its uses once', () async {
     await service.sendLocalAnalyticsToAnalyticsRoom();
-    await pumpEventQueue();
+    await checksDone();
 
     expect(server.sends, 1);
     expect(await data.getLocalUseBatches(testLang), isEmpty);
@@ -181,7 +189,7 @@ void main() {
     data.historyComplete = false;
 
     await service.sendLocalAnalyticsToAnalyticsRoom();
-    await pumpEventQueue();
+    await checksDone();
 
     expect(server.sends, 1);
     expect(postedXp(), isEmpty);
@@ -191,21 +199,22 @@ void main() {
     await service.sendLocalAnalyticsToAnalyticsRoom();
 
     expect(cache.practiceXpByLemma, {'casa': 6});
-    await pumpEventQueue();
+    await checksDone();
   });
 
   test('a read in flight when the batches are cleared is read again', () async {
     // A read that has the doubled uses in hand and has not published them.
     server.duringUpload = () async {
       data.holdRead = Completer<void>();
+      data.readHeld = Completer<void>();
       unawaited(cache.refresh());
-      await pumpEventQueue();
+      await data.readHeld!.future;
     };
 
     await service.sendLocalAnalyticsToAnalyticsRoom();
 
     expect(cache.practiceXpByLemma, {'casa': 6});
-    await pumpEventQueue();
+    await checksDone();
     expect(postedXp(), [6]);
   });
 
@@ -229,7 +238,7 @@ void main() {
       );
       service.start();
       addTearDown(service.dispose);
-      await pumpEventQueue();
+      await checksDone();
       expect(postedXp(), [6]);
     }
 
@@ -239,7 +248,7 @@ void main() {
         testLang,
       );
       await cache.refresh();
-      await pumpEventQueue();
+      await checksDone();
     }
 
     test('a Mission completed is recorded at once', () async {
@@ -265,7 +274,7 @@ void main() {
     };
 
     await service.sendLocalAnalyticsToAnalyticsRoom();
-    await pumpEventQueue();
+    await checksDone();
 
     expect(postedXp(), [6]);
   });
@@ -499,13 +508,20 @@ class _StoreDataService implements AnalyticsDataService {
     bool filterCapped = true,
   }) async {
     final uses = await database.getUses(language);
-    await holdRead?.future;
+    if (holdRead case final hold?) {
+      readHeld?.complete();
+      readHeld = null;
+      await hold.future;
+    }
     return uses;
   }
 
   /// When set, a read waits for it after reading the store; clearing the sent
   /// batches lets it go.
   Completer<void>? holdRead;
+
+  /// Completes when a read starts to wait for [holdRead].
+  Completer<void>? readHeld;
 
   /// Stores an upload's server copy and announces it, as the sync controller
   /// does when the copy syncs back.
