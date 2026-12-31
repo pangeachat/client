@@ -100,6 +100,22 @@ void main() {
     });
   });
 
+  test('bestFirst shuffles the 15 best, keeps suppressed ones behind them, and '
+      'leaves the rest in order', () {
+    final ranked = [for (var i = 0; i < 40; i++) i];
+    final orders = <String>{};
+    for (var i = 0; i < 20; i++) {
+      final order = AnalyticsPracticeSessionRepo.bestFirst(
+        ranked,
+        comesLast: (n) => n == 0 || n == 14,
+      );
+      expect(order.take(13), unorderedEquals(ranked.sublist(1, 14)));
+      expect(order.skip(13), [0, 14, ...ranked.skip(15)]);
+      orders.add(order.join(','));
+    }
+    expect(orders.length, greaterThan(1));
+  });
+
   // #10060: practice of a finished activity session's words.
   group('a finished activity session', () {
     ConstructUses word(

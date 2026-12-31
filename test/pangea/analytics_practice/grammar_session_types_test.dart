@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
@@ -113,12 +117,32 @@ void main() {
     List<String> forms(Iterable<AnalyticsPracticeTarget> targets) => [
       for (final t in targets) t.target.tokens.first.text.content,
     ];
+    ConstructUses tense(String tag, ConstructUseTypeEnum lastUse) =>
+        ConstructUses(
+          lemma: tag,
+          constructType: ConstructTypeEnum.morph,
+          category: 'Tense',
+          uses: [
+            OneConstructUse(
+              useType: lastUse,
+              lemma: tag,
+              constructType: ConstructTypeEnum.morph,
+              metadata: ConstructUseMetaData(
+                roomId: 'r1',
+                timeStamp: DateTime.utc(2026, 12),
+              ),
+              category: 'Tense',
+              form: tag,
+              xp: lastUse.pointValue,
+            ),
+          ],
+        );
 
     test('a session of 10 is drawn from the 15 weakest', () {
       final weakest = forms(ranked.take(15));
       for (var i = 0; i < 20; i++) {
         final session = grammar(
-          {_name: AnalyticsPracticeSessionRepo.weakestFirst(ranked)},
+          {_name: AnalyticsPracticeSessionRepo.weakestFirst(ranked, const [])},
           {_name},
         );
         expect(weakest, containsAll(forms(session.practiceTargets.take(10))));
@@ -126,7 +150,9 @@ void main() {
     });
 
     test('a longer session goes on to the next weakest, in order', () {
-      final pool = forms(AnalyticsPracticeSessionRepo.weakestFirst(ranked));
+      final pool = forms(
+        AnalyticsPracticeSessionRepo.weakestFirst(ranked, const []),
+      );
       expect(pool.take(15), unorderedEquals(forms(ranked.take(15))));
       expect(pool.skip(15), forms(ranked.skip(15)));
     });
@@ -134,17 +160,26 @@ void main() {
     test('sessions vary', () {
       final orders = {
         for (var i = 0; i < 20; i++)
-          forms(AnalyticsPracticeSessionRepo.weakestFirst(ranked)).join(','),
+          forms(
+            AnalyticsPracticeSessionRepo.weakestFirst(ranked, const []),
+          ).join(','),
       };
       expect(orders.length, greaterThan(1));
     });
 
-    test('a short list is kept whole', () {
-      final few = _pool('n', 3, _name);
-      expect(
-        forms(AnalyticsPracticeSessionRepo.weakestFirst(few)),
-        unorderedEquals(forms(few)),
-      );
+    test('grammar the learner writes correctly with help comes last', () {
+      final few = _pool('n', 6, _name);
+      final constructs = [
+        for (var i = 0; i < 3; i++) tense('T$i', ConstructUseTypeEnum.ga),
+        for (var i = 3; i < 6; i++) tense('T$i', ConstructUseTypeEnum.wa),
+      ];
+      for (var i = 0; i < 20; i++) {
+        final pool = forms(
+          AnalyticsPracticeSessionRepo.weakestFirst(few, constructs),
+        );
+        expect(pool.take(3), unorderedEquals(['n0', 'n1', 'n2']));
+        expect(pool.skip(3), ['n3', 'n4', 'n5']);
+      }
     });
   });
 
