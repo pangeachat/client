@@ -83,7 +83,7 @@ class MeaningChoiceCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 8.0),
+          const SizedBox(width: GameChoiceCard.markRoom),
         ],
       ),
       child: Row(
@@ -109,7 +109,7 @@ class MeaningChoiceCard extends StatelessWidget {
               style: TextStyle(fontSize: baseTextSize),
             ),
           ),
-          SizedBox(width: 8.0),
+          const SizedBox(width: GameChoiceCard.markRoom),
         ],
       ),
     );

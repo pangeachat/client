@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:14.327441",
+    "@@last_modified": "2026-12-31 09:33:15.031434",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11058,5 +11058,7 @@
     "selectEmoji": "Izaberite emodži za ovu reč",
     "practiceEmojiChoice": "Izbor emodžija",
     "practiceEmojiAllChosen": "Već ste izabrali emodžije za ove reči",
-    "practiceSizeSlider": "Broj vežbi"
+    "practiceSizeSlider": "Broj vežbi",
+    "practiceChoiceCorrect": "Tačno",
+    "practiceChoiceIncorrect": "Netačno"
 }

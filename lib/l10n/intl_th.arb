@@ -3050,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-30 15:36:14.887993",
+    "@@last_modified": "2026-12-31 09:33:15.835460",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10741,5 +10741,7 @@
     "selectEmoji": "เลือกอิโมจิสำหรับคำนี้",
     "practiceEmojiChoice": "เลือกอิโมจิ",
     "practiceEmojiAllChosen": "คุณเลือกอิโมจิสำหรับคำเหล่านี้ไปแล้ว",
-    "practiceSizeSlider": "จำนวนแบบฝึกหัด"
+    "practiceSizeSlider": "จำนวนแบบฝึกหัด",
+    "practiceChoiceCorrect": "ถูกต้อง",
+    "practiceChoiceIncorrect": "ไม่ถูกต้อง"
 }

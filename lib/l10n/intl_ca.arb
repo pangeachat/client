@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:06.780352",
+    "@@last_modified": "2026-12-31 09:33:08.601971",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10242,5 +10242,7 @@
     "selectEmoji": "Tria un emoji per a aquesta paraula",
     "practiceEmojiChoice": "Elecció d'emoji",
     "practiceEmojiAllChosen": "Ja has triat emojis per a aquestes paraules",
-    "practiceSizeSlider": "Nombre d'exercicis"
+    "practiceSizeSlider": "Nombre d'exercicis",
+    "practiceChoiceCorrect": "Correcte",
+    "practiceChoiceIncorrect": "Incorrecte"
 }

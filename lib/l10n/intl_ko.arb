@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:10.233509",
+    "@@last_modified": "2026-12-31 09:33:11.361566",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10308,5 +10308,7 @@
     "selectEmoji": "이 단어에 대한 이모티콘을 선택하세요",
     "practiceEmojiChoice": "이모티콘 선택",
     "practiceEmojiAllChosen": "이 단어들에 대한 이모티콘을 이미 선택하셨습니다",
-    "practiceSizeSlider": "연습 문제 수"
+    "practiceSizeSlider": "연습 문제 수",
+    "practiceChoiceCorrect": "정답",
+    "practiceChoiceIncorrect": "오답"
 }

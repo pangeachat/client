@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 15:36:09.438052",
+    "@@last_modified": "2026-12-31 09:33:10.741855",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Veldu emoji fyrir þetta orð",
     "practiceEmojiChoice": "Emoji val",
     "practiceEmojiAllChosen": "Þú hefur nú þegar valið emoji fyrir þessi orð",
-    "practiceSizeSlider": "Fjöldi æfinga"
+    "practiceSizeSlider": "Fjöldi æfinga",
+    "practiceChoiceCorrect": "Rétt",
+    "practiceChoiceIncorrect": "Rangt"
 }

@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-30 15:36:06.755778",
+    "@@last_modified": "2026-12-31 09:33:08.726817",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11029,5 +11029,7 @@
     "selectEmoji": "Vælg en emoji til dette ord",
     "practiceEmojiChoice": "Emoji-valg",
     "practiceEmojiAllChosen": "Du har allerede valgt emojis til disse ord",
-    "practiceSizeSlider": "Antal øvelser"
+    "practiceSizeSlider": "Antal øvelser",
+    "practiceChoiceCorrect": "Korrekt",
+    "practiceChoiceIncorrect": "Forkert"
 }

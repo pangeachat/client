@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:09.465865",
+    "@@last_modified": "2026-12-31 09:33:16.362658",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10188,5 +10188,7 @@
     "selectEmoji": "Scegli un'emoji per questa parola",
     "practiceEmojiChoice": "Scelta emoji",
     "practiceEmojiAllChosen": "Hai già scelto le emoji per queste parole",
-    "practiceSizeSlider": "Numero di esercizi"
+    "practiceSizeSlider": "Numero di esercizi",
+    "practiceChoiceCorrect": "Corretto",
+    "practiceChoiceIncorrect": "Non corretto"
 }

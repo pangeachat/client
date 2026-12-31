@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-30 15:36:12.320984",
+    "@@last_modified": "2026-12-31 09:33:12.904398",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "यो शब्दको लागि एउटा इमोजी छान्नुहोस्",
     "practiceEmojiChoice": "इमोजी छनोट",
     "practiceEmojiAllChosen": "तपाईंले यी शब्दहरूको लागि पहिले नै इमोजीहरू छनोट गरिसक्नुभएको छ",
-    "practiceSizeSlider": "अभ्यासहरूको संख्या"
+    "practiceSizeSlider": "अभ्यासहरूको संख्या",
+    "practiceChoiceCorrect": "सही",
+    "practiceChoiceIncorrect": "गलत"
 }

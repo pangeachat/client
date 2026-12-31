@@ -3510,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-30 15:36:08.070360",
+    "@@last_modified": "2026-12-31 09:33:09.562745",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10126,5 +10126,7 @@
     "selectEmoji": "Roghnaigh emoji don fhocal seo",
     "practiceEmojiChoice": "Rogha emoji",
     "practiceEmojiAllChosen": "Tá emojis roghnaithe agat cheana féin do na focail seo",
-    "practiceSizeSlider": "Líon na gcleachtaí"
+    "practiceSizeSlider": "Líon na gcleachtaí",
+    "practiceChoiceCorrect": "Ceart",
+    "practiceChoiceIncorrect": "Mícheart"
 }

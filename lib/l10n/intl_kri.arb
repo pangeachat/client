@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 15:36:10.391658",
+    "@@last_modified": "2026-12-31 09:33:11.661613",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Pik wan emoji fɔ dis wɔd",
     "practiceEmojiChoice": "Emoji we yu pik",
     "practiceEmojiAllChosen": "Yu dɔn pik emojis fɔ dɛn wɔd dɛn ya",
-    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn"
+    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn",
+    "practiceChoiceCorrect": "Korekt",
+    "practiceChoiceIncorrect": "Naw korekt"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-30 15:36:07.878846",
+    "@@last_modified": "2026-12-31 09:33:09.185370",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10112,5 +10112,7 @@
     "selectEmoji": "Vali sellele sõnale emotikon",
     "practiceEmojiChoice": "Emotikoni valik",
     "practiceEmojiAllChosen": "Oled nendele sõnadele juba emotikonid valinud",
-    "practiceSizeSlider": "Harjutuste arv"
+    "practiceSizeSlider": "Harjutuste arv",
+    "practiceChoiceCorrect": "Õige",
+    "practiceChoiceIncorrect": "Vale"
 }

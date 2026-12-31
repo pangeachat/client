@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-30 15:36:07.648540",
+    "@@last_modified": "2026-12-31 09:33:09.344635",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10115,5 +10115,7 @@
     "selectEmoji": "Aukeratu emoji bat hitz honetarako",
     "practiceEmojiChoice": "Emoji aukeraketa",
     "practiceEmojiAllChosen": "Dagoeneko aukeratu dituzu emojiak hitz hauetarako",
-    "practiceSizeSlider": "Ariketa kopurua"
+    "practiceSizeSlider": "Ariketa kopurua",
+    "practiceChoiceCorrect": "Zuzena",
+    "practiceChoiceIncorrect": "Okerra"
 }

@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 /// to the next exercise's first choice or microphone, or to the Continue an
 /// answered exercise shows. Focus outside the exercises is left alone, so a
 /// learner using a mouse sees no change.
+///
+/// Inside a [PracticePanelFocus] it also takes the focus of what it replaces:
+/// the start page's Start.
 class PracticeExerciseFocus extends StatefulWidget {
   /// The exercise on screen, or null while one loads.
   final Object? exercise;
@@ -49,6 +52,11 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
   void initState() {
     super.initState();
     FocusManager.instance.addListener(_onFocusMoved);
+    // The page this replaces still has its focus here: it leaves the tree
+    // after this one is built.
+    if (!PracticePanelFocus._hasFocus(context)) return;
+    _all.requestFocus();
+    _focusExercise();
   }
 
   void _onFocusMoved() {
@@ -87,6 +95,11 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     _focused = null;
     _setBusy(null);
     _all.requestFocus();
+    _focusExercise();
+  }
+
+  /// Moves focus on to the exercise's first choice, or its Continue.
+  void _focusExercise() {
     if (widget.exercise == null) return;
     final target = widget.isComplete ? _continue : _choices;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -110,6 +123,42 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     continueButton: _continue,
     child: Focus(focusNode: _all, includeSemantics: false, child: widget.child),
   );
+}
+
+/// The part of the practice panel its pages replace each other in, so
+/// [PracticeExerciseFocus] can tell that the page it replaces had focus.
+class PracticePanelFocus extends StatefulWidget {
+  final Widget child;
+
+  const PracticePanelFocus({required this.child, super.key});
+
+  static bool _hasFocus(BuildContext context) =>
+      context
+          .findAncestorStateOfType<_PracticePanelFocusState>()
+          ?._node
+          .hasFocus ??
+      false;
+
+  @override
+  State<PracticePanelFocus> createState() => _PracticePanelFocusState();
+}
+
+class _PracticePanelFocusState extends State<PracticePanelFocus> {
+  final FocusNode _node = FocusNode(
+    debugLabel: 'practice panel',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Focus(focusNode: _node, includeSemantics: false, child: widget.child);
 }
 
 class _PracticeFocusNodes extends InheritedWidget {

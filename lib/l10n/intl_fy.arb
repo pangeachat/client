@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 15:36:07.825585",
+    "@@last_modified": "2026-12-31 09:33:09.465663",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Kies in emoji foar dit wurd",
     "practiceEmojiChoice": "Emoji-kar",
     "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
-    "practiceSizeSlider": "Oantal oefeningen"
+    "practiceSizeSlider": "Oantal oefeningen",
+    "practiceChoiceCorrect": "Goed",
+    "practiceChoiceIncorrect": "Fout"
 }

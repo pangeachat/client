@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-30 15:36:09.020847",
+    "@@last_modified": "2026-12-31 09:33:11.244995",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Xaiv ib lub emoji rau lo lus no",
     "practiceEmojiChoice": "Xaiv emoji",
     "practiceEmojiAllChosen": "Koj twb xaiv emoji rau cov lus no lawm",
-    "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog"
+    "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog",
+    "practiceChoiceCorrect": "Yog lawm",
+    "practiceChoiceIncorrect": "Tsis yog"
 }

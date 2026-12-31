@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-30 15:36:13.918133",
+    "@@last_modified": "2026-12-31 09:33:14.688079",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Sarudza emoji yezwi iri",
     "practiceEmojiChoice": "Sarudzo ye emoji",
     "practiceEmojiAllChosen": "Watosarudza ma emoji emazwi aya",
-    "practiceSizeSlider": "Nhamba yemaekisesaizi"
+    "practiceSizeSlider": "Nhamba yemaekisesaizi",
+    "practiceChoiceCorrect": "Zvakanaka",
+    "practiceChoiceIncorrect": "Hazvina kunaka"
 }

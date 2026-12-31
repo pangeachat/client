@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-30 15:36:13.723979",
+    "@@last_modified": "2026-12-31 09:33:14.339000",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "هن لفظ لاءِ هڪ ايموجي چونڊيو",
     "practiceEmojiChoice": "ايموجي جي چونڊ",
     "practiceEmojiAllChosen": "توهان اڳ ۾ ئي انهن لفظن لاءِ ايموجي چونڊي چڪا آهيو",
-    "practiceSizeSlider": "مشقن جو تعداد"
+    "practiceSizeSlider": "مشقن جو تعداد",
+    "practiceChoiceCorrect": "صحيح",
+    "practiceChoiceIncorrect": "غلط"
 }

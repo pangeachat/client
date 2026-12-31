@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-30 15:36:10.779811",
+    "@@last_modified": "2026-12-31 09:33:11.745070",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Elige emoji huic verbo",
     "practiceEmojiChoice": "Electio emoji",
     "practiceEmojiAllChosen": "Iam elegisti emoji his verbis",
-    "practiceSizeSlider": "Numerus exercitationum"
+    "practiceSizeSlider": "Numerus exercitationum",
+    "practiceChoiceCorrect": "Recte",
+    "practiceChoiceIncorrect": "Perperam"
 }

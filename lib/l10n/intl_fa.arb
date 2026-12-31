@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.767402",
+    "@@last_modified": "2026-12-31 09:33:09.278564",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10203,5 +10203,7 @@
     "selectEmoji": "یک اموجی برای این کلمه انتخاب کنید",
     "practiceEmojiChoice": "انتخاب اموجی",
     "practiceEmojiAllChosen": "شما قبلاً برای این کلمات اموجی انتخاب کرده‌اید",
-    "practiceSizeSlider": "تعداد تمرین‌ها"
+    "practiceSizeSlider": "تعداد تمرین‌ها",
+    "practiceChoiceCorrect": "درست",
+    "practiceChoiceIncorrect": "نادرست"
 }

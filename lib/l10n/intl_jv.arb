@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 15:36:10.052974",
+    "@@last_modified": "2026-12-31 09:33:11.053125",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Pilih emoji kanggo tembung iki",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Sampeyan wis milih emoji kanggo tembung-tembung iki",
-    "practiceSizeSlider": "Cacahing gladhen"
+    "practiceSizeSlider": "Cacahing gladhen",
+    "practiceChoiceCorrect": "Bener",
+    "practiceChoiceIncorrect": "Salah"
 }

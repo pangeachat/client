@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-30 15:36:06.791374",
+    "@@last_modified": "2026-12-31 09:33:08.575576",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Pagpili og emoji para ani nga pulong",
     "practiceEmojiChoice": "Pagpili og Emoji",
     "practiceEmojiAllChosen": "Nakapili na ka og mga emoji para ani nga mga pulong",
-    "practiceSizeSlider": "Gidaghanon sa mga ehersisyo"
+    "practiceSizeSlider": "Gidaghanon sa mga ehersisyo",
+    "practiceChoiceCorrect": "Sakto",
+    "practiceChoiceIncorrect": "Sayop"
 }

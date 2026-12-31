@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:13.032487",
+    "@@last_modified": "2026-12-31 09:33:13.718052",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11053,5 +11053,7 @@
     "selectEmoji": "Escolha um emoji para esta palavra",
     "practiceEmojiChoice": "Escolha de emoji",
     "practiceEmojiAllChosen": "Você já escolheu emojis para estas palavras",
-    "practiceSizeSlider": "Número de exercícios"
+    "practiceSizeSlider": "Número de exercícios",
+    "practiceChoiceCorrect": "Correto",
+    "practiceChoiceIncorrect": "Incorreto"
 }

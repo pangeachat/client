@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-30 15:36:12.809639",
+    "@@last_modified": "2026-12-31 09:33:13.701900",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10200,5 +10200,7 @@
     "selectEmoji": "Wybierz emoji dla tego słowa",
     "practiceEmojiChoice": "Wybór emoji",
     "practiceEmojiAllChosen": "Masz już wybrane emoji dla tych słów",
-    "practiceSizeSlider": "Liczba ćwiczeń"
+    "practiceSizeSlider": "Liczba ćwiczeń",
+    "practiceChoiceCorrect": "Poprawnie",
+    "practiceChoiceIncorrect": "Niepoprawnie"
 }

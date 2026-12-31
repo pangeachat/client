@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-30 15:36:11.996213",
+    "@@last_modified": "2026-12-31 09:33:12.985261",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Pilih emoji untuk perkataan ini",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Anda telah memilih emoji untuk perkataan ini",
-    "practiceSizeSlider": "Bilangan latihan"
+    "practiceSizeSlider": "Bilangan latihan",
+    "practiceChoiceCorrect": "Betul",
+    "practiceChoiceIncorrect": "Salah"
 }

@@ -12,6 +12,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
@@ -716,32 +717,45 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                                     color: widget.color,
                                     value: _downloadProgress,
                                   )
-                                : InkWell(
-                                    borderRadius: BorderRadius.circular(64),
-                                    // #Pangea
-                                    // onLongPress: () =>
-                                    //     widget.event.saveFile(context),
-                                    // onTap: _onButtonTap,
-                                    onLongPress: widget.enableClicks
-                                        ? () => widget.event?.saveFile(context)
-                                        : null,
-                                    onTap: widget.enableClicks
-                                        ? _onButtonTap
-                                        : null,
-                                    // Pangea#
-                                    child: Material(
-                                      color: widget.color.withAlpha(64),
-                                      borderRadius: BorderRadius.circular(64),
-                                      child: Icon(
+                                // #Pangea
+                                : Semantics(
+                                    container: true,
+                                    button: true,
+                                    enabled: widget.enableClicks,
+                                    label:
                                         audioPlayer?.playing == true &&
-                                                audioPlayer?.isAtEndPosition ==
-                                                    false
-                                            ? Icons.pause_outlined
-                                            : Icons.play_arrow_outlined,
-                                        color: widget.color,
+                                            audioPlayer?.isAtEndPosition ==
+                                                false
+                                        ? L10n.of(context).pause
+                                        : L10n.of(context).playAudio,
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(64),
+                                      // onLongPress: () =>
+                                      //     widget.event.saveFile(context),
+                                      // onTap: _onButtonTap,
+                                      onLongPress: widget.enableClicks
+                                          ? () =>
+                                                widget.event?.saveFile(context)
+                                          : null,
+                                      onTap: widget.enableClicks
+                                          ? _onButtonTap
+                                          : null,
+                                      child: Material(
+                                        color: widget.color.withAlpha(64),
+                                        borderRadius: BorderRadius.circular(64),
+                                        child: Icon(
+                                          audioPlayer?.playing == true &&
+                                                  audioPlayer
+                                                          ?.isAtEndPosition ==
+                                                      false
+                                              ? Icons.pause_outlined
+                                              : Icons.play_arrow_outlined,
+                                          color: widget.color,
+                                        ),
                                       ),
                                     ),
                                   ),
+                            // Pangea#
                           ),
                           const SizedBox(width: 8),
                           Expanded(

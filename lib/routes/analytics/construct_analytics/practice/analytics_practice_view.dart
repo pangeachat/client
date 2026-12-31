@@ -9,6 +9,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/completed_analytics_practice_exercises_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp_tally.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_timer_widget.dart';
@@ -184,7 +185,7 @@ class AnalyticsPracticeView extends StatelessWidget {
               if (controller.session.session != null &&
                   !controller.awaitingStart)
                 _progressAndTimer(context),
-              Expanded(child: _content(context)),
+              Expanded(child: PracticePanelFocus(child: _content(context))),
             ],
           ),
         ),

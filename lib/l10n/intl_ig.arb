@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-30 15:36:09.401186",
+    "@@last_modified": "2026-12-31 09:33:10.598559",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Họrọ emoji maka okwu a",
     "practiceEmojiChoice": "Nhọrọ emoji",
     "practiceEmojiAllChosen": "Ị họrọla emoji maka okwu ndị a",
-    "practiceSizeSlider": "Ọnụọgụ mmega ahụ"
+    "practiceSizeSlider": "Ọnụọgụ mmega ahụ",
+    "practiceChoiceCorrect": "Eziokwu",
+    "practiceChoiceIncorrect": "Mmehie"
 }

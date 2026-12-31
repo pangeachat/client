@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:16.047817",
+    "@@last_modified": "2026-12-31 09:33:17.085932",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10221,5 +10221,7 @@
     "selectEmoji": "為這個單字挑選一個表情符號",
     "practiceEmojiChoice": "表情符號選擇",
     "practiceEmojiAllChosen": "您已為這些單字挑選了表情符號",
-    "practiceSizeSlider": "練習數量"
+    "practiceSizeSlider": "練習數量",
+    "practiceChoiceCorrect": "正確",
+    "practiceChoiceIncorrect": "不正確"
 }

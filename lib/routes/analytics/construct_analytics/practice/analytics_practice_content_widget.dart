@@ -71,6 +71,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       MorphCategoryPracticeExerciseModel() => Center(
         child: AnalyticsPracticeExerciseExampleMessage(
           exampleMessage,
+          key: ObjectKey(exercise),
           langCode: exercise.langCode,
           wordHelp: false,
         ),
@@ -143,6 +144,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
           heightFactor: 1.0,
           child: AnalyticsPracticeExerciseExampleMessage(
             exampleMessage,
+            // The last word's message goes with it: a kept one would sit
+            // under this word until its own loads.
+            key: ObjectKey(exercise),
             langCode: exercise.langCode,
             wordHelp: true,
             offline: offline,

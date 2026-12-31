@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 15:36:12.660447",
+    "@@last_modified": "2026-12-31 09:33:13.512924",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Sankhani emoji ya mawu awa",
     "practiceEmojiChoice": "Kusankha emoji",
     "practiceEmojiAllChosen": "Mwasankha kale ma emoji a mawu awa",
-    "practiceSizeSlider": "Chiwerengero cha zochita"
+    "practiceSizeSlider": "Chiwerengero cha zochita",
+    "practiceChoiceCorrect": "Zolondola",
+    "practiceChoiceIncorrect": "Zolakwika"
 }

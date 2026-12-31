@@ -3,24 +3,39 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_button_widget.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/emoji_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../contrast_ratio.dart';
+import '../sync_l10n.dart';
 
 /// A card rebuilt after the practice panel closed must come back showing the
 /// choice the learner already picked — the selection is session state, not
 /// card state (#8309).
 void main() {
+  late List<LocalizationsDelegate<dynamic>> l10n;
+  setUpAll(() async => l10n = await SyncL10n.delegates());
+
   Future<void> pumpCard(
     WidgetTester tester, {
     required bool isSelected,
     bool shouldFlip = false,
+    bool isCorrect = false,
+    bool shrinkWrap = false,
+    Brightness brightness = Brightness.light,
   }) => tester.pumpWidget(
     MaterialApp(
+      theme: ThemeData(brightness: brightness),
+      localizationsDelegates: l10n,
+      supportedLocales: L10n.supportedLocales,
       home: Scaffold(
         body: GameChoiceCard(
           targetId: 'target',
           onPressed: () {},
-          isCorrect: false,
+          isCorrect: isCorrect,
+          shrinkWrap: shrinkWrap,
           isSelected: isSelected,
           shouldFlip: shouldFlip,
           altChild: const Text('revealed'),
@@ -119,6 +134,110 @@ void main() {
       await tester.tap(find.byType(GameChoiceCard));
       await tester.pump();
       expect(fillOf(tester), wrongFill(tester));
+    });
+
+    for (final (isCorrect, name, icon) in [
+      (true, 'Correct', Icons.check_circle),
+      (false, 'Incorrect', Icons.cancel),
+    ]) {
+      for (final shouldFlip in [false, true]) {
+        testWidgets('a picked ${shouldFlip ? 'flip ' : ''}card says and shows '
+            'it is $name, and only once picked', (tester) async {
+          final semantics = tester.ensureSemantics();
+          await pumpCard(
+            tester,
+            isSelected: false,
+            isCorrect: isCorrect,
+            shouldFlip: shouldFlip,
+          );
+          expect(
+            tester.getSemantics(find.text('choice')),
+            isSemantics(label: 'choice', value: ''),
+          );
+          expect(find.byIcon(icon), findsNothing);
+
+          await tester.tap(find.byType(GameChoiceCard));
+          await tester.pumpAndSettle();
+          final shown = shouldFlip ? 'revealed' : 'choice';
+          expect(
+            tester.getSemantics(find.text(shown)),
+            isSemantics(label: shown, value: name),
+          );
+          expect(find.byIcon(icon), findsOneWidget);
+          semantics.dispose();
+        });
+      }
+
+      for (final brightness in Brightness.values) {
+        testWidgets('the $name mark clears 3:1 on its card, '
+            '${brightness.name}', (tester) async {
+          await pumpCard(
+            tester,
+            isSelected: true,
+            isCorrect: isCorrect,
+            brightness: brightness,
+          );
+          expect(
+            contrastRatio(
+              tester.widget<Icon>(find.byIcon(icon)).color!,
+              fillOf(tester)!,
+            ),
+            greaterThanOrEqualTo(3.0),
+          );
+        });
+      }
+    }
+
+    testWidgets('a picked emoji is neither right nor wrong', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: l10n,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: EmojiChoiceCard(
+              emoji: '🐈',
+              targetId: 'emoji',
+              onPressed: () {},
+              height: 80.0,
+              isSelected: true,
+            ),
+          ),
+        ),
+      );
+      expect(
+        tester.getSemantics(find.text('🐈')),
+        isSemantics(label: '🐈', value: '', isSelected: true),
+      );
+      expect(find.byIcon(Icons.check_circle), findsNothing);
+      semantics.dispose();
+    });
+
+    testWidgets('the hint button is named, and disabled once pressed', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      for (final depressed in [false, true]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: l10n,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: HintButton(
+                key: ValueKey(depressed),
+                icon: Icons.lightbulb_outline,
+                onPressed: () {},
+                depressed: depressed,
+              ),
+            ),
+          ),
+        );
+        expect(
+          tester.getSemantics(find.byType(HintButton)),
+          isSemantics(label: 'Hint', isButton: true, isEnabled: !depressed),
+        );
+      }
+      semantics.dispose();
     });
   });
 }

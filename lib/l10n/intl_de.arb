@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-30 15:36:06.836687",
+    "@@last_modified": "2026-12-31 09:33:08.760584",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10102,5 +10102,7 @@
     "selectEmoji": "Wähle ein Emoji für dieses Wort",
     "practiceEmojiChoice": "Emoji-Auswahl",
     "practiceEmojiAllChosen": "Du hast bereits Emojis für diese Wörter ausgewählt",
-    "practiceSizeSlider": "Anzahl der Übungen"
+    "practiceSizeSlider": "Anzahl der Übungen",
+    "practiceChoiceCorrect": "Richtig",
+    "practiceChoiceIncorrect": "Falsch"
 }

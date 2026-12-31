@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-30 15:36:05.856120",
+    "@@last_modified": "2026-12-31 09:33:07.920518",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10418,5 +10418,7 @@
     "selectEmoji": "اختر رمزًا تعبيريًا لهذه الكلمة",
     "practiceEmojiChoice": "اختيار الرمز التعبيري",
     "practiceEmojiAllChosen": "لقد اخترت بالفعل رموزًا تعبيرية لهذه الكلمات",
-    "practiceSizeSlider": "عدد التمارين"
+    "practiceSizeSlider": "عدد التمارين",
+    "practiceChoiceCorrect": "صحيح",
+    "practiceChoiceIncorrect": "غير صحيح"
 }

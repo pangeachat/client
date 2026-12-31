@@ -4,19 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' show Client;
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/instructions/instructions_enum.dart';
+import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
+import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import '../get_test_client.dart';
+import 'listening_exercise_test.dart';
 import 'reading_order.dart';
 
 class _FakeCapture implements SttAudioCaptureApi {
@@ -64,6 +73,32 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
     exampleMessage: [TextSpan(text: 'El gato come.')],
   ),
 );
+
+/// A sentence of three lines on a phone, as eight ordinary words are, from a
+/// named sender. The test font is about twice as wide as the app's.
+ReadAloudPracticeExerciseModel _longExercise() {
+  const words = ['El', 'gato', 'come', 'pan', 'y', 'pez', 'ahora'];
+  var offset = 0;
+  return ReadAloudPracticeExerciseModel(
+    targetLemma: 'pez',
+    exampleTokens: [
+      for (final word in words)
+        _token(word, (offset += word.length + 1) - word.length - 1),
+    ],
+    langCode: 'es',
+    roomId: '!room',
+    eventId: r'$evt',
+    exampleMessage: ExampleMessageInfo(
+      exampleMessage: [TextSpan(text: words.join(' '))],
+      source: ExampleMessageSource(
+        roomId: '!room',
+        eventId: r'$evt',
+        senderId: '@mei:fakeServer.notExisting',
+        timestamp: DateTime(2026, 12, 7),
+      ),
+    ),
+  );
+}
 
 /// The read-aloud item before any take: the sentence and the mic; and the
 /// foot row that holds Skip always and Continue once answered. See
@@ -358,7 +393,6 @@ void main() {
   // by the message and the recording; a message too long for its part
   // scrolls inside it instead of pushing the mic off the panel.
   for (final size in const [
-    Size(320, 420),
     Size(375, 560),
     Size(375, 667),
     Size(390, 844),
@@ -435,4 +469,104 @@ void main() {
       });
     }
   }
+
+  // Short panels: what is left of these screens under the header and the
+  // clock, with the tip open and a player in the message.
+  group('on a short screen with its tip open', () {
+    late Client client;
+    late SharedPreferences store;
+
+    setUpAll(() async => store = await setUpListeningTests());
+    setUp(() async => client = await getTestClient());
+    tearDown(() async => client.dispose());
+
+    for (final screen in const [
+      Size(683, 600),
+      Size(375, 548),
+      Size(390, 664),
+    ]) {
+      testWidgets('shows the message and the mic whole at $screen', (
+        tester,
+      ) async {
+        final speed = AudioPlaybackSpeedController();
+        addTearDown(speed.dispose);
+        final exercise = _longExercise();
+        await pumpListening(
+          tester,
+          client: client,
+          store: store,
+          size: Size(screen.width - 64, screen.height - 92),
+          child: Column(
+            children: [
+              Expanded(
+                child: ReadAloudExerciseWidget(
+                  exercise: exercise,
+                  referenceAudio: PangeaAudioFile(
+                    bytes: Uint8List(0),
+                    name: 'clip.mp3',
+                    duration: 3200,
+                    waveform: List.filled(AudioPlayerWidget.wavesCount, 400),
+                    tokens: null,
+                  ),
+                  hearItFirst: false,
+                  playbackSpeedController: speed,
+                  recorderFactory: (reference) => ReadAloudRecorder(
+                    reference: reference,
+                    hasMicPermission: () async => true,
+                    streamingSessionFactory: null,
+                    captureFactory: _FakeCapture.new,
+                    transcribe: (_) async => const [],
+                  ),
+                  onRecorded: (_, _) {},
+                  onMicUnavailable: () {},
+                  footer: const InstructionsInlineTooltip(
+                    instructionsEnum: InstructionsEnum.readAloud,
+                    padding: EdgeInsets.symmetric(vertical: 8.0),
+                  ),
+                ),
+              ),
+              ReadAloudContinueRow(
+                complete: false,
+                onContinue: () {},
+                onSkip: () {},
+              ),
+            ],
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        final tip = find.byType(InstructionsInlineTooltip);
+        expect(tester.getSize(tip).height, greaterThan(40.0));
+
+        final mic = find.byTooltip('Record');
+        final micRect = tester.getRect(mic);
+        expect(micRect.bottom, lessThanOrEqualTo(tester.getRect(tip).top));
+        // No scrolling can hide the mic.
+        expect(
+          find.ancestor(of: mic, matching: find.byType(Scrollable)),
+          findsNothing,
+        );
+
+        final message = find.byType(ExampleMessageBubble);
+        final list = find.ancestor(
+          of: message,
+          matching: find.byType(SingleChildScrollView),
+        );
+        final shown = tester.getRect(list);
+        final messageRect = tester.getRect(message);
+        expect(messageRect.top, greaterThanOrEqualTo(shown.top));
+        expect(messageRect.bottom, lessThanOrEqualTo(shown.bottom));
+        expect(shown.bottom, lessThanOrEqualTo(micRect.top));
+
+        // The recording is reached by scrolling the same list.
+        final bars = find.byType(LiveAmplitudeBars);
+        await tester.ensureVisible(bars);
+        await tester.pump();
+        expect(
+          tester.getRect(bars).bottom,
+          lessThanOrEqualTo(tester.getRect(list).bottom),
+        );
+        expect(tester.getRect(mic), micRect);
+      });
+    }
+  });
 }

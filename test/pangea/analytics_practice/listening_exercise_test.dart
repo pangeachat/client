@@ -200,6 +200,52 @@ void main() {
     });
   }
 
+  testWidgets('the play button is named', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpListening(tester, client: client, store: store);
+    // The clip is playing.
+    expect(find.bySemanticsLabel('Pause'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets("the last word's message leaves with it, and one word's stays "
+      'through a rebuild', (tester) async {
+    final first = otherExercises['meaning']!;
+    final next = VocabMeaningPracticeExerciseModel(
+      tokens: [_tokens[3]],
+      langCode: 'zh',
+      multipleChoiceContent: first.multipleChoiceContent,
+    );
+    Future<void> show(
+      MultipleChoicePracticeExerciseModel exercise,
+      Future<ExampleMessageInfo?> message,
+    ) => pumpListening(
+      tester,
+      client: client,
+      store: store,
+      child: AnalyticsPracticeExerciseContent(
+        analyticsPracticeExercise: exercise,
+        showHint: false,
+        exampleMessage: message,
+        playbackSpeedController: AudioPlaybackSpeedController(),
+        isComplete: false,
+      ),
+    );
+    final message = find.byType(ExampleMessageWords);
+    await show(first, Future.value(_message(_learnerId)));
+    expect(message, findsOneWidget);
+    // Each rebuild asks for the message again.
+    await show(first, Completer<ExampleMessageInfo?>().future);
+    expect(message, findsOneWidget);
+
+    await show(next, Completer<ExampleMessageInfo?>().future);
+    expect(message, findsNothing);
+    expect(
+      tester.getSize(find.byKey(exampleMessageSlotKey)).height,
+      greaterThanOrEqualTo(100.0),
+    );
+  });
+
   testWidgets('a message whose sender was not recorded has no avatar', (
     tester,
   ) async {
@@ -437,10 +483,11 @@ Future<void> pumpListening(
   required SharedPreferences store,
   Brightness brightness = Brightness.light,
   String? senderId = '@mei:fakeServer.notExisting',
+  Size size = const Size(360, 740),
   Widget? child,
 }) async {
   tester.view.devicePixelRatio = 2.0;
-  tester.view.physicalSize = const Size(360, 740) * 2.0;
+  tester.view.physicalSize = size * 2.0;
   addTearDown(tester.view.reset);
 
   final practice = _ListeningPractice(senderId);

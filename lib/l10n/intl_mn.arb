@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-30 15:36:11.631213",
+    "@@last_modified": "2026-12-31 09:33:12.262131",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "Энэ үгэнд эможи сонгоно уу",
     "practiceEmojiChoice": "Эможи сонголт",
     "practiceEmojiAllChosen": "Та эдгээр үгэнд эможи сонгосон байна",
-    "practiceSizeSlider": "Дасгалын тоо"
+    "practiceSizeSlider": "Дасгалын тоо",
+    "practiceChoiceCorrect": "Зөв",
+    "practiceChoiceIncorrect": "Буруу"
 }

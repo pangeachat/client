@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:14.514004",
+    "@@last_modified": "2026-12-31 09:33:15.607791",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10207,5 +10207,7 @@
     "selectEmoji": "இந்த வார்த்தைக்கு ஒரு ஈமோஜியைத் தேர்ந்தெடுக்கவும்",
     "practiceEmojiChoice": "ஈமோஜி தேர்வு",
     "practiceEmojiAllChosen": "இந்த வார்த்தைகளுக்கு நீங்கள் ஏற்கனவே ஈமோஜிகளைத் தேர்ந்தெடுத்துவிட்டீர்கள்",
-    "practiceSizeSlider": "பயிற்சிகளின் எண்ணிக்கை"
+    "practiceSizeSlider": "பயிற்சிகளின் எண்ணிக்கை",
+    "practiceChoiceCorrect": "சரி",
+    "practiceChoiceIncorrect": "தவறு"
 }

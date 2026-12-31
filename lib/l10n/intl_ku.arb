@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-30 15:36:10.701824",
+    "@@last_modified": "2026-12-31 09:33:11.793267",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2769,5 +2769,7 @@
     "selectEmoji": "ئیمۆجییەک بۆ ئەم وشەیە هەڵبژێرە",
     "practiceEmojiChoice": "هەڵبژاردنی ئیمۆجی",
     "practiceEmojiAllChosen": "تۆ پێشتر ئیمۆجییەکانت بۆ ئەم وشانە هەڵبژاردووە",
-    "practiceSizeSlider": "ژمارەی ڕاهێنانەکان"
+    "practiceSizeSlider": "ژمارەی ڕاهێنانەکان",
+    "practiceChoiceCorrect": "ڕاستە",
+    "practiceChoiceIncorrect": "هەڵەیە"
 }
