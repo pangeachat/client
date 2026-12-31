@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -97,6 +99,70 @@ void main() {
         except: {_token('a').vocabConstructID},
       );
       expect([for (final w in words) w.token.lemma.text], ['b']);
+    });
+  });
+
+  group('picking from the ranking', () {
+    test('favours the top however long the list, and loses nothing', () {
+      final ranked = [for (var i = 0; i < 2000; i++) i];
+      final random = Random(1);
+      var weakest = 0;
+      for (var i = 0; i < 200; i++) {
+        final order = AnalyticsPracticeSessionRepo.pickByRank(
+          ranked,
+          isSuppressed: (_) => false,
+          random: random,
+        );
+        expect(order.toSet().length, ranked.length);
+        final session = order.take(10);
+        if (session.contains(0)) weakest++;
+        expect(session.every((n) => n < 200), isTrue);
+      }
+      expect(weakest, greaterThan(160));
+    });
+
+    test('words written correctly with help come last, however ranked', () {
+      ConstructUses used(String lemma, ConstructUseTypeEnum lastUse) =>
+          ConstructUses(
+            lemma: lemma,
+            constructType: ConstructTypeEnum.vocab,
+            category: 'NOUN',
+            uses: [
+              OneConstructUse(
+                useType: lastUse,
+                lemma: lemma,
+                constructType: ConstructTypeEnum.vocab,
+                metadata: ConstructUseMetaData(
+                  roomId: 'r1',
+                  timeStamp: DateTime.utc(2026, 12),
+                ),
+                category: 'NOUN',
+                form: lemma,
+                xp: lastUse.pointValue,
+              ),
+            ],
+          );
+      final words = [for (var i = 0; i < 40; i++) _word('w$i')];
+      final constructs = [
+        for (var i = 0; i < 40; i++)
+          used(
+            'w$i',
+            i == 2 || i == 10
+                ? ConstructUseTypeEnum.wa
+                : ConstructUseTypeEnum.ta,
+          ),
+      ];
+      for (var i = 0; i < 20; i++) {
+        final order = AnalyticsPracticeSessionRepo.pickVocabWords(
+          words,
+          constructs,
+        );
+        expect(order.length, 40);
+        expect(
+          [for (final w in order.skip(38)) w.token.lemma.text],
+          ['w2', 'w10'],
+        );
+      }
     });
   });
 
