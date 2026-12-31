@@ -1323,7 +1323,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-30 15:36:09.481847",
+    "@@last_modified": "2026-12-31 12:56:38.825714",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11054,5 +11054,7 @@
     "selectEmoji": "Selige un emoji pro iste parola",
     "practiceEmojiChoice": "Seliger de emoji",
     "practiceEmojiAllChosen": "Tu ha ja seligite emojis pro iste parolas",
-    "practiceSizeSlider": "Numero de exercitios"
+    "practiceSizeSlider": "Numero de exercitios",
+    "supportSendLeaveNotice": "Isto prende plus longe que usual. Tu pote clauder isto. Nos te informara si tu message non es inviate.",
+    "supportMessageNotSent": "Tu message al equipa de supporto non esseva inviate"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-30 15:36:14.436418",
+    "@@last_modified": "2026-12-31 12:56:43.128156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Pilih emoji pikeun kecap ieu",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Anjeun parantos milih emoji pikeun kecap-kecap ieu",
-    "practiceSizeSlider": "Jumlah latihan"
+    "practiceSizeSlider": "Jumlah latihan",
+    "supportSendLeaveNotice": "Ieu langkung lami tibatan biasana. Anjeun tiasa nutup ieu. Kami bakal ngawartosan upami pesen anjeun henteu dikirim.",
+    "supportMessageNotSent": "Pesen anjeun ka tim dukungan henteu dikirim"
 }

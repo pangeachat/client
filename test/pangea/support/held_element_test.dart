@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -71,6 +73,24 @@ void main() {
       find.byType(Container),
     );
     expect(held, isNull);
+  });
+
+  testWidgets('a picture is outlined only when it has a label', (tester) async {
+    // The map is drawn as a grid of pictures without one.
+    final tile = await tester.runAsync(() {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawColor(Colors.blue, BlendMode.src);
+      return recorder.endRecording().toImage(40, 40);
+    });
+    addTearDown(tile!.dispose);
+    final picture = RawImage(image: tile, width: 40, height: 40);
+    expect(await heldAt(tester, picture, find.byType(RawImage)), isNull);
+    final labeled = await heldAt(
+      tester,
+      Semantics(label: 'Ana at the market', image: true, child: picture),
+      find.byType(RawImage),
+    );
+    expect(labeled!.bounds.size, const Size(40, 40));
   });
 
   testWidgets('an element that has gone keeps the place it had', (

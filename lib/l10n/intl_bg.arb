@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-30 15:36:05.739512",
+    "@@last_modified": "2026-12-31 12:56:36.172332",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Изберете емоджи за тази дума",
     "practiceEmojiChoice": "Избор на емоджи",
     "practiceEmojiAllChosen": "Вече сте избрали емоджита за тези думи",
-    "practiceSizeSlider": "Брой упражнения"
+    "practiceSizeSlider": "Брой упражнения",
+    "supportSendLeaveNotice": "Това отнема повече време от обичайното. Можете да затворите това. Ще ви уведомим, ако съобщението ви не бъде изпратено.",
+    "supportMessageNotSent": "Съобщението ви до екипа за поддръжка не беше изпратено"
 }

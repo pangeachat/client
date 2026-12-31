@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-30 15:36:06.040760",
+    "@@last_modified": "2026-12-31 12:56:36.879916",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "ለዚህ ቃል ገላጭ ምስል ይምረጡ",
     "practiceEmojiChoice": "የገላጭ ምስል ምርጫ",
     "practiceEmojiAllChosen": "ለእነዚህ ቃላት አስቀድመው ገላጭ ምስሎችን መርጠዋል",
-    "practiceSizeSlider": "የልምምዶች ብዛት"
+    "practiceSizeSlider": "የልምምዶች ብዛት",
+    "supportSendLeaveNotice": "ይህ ከተለመደው በላይ ጊዜ እየወሰደ ነው። ይህን መዝጋት ይችላሉ። መልዕክትዎ ካልተላከ እናሳውቅዎታለን።",
+    "supportMessageNotSent": "ለድጋፍ ቡድኑ የላኩት መልዕክት አልተላከም"
 }

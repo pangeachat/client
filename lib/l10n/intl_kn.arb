@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-30 15:36:10.422655",
+    "@@last_modified": "2026-12-31 12:56:39.252214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "ಈ ಪದಕ್ಕೆ ಎಮೋಜಿಯನ್ನು ಆರಿಸಿ",
     "practiceEmojiChoice": "ಎಮೋಜಿ ಆಯ್ಕೆ",
     "practiceEmojiAllChosen": "ಈ ಪದಗಳಿಗೆ ನೀವು ಈಗಾಗಲೇ ಎಮೋಜಿಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ್ದೀರಿ",
-    "practiceSizeSlider": "ವ್ಯಾಯಾಮಗಳ ಸಂಖ್ಯೆ"
+    "practiceSizeSlider": "ವ್ಯಾಯಾಮಗಳ ಸಂಖ್ಯೆ",
+    "supportSendLeaveNotice": "ಇದು ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ನೀವು ಇದನ್ನು ಮುಚ್ಚಬಹುದು. ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸದಿದ್ದರೆ ನಾವು ನಿಮಗೆ ತಿಳಿಸುತ್ತೇವೆ.",
+    "supportMessageNotSent": "ಬೆಂಬಲ ತಂಡಕ್ಕೆ ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಲಾಗಿಲ್ಲ"
 }

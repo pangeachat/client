@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 15:36:10.052974",
+    "@@last_modified": "2026-12-31 12:56:39.416406",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Pilih emoji kanggo tembung iki",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Sampeyan wis milih emoji kanggo tembung-tembung iki",
-    "practiceSizeSlider": "Cacahing gladhen"
+    "practiceSizeSlider": "Cacahing gladhen",
+    "supportSendLeaveNotice": "Iki luwih suwe tinimbang biasane. Sampeyan bisa nutup iki. Kita bakal ngandhani yen pesen sampeyan ora dikirim.",
+    "supportMessageNotSent": "Pesen sampeyan menyang tim dhukungan ora dikirim"
 }

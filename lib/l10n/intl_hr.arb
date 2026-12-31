@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 15:36:08.621953",
+    "@@last_modified": "2026-12-31 12:56:38.644659",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10557,5 +10557,7 @@
     "selectEmoji": "Odaberite emoji za ovu riječ",
     "practiceEmojiChoice": "Odabir emojija",
     "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
-    "practiceSizeSlider": "Broj vježbi"
+    "practiceSizeSlider": "Broj vježbi",
+    "supportSendLeaveNotice": "Ovo traje duže nego obično. Možete zatvoriti. Obavijestit ćemo vas ako vaša poruka ne bude poslana.",
+    "supportMessageNotSent": "Vaša poruka timu za podršku nije poslana"
 }

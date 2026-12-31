@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:08.597217",
+    "@@last_modified": "2026-12-31 12:56:38.083119",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11032,5 +11032,7 @@
     "selectEmoji": "בחר אימוג'י למילה זו",
     "practiceEmojiChoice": "בחירת אימוג'י",
     "practiceEmojiAllChosen": "כבר בחרת אימוג'י למילים אלה",
-    "practiceSizeSlider": "מספר התרגילים"
+    "practiceSizeSlider": "מספר התרגילים",
+    "supportSendLeaveNotice": "זה לוקח יותר זמן מהרגיל. אפשר לסגור את זה. נודיע לך אם ההודעה שלך לא תישלח.",
+    "supportMessageNotSent": "ההודעה שלך לצוות התמיכה לא נשלחה"
 }

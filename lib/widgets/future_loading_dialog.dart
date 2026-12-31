@@ -8,6 +8,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
+import 'package:fluffychat/widgets/still_loading_exception.dart';
 
 /// Displays a loading dialog which reacts to the given [future]. The dialog
 /// will be dismissed and the value will be returned when the future completes.
@@ -32,10 +33,11 @@ Future<Result<T>> showFutureLoadingDialog<T>({
   String? Function()? onSuccess,
   VoidCallback? onDismiss,
   bool popOnSuccess = true,
-  // Whether Back closes the dialog while the future still runs. Closing it
-  // does not stop the future and returns an error, so turn this off for a send
-  // that must not be repeated on that answer.
-  bool canCloseWhileLoading = true,
+  // For a send that must not be repeated by accident. The dialog cannot be
+  // closed at first. When the wait gets long it shows this notice and can be
+  // left: the future goes on, the answer is a [StillLoadingException], and the
+  // caller tells the user how it ended.
+  String? leaveNotice,
   // Pangea#
 }) async {
   assert(
@@ -93,12 +95,17 @@ Future<Result<T>> showFutureLoadingDialog<T>({
       onDismiss: onDismiss,
       onSuccess: onSuccess,
       popOnSuccess: true,
-      canCloseWhileLoading: canCloseWhileLoading,
+      leaveNotice: leaveNotice,
       // Pangea#
     ),
   );
   return result ??
-      Result.error(Exception('FutureDialog canceled'), StackTrace.current);
+      Result.error(
+        leaveNotice != null && !resultFuture.isComplete
+            ? const StillLoadingException()
+            : Exception('FutureDialog canceled'),
+        StackTrace.current,
+      );
 }
 
 class LoadingDialog<T> extends StatefulWidget {
@@ -114,7 +121,7 @@ class LoadingDialog<T> extends StatefulWidget {
   final String? Function()? onSuccess;
   final VoidCallback? onDismiss;
   final bool popOnSuccess;
-  final bool canCloseWhileLoading;
+  final String? leaveNotice;
   // Pangea#
 
   const LoadingDialog({
@@ -131,9 +138,13 @@ class LoadingDialog<T> extends StatefulWidget {
     this.onSuccess,
     this.onDismiss,
     this.popOnSuccess = true,
-    this.canCloseWhileLoading = true,
+    this.leaveNotice,
     // Pangea#
   });
+
+  /// When a wait with a [leaveNotice] can be left: inside the 10 seconds of
+  /// ui-standard.instructions.md, counting the delay before the dialog shows.
+  static const Duration leaveAfter = Duration(seconds: 9);
 
   @override
   LoadingDialogState<T> createState() => LoadingDialogState<T>();
@@ -145,6 +156,8 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
   // #Pangea
   Object? _result;
   String? _successMessage;
+  Timer? _leaveTimer;
+  bool _canLeave = false;
   // Pangea#
   String? _status;
   StreamSubscription<String>? _statusSubscription;
@@ -154,6 +167,7 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
   void dispose() {
     _statusSubscription?.cancel();
     _statusDebounce?.cancel();
+    _leaveTimer?.cancel();
     super.dispose();
   }
 
@@ -176,6 +190,12 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
     super.initState();
     _statusSubscription = widget.onStatusStream?.listen(_onStatus);
     // #Pangea
+    if (widget.leaveNotice != null) {
+      _leaveTimer = Timer(
+        LoadingDialog.leaveAfter,
+        () => setState(() => _canLeave = true),
+      );
+    }
     // widget.future.then(
     //   (result) => Navigator.of(context).pop<Result<T>>(Result.value(result)),
     //   onError: (e, s) => setState(() {
@@ -224,12 +244,15 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
   Widget build(BuildContext context) {
     final exception = this.exception;
     // #Pangea
+    final isLeavable =
+        _canLeave && exception == null && _successMessage == null;
     // final titleLabel = exception != null
     //     ? exception.toLocalizedString(context, widget.exceptionContext)
     //     : widget.title ?? L10n.of(context).loadingPleaseWait;
     final titleLabel = exception != null
         ? exception.toLocalizedString(context, widget.exceptionContext)
         : _successMessage ??
+              (isLeavable ? widget.leaveNotice : null) ??
               _status ??
               widget.title ??
               L10n.of(context).loadingPleaseWait;
@@ -285,15 +308,18 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
                     // read when the dialog opens, so the region only flips on once
                     // there is a result (WCAG 4.1.3, #7203).
                     child: Semantics(
-                      liveRegion: exception != null || _successMessage != null,
+                      liveRegion:
+                          exception != null ||
+                          _successMessage != null ||
+                          isLeavable,
                       child: Text(
                         titleLabel,
-                        maxLines: 4,
+                        maxLines: isLeavable ? null : 4,
                         // textAlign: exception == null ? TextAlign.left : null,
                         textAlign: exception == null && _successMessage == null
                             ? TextAlign.left
                             : null,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: isLeavable ? null : TextOverflow.ellipsis,
                       ),
                     ),
                     // Pangea#
@@ -321,6 +347,18 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
                 child: Text(L10n.of(context).close),
               ),
             ]
+          : isLeavable
+          ? [
+              AdaptiveDialogAction(
+                onPressed: () => Navigator.of(context).pop<Result<T>>(
+                  Result.error(
+                    const StillLoadingException(),
+                    StackTrace.current,
+                  ),
+                ),
+                child: Text(L10n.of(context).close),
+              ),
+            ]
           : exception == null
           ? widget.onDismiss != null
                 ? [
@@ -345,7 +383,8 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
     );
     return PopScope(
       canPop:
-          widget.canCloseWhileLoading ||
+          widget.leaveNotice == null ||
+          isLeavable ||
           exception != null ||
           _successMessage != null,
       child: dialog,

@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-30 15:36:12.971626",
+    "@@last_modified": "2026-12-31 12:56:42.040656",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "ਇਸ ਸ਼ਬਦ ਲਈ ਇੱਕ ਇਮੋਜੀ ਚੁਣੋ",
     "practiceEmojiChoice": "ਇਮੋਜੀ ਦੀ ਚੋਣ",
     "practiceEmojiAllChosen": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਹਨਾਂ ਸ਼ਬਦਾਂ ਲਈ ਇਮੋਜੀ ਚੁਣ ਚੁੱਕੇ ਹੋ",
-    "practiceSizeSlider": "ਅਭਿਆਸਾਂ ਦੀ ਗਿਣਤੀ"
+    "practiceSizeSlider": "ਅਭਿਆਸਾਂ ਦੀ ਗਿਣਤੀ",
+    "supportSendLeaveNotice": "ਇਸ ਵਿੱਚ ਆਮ ਨਾਲੋਂ ਵੱਧ ਸਮਾਂ ਲੱਗ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਜੇਕਰ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।",
+    "supportMessageNotSent": "ਸਹਾਇਤਾ ਟੀਮ ਨੂੰ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 15:36:09.431791",
+    "@@last_modified": "2026-12-31 12:56:39.207472",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
     "practiceEmojiChoice": "Էմոջիի ընտրություն",
     "practiceEmojiAllChosen": "Դուք արդեն ընտրել եք էմոջիներ այս բառերի համար",
-    "practiceSizeSlider": "Վարժությունների քանակը"
+    "practiceSizeSlider": "Վարժությունների քանակը",
+    "supportSendLeaveNotice": "Սա սովորականից ավելի երկար է տևում։ Կարող եք փակել այն։ Մենք կտեղեկացնենք ձեզ, եթե ձեր հաղորդագրությունը չուղարկվի։",
+    "supportMessageNotSent": "Ձեր հաղորդագրությունը աջակցման թիմին չուղարկվեց"
 }

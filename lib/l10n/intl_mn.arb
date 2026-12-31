@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-30 15:36:11.631213",
+    "@@last_modified": "2026-12-31 12:56:41.104756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Энэ үгэнд эможи сонгоно уу",
     "practiceEmojiChoice": "Эможи сонголт",
     "practiceEmojiAllChosen": "Та эдгээр үгэнд эможи сонгосон байна",
-    "practiceSizeSlider": "Дасгалын тоо"
+    "practiceSizeSlider": "Дасгалын тоо",
+    "supportSendLeaveNotice": "Энэ нь ердийнхөөс удаан үргэлжилж байна. Та үүнийг хааж болно. Хэрэв таны мессеж илгээгдээгүй бол бид танд мэдэгдэх болно.",
+    "supportMessageNotSent": "Таны дэмжлэгийн багт илгээсэн мессеж илгээгдээгүй байна"
 }

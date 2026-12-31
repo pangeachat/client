@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 15:36:09.303669",
+    "@@last_modified": "2026-12-31 12:56:38.708052",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10227,5 +10227,7 @@
     "selectEmoji": "Válassz emojit ehhez a szóhoz",
     "practiceEmojiChoice": "Emoji választás",
     "practiceEmojiAllChosen": "Már választottál emojit ezekhez a szavakhoz",
-    "practiceSizeSlider": "Gyakorlatok száma"
+    "practiceSizeSlider": "Gyakorlatok száma",
+    "supportSendLeaveNotice": "Ez a szokásosnál tovább tart. Bezárhatja. Értesítjük, ha az üzenetét nem sikerült elküldeni.",
+    "supportMessageNotSent": "Az üzenetét nem sikerült elküldeni a támogatási csapatnak"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:06.780352",
+    "@@last_modified": "2026-12-31 12:56:36.153485",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10251,5 +10251,7 @@
     "selectEmoji": "Tria un emoji per a aquesta paraula",
     "practiceEmojiChoice": "Elecció d'emoji",
     "practiceEmojiAllChosen": "Ja has triat emojis per a aquestes paraules",
-    "practiceSizeSlider": "Nombre d'exercicis"
+    "practiceSizeSlider": "Nombre d'exercicis",
+    "supportSendLeaveNotice": "Això està trigant més del normal. Pots tancar-ho. T'avisarem si el teu missatge no s'envia.",
+    "supportMessageNotSent": "El teu missatge a l'equip de suport no s'ha enviat"
 }

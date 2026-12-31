@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-30 15:36:10.510956",
+    "@@last_modified": "2026-12-31 12:56:39.733600",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Бұл сөз үшін эмодзи таңдаңыз",
     "practiceEmojiChoice": "Эмодзи таңдау",
     "practiceEmojiAllChosen": "Бұл сөздер үшін эмодзилерді таңдап қойдыңыз",
-    "practiceSizeSlider": "Жаттығулар саны"
+    "practiceSizeSlider": "Жаттығулар саны",
+    "supportSendLeaveNotice": "Бұл әдеттегіден ұзағырақ уақыт алуда. Сіз мұны жаба аласыз. Хабарламаңыз жіберілмесе, біз сізге хабарлаймыз.",
+    "supportMessageNotSent": "Қолдау көрсету тобына жіберген хабарламаңыз жіберілмеді"
 }

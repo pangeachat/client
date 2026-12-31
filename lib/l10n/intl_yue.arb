@@ -1223,7 +1223,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-30 15:36:15.764239",
+    "@@last_modified": "2026-12-31 12:56:44.330989",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11075,5 +11075,7 @@
     "selectEmoji": "揀個表情符號畀呢個字",
     "practiceEmojiChoice": "表情符號選擇",
     "practiceEmojiAllChosen": "你已經揀晒呢啲字嘅表情符號",
-    "practiceSizeSlider": "練習題數量"
+    "practiceSizeSlider": "練習題數量",
+    "supportSendLeaveNotice": "時間比平時耐咗啲。你可以閂咗佢。如果訊息發送唔到，我哋會通知你。",
+    "supportMessageNotSent": "你傳送畀支援團隊嘅訊息發送唔到"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 15:36:12.660447",
+    "@@last_modified": "2026-12-31 12:56:41.828292",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Sankhani emoji ya mawu awa",
     "practiceEmojiChoice": "Kusankha emoji",
     "practiceEmojiAllChosen": "Mwasankha kale ma emoji a mawu awa",
-    "practiceSizeSlider": "Chiwerengero cha zochita"
+    "practiceSizeSlider": "Chiwerengero cha zochita",
+    "supportSendLeaveNotice": "Izi zikuchitika mochedwa kuposa nthawi zonse. Mutha kutseka izi. Tidzakuuzani ngati uthenga wanu sunatumizidwe.",
+    "supportMessageNotSent": "Uthenga wanu ku gulu lothandizira sunatumizidwe"
 }

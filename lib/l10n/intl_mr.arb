@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-30 15:36:12.004427",
+    "@@last_modified": "2026-12-31 12:56:40.896419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "या शब्दासाठी इमोजी निवडा",
     "practiceEmojiChoice": "इमोजी निवड",
     "practiceEmojiAllChosen": "तुम्ही या शब्दांसाठी आधीच इमोजी निवडले आहेत",
-    "practiceSizeSlider": "व्यायामांची संख्या"
+    "practiceSizeSlider": "व्यायामांची संख्या",
+    "supportSendLeaveNotice": "याला नेहमीपेक्षा जास्त वेळ लागत आहे. तुम्ही हे बंद करू शकता. तुमचा संदेश पाठवला गेला नाही तर आम्ही तुम्हाला कळवू.",
+    "supportMessageNotSent": "तुमचा सपोर्ट टीमला पाठवलेला संदेश पाठवला गेला नाही"
 }

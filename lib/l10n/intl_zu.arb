@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-30 15:36:16.375272",
+    "@@last_modified": "2026-12-31 12:56:44.789440",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Khetha i-emoji yaleli gama",
     "practiceEmojiChoice": "Ukukhetha i-emoji",
     "practiceEmojiAllChosen": "Usuvele ukhethe ama-emoji alawa magama",
-    "practiceSizeSlider": "Inani lezivivinyo"
+    "practiceSizeSlider": "Inani lezivivinyo",
+    "supportSendLeaveNotice": "Lokhu kuthatha isikhathi eside kunokujwayelekile. Ungakuvala lokhu. Sizokwazisa uma umlayezo wakho ungathunyelwanga.",
+    "supportMessageNotSent": "Umlayezo wakho oya eqenjini losekelo awuthunyelwanga"
 }

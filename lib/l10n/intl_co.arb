@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-30 15:36:06.799704",
+    "@@last_modified": "2026-12-31 12:56:36.879004",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Sceglite un emoji per sta parolla",
     "practiceEmojiChoice": "Scelta di l'emoji",
     "practiceEmojiAllChosen": "Avete digià sceltu l'emoji per ste parolle",
-    "practiceSizeSlider": "Numaru d'esercizii"
+    "practiceSizeSlider": "Numaru d'esercizii",
+    "supportSendLeaveNotice": "Ci vole più tempu chè di solitu. Pudete chjode. Vi diceremu s'ellu ùn hè micca statu mandatu u vostru messagiu.",
+    "supportMessageNotSent": "U vostru messagiu à a squadra di supportu ùn hè micca statu mandatu"
 }

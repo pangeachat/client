@@ -36,7 +36,9 @@ class HeldElement {
         continue;
       }
       if (_isElement(target)) return HeldElement._(target, screen);
-      if (target is RenderParagraph || target is RenderImage) text ??= target;
+      // Not a picture: one that says something has a label, and the map is
+      // drawn as a grid of them.
+      if (target is RenderParagraph) text ??= target;
     }
     return text == null ? null : HeldElement._(text, screen);
   }

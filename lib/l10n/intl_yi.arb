@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 15:36:16.028760",
+    "@@last_modified": "2026-12-31 12:56:44.676020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
     "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",
     "practiceEmojiAllChosen": "איר האָט שוין אויסגעקליבן עמאָדזשיס פֿאַר די ווערטער",
-    "practiceSizeSlider": "צאָל איבונגען"
+    "practiceSizeSlider": "צאָל איבונגען",
+    "supportSendLeaveNotice": "דאָס נעמט לענגער ווי געוויינטלעך. איר קענט דאָס פאַרמאַכן. מיר וועלן אייך זאָגן אויב אייער מעסעדזש איז נישט געשיקט געוואָרן.",
+    "supportMessageNotSent": "אייער מעסעדזש צו דער שטיץ-קאָמאַנדע איז נישט געשיקט געוואָרן"
 }

@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-30 15:36:15.395999",
+    "@@last_modified": "2026-12-31 12:56:44.116020",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10128,5 +10128,7 @@
     "selectEmoji": "Bu soʻz uchun emojini tanlang",
     "practiceEmojiChoice": "Emoji tanlovi",
     "practiceEmojiAllChosen": "Bu soʻzlar uchun emojilarni allaqachon tanlagansiz",
-    "practiceSizeSlider": "Mashqlar soni"
+    "practiceSizeSlider": "Mashqlar soni",
+    "supportSendLeaveNotice": "Bu odatdagidan koʻproq vaqt olmoqda. Siz buni yopishingiz mumkin. Agar xabaringiz yuborilmasa, sizga xabar beramiz.",
+    "supportMessageNotSent": "Qoʻllab-quvvatlash jamoasiga yuborgan xabaringiz yuborilmadi"
 }

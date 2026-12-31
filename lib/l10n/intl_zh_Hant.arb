@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:16.047817",
+    "@@last_modified": "2026-12-31 12:56:44.307924",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10230,5 +10230,7 @@
     "selectEmoji": "為這個單字挑選一個表情符號",
     "practiceEmojiChoice": "表情符號選擇",
     "practiceEmojiAllChosen": "您已為這些單字挑選了表情符號",
-    "practiceSizeSlider": "練習數量"
+    "practiceSizeSlider": "練習數量",
+    "supportSendLeaveNotice": "這比平常花費更長的時間。您可以關閉此視窗。如果您的訊息未送出，我們會通知您。",
+    "supportMessageNotSent": "您傳送給支援團隊的訊息未送出"
 }

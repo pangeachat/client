@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-30 15:36:11.346817",
+    "@@last_modified": "2026-12-31 12:56:40.565504",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Изберете емоџи за овој збор",
     "practiceEmojiChoice": "Избор на емоџи",
     "practiceEmojiAllChosen": "Веќе избравте емоџи за овие зборови",
-    "practiceSizeSlider": "Број на вежби"
+    "practiceSizeSlider": "Број на вежби",
+    "supportSendLeaveNotice": "Ова трае подолго од вообичаено. Можете да го затворите. Ќе ве известиме ако вашата порака не е испратена.",
+    "supportMessageNotSent": "Вашата порака до тимот за поддршка не беше испратена"
 }

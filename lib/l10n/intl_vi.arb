@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:15.333676",
+    "@@last_modified": "2026-12-31 12:56:44.044578",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7475,5 +7475,7 @@
     "selectEmoji": "Chọn một biểu tượng cảm xúc cho từ này",
     "practiceEmojiChoice": "Lựa chọn biểu tượng cảm xúc",
     "practiceEmojiAllChosen": "Bạn đã chọn biểu tượng cảm xúc cho những từ này rồi",
-    "practiceSizeSlider": "Số lượng bài tập"
+    "practiceSizeSlider": "Số lượng bài tập",
+    "supportSendLeaveNotice": "Việc này đang mất nhiều thời gian hơn bình thường. Bạn có thể đóng cửa sổ này. Chúng tôi sẽ thông báo cho bạn nếu tin nhắn của bạn không được gửi.",
+    "supportMessageNotSent": "Tin nhắn của bạn gửi đến đội ngũ hỗ trợ chưa được gửi"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:13.032487",
+    "@@last_modified": "2026-12-31 12:56:42.071069",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11062,5 +11062,7 @@
     "selectEmoji": "Escolha um emoji para esta palavra",
     "practiceEmojiChoice": "Escolha de emoji",
     "practiceEmojiAllChosen": "Você já escolheu emojis para estas palavras",
-    "practiceSizeSlider": "Número de exercícios"
+    "practiceSizeSlider": "Número de exercícios",
+    "supportSendLeaveNotice": "Isto está a demorar mais do que o habitual. Pode fechar. Iremos avisá-lo se a sua mensagem não for enviada.",
+    "supportMessageNotSent": "A sua mensagem para a equipa de suporte não foi enviada"
 }

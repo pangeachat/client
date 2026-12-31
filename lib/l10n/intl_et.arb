@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-30 15:36:07.878846",
+    "@@last_modified": "2026-12-31 12:56:37.406690",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10121,5 +10121,7 @@
     "selectEmoji": "Vali sellele sõnale emotikon",
     "practiceEmojiChoice": "Emotikoni valik",
     "practiceEmojiAllChosen": "Oled nendele sõnadele juba emotikonid valinud",
-    "practiceSizeSlider": "Harjutuste arv"
+    "practiceSizeSlider": "Harjutuste arv",
+    "supportSendLeaveNotice": "See võtab tavapärasest kauem aega. Võite selle sulgeda. Anname teile teada, kui teie sõnumit ei saadeta.",
+    "supportMessageNotSent": "Teie sõnumit tugimeeskonnale ei saadetud"
 }

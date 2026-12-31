@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 15:36:13.685754",
+    "@@last_modified": "2026-12-31 12:56:42.597815",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11063,5 +11063,7 @@
     "selectEmoji": "Vyberte emoji pre toto slovo",
     "practiceEmojiChoice": "Výber emoji",
     "practiceEmojiAllChosen": "Pre tieto slová ste už vybrali emoji",
-    "practiceSizeSlider": "Počet cvičení"
+    "practiceSizeSlider": "Počet cvičení",
+    "supportSendLeaveNotice": "Trvá to dlhšie než zvyčajne. Môžete to zavrieť. Ak sa vaša správa neodošle, dáme vám vedieť.",
+    "supportMessageNotSent": "Vaša správa tímu podpory nebola odoslaná"
 }

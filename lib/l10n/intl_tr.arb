@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-30 15:36:15.158938",
+    "@@last_modified": "2026-12-31 12:56:43.579773",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10422,5 +10422,7 @@
     "selectEmoji": "Bu kelime için bir emoji seçin",
     "practiceEmojiChoice": "Emoji seçimi",
     "practiceEmojiAllChosen": "Bu kelimeler için zaten emoji seçtiniz",
-    "practiceSizeSlider": "Alıştırma sayısı"
+    "practiceSizeSlider": "Alıştırma sayısı",
+    "supportSendLeaveNotice": "Bu işlem normalden uzun sürüyor. Kapatabilirsiniz. Mesajınız gönderilmezse size bildireceğiz.",
+    "supportMessageNotSent": "Destek ekibine gönderdiğiniz mesaj gönderilemedi"
 }

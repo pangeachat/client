@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-30 15:36:15.389017",
+    "@@last_modified": "2026-12-31 12:56:43.856530",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "اس لفظ کے لیے ایک ایموجی منتخب کریں",
     "practiceEmojiChoice": "ایموجی کا انتخاب",
     "practiceEmojiAllChosen": "آپ پہلے ہی ان الفاظ کے لیے ایموجیز منتخب کر چکے ہیں",
-    "practiceSizeSlider": "مشقوں کی تعداد"
+    "practiceSizeSlider": "مشقوں کی تعداد",
+    "supportSendLeaveNotice": "اس میں معمول سے زیادہ وقت لگ رہا ہے۔ آپ اسے بند کر سکتے ہیں۔ اگر آپ کا پیغام نہیں بھیجا گیا تو ہم آپ کو بتائیں گے۔",
+    "supportMessageNotSent": "سپورٹ ٹیم کو آپ کا پیغام نہیں بھیجا گیا"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-30 15:36:07.668622",
+    "@@last_modified": "2026-12-31 12:56:37.925583",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10476,5 +10476,7 @@
     "selectEmoji": "Choisissez un émoji pour ce mot",
     "practiceEmojiChoice": "Choix d'émoji",
     "practiceEmojiAllChosen": "Vous avez déjà choisi des émojis pour ces mots",
-    "practiceSizeSlider": "Nombre d'exercices"
+    "practiceSizeSlider": "Nombre d'exercices",
+    "supportSendLeaveNotice": "Cela prend plus de temps que d'habitude. Vous pouvez fermer cette fenêtre. Nous vous informerons si votre message n'est pas envoyé.",
+    "supportMessageNotSent": "Votre message à l'équipe d'assistance n'a pas été envoyé"
 }

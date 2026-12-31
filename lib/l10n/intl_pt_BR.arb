@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:13.061316",
+    "@@last_modified": "2026-12-31 12:56:41.916400",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,7 @@
     "selectEmoji": "Escolha um emoji para esta palavra",
     "practiceEmojiChoice": "Escolha de emoji",
     "practiceEmojiAllChosen": "Você já escolheu emojis para estas palavras",
-    "practiceSizeSlider": "Número de exercícios"
+    "practiceSizeSlider": "Número de exercícios",
+    "supportSendLeaveNotice": "Isso está demorando mais do que o normal. Você pode fechar. Avisaremos se sua mensagem não for enviada.",
+    "supportMessageNotSent": "Sua mensagem para a equipe de suporte não foi enviada"
 }

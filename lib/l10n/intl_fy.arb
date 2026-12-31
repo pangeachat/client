@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 15:36:07.825585",
+    "@@last_modified": "2026-12-31 12:56:37.811042",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Kies in emoji foar dit wurd",
     "practiceEmojiChoice": "Emoji-kar",
     "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
-    "practiceSizeSlider": "Oantal oefeningen"
+    "practiceSizeSlider": "Oantal oefeningen",
+    "supportSendLeaveNotice": "Dit duorret langer as gewoanlik. Jo kinne dit slute. Wy sille jo fertelle as jo berjocht net ferstjoerd is.",
+    "supportMessageNotSent": "Jo berjocht oan it supportteam is net ferstjoerd"
 }

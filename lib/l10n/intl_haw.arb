@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-30 15:36:08.590995",
+    "@@last_modified": "2026-12-31 12:56:38.430105",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "E koho i kahi emoji no kēia huaʻōlelo",
     "practiceEmojiChoice": "Koho emoji",
     "practiceEmojiAllChosen": "Ua koho mua ʻoe i nā emoji no kēia mau huaʻōlelo",
-    "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa"
+    "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa",
+    "supportSendLeaveNotice": "Ke lōʻihi aʻe nei kēia ma mua o ka maʻamau. Hiki iā ʻoe ke pani i kēia. E haʻi mākou iā ʻoe inā ʻaʻole i hoʻouna ʻia kāu leka.",
+    "supportMessageNotSent": "ʻAʻole i hoʻouna ʻia kāu leka i ka hui kākoʻo"
 }

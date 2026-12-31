@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-30 15:36:13.076658",
+    "@@last_modified": "2026-12-31 12:56:41.966226",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "ଏହି ଶବ୍ଦ ପାଇଁ ଏକ ଇମୋଜି ବାଛନ୍ତୁ",
     "practiceEmojiChoice": "ଇମୋଜି ପସନ୍ଦ",
     "practiceEmojiAllChosen": "ଆପଣ ଏହି ଶବ୍ଦଗୁଡ଼ିକ ପାଇଁ ପୂର୍ବରୁ ଇମୋଜି ବାଛିସାରିଛନ୍ତି",
-    "practiceSizeSlider": "ବ୍ୟାୟାମ ସଂଖ୍ୟା"
+    "practiceSizeSlider": "ବ୍ୟାୟାମ ସଂଖ୍ୟା",
+    "supportSendLeaveNotice": "ଏହା ସାଧାରଣତଃ ଯେତିକି ସମୟ ନିଏ ତା'ଠାରୁ ଅଧିକ ସମୟ ନେଉଛି। ଆପଣ ଏହାକୁ ବନ୍ଦ କରିପାରିବେ। ଯଦି ଆପଣଙ୍କ ବାର୍ତ୍ତା ପଠା ନ ଯାଏ, ତେବେ ଆମେ ଆପଣଙ୍କୁ ଜଣାଇବୁ।",
+    "supportMessageNotSent": "ସପୋର୍ଟ ଟିମ୍‌କୁ ଆପଣଙ୍କ ବାର୍ତ୍ତା ପଠାଯାଇ ନାହିଁ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 15:36:10.391658",
+    "@@last_modified": "2026-12-31 12:56:39.803562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Pik wan emoji fɔ dis wɔd",
     "practiceEmojiChoice": "Emoji we yu pik",
     "practiceEmojiAllChosen": "Yu dɔn pik emojis fɔ dɛn wɔd dɛn ya",
-    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn"
+    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn",
+    "supportSendLeaveNotice": "Dis de tek lɔng pas di nɔmal tɛm. Yu kin klos dis. Wi go tɛl yu if yu mɛsej nɔ go.",
+    "supportMessageNotSent": "Yu mɛsej to di sɔpɔt tim nɔ go"
 }

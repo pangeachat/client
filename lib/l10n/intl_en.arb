@@ -7682,5 +7682,13 @@
     "askForPersonMessage": "I would like to talk to a person.",
     "@askForPersonMessage": {
         "description": "The chat message sent in the user's name when they press Ask for a person in the support chat."
+    },
+    "supportSendLeaveNotice": "This is taking longer than usual. You can close this. We will tell you if your message is not sent.",
+    "@supportSendLeaveNotice": {
+        "description": "Shown when sending a report or a message to support takes about 10 seconds. The message is a chat message inside the app, not an email. 'This' is a small dialog, not a page. The sending goes on after the user presses Close."
+    },
+    "supportMessageNotSent": "Your message to the support team was not sent",
+    "@supportMessageNotSent": {
+        "description": "Error shown when a report or a request for a person could not be sent to the support team after the user closed the wait. The message is a chat message inside the app, not an email."
     }
 }

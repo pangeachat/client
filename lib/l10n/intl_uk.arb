@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 15:36:15.046401",
+    "@@last_modified": "2026-12-31 12:56:43.897220",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,7 @@
     "selectEmoji": "Виберіть емодзі для цього слова",
     "practiceEmojiChoice": "Вибір емодзі",
     "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
-    "practiceSizeSlider": "Кількість вправ"
+    "practiceSizeSlider": "Кількість вправ",
+    "supportSendLeaveNotice": "Це триває довше, ніж зазвичай. Можете закрити. Ми повідомимо, якщо ваше повідомлення не буде надіслано.",
+    "supportMessageNotSent": "Ваше повідомлення команді підтримки не було надіслано"
 }

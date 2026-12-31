@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/support/report/report_issue_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -41,6 +42,7 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => showDialog<void>(
               context: context,
+              barrierDismissible: false,
               builder: (dialogContext) => ReportIssueDialog(
                 picture: picture,
                 pictureFailed: pictureFailed,
@@ -132,12 +134,13 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => showDialog<void>(
               context: context,
+              barrierDismissible: false,
               builder: (dialogContext) => ReportIssueDialog(
                 onSend: (_, _) async {
                   sends++;
                   final result = await showFutureLoadingDialog(
                     context: dialogContext,
-                    canCloseWhileLoading: false,
+                    leaveNotice: 'Slow',
                     future: () => server.future,
                   );
                   final arrived = result.isValue;
@@ -184,7 +187,7 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => showFutureLoadingDialog<void>(
               context: context,
-              canCloseWhileLoading: false,
+              leaveNotice: 'Slow',
               future: () async => throw Exception('offline'),
             ),
             child: const Text('open'),
@@ -203,6 +206,165 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(LoadingDialog<void>), findsNothing);
+  });
+
+  testWidgets('Escape closes the report, also once the picture is removed', (
+    tester,
+  ) async {
+    await open(tester, picture: picture);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReportIssueDialog), findsNothing);
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    final remove = find.ancestor(
+      of: find.text('Remove picture'),
+      matching: find.byWidgetPredicate((w) => w is TextButton),
+    );
+    Focus.of(tester.element(find.text('Remove picture'))).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(remove, findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReportIssueDialog), findsNothing);
+    expect(sent, isEmpty);
+  });
+
+  testWidgets('a screen reader hears the name of the dialog', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await open(tester);
+    expect(
+      tester.getSemantics(find.text('Report an issue')),
+      isSemantics(label: 'Report an issue', namesRoute: true, isHeader: true),
+    );
+    semantics.dispose();
+  });
+
+  group('a send that takes long', () {
+    late Completer<String> server;
+    late List<(String, Uint8List?)> sends;
+
+    Future<void> openAndSend(WidgetTester tester) async {
+      server = Completer();
+      sends = [];
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => const Scaffold(body: Text('App')),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          routerConfig: router,
+        ),
+      );
+      await tester.pumpAndSettle();
+      unawaited(
+        ReportIssueDialog.open(
+          router,
+          picture: picture,
+          send: (words, picture) {
+            sends.add((words, picture));
+            return server.future;
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Words');
+      await tester.pump();
+      await tester.tap(send);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    final notice = find.textContaining('longer than usual');
+    final leave = find.descendant(
+      of: find.byType(LoadingDialog<String>),
+      matching: find.text('Close'),
+    );
+
+    Future<void> leaveAfterTenSeconds(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 5));
+      expect(notice, findsNothing);
+      expect(leave, findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+      expect(notice, findsOneWidget);
+      await tester.tap(leave);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(LoadingDialog<String>), findsNothing);
+      expect(find.byType(ReportIssueDialog), findsNothing);
+    }
+
+    testWidgets('can be left, and says when it arrived', (tester) async {
+      await openAndSend(tester);
+      await leaveAfterTenSeconds(tester);
+      expect(find.byType(SnackBar), findsNothing);
+      server.complete('!support:server');
+      await tester.pumpAndSettle();
+      expect(find.text('Your report was sent to support'), findsOneWidget);
+      expect(sends, hasLength(1));
+    });
+
+    testWidgets('can be left with Back too', (tester) async {
+      await openAndSend(tester);
+      await tester.pump(const Duration(seconds: 10));
+      await tester.binding.handlePopRoute();
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(ReportIssueDialog), findsNothing);
+      server.complete('!support:server');
+      await tester.pumpAndSettle();
+      expect(find.text('Your report was sent to support'), findsOneWidget);
+    });
+
+    testWidgets('once left, a failure offers the same report again', (
+      tester,
+    ) async {
+      await openAndSend(tester);
+      await leaveAfterTenSeconds(tester);
+      server.completeError(Exception('offline'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Your message to the support team was not sent'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.text('Words'), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+
+      server = Completer()..complete('!support:server');
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(sends, [('Words', picture), ('Words', picture)]);
+      expect(find.byType(ReportIssueDialog), findsNothing);
+    });
+
+    testWidgets('a failure before it is left keeps the report open', (
+      tester,
+    ) async {
+      await openAndSend(tester);
+      await tester.pump(const Duration(seconds: 10));
+      server.completeError(Exception('offline'));
+      await tester.pumpAndSettle();
+      expect(notice, findsNothing);
+      await tester.tap(leave);
+      await tester.pumpAndSettle();
+      expect(find.text('Words'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+    });
   });
 
   testWidgets('says so when the picture could not be taken', (tester) async {

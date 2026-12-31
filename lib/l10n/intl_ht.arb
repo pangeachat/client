@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 15:36:09.206029",
+    "@@last_modified": "2026-12-31 12:56:38.650713",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Chwazi yon emoji pou mo sa a",
     "practiceEmojiChoice": "Chwa emoji",
     "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
-    "practiceSizeSlider": "Kantite egzèsis"
+    "practiceSizeSlider": "Kantite egzèsis",
+    "supportSendLeaveNotice": "Sa ap pran plis tan pase nòmal. Ou ka fèmen sa. N ap fè w konnen si mesaj ou a pa voye.",
+    "supportMessageNotSent": "Mesaj ou a pou ekip sipò a pa te voye"
 }

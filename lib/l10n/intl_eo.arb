@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.153719",
+    "@@last_modified": "2026-12-31 12:56:37.677037",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11063,5 +11063,7 @@
     "selectEmoji": "Elektu piktogramon por ĉi tiu vorto",
     "practiceEmojiChoice": "Elekto de piktogramo",
     "practiceEmojiAllChosen": "Vi jam elektis piktogramojn por ĉi tiuj vortoj",
-    "practiceSizeSlider": "Nombro de ekzercoj"
+    "practiceSizeSlider": "Nombro de ekzercoj",
+    "supportSendLeaveNotice": "Ĉi tio daŭras pli longe ol kutime. Vi povas fermi ĉi tion. Ni sciigos vin, se via mesaĝo ne estas sendita.",
+    "supportMessageNotSent": "Via mesaĝo al la subtena teamo ne estis sendita"
 }

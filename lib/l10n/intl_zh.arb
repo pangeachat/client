@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-30 15:36:15.907815",
+    "@@last_modified": "2026-12-31 12:56:44.209721",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,7 @@
     "selectEmoji": "为这个词选择一个表情符号",
     "practiceEmojiChoice": "表情符号选择",
     "practiceEmojiAllChosen": "您已经为这些词选择了表情符号",
-    "practiceSizeSlider": "练习数量"
+    "practiceSizeSlider": "练习数量",
+    "supportSendLeaveNotice": "这比平时要长。您可以关闭此窗口。如果您的消息未能发送，我们会通知您。",
+    "supportMessageNotSent": "您发给支持团队的消息未能发送"
 }

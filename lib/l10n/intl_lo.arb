@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 15:36:11.262006",
+    "@@last_modified": "2026-12-31 12:56:40.378380",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "ເລືອກອີໂມຈິສຳລັບຄຳສັບນີ້",
     "practiceEmojiChoice": "ການເລືອກອີໂມຈິ",
     "practiceEmojiAllChosen": "ທ່ານໄດ້ເລືອກອີໂມຈິສຳລັບຄຳສັບເຫຼົ່ານີ້ແລ້ວ",
-    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ"
+    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ",
+    "supportSendLeaveNotice": "ອັນນີ້ໃຊ້ເວລາດົນກວ່າປົກກະຕິ. ທ່ານສາມາດປິດອັນນີ້ໄດ້. ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຊາບຖ້າຂໍ້ຄວາມຂອງທ່ານບໍ່ຖືກສົ່ງ.",
+    "supportMessageNotSent": "ຂໍ້ຄວາມຂອງທ່ານຫາທີມງານຊ່ວຍເຫຼືອບໍ່ໄດ້ຖືກສົ່ງ"
 }

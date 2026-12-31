@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-30 15:36:06.148390",
+    "@@last_modified": "2026-12-31 12:56:36.142370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Bu söz üçün bir emoji seçin",
     "practiceEmojiChoice": "Emoji seçimi",
     "practiceEmojiAllChosen": "Bu sözlər üçün artıq emojilər seçmisiniz",
-    "practiceSizeSlider": "Məşqlərin sayı"
+    "practiceSizeSlider": "Məşqlərin sayı",
+    "supportSendLeaveNotice": "Bu, adətənkindən daha uzun çəkir. Bunu bağlaya bilərsiniz. Mesajınız göndərilməsə, sizə xəbər verəcəyik.",
+    "supportMessageNotSent": "Dəstək komandasına göndərdiyiniz mesaj göndərilmədi"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.767402",
+    "@@last_modified": "2026-12-31 12:56:37.091719",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10212,5 +10212,7 @@
     "selectEmoji": "یک اموجی برای این کلمه انتخاب کنید",
     "practiceEmojiChoice": "انتخاب اموجی",
     "practiceEmojiAllChosen": "شما قبلاً برای این کلمات اموجی انتخاب کرده‌اید",
-    "practiceSizeSlider": "تعداد تمرین‌ها"
+    "practiceSizeSlider": "تعداد تمرین‌ها",
+    "supportSendLeaveNotice": "این کار بیشتر از حد معمول طول می‌کشد. می‌توانید آن را ببندید. اگر پیام شما ارسال نشد، به شما اطلاع خواهیم داد.",
+    "supportMessageNotSent": "پیام شما به تیم پشتیبانی ارسال نشد"
 }

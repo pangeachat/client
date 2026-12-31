@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-30 15:36:14.567246",
+    "@@last_modified": "2026-12-31 12:56:43.232340",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Chagua emoji kwa neno hili",
     "practiceEmojiChoice": "Chaguo la emoji",
     "practiceEmojiAllChosen": "Tayari umechagua emoji kwa maneno haya",
-    "practiceSizeSlider": "Idadi ya mazoezi"
+    "practiceSizeSlider": "Idadi ya mazoezi",
+    "supportSendLeaveNotice": "Hii inachukua muda mrefu kuliko kawaida. Unaweza kufunga hii. Tutakujulisha ikiwa ujumbe wako haukutumwa.",
+    "supportMessageNotSent": "Ujumbe wako kwa timu ya usaidizi haukutumwa"
 }

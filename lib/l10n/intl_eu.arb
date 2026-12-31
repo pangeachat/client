@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-30 15:36:07.648540",
+    "@@last_modified": "2026-12-31 12:56:37.486888",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,7 @@
     "selectEmoji": "Aukeratu emoji bat hitz honetarako",
     "practiceEmojiChoice": "Emoji aukeraketa",
     "practiceEmojiAllChosen": "Dagoeneko aukeratu dituzu emojiak hitz hauetarako",
-    "practiceSizeSlider": "Ariketa kopurua"
+    "practiceSizeSlider": "Ariketa kopurua",
+    "supportSendLeaveNotice": "Ohikoa baino gehiago irauten ari da. Itxi dezakezu. Zure mezua bidali ez bada, jakinaraziko dizugu.",
+    "supportMessageNotSent": "Zure mezua ez da bidali laguntza-taldera"
 }

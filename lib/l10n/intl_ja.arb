@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-30 15:36:09.846727",
+    "@@last_modified": "2026-12-31 12:56:39.125125",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10887,5 +10887,7 @@
     "selectEmoji": "この単語の絵文字を選択",
     "practiceEmojiChoice": "絵文字の選択",
     "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
-    "practiceSizeSlider": "問題数"
+    "practiceSizeSlider": "問題数",
+    "supportSendLeaveNotice": "通常より時間がかかっています。このまま閉じても問題ありません。メッセージが送信されなかった場合は、改めてお知らせします。",
+    "supportMessageNotSent": "サポートチームへのメッセージは送信されませんでした"
 }

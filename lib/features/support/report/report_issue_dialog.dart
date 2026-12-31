@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:go_router/go_router.dart';
 
@@ -16,6 +17,7 @@ import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/still_loading_exception.dart';
 
 /// Shows the user their report before anything is sent: the picture, which
 /// they can remove, and a field for their words. Closing it discards the
@@ -26,6 +28,9 @@ class ReportIssueDialog extends StatefulWidget {
   /// The picture was wanted and could not be taken.
   final bool pictureFailed;
 
+  /// What the user wrote in a report that did not reach support.
+  final String initialWords;
+
   /// Sends the report. Completes with whether it reached support; on a
   /// failure the dialog stays, with the user's words in it.
   final Future<bool> Function(String words, Uint8List? picture) onSend;
@@ -34,6 +39,7 @@ class ReportIssueDialog extends StatefulWidget {
     required this.onSend,
     this.picture,
     this.pictureFailed = false,
+    this.initialWords = '',
     super.key,
   });
 
@@ -51,14 +57,8 @@ class ReportIssueDialog extends StatefulWidget {
     Uint8List? picture,
     bool pictureFailed = false,
   }) async {
-    final context = router.routerDelegate.navigatorKey.currentContext;
-    if (context == null) {
-      ErrorHandler.logError(
-        e: StateError('No navigator to open a report on'),
-        data: {},
-      );
-      return;
-    }
+    final context = _contextOf(router);
+    if (context == null) return;
     final client = Matrix.of(context).client;
     final user = MatrixState.pangeaController.userController;
     final details = SupportReportDetails.gather(
@@ -70,27 +70,71 @@ class ReportIssueDialog extends StatefulWidget {
     // A message's menu or a word card floats above every dialog, and holding
     // on a message opens one on the way.
     MatrixState.pAnyState.closeAllOverlays();
+    await open(
+      router,
+      send: (words, picture) async => client.sendSupportReport(
+        details: await details,
+        words: words,
+        picture: picture,
+      ),
+      picture: picture,
+      pictureFailed: pictureFailed,
+    );
+  }
 
+  static BuildContext? _contextOf(GoRouter router) {
+    final context = router.routerDelegate.navigatorKey.currentContext;
+    if (context == null) {
+      ErrorHandler.logError(
+        e: StateError('No navigator to open a report on'),
+        data: {},
+      );
+    }
+    return context;
+  }
+
+  /// Opens the dialog, and the support chat once [send], which answers with
+  /// that chat's id, is done.
+  @visibleForTesting
+  static Future<void> open(
+    GoRouter router, {
+    required Future<String> Function(String words, Uint8List? picture) send,
+    Uint8List? picture,
+    bool pictureFailed = false,
+    String words = '',
+  }) async {
+    final context = _contextOf(router);
+    if (context == null) return;
     final chatId = await showDialog<String>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => ReportIssueDialog(
         picture: picture,
         pictureFailed: pictureFailed,
+        initialWords: words,
         onSend: (words, picture) async {
+          final sending = send(words, picture);
           final sent = await showFutureLoadingDialog(
             context: dialogContext,
-            canCloseWhileLoading: false,
-            future: () async => client.sendSupportReport(
-              details: await details,
-              words: words,
-              picture: picture,
-            ),
+            leaveNotice: L10n.of(dialogContext).supportSendLeaveNotice,
+            future: () => sending,
           );
           final chatId = sent.asValue?.value;
-          if (chatId == null) return false;
-          if (dialogContext.mounted) Navigator.of(dialogContext).pop(chatId);
-          return true;
+          final wasLeft = sent.error is StillLoadingException;
+          if (wasLeft) {
+            unawaited(
+              _tellHowItEnded(
+                router,
+                sending,
+                tryAgain: () =>
+                    open(router, send: send, picture: picture, words: words),
+              ),
+            );
+          }
+          if ((chatId != null || wasLeft) && dialogContext.mounted) {
+            Navigator.of(dialogContext).pop(chatId);
+          }
+          return chatId != null;
         },
       ),
     );
@@ -101,10 +145,40 @@ class ReportIssueDialog extends StatefulWidget {
     } else if (context.mounted) {
       // Still setting up the account: chats are not reachable yet, and going
       // to one would lose the user's place.
+      _tellItWasSent(context);
+    }
+  }
+
+  static void _tellItWasSent(BuildContext context) =>
       ScaffoldMessenger.of(context).showSnackBarAnnounced(
         SnackBar(content: Text(L10n.of(context).reportIssueSent)),
       );
+
+  /// For a report whose user went on while it was [sending].
+  static Future<void> _tellHowItEnded(
+    GoRouter router,
+    Future<String> sending, {
+    required VoidCallback tryAgain,
+  }) async {
+    var wasSent = true;
+    try {
+      await sending;
+    } catch (_) {
+      // silent-ok: the loading dialog has reported it.
+      wasSent = false;
     }
+    final context = _contextOf(router);
+    if (context == null || !context.mounted) return;
+    if (wasSent) return _tellItWasSent(context);
+    final l10n = L10n.of(context);
+    ScaffoldMessenger.of(context).showErrorSnackBar(
+      l10n.supportMessageNotSent,
+      action: (foreground) => SnackBarAction(
+        label: l10n.tryAgain,
+        textColor: foreground,
+        onPressed: tryAgain,
+      ),
+    );
   }
 
   @override
@@ -118,7 +192,9 @@ class _ReportIssueDialogState extends State<ReportIssueDialog> {
   /// words is in view without scrolling.
   static const double _maxPictureShare = 0.28;
 
-  final TextEditingController _words = TextEditingController();
+  late final TextEditingController _words = TextEditingController(
+    text: widget.initialWords,
+  );
   late Uint8List? _picture = widget.picture;
   bool _isSending = false;
 
@@ -126,6 +202,10 @@ class _ReportIssueDialogState extends State<ReportIssueDialog> {
   void dispose() {
     _words.dispose();
     super.dispose();
+  }
+
+  void _close() {
+    if (!_isSending) Navigator.of(context).pop();
   }
 
   Future<void> _send() async {
@@ -147,105 +227,112 @@ class _ReportIssueDialogState extends State<ReportIssueDialog> {
       canPop: !_isSending,
       child: DialogWrapper(
         backgroundColor: theme.colorScheme.surfaceContainerHigh,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 12,
-          children: [
-            Row(
+        child: CallbackShortcuts(
+          bindings: {const SingleActivator(LogicalKeyboardKey.escape): _close},
+          // Keeps the focus inside the shortcut when what had it goes away.
+          child: FocusScope(
+            autofocus: true,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
               children: [
-                IconButton(
-                  tooltip: l10n.close,
-                  icon: const Icon(Icons.close),
-                  onPressed: _isSending
-                      ? null
-                      : () => Navigator.of(context).pop(),
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: l10n.close,
+                      icon: const Icon(Icons.close),
+                      onPressed: _isSending ? null : _close,
+                    ),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        // On iOS a route is named by its title alone.
+                        namesRoute: theme.platform != TargetPlatform.iOS,
+                        child: Text(
+                          l10n.reportIssue,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    ),
+                    // Balances the close button, so the title is centered.
+                    const SizedBox(width: kMinInteractiveDimension),
+                  ],
                 ),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.reportIssue,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.titleMedium,
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        if (picture != null) ...[
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight: min(
+                                _maxPictureHeight,
+                                MediaQuery.sizeOf(context).height *
+                                    _maxPictureShare,
+                              ),
+                            ),
+                            child: Image.memory(
+                              picture,
+                              fit: BoxFit.contain,
+                              semanticLabel: l10n.reportIssuePicture,
+                            ),
+                          ),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: _isSending
+                                  ? null
+                                  : () => setState(() => _picture = null),
+                              icon: const Icon(Icons.hide_image_outlined),
+                              label: Text(l10n.reportIssueRemovePicture),
+                            ),
+                          ),
+                        ],
+                        if (widget.pictureFailed)
+                          Text(
+                            l10n.reportIssuePictureFailed,
+                            textAlign: TextAlign.center,
+                          ),
+                        Text(
+                          l10n.reportIssuePrompt,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                        TextField(
+                          controller: _words,
+                          // On a phone the keyboard would cover the picture.
+                          autofocus: !PlatformInfos.isPhoneOrTabletSystem,
+                          minLines: 3,
+                          maxLines: 6,
+                          keyboardType: TextInputType.multiline,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: InputDecoration(
+                            labelText: l10n.reportIssueHint,
+                            alignLabelWithHint: true,
+                            border: const OutlineInputBorder(),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                // Balances the close button, so the title is centered.
-                const SizedBox(width: kMinInteractiveDimension),
+                ValueListenableBuilder(
+                  valueListenable: _words,
+                  builder: (context, words, _) => FilledButton.icon(
+                    onPressed: _isSending || words.text.trim().isEmpty
+                        ? null
+                        : _send,
+                    icon: const Icon(Icons.send_outlined),
+                    label: Text(l10n.reportIssueSend),
+                  ),
+                ),
               ],
             ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 12,
-                  children: [
-                    if (picture != null) ...[
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxHeight: min(
-                            _maxPictureHeight,
-                            MediaQuery.sizeOf(context).height *
-                                _maxPictureShare,
-                          ),
-                        ),
-                        child: Image.memory(
-                          picture,
-                          fit: BoxFit.contain,
-                          semanticLabel: l10n.reportIssuePicture,
-                        ),
-                      ),
-                      Center(
-                        child: TextButton.icon(
-                          onPressed: _isSending
-                              ? null
-                              : () => setState(() => _picture = null),
-                          icon: const Icon(Icons.hide_image_outlined),
-                          label: Text(l10n.reportIssueRemovePicture),
-                        ),
-                      ),
-                    ],
-                    if (widget.pictureFailed)
-                      Text(
-                        l10n.reportIssuePictureFailed,
-                        textAlign: TextAlign.center,
-                      ),
-                    Text(
-                      l10n.reportIssuePrompt,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                    TextField(
-                      controller: _words,
-                      // On a phone the keyboard would cover the picture.
-                      autofocus: !PlatformInfos.isPhoneOrTabletSystem,
-                      minLines: 3,
-                      maxLines: 6,
-                      keyboardType: TextInputType.multiline,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        labelText: l10n.reportIssueHint,
-                        alignLabelWithHint: true,
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            ValueListenableBuilder(
-              valueListenable: _words,
-              builder: (context, words, _) => FilledButton.icon(
-                onPressed: _isSending || words.text.trim().isEmpty
-                    ? null
-                    : _send,
-                icon: const Icon(Icons.send_outlined),
-                label: Text(l10n.reportIssueSend),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

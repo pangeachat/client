@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-30 15:36:07.705940",
+    "@@last_modified": "2026-12-31 12:56:37.828462",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10978,5 +10978,7 @@
     "selectEmoji": "Pumili ng emoji para sa salitang ito",
     "practiceEmojiChoice": "Pagpili ng emoji",
     "practiceEmojiAllChosen": "Nakapili ka na ng mga emoji para sa mga salitang ito",
-    "practiceSizeSlider": "Bilang ng mga ehersisyo"
+    "practiceSizeSlider": "Bilang ng mga ehersisyo",
+    "supportSendLeaveNotice": "Mas matagal ito kaysa sa karaniwan. Maaari mo itong isara. Sasabihin namin sa iyo kung hindi naipadala ang iyong mensahe.",
+    "supportMessageNotSent": "Hindi naipadala ang iyong mensahe sa support team"
 }

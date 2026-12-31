@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 15:36:09.438052",
+    "@@last_modified": "2026-12-31 12:56:39.339358",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Veldu emoji fyrir þetta orð",
     "practiceEmojiChoice": "Emoji val",
     "practiceEmojiAllChosen": "Þú hefur nú þegar valið emoji fyrir þessi orð",
-    "practiceSizeSlider": "Fjöldi æfinga"
+    "practiceSizeSlider": "Fjöldi æfinga",
+    "supportSendLeaveNotice": "Þetta tekur lengri tíma en venjulega. Þú getur lokað þessu. Við látum þig vita ef skilaboðin þín eru ekki send.",
+    "supportMessageNotSent": "Skilaboðin þín til þjónustuteymisins voru ekki send"
 }

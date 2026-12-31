@@ -1898,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-30 15:36:10.450576",
+    "@@last_modified": "2026-12-31 12:56:39.648907",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11018,5 +11018,7 @@
     "selectEmoji": "აირჩიეთ ემოჯი ამ სიტყვისთვის",
     "practiceEmojiChoice": "ემოჯის არჩევანი",
     "practiceEmojiAllChosen": "თქვენ უკვე შეარჩიეთ ემოჯი ამ სიტყვებისთვის",
-    "practiceSizeSlider": "სავარჯიშოების რაოდენობა"
+    "practiceSizeSlider": "სავარჯიშოების რაოდენობა",
+    "supportSendLeaveNotice": "ამას ჩვეულებრივზე მეტი დრო სჭირდება. შეგიძლიათ დახუროთ. შეგატყობინებთ, თუ თქვენი შეტყობინება არ გაიგზავნება.",
+    "supportMessageNotSent": "თქვენი შეტყობინება მხარდაჭერის გუნდს არ გაეგზავნა"
 }

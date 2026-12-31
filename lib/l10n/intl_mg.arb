@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 15:36:11.580852",
+    "@@last_modified": "2026-12-31 12:56:40.629218",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2778,5 +2778,7 @@
     "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
     "practiceEmojiChoice": "Safidy emoji",
     "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
-    "practiceSizeSlider": "Isan'ny fanazaran-tena"
+    "practiceSizeSlider": "Isan'ny fanazaran-tena",
+    "supportSendLeaveNotice": "Maharitra elaela ity. Azonao atao ny manidy ity. Hampahafantarinay anao raha tsy voatèra ny hafatrao.",
+    "supportMessageNotSent": "Tsy voatèra ny hafatrao ho an'ny ekipa mpanohana"
 }

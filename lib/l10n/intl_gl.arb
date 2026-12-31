@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-30 15:36:08.372861",
+    "@@last_modified": "2026-12-31 12:56:37.991220",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,7 @@
     "selectEmoji": "Escolle un emoji para esta palabra",
     "practiceEmojiChoice": "Elección de emoji",
     "practiceEmojiAllChosen": "Xa escolliches emojis para estas palabras",
-    "practiceSizeSlider": "Número de exercicios"
+    "practiceSizeSlider": "Número de exercicios",
+    "supportSendLeaveNotice": "Isto está a tardar máis do habitual. Podes pechar isto. Avisarémosche se a túa mensaxe non se envía.",
+    "supportMessageNotSent": "A túa mensaxe ao equipo de soporte non se enviou"
 }
