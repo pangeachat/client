@@ -13,7 +13,7 @@ The toolbar can be opened for message in chats and example messages in vocab con
 
 1. **Think in your target language**: The toolbar emphasizes word-level interaction over full-sentence translation. The goal is to encourage users to engage with the text and discover meanings themselves, rather than relying on passive translation. Translation is available but intentionally one step removed. Further, messages can be viewed in 'emoji mode' where known words show their emoji associations above the text.
 2. **Encourage exploration**: Word cards are simple and feature playful emoji associations and encourage exploration via the vocab collection mechanic and rewarding of the first tap with XP and visual feedback. The experience should feel like discovering hidden treasures in the text.
-3. **Opportunities for hearing the language**: On each click of a word, its audio is played. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
+3. **Opportunities for hearing the language**: On each click of a word, its audio is played, unless word audio is turned off in Audio settings. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
 
 ## The User Experience
 
@@ -37,7 +37,7 @@ User taps a message → the message appears in an overlay with each word individ
 **When the user taps a word:**
 
 - The word card appears above with the lemma (dictionary form), meaning, phonetic transcription, and emojis.
-- TTS speaks the word aloud (unless the user is already in audio mode)
+- TTS speaks the word aloud (unless the user is already in audio mode or has turned word audio off)
 - If this is the **first time** the user has ever tapped this word, it silently earns a small amount of XP — the word has been "planted" as a seed in their vocabulary garden
 - A green underline effect on new words draws the eye to words worth exploring.
 
@@ -132,14 +132,14 @@ The toolbar must work within the constraints on the parent view:
 
 ## User Feedback
 
-AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server re-generates the content with the feedback in context and returns an improved result.
+AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server checks the content again with the feedback in context and returns a correction, or a message when nothing changes.
 
 ### Design Principles
 
 - **Low friction**: One tap to flag, one text field, done. The user shouldn't need to know *what* is wrong technically — just describe it in their own words.
-- **Immediate improvement**: After flagging, the UI replaces the old content with the regenerated version so the user sees the fix right away.
+- **Immediate improvement**: After flagging, the UI shows any correction in place of the old content right away. A report does not always change the content.
 - **Same interaction everywhere**: Word card flagging and translation flagging look and feel identical to the user. Same icon, same dialog, same flow.
-- **Auditable**: Every flag is recorded on the server with the user's identity, building a quality signal that improves future results for all users.
+- **Auditable**: Every report is saved with the account that sent it, and helps improve future results for all users.
 
 ### Word Card Feedback (exists)
 
