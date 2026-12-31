@@ -1,4 +1,4 @@
-import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
@@ -71,11 +71,11 @@ class PracticeSessionXp {
       unmatched.update(_key(use), (n) => n + 1, ifAbsent: () => 1);
     }
     final counted = <OneConstructUse>[];
-    final wordXp = <ConstructIdentifier, int>{};
+    final wordXp = <String, int>{};
     final others = <OneConstructUse>[];
     for (final use in learnerUses) {
       wordXp.update(
-        use.identifier,
+        use.identifier.string,
         (xp) => xp + use.xp,
         ifAbsent: () => use.xp,
       );
@@ -93,7 +93,6 @@ class PracticeSessionXp {
     var wrong = 0;
     var hints = 0;
     var bonuses = 0;
-    final right = <OneConstructUse>[];
     for (final use in counted) {
       if (use.useType == ConstructUseTypeEnum.bonus) {
         bonuses += use.xp;
@@ -103,7 +102,6 @@ class PracticeSessionXp {
         wrong += use.xp;
       } else {
         answers += use.xp;
-        if (use.xp > 0) right.add(use);
       }
     }
     // The two bonuses are recorded as the same uses, so where both were
@@ -114,21 +112,16 @@ class PracticeSessionXp {
         ? bonuses ~/ 2
         : bonuses;
 
-    // Room for more is what a word below its cap still has.
-    int withRoom(Iterable<OneConstructUse> uses) => uses
-        .where((use) => (wordXp[use.identifier] ?? 0) < kXpForFlower)
-        .length;
-    final bonusXp = ConstructUseTypeEnum.bonus.pointValue;
-    final missed = [
-      for (final use in missedUses)
-        if ((wordXp[use.identifier] ?? 0) < kXpForFlower) use,
-    ];
-    final unearnedBonuses = (accuracyBonus ? 0 : 1) + (speedBonus ? 0 : 1);
-    final possible =
-        answers +
-        bonuses +
-        unearnedBonuses * withRoom(right) * bonusXp +
-        missed.fold<int>(0, (sum, use) => sum + use.xp + 2 * bonusXp);
+    // A right answer that did not count is one past its word's cap; below the
+    // cap, it is of a word that earns nothing, which could not have paid.
+    final countedKeys = counted.map(_key).toSet();
+    final right = sessionUses.where(
+      (use) =>
+          use.xp > 0 &&
+          use.useType != ConstructUseTypeEnum.bonus &&
+          (countedKeys.contains(_key(use)) ||
+              (wordXp[use.identifier.string] ?? 0) >= kXpForFlower),
+    );
 
     int? missionGain;
     if (missionLemmas != null) {
@@ -145,9 +138,46 @@ class PracticeSessionXp {
       hints: hints,
       accuracyBonus: bonuses - speed,
       speedBonus: speed,
-      possible: possible,
+      possible: _perfectXp([...right, ...missedUses], before: others),
       missionGain: missionGain,
     );
+  }
+
+  /// What [answers] would have added, with no hint or wrong answer among them
+  /// and both bonuses for each, to words that had [before]. Each word stops
+  /// earning once it has reached its flower cap, and the use that crosses the
+  /// cap counts whole, as in [ConstructUses.cappedUses].
+  static int _perfectXp(
+    List<OneConstructUse> answers, {
+    required Iterable<OneConstructUse> before,
+  }) {
+    final wordXp = <String, int>{};
+    for (final use in before) {
+      wordXp.update(
+        use.identifier.string,
+        (xp) => xp + use.xp,
+        ifAbsent: () => use.xp,
+      );
+    }
+    var earned = 0;
+    void earn(OneConstructUse use, int xp) {
+      final word = use.identifier.string;
+      final total = wordXp[word] ?? 0;
+      if (total >= kXpForFlower) return;
+      wordXp[word] = total + xp;
+      earned += xp;
+    }
+
+    final inOrder = [...answers]
+      ..sort((a, b) => a.timeStamp.compareTo(b.timeStamp));
+    for (final use in inOrder) {
+      earn(use, use.xp);
+    }
+    // Bonuses are recorded when the session finishes, after every answer.
+    for (final use in [...inOrder, ...inOrder]) {
+      earn(use, ConstructUseTypeEnum.bonus.pointValue);
+    }
+    return earned;
   }
 
   static String _key(OneConstructUse use) =>

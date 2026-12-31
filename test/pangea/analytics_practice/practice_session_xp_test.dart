@@ -190,6 +190,61 @@ void main() {
       final xp = measure([], missed: [use('casa', 5)], earlier: full);
       expect(xp.possible, 0);
     });
+
+    List<OneConstructUse> casaAt(int xp) => [
+      use(
+        'casa',
+        xp,
+        type: ConstructUseTypeEnum.wa,
+        at: session.subtract(const Duration(days: 1)),
+      ),
+    ];
+
+    test('a missed read that would cross the cap leaves no room for its '
+        'bonuses', () {
+      final xp = measure(
+        [],
+        missed: [use('casa', 5)],
+        earlier: casaAt(kXpForFlower - 1),
+      );
+      expect(xp.possible, 5);
+    });
+
+    test(
+      'a perfect session that crosses the cap reaches what was possible',
+      () {
+        final answer = use('casa', 5);
+        final xp = PracticeSessionXp.measure(
+          sessionUses: [answer, bonus('casa'), bonus('casa')],
+          // getUses drops the bonuses past the cap.
+          learnerUses: [...casaAt(kXpForFlower - 1), answer],
+          accuracyBonus: true,
+          speedBonus: true,
+        );
+        expect(xp.counted, 5);
+        expect(xp.possible, 5);
+      },
+    );
+
+    test('a hint that made room under the cap does not raise what was '
+        'possible', () {
+      final xp = measure(
+        [hint('casa'), use('casa', 1), bonus('casa')],
+        speed: true,
+        earlier: casaAt(kXpForFlower - 1),
+      );
+      expect(xp.counted, 1);
+      expect(xp.possible, 1);
+    });
+
+    test('a right answer for a word that earns nothing was never possible', () {
+      final casa = use('casa', 5);
+      final xp = PracticeSessionXp.measure(
+        sessionUses: [casa, use('blocked', 5)],
+        learnerUses: [casa],
+      );
+      expect(xp.possible, 7);
+    });
   });
 
   group('hints in a session', () {
