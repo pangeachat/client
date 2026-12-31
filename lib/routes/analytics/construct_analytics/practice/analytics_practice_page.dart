@@ -450,7 +450,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       return;
     }
 
-    if (session.session?.isComplete == true) {
+    final current = session.session;
+    if (current != null && current.isComplete && !current.loadFailed) {
       await _completeSession();
       return;
     }

@@ -71,12 +71,14 @@ class PracticeSessionState {
         sessionController.sessionError == null;
   }
 
-  /// Its words are picked and Start has not been tapped.
+  /// Its words are picked and Start has not been tapped. Exercises load
+  /// behind the start page, so all of them can have failed already: the page
+  /// stays, with its exercise types to choose from, and Start says so.
   bool get awaitingStart {
     final session = sessionController.session;
     return session != null &&
         session.startedAt == null &&
-        !session.isComplete &&
+        (!session.isComplete || session.loadFailed) &&
         sessionController.sessionError == null &&
         practiceExerciseState.value is AsyncIdle;
   }

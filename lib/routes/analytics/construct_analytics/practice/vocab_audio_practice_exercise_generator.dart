@@ -134,6 +134,7 @@ class VocabAudioPracticeExerciseGenerator {
       construct,
       noBold: true,
       maxContextChars: maxContextChars,
+      exceptIds: req.unusableExampleIds,
     );
   }
 

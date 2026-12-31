@@ -118,6 +118,10 @@ class MessagePracticeExerciseRequest {
   /// words with a saved meaning. Client-side only, like [avoidContent].
   final bool offline;
 
+  /// Messages a listening exercise already turned out not to be able to use,
+  /// so its next try picks another. Client-side only, like [avoidContent].
+  final Set<String> unusableExampleIds;
+
   MessagePracticeExerciseRequest({
     required this.userL1,
     required this.userL2,
@@ -129,11 +133,30 @@ class MessagePracticeExerciseRequest {
     this.mock,
     this.avoidContent = const {},
     this.offline = false,
+    this.unusableExampleIds = const {},
   }) {
     if (target.tokens.isEmpty) {
       throw Exception('Target tokens must not be empty');
     }
   }
+
+  /// This request without the messages in [ids] as its example.
+  MessagePracticeExerciseRequest withoutExamples(Set<String> ids) =>
+      MessagePracticeExerciseRequest(
+        userL1: userL1,
+        userL2: userL2,
+        exerciseQualityFeedback: exerciseQualityFeedback,
+        target: target,
+        grammarErrorInfo: grammarErrorInfo,
+        exampleMessage: exampleMessage,
+        audioExampleMessage: ids.contains(audioExampleMessage?.eventId)
+            ? null
+            : audioExampleMessage,
+        mock: mock,
+        avoidContent: avoidContent,
+        offline: offline,
+        unusableExampleIds: ids,
+      );
 
   Map<String, dynamic> toJson() {
     return {
