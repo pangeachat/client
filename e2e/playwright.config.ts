@@ -149,6 +149,13 @@ export default defineConfig({
       name: "setup",
       testMatch: /.*\.setup\.ts/,
       testDir: "./",
+      // Runs after every project that depends on this one, pass or fail.
+      teardown: "teardown",
+    },
+    {
+      name: "teardown",
+      testMatch: /.*\.teardown\.ts/,
+      testDir: "./",
     },
     {
       name: "chromium",
