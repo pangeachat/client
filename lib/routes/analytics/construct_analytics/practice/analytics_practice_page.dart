@@ -575,8 +575,9 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
         save: () => _analyticsController.saveEmoji(word, choiceContent),
         onSavedLate: earnAlone,
       );
-      // Flagged, or the session replaced, while the emoji was being saved.
-      if (!identical(practiceExercise, exercise)) {
+      // Flagged, or the session ended or replaced, while the emoji was being
+      // saved. The learner's language may have changed with it.
+      if (!_holderState.isStillOn(exercise)) {
         if (pick.earns) await earnAlone();
         return;
       }
