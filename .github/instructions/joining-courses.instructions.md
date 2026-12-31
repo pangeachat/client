@@ -12,7 +12,7 @@ Joining does not by itself change what a learner is learning; a learner whose la
 
 ## Class link
 
-A class link is the course's bare code, `https://app.pangea.chat/<code>`, shared or printed as it is. Only a course's admins are offered Share on the course page.
+A class link is the app's web address followed by the course's code<!-- private -->, `https://app.pangea.chat/<code>`<!-- /private -->, shared or printed as it is. Only a course's admins are offered Share on the course page.
 
 Opening it joins straight away; a failed join shows the code form with the error.
 
