@@ -140,6 +140,36 @@ void main() {
     }
   });
 
+  testWidgets('it closes itself and not a dialog opened over it', (
+    tester,
+  ) async {
+    final completer = Completer<String>();
+    late Future<Result<String>> result;
+    late BuildContext screen;
+    await openDialog(tester, (context) {
+      screen = context;
+      result = showFutureLoadingDialog(
+        context: context,
+        future: () => completer.future,
+      );
+    });
+    final over = showDialog<int>(
+      context: screen,
+      builder: (_) => const AlertDialog(title: Text('Over it')),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+
+    completer.complete('done');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect((await result).asValue?.value, 'done');
+    expect(find.byType(LoadingDialog<String>), findsNothing);
+    expect(find.text('Over it'), findsOneWidget);
+    Navigator.of(screen).pop(1);
+    await tester.pumpAndSettle();
+    expect(await over, 1);
+  });
+
   testWidgets('a failure is still reported once its screen has gone', (
     tester,
   ) async {

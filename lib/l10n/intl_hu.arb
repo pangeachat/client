@@ -10215,7 +10215,7 @@
     "sessionClosedToNewPlayers": "Késő! Ez a munkamenet már nem fogad új játékosokat.",
     "reportIssue": "Probléma jelentése",
     "reportHoldHint": "Tartsa nyomva a probléma jelentéséhez",
-    "reportIssuePrompt": "Hibát talált, vagy javasolna egy fejlesztést?",
+    "reportIssuePrompt": "Kérdésed van, vagy javasolnál egy fejlesztést?",
     "reportIssueHint": "Meséljen róla",
     "reportIssuePicture": "Képernyőfelvétel a jelentéshez",
     "reportIssueRemovePicture": "Kép eltávolítása",

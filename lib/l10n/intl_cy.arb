@@ -2766,7 +2766,7 @@
     "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd.",
     "reportIssue": "Adrodd am broblem",
     "reportHoldHint": "Daliwch i ddal i adrodd am broblem",
-    "reportIssuePrompt": "A wnaethoch chi ddod o hyd i nam, neu a ydych chi eisiau awgrymu gwelliant?",
+    "reportIssuePrompt": "Oes gennych chi gwestiwn neu eisiau awgrymu gwelliant?",
     "reportIssueHint": "Dywedwch wrthym amdano",
     "reportIssuePicture": "Llun o'ch sgrin sy'n cyd-fynd â'r adroddiad",
     "reportIssueRemovePicture": "Tynnu llun",

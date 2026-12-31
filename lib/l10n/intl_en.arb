@@ -7647,9 +7647,9 @@
     "@reportHoldHint": {
         "description": "Shown while the user holds a finger on the screen, before a report to support starts. Lifting the finger cancels."
     },
-    "reportIssuePrompt": "Did you find a bug, or do you want to suggest an improvement?",
+    "reportIssuePrompt": "Do you have a question or want to suggest an improvement?",
     "@reportIssuePrompt": {
-        "description": "Question above the text field in the Report an issue dialog. A bug is a software fault, not an insect."
+        "description": "Question above the text field in the Report an issue dialog, whose message goes to the support team. The improvement is to the app."
     },
     "reportIssueHint": "Tell us about it",
     "@reportIssueHint": {

@@ -10305,7 +10305,7 @@
     "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다.",
     "reportIssue": "문제 신고",
     "reportHoldHint": "길게 눌러서 문제 신고",
-    "reportIssuePrompt": "버그를 찾으셨거나 개선 사항을 제안하고 싶으신가요?",
+    "reportIssuePrompt": "질문이 있거나 개선 사항을 제안하고 싶으신가요?",
     "reportIssueHint": "저희에게 알려주세요",
     "reportIssuePicture": "신고와 함께 전송될 화면 사진",
     "reportIssueRemovePicture": "사진 제거",

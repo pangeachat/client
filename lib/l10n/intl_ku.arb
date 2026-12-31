@@ -2766,7 +2766,7 @@
     "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت.",
     "reportIssue": "کێشەیەک ڕاپۆرت بکە",
     "reportHoldHint": "بەردەوام بە لە گرتن بۆ ڕاپۆرتکردنی کێشەیەک",
-    "reportIssuePrompt": "کێشەیەکت دۆزییەوە، یان دەتەوێت پێشنیاری باشترکردنێک بکەیت؟",
+    "reportIssuePrompt": "پرسیارێکت هەیە یان دەتەوێت پێشنیارێک بۆ باشترکردن بکەیت؟",
     "reportIssueHint": "پێمان بڵێ",
     "reportIssuePicture": "وێنەی شاشەکەت کە لەگەڵ ڕاپۆرتەکە دەڕوات",
     "reportIssueRemovePicture": "وێنەکە لابەرە",

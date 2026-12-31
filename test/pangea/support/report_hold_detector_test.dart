@@ -59,6 +59,7 @@ void main() {
   }
 
   final hint = find.text('Keep holding to report an issue');
+  const fade = Duration(milliseconds: 200);
 
   testWidgets('a three second hold starts one report with a picture', (
     tester,
@@ -74,6 +75,7 @@ void main() {
 
     expect(reports, hasLength(1));
     expect(reports.single, isNotEmpty);
+    await tester.pump(fade);
     expect(hint, findsNothing);
     await hold.up();
     await tester.pump(ReportHoldDetector.holdTime);
@@ -118,6 +120,7 @@ void main() {
 
     await hold.up();
     await tester.pump();
+    await tester.pump(fade);
     expect(hint, findsNothing);
     await tester.pump(ReportHoldDetector.holdTime);
     await settlePicture(tester);
@@ -249,6 +252,33 @@ void main() {
     await hold.up();
   });
 
+  testWidgets('the count is at the end of the screen the finger is not near', (
+    tester,
+  ) async {
+    await pumpApp(tester, const SizedBox.expand());
+    final screen = tester.getRect(find.byType(ReportHoldDetector));
+    // Beside the middle, where the finger is nearest to it.
+    for (final (y, isAtTop) in [
+      (screen.center.dy + 1, true),
+      (screen.center.dy - 1, false),
+    ]) {
+      final hold = await tester.startGesture(Offset(screen.center.dx, y));
+      await tester.pump(ReportHoldDetector.showCountAfter);
+      await tester.pump();
+      await tester.pump(fade);
+      final count = tester.getRect(
+        find.ancestor(of: hint, matching: find.byType(Material)).first,
+      );
+      expect(count.top < screen.height / 4, isAtTop);
+      expect(count.bottom > screen.height * 3 / 4, !isAtTop);
+      expect((count.center.dy - y).abs(), greaterThan(count.height));
+      await hold.up();
+      await tester.pump();
+      await tester.pump(fade);
+      expect(hint, findsNothing);
+    }
+  });
+
   testWidgets('reduced motion does not shorten the hold', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
@@ -259,10 +289,10 @@ void main() {
     );
     await tester.pump(ReportHoldDetector.showCountAfter);
     await tester.pump(const Duration(seconds: 1));
-    final ring = tester.widget<CircularProgressIndicator>(
-      find.byType(CircularProgressIndicator),
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
     );
-    expect(ring.value, closeTo(0.5, 0.05));
+    expect(bar.value, closeTo(0.5, 0.05));
     expect(reports, isEmpty);
     await hold.up();
     await tester.pump();

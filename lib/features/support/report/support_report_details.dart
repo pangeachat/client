@@ -90,6 +90,7 @@ class SupportReportDetails {
           roomId ??= param == null ? null : fullRoomId(param.id);
         case ActivityPanelToken(:final param):
           activityId ??= param?.activityId;
+          roomId ??= param?.roomId;
         default:
           break;
       }

@@ -15,6 +15,7 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/screen_names.dart';
+import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/notifications/notification_tap_utils.dart';
 import 'package:fluffychat/features/support/report/support_report_details.dart';
@@ -251,6 +252,15 @@ void main() {
       );
       expect(activity.activityId, activityId);
       expect(activity.roomId, isNull);
+      const bound = ActivityPanelToken(
+        ActivityTokenParam(activityId: activityId, roomId: otherChatId),
+      );
+      final session = SupportReportDetails.openIn(
+        Uri.parse('/?left=${bound.encode()}'),
+        client,
+      );
+      expect(session.activityId, activityId);
+      expect(session.roomId, otherChatId);
     });
   });
 

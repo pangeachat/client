@@ -10464,7 +10464,7 @@
     "sessionClosedToNewPlayers": "Trop tard ! Cette session ne peut pas accepter de nouveaux joueurs.",
     "reportIssue": "Signaler un problème",
     "reportHoldHint": "Maintenez la pression pour signaler un problème",
-    "reportIssuePrompt": "Avez-vous trouvé un bug ou souhaitez-vous suggérer une amélioration ?",
+    "reportIssuePrompt": "Vous avez une question ou souhaitez suggérer une amélioration ?",
     "reportIssueHint": "Parlez-nous-en",
     "reportIssuePicture": "Image de votre écran qui accompagne le rapport",
     "reportIssueRemovePicture": "Supprimer l'image",

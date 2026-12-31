@@ -2766,7 +2766,7 @@
     "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی.",
     "reportIssue": "د یوې ستونزې راپور ورکړئ",
     "reportHoldHint": "د یوې ستونزې راپور ورکولو لپاره نیول دوام ورکړئ",
-    "reportIssuePrompt": "ایا تاسو کومه تېروتنه وموندله، یا غواړئ چې کومه ښه والی وړاندیز کړئ؟",
+    "reportIssuePrompt": "ایا تاسو کومه پوښتنه لرئ یا د ښه والي وړاندیز کول غواړئ؟",
     "reportIssueHint": "موږ ته یې ووایاست",
     "reportIssuePicture": "ستاسو د سکرین عکس چې د راپور سره ځي",
     "reportIssueRemovePicture": "عکس لرې کړئ",

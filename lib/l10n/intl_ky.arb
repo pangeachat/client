@@ -2766,7 +2766,7 @@
     "sessionClosedToNewPlayers": "Кеч болуп калды! Бул сессияга жаңы оюнчулар кошула албайт.",
     "reportIssue": "Маселе тууралуу билдирүү",
     "reportHoldHint": "Маселе тууралуу билдирүү үчүн кармап туруңуз",
-    "reportIssuePrompt": "Ката таптыңызбы же жакшыртууну сунуштагыңыз келеби?",
+    "reportIssuePrompt": "Сурооңуз барбы же жакшыртууну сунуштайсызбы?",
     "reportIssueHint": "Бизге айтып бериңиз",
     "reportIssuePicture": "Отчет менен кошо экрандын сүрөтү",
     "reportIssueRemovePicture": "Сүрөттү алып салуу",

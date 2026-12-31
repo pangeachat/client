@@ -11051,7 +11051,7 @@
     "sessionClosedToNewPlayers": "Tro malfrue! Ĉi tiu sesio ne povas akcepti novajn ludantojn.",
     "reportIssue": "Raporti problemon",
     "reportHoldHint": "Daŭre tenu por raporti problemon",
-    "reportIssuePrompt": "Ĉu vi trovis cimon, aŭ ĉu vi volas sugesti plibonigon?",
+    "reportIssuePrompt": "Ĉu vi havas demandon aŭ volas sugesti plibonigon?",
     "reportIssueHint": "Diru al ni pri ĝi",
     "reportIssuePicture": "Bildo de via ekrano, kiu akompanas la raporton",
     "reportIssueRemovePicture": "Forigi bildon",

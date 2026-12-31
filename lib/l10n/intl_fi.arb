@@ -10149,7 +10149,7 @@
     "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia.",
     "reportIssue": "Ilmoita ongelmasta",
     "reportHoldHint": "Pidä pohjassa ilmoittaaksesi ongelmasta",
-    "reportIssuePrompt": "Löysitkö virheen vai haluatko ehdottaa parannusta?",
+    "reportIssuePrompt": "Onko sinulla kysyttävää tai haluatko ehdottaa parannusta?",
     "reportIssueHint": "Kerro meille siitä",
     "reportIssuePicture": "Kuva näytöstäsi, joka liittyy ilmoitukseen",
     "reportIssueRemovePicture": "Poista kuva",

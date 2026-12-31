@@ -10410,7 +10410,7 @@
     "sessionClosedToNewPlayers": "Çok geç! Bu oturum yeni oyuncu kabul edemez.",
     "reportIssue": "Bir sorun bildir",
     "reportHoldHint": "Bir sorun bildirmek için basılı tutmaya devam edin",
-    "reportIssuePrompt": "Bir hata mı buldunuz yoksa bir iyileştirme mi önermek istiyorsunuz?",
+    "reportIssuePrompt": "Bir sorun mu yaşıyorsunuz veya bir geliştirme mi önermek istiyorsunuz?",
     "reportIssueHint": "Bize bundan bahsedin",
     "reportIssuePicture": "Raporla birlikte ekranınızın resmi",
     "reportIssueRemovePicture": "Resmi kaldır",

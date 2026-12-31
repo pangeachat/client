@@ -2766,7 +2766,7 @@
     "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
     "reportIssue": "ລາຍງານບັນຫາ",
     "reportHoldHint": "ກົດຄ້າງໄວ້ເພື່ອລາຍງານບັນຫາ",
-    "reportIssuePrompt": "ເຈົ້າພົບບັນຫາ ຫຼື ຕ້ອງການແນະນຳການປັບປຸງບໍ່?",
+    "reportIssuePrompt": "ທ່ານມີຄຳຖາມ ຫຼື ຢາກແນະນຳການປັບປຸງບໍ?",
     "reportIssueHint": "ບອກພວກເຮົາກ່ຽວກັບມັນ",
     "reportIssuePicture": "ຮູບພາບໜ້າຈໍຂອງທ່ານທີ່ມາພ້ອມກັບລາຍງານ",
     "reportIssueRemovePicture": "ລຶບຮູບພາບ",

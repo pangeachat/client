@@ -171,6 +171,17 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
     super.dispose();
   }
 
+  // #Pangea
+  /// Closes this dialog and no other: a report the user started by holding on
+  /// it can be on top by now.
+  void _close(Result<T> result) {
+    final route = ModalRoute.of(context)!;
+    route.isCurrent
+        ? Navigator.of(context).pop<Result<T>>(result)
+        : Navigator.of(context).removeRoute(route, result);
+  }
+  // Pangea#
+
   /// The first status shows at once. A later one shows only once it has held
   /// for 250 ms, so steps that finish quickly don't flash past unread — the
   /// same delay as the login dialog's.
@@ -214,7 +225,7 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
             // #Pangea
             // Navigator.of(context).pop<Result<T>>(Result.value(result));
             if (widget.popOnSuccess) {
-              Navigator.of(context).pop<Result<T>>(Result.value(result));
+              _close(Result.value(result));
             }
             // Pangea#
           }
@@ -223,7 +234,7 @@ class LoadingDialogState<T> extends State<LoadingDialog> {
           ErrorHandler.logError(e: e, s: s, data: {});
           if (widget.showError != null && !widget.showError!(e)) {
             if (mounted && Navigator.of(context).canPop()) {
-              Navigator.of(context).pop<Result<T>>(Result.error(e, s));
+              _close(Result.error(e, s));
             }
             return;
           }

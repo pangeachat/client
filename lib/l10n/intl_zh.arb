@@ -10112,7 +10112,7 @@
     "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
     "reportIssue": "报告问题",
     "reportHoldHint": "继续按住以报告问题",
-    "reportIssuePrompt": "您是发现了错误，还是想提出改进建议？",
+    "reportIssuePrompt": "您有问题或想提出改进建议吗？",
     "reportIssueHint": "告诉我们详情",
     "reportIssuePicture": "随报告附带的屏幕截图",
     "reportIssueRemovePicture": "移除图片",

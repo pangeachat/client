@@ -10738,7 +10738,7 @@
     "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้",
     "reportIssue": "รายงานปัญหา",
     "reportHoldHint": "กดค้างไว้เพื่อรายงานปัญหา",
-    "reportIssuePrompt": "คุณพบบั๊ก หรือต้องการแนะนำการปรับปรุงหรือไม่",
+    "reportIssuePrompt": "มีคำถามหรือต้องการเสนอแนะการปรับปรุงหรือไม่",
     "reportIssueHint": "บอกเราเกี่ยวกับเรื่องนี้",
     "reportIssuePicture": "รูปภาพหน้าจอของคุณที่มาพร้อมกับรายงาน",
     "reportIssueRemovePicture": "ลบรูปภาพ",
