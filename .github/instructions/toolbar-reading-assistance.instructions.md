@@ -1,5 +1,6 @@
 ---
 applyTo: "lib/routes/chat/toolbar/**"
+public: true
 ---
 
 # Toolbar & Reading Assistance
@@ -12,7 +13,7 @@ The toolbar can be opened for message in chats and example messages in vocab con
 
 1. **Think in your target language**: The toolbar emphasizes word-level interaction over full-sentence translation. The goal is to encourage users to engage with the text and discover meanings themselves, rather than relying on passive translation. Translation is available but intentionally one step removed. Further, messages can be viewed in 'emoji mode' where known words show their emoji associations above the text.
 2. **Encourage exploration**: Word cards are simple and feature playful emoji associations and encourage exploration via the vocab collection mechanic and rewarding of the first tap with XP and visual feedback. The experience should feel like discovering hidden treasures in the text.
-3. **Opportunities for hearing the language**: On each click of a word, its audio is played. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
+3. **Opportunities for hearing the language**: Selecting a word plays its audio, unless word audio is turned off in Audio settings or the toolbar is in audio mode. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
 
 ## The User Experience
 
@@ -36,8 +37,8 @@ User taps a message → the message appears in an overlay with each word individ
 **When the user taps a word:**
 
 - The word card appears above with the lemma (dictionary form), meaning, phonetic transcription, and emojis.
-- TTS speaks the word aloud (unless the user is already in audio mode)
-- If this is the **first time** the user has ever tapped this word, it silently earns a small amount of XP — the word has been "planted" as a seed in their vocabulary garden
+- TTS speaks the word aloud (unless the user is already in audio mode or has turned word audio off)
+- With Pro or a trial, tapping a **new word**, one the learner has no record of using, silently earns a small amount of XP — the word has been "planted" as a seed in their vocabulary garden
 - A green underline effect on new words draws the eye to words worth exploring.
 
 ### Toolbar Modes
@@ -47,18 +48,21 @@ The toolbar offers several assistance modes. Which ones appear depends on the me
 | Mode                   | What the user sees                                                               | When it appears                          |
 | ---------------------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
 | **Audio**              | Full sentence TTS with word-by-word highlighting (like a karaoke bar)            | Text messages in user's L2               |
-| **Translate**          | Full L1 translation appears below the message                                    | Text messages in L2 or unknown languages |
-| **Practice**           | Transitions to practice mode (see [practice-exercises.instructions.md](practice-exercises.instructions.md))                           | Text messages in user's L2               |
+| **Translate**          | Full L1 translation appears below the message                                    | Text messages in L2, or in another language the app recognizes |
+| **Practice**           | Transitions to practice mode<!-- private --> (see [practice-exercises.instructions.md](practice-exercises.instructions.md))<!-- /private -->                           | Text messages in user's L2               |
 | **Emoji**              | Emoji picker appears for each word — user can assign personal emoji associations | Text messages in user's L2               |
 | **Speech Translation** | Shows STT transcript + translation for audio messages                            | Audio messages not in user's L1          |
-| **Regenerate**         | Re-tokenizes the message (for when tokenization looks wrong)                     | Optional, when enabled                   |
+| **Regenerate**         | Asks the bot to write its message again, with an optional reason                 | The bot's latest message, until it has been rewritten or deleted; never its first greeting in a direct chat |
 
 **Mode availability logic:**
 
 - Messages in the user's **L2** (target language) → all modes available
 - Messages in the user's **L1** (native language) → no modes (nothing to learn)
-- Messages in an **unknown language** → only translate
+- Messages in another language the app recognizes → only translate. If the app does not recognize the language → no modes
+
 - **Audio messages** → speech transcription and translation modes instead of text modes
+
+Audio, Translate, Speech Translation, Practice, Emoji, the full word card and collecting new words need Pro or a trial. Without it, tapping a word still plays it in the device's voice. Regenerate is free. Translation is off in activities played on Medium.
 
 ### Practice Mode Transition
 
@@ -91,7 +95,9 @@ The toolbar visually distinguishes words the user has never interacted with. New
 2. The word earns a small "click" XP bonus
 3. The word is now tracked as a seed in the user's vocabulary garden
 
+<!-- private -->
 The design insiration is from Zelda's spin slash of grass to uncover rupees.
+<!-- /private -->
 
 ## Audio Playback & Highlighting
 
@@ -110,7 +116,9 @@ Users can assign a personal emoji to any word. This serves two purposes:
 1. **Memory aid** — visual associations help with retention
 2. **Personalization** — the emoji appears on the word's token in future encounters, making familiar words instantly recognizable
 
-Emoji associations persist via the Matrix analytics room and sync across devices.
+Emoji associations <!-- private -->persist via the Matrix analytics room and <!-- /private -->sync across devices.
+
+<!-- private -->
 
 ## Layout Constraints
 
@@ -120,26 +128,32 @@ The toolbar must work within the constraints on the parent view:
 - On small screens, it scrolls if the message + word card + buttons exceed available space
 - On width changes (e.g., split-screen), the overlay dismisses rather than attempting to reposition (avoids jarring layout jumps)
 
+<!-- /private -->
+
 ## User Feedback
 
-AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server re-generates the content with the feedback in context and returns an improved result.
+AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server checks the content again with the feedback in context and returns a new version, which may be unchanged. After a word card report, the app also shows a reply.
 
 ### Design Principles
 
 - **Low friction**: One tap to flag, one text field, done. The user shouldn't need to know *what* is wrong technically — just describe it in their own words.
-- **Immediate improvement**: After flagging, the UI replaces the old content with the regenerated version so the user sees the fix right away.
-- **Same interaction everywhere**: Word card flagging and translation flagging look and feel identical to the user. Same icon, same dialog, same flow.
-- **Auditable**: Every flag is recorded on the server with the user's identity, building a quality signal that improves future results for all users.
+- **Immediate improvement**: After a translation is flagged, any correction replaces it right away. After a word card is flagged in a chat, the toolbar closes and the app shows a reply; opening the word again shows any correction. A report does not always change the content.
+- **Same interaction everywhere**: Word card flagging and translation flagging start the same way: same icon, same dialog.
+- **Auditable**: Every report is saved with the account that sent it, and helps improve future results for all users.
 
 ### Word Card Feedback (exists)
 
-The word card already has a flag button. When tapped, the user can report issues with tokenization, meaning, phonetics, or language detection. The server figures out which fields need correction and returns updates. See [token-info-feedback-v2.instructions.md](token-info-feedback-v2.instructions.md).
+The word card already has a flag button. When tapped, the user can report issues with tokenization, meaning, phonetics, or language detection. The server figures out which fields need correction and returns updates.<!-- private --> See [token-info-feedback-v2.instructions.md](token-info-feedback-v2.instructions.md).<!-- /private -->
 
-### Translation Feedback (planned)
+### Translation Feedback (exists)
 
-The full-text translation shown in Translate mode currently has no flag button. Add one — same icon, same dialog, same UX as word card feedback. When the user flags a bad translation, the server regenerates it with a stronger model and the user's feedback as context.
+The full-text translation shown in Translate mode has a flag button, with the same icon and dialog as word card feedback. When the user flags a bad translation, the server regenerates it with <!-- private -->a stronger model and <!-- /private -->the user's feedback as context.
 
+<!-- private -->
 This is especially important for mixed-language and polysemous inputs where the default model gets it wrong (see [#1311](https://github.com/pangeachat/2-step-choreographer/issues/1311), [#1477](https://github.com/pangeachat/2-step-choreographer/issues/1477)). No new server endpoint is needed — the existing translation endpoint already supports feedback. See [direct-translate.instructions.md](../../2-step-choreographer/.github/instructions/direct-translate.instructions.md).
+<!-- /private -->
+
+<!-- private -->
 
 ## Key Contracts
 
@@ -149,6 +163,8 @@ This is especially important for mixed-language and polysemous inputs where the 
 - **Token-centric.** All assistance features require the message to have a tokenized representation. If tokens aren't available (message still loading, unsupported language), the toolbar shows limited functionality. A message with no representation, such as an announcement posted from the teacher dashboard, gets one when the toolbar opens, and the representation and its tokens are posted to the room so every reader shares them. Where the learner may not post in the room, as in a course's Announcements chat, the toolbar makes the representation and tokens for that learner alone and keeps them in memory while it is open. It posts nothing there, because the server would refuse the post ([#9833](https://github.com/pangeachat/client/issues/9833)).
 - **First-click-only analytics.** Tapping the same word repeatedly doesn't keep earning XP. Only the first tap the learner ever makes on a new word counts, preventing XP gaming.
 - **Deferred setState.** Because the overlay lives in the compositing layer alongside the chat, setState calls must be phase-aware to avoid "setState during build" errors. All state updates check the scheduler phase and defer if necessary.
+
+<!-- /private -->
 
 ## Future Work
 

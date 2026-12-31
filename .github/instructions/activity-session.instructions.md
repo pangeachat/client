@@ -1,6 +1,7 @@
 ---
 applyTo: "lib/routes/chat/activity_sessions/**,lib/routes/chat/choreographer/activity_orchestrator/**,lib/features/activity_sessions/**,lib/features/download/**,lib/features/mode_tips/**,lib/routes/chat/mode_tip_banner.dart"
 description: "What a learner sees inside a running activity session and when it ends: the goal header, target vocab, the summary, saving, the bot's seat, the chat background, voice and emoji tips, rating and the transcript."
+public: true
 ---
 
 # Activity Session
@@ -12,12 +13,12 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 1. The chat opens with the activity's media on top. Its header carries a diamond for each goal, the current goal and the session's XP.
 2. Target vocab the learner uses turns gold in messages and the vocab chips.
 3. A helpful message part-fills a goal's diamond and pays that part of its XP; earning the goal fills it and bursts the rest. Earning them all turns the goal line gold, pointing to "I'm done".
-4. The learner taps "I'm done" and their summary appears at once, with a rating card. In a roleplay, others' summaries join as each finishes.
+4. The learner taps "I'm done" and their summary appears at once for a subscriber, with a rating card for everyone. In a roleplay, others' summaries join as each finishes.
 5. The session saves itself and leaves Chats. Its transcript downloads from the chat's menu.
 
 ## Target vocab in the conversation
 
-- A word matches in any form, and a set phrase is one entry, matched word by word. The gold highlight and the used chips follow one rule. Analytics stays per word.
+- A word matches in any form, and a set phrase is one entry, matched word by word.<!-- private --> The gold highlight and the used chips follow one rule. Analytics stays per word.<!-- /private -->
 
 ## The goal header
 
@@ -25,15 +26,15 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 - Session XP is a plain number, so the eye stays on the goal. It shows only to a role-holder learning the session's language.
 - Learners' faces beside the XP open everyone's session XP, live, highest first, bot excluded.
 - Diamonds keep the goals' order; the current goal, the first unfinished, is larger and highlighted. Each is grey and fills with gold.
-- A hint on what the current goal still needs opens in the message bar for every learner, subscribed or not. Closed, the lightbulb beside Send or a new hint reopens it.
-- "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which [records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and changes no diamond or XP; a failed send is shown. They can undo the ending.
-- Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). In a roleplay, admins still get "End for all", except in two-person bot sessions.
+- In Easy and Medium, a hint on what the current goal still needs opens in the message bar for every learner, subscribed or not. Closed, the lightbulb beside Send or a new hint reopens it.
+- "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which <!-- private -->[records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and <!-- /private -->changes no diamond or XP<!-- private -->; a failed send is shown<!-- /private -->. They can undo the ending: in a discussion at any time, in a roleplay until every player has finished or left, and never in Hard.
+- <!-- private -->Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). <!-- /private -->In a roleplay, admins still get "End for all", except in Hard and in two-person bot sessions.
 - With no goals the header still opens the actions, so nobody is stranded.
 - A discussion uses the same header, with its questions as the goals.
 
 ## Voice and emoji tips
 
-- After three typed messages and no voice message, a closable line above the message box tells a Pro learner voice earns more XP, else points to word emojis. Without Pro, neither earns XP.
+- After three typed messages, a closable line above the message box gives a Pro learner a tip: voice earns more XP or, once they use voice, give words an emoji. Without Pro, neither earns XP.
 - One tip per session and per day, hidden while typing or recording, until that mode is used three times.
 
 ## The summary
@@ -58,17 +59,17 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## The chat background
 
-- No activity image shows behind the chat; it was too busy over the map. A per-device setting fades it in, replacing the wallpaper, as the media scrolls away.
+- No activity image shows behind the chat<!-- private -->; it was too busy over the map<!-- /private -->. A per-device setting fades it in, replacing the wallpaper, as the media scrolls away.
 
 ## The rating card
 
-- It appears once the learner's role is finished, trusted as proof of play.
+- It appears once the learner's role is finished<!-- private -->, trusted as proof of play<!-- /private -->.
 - After a rating it stays away until the learner plays a new version. Dismissing hides it for this visit.
 - A rejected comment keeps the card open to reword.
 
 ## Downloading the transcript
 
-- Any member can download what they can read; web only until native is tested.
+- Any member can download what they can read; web only<!-- private --> until native is tested<!-- /private -->.
 
 ## Open questions
 

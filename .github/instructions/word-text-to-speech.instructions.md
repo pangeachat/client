@@ -80,8 +80,9 @@ Heteronyms (e.g. 还 → hái vs huán) get arbitrary pronunciation from device 
 
 Backend audio is cached client-side in [`text_to_speech_repo.dart`](../../lib/routes/chat/events/text_to_speech/text_to_speech_repo.dart) (short TTL) so repeated taps on the same word don't re-hit the network or re-bill. This is what keeps the backend-fallback and phoneme paths affordable: word audio is short, user-initiated, and highly repeat-tapped. The backend additionally has its own CMS audio cache (choreographer doc).
 
-## Optional override setting
+## Picking a voice
 
-Automatic routing (above) is the default and needs no user action; a setting the user must discover would leave the common case unaddressed. A manual override MAY be added to Audio settings for users who want to force device audio (offline, latency, data) or force backend — e.g. *Pronunciation audio: Auto / High-quality / Device*, default **Auto**. It is an override on top of automatic routing, not a precondition for it.
+Automatic routing (above) is the default, **Auto**, and needs no user action; a setting the user must discover would leave the common case unaddressed. In Audio settings a learner can instead pick one voice for their target language:
 
-Because forcing backend audio depends on backend TTS, such a control is a **Pro feature**: show a "Pro Only" affordance and open subscription management on tap for unsubscribed users, consistent with other paid tools.
+- **A device voice** counts as known-good whatever its quality, as long as the device still has it.
+- **A server voice** plays from the backend, with the usual fallback to the device if that fails. Server voices are a **Pro feature**: they are listed only with Pro or a trial, and without it a picked one counts as Auto.
