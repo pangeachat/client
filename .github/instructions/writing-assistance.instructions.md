@@ -48,7 +48,7 @@ The span card's header holds the title, the Listen First toggle and a `⋮` menu
 
 Learners who know a language by ear but not its script cannot tell choices apart on sight, and tapping one to hear it would pick it. With [**Listen First**](profile.instructions.md#what-the-profile-stores) on, one tap plays a choice and a quick second tap on the same choice selects it.
 
-The header toggle or a row in Audio settings changes it. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the Audio settings row is disabled with the reason shown.
+The header toggle or a row in Audio settings changes it. When the card is too narrow for the toggle, it is in the `⋮` menu. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the Audio settings row is disabled with the reason shown.
 
 <!-- private -->
 

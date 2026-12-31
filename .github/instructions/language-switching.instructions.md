@@ -19,7 +19,7 @@ Course and activity content is language-specific, but the learner's target langu
 
 **A switch to the learner's base language is refused before it starts.** Every offer knows before it asks, so none of them offers the base language.
 
-**A switch is cheap and loses nothing.** Each language keeps its own progress<!-- private --> ([analytics-system.instructions.md](analytics-system.instructions.md#per-language-isolation))<!-- /private -->, so switching back finds it intact, and every switch takes effect on one tap, with no second confirmation.
+**A switch is cheap and loses no progress.** Each language keeps its own progress<!-- private --> ([analytics-system.instructions.md](analytics-system.instructions.md#per-language-isolation))<!-- /private -->, so switching back finds it intact, and every switch takes effect on one tap, with no second confirmation. A switch does end an unfinished practice session.
 
 ## Changing the base language
 

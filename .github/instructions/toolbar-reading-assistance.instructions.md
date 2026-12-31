@@ -132,7 +132,7 @@ The toolbar must work within the constraints on the parent view:
 
 ## User Feedback
 
-AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server checks the content again with the feedback in context and returns a correction, or a message when nothing changes.
+AI-generated content in the toolbar — word card info and translations — can be wrong. Users need a lightweight way to say "this is incorrect" without leaving the toolbar flow. The pattern is the same everywhere: a small **flag icon** beside the content opens a dialog where the user describes the problem in free text. The server checks the content again with the feedback in context and returns a new version, which may be unchanged. After a word card report, the app also shows a reply.
 
 ### Design Principles
 
