@@ -40,10 +40,9 @@ class MissionXpKindsCard extends StatelessWidget {
   /// Set in the dialog: the Can-Do, in the header.
   final Widget? title;
 
-  /// Set in the dialog: how many of the course's stars the learner has, and
-  /// how many there are.
-  final int? starsEarned;
-  final int? starsTotal;
+  /// Set in the dialog: whether the last line also counts the learner's stars
+  /// on this Can-Do out of those the course asks for on it.
+  final bool showStars;
 
   const MissionXpKindsCard({
     required this.canDoId,
@@ -53,8 +52,7 @@ class MissionXpKindsCard extends StatelessWidget {
     this.onOpenCanDo,
     this.lead,
     this.title,
-    this.starsEarned,
-    this.starsTotal,
+    this.showStars = false,
     super.key,
   });
 
@@ -262,12 +260,12 @@ class MissionXpKindsCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (starsEarned != null && starsTotal != null) ...[
+              if (showStars) ...[
                 Text(
-                  '$starsEarned / $starsTotal',
+                  '${progress.starsEarned} / ${progress.starsAsked}',
                   semanticsLabel: l10n.starsEarnedOfTotal(
-                    starsEarned!,
-                    starsTotal!,
+                    progress.starsEarned,
+                    progress.starsAsked,
                   ),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: scheme.onSurfaceVariant,

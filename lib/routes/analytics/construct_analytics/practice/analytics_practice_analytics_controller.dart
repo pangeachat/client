@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -18,9 +19,12 @@ class AnalyticsPracticeAnalyticsController {
 
   Future<void> addCompletedExerciseAnalytics(
     List<OneConstructUse> uses,
-    String targetId,
+    String? targetId,
     String language,
   ) => analyticsService.updateService.addAnalytics(targetId, uses, language);
+
+  Future<bool> saveEmoji(ConstructIdentifier word, String emoji) =>
+      analyticsService.updateService.setLemmaInfo(word, emoji: emoji);
 
   Future<void> addSkippedExerciseAnalytics(
     PracticeTarget target,

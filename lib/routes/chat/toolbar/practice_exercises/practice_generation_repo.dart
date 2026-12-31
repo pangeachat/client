@@ -13,6 +13,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/morph_category_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_emoji_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/emoji_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/lemma_meaning_practice_exercise_generator.dart';
@@ -46,6 +47,8 @@ class PracticeRepo {
 
       return Result.value(res.exercise);
     } on HttpException catch (e, s) {
+      return Result.error(e, s);
+    } on NoExerciseContentException catch (e, s) {
       return Result.error(e, s);
     } catch (e, s) {
       ErrorHandler.logError(
@@ -94,6 +97,8 @@ class PracticeRepo {
         return LemmaPracticeExerciseGenerator.get(req);
       case PracticeExerciseTypeEnum.lemmaMeaning:
         return VocabMeaningPracticeExerciseGenerator.get(req);
+      case PracticeExerciseTypeEnum.lemmaEmoji:
+        return VocabEmojiPracticeExerciseGenerator.get(req);
       case PracticeExerciseTypeEnum.lemmaAudio:
         return VocabAudioPracticeExerciseGenerator.get(req);
       case PracticeExerciseTypeEnum.readAloud:

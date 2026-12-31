@@ -77,6 +77,9 @@ class _FailingEngine extends _FakeEngine {
   }
 }
 
+// These calls answer a turn as soon as it is committed
+// (`replyAfterQuiet: Duration.zero`), so they cover order and one reply per
+// turn; the hold before a reply has its own tests, at the real two seconds.
 void main() {
   late _FakeEngine engine;
   late List<BotCallItem> sent;
@@ -87,6 +90,7 @@ void main() {
     engine = _FakeEngine();
     sent = [];
     controller = BotCallController(
+      replyAfterQuiet: Duration.zero,
       engine: engine,
       requestCall: (offer, refund) async => const BotCallGrant(
         answerSdp: 'answer',
@@ -212,6 +216,7 @@ void main() {
     BotCallRefund.reset();
     final ends = <BotCallEnd>[];
     final failing = BotCallController(
+      replyAfterQuiet: Duration.zero,
       engine: _FailingEngine(),
       requestCall: (offer, refund) async => const BotCallGrant(
         answerSdp: 'answer',
@@ -234,6 +239,7 @@ void main() {
     fakeAsync((async) {
       final silent = _FakeEngine();
       final ticking = BotCallController(
+        replyAfterQuiet: Duration.zero,
         engine: silent,
         requestCall: (offer, refund) async => const BotCallGrant(
           answerSdp: 'answer',
@@ -433,6 +439,7 @@ void main() {
       final clocked = _FakeEngine();
       var now = DateTime(2026, 12, 7, 12);
       final timed = BotCallController(
+        replyAfterQuiet: Duration.zero,
         engine: clocked,
         requestCall: (offer, refund) async => const BotCallGrant(
           answerSdp: 'answer',
@@ -530,6 +537,7 @@ void main() {
         final e = _FakeEngine();
         final items = <BotCallItem>[];
         final c = BotCallController(
+          replyAfterQuiet: Duration.zero,
           engine: e,
           requestCall: (offer, refund) async => const BotCallGrant(
             answerSdp: 'answer',
@@ -614,6 +622,7 @@ void main() {
         final e = _FakeEngine();
         final items = <BotCallItem>[];
         final c = BotCallController(
+          replyAfterQuiet: Duration.zero,
           engine: e,
           requestCall: (offer, refund) async => const BotCallGrant(
             answerSdp: 'answer',
@@ -674,6 +683,7 @@ void main() {
         fakeAsync((async) {
           final quiet = _FakeEngine();
           final c = BotCallController(
+            replyAfterQuiet: Duration.zero,
             engine: quiet,
             requestCall: (offer, refund) async => const BotCallGrant(
               answerSdp: 'answer',
@@ -750,6 +760,7 @@ void main() {
     fakeAsync((async) {
       final e = _FakeEngine();
       final c = BotCallController(
+        replyAfterQuiet: Duration.zero,
         engine: e,
         requestCall: (offer, refund) async => const BotCallGrant(
           answerSdp: 'answer',
@@ -876,6 +887,7 @@ void main() {
       final clocked = _FakeEngine();
       var ms = 0;
       final timed = BotCallController(
+        replyAfterQuiet: Duration.zero,
         engine: clocked,
         requestCall: (offer, refund) async => const BotCallGrant(
           answerSdp: 'answer',
@@ -1063,6 +1075,7 @@ void main() {
     }) {
       usageEngine = on ?? _FakeEngine();
       return BotCallController(
+        replyAfterQuiet: Duration.zero,
         engine: usageEngine,
         requestCall: (offer, refund) async => const BotCallGrant(
           answerSdp: 'answer',
@@ -1252,6 +1265,254 @@ void main() {
         }),
       );
       expect('${event.throwable}', contains('Voice model error'));
+    });
+  });
+
+  group('the reply waits for the learner to finish', () {
+    // A connected call at the real two-second hold, its opener played out,
+    // on a clock fake_async moves.
+    void withCall(
+      void Function(FakeAsync async, _FakeEngine e, List<BotCallItem> items)
+      body, {
+      bool openerPlayed = true,
+    }) {
+      fakeAsync((async) {
+        final start = DateTime(2026, 12, 30);
+        final e = _FakeEngine();
+        final items = <BotCallItem>[];
+        final c = BotCallController(
+          engine: e,
+          requestCall: (offer, refund) async => const BotCallGrant(
+            answerSdp: 'answer',
+            callId: 'call_h',
+            ledgerId: 'ledger_h',
+            maxSeconds: 300,
+          ),
+          onItem: items.add,
+          onEnded: (_) {},
+          now: () => start.add(async.elapsed),
+        );
+        unawaited(c.start());
+        async.flushMicrotasks();
+        e.connection$.add(VoiceConnection.connected);
+        e.emit('session.created');
+        if (openerPlayed) {
+          e.emit('response.created', {
+            'response': {'id': 'r0'},
+          });
+          e.emit('response.output_audio_transcript.done', {
+            'response_id': 'r0',
+            'transcript': 'Hola',
+          });
+          e.emit('response.done', {
+            'response': {'id': 'r0', 'status': 'completed'},
+          });
+          e.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+        }
+        expect(e.responsesAsked, 1);
+        body(async, e, items);
+        unawaited(c.close(BotCallEnd.hangUp));
+        async.flushMicrotasks();
+        c.dispose();
+        async.flushMicrotasks();
+      });
+    }
+
+    test('a turn the model ends at a pause is answered only after two '
+        'seconds of quiet', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        async.elapse(const Duration(seconds: 1));
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        // The model's detection ends the turn half a second into the pause.
+        async.elapse(const Duration(milliseconds: 500));
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        async.elapse(const Duration(milliseconds: 1400));
+        expect(e.responsesAsked, 1, reason: 'still within the two seconds');
+        async.elapse(const Duration(milliseconds: 100));
+        expect(e.responsesAsked, 2);
+      });
+    });
+
+    test('speech resumed within the hold joins the same reply: one reply, '
+        'after the learner finishes, behind both turns', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        e.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': 'i1',
+          'transcript': 'Quiero',
+        });
+        async.elapse(const Duration(milliseconds: 1500));
+        // The learner goes on after a thinking pause.
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i2'});
+        async.elapse(const Duration(seconds: 2));
+        expect(e.responsesAsked, 1, reason: 'still speaking');
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i2'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i2'});
+        e.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': 'i2',
+          'transcript': 'un cafe, por favor',
+        });
+        async.elapse(const Duration(milliseconds: 1900));
+        expect(e.responsesAsked, 1, reason: 'within two seconds of the end');
+        async.elapse(const Duration(milliseconds: 100));
+        expect(e.responsesAsked, 2);
+        e.emit('response.created', {
+          'response': {'id': 'r1'},
+        });
+        e.emit('response.output_audio_transcript.done', {
+          'response_id': 'r1',
+          'transcript': 'Claro',
+        });
+        e.emit('response.done', {
+          'response': {'id': 'r1', 'status': 'completed'},
+        });
+        e.emit('output_audio_buffer.stopped', {'response_id': 'r1'});
+        async.elapse(const Duration(seconds: 5));
+        expect(e.responsesAsked, 2, reason: 'one reply for both turns');
+        expect(
+          [
+            for (final item in items)
+              switch (item) {
+                BotCallTurn(:final turn, :final body) => 't$turn:$body',
+                BotCallLine(:final line, :final text) => 'b$line:$text',
+              },
+          ],
+          ['b0:Hola', 't0:Quiero', 't1:un cafe, por favor', 'b1:Claro'],
+        );
+      });
+    });
+
+    test('a turn the silence timer ends is answered at once: its quiet is '
+        'already counted', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.levels.addAll([0.3, ...List.filled(25, 0.0)]);
+        async.elapse(const Duration(milliseconds: 2200));
+        expect(e.commits, 1);
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        expect(e.responsesAsked, 2);
+      });
+    });
+
+    test('resumed speech the model commits as nothing still lets the held '
+        'reply go', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        async.elapse(const Duration(seconds: 1));
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i2'});
+        e.levels.addAll(List.filled(25, 0.0));
+        async.elapse(const Duration(milliseconds: 2200));
+        expect(e.commits, 1);
+        e.emit('error', {
+          'error': {'code': 'input_audio_buffer_commit_empty'},
+        });
+        expect(e.responsesAsked, 2);
+      });
+    });
+
+    test('a reply let go behind a playing line is taken back when the '
+        'learner talks over that line, and goes once they finish', () {
+      withCall(openerPlayed: false, (async, e, items) {
+        // The learner starts before the opener plays and finishes during it.
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.emit('response.created', {
+          'response': {'id': 'r0'},
+        });
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        // The hold ends while the opener still plays: the reply waits.
+        async.elapse(const Duration(milliseconds: 2100));
+        expect(e.responsesAsked, 1);
+        // They talk over the opener, long enough to stop it.
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i2'});
+        async.elapse(
+          BotCallController.interruptAfter + const Duration(milliseconds: 50),
+        );
+        e.emit('response.done', {
+          'response': {'id': 'r0', 'status': 'cancelled'},
+        });
+        e.emit('output_audio_buffer.cleared', {'response_id': 'r0'});
+        expect(e.responsesAsked, 1, reason: 'the learner is still speaking');
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i2'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i2'});
+        async.elapse(const Duration(milliseconds: 1900));
+        expect(e.responsesAsked, 1);
+        async.elapse(const Duration(milliseconds: 100));
+        expect(e.responsesAsked, 2);
+        e.emit('response.created', {
+          'response': {'id': 'r1'},
+        });
+        e.emit('response.done', {
+          'response': {'id': 'r1', 'status': 'completed'},
+        });
+        e.emit('output_audio_buffer.stopped', {'response_id': 'r1'});
+        async.elapse(const Duration(seconds: 5));
+        expect(e.responsesAsked, 2, reason: 'one reply for both turns');
+      });
+    });
+
+    test('a hold that ends while the connection is down waits for it to '
+        'come back', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        e.connection$.add(VoiceConnection.interrupted);
+        async.elapse(const Duration(milliseconds: 2500));
+        expect(e.responsesAsked, 1);
+        e.connection$.add(VoiceConnection.connected);
+        expect(e.responsesAsked, 2);
+      });
+    });
+
+    test('a reply already waiting behind a line is not asked for while the '
+        'connection is down, and goes when it is back', () {
+      withCall(openerPlayed: false, (async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.emit('response.created', {
+          'response': {'id': 'r0'},
+        });
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i1'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        async.elapse(const Duration(milliseconds: 2100));
+        // Let go behind the opener; then the connection drops and the
+        // opener's end arrives.
+        e.connection$.add(VoiceConnection.interrupted);
+        e.emit('response.done', {
+          'response': {'id': 'r0', 'status': 'completed'},
+        });
+        e.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+        expect(e.responsesAsked, 1);
+        e.connection$.add(VoiceConnection.connected);
+        expect(e.responsesAsked, 2);
+      });
+    });
+
+    test('a late confirmation of the silence timer\'s commit does not end '
+        'speech the learner started again meanwhile', () {
+      withCall((async, e, items) {
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i1'});
+        e.levels.addAll([0.3, ...List.filled(21, 0.0)]);
+        async.elapse(const Duration(milliseconds: 2200));
+        expect(e.commits, 1);
+        // They speak again before the commit is confirmed.
+        e.emit('input_audio_buffer.speech_started', {'item_id': 'i2'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        e.levels.addAll(List.filled(30, 0.3));
+        async.elapse(const Duration(seconds: 3));
+        expect(e.responsesAsked, 1, reason: 'still speaking');
+        e.emit('input_audio_buffer.speech_stopped', {'item_id': 'i2'});
+        e.emit('input_audio_buffer.committed', {'item_id': 'i2'});
+        async.elapse(const Duration(milliseconds: 1900));
+        expect(e.responsesAsked, 1);
+        async.elapse(const Duration(milliseconds: 100));
+        expect(e.responsesAsked, 2);
+      });
     });
   });
 }

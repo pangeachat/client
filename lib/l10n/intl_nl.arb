@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:01.521047",
+    "@@last_modified": "2026-12-30 15:36:12.185999",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,9 @@
     "xpKindCalls": "Spraak-/videogesprekken",
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Open {canDo}-pagina",
-    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren."
+    "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren.",
+    "selectEmoji": "Kies een emoji voor dit woord",
+    "practiceEmojiChoice": "Emoji-keuze",
+    "practiceEmojiAllChosen": "Je hebt al emoji's gekozen voor deze woorden",
+    "practiceSizeSlider": "Aantal oefeningen"
 }

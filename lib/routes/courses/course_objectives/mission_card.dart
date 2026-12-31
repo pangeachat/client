@@ -63,15 +63,8 @@ class MissionCard extends StatelessWidget {
     this.loading = false,
     this.showNoteToggle = true,
     this.singleLineStatement = false,
-    this.starsEarned,
-    this.starsTotal,
     super.key,
   });
-
-  /// How many of the course's Can-Dos the learner has finished, and how many
-  /// there are: the summary dialog's last line.
-  final int? starsEarned;
-  final int? starsTotal;
 
   /// Whether More, which opens the teacher's note, is offered. Off in the
   /// collapsed course bar, where a press anywhere opens the course.
@@ -131,8 +124,6 @@ class MissionCard extends StatelessWidget {
             group: group,
             progress: progress,
             onDetails: onDetails,
-            starsEarned: starsEarned,
-            starsTotal: starsTotal,
             child: lines,
           )
         : lines;
@@ -411,16 +402,12 @@ class _MissionSummaryButton extends StatelessWidget {
   final QuestObjectiveGroup group;
   final MissionProgress progress;
   final VoidCallback? onDetails;
-  final int? starsEarned;
-  final int? starsTotal;
   final Widget child;
 
   const _MissionSummaryButton({
     required this.group,
     required this.progress,
     required this.onDetails,
-    required this.starsEarned,
-    required this.starsTotal,
     required this.child,
   });
 
@@ -466,8 +453,7 @@ class _MissionSummaryButton extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium,
                 ),
-                starsEarned: starsEarned,
-                starsTotal: starsTotal,
+                showStars: true,
                 lead: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

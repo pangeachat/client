@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/heard_text.dart';
@@ -51,9 +52,11 @@ class VocabAudioPracticeExerciseGenerator {
       }
     }
 
-    // Shuffle and select up to 3 additional answer words
+    // Shuffle and select the additional answer words
     potentialAnswers.shuffle();
-    final otherAnswerTokens = potentialAnswers.take(3).toList();
+    final otherAnswerTokens = potentialAnswers
+        .take(AnalyticsPracticeConstants.listeningMaxOtherAnswers)
+        .toList();
 
     answerTokens.addAll(otherAnswerTokens);
     answers.addAll(answerTokens.map((t) => t.text.content.toLowerCase()));
@@ -134,6 +137,7 @@ class VocabAudioPracticeExerciseGenerator {
       construct,
       noBold: true,
       maxContextChars: maxContextChars,
+      exceptIds: req.unusableExampleIds,
     );
   }
 

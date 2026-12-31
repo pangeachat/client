@@ -75,7 +75,7 @@ void main() {
       find.descendant(of: card(word), matching: find.byType(Container)).first,
     );
     expect(
-      container.foregroundDecoration,
+      (container.foregroundDecoration as BoxDecoration?)?.color,
       isNull,
       reason: 'a wash over the text would dim it',
     );

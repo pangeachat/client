@@ -46,6 +46,8 @@ sealed class PracticeExerciseModel {
         return PracticeExerciseTypeEnum.lemmaAudio;
       case VocabMeaningPracticeExerciseModel():
         return PracticeExerciseTypeEnum.lemmaMeaning;
+      case VocabEmojiPracticeExerciseModel():
+        return PracticeExerciseTypeEnum.lemmaEmoji;
       case EmojiPracticeExerciseModel():
         return PracticeExerciseTypeEnum.emoji;
       case LemmaPracticeExerciseModel():
@@ -140,6 +142,16 @@ sealed class PracticeExerciseModel {
           "multipleChoiceContent is null in PracticeExerciseModel.fromJson for lemmaMeaning",
         );
         return VocabMeaningPracticeExerciseModel(
+          langCode: langCode,
+          tokens: tokens,
+          multipleChoiceContent: multipleChoiceContent!,
+        );
+      case PracticeExerciseTypeEnum.lemmaEmoji:
+        assert(
+          multipleChoiceContent != null,
+          "multipleChoiceContent is null in PracticeExerciseModel.fromJson for lemmaEmoji",
+        );
+        return VocabEmojiPracticeExerciseModel(
           langCode: langCode,
           tokens: tokens,
           multipleChoiceContent: multipleChoiceContent!,
@@ -593,6 +605,17 @@ class ReadAloudPracticeExerciseModel
 class VocabMeaningPracticeExerciseModel
     extends MultipleChoicePracticeExerciseModel {
   VocabMeaningPracticeExerciseModel({
+    required super.tokens,
+    required super.langCode,
+    required super.multipleChoiceContent,
+  });
+}
+
+/// Emoji choice: the learner gives the word an emoji, as on its word card. Its
+/// choices are the emojis themselves, and every one is an answer.
+class VocabEmojiPracticeExerciseModel
+    extends MultipleChoicePracticeExerciseModel {
+  VocabEmojiPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
     required super.multipleChoiceContent,

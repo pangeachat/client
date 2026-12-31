@@ -10,6 +10,7 @@ import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
@@ -455,6 +456,9 @@ class QuestObjectivesLoader {
   /// learner's language, and until the record is read.
   CourseProgressEvent? _storedRecord;
 
+  /// The learner's stars in that language, read with [_storedRecord].
+  CanDoStars? _storedStars;
+
   MissionProgress? _storedProgress(String missionId) {
     final record = _storedRecord;
     final entry = record?.canDos[missionId];
@@ -464,6 +468,7 @@ class QuestObjectivesLoader {
     return MissionProgress(
       breakdown: entry.breakdown,
       recordedBest: entry.bestXpIn(record.xpToComplete),
+      recordedStars: _storedStars?.starsOf(missionId) ?? 0,
       // What the course asks for now, not what it asked when the record was
       // saved: a teacher's new number decides completion again.
       threshold: course?.xpToCompleteMission ?? record.xpToComplete,
@@ -473,6 +478,7 @@ class QuestObjectivesLoader {
 
   Future<void> _loadStoredRecord(int loadGen) async {
     _storedRecord = null;
+    _storedStars = null;
     final courseId = _courseId;
     final course = courseId == null ? null : client.getRoomById(courseId);
     if (courseId == null ||
@@ -500,6 +506,7 @@ class QuestObjectivesLoader {
     }
     if (_disposed || loadGen != _loadGeneration) return;
     _storedRecord = analyticsRoom.courseProgress(courseId);
+    _storedStars = analyticsRoom.canDoStars;
     _questLoader.notifySavedProgress();
   }
 

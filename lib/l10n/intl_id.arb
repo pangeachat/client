@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:58.804296",
+    "@@last_modified": "2026-12-30 15:36:09.391790",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10184,5 +10184,9 @@
     "xpKindCalls": "Panggilan suara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru."
+    "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru.",
+    "selectEmoji": "Pilih emoji untuk kata ini",
+    "practiceEmojiChoice": "Pilihan emoji",
+    "practiceEmojiAllChosen": "Anda sudah memilih emoji untuk kata-kata ini",
+    "practiceSizeSlider": "Jumlah latihan"
 }

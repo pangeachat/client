@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-30 10:02:56.225232",
+    "@@last_modified": "2026-12-30 15:36:06.836687",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10098,5 +10098,9 @@
     "xpKindCalls": "Sprach-/Videoanrufe",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "{canDo}-Seite öffnen",
-    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen."
+    "sessionClosedToNewPlayers": "Zu spät! Diese Sitzung kann keine neuen Spieler aufnehmen.",
+    "selectEmoji": "Wähle ein Emoji für dieses Wort",
+    "practiceEmojiChoice": "Emoji-Auswahl",
+    "practiceEmojiAllChosen": "Du hast bereits Emojis für diese Wörter ausgewählt",
+    "practiceSizeSlider": "Anzahl der Übungen"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-30 10:03:01.601319",
+    "@@last_modified": "2026-12-30 15:36:12.672210",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Sejħiet bil-vuċi/video",
     "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
     "openCanDoPage": "Iftaħ il-paġna {canDo}",
-    "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda."
+    "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda.",
+    "selectEmoji": "Agħżel emoji għal din il-kelma",
+    "practiceEmojiChoice": "Għażla tal-emoji",
+    "practiceEmojiAllChosen": "Diġà għażilt emojis għal dawn il-kliem",
+    "practiceSizeSlider": "Numru ta' eżerċizzji"
 }

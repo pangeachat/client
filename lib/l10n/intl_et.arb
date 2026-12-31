@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-30 10:02:57.645578",
+    "@@last_modified": "2026-12-30 15:36:07.878846",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10108,5 +10108,9 @@
     "xpKindCalls": "Kõned/videokõned",
     "xpKindPracticeExercises": "Harjutused",
     "openCanDoPage": "Ava {canDo} leht",
-    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta."
+    "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta.",
+    "selectEmoji": "Vali sellele sõnale emotikon",
+    "practiceEmojiChoice": "Emotikoni valik",
+    "practiceEmojiAllChosen": "Oled nendele sõnadele juba emotikonid valinud",
+    "practiceSizeSlider": "Harjutuste arv"
 }
