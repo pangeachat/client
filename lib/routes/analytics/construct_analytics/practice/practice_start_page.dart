@@ -437,66 +437,72 @@ class PracticeSkillTile extends StatelessWidget {
     final on = selected && enabled;
     final radius = BorderRadius.circular(AppConfig.borderRadius);
     final success = theme.pangea.successGraphic;
-    final tile = Semantics(
-      checked: on,
-      enabled: enabled,
-      label: label,
-      hint: enabled ? null : unavailableReason,
-      // The children's own tap is excluded with them, so the toggle is
-      // given here for screen readers.
-      onTap: enabled ? () => onChanged!(!selected) : null,
-      excludeSemantics: true,
-      child: Opacity(
-        opacity: enabled ? 1.0 : 0.5,
-        child: Material(
-          color: scheme.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: radius,
-            side: BorderSide(
-              color: on ? success : scheme.outlineVariant,
-              width: on ? 1.5 : 1.0,
+    // Merged with the ink's own tap and focus. A tile a browser cannot focus
+    // leaves its focus on the slider, which drops it when it dims.
+    final tile = MergeSemantics(
+      child: Semantics(
+        checked: on,
+        enabled: enabled,
+        label: label,
+        hint: enabled ? null : unavailableReason,
+        child: Opacity(
+          opacity: enabled ? 1.0 : 0.5,
+          child: Material(
+            color: scheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: radius,
+              side: BorderSide(
+                color: on ? success : scheme.outlineVariant,
+                width: on ? 1.5 : 1.0,
+              ),
             ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: enabled ? () => onChanged!(!selected) : null,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 16.0,
-                    horizontal: 8.0,
-                  ),
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 8.0,
-                      children: [
-                        Icon(icon, size: 32.0, color: scheme.onSurfaceVariant),
-                        Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: scheme.onSurface,
-                            fontWeight: FontWeight.bold,
-                          ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: enabled ? () => onChanged!(!selected) : null,
+              child: ExcludeSemantics(
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 16.0,
+                        horizontal: 8.0,
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 8.0,
+                          children: [
+                            Icon(
+                              icon,
+                              size: 32.0,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                            Text(
+                              label,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: scheme.onSurface,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    Positioned(
+                      top: 6.0,
+                      right: 6.0,
+                      child: Icon(
+                        on ? Icons.check_circle_outline : Icons.circle_outlined,
+                        size: 20.0,
+                        color: on ? success : scheme.outlineVariant,
+                      ),
+                    ),
+                  ],
                 ),
-                Positioned(
-                  top: 6.0,
-                  right: 6.0,
-                  child: Icon(
-                    on ? Icons.check_circle_outline : Icons.circle_outlined,
-                    size: 20.0,
-                    color: on ? success : scheme.outlineVariant,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

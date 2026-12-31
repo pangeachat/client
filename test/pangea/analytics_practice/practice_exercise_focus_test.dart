@@ -239,8 +239,7 @@ void main() {
         ),
       ),
     );
-    // An answered choice leaves focus waiting, and a spoken exercise has no
-    // choice for it to move to.
+    // An answered choice leaves focus waiting, with no target to move to.
     await pump(tester, exercise: '1');
     await tabToSecond(tester);
     await pump(tester, exercise: '1', complete: true);

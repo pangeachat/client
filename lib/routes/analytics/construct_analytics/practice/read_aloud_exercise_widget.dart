@@ -609,31 +609,33 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   SizedBox(
                     width: 72.0,
                     height: 72.0,
-                    child: IconButton.filled(
-                      iconSize: 36.0,
-                      tooltip: micLabel,
-                      onPressed: canRecord || recording ? _onMicTap : null,
-                      icon: switch (phase) {
-                        ReadAloudPhase.recording => const Icon(Icons.stop),
-                        ReadAloudPhase.starting ||
-                        ReadAloudPhase.finalizing => const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator.adaptive(),
+                    child: PracticeFocusTarget.choices(
+                      child: IconButton.filled(
+                        iconSize: 36.0,
+                        tooltip: micLabel,
+                        onPressed: canRecord || recording ? _onMicTap : null,
+                        icon: switch (phase) {
+                          ReadAloudPhase.recording => const Icon(Icons.stop),
+                          ReadAloudPhase.starting ||
+                          ReadAloudPhase.finalizing => const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator.adaptive(),
+                          ),
+                          // With a take made, the next recording replaces
+                          // it, so the button says redo.
+                          _ => Icon(
+                            lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
+                          ),
+                        },
+                        style: IconButton.styleFrom(
+                          backgroundColor: recording
+                              ? theme.colorScheme.error
+                              : theme.colorScheme.primary,
+                          foregroundColor: recording
+                              ? theme.colorScheme.onError
+                              : theme.colorScheme.onPrimary,
                         ),
-                        // With a take made, the next recording replaces
-                        // it, so the button says redo.
-                        _ => Icon(
-                          lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
-                        ),
-                      },
-                      style: IconButton.styleFrom(
-                        backgroundColor: recording
-                            ? theme.colorScheme.error
-                            : theme.colorScheme.primary,
-                        foregroundColor: recording
-                            ? theme.colorScheme.onError
-                            : theme.colorScheme.onPrimary,
                       ),
                     ),
                   ),

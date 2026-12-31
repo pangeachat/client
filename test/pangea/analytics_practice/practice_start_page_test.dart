@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -160,6 +162,42 @@ void main() {
         PracticeExerciseTypeEnum.lemmaAudio,
       },
     ]);
+    handle.dispose();
+  });
+
+  // A browser focuses only what is focusable to it. Tabbing to a tile that was
+  // not left its focus on the slider, which lost it by dimming.
+  testWidgets('the keyboard focuses a tile, as the browser sees it', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester);
+
+    final tile = find.semantics.byLabel('Meaning');
+    expect(
+      tile,
+      isSemantics(
+        label: 'Meaning',
+        hasCheckedState: true,
+        isChecked: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        isFocusable: true,
+        isFocused: false,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    tester.semantics.performAction(tile, SemanticsAction.focus);
+    await tester.pumpAndSettle();
+    expect(tile, isSemantics(isFocused: true));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(
+      changes.single,
+      isNot(contains(PracticeExerciseTypeEnum.lemmaMeaning)),
+    );
     handle.dispose();
   });
 

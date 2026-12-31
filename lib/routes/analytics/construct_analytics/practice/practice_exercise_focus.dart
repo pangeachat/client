@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 /// Keeps keyboard focus with the exercises. An answered exercise's choices
 /// can no longer hold focus, which would then fall back to whatever had it
 /// before, such as the header's End practice. Focus waits here instead, where
-/// Enter does nothing. It goes back to a button that was only busy, or moves to the next exercise's first choice, or to
-/// the Continue an answered exercise shows. Focus outside the exercises is
-/// left alone, so a learner using a mouse sees no change.
+/// Enter does nothing. It goes back to a button that was only busy, or moves
+/// to the next exercise's first choice or microphone, or to the Continue an
+/// answered exercise shows. Focus outside the exercises is left alone, so a
+/// learner using a mouse sees no change.
 class PracticeExerciseFocus extends StatefulWidget {
   /// The exercise on screen, or null while one loads.
   final Object? exercise;
@@ -125,7 +126,8 @@ class _PracticeFocusNodes extends InheritedWidget {
   bool updateShouldNotify(_PracticeFocusNodes oldWidget) => false;
 }
 
-/// Marks an exercise's choices, or its Continue, for [PracticeExerciseFocus];
+/// Marks an exercise's choices (the microphone, for one spoken), or its
+/// Continue, for [PracticeExerciseFocus];
 /// only [child] outside one.
 class PracticeFocusTarget extends StatelessWidget {
   final bool _isContinue;
