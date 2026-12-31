@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 15:36:11.580852",
+    "@@last_modified": "2026-12-31 12:56:40.629218",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Fanazaran-tena",
     "openCanDoPage": "Sokafy ny pejy {canDo}",
     "sessionClosedToNewPlayers": "Tsy afaka mandray mpilalao vaovao intsony ity lalao ity!",
+    "reportIssue": "Mitatitra olana",
+    "reportHoldHint": "Tohizo ny fihazonana hanokafana fanohanana",
+    "reportIssuePrompt": "Manana fanontaniana ve ianao sa te hanome soso-kevitra hanatsarana?",
+    "reportIssueHint": "Lazao anay izany",
+    "reportIssuePicture": "Sarin'ny efijery miaraka amin'ny tatitra",
+    "reportIssueRemovePicture": "Esory ny sary",
+    "reportIssuePictureFailed": "Tsy afaka naka sary ny efijery izahay. Mbola afaka mandefa ny tatitrao ianao.",
+    "reportIssueSend": "Alefaso any amin'ny fanohanana",
+    "reportIssueSent": "Nalefa tany amin'ny fanohanana ny tatitrao",
+    "askForPerson": "Mangataha olona",
+    "askForPersonMessage": "Te hiresaka amin'olona aho.",
     "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
     "practiceEmojiChoice": "Safidy emoji",
     "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
-    "practiceSizeSlider": "Isan'ny fanazaran-tena"
+    "practiceSizeSlider": "Isan'ny fanazaran-tena",
+    "supportSendLeaveNotice": "Maharitra elaela ity. Azonao atao ny manidy ity. Hampahafantarinay anao raha tsy voatèra ny hafatrao.",
+    "supportMessageNotSent": "Tsy voatèra ny hafatrao ho an'ny ekipa mpanohana"
 }

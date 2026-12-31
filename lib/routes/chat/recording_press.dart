@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 
+import 'package:fluffychat/features/support/report/lasting_holds.dart';
+
 /// How a press on the microphone ended.
 enum RecordingPressEnd {
   /// A short press: the recording carries on hands-free.
@@ -22,6 +24,7 @@ enum RecordingPressEnd {
 /// whatever is drawn under it meanwhile.
 class RecordingPress {
   RecordingPress(this._down, {required this.onEnded}) {
+    LastingHolds.claim(_down.pointer);
     _holdTimer = Timer(kLongPressTimeout, () => isHold.value = true);
     GestureBinding.instance.pointerRouter.addRoute(_down.pointer, _onEvent);
   }
@@ -69,6 +72,7 @@ class RecordingPress {
   void _stopFollowing() {
     if (_isOver) return;
     _isOver = true;
+    LastingHolds.release(_down.pointer);
     _holdTimer.cancel();
     GestureBinding.instance.pointerRouter.removeRoute(_down.pointer, _onEvent);
   }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-30 15:36:12.672210",
+    "@@last_modified": "2026-12-31 12:56:41.309446",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
     "openCanDoPage": "Iftaħ il-paġna {canDo}",
     "sessionClosedToNewPlayers": "Tard wisq! Din is-sessjoni ma tistax tieħu plejers ġodda.",
+    "reportIssue": "Irrapporta problema",
+    "reportHoldHint": "Żomm ippressat biex tiftaħ l-appoġġ",
+    "reportIssuePrompt": "Għandek xi mistoqsija jew tixtieq tissuġġerixxi titjib?",
+    "reportIssueHint": "Għidilna dwarha",
+    "reportIssuePicture": "Stampa tal-iskrin tiegħek li tmur mar-rapport",
+    "reportIssueRemovePicture": "Neħħi l-istampa",
+    "reportIssuePictureFailed": "Ma stajniex nieħdu stampa tal-iskrin tiegħek. Xorta tista' tibgħat ir-rapport tiegħek.",
+    "reportIssueSend": "Ibgħat lill-appoġġ",
+    "reportIssueSent": "Ir-rapport tiegħek intbagħat lill-appoġġ",
+    "askForPerson": "Staqsi għal persuna",
+    "askForPersonMessage": "Nixtieq nitkellem ma' persuna.",
     "selectEmoji": "Agħżel emoji għal din il-kelma",
     "practiceEmojiChoice": "Għażla tal-emoji",
     "practiceEmojiAllChosen": "Diġà għażilt emojis għal dawn il-kliem",
-    "practiceSizeSlider": "Numru ta' eżerċizzji"
+    "practiceSizeSlider": "Numru ta' eżerċizzji",
+    "supportSendLeaveNotice": "Dan qed jieħu aktar mis-soltu. Tista' tagħlaq dan. Aħna ngħidulek jekk il-messaġġ tiegħek ma jintbagħatx.",
+    "supportMessageNotSent": "Il-messaġġ tiegħek lit-tim ta' appoġġ ma ntbagħatx"
 }

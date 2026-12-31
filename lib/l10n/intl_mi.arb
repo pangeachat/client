@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-30 15:36:11.364519",
+    "@@last_modified": "2026-12-31 12:56:40.554467",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Ngā mahi whakaharatau",
     "openCanDoPage": "Whakatuwheratia te whārangi {canDo}",
     "sessionClosedToNewPlayers": "Kua roa rawa! Kāore e taea e tēnei hui te tango i ngā kaitākaro hōu.",
+    "reportIssue": "Ripoata he take",
+    "reportHoldHint": "Kia mau ki te pupuri kia tuwhera ai te tautoko",
+    "reportIssuePrompt": "He pātai āu, kei te pirangi rānei koe ki te kōkiri i tētahi whakapainga?",
+    "reportIssueHint": "Kōrerohia mai ki a mātou",
+    "reportIssuePicture": "He pikitia o tō mata e hāngai ana ki te ripoata",
+    "reportIssueRemovePicture": "Tangohia te pikitia",
+    "reportIssuePictureFailed": "Kāore i taea e mātou te tango pikitia o tō mata. Ka taea tonu e koe te tuku i tō ripoata.",
+    "reportIssueSend": "Tukua ki te tautoko",
+    "reportIssueSent": "Kua tukuna tō ripoata ki te tautoko",
+    "askForPerson": "Pātai mō tētahi tangata",
+    "askForPersonMessage": "Kei te pirangi au ki te kōrero ki tētahi tangata.",
     "selectEmoji": "Kōwhiria he emoji mō tēnei kupu",
     "practiceEmojiChoice": "Kōwhiringa emoji",
     "practiceEmojiAllChosen": "Kua kōwhiria kē e koe he emoji mō ēnei kupu",
-    "practiceSizeSlider": "Tau o ngā mahi"
+    "practiceSizeSlider": "Tau o ngā mahi",
+    "supportSendLeaveNotice": "He roa rawa atu tēnei. Ka taea e koe te kati i tēnei. Ka whakamōhio atu mātou ki a koe ki te kore tō karere e tukuna.",
+    "supportMessageNotSent": "Kāore tō karere ki te rōpū tautoko i tukuna"
 }

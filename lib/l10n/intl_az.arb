@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-30 15:36:06.148390",
+    "@@last_modified": "2026-12-31 12:56:36.142370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Təcrübə tapşırıqları",
     "openCanDoPage": "{canDo} səhifəsini açın",
     "sessionClosedToNewPlayers": "Çox gecdir! Bu sessiya yeni oyunçuları qəbul edə bilməz.",
+    "reportIssue": "Problem barədə məlumat verin",
+    "reportHoldHint": "Dəstəyi açmaq üçün basıb saxlayın",
+    "reportIssuePrompt": "Sualınız var və ya təkmilləşdirmə təklif etmək istəyirsiniz?",
+    "reportIssueHint": "Bizə bu barədə danışın",
+    "reportIssuePicture": "Hesabatla birlikdə ekranınızın şəkli",
+    "reportIssueRemovePicture": "Şəkli silin",
+    "reportIssuePictureFailed": "Ekranınızın şəklini çəkə bilmədik. Hesabatınızı hələ də göndərə bilərsiniz.",
+    "reportIssueSend": "Dəstəyə göndərin",
+    "reportIssueSent": "Hesabatınız dəstəyə göndərildi",
+    "askForPerson": "Bir şəxs istəyin",
+    "askForPersonMessage": "Bir şəxslə danışmaq istərdim.",
     "selectEmoji": "Bu söz üçün bir emoji seçin",
     "practiceEmojiChoice": "Emoji seçimi",
     "practiceEmojiAllChosen": "Bu sözlər üçün artıq emojilər seçmisiniz",
-    "practiceSizeSlider": "Məşqlərin sayı"
+    "practiceSizeSlider": "Məşqlərin sayı",
+    "supportSendLeaveNotice": "Bu, adətənkindən daha uzun çəkir. Bunu bağlaya bilərsiniz. Mesajınız göndərilməsə, sizə xəbər verəcəyik.",
+    "supportMessageNotSent": "Dəstək komandasına göndərdiyiniz mesaj göndərilmədi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-30 15:36:09.020847",
+    "@@last_modified": "2026-12-31 12:56:38.766839",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Cov kev tawm dag zog",
     "openCanDoPage": "Qhib {canDo} nplooj ntawv",
     "sessionClosedToNewPlayers": "Lig dhau lawm! Qhov kev sib tham no tsis tuaj yeem txais cov neeg ua si tshiab.",
+    "reportIssue": "Qhia teeb meem",
+    "reportHoldHint": "Tuav kom ntev thiaj qhib tau kev pab",
+    "reportIssuePrompt": "Koj puas muaj lus nug lossis xav qhia ib qho kev txhim kho?",
+    "reportIssueHint": "Qhia rau peb paub",
+    "reportIssuePicture": "Daim duab ntawm koj lub vijtsam uas mus nrog daim ntawv qhia",
+    "reportIssueRemovePicture": "Tshem daim duab",
+    "reportIssuePictureFailed": "Peb tsis tuaj yeem thaij duab ntawm koj lub vijtsam. Koj tseem tuaj yeem xa koj daim ntawv qhia.",
+    "reportIssueSend": "Xa mus rau kev txhawb nqa",
+    "reportIssueSent": "Koj daim ntawv qhia tau raug xa mus rau kev txhawb nqa",
+    "askForPerson": "Thov ib tug neeg",
+    "askForPersonMessage": "Kuv xav tham nrog ib tug neeg.",
     "selectEmoji": "Xaiv ib lub emoji rau lo lus no",
     "practiceEmojiChoice": "Xaiv emoji",
     "practiceEmojiAllChosen": "Koj twb xaiv emoji rau cov lus no lawm",
-    "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog"
+    "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog",
+    "supportSendLeaveNotice": "Qhov no siv sijhawm ntev dua li niaj zaus. Koj tuaj yeem kaw qhov no. Peb yuav qhia rau koj yog tias koj cov lus tsis raug xa.",
+    "supportMessageNotSent": "Koj cov lus rau pab pawg txhawb nqa tsis raug xa"
 }

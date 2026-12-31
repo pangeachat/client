@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-30 15:36:05.856120",
+    "@@last_modified": "2026-12-31 12:56:35.806054",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10413,8 +10413,21 @@
     "xpKindPracticeExercises": "تمارين الممارسة",
     "openCanDoPage": "افتح صفحة {canDo}",
     "sessionClosedToNewPlayers": "فات الأوان! لا يمكن لهذه الجلسة استقبال لاعبين جدد.",
+    "reportIssue": "الإبلاغ عن مشكلة",
+    "reportHoldHint": "استمر في الضغط لفتح الدعم",
+    "reportIssuePrompt": "هل لديك سؤال أو تريد اقتراح تحسين؟",
+    "reportIssueHint": "أخبرنا بذلك",
+    "reportIssuePicture": "صورة شاشتك التي ترفق مع التقرير",
+    "reportIssueRemovePicture": "إزالة الصورة",
+    "reportIssuePictureFailed": "لم نتمكن من التقاط صورة لشاشتك. لا يزال بإمكانك إرسال تقريرك.",
+    "reportIssueSend": "إرسال إلى الدعم",
+    "reportIssueSent": "تم إرسال تقريرك إلى الدعم",
+    "askForPerson": "اطلب التحدث مع شخص",
+    "askForPersonMessage": "أود التحدث مع شخص.",
     "selectEmoji": "اختر رمزًا تعبيريًا لهذه الكلمة",
     "practiceEmojiChoice": "اختيار الرمز التعبيري",
     "practiceEmojiAllChosen": "لقد اخترت بالفعل رموزًا تعبيرية لهذه الكلمات",
-    "practiceSizeSlider": "عدد التمارين"
+    "practiceSizeSlider": "عدد التمارين",
+    "supportSendLeaveNotice": "يستغرق هذا وقتًا أطول من المعتاد. يمكنك إغلاق هذه النافذة. سنخبرك إذا لم يتم إرسال رسالتك.",
+    "supportMessageNotSent": "لم يتم إرسال رسالتك إلى فريق الدعم"
 }

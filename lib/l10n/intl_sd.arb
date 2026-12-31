@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-30 15:36:13.723979",
+    "@@last_modified": "2026-12-31 12:56:42.405673",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "مشقون",
     "openCanDoPage": "{canDo} صفحو کوليو",
     "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي.",
+    "reportIssue": "ڪنهن مسئلي جي رپورٽ ڪريو",
+    "reportHoldHint": "سپورٽ کولڻ لاءِ پڪڙي رکو",
+    "reportIssuePrompt": "ڇا توهان وٽ ڪو سوال آهي يا ڪا بهتري تجويز ڪرڻ چاهيو ٿا؟",
+    "reportIssueHint": "اسان کي ان بابت ٻڌايو",
+    "reportIssuePicture": "توهان جي اسڪرين جي تصوير جيڪا رپورٽ سان گڏ ويندي",
+    "reportIssueRemovePicture": "تصوير هٽايو",
+    "reportIssuePictureFailed": "اسان توهان جي اسڪرين جي تصوير نه وٺي سگهياسين. توهان اڃا به پنهنجي رپورٽ موڪلي سگهو ٿا.",
+    "reportIssueSend": "سپورٽ ڏانهن موڪليو",
+    "reportIssueSent": "توهان جي رپورٽ سپورٽ ڏانهن موڪلي وئي",
+    "askForPerson": "ڪنهن شخص لاءِ پڇو",
+    "askForPersonMessage": "مان هڪ شخص سان ڳالهائڻ چاهيان ٿو.",
     "selectEmoji": "هن لفظ لاءِ هڪ ايموجي چونڊيو",
     "practiceEmojiChoice": "ايموجي جي چونڊ",
     "practiceEmojiAllChosen": "توهان اڳ ۾ ئي انهن لفظن لاءِ ايموجي چونڊي چڪا آهيو",
-    "practiceSizeSlider": "مشقن جو تعداد"
+    "practiceSizeSlider": "مشقن جو تعداد",
+    "supportSendLeaveNotice": "هن ۾ معمول کان وڌيڪ وقت لڳي رهيو آهي. توهان هن کي بند ڪري سگهو ٿا. اسان توهان کي ٻڌائينداسين ته توهان جو پيغام نه موڪليو ويو آهي.",
+    "supportMessageNotSent": "سپورٽ ٽيم ڏانهن توهان جو پيغام نه موڪليو ويو"
 }

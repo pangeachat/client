@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-30 15:36:08.690935",
+    "@@last_modified": "2026-12-31 12:56:38.525451",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Ayyukan motsa jiki",
     "openCanDoPage": "Bude shafin {canDo}",
     "sessionClosedToNewPlayers": "Ya yi latti! Wannan zaman ba zai iya ɗaukar sabbin 'yan wasa ba.",
+    "reportIssue": "Bayar da rahoto game da matsala",
+    "reportHoldHint": "Ci gaba da riƙewa don buɗe tallafi",
+    "reportIssuePrompt": "Kuna da tambaya ko kuna son ba da shawarar ingantawa?",
+    "reportIssueHint": "Faɗa mana game da shi",
+    "reportIssuePicture": "Hoton allonku da ke tare da rahoton",
+    "reportIssueRemovePicture": "Cire hoto",
+    "reportIssuePictureFailed": "Ba mu iya ɗaukar hoton allonku ba. Har yanzu kuna iya aika rahotonku.",
+    "reportIssueSend": "Aika zuwa tallafi",
+    "reportIssueSent": "An aika rahotonku zuwa tallafi",
+    "askForPerson": "Nemi mutum",
+    "askForPersonMessage": "Ina so in yi magana da mutum.",
     "selectEmoji": "Zaɓi emoji don wannan kalmar",
     "practiceEmojiChoice": "Zaɓin emoji",
     "practiceEmojiAllChosen": "Kun riga kun zaɓi emojis don waɗannan kalmomin",
-    "practiceSizeSlider": "Adadin atisaye"
+    "practiceSizeSlider": "Adadin atisaye",
+    "supportSendLeaveNotice": "Wannan yana ɗaukar lokaci fiye da yadda aka saba. Zaka iya rufe wannan. Za mu sanar da kai idan ba a aika saƙonka ba.",
+    "supportMessageNotSent": "Ba a aika saƙonka ga ƙungiyar tallafi ba"
 }

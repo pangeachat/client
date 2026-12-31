@@ -26,6 +26,7 @@ import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_even
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
 import 'package:fluffychat/routes/chat/pangea_message_reactions.dart';
 import 'package:fluffychat/routes/chat/room_creation_state_event.dart';
+import 'package:fluffychat/routes/chat/support_answer_button.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/utils/file_description.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -894,6 +895,9 @@ class Message extends StatelessWidget {
                                                                   useTokenKeys:
                                                                       true,
                                                                   // Pangea#
+                                                                ),
+                                                                SupportAnswerButton(
+                                                                  displayEvent,
                                                                 ),
                                                                 if (event
                                                                     .hasAggregatedEvents(

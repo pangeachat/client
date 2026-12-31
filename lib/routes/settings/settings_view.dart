@@ -10,6 +10,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/routes/settings/report_issue_list_tile.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/routes/settings/support_chat_list_tile.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -185,6 +186,7 @@ class SettingsView extends StatelessWidget {
                   Divider(color: theme.dividerColor),
                   // #Pangea
                   SupportChatListTile(),
+                  const ReportIssueListTile(),
                   ListTile(
                     leading: const Icon(Icons.shield_outlined),
                     title: Text(L10n.of(context).termsAndConditions),

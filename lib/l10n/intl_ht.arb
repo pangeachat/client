@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 15:36:09.206029",
+    "@@last_modified": "2026-12-31 12:56:38.650713",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Egzèsis pratik",
     "openCanDoPage": "Louvri paj {canDo}",
     "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè.",
+    "reportIssue": "Rapòte yon pwoblèm",
+    "reportHoldHint": "Kontinye kenbe pou ouvri sipò",
+    "reportIssuePrompt": "Ou gen yon kesyon oswa ou vle sijere yon amelyorasyon?",
+    "reportIssueHint": "Di nou sa",
+    "reportIssuePicture": "Foto ekran ou ki akonpaye rapò a",
+    "reportIssueRemovePicture": "Retire foto",
+    "reportIssuePictureFailed": "Nou pa t ka pran yon foto ekran ou. Ou ka toujou voye rapò w la.",
+    "reportIssueSend": "Voye bay sipò",
+    "reportIssueSent": "Rapò w la te voye bay sipò",
+    "askForPerson": "Mande pou yon moun",
+    "askForPersonMessage": "Mwen ta renmen pale ak yon moun.",
     "selectEmoji": "Chwazi yon emoji pou mo sa a",
     "practiceEmojiChoice": "Chwa emoji",
     "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
-    "practiceSizeSlider": "Kantite egzèsis"
+    "practiceSizeSlider": "Kantite egzèsis",
+    "supportSendLeaveNotice": "Sa ap pran plis tan pase nòmal. Ou ka fèmen sa. N ap fè w konnen si mesaj ou a pa voye.",
+    "supportMessageNotSent": "Mesaj ou a pou ekip sipò a pa te voye"
 }

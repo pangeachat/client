@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-30 15:36:06.755778",
+    "@@last_modified": "2026-12-31 12:56:36.936436",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11024,8 +11024,21 @@
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åbn {canDo}-side",
     "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere.",
+    "reportIssue": "Rapportér et problem",
+    "reportHoldHint": "Bliv ved med at holde for at åbne support",
+    "reportIssuePrompt": "Har du et spørgsmål eller vil du foreslå en forbedring?",
+    "reportIssueHint": "Fortæl os om det",
+    "reportIssuePicture": "Billede af din skærm, der følger med rapporten",
+    "reportIssueRemovePicture": "Fjern billede",
+    "reportIssuePictureFailed": "Vi kunne ikke tage et billede af din skærm. Du kan stadig sende din rapport.",
+    "reportIssueSend": "Send til support",
+    "reportIssueSent": "Din rapport blev sendt til support",
+    "askForPerson": "Spørg efter en person",
+    "askForPersonMessage": "Jeg vil gerne tale med en person.",
     "selectEmoji": "Vælg en emoji til dette ord",
     "practiceEmojiChoice": "Emoji-valg",
     "practiceEmojiAllChosen": "Du har allerede valgt emojis til disse ord",
-    "practiceSizeSlider": "Antal øvelser"
+    "practiceSizeSlider": "Antal øvelser",
+    "supportSendLeaveNotice": "Dette tager længere tid end normalt. Du kan lukke dette. Vi giver dig besked, hvis din besked ikke bliver sendt.",
+    "supportMessageNotSent": "Din besked til supportteamet blev ikke sendt"
 }

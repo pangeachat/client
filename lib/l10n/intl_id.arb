@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:09.391790",
+    "@@last_modified": "2026-12-31 12:56:38.679600",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10183,8 +10183,21 @@
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Buka halaman {canDo}",
     "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak bisa menerima pemain baru.",
+    "reportIssue": "Laporkan masalah",
+    "reportHoldHint": "Tahan terus untuk membuka dukungan",
+    "reportIssuePrompt": "Apakah Anda memiliki pertanyaan atau ingin menyarankan peningkatan?",
+    "reportIssueHint": "Beritahu kami tentang hal itu",
+    "reportIssuePicture": "Gambar layar Anda yang menyertai laporan",
+    "reportIssueRemovePicture": "Hapus gambar",
+    "reportIssuePictureFailed": "Kami tidak dapat mengambil gambar layar Anda. Anda masih dapat mengirim laporan Anda.",
+    "reportIssueSend": "Kirim ke dukungan",
+    "reportIssueSent": "Laporan Anda telah dikirim ke dukungan",
+    "askForPerson": "Minta seseorang",
+    "askForPersonMessage": "Saya ingin berbicara dengan seseorang.",
     "selectEmoji": "Pilih emoji untuk kata ini",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Anda sudah memilih emoji untuk kata-kata ini",
-    "practiceSizeSlider": "Jumlah latihan"
+    "practiceSizeSlider": "Jumlah latihan",
+    "supportSendLeaveNotice": "Ini memakan waktu lebih lama dari biasanya. Anda bisa menutup ini. Kami akan memberi tahu Anda jika pesan Anda tidak terkirim.",
+    "supportMessageNotSent": "Pesan Anda ke tim dukungan tidak terkirim"
 }

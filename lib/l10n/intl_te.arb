@@ -1285,7 +1285,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-30 15:36:14.761884",
+    "@@last_modified": "2026-12-31 12:56:43.483544",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11054,8 +11054,21 @@
     "xpKindPracticeExercises": "అభ్యాస వ్యాయామాలు",
     "openCanDoPage": "{canDo} పేజీని తెరవండి",
     "sessionClosedToNewPlayers": "చాలా ఆలస్యం! ఈ సెషన్‌లో కొత్త ఆటగాళ్లను తీసుకోలేము.",
+    "reportIssue": "సమస్యను నివేదించండి",
+    "reportHoldHint": "సపోర్ట్‌ను తెరవడానికి పట్టుకొని ఉండండి",
+    "reportIssuePrompt": "మీకు ప్రశ్న ఉందా లేదా మెరుగుదల సూచించాలనుకుంటున్నారా?",
+    "reportIssueHint": "దాని గురించి మాకు చెప్పండి",
+    "reportIssuePicture": "నివేదికతో పాటు మీ స్క్రీన్ చిత్రం",
+    "reportIssueRemovePicture": "చిత్రాన్ని తీసివేయండి",
+    "reportIssuePictureFailed": "మేము మీ స్క్రీన్ చిత్రాన్ని తీయలేకపోయాము. మీరు ఇప్పటికీ మీ నివేదికను పంపవచ్చు.",
+    "reportIssueSend": "మద్దతుకు పంపండి",
+    "reportIssueSent": "మీ నివేదిక మద్దతుకు పంపబడింది",
+    "askForPerson": "ఒక వ్యక్తిని అడగండి",
+    "askForPersonMessage": "నేను ఒక వ్యక్తితో మాట్లాడాలనుకుంటున్నాను.",
     "selectEmoji": "ఈ పదానికి ఒక ఎమోజీని ఎంచుకోండి",
     "practiceEmojiChoice": "ఎమోజీ ఎంపిక",
     "practiceEmojiAllChosen": "మీరు ఇప్పటికే ఈ పదాలకు ఎమోజీలను ఎంచుకున్నారు",
-    "practiceSizeSlider": "అభ్యాసాల సంఖ్య"
+    "practiceSizeSlider": "అభ్యాసాల సంఖ్య",
+    "supportSendLeaveNotice": "సాధారణం కంటే ఎక్కువ సమయం పడుతోంది. మీరు దీన్ని మూసివేయవచ్చు. మీ సందేశం పంపబడకపోతే మేము మీకు తెలియజేస్తాము.",
+    "supportMessageNotSent": "సపోర్ట్ టీమ్‌కి మీ సందేశం పంపబడలేదు"
 }

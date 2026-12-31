@@ -3510,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-30 15:36:08.070360",
+    "@@last_modified": "2026-12-31 12:56:37.976863",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10121,8 +10121,21 @@
     "xpKindPracticeExercises": "Cleachtaí cleachtaidh",
     "openCanDoPage": "Oscail leathanach {canDo}",
     "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir le himreoirí nua a bheith páirteach sa seisiún seo.",
+    "reportIssue": "Tuairiscigh fadhb",
+    "reportHoldHint": "Coinnigh ort chun tacaíocht a oscailt",
+    "reportIssuePrompt": "An bhfuil ceist agat nó an bhfuil tú ag iarraidh feabhas a mholadh?",
+    "reportIssueHint": "Inis dúinn faoi",
+    "reportIssuePicture": "Pictiúr de do scáileán a ghabhann leis an tuairisc",
+    "reportIssueRemovePicture": "Bain an pictiúr",
+    "reportIssuePictureFailed": "Níorbh fhéidir linn pictiúr de do scáileán a ghlacadh. Is féidir leat do thuairisc a sheoladh fós.",
+    "reportIssueSend": "Seol chuig tacaíocht",
+    "reportIssueSent": "Seoladh do thuairisc chuig tacaíocht",
+    "askForPerson": "Iarr duine",
+    "askForPersonMessage": "Ba mhaith liom labhairt le duine.",
     "selectEmoji": "Roghnaigh emoji don fhocal seo",
     "practiceEmojiChoice": "Rogha emoji",
     "practiceEmojiAllChosen": "Tá emojis roghnaithe agat cheana féin do na focail seo",
-    "practiceSizeSlider": "Líon na gcleachtaí"
+    "practiceSizeSlider": "Líon na gcleachtaí",
+    "supportSendLeaveNotice": "Tá sé seo ag tógáil níos faide ná mar is gnách. Is féidir leat é seo a dhúnadh. Cuirfimid in iúl duit mura seoltar do theachtaireacht.",
+    "supportMessageNotSent": "Níor seoladh do theachtaireacht chuig an bhfoireann tacaíochta"
 }

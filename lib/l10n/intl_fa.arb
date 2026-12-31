@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.767402",
+    "@@last_modified": "2026-12-31 12:56:37.091719",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10198,8 +10198,21 @@
     "xpKindPracticeExercises": "تمرینات عملی",
     "openCanDoPage": "باز کردن صفحه {canDo}",
     "sessionClosedToNewPlayers": "دیر شد! این جلسه نمی‌تواند بازیکنان جدید بپذیرد.",
+    "reportIssue": "گزارش مشکل",
+    "reportHoldHint": "برای باز کردن پشتیبانی، نگه دارید",
+    "reportIssuePrompt": "سوالی دارید یا می‌خواهید پیشنهادی برای بهبود ارائه دهید؟",
+    "reportIssueHint": "به ما بگویید",
+    "reportIssuePicture": "تصویری از صفحه نمایش شما که همراه با گزارش ارسال می‌شود",
+    "reportIssueRemovePicture": "حذف تصویر",
+    "reportIssuePictureFailed": "نتوانستیم از صفحه نمایش شما عکس بگیریم. همچنان می‌توانید گزارش خود را ارسال کنید.",
+    "reportIssueSend": "ارسال به پشتیبانی",
+    "reportIssueSent": "گزارش شما به پشتیبانی ارسال شد",
+    "askForPerson": "درخواست صحبت با یک شخص",
+    "askForPersonMessage": "مایلم با یک شخص صحبت کنم.",
     "selectEmoji": "یک اموجی برای این کلمه انتخاب کنید",
     "practiceEmojiChoice": "انتخاب اموجی",
     "practiceEmojiAllChosen": "شما قبلاً برای این کلمات اموجی انتخاب کرده‌اید",
-    "practiceSizeSlider": "تعداد تمرین‌ها"
+    "practiceSizeSlider": "تعداد تمرین‌ها",
+    "supportSendLeaveNotice": "این کار بیشتر از حد معمول طول می‌کشد. می‌توانید آن را ببندید. اگر پیام شما ارسال نشد، به شما اطلاع خواهیم داد.",
+    "supportMessageNotSent": "پیام شما به تیم پشتیبانی ارسال نشد"
 }

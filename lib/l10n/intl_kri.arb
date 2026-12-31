@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 15:36:10.391658",
+    "@@last_modified": "2026-12-31 12:56:39.803562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Pratkis ɛksasayz dɛn",
     "openCanDoPage": "Ɔpen {canDo} pej",
     "sessionClosedToNewPlayers": "I don pas! Dis seshɔn nɔ go ebul tek ɔda pleyas.",
+    "reportIssue": "Report wan problem",
+    "reportHoldHint": "Kip ol fɔ opin sɔpɔt",
+    "reportIssuePrompt": "Yu gɛt kwɛstyɔn ɔ yu want fɔ tɛl wi sɔntin fɔ mek i bɛtɛ?",
+    "reportIssueHint": "Tɛl wi bɔt am",
+    "reportIssuePicture": "Pikchɔ pan yu skrin we de wit di report",
+    "reportIssueRemovePicture": "Pul pikchɔ",
+    "reportIssuePictureFailed": "Wi nɔ ebul tek pikchɔ pan yu skrin. Yu stil ebul sɛn yu report.",
+    "reportIssueSend": "Sɛn to sɔpɔt",
+    "reportIssueSent": "Yu report dɔn go to sɔpɔt",
+    "askForPerson": "Aks fɔ pɔsin",
+    "askForPersonMessage": "A want fɔ tɔk to wan pɔsin.",
     "selectEmoji": "Pik wan emoji fɔ dis wɔd",
     "practiceEmojiChoice": "Emoji we yu pik",
     "practiceEmojiAllChosen": "Yu dɔn pik emojis fɔ dɛn wɔd dɛn ya",
-    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn"
+    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn",
+    "supportSendLeaveNotice": "Dis de tek lɔng pas di nɔmal tɛm. Yu kin klos dis. Wi go tɛl yu if yu mɛsej nɔ go.",
+    "supportMessageNotSent": "Yu mɛsej to di sɔpɔt tim nɔ go"
 }

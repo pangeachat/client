@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-30 15:36:14.667964",
+    "@@last_modified": "2026-12-31 12:56:43.493791",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Boikoetliso ba ho itloaetsa",
     "openCanDoPage": "Bula leqephe la {canDo}",
     "sessionClosedToNewPlayers": "Ho se ho le morao! Seboka sena se ke ke sa nka libapali tse ncha.",
+    "reportIssue": "Tlaleha bothata",
+    "reportHoldHint": "Tswela pele o tshwere ho bula tshehetso",
+    "reportIssuePrompt": "Na o na le potso kapa o batla ho fana ka tlhahiso?",
+    "reportIssueHint": "Re bolelle ka eona",
+    "reportIssuePicture": "Setšoantšo sa skrine sa hau se tsamaeang le tlaleho",
+    "reportIssueRemovePicture": "Tlosa setšoantšo",
+    "reportIssuePictureFailed": "Ha rea ​​khona ho nka setšoantšo sa skrine sa hau. U ntse u ka romella tlaleho ea hau.",
+    "reportIssueSend": "Romella ho tšehetso",
+    "reportIssueSent": "Tlaleho ea hau e rometsoe ho tšehetso",
+    "askForPerson": "Kopa motho",
+    "askForPersonMessage": "Ke kopa ho bua le motho.",
     "selectEmoji": "Khetha emoji bakeng sa lentswe lena",
     "practiceEmojiChoice": "Kgetho ya emoji",
     "practiceEmojiAllChosen": "O se o kgethile emoji bakeng sa mantswe ana",
-    "practiceSizeSlider": "Palo ya ditsianeletso"
+    "practiceSizeSlider": "Palo ya ditsianeletso",
+    "supportSendLeaveNotice": "Ho nka nako e telele ho feta tloaelo. O ka koala sena. Re tla o tsebisa ha molaetsa wa hao o sa romelwa.",
+    "supportMessageNotSent": "Molaetsa wa hao ho sehlopha sa tshehetso ha o a romelwa"
 }

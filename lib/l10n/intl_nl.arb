@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:12.185999",
+    "@@last_modified": "2026-12-31 12:56:41.329257",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10110,8 +10110,21 @@
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Open {canDo}-pagina",
     "sessionClosedToNewPlayers": "Te laat! Deze sessie kan geen nieuwe spelers accepteren.",
+    "reportIssue": "Meld een probleem",
+    "reportHoldHint": "Blijf vasthouden om ondersteuning te openen",
+    "reportIssuePrompt": "Heb je een vraag of wil je een verbetering voorstellen?",
+    "reportIssueHint": "Vertel het ons",
+    "reportIssuePicture": "Schermafbeelding die bij het rapport hoort",
+    "reportIssueRemovePicture": "Afbeelding verwijderen",
+    "reportIssuePictureFailed": "We konden geen schermafbeelding maken. Je kunt je rapport nog steeds versturen.",
+    "reportIssueSend": "Verstuur naar support",
+    "reportIssueSent": "Je rapport is naar support verstuurd",
+    "askForPerson": "Vraag om een persoon",
+    "askForPersonMessage": "Ik wil graag met een persoon spreken.",
     "selectEmoji": "Kies een emoji voor dit woord",
     "practiceEmojiChoice": "Emoji-keuze",
     "practiceEmojiAllChosen": "Je hebt al emoji's gekozen voor deze woorden",
-    "practiceSizeSlider": "Aantal oefeningen"
+    "practiceSizeSlider": "Aantal oefeningen",
+    "supportSendLeaveNotice": "Dit duurt langer dan verwacht. Je kunt dit sluiten. We laten het je weten als je bericht niet is verzonden.",
+    "supportMessageNotSent": "Je bericht aan het supportteam is niet verzonden"
 }

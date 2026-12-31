@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-30 15:36:15.794582",
+    "@@last_modified": "2026-12-31 12:56:44.431167",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "مەشقىي كۆنۈكمىلەر",
     "openCanDoPage": "{canDo} بېتىنى ئېچىڭ",
     "sessionClosedToNewPlayers": "كېچىكىپ قالدىڭىز! بۇ دەرسكە يېڭى ئوقۇغۇچى قوبۇل قىلغىلى بولمايدۇ.",
+    "reportIssue": "بىر مەسىلە دوكلات قىلىڭ",
+    "reportHoldHint": "ياردەم ئېچىش ئۈچۈن بېسىپ تۇرۇڭ",
+    "reportIssuePrompt": "سوئالىڭىز بارمۇ ياكى ياخشىلاشنى ئوتتۇرىغا قويماقچىمۇ؟",
+    "reportIssueHint": "بىزگە بۇ ھەقتە سۆزلەپ بېرىڭ",
+    "reportIssuePicture": "دوكلات بىلەن بىللە كېتىدىغان ئېكرانىڭىزنىڭ رەسىمى",
+    "reportIssueRemovePicture": "رەسىمنى ئۆچۈرۈڭ",
+    "reportIssuePictureFailed": "بىز ئېكرانىڭىزنىڭ رەسىمىنى تارتالمىدۇق. سىز يەنىلا دوكلاتىڭىزنى ئەۋەتەلەيسىز.",
+    "reportIssueSend": "ياردەمگە ئەۋەتىڭ",
+    "reportIssueSent": "دوكلاتىڭىز ياردەمگە ئەۋەتىلدى",
+    "askForPerson": "بىر ئادەمنى تەلەپ قىلىڭ",
+    "askForPersonMessage": "مەن بىر ئادەم بىلەن پاراڭلاشماقچى.",
     "selectEmoji": "بۇ سۆز ئۈچۈن بىر ئېموجى تاللاڭ",
     "practiceEmojiChoice": "ئېموجى تاللاش",
     "practiceEmojiAllChosen": "بۇ سۆزلەر ئۈچۈن ئېموجى تاللاپ بولدىڭىز",
-    "practiceSizeSlider": "مەشقلەر سانى"
+    "practiceSizeSlider": "مەشقلەر سانى",
+    "supportSendLeaveNotice": "بۇ ئادەتتىكىدىن ئۇزۇنراق ۋاقىت كېتىۋاتىدۇ. سىز بۇنى تاقىيالايسىز. ئەگەر ئۇچۇرىڭىز ئەۋەتىلمىسە سىزگە ئۇقتۇرىمىز.",
+    "supportMessageNotSent": "قوللاش خىزمەت ئەترىتىگە يوللىغان ئۇچۇرىڭىز ئەۋەتىلمىدى"
 }

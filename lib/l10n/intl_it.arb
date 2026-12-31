@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:09.465865",
+    "@@last_modified": "2026-12-31 12:56:39.198443",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10183,8 +10183,21 @@
     "xpKindPracticeExercises": "Esercizi pratici",
     "openCanDoPage": "Apri la pagina {canDo}",
     "sessionClosedToNewPlayers": "Troppo tardi! Questa sessione non può accettare nuovi giocatori.",
+    "reportIssue": "Segnala un problema",
+    "reportHoldHint": "Continua a tenere premuto per aprire il supporto",
+    "reportIssuePrompt": "Hai una domanda o vuoi suggerire un miglioramento?",
+    "reportIssueHint": "Raccontaci",
+    "reportIssuePicture": "Immagine del tuo schermo che accompagna la segnalazione",
+    "reportIssueRemovePicture": "Rimuovi immagine",
+    "reportIssuePictureFailed": "Non è stato possibile acquisire un'immagine del tuo schermo. Puoi comunque inviare la tua segnalazione.",
+    "reportIssueSend": "Invia al supporto",
+    "reportIssueSent": "La tua segnalazione è stata inviata al supporto",
+    "askForPerson": "Chiedi di parlare con una persona",
+    "askForPersonMessage": "Vorrei parlare con una persona.",
     "selectEmoji": "Scegli un'emoji per questa parola",
     "practiceEmojiChoice": "Scelta emoji",
     "practiceEmojiAllChosen": "Hai già scelto le emoji per queste parole",
-    "practiceSizeSlider": "Numero di esercizi"
+    "practiceSizeSlider": "Numero di esercizi",
+    "supportSendLeaveNotice": "Ci sta mettendo più del solito. Puoi chiudere. Ti avviseremo se il tuo messaggio non viene inviato.",
+    "supportMessageNotSent": "Il tuo messaggio al team di supporto non è stato inviato"
 }

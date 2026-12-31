@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-30 15:36:12.971626",
+    "@@last_modified": "2026-12-31 12:56:42.040656",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "ਅਭਿਆਸ ਅਭਿਆਸ",
     "openCanDoPage": "{canDo} ਪੰਨਾ ਖੋਲ੍ਹੋ",
     "sessionClosedToNewPlayers": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਸੈਸ਼ਨ ਨਵੇਂ ਖਿਡਾਰੀਆਂ ਨੂੰ ਨਹੀਂ ਲੈ ਸਕਦਾ।",
+    "reportIssue": "ਕਿਸੇ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
+    "reportHoldHint": "ਸਹਾਇਤਾ ਖੋਲ੍ਹਣ ਲਈ ਫੜੀ ਰੱਖੋ",
+    "reportIssuePrompt": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਕੋਈ ਸਵਾਲ ਹੈ ਜਾਂ ਤੁਸੀਂ ਕੋਈ ਸੁਧਾਰ ਸੁਝਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+    "reportIssueHint": "ਸਾਨੂੰ ਇਸ ਬਾਰੇ ਦੱਸੋ",
+    "reportIssuePicture": "ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਦੀ ਤਸਵੀਰ ਜੋ ਰਿਪੋਰਟ ਦੇ ਨਾਲ ਜਾਂਦੀ ਹੈ",
+    "reportIssueRemovePicture": "ਤਸਵੀਰ ਹਟਾਓ",
+    "reportIssuePictureFailed": "ਅਸੀਂ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਦੀ ਤਸਵੀਰ ਨਹੀਂ ਲੈ ਸਕੇ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਆਪਣੀ ਰਿਪੋਰਟ ਭੇਜ ਸਕਦੇ ਹੋ।",
+    "reportIssueSend": "ਸਹਾਇਤਾ ਨੂੰ ਭੇਜੋ",
+    "reportIssueSent": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਸਹਾਇਤਾ ਨੂੰ ਭੇਜ ਦਿੱਤੀ ਗਈ ਸੀ",
+    "askForPerson": "ਕਿਸੇ ਵਿਅਕਤੀ ਲਈ ਪੁੱਛੋ",
+    "askForPersonMessage": "ਮੈਂ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ।",
     "selectEmoji": "ਇਸ ਸ਼ਬਦ ਲਈ ਇੱਕ ਇਮੋਜੀ ਚੁਣੋ",
     "practiceEmojiChoice": "ਇਮੋਜੀ ਦੀ ਚੋਣ",
     "practiceEmojiAllChosen": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਹਨਾਂ ਸ਼ਬਦਾਂ ਲਈ ਇਮੋਜੀ ਚੁਣ ਚੁੱਕੇ ਹੋ",
-    "practiceSizeSlider": "ਅਭਿਆਸਾਂ ਦੀ ਗਿਣਤੀ"
+    "practiceSizeSlider": "ਅਭਿਆਸਾਂ ਦੀ ਗਿਣਤੀ",
+    "supportSendLeaveNotice": "ਇਸ ਵਿੱਚ ਆਮ ਨਾਲੋਂ ਵੱਧ ਸਮਾਂ ਲੱਗ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਜੇਕਰ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।",
+    "supportMessageNotSent": "ਸਹਾਇਤਾ ਟੀਮ ਨੂੰ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ"
 }

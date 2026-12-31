@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-30 15:36:09.846727",
+    "@@last_modified": "2026-12-31 12:56:39.125125",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10873,8 +10873,21 @@
     "xpKindPracticeExercises": "練習問題",
     "openCanDoPage": "{canDo} ページを開く",
     "sessionClosedToNewPlayers": "遅すぎます！このセッションは新しいプレイヤーを受け付けられません。",
+    "reportIssue": "問題を報告",
+    "reportHoldHint": "長押ししてサポートを開く",
+    "reportIssuePrompt": "ご質問や改善案がありますか？",
+    "reportIssueHint": "詳細をお聞かせください",
+    "reportIssuePicture": "報告に添付する画面の画像",
+    "reportIssueRemovePicture": "画像を削除",
+    "reportIssuePictureFailed": "画面の画像を撮影できませんでした。引き続き報告を送信できます。",
+    "reportIssueSend": "サポートに送信",
+    "reportIssueSent": "報告はサポートに送信されました",
+    "askForPerson": "担当者に問い合わせる",
+    "askForPersonMessage": "担当者と話したいです。",
     "selectEmoji": "この単語の絵文字を選択",
     "practiceEmojiChoice": "絵文字の選択",
     "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
-    "practiceSizeSlider": "問題数"
+    "practiceSizeSlider": "問題数",
+    "supportSendLeaveNotice": "通常より時間がかかっています。このまま閉じても問題ありません。メッセージが送信されなかった場合は、改めてお知らせします。",
+    "supportMessageNotSent": "サポートチームへのメッセージは送信されませんでした"
 }

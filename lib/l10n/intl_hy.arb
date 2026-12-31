@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 15:36:09.431791",
+    "@@last_modified": "2026-12-31 12:56:39.207472",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Գործնական վարժություններ",
     "openCanDoPage": "Բացել {canDo} էջը",
     "sessionClosedToNewPlayers": "Ուշ է: Այս սեսիան չի կարող նոր խաղացողներ ընդունել:",
+    "reportIssue": "Խնդիրի մասին հայտնել",
+    "reportHoldHint": "Շարունակեք պահել՝ աջակցություն բացելու համար",
+    "reportIssuePrompt": "Հարց ունե՞ք կամ ցանկանո՞ւմ եք բարելավում առաջարկել:",
+    "reportIssueHint": "Պատմեք մեզ այդ մասին",
+    "reportIssuePicture": "Ձեր էկրանի նկարը, որը կցվում է հաշվետվությանը",
+    "reportIssueRemovePicture": "Հեռացնել նկարը",
+    "reportIssuePictureFailed": "Մենք չկարողացանք նկարել ձեր էկրանը։ Դուք դեռ կարող եք ուղարկել ձեր հաշվետվությունը։",
+    "reportIssueSend": "Ուղարկել աջակցությանը",
+    "reportIssueSent": "Ձեր հաշվետվությունն ուղարկվել է աջակցությանը",
+    "askForPerson": "Խնդրել անձնակազմի անդամի",
+    "askForPersonMessage": "Ես կցանկանայի խոսել անձնակազմի անդամի հետ։",
     "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
     "practiceEmojiChoice": "Էմոջիի ընտրություն",
     "practiceEmojiAllChosen": "Դուք արդեն ընտրել եք էմոջիներ այս բառերի համար",
-    "practiceSizeSlider": "Վարժությունների քանակը"
+    "practiceSizeSlider": "Վարժությունների քանակը",
+    "supportSendLeaveNotice": "Սա սովորականից ավելի երկար է տևում։ Կարող եք փակել այն։ Մենք կտեղեկացնենք ձեզ, եթե ձեր հաղորդագրությունը չուղարկվի։",
+    "supportMessageNotSent": "Ձեր հաղորդագրությունը աջակցման թիմին չուղարկվեց"
 }

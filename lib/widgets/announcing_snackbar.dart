@@ -36,10 +36,12 @@ extension AnnouncingScaffoldMessenger on ScaffoldMessengerState {
 
   /// Shows [message] as an error: the app's snackbar shape in the error
   /// colours, with a close button, announced assertively. Errors keep their own
-  /// colours under the app-wide snackbar theme (#10017).
+  /// colours under the app-wide snackbar theme (#10017). With an [action] it
+  /// stays until it is used or closed.
   ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showErrorSnackBar(
     String message, {
     Duration duration = const Duration(milliseconds: 4000),
+    SnackBarAction Function(Color foreground)? action,
   }) {
     final colors = Theme.of(context).colorScheme;
     return showSnackBarAnnounced(
@@ -52,6 +54,7 @@ extension AnnouncingScaffoldMessenger on ScaffoldMessengerState {
           style: TextStyle(color: colors.onErrorContainer),
         ),
         duration: duration,
+        action: action?.call(colors.onErrorContainer),
         showCloseIcon: true,
       ),
       assertive: true,

@@ -17,6 +17,8 @@ import 'package:fluffychat/features/languages/fallback_material_localizations_de
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/support/report/report_hold_audience.dart';
+import 'package:fluffychat/features/support/report/report_hold_detector.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
@@ -117,14 +119,20 @@ class FluffyChatApp extends StatelessWidget {
                   child: Matrix(
                     clients: clients,
                     store: store,
-                    // Inside Matrix, so the call service is resolvable; above the
-                    // router, so a call announces itself wherever the learner is
-                    // rather than only on the chat it belongs to.
-                    child: IncomingCallBanner(
-                      child: GlobalCallTile(
-                        child: ConnectionBanner(
-                          router: router,
-                          child: testWidget ?? child,
+                    // Around everything the user sees, and under the app lock,
+                    // so a locked app starts no report.
+                    child: ReportHoldDetector(
+                      router: router,
+                      isEnabled: ReportHoldAudience.includesUserOf,
+                      // Inside Matrix, so the call service is resolvable; above
+                      // the router, so a call announces itself wherever the
+                      // learner is rather than only on the chat it belongs to.
+                      child: IncomingCallBanner(
+                        child: GlobalCallTile(
+                          child: ConnectionBanner(
+                            router: router,
+                            child: testWidget ?? child,
+                          ),
                         ),
                       ),
                     ),

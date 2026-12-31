@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-30 15:36:10.701824",
+    "@@last_modified": "2026-12-31 12:56:40.444627",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "ڕاهێنانە پراکتیکییەکان",
     "openCanDoPage": "پەڕەی {canDo} بکەرەوە",
     "sessionClosedToNewPlayers": "درەنگ کەوتی! ئەم دانیشتنە ناتوانێت یاریزانی نوێ وەربگرێت.",
+    "reportIssue": "کێشەیەک ڕاپۆرت بکە",
+    "reportHoldHint": "بەردەوام بە لە گرتنی بۆ کردنەوەی پاڵپشتی",
+    "reportIssuePrompt": "پرسیارێکت هەیە یان دەتەوێت پێشنیارێک بۆ باشترکردن بکەیت؟",
+    "reportIssueHint": "پێمان بڵێ",
+    "reportIssuePicture": "وێنەی شاشەکەت کە لەگەڵ ڕاپۆرتەکە دەڕوات",
+    "reportIssueRemovePicture": "وێنەکە لابەرە",
+    "reportIssuePictureFailed": "نەمانتوانی وێنەی شاشەکەت بگرین. هێشتا دەتوانیت ڕاپۆرتەکەت بنێریت.",
+    "reportIssueSend": "بۆ پشتگیری بنێرە",
+    "reportIssueSent": "ڕاپۆرتەکەت بۆ پشتگیری نێردرا",
+    "askForPerson": "داوای کەسێک بکە",
+    "askForPersonMessage": "حەزدەکەم قسە لەگەڵ کەسێک بکەم.",
     "selectEmoji": "ئیمۆجییەک بۆ ئەم وشەیە هەڵبژێرە",
     "practiceEmojiChoice": "هەڵبژاردنی ئیمۆجی",
     "practiceEmojiAllChosen": "تۆ پێشتر ئیمۆجییەکانت بۆ ئەم وشانە هەڵبژاردووە",
-    "practiceSizeSlider": "ژمارەی ڕاهێنانەکان"
+    "practiceSizeSlider": "ژمارەی ڕاهێنانەکان",
+    "supportSendLeaveNotice": "ئەمە زیاتر لەوەی چاوەڕوان دەکرا کاتی دەوێت. دەتوانیت ئەمە دابخەیت. ئێمە پێت دەڵێین ئەگەر پەیامەکەت نەنێردرا.",
+    "supportMessageNotSent": "پەیامەکەت بۆ تیمی پشتگیری نەنێردرا"
 }

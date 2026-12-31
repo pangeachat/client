@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-30 15:36:06.037367",
+    "@@last_modified": "2026-12-31 12:56:36.286597",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "অনুশীলনৰ ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খোলক",
     "sessionClosedToNewPlayers": "বহুত পলম হ'ল! এই ছেছনটোৱে নতুন খেলুৱৈ ল'ব নোৱাৰে।",
+    "reportIssue": "এটা সমস্যাৰ বিষয়ে জনাওক",
+    "reportHoldHint": "সমৰ্থন খুলিবলৈ ধৰি থাকক",
+    "reportIssuePrompt": "আপোনাৰ কিবা প্ৰশ্ন আছে নেকি বা কিবা উন্নতিৰ পৰামৰ্শ দিব বিচাৰে নেকি?",
+    "reportIssueHint": "আমাৰ সৈতে এই বিষয়ে কথা পাতক",
+    "reportIssuePicture": "আপোনাৰ স্ক্ৰীণৰ ছবি যিটো ৰিপ'ৰ্টৰ সৈতে যায়",
+    "reportIssueRemovePicture": "ছবি আঁতৰাওক",
+    "reportIssuePictureFailed": "আমি আপোনাৰ স্ক্ৰীণৰ ছবি ল'ব নোৱাৰিলোঁ। আপুনি এতিয়াও আপোনাৰ ৰিপ'ৰ্ট পঠিয়াব পাৰে।",
+    "reportIssueSend": "সমৰ্থনলৈ পঠিয়াওক",
+    "reportIssueSent": "আপোনাৰ ৰিপ'ৰ্ট সমৰ্থনলৈ পঠিওৱা হ'ল",
+    "askForPerson": "এজন ব্যক্তি বিচাৰক",
+    "askForPersonMessage": "মই এজন ব্যক্তিৰ সৈতে কথা পাতিব বিচাৰোঁ।",
     "selectEmoji": "এই শব্দটোৰ বাবে এটা ইমোজি বাছনি কৰক",
     "practiceEmojiChoice": "ইমোজি বাছনি",
     "practiceEmojiAllChosen": "আপুনি এই শব্দবোৰৰ বাবে ইতিমধ্যে ইমোজি বাছনি কৰিছে",
-    "practiceSizeSlider": "অনুশীলনৰ সংখ্যা"
+    "practiceSizeSlider": "অনুশীলনৰ সংখ্যা",
+    "supportSendLeaveNotice": "ইয়াত সাধাৰণতকৈ অধিক সময় লাগিছে। আপুনি ইয়াক বন্ধ কৰিব পাৰে। আপোনাৰ বাৰ্তা প্ৰেৰণ নহ'লে আমি আপোনাক জনাম।",
+    "supportMessageNotSent": "সহায়কাৰী দললৈ আপোনাৰ বাৰ্তা প্ৰেৰণ কৰা হোৱা নাই"
 }

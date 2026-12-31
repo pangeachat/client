@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-30 15:36:07.648540",
+    "@@last_modified": "2026-12-31 12:56:37.486888",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10110,8 +10110,21 @@
     "xpKindPracticeExercises": "Praktika-ariketak",
     "openCanDoPage": "Ireki {canDo} orria",
     "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu.",
+    "reportIssue": "Arazo baten berri eman",
+    "reportHoldHint": "Eutsi sakatuta laguntza irekitzeko",
+    "reportIssuePrompt": "Galderarik baduzu edo hobekuntzarik iradoki nahi duzu?",
+    "reportIssueHint": "Kontatu iezaguzu",
+    "reportIssuePicture": "Txostenarekin batera doan pantailaren irudia",
+    "reportIssueRemovePicture": "Kendu irudia",
+    "reportIssuePictureFailed": "Ezin izan dugu zure pantailaren argazkirik atera. Hala ere, zure txostena bidal dezakezu.",
+    "reportIssueSend": "Bidali laguntza-zerbitzura",
+    "reportIssueSent": "Zure txostena laguntza-zerbitzura bidali da",
+    "askForPerson": "Pertsona bati galdetu",
+    "askForPersonMessage": "Pertsona batekin hitz egin nahiko nuke.",
     "selectEmoji": "Aukeratu emoji bat hitz honetarako",
     "practiceEmojiChoice": "Emoji aukeraketa",
     "practiceEmojiAllChosen": "Dagoeneko aukeratu dituzu emojiak hitz hauetarako",
-    "practiceSizeSlider": "Ariketa kopurua"
+    "practiceSizeSlider": "Ariketa kopurua",
+    "supportSendLeaveNotice": "Ohikoa baino gehiago irauten ari da. Itxi dezakezu. Zure mezua bidali ez bada, jakinaraziko dizugu.",
+    "supportMessageNotSent": "Zure mezua ez da bidali laguntza-taldera"
 }

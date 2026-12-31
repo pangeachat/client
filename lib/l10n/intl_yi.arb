@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 15:36:16.028760",
+    "@@last_modified": "2026-12-31 12:56:44.676020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
     "openCanDoPage": "עפֿן {canDo} בלאַט",
     "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער.",
+    "reportIssue": "מעלדן אַן אישו",
+    "reportHoldHint": "האַלטן אָן צו עפֿענען שטיצע",
+    "reportIssuePrompt": "האָבן איר אַ פֿראַגע אָדער ווילט פֿאָרשלאָגן אַ פֿאַרבעסערונג?",
+    "reportIssueHint": "דערצייל אונדז וועגן דעם",
+    "reportIssuePicture": "בילד פֿון דיין עקראַן וואָס גייט מיט דעם באַריכט",
+    "reportIssueRemovePicture": "אַראָפּנעמען בילד",
+    "reportIssuePictureFailed": "מיר האָבן ניט געקענט נעמען אַ בילד פֿון דיין עקראַן. איר קענט נאָך שיקן דיין באַריכט.",
+    "reportIssueSend": "שיקן צו שטיצע",
+    "reportIssueSent": "דיין באַריכט איז געשיקט געוואָרן צו שטיצע",
+    "askForPerson": "בעטן אַ מענטש",
+    "askForPersonMessage": "איך וואָלט וועלן רעדן מיט אַ מענטש.",
     "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
     "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",
     "practiceEmojiAllChosen": "איר האָט שוין אויסגעקליבן עמאָדזשיס פֿאַר די ווערטער",
-    "practiceSizeSlider": "צאָל איבונגען"
+    "practiceSizeSlider": "צאָל איבונגען",
+    "supportSendLeaveNotice": "דאָס נעמט לענגער ווי געוויינטלעך. איר קענט דאָס פאַרמאַכן. מיר וועלן אייך זאָגן אויב אייער מעסעדזש איז נישט געשיקט געוואָרן.",
+    "supportMessageNotSent": "אייער מעסעדזש צו דער שטיץ-קאָמאַנדע איז נישט געשיקט געוואָרן"
 }

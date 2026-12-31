@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-30 15:36:08.267608",
+    "@@last_modified": "2026-12-31 12:56:38.047129",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Eacarsaichean cleachdaidh",
     "openCanDoPage": "Fosgail duilleag {canDo}",
     "sessionClosedToNewPlayers": "Ro fhadalach! Chan urrainn don t-seisean seo cluicheadairean ùra a ghabhail.",
+    "reportIssue": "Thoir cunntas air cùis",
+    "reportHoldHint": "Cum ort gus taic fhosgladh",
+    "reportIssuePrompt": "A bheil ceist agad no a bheil thu airson leasachadh a mholadh?",
+    "reportIssueHint": "Innis dhuinn mu dheidhinn",
+    "reportIssuePicture": "Dealbh den sgrion agad a thèid leis an aithisg",
+    "reportIssueRemovePicture": "Thoir air falbh dealbh",
+    "reportIssuePictureFailed": "Cha b' urrainn dhuinn dealbh a thogail den sgrion agad. Faodaidh tu fhathast an aithisg agad a chur a-steach.",
+    "reportIssueSend": "Cuir gu taic",
+    "reportIssueSent": "Chaidh an aithisg agad a chur gu taic",
+    "askForPerson": "Iarr neach",
+    "askForPersonMessage": "Bu mhath leam bruidhinn ri neach.",
     "selectEmoji": "Tagh emoji airson an fhacail seo",
     "practiceEmojiChoice": "Roghainn emoji",
     "practiceEmojiAllChosen": "Tha thu air emojis a thaghadh airson na faclan seo mu thràth",
-    "practiceSizeSlider": "Àireamh eacarsaichean"
+    "practiceSizeSlider": "Àireamh eacarsaichean",
+    "supportSendLeaveNotice": "Tha seo a' toirt nas fhaide na an àbhaist. Faodaidh tu seo a dhùnadh. Innsidh sinn dhut mura tèid do theachdaireachd a chur.",
+    "supportMessageNotSent": "Cha deach do theachdaireachd chun sgioba taic a chur"
 }

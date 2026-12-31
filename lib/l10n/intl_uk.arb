@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 15:36:15.046401",
+    "@@last_modified": "2026-12-31 12:56:43.897220",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10110,8 +10110,21 @@
     "xpKindPracticeExercises": "Практичні вправи",
     "openCanDoPage": "Відкрити сторінку {canDo}",
     "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців.",
+    "reportIssue": "Повідомити про проблему",
+    "reportHoldHint": "Утримуйте, щоб відкрити підтримку",
+    "reportIssuePrompt": "Маєте запитання або хочете запропонувати покращення?",
+    "reportIssueHint": "Розкажіть нам про це",
+    "reportIssuePicture": "Знімок екрана, що додається до звіту",
+    "reportIssueRemovePicture": "Видалити зображення",
+    "reportIssuePictureFailed": "Не вдалося зробити знімок екрана. Ви все ще можете надіслати свій звіт.",
+    "reportIssueSend": "Надіслати в підтримку",
+    "reportIssueSent": "Ваш звіт надіслано в підтримку",
+    "askForPerson": "Попросити оператора",
+    "askForPersonMessage": "Я хотів би поговорити з оператором.",
     "selectEmoji": "Виберіть емодзі для цього слова",
     "practiceEmojiChoice": "Вибір емодзі",
     "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
-    "practiceSizeSlider": "Кількість вправ"
+    "practiceSizeSlider": "Кількість вправ",
+    "supportSendLeaveNotice": "Це триває довше, ніж зазвичай. Можете закрити. Ми повідомимо, якщо ваше повідомлення не буде надіслано.",
+    "supportMessageNotSent": "Ваше повідомлення команді підтримки не було надіслано"
 }

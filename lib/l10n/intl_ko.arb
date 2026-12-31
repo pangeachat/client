@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:10.233509",
+    "@@last_modified": "2026-12-31 12:56:39.509716",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10303,8 +10303,21 @@
     "xpKindPracticeExercises": "연습 문제",
     "openCanDoPage": "{canDo} 페이지 열기",
     "sessionClosedToNewPlayers": "너무 늦었어요! 이 세션은 새로운 플레이어를 받을 수 없습니다.",
+    "reportIssue": "문제 신고",
+    "reportHoldHint": "길게 누르면 지원이 열립니다",
+    "reportIssuePrompt": "질문이 있거나 개선 사항을 제안하고 싶으신가요?",
+    "reportIssueHint": "저희에게 알려주세요",
+    "reportIssuePicture": "신고와 함께 전송될 화면 사진",
+    "reportIssueRemovePicture": "사진 제거",
+    "reportIssuePictureFailed": "화면 사진을 찍을 수 없습니다. 그래도 신고를 보낼 수 있습니다.",
+    "reportIssueSend": "지원팀에 보내기",
+    "reportIssueSent": "신고가 지원팀에 전송되었습니다",
+    "askForPerson": "담당자 요청",
+    "askForPersonMessage": "담당자와 대화하고 싶습니다.",
     "selectEmoji": "이 단어에 대한 이모티콘을 선택하세요",
     "practiceEmojiChoice": "이모티콘 선택",
     "practiceEmojiAllChosen": "이 단어들에 대한 이모티콘을 이미 선택하셨습니다",
-    "practiceSizeSlider": "연습 문제 수"
+    "practiceSizeSlider": "연습 문제 수",
+    "supportSendLeaveNotice": "평소보다 오래 걸리네요. 이 창을 닫으셔도 됩니다. 메시지가 전송되지 않으면 알려드리겠습니다.",
+    "supportMessageNotSent": "지원팀으로 메시지를 보내지 못했습니다."
 }

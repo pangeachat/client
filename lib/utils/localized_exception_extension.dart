@@ -15,6 +15,7 @@ import 'package:fluffychat/features/course_plans/courses/course_language_lock.da
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/support/support_message_not_sent_exception.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -66,6 +67,12 @@ extension LocalizedExceptionExtension on Object {
     // #Pangea
     if (this is CanDoListNotSavedException) {
       return (this as CanDoListNotSavedException).message(L10n.of(context));
+    }
+
+    if (this is SupportMessageNotSentException) {
+      final cause = (this as SupportMessageNotSentException).cause;
+      return cause?.toLocalizedString(context, exceptionContext) ??
+          L10n.of(context).oopsSomethingWentWrong;
     }
 
     if (this is CourseLanguageLockedException) {

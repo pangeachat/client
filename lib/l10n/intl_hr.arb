@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 15:36:08.621953",
+    "@@last_modified": "2026-12-31 12:56:38.644659",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10543,8 +10543,21 @@
     "xpKindPracticeExercises": "Vježbe za praksu",
     "openCanDoPage": "Otvori stranicu {canDo}",
     "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače.",
+    "reportIssue": "Prijavi problem",
+    "reportHoldHint": "Držite za otvaranje podrške",
+    "reportIssuePrompt": "Imate li pitanje ili želite predložiti poboljšanje?",
+    "reportIssueHint": "Recite nam nešto o tome",
+    "reportIssuePicture": "Slika zaslona koja ide uz izvješće",
+    "reportIssueRemovePicture": "Ukloni sliku",
+    "reportIssuePictureFailed": "Nismo mogli snimiti sliku vašeg zaslona. I dalje možete poslati svoje izvješće.",
+    "reportIssueSend": "Pošalji podršci",
+    "reportIssueSent": "Vaše izvješće je poslano podršci",
+    "askForPerson": "Zatraži osobu",
+    "askForPersonMessage": "Želio/željela bih razgovarati s osobom.",
     "selectEmoji": "Odaberite emoji za ovu riječ",
     "practiceEmojiChoice": "Odabir emojija",
     "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
-    "practiceSizeSlider": "Broj vježbi"
+    "practiceSizeSlider": "Broj vježbi",
+    "supportSendLeaveNotice": "Ovo traje duže nego obično. Možete zatvoriti. Obavijestit ćemo vas ako vaša poruka ne bude poslana.",
+    "supportMessageNotSent": "Vaša poruka timu za podršku nije poslana"
 }

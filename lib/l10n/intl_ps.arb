@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-30 15:36:13.230028",
+    "@@last_modified": "2026-12-31 12:56:42.150756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "تمرینونه",
     "openCanDoPage": "{canDo} پاڼه پرانیزئ",
     "sessionClosedToNewPlayers": "ډېر ناوخته! دا سیشن نوي لوبغاړي نشي اخیستلی.",
+    "reportIssue": "د یوې ستونزې راپور ورکړئ",
+    "reportHoldHint": "د ملاتړ خلاصولو لپاره نیول وساتئ",
+    "reportIssuePrompt": "ایا تاسو کومه پوښتنه لرئ یا د ښه والي وړاندیز کول غواړئ؟",
+    "reportIssueHint": "موږ ته یې ووایاست",
+    "reportIssuePicture": "ستاسو د سکرین عکس چې د راپور سره ځي",
+    "reportIssueRemovePicture": "عکس لرې کړئ",
+    "reportIssuePictureFailed": "موږ ونه شو کړای ستاسو د سکرین عکس واخلو. تاسو بیا هم کولی شئ خپل راپور واستوئ.",
+    "reportIssueSend": "ملاتړ ته واستوئ",
+    "reportIssueSent": "ستاسو راپور ملاتړ ته واستول شو",
+    "askForPerson": "د یو شخص غوښتنه وکړئ",
+    "askForPersonMessage": "زه غواړم له یو شخص سره خبرې وکړم.",
     "selectEmoji": "دې کلمې لپاره یو ایموجي وټاکئ",
     "practiceEmojiChoice": "د ایموجي انتخاب",
     "practiceEmojiAllChosen": "تاسو لا دمخه د دې کلمو لپاره ایموجي غوره کړي دي",
-    "practiceSizeSlider": "د تمرینونو شمیر"
+    "practiceSizeSlider": "د تمرینونو شمیر",
+    "supportSendLeaveNotice": "دا د معمول څخه ډیر وخت نیسي. تاسو کولی شئ دا بند کړئ. موږ به تاسو ته ووایو که ستاسو پیغام نه وي لیږل شوی.",
+    "supportMessageNotSent": "د ملاتړ ټیم ته ستاسو پیغام نه دی لیږل شوی"
 }

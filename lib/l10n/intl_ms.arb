@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-30 15:36:11.996213",
+    "@@last_modified": "2026-12-31 12:56:40.954610",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Latihan amali",
     "openCanDoPage": "Buka halaman {canDo}",
     "sessionClosedToNewPlayers": "Terlambat! Sesi ini tidak boleh menerima pemain baharu.",
+    "reportIssue": "Laporkan masalah",
+    "reportHoldHint": "Terus pegang untuk membuka sokongan",
+    "reportIssuePrompt": "Ada soalan atau ingin mencadangkan penambahbaikan?",
+    "reportIssueHint": "Beritahu kami mengenainya",
+    "reportIssuePicture": "Gambar skrin anda yang disertakan dengan laporan",
+    "reportIssueRemovePicture": "Buang gambar",
+    "reportIssuePictureFailed": "Kami tidak dapat mengambil gambar skrin anda. Anda masih boleh menghantar laporan anda.",
+    "reportIssueSend": "Hantar kepada sokongan",
+    "reportIssueSent": "Laporan anda telah dihantar kepada sokongan",
+    "askForPerson": "Minta seseorang",
+    "askForPersonMessage": "Saya ingin bercakap dengan seseorang.",
     "selectEmoji": "Pilih emoji untuk perkataan ini",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Anda telah memilih emoji untuk perkataan ini",
-    "practiceSizeSlider": "Bilangan latihan"
+    "practiceSizeSlider": "Bilangan latihan",
+    "supportSendLeaveNotice": "Ini mengambil masa lebih lama daripada biasa. Anda boleh tutup ini. Kami akan memberitahu anda jika mesej anda tidak dihantar.",
+    "supportMessageNotSent": "Mesej anda kepada pasukan sokongan tidak dihantar"
 }

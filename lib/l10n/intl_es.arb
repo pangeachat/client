@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-30 15:36:07.582611",
+    "@@last_modified": "2026-12-31 12:56:37.018323",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8383,8 +8383,21 @@
     "xpKindPracticeExercises": "Ejercicios de práctica",
     "openCanDoPage": "Abrir página de {canDo}",
     "sessionClosedToNewPlayers": "¡Demasiado tarde! Esta sesión no puede aceptar nuevos jugadores.",
+    "reportIssue": "Reportar un problema",
+    "reportHoldHint": "Mantén presionado para abrir el soporte",
+    "reportIssuePrompt": "¿Tienes alguna pregunta o quieres sugerir una mejora?",
+    "reportIssueHint": "Cuéntanos",
+    "reportIssuePicture": "Imagen de tu pantalla que acompaña el informe",
+    "reportIssueRemovePicture": "Eliminar imagen",
+    "reportIssuePictureFailed": "No pudimos tomar una foto de tu pantalla. Aún puedes enviar tu informe.",
+    "reportIssueSend": "Enviar a soporte",
+    "reportIssueSent": "Tu informe fue enviado a soporte",
+    "askForPerson": "Pedir hablar con una persona",
+    "askForPersonMessage": "Me gustaría hablar con una persona.",
     "selectEmoji": "Elige un emoji para esta palabra",
     "practiceEmojiChoice": "Elección de emoji",
     "practiceEmojiAllChosen": "Ya has elegido emojis para estas palabras",
-    "practiceSizeSlider": "Número de ejercicios"
+    "practiceSizeSlider": "Número de ejercicios",
+    "supportSendLeaveNotice": "Esto está tardando más de lo habitual. Puedes cerrar esto. Te avisaremos si tu mensaje no se envía.",
+    "supportMessageNotSent": "Tu mensaje al equipo de soporte no fue enviado"
 }

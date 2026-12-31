@@ -3357,7 +3357,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-30 15:36:06.931572",
+    "@@last_modified": "2026-12-31 12:56:37.205291",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10979,8 +10979,21 @@
     "xpKindPracticeExercises": "Ασκήσεις εξάσκησης",
     "openCanDoPage": "Άνοιγμα σελίδας {canDo}",
     "sessionClosedToNewPlayers": "Πολύ αργά! Αυτή η συνεδρία δεν μπορεί να δεχτεί νέους παίκτες.",
+    "reportIssue": "Αναφορά προβλήματος",
+    "reportHoldHint": "Συνεχίστε να κρατάτε πατημένο για να ανοίξετε την υποστήριξη",
+    "reportIssuePrompt": "Έχετε κάποια ερώτηση ή θέλετε να προτείνετε μια βελτίωση;",
+    "reportIssueHint": "Πείτε μας γι' αυτό",
+    "reportIssuePicture": "Εικόνα της οθόνης σας που συνοδεύει την αναφορά",
+    "reportIssueRemovePicture": "Αφαίρεση εικόνας",
+    "reportIssuePictureFailed": "Δεν μπορέσαμε να τραβήξουμε μια φωτογραφία της οθόνης σας. Μπορείτε να στείλετε την αναφορά σας.",
+    "reportIssueSend": "Αποστολή στην υποστήριξη",
+    "reportIssueSent": "Η αναφορά σας στάλθηκε στην υποστήριξη",
+    "askForPerson": "Ζητήστε ένα άτομο",
+    "askForPersonMessage": "Θα ήθελα να μιλήσω με ένα άτομο.",
     "selectEmoji": "Διάλεξε ένα emoji για αυτή τη λέξη",
     "practiceEmojiChoice": "Επιλογή emoji",
     "practiceEmojiAllChosen": "Έχεις ήδη διαλέξει emoji για αυτές τις λέξεις",
-    "practiceSizeSlider": "Αριθμός ασκήσεων"
+    "practiceSizeSlider": "Αριθμός ασκήσεων",
+    "supportSendLeaveNotice": "Αυτό διαρκεί περισσότερο από το συνηθισμένο. Μπορείτε να το κλείσετε. Θα σας ενημερώσουμε αν το μήνυμά σας δεν σταλεί.",
+    "supportMessageNotSent": "Το μήνυμά σας στην ομάδα υποστήριξης δεν στάλθηκε"
 }

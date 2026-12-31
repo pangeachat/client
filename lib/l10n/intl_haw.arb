@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-30 15:36:08.590995",
+    "@@last_modified": "2026-12-31 12:56:38.430105",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
     "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}",
     "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou.",
+    "reportIssue": "Hōʻike i kahi pilikia",
+    "reportHoldHint": "E paʻa mau e wehe i ke kākoʻo",
+    "reportIssuePrompt": "He nīnau kāu a makemake paha e hōʻike i kahi hoʻomaikaʻi?",
+    "reportIssueHint": "E haʻi mai iā mākou",
+    "reportIssuePicture": "Kiʻi o kāu pale e pili ana i ka hōʻike",
+    "reportIssueRemovePicture": "Wehe i ke kiʻi",
+    "reportIssuePictureFailed": "ʻAʻole hiki iā mākou ke kiʻi i kāu pale. Hiki nō iā ʻoe ke hoʻouna i kāu hōʻike.",
+    "reportIssueSend": "Hoʻouna i ke kākoʻo",
+    "reportIssueSent": "Ua hoʻouna ʻia kāu hōʻike i ke kākoʻo",
+    "askForPerson": "E noi i kanaka",
+    "askForPersonMessage": "Makemake au e kamaʻilio me kekahi kanaka.",
     "selectEmoji": "E koho i kahi emoji no kēia huaʻōlelo",
     "practiceEmojiChoice": "Koho emoji",
     "practiceEmojiAllChosen": "Ua koho mua ʻoe i nā emoji no kēia mau huaʻōlelo",
-    "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa"
+    "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa",
+    "supportSendLeaveNotice": "Ke lōʻihi aʻe nei kēia ma mua o ka maʻamau. Hiki iā ʻoe ke pani i kēia. E haʻi mākou iā ʻoe inā ʻaʻole i hoʻouna ʻia kāu leka.",
+    "supportMessageNotSent": "ʻAʻole i hoʻouna ʻia kāu leka i ka hui kākoʻo"
 }

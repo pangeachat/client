@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-30 15:36:05.713388",
+    "@@last_modified": "2026-12-31 12:56:36.157286",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Oefeninge",
     "openCanDoPage": "Maak {canDo}-bladsy oop",
     "sessionClosedToNewPlayers": "Te laat! Hierdie sessie kan nie nuwe spelers aanvaar nie.",
+    "reportIssue": "Rapporteer 'n probleem",
+    "reportHoldHint": "Hou aan om ondersteuning oop te maak",
+    "reportIssuePrompt": "Het jy 'n vraag of wil jy 'n verbetering voorstel?",
+    "reportIssueHint": "Vertel ons daarvan",
+    "reportIssuePicture": "Prent van jou skerm wat saam met die verslag gaan",
+    "reportIssueRemovePicture": "Verwyder prent",
+    "reportIssuePictureFailed": "Ons kon nie 'n prent van jou skerm neem nie. Jy kan steeds jou verslag stuur.",
+    "reportIssueSend": "Stuur na ondersteuning",
+    "reportIssueSent": "Jou verslag is na ondersteuning gestuur",
+    "askForPerson": "Vra vir 'n persoon",
+    "askForPersonMessage": "Ek wil graag met 'n persoon praat.",
     "selectEmoji": "Kies 'n emoji vir hierdie woord",
     "practiceEmojiChoice": "Emoji-keuse",
     "practiceEmojiAllChosen": "Jy het reeds emoji's vir hierdie woorde gekies",
-    "practiceSizeSlider": "Aantal oefeninge"
+    "practiceSizeSlider": "Aantal oefeninge",
+    "supportSendLeaveNotice": "Dit neem langer as gewoonlik. Jy kan dit toemaak. Ons sal jou laat weet as jou boodskap nie gestuur is nie.",
+    "supportMessageNotSent": "Jou boodskap aan die ondersteuningspan is nie gestuur nie"
 }

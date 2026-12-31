@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-30 15:36:09.440667",
+    "@@last_modified": "2026-12-31 12:56:38.697826",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10736,8 +10736,21 @@
     "xpKindPracticeExercises": "Practice exercises",
     "openCanDoPage": "Open {canDo} page",
     "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir leis an seisiún seo glacadh le himreoirí nua.",
+    "reportIssue": "Tuairiscigh fadhb",
+    "reportHoldHint": "Coinnigh ort ag coinneáil chun tacaíocht a oscailt",
+    "reportIssuePrompt": "An bhfuil ceist agat nó ar mhaith leat feabhas a mholadh?",
+    "reportIssueHint": "Inis dúinn faoi",
+    "reportIssuePicture": "Pictiúr de do scáileán a ghabhann leis an tuairisc",
+    "reportIssueRemovePicture": "Bain pictiúr",
+    "reportIssuePictureFailed": "Níorbh fhéidir linn pictiúr de do scáileán a ghlacadh. Is féidir leat do thuairisc a sheoladh fós.",
+    "reportIssueSend": "Seol chuig tacaíocht",
+    "reportIssueSent": "Seoladh do thuairisc chuig tacaíocht",
+    "askForPerson": "Iarr duine",
+    "askForPersonMessage": "Ba mhaith liom labhairt le duine.",
     "selectEmoji": "Alege un emoji pentru acest cuvânt",
     "practiceEmojiChoice": "Alegere emoji",
     "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
-    "practiceSizeSlider": "Număr de exerciții"
+    "practiceSizeSlider": "Număr de exerciții",
+    "supportSendLeaveNotice": "This is taking longer than usual. You can close this. We will tell you if your message is not sent.",
+    "supportMessageNotSent": "Your message to the support team was not sent"
 }

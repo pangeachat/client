@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-30 15:36:08.739886",
+    "@@last_modified": "2026-12-31 12:56:37.883612",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "પ્રેક્ટિસ કસરતો",
     "openCanDoPage": "{canDo} પેજ ખોલો",
     "sessionClosedToNewPlayers": "ઘણું મોડું થઈ ગયું! આ સત્ર નવા ખેલાડીઓ લઈ શકતું નથી.",
+    "reportIssue": "સમસ્યાની જાણ કરો",
+    "reportHoldHint": "સપોર્ટ ખોલવા માટે પકડી રાખો",
+    "reportIssuePrompt": "શું તમને કોઈ પ્રશ્ન છે અથવા કોઈ સુધારાનું સૂચન કરવા માંગો છો?",
+    "reportIssueHint": "અમને તેના વિશે કહો",
+    "reportIssuePicture": "તમારી સ્ક્રીનનું ચિત્ર જે રિપોર્ટ સાથે જાય છે",
+    "reportIssueRemovePicture": "ચિત્ર દૂર કરો",
+    "reportIssuePictureFailed": "અમે તમારી સ્ક્રીનનું ચિત્ર લઈ શક્યા નથી. તમે હજી પણ તમારો રિપોર્ટ મોકલી શકો છો.",
+    "reportIssueSend": "સપોર્ટને મોકલો",
+    "reportIssueSent": "તમારો રિપોર્ટ સપોર્ટને મોકલવામાં આવ્યો હતો",
+    "askForPerson": "વ્યક્તિ માટે પૂછો",
+    "askForPersonMessage": "હું કોઈ વ્યક્તિ સાથે વાત કરવા માંગુ છું.",
     "selectEmoji": "આ શબ્દ માટે ઇમોજી પસંદ કરો",
     "practiceEmojiChoice": "ઇમોજી પસંદગી",
     "practiceEmojiAllChosen": "તમે આ શબ્દો માટે ઇમોજી પહેલેથી જ પસંદ કરી લીધા છે",
-    "practiceSizeSlider": "કસરતોની સંખ્યા"
+    "practiceSizeSlider": "કસરતોની સંખ્યા",
+    "supportSendLeaveNotice": "આમાં સામાન્ય કરતાં વધુ સમય લાગી રહ્યો છે. તમે આ બંધ કરી શકો છો. જો તમારો સંદેશ મોકલવામાં નહીં આવે તો અમે તમને જણાવીશું.",
+    "supportMessageNotSent": "સપોર્ટ ટીમને તમારો સંદેશ મોકલવામાં આવ્યો નથી"
 }

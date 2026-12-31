@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-30 15:36:10.510956",
+    "@@last_modified": "2026-12-31 12:56:39.733600",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Тәжірибелік жаттығулар",
     "openCanDoPage": "{canDo} бетін ашу",
     "sessionClosedToNewPlayers": "Кеш қалдыңыз! Бұл сессияға жаңа ойыншылар қосыла алмайды.",
+    "reportIssue": "Мәселе туралы хабарлау",
+    "reportHoldHint": "Қолдау қызметін ашу үшін ұстап тұрыңыз",
+    "reportIssuePrompt": "Сұрағыңыз бар ма немесе жақсартуды ұсынғыңыз келе ме?",
+    "reportIssueHint": "Бізге айтыңыз",
+    "reportIssuePicture": "Есеппен бірге экранның суреті",
+    "reportIssueRemovePicture": "Суретті жою",
+    "reportIssuePictureFailed": "Экранның суретін түсіре алмадық. Есебіңізді әлі де жібере аласыз.",
+    "reportIssueSend": "Қолдау қызметіне жіберу",
+    "reportIssueSent": "Есебіңіз қолдау қызметіне жіберілді",
+    "askForPerson": "Адамды сұрау",
+    "askForPersonMessage": "Мен адаммен сөйлескім келеді.",
     "selectEmoji": "Бұл сөз үшін эмодзи таңдаңыз",
     "practiceEmojiChoice": "Эмодзи таңдау",
     "practiceEmojiAllChosen": "Бұл сөздер үшін эмодзилерді таңдап қойдыңыз",
-    "practiceSizeSlider": "Жаттығулар саны"
+    "practiceSizeSlider": "Жаттығулар саны",
+    "supportSendLeaveNotice": "Бұл әдеттегіден ұзағырақ уақыт алуда. Сіз мұны жаба аласыз. Хабарламаңыз жіберілмесе, біз сізге хабарлаймыз.",
+    "supportMessageNotSent": "Қолдау көрсету тобына жіберген хабарламаңыз жіберілмеді"
 }

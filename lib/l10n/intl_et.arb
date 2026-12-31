@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-30 15:36:07.878846",
+    "@@last_modified": "2026-12-31 12:56:37.406690",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10107,8 +10107,21 @@
     "xpKindPracticeExercises": "Harjutused",
     "openCanDoPage": "Ava {canDo} leht",
     "sessionClosedToNewPlayers": "Liiga hilja! See sessioon ei saa uusi mängijaid vastu võtta.",
+    "reportIssue": "Teata probleemist",
+    "reportHoldHint": "Hoidke all, et avada tugi",
+    "reportIssuePrompt": "Kas sul on küsimus või soovid parendust pakkuda?",
+    "reportIssueHint": "Räägi meile sellest",
+    "reportIssuePicture": "Ekraanipilt, mis käib teatega kaasas",
+    "reportIssueRemovePicture": "Eemalda pilt",
+    "reportIssuePictureFailed": "Me ei saanud teie ekraanist pilti teha. Saate siiski oma teate saata.",
+    "reportIssueSend": "Saada toele",
+    "reportIssueSent": "Teie teade saadeti toele",
+    "askForPerson": "Küsi inimest",
+    "askForPersonMessage": "Sooviksin rääkida inimesega.",
     "selectEmoji": "Vali sellele sõnale emotikon",
     "practiceEmojiChoice": "Emotikoni valik",
     "practiceEmojiAllChosen": "Oled nendele sõnadele juba emotikonid valinud",
-    "practiceSizeSlider": "Harjutuste arv"
+    "practiceSizeSlider": "Harjutuste arv",
+    "supportSendLeaveNotice": "See võtab tavapärasest kauem aega. Võite selle sulgeda. Anname teile teada, kui teie sõnumit ei saadeta.",
+    "supportMessageNotSent": "Teie sõnumit tugimeeskonnale ei saadetud"
 }

@@ -1763,7 +1763,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-30 15:36:13.781680",
+    "@@last_modified": "2026-12-31 12:56:42.592106",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11049,8 +11049,21 @@
     "xpKindPracticeExercises": "Vaje za vadbo",
     "openCanDoPage": "Odpri stran {canDo}",
     "sessionClosedToNewPlayers": "Prepozno! Ta seja ne more sprejeti novih igralcev.",
+    "reportIssue": "Poročaj o težavi",
+    "reportHoldHint": "Držite še naprej, da odprete podporo",
+    "reportIssuePrompt": "Imate vprašanje ali želite predlagati izboljšavo?",
+    "reportIssueHint": "Povejte nam o tem",
+    "reportIssuePicture": "Slika zaslona, ki gre z poročilom",
+    "reportIssueRemovePicture": "Odstrani sliko",
+    "reportIssuePictureFailed": "Nismo mogli posneti slike vašega zaslona. Poročilo lahko še vedno pošljete.",
+    "reportIssueSend": "Pošlji podpori",
+    "reportIssueSent": "Vaše poročilo je bilo poslano podpori",
+    "askForPerson": "Vprašaj za osebo",
+    "askForPersonMessage": "Rad bi govoril z osebo.",
     "selectEmoji": "Izberite emoji za to besedo",
     "practiceEmojiChoice": "Izbira emojija",
     "practiceEmojiAllChosen": "Za te besede ste že izbrali emojije",
-    "practiceSizeSlider": "Število vaj"
+    "practiceSizeSlider": "Število vaj",
+    "supportSendLeaveNotice": "To traja dlje kot običajno. Lahko zaprete. Sporočili vam bomo, če vaše sporočilo ne bo poslano.",
+    "supportMessageNotSent": "Vaše sporočilo skupini za podporo ni bilo poslano"
 }

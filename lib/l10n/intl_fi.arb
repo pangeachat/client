@@ -3483,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-30 15:36:07.717646",
+    "@@last_modified": "2026-12-31 12:56:37.451988",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10147,8 +10147,21 @@
     "xpKindPracticeExercises": "Harjoitustehtävät",
     "openCanDoPage": "Avaa {canDo}-sivu",
     "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia.",
+    "reportIssue": "Ilmoita ongelmasta",
+    "reportHoldHint": "Pidä pohjassa avataksesi tuen",
+    "reportIssuePrompt": "Onko sinulla kysyttävää tai haluatko ehdottaa parannusta?",
+    "reportIssueHint": "Kerro meille siitä",
+    "reportIssuePicture": "Kuva näytöstäsi, joka liittyy ilmoitukseen",
+    "reportIssueRemovePicture": "Poista kuva",
+    "reportIssuePictureFailed": "Emme voineet ottaa kuvaa näytöstäsi. Voit silti lähettää ilmoituksesi.",
+    "reportIssueSend": "Lähetä tukeen",
+    "reportIssueSent": "Ilmoituksesi lähetettiin tukeen",
+    "askForPerson": "Pyydä henkilöä",
+    "askForPersonMessage": "Haluaisin puhua henkilön kanssa.",
     "selectEmoji": "Valitse emoji tälle sanalle",
     "practiceEmojiChoice": "Emojin valinta",
     "practiceEmojiAllChosen": "Olet jo valinnut emojit näille sanoille",
-    "practiceSizeSlider": "Harjoitusten määrä"
+    "practiceSizeSlider": "Harjoitusten määrä",
+    "supportSendLeaveNotice": "Tämä kestää tavallista kauemmin. Voit sulkea tämän. Ilmoitamme sinulle, jos viestiäsi ei lähetetä.",
+    "supportMessageNotSent": "Viestiäsi tukitiimille ei lähetetty"
 }

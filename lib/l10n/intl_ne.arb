@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-30 15:36:12.320984",
+    "@@last_modified": "2026-12-31 12:56:41.360928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "अभ्यास अभ्यासहरू",
     "openCanDoPage": "{canDo} पृष्ठ खोल्नुहोस्",
     "sessionClosedToNewPlayers": "धेरै ढिलो भयो! यो सत्रले नयाँ खेलाडीहरू लिन सक्दैन।",
+    "reportIssue": "समस्या रिपोर्ट गर्नुहोस्",
+    "reportHoldHint": "समर्थन खोल्नका लागि होल्ड गरिरहनुहोस्",
+    "reportIssuePrompt": "के तपाईंसँग कुनै प्रश्न छ वा सुधारको सुझाव दिन चाहनुहुन्छ?",
+    "reportIssueHint": "हामीलाई यसको बारेमा बताउनुहोस्",
+    "reportIssuePicture": "तपाईंको स्क्रिनको तस्बिर जुन रिपोर्टसँग जान्छ",
+    "reportIssueRemovePicture": "तस्बिर हटाउनुहोस्",
+    "reportIssuePictureFailed": "हामीले तपाईंको स्क्रिनको तस्बिर लिन सकेनौं। तपाईं अझै पनि आफ्नो रिपोर्ट पठाउन सक्नुहुन्छ।",
+    "reportIssueSend": "समर्थनमा पठाउनुहोस्",
+    "reportIssueSent": "तपाईंको रिपोर्ट समर्थनमा पठाइएको छ",
+    "askForPerson": "एक व्यक्तिलाई सोध्नुहोस्",
+    "askForPersonMessage": "म एक व्यक्तिसँग कुरा गर्न चाहन्छु।",
     "selectEmoji": "यो शब्दको लागि एउटा इमोजी छान्नुहोस्",
     "practiceEmojiChoice": "इमोजी छनोट",
     "practiceEmojiAllChosen": "तपाईंले यी शब्दहरूको लागि पहिले नै इमोजीहरू छनोट गरिसक्नुभएको छ",
-    "practiceSizeSlider": "अभ्यासहरूको संख्या"
+    "practiceSizeSlider": "अभ्यासहरूको संख्या",
+    "supportSendLeaveNotice": "यसले सामान्य भन्दा बढी समय लिइरहेको छ। तपाईं यसलाई बन्द गर्न सक्नुहुन्छ। यदि तपाईंको सन्देश पठाइएन भने हामी तपाईंलाई जानकारी दिनेछौं।",
+    "supportMessageNotSent": "समर्थन टोलीलाई तपाईंको सन्देश पठाइएन"
 }

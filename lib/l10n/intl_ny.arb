@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 15:36:12.660447",
+    "@@last_modified": "2026-12-31 12:56:41.828292",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Zochita zolimbitsa thupi",
     "openCanDoPage": "Tsegulani tsamba la {canDo}",
     "sessionClosedToNewPlayers": "Kwachedwa! Gawo ili silingatenge osewera atsopano.",
+    "reportIssue": "Fotokozani vuto",
+    "reportHoldHint": "Pitirizani kugwira kuti mutsegule chithandizo",
+    "reportIssuePrompt": "Kodi muli ndi funso kapena mukufuna kupereka malingaliro?",
+    "reportIssueHint": "Tiuzeni za izi",
+    "reportIssuePicture": "Chithunzi cha chophimba chanu chomwe chikugwirizana ndi lipoti",
+    "reportIssueRemovePicture": "Chotsani chithunzi",
+    "reportIssuePictureFailed": "Sitikwanitsa kujambula chithunzi cha chophimba chanu. Mukhoza kutumizabe lipoti lanu.",
+    "reportIssueSend": "Tumizani ku thandizo",
+    "reportIssueSent": "Lipoti lanu latumizidwa ku thandizo",
+    "askForPerson": "Funsani munthu",
+    "askForPersonMessage": "Ndikufuna kulankhula ndi munthu.",
     "selectEmoji": "Sankhani emoji ya mawu awa",
     "practiceEmojiChoice": "Kusankha emoji",
     "practiceEmojiAllChosen": "Mwasankha kale ma emoji a mawu awa",
-    "practiceSizeSlider": "Chiwerengero cha zochita"
+    "practiceSizeSlider": "Chiwerengero cha zochita",
+    "supportSendLeaveNotice": "Izi zikuchitika mochedwa kuposa nthawi zonse. Mutha kutseka izi. Tidzakuuzani ngati uthenga wanu sunatumizidwe.",
+    "supportMessageNotSent": "Uthenga wanu ku gulu lothandizira sunatumizidwe"
 }

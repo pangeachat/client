@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-30 15:36:12.162912",
+    "@@last_modified": "2026-12-31 12:56:41.726741",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "ꯄ꯭ꯔꯦꯛꯇꯤꯁ ꯑꯦꯛꯁꯔꯁꯥꯏꯁꯁꯤꯡ",
     "openCanDoPage": "{canDo} ꯄꯦꯖ ꯍꯣꯡꯗꯣꯛꯎ",
     "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।",
+    "reportIssue": "समस्या रिपोर्ट तौ",
+    "reportHoldHint": "सपोर्ट हांगबा नोंगजुना थम्मु",
+    "reportIssuePrompt": "নঙা অমাংবা অমা লৈব্রা নত্ত্রগা ফগৎনবা ৱাখল পীনিংব্রা?",
+    "reportIssueHint": "अदुगी मताबौदा ईंगोंदा हैयू",
+    "reportIssuePicture": "नंगगी स्क्रीनगी पिकचर अदु रिपोर्ट अदुगा लोइनना",
+    "reportIssueRemovePicture": "पिकचर लोंथोकू",
+    "reportIssuePictureFailed": "ईंगोंना नंगगी स्क्रीनगी पिकचर अम लाउथोकपा ङमद्रे. नंगना अदुम रिपोर्ट थजुई.",
+    "reportIssueSend": "सपोर्टता थजुई",
+    "reportIssueSent": "नंगगी रिपोर्ट अदु सपोर्टता थजुई",
+    "askForPerson": "मी अम हैयू",
+    "askForPersonMessage": "ईंगोंना मी अमगा वारी सानिंगी.",
     "selectEmoji": "अदुम्वुगी वाहै असीदा इमोजी अम खन्निबियु",
     "practiceEmojiChoice": "इमोजी खन्निबा",
     "practiceEmojiAllChosen": "नखोईना वाहै असीगी इमोजी खन्नख्रे",
-    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि"
+    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि",
+    "supportSendLeaveNotice": "মসি চত্থোকপদা অওনবা মতম লৌরি। নখোইনা মসি থিংবা য়াই। নখোইগী পাও অদু থাদোকদ্রিবা তারবদি ঐখোইনা নখোয়দা হায়গনি।",
+    "supportMessageNotSent": "সাপোর্ট টীমদা নখোইগী পাও অদু থাদোকখিদ্রে"
 }

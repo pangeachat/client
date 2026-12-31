@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:07.153719",
+    "@@last_modified": "2026-12-31 12:56:37.677037",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11049,8 +11049,21 @@
     "xpKindPracticeExercises": "Ekzercoj",
     "openCanDoPage": "Malfermi paĝon de {canDo}",
     "sessionClosedToNewPlayers": "Tro malfrue! Ĉi tiu sesio ne povas akcepti novajn ludantojn.",
+    "reportIssue": "Raporti problemon",
+    "reportHoldHint": "Daŭre tenu por malfermi subtenon",
+    "reportIssuePrompt": "Ĉu vi havas demandon aŭ volas sugesti plibonigon?",
+    "reportIssueHint": "Diru al ni pri ĝi",
+    "reportIssuePicture": "Bildo de via ekrano, kiu akompanas la raporton",
+    "reportIssueRemovePicture": "Forigi bildon",
+    "reportIssuePictureFailed": "Ni ne povis fari bildon de via ekrano. Vi ankoraŭ povas sendi vian raporton.",
+    "reportIssueSend": "Sendi al subteno",
+    "reportIssueSent": "Via raporto estis sendita al subteno",
+    "askForPerson": "Peti homon",
+    "askForPersonMessage": "Mi ŝatus paroli kun homo.",
     "selectEmoji": "Elektu piktogramon por ĉi tiu vorto",
     "practiceEmojiChoice": "Elekto de piktogramo",
     "practiceEmojiAllChosen": "Vi jam elektis piktogramojn por ĉi tiuj vortoj",
-    "practiceSizeSlider": "Nombro de ekzercoj"
+    "practiceSizeSlider": "Nombro de ekzercoj",
+    "supportSendLeaveNotice": "Ĉi tio daŭras pli longe ol kutime. Vi povas fermi ĉi tion. Ni sciigos vin, se via mesaĝo ne estas sendita.",
+    "supportMessageNotSent": "Via mesaĝo al la subtena teamo ne estis sendita"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 15:36:11.262006",
+    "@@last_modified": "2026-12-31 12:56:40.378380",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "ແບບຝຶກຫັດ",
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
     "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
+    "reportIssue": "ລາຍງານບັນຫາ",
+    "reportHoldHint": "ກົດຄ້າງໄວ້ເພື່ອເປີດການຊ່ວຍເຫຼືອ",
+    "reportIssuePrompt": "ທ່ານມີຄຳຖາມ ຫຼື ຢາກແນະນຳການປັບປຸງບໍ?",
+    "reportIssueHint": "ບອກພວກເຮົາກ່ຽວກັບມັນ",
+    "reportIssuePicture": "ຮູບພາບໜ້າຈໍຂອງທ່ານທີ່ມາພ້ອມກັບລາຍງານ",
+    "reportIssueRemovePicture": "ລຶບຮູບພາບ",
+    "reportIssuePictureFailed": "ພວກເຮົາບໍ່ສາມາດຖ່າຍຮູບໜ້າຈໍຂອງທ່ານໄດ້. ທ່ານຍັງສາມາດສົ່ງລາຍງານຂອງທ່ານໄດ້.",
+    "reportIssueSend": "ສົ່ງຫາຝ່າຍຊ່ວຍເຫຼືອ",
+    "reportIssueSent": "ລາຍງານຂອງທ່ານຖືກສົ່ງໄປຫາຝ່າຍຊ່ວຍເຫຼືອແລ້ວ",
+    "askForPerson": "ຂໍຄົນ",
+    "askForPersonMessage": "ຂ້ອຍຢາກລົມກັບຄົນ.",
     "selectEmoji": "ເລືອກອີໂມຈິສຳລັບຄຳສັບນີ້",
     "practiceEmojiChoice": "ການເລືອກອີໂມຈິ",
     "practiceEmojiAllChosen": "ທ່ານໄດ້ເລືອກອີໂມຈິສຳລັບຄຳສັບເຫຼົ່ານີ້ແລ້ວ",
-    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ"
+    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ",
+    "supportSendLeaveNotice": "ອັນນີ້ໃຊ້ເວລາດົນກວ່າປົກກະຕິ. ທ່ານສາມາດປິດອັນນີ້ໄດ້. ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຊາບຖ້າຂໍ້ຄວາມຂອງທ່ານບໍ່ຖືກສົ່ງ.",
+    "supportMessageNotSent": "ຂໍ້ຄວາມຂອງທ່ານຫາທີມງານຊ່ວຍເຫຼືອບໍ່ໄດ້ຖືກສົ່ງ"
 }

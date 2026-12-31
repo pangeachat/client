@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 15:36:10.052974",
+    "@@last_modified": "2026-12-31 12:56:39.416406",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Bukak kaca {canDo}",
     "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar.",
+    "reportIssue": "Laporake masalah",
+    "reportHoldHint": "Tahan terus kanggo mbukak dhukungan",
+    "reportIssuePrompt": "Sampeyan duwe pitakonan utawa pengin menehi saran kanggo dandan?",
+    "reportIssueHint": "Critakake marang kita",
+    "reportIssuePicture": "Gambar layar sampeyan sing ana gandhengane karo laporan",
+    "reportIssueRemovePicture": "Busak gambar",
+    "reportIssuePictureFailed": "Kita ora bisa njupuk gambar layar sampeyan. Sampeyan isih bisa ngirim laporan sampeyan.",
+    "reportIssueSend": "Kirim menyang dhukungan",
+    "reportIssueSent": "Laporan sampeyan wis dikirim menyang dhukungan",
+    "askForPerson": "Nyuwun wong",
+    "askForPersonMessage": "Aku pengin ngomong karo wong.",
     "selectEmoji": "Pilih emoji kanggo tembung iki",
     "practiceEmojiChoice": "Pilihan emoji",
     "practiceEmojiAllChosen": "Sampeyan wis milih emoji kanggo tembung-tembung iki",
-    "practiceSizeSlider": "Cacahing gladhen"
+    "practiceSizeSlider": "Cacahing gladhen",
+    "supportSendLeaveNotice": "Iki luwih suwe tinimbang biasane. Sampeyan bisa nutup iki. Kita bakal ngandhani yen pesen sampeyan ora dikirim.",
+    "supportMessageNotSent": "Pesen sampeyan menyang tim dhukungan ora dikirim"
 }

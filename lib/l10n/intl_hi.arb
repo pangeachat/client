@@ -3050,7 +3050,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-30 15:36:08.661059",
+    "@@last_modified": "2026-12-31 12:56:38.418625",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10736,8 +10736,21 @@
     "xpKindPracticeExercises": "अभ्यास के लिए व्यायाम",
     "openCanDoPage": "{canDo} पेज खोलें",
     "sessionClosedToNewPlayers": "बहुत देर हो चुकी है! यह सत्र नए खिलाड़ियों को नहीं ले सकता।",
+    "reportIssue": "किसी समस्या की रिपोर्ट करें",
+    "reportHoldHint": "सहायता खोलने के लिए पकड़े रहें",
+    "reportIssuePrompt": "क्या आपका कोई प्रश्न है या आप कोई सुधार सुझाना चाहते हैं?",
+    "reportIssueHint": "हमें इसके बारे में बताएं",
+    "reportIssuePicture": "आपकी स्क्रीन की तस्वीर जो रिपोर्ट के साथ जाती है",
+    "reportIssueRemovePicture": "तस्वीर हटाएँ",
+    "reportIssuePictureFailed": "हम आपकी स्क्रीन की तस्वीर नहीं ले सके। आप अभी भी अपनी रिपोर्ट भेज सकते हैं।",
+    "reportIssueSend": "सहायता को भेजें",
+    "reportIssueSent": "आपकी रिपोर्ट सहायता को भेज दी गई है",
+    "askForPerson": "किसी व्यक्ति से पूछें",
+    "askForPersonMessage": "मैं किसी व्यक्ति से बात करना चाहूँगा।",
     "selectEmoji": "इस शब्द के लिए एक इमोजी चुनें",
     "practiceEmojiChoice": "इमोजी का चुनाव",
     "practiceEmojiAllChosen": "आपने इन शब्दों के लिए पहले ही इमोजी चुन लिए हैं",
-    "practiceSizeSlider": "अभ्यासों की संख्या"
+    "practiceSizeSlider": "अभ्यासों की संख्या",
+    "supportSendLeaveNotice": "इसमें सामान्य से ज़्यादा समय लग रहा है। आप इसे बंद कर सकते हैं। अगर आपका मैसेज नहीं भेजा गया, तो हम आपको बताएँगे।",
+    "supportMessageNotSent": "सहायता टीम को आपका मैसेज नहीं भेजा गया"
 }

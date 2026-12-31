@@ -3495,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-30 15:36:05.742596",
+    "@@last_modified": "2026-12-31 12:56:36.307669",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10124,8 +10124,21 @@
     "xpKindPracticeExercises": "Практыкаванні",
     "openCanDoPage": "Адкрыць старонку {canDo}",
     "sessionClosedToNewPlayers": "Занадта позна! Гэтая сесія не можа прымаць новых гульцоў.",
+    "reportIssue": "Паведаміць пра праблему",
+    "reportHoldHint": "Утрымлівайце, каб адкрыць падтрымку",
+    "reportIssuePrompt": "У вас ёсць пытанне ці вы хочаце прапанаваць паляпшэнне?",
+    "reportIssueHint": "Раскажыце нам пра гэта",
+    "reportIssuePicture": "Здымак экрана, які дадаецца да справаздачы",
+    "reportIssueRemovePicture": "Выдаліць здымак",
+    "reportIssuePictureFailed": "Не ўдалося зрабіць здымак экрана. Вы ўсё яшчэ можаце адправіць справаздачу.",
+    "reportIssueSend": "Адправіць у службу падтрымкі",
+    "reportIssueSent": "Ваша справаздача адпраўлена ў службу падтрымкі",
+    "askForPerson": "Папрасіць чалавека",
+    "askForPersonMessage": "Я хацеў бы паразмаўляць з чалавекам.",
     "selectEmoji": "Выберыце эмодзі для гэтага слова",
     "practiceEmojiChoice": "Выбар эмодзі",
     "practiceEmojiAllChosen": "Вы ўжо выбралі эмодзі для гэтых слоў",
-    "practiceSizeSlider": "Колькасць практыкаванняў"
+    "practiceSizeSlider": "Колькасць практыкаванняў",
+    "supportSendLeaveNotice": "Гэта займае больш часу, чым звычайна. Вы можаце закрыць гэта. Мы паведамім вам, калі ваша паведамленне не будзе адпраўлена.",
+    "supportMessageNotSent": "Ваша паведамленне ў службу падтрымкі не было адпраўлена"
 }

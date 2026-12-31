@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-30 15:36:07.705940",
+    "@@last_modified": "2026-12-31 12:56:37.828462",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10964,8 +10964,21 @@
     "xpKindPracticeExercises": "Mga pagsasanay",
     "openCanDoPage": "Buksan ang pahina ng {canDo}",
     "sessionClosedToNewPlayers": "Huli na! Hindi na makakatanggap ng bagong manlalaro ang session na ito.",
+    "reportIssue": "Mag-ulat ng isyu",
+    "reportHoldHint": "Patuloy na hawakan para buksan ang suporta",
+    "reportIssuePrompt": "May tanong ka ba o gusto mong magmungkahi ng pagpapabuti?",
+    "reportIssueHint": "Sabihin sa amin ang tungkol dito",
+    "reportIssuePicture": "Larawan ng iyong screen na kasama ng ulat",
+    "reportIssueRemovePicture": "Alisin ang larawan",
+    "reportIssuePictureFailed": "Hindi kami makakuha ng larawan ng iyong screen. Maaari mo pa ring ipadala ang iyong ulat.",
+    "reportIssueSend": "Ipadala sa suporta",
+    "reportIssueSent": "Naipadala ang iyong ulat sa suporta",
+    "askForPerson": "Magtanong para sa isang tao",
+    "askForPersonMessage": "Gusto kong makipag-usap sa isang tao.",
     "selectEmoji": "Pumili ng emoji para sa salitang ito",
     "practiceEmojiChoice": "Pagpili ng emoji",
     "practiceEmojiAllChosen": "Nakapili ka na ng mga emoji para sa mga salitang ito",
-    "practiceSizeSlider": "Bilang ng mga ehersisyo"
+    "practiceSizeSlider": "Bilang ng mga ehersisyo",
+    "supportSendLeaveNotice": "Mas matagal ito kaysa sa karaniwan. Maaari mo itong isara. Sasabihin namin sa iyo kung hindi naipadala ang iyong mensahe.",
+    "supportMessageNotSent": "Hindi naipadala ang iyong mensahe sa support team"
 }

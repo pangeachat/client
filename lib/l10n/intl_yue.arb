@@ -1223,7 +1223,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-30 15:36:15.764239",
+    "@@last_modified": "2026-12-31 12:56:44.330989",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11061,8 +11061,21 @@
     "xpKindPracticeExercises": "練習",
     "openCanDoPage": "打開 {canDo} 頁面",
     "sessionClosedToNewPlayers": "太遲喇！呢個環節唔可以再加入新玩家。",
+    "reportIssue": "回報問題",
+    "reportHoldHint": "長按以開啟支援",
+    "reportIssuePrompt": "你有問題想問，定係有咩建議想改善？",
+    "reportIssueHint": "話我哋知",
+    "reportIssuePicture": "隨報告附上嘅螢幕截圖",
+    "reportIssueRemovePicture": "移除圖片",
+    "reportIssuePictureFailed": "我哋無法截取你嘅螢幕。你仍然可以發送報告。",
+    "reportIssueSend": "發送俾支援團隊",
+    "reportIssueSent": "你嘅報告已發送俾支援團隊",
+    "askForPerson": "搵人幫手",
+    "askForPersonMessage": "我想同真人傾吓。",
     "selectEmoji": "揀個表情符號畀呢個字",
     "practiceEmojiChoice": "表情符號選擇",
     "practiceEmojiAllChosen": "你已經揀晒呢啲字嘅表情符號",
-    "practiceSizeSlider": "練習題數量"
+    "practiceSizeSlider": "練習題數量",
+    "supportSendLeaveNotice": "時間比平時耐咗啲。你可以閂咗佢。如果訊息發送唔到，我哋會通知你。",
+    "supportMessageNotSent": "你傳送畀支援團隊嘅訊息發送唔到"
 }

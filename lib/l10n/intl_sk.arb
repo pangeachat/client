@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 15:36:13.685754",
+    "@@last_modified": "2026-12-31 12:56:42.597815",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11049,8 +11049,21 @@
     "xpKindPracticeExercises": "Cvičné úlohy",
     "openCanDoPage": "Otvoriť stránku {canDo}",
     "sessionClosedToNewPlayers": "Príliš neskoro! Táto relácia už nemôže prijímať nových hráčov.",
+    "reportIssue": "Nahlásiť problém",
+    "reportHoldHint": "Podržte pre otvorenie podpory",
+    "reportIssuePrompt": "Máte otázku alebo chcete navrhnúť zlepšenie?",
+    "reportIssueHint": "Povedzte nám o tom",
+    "reportIssuePicture": "Obrázok obrazovky, ktorý sa pripojí k hláseniu",
+    "reportIssueRemovePicture": "Odstrániť obrázok",
+    "reportIssuePictureFailed": "Nepodarilo sa nám odfotiť vašu obrazovku. Stále môžete odoslať svoje hlásenie.",
+    "reportIssueSend": "Odoslať podpore",
+    "reportIssueSent": "Vaše hlásenie bolo odoslané podpore",
+    "askForPerson": "Požiadať o osobu",
+    "askForPersonMessage": "Chcel by som hovoriť s osobou.",
     "selectEmoji": "Vyberte emoji pre toto slovo",
     "practiceEmojiChoice": "Výber emoji",
     "practiceEmojiAllChosen": "Pre tieto slová ste už vybrali emoji",
-    "practiceSizeSlider": "Počet cvičení"
+    "practiceSizeSlider": "Počet cvičení",
+    "supportSendLeaveNotice": "Trvá to dlhšie než zvyčajne. Môžete to zavrieť. Ak sa vaša správa neodošle, dáme vám vedieť.",
+    "supportMessageNotSent": "Vaša správa tímu podpory nebola odoslaná"
 }

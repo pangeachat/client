@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-30 15:36:06.941917",
+    "@@last_modified": "2026-12-31 12:56:37.316326",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Ymarferion ymarfer",
     "openCanDoPage": "Agor tudalen {canDo}",
     "sessionClosedToNewPlayers": "Rhy hwyr! Ni all y sesiwn hon dderbyn chwaraewyr newydd.",
+    "reportIssue": "Adrodd am broblem",
+    "reportHoldHint": "Daliwch i ddal i agor cymorth",
+    "reportIssuePrompt": "Oes gennych chi gwestiwn neu eisiau awgrymu gwelliant?",
+    "reportIssueHint": "Dywedwch wrthym amdano",
+    "reportIssuePicture": "Llun o'ch sgrin sy'n cyd-fynd â'r adroddiad",
+    "reportIssueRemovePicture": "Tynnu llun",
+    "reportIssuePictureFailed": "Ni allem dynnu llun o'ch sgrin. Gallwch barhau i anfon eich adroddiad.",
+    "reportIssueSend": "Anfon at gymorth",
+    "reportIssueSent": "Anfonwyd eich adroddiad at gymorth",
+    "askForPerson": "Gofyn am berson",
+    "askForPersonMessage": "Hoffwn siarad â pherson.",
     "selectEmoji": "Dewiswch emoji ar gyfer y gair hwn",
     "practiceEmojiChoice": "Dewis emoji",
     "practiceEmojiAllChosen": "Rydych chi eisoes wedi dewis emojis ar gyfer y geiriau hyn",
-    "practiceSizeSlider": "Nifer yr ymarferion"
+    "practiceSizeSlider": "Nifer yr ymarferion",
+    "supportSendLeaveNotice": "Mae hyn yn cymryd mwy o amser nag arfer. Gallwch gau hwn. Byddwn yn rhoi gwybod i chi os na chaiff eich neges ei hanfon.",
+    "supportMessageNotSent": "Ni chafodd eich neges i'r tîm cymorth ei hanfon"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-30 15:36:06.799704",
+    "@@last_modified": "2026-12-31 12:56:36.879004",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Esercizii di pratica",
     "openCanDoPage": "Apre a pagina {canDo}",
     "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori.",
+    "reportIssue": "Signalà un prublema",
+    "reportHoldHint": "Mantene premutu per apre u supportu",
+    "reportIssuePrompt": "Avete una dumanda o vulete suggerisce un miglioramentu?",
+    "reportIssueHint": "Diteci tuttu",
+    "reportIssuePicture": "Foto di u vostru screnu chì accumpagna u rapportu",
+    "reportIssueRemovePicture": "Caccià a foto",
+    "reportIssuePictureFailed": "Ùn pudemu micca piglià una foto di u vostru screnu. Pudete sempre mandà u vostru rapportu.",
+    "reportIssueSend": "Mandà à u supportu",
+    "reportIssueSent": "U vostru rapportu hè statu mandatu à u supportu",
+    "askForPerson": "Dumandà una persona",
+    "askForPersonMessage": "Mi piacerebbe parlà cun una persona.",
     "selectEmoji": "Sceglite un emoji per sta parolla",
     "practiceEmojiChoice": "Scelta di l'emoji",
     "practiceEmojiAllChosen": "Avete digià sceltu l'emoji per ste parolle",
-    "practiceSizeSlider": "Numaru d'esercizii"
+    "practiceSizeSlider": "Numaru d'esercizii",
+    "supportSendLeaveNotice": "Ci vole più tempu chè di solitu. Pudete chjode. Vi diceremu s'ellu ùn hè micca statu mandatu u vostru messagiu.",
+    "supportMessageNotSent": "U vostru messagiu à a squadra di supportu ùn hè micca statu mandatu"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 15:36:07.825585",
+    "@@last_modified": "2026-12-31 12:56:37.811042",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Oefeningen",
     "openCanDoPage": "Iepenje {canDo}-side",
     "sessionClosedToNewPlayers": "Te let! Dizze sesje kin gjin nije spilers mear oannimme.",
+    "reportIssue": "Meld in probleem",
+    "reportHoldHint": "Hâld fêst om stipe te iepenjen",
+    "reportIssuePrompt": "Hawwe jo in fraach of wolle jo in ferbettering foarstelle?",
+    "reportIssueHint": "Fertel it ús",
+    "reportIssuePicture": "Ofbylding fan jo skerm dy't by it rapport heart",
+    "reportIssueRemovePicture": "Ofbylding fuortsmite",
+    "reportIssuePictureFailed": "Wy koene gjin foto meitsje fan jo skerm. Jo kinne jo rapport noch altyd ferstjoere.",
+    "reportIssueSend": "Ferstjoere nei stipe",
+    "reportIssueSent": "Jo rapport is ferstjoerd nei stipe",
+    "askForPerson": "Freegje om in persoan",
+    "askForPersonMessage": "Ik wol graach mei in persoan prate.",
     "selectEmoji": "Kies in emoji foar dit wurd",
     "practiceEmojiChoice": "Emoji-kar",
     "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
-    "practiceSizeSlider": "Oantal oefeningen"
+    "practiceSizeSlider": "Oantal oefeningen",
+    "supportSendLeaveNotice": "Dit duorret langer as gewoanlik. Jo kinne dit slute. Wy sille jo fertelle as jo berjocht net ferstjoerd is.",
+    "supportMessageNotSent": "Jo berjocht oan it supportteam is net ferstjoerd"
 }

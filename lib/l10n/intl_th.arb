@@ -3050,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-30 15:36:14.887993",
+    "@@last_modified": "2026-12-31 12:56:43.453189",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10736,8 +10736,21 @@
     "xpKindPracticeExercises": "แบบฝึกหัด",
     "openCanDoPage": "เปิดหน้า {canDo}",
     "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้",
+    "reportIssue": "รายงานปัญหา",
+    "reportHoldHint": "กดค้างไว้เพื่อเปิดฝ่ายสนับสนุน",
+    "reportIssuePrompt": "มีคำถามหรือต้องการเสนอแนะการปรับปรุงหรือไม่",
+    "reportIssueHint": "บอกเราเกี่ยวกับเรื่องนี้",
+    "reportIssuePicture": "รูปภาพหน้าจอของคุณที่มาพร้อมกับรายงาน",
+    "reportIssueRemovePicture": "ลบรูปภาพ",
+    "reportIssuePictureFailed": "เราไม่สามารถถ่ายภาพหน้าจอของคุณได้ คุณยังสามารถส่งรายงานของคุณได้",
+    "reportIssueSend": "ส่งไปยังฝ่ายสนับสนุน",
+    "reportIssueSent": "รายงานของคุณถูกส่งไปยังฝ่ายสนับสนุนแล้ว",
+    "askForPerson": "ขอคุยกับเจ้าหน้าที่",
+    "askForPersonMessage": "ฉันต้องการคุยกับเจ้าหน้าที่",
     "selectEmoji": "เลือกอิโมจิสำหรับคำนี้",
     "practiceEmojiChoice": "เลือกอิโมจิ",
     "practiceEmojiAllChosen": "คุณเลือกอิโมจิสำหรับคำเหล่านี้ไปแล้ว",
-    "practiceSizeSlider": "จำนวนแบบฝึกหัด"
+    "practiceSizeSlider": "จำนวนแบบฝึกหัด",
+    "supportSendLeaveNotice": "ใช้เวลานานกว่าปกติ คุณสามารถปิดหน้านี้ได้ เราจะแจ้งให้คุณทราบหากข้อความของคุณไม่ถูกส่ง",
+    "supportMessageNotSent": "ข้อความที่คุณส่งถึงทีมสนับสนุนไม่ถูกส่ง"
 }

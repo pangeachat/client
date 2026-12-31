@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-30 15:36:13.531728",
+    "@@last_modified": "2026-12-31 12:56:42.104318",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11080,8 +11080,21 @@
     "xpKindPracticeExercises": "Практические упражнения",
     "openCanDoPage": "Открыть страницу {canDo}",
     "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
+    "reportIssue": "Сообщить о проблеме",
+    "reportHoldHint": "Удерживайте, чтобы открыть поддержку",
+    "reportIssuePrompt": "У вас есть вопрос или вы хотите предложить улучшение?",
+    "reportIssueHint": "Расскажите нам об этом",
+    "reportIssuePicture": "Скриншот вашего экрана, который будет приложен к отчету",
+    "reportIssueRemovePicture": "Удалить изображение",
+    "reportIssuePictureFailed": "Не удалось сделать скриншот вашего экрана. Вы все равно можете отправить свой отчет.",
+    "reportIssueSend": "Отправить в поддержку",
+    "reportIssueSent": "Ваш отчет был отправлен в поддержку",
+    "askForPerson": "Попросить оператора",
+    "askForPersonMessage": "Я хотел бы поговорить с оператором.",
     "selectEmoji": "Выберите эмодзи для этого слова",
     "practiceEmojiChoice": "Выбор эмодзи",
     "practiceEmojiAllChosen": "Вы уже выбрали эмодзи для этих слов",
-    "practiceSizeSlider": "Количество упражнений"
+    "practiceSizeSlider": "Количество упражнений",
+    "supportSendLeaveNotice": "Это занимает больше времени, чем обычно. Вы можете закрыть это окно. Мы сообщим вам, если ваше сообщение не будет отправлено.",
+    "supportMessageNotSent": "Ваше сообщение в службу поддержки не было отправлено"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-30 15:36:15.171928",
+    "@@last_modified": "2026-12-31 12:56:43.652089",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Машқҳои амалӣ",
     "openCanDoPage": "Саҳифаи {canDo}-ро кушоед",
     "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад.",
+    "reportIssue": "Масъаларо гузориш диҳед",
+    "reportHoldHint": "Барои кушодани дастгирӣ нигоҳ доред",
+    "reportIssuePrompt": "Оё шумо савол доред ё мехоҳед таклифе пешниҳод кунед?",
+    "reportIssueHint": "Дар ин бора ба мо бигӯед",
+    "reportIssuePicture": "Тасвири экрани шумо, ки бо гузориш меравад",
+    "reportIssueRemovePicture": "Тасвирро нест кунед",
+    "reportIssuePictureFailed": "Мо натавонистем аз экрани шумо акс гирем. Шумо ба ҳар ҳол метавонед гузориши худро ирсол кунед.",
+    "reportIssueSend": "Ба дастгирӣ ирсол кунед",
+    "reportIssueSent": "Гузориши шумо ба дастгирӣ ирсол шуд",
+    "askForPerson": "Аз шахс пурсед",
+    "askForPersonMessage": "Ман мехоҳам бо як шахс сӯҳбат кунам.",
     "selectEmoji": "Барои ин калима эмодзи интихоб кунед",
     "practiceEmojiChoice": "Интихоби эмодзи",
     "practiceEmojiAllChosen": "Шумо аллакай барои ин калимаҳо эмодзи интихоб кардаед",
-    "practiceSizeSlider": "Шумораи машқҳо"
+    "practiceSizeSlider": "Шумораи машқҳо",
+    "supportSendLeaveNotice": "Ин аз муқаррарӣ зиёдтар вақт мегирад. Шумо метавонед инро пӯшед. Агар паёми шумо фиристода нашавад, мо ба шумо хабар медиҳем.",
+    "supportMessageNotSent": "Паёми шумо ба дастаи дастгирӣ фиристода нашуд"
 }

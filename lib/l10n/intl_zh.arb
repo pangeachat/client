@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-30 15:36:15.907815",
+    "@@last_modified": "2026-12-31 12:56:44.209721",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10110,8 +10110,21 @@
     "xpKindPracticeExercises": "练习",
     "openCanDoPage": "打开 {canDo} 页面",
     "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
+    "reportIssue": "报告问题",
+    "reportHoldHint": "按住以打开支持",
+    "reportIssuePrompt": "您有问题或想提出改进建议吗？",
+    "reportIssueHint": "告诉我们详情",
+    "reportIssuePicture": "随报告附带的屏幕截图",
+    "reportIssueRemovePicture": "移除图片",
+    "reportIssuePictureFailed": "我们无法截取您的屏幕。您仍然可以发送报告。",
+    "reportIssueSend": "发送给支持人员",
+    "reportIssueSent": "您的报告已发送给支持人员",
+    "askForPerson": "联系人工客服",
+    "askForPersonMessage": "我想和人工客服交流。",
     "selectEmoji": "为这个词选择一个表情符号",
     "practiceEmojiChoice": "表情符号选择",
     "practiceEmojiAllChosen": "您已经为这些词选择了表情符号",
-    "practiceSizeSlider": "练习数量"
+    "practiceSizeSlider": "练习数量",
+    "supportSendLeaveNotice": "这比平时要长。您可以关闭此窗口。如果您的消息未能发送，我们会通知您。",
+    "supportMessageNotSent": "您发给支持团队的消息未能发送"
 }

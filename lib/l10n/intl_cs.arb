@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-30 15:36:06.770917",
+    "@@last_modified": "2026-12-31 12:56:36.447668",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10598,8 +10598,21 @@
     "xpKindPracticeExercises": "Cvičení",
     "openCanDoPage": "Otevřít stránku {canDo}",
     "sessionClosedToNewPlayers": "Příliš pozdě! Do této relace se už nemohou připojit noví hráči.",
+    "reportIssue": "Nahlásit problém",
+    "reportHoldHint": "Držte pro otevření podpory",
+    "reportIssuePrompt": "Máte dotaz nebo chcete navrhnout vylepšení?",
+    "reportIssueHint": "Řekněte nám o tom",
+    "reportIssuePicture": "Obrázek vaší obrazovky, který se připojí k hlášení",
+    "reportIssueRemovePicture": "Odebrat obrázek",
+    "reportIssuePictureFailed": "Nepodařilo se nám pořídit snímek vaší obrazovky. Hlášení můžete odeslat i tak.",
+    "reportIssueSend": "Odeslat podpoře",
+    "reportIssueSent": "Vaše hlášení bylo odesláno podpoře",
+    "askForPerson": "Požádat o spojení s osobou",
+    "askForPersonMessage": "Rád/a bych si promluvil/a s osobou.",
     "selectEmoji": "Vyberte emoji pro toto slovo",
     "practiceEmojiChoice": "Výběr emoji",
     "practiceEmojiAllChosen": "Pro tato slova už jste vybrali emoji",
-    "practiceSizeSlider": "Počet cvičení"
+    "practiceSizeSlider": "Počet cvičení",
+    "supportSendLeaveNotice": "Trvá to déle než obvykle. Můžete to zavřít. Dáme vám vědět, pokud vaše zpráva nebude odeslána.",
+    "supportMessageNotSent": "Vaše zpráva týmu podpory nebyla odeslána"
 }

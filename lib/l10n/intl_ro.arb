@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 15:36:13.431808",
+    "@@last_modified": "2026-12-31 12:56:42.146876",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10836,8 +10836,21 @@
     "xpKindPracticeExercises": "Exerciții de practică",
     "openCanDoPage": "Deschide pagina {canDo}",
     "sessionClosedToNewPlayers": "Prea târziu! Această sesiune nu mai poate primi jucători noi.",
+    "reportIssue": "Raportează o problemă",
+    "reportHoldHint": "Ține apăsat pentru a deschide asistența",
+    "reportIssuePrompt": "Ai o întrebare sau vrei să sugerezi o îmbunătățire?",
+    "reportIssueHint": "Spune-ne despre asta",
+    "reportIssuePicture": "Imagine a ecranului tău care însoțește raportul",
+    "reportIssueRemovePicture": "Elimină imaginea",
+    "reportIssuePictureFailed": "Nu am putut face o captură de ecran. Poți totuși trimite raportul tău.",
+    "reportIssueSend": "Trimite la asistență",
+    "reportIssueSent": "Raportul tău a fost trimis la asistență",
+    "askForPerson": "Cere o persoană",
+    "askForPersonMessage": "Aș dori să vorbesc cu o persoană.",
     "selectEmoji": "Alege un emoji pentru acest cuvânt",
     "practiceEmojiChoice": "Alegere emoji",
     "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
-    "practiceSizeSlider": "Număr de exerciții"
+    "practiceSizeSlider": "Număr de exerciții",
+    "supportSendLeaveNotice": "Durează mai mult decât de obicei. Poți închide. Te vom anunța dacă mesajul tău nu este trimis.",
+    "supportMessageNotSent": "Mesajul tău către echipa de asistență nu a fost trimis"
 }

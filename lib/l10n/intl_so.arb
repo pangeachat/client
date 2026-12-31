@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-30 15:36:14.140895",
+    "@@last_modified": "2026-12-31 12:56:43.134913",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2764,8 +2764,21 @@
     "xpKindPracticeExercises": "Layliyada tababarka",
     "openCanDoPage": "Fur bogga {canDo}",
     "sessionClosedToNewPlayers": "Goor dambe! Fadhigan ma qaadan karo ciyaartoy cusub.",
+    "reportIssue": "Ka warbixi arrin",
+    "reportHoldHint": "Sii wad haynta si aad u furto taageerada",
+    "reportIssuePrompt": "Ma qabtaa su'aal ama ma doonaysaa inaad soo jeediso horumarin?",
+    "reportIssueHint": "Noo sheeg",
+    "reportIssuePicture": "Sawirka shaashaddaada ee la socda warbixinta",
+    "reportIssueRemovePicture": "Ka saar sawirka",
+    "reportIssuePictureFailed": "Kama qaadi karin sawir shaashaddaada. Wali waad soo diri kartaa warbixintaada.",
+    "reportIssueSend": "U dir taageerada",
+    "reportIssueSent": "Warbixintaada waxaa loo diray taageerada",
+    "askForPerson": "Weydii qof",
+    "askForPersonMessage": "Waxaan jeclaan lahaa inaan la hadlo qof.",
     "selectEmoji": "Dooro emoji ereygan",
     "practiceEmojiChoice": "Xulashada emoji",
     "practiceEmojiAllChosen": "Waxaad horey u dooratay emojis ereyadan",
-    "practiceSizeSlider": "Tirada laylisyada"
+    "practiceSizeSlider": "Tirada laylisyada",
+    "supportSendLeaveNotice": "Tani waxay qaadanaysaa waqti ka badan sidii caadiga ahayd. Waad xidhi kartaa. Waxaanu kuu sheegi doonaa haddii fariintaada aan la dirin.",
+    "supportMessageNotSent": "Fariintaadii kooxda taageerada looma dirin"
 }
