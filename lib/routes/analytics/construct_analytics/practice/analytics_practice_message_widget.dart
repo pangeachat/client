@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
@@ -30,9 +29,7 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = FluffyThemes.isColumnMode(context)
-        ? Theme.of(context).textTheme.titleMedium
-        : Theme.of(context).textTheme.titleSmall;
+    final textStyle = practiceExampleStyle(context);
 
     return FutureBuilder<ExampleMessageInfo?>(
       future: future,

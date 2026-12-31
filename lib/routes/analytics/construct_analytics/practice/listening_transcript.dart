@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -45,11 +46,7 @@ class ListeningTranscript extends StatelessWidget {
         .map((s) => s is TextSpan ? s.text : null)
         .whereType<String>()
         .join();
-    final textStyle =
-        (FluffyThemes.isColumnMode(context)
-                ? Theme.of(context).textTheme.titleMedium
-                : Theme.of(context).textTheme.titleSmall)
-            ?.copyWith(color: textColor);
+    final textStyle = practiceExampleStyle(context)?.copyWith(color: textColor);
 
     return Padding(
       padding: const EdgeInsets.only(top: 8.0),

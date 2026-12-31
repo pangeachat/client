@@ -24,6 +24,7 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_message_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
@@ -266,6 +267,38 @@ void main() {
       greaterThanOrEqualTo(100.0),
     );
   });
+
+  for (final (size, scale, fontSize) in const [
+    (Size(679, 922), 1.0, 20.0),
+    (Size(390, 844), 1.0, 20.0),
+    (Size(1280, 800), 1.0, 20.0),
+    // Too short, wide and narrow, and tall but with large text.
+    (Size(1366, 600), 1.0, 16.0),
+    (Size(390, 664), 1.0, 14.0),
+    (Size(390, 844), 1.5, 14.0),
+  ]) {
+    testWidgets('an example is $fontSize at $size with text at $scale', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        size: size,
+        child: AnalyticsPracticeExerciseExampleMessage(
+          Future.value(_message(_learnerId)),
+          langCode: 'zh',
+          wordHelp: true,
+        ),
+      );
+      final words = tester.widget<ExampleMessageWords>(
+        find.byType(ExampleMessageWords),
+      );
+      expect(words.style!.fontSize, fontSize);
+    });
+  }
 
   testWidgets('a message whose sender was not recorded has no avatar', (
     tester,

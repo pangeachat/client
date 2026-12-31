@@ -141,7 +141,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
         key: exampleMessageSlotKey,
         constraints: BoxConstraints(
           minHeight:
-              100.0 *
+              // Larger text takes more lines, so a message still loads into
+              // room already held for it.
+              (practiceHasRoom(context) ? 160.0 : 100.0) *
               MediaQuery.textScalerOf(
                 context,
               ).factorAt(AppConfig.messageFontSize),

@@ -394,7 +394,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       child: ExampleMessageBubble(
         source: exercise.exampleMessage.source,
         builder: (context, textColor) {
-          final style = theme.textTheme.titleMedium?.copyWith(color: textColor);
+          final style =
+              (practiceHasRoom(context)
+                      ? practiceExampleStyle(context)
+                      : theme.textTheme.titleMedium)
+                  ?.copyWith(color: textColor);
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

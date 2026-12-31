@@ -75,9 +75,10 @@ class GameChoiceCard extends StatefulWidget {
   static double markRoom({required double slot, double size = 22.0}) =>
       (slot + size) / 2 + 4.0;
 
-  /// Half a flip, down to flat, and the whole of it, over and back up.
+  /// Half a flip, down to flat, and the whole of it, over and back up, with
+  /// the frames it takes to start.
   static const Duration halfFlip = Duration(milliseconds: 220);
-  static const Duration flip = Duration(milliseconds: 440);
+  static const Duration flip = Duration(milliseconds: 500);
 
   /// The width of the space a card's emoji is centred in at its start.
   static double emojiSlot(double height) => height * .7;
