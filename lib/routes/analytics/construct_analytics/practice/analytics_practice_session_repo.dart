@@ -155,10 +155,6 @@ class AnalyticsPracticeSessionRepo {
 
     if (type == ConstructTypeEnum.vocab) {
       final words = <PracticeWord>[];
-      final constructsById = {for (final c in vocabConstructs) c.id: c};
-      bool isSuppressed(PracticeWord word) =>
-          constructsById[word.token.vocabConstructID]?.practiceTier ==
-          PracticeTier.suppressed;
       if (offline) {
         await LemmaInfoRepo.instance.cacheReady;
         // Offline a session has meaning exercises only
@@ -168,13 +164,13 @@ class AnalyticsPracticeSessionRepo {
           offline: true,
         );
         words.addAll(
-          bestFirst([
+          pickVocabWords([
             for (final target in ranked)
               PracticeWord(
                 token: target.target.tokens.first,
                 types: {PracticeExerciseTypeEnum.lemmaMeaning},
               ),
-          ], comesLast: isSuppressed),
+          ], vocabConstructs),
         );
       } else {
         final accountId =
@@ -185,6 +181,7 @@ class AnalyticsPracticeSessionRepo {
               accountId: accountId,
               language: userL2.langCodeShort,
             );
+        final constructsById = {for (final c in vocabConstructs) c.id: c};
         // Every word here has an example message, so every word can be read
         // aloud; each type's 24-hour pause decides the others. Emoji choice
         // has none: a word takes it until the learner has given it an emoji.
@@ -205,41 +202,33 @@ class AnalyticsPracticeSessionRepo {
 
         final meaning = await VocabMeaningTargetGenerator.get(vocabConstructs);
         final listening = await VocabAudioTargetGenerator.get(vocabConstructs);
-        // Shuffled once, so a session is a random pick of the best ranked
-        // rather than always the top ones, which seldom include the words a
-        // learner has given an emoji to. The order is then fixed: the start
-        // page takes the first words that suit the types on.
-        words.addAll(
-          bestFirst(
-            rankVocabWords(
-              [meaning, listening],
-              typesOf: typesOf,
-              total: AnalyticsPracticeConstants.targetsToGenerate,
-            ),
-            comesLast: isSuppressed,
-          ),
+        final best = rankVocabWords(
+          [meaning, listening],
+          typesOf: typesOf,
+          total: AnalyticsPracticeConstants.targetsToGenerate,
         );
         // Behind them, enough words to fill a longer session, or one with only
         // some of the types on (Will, 2026-12-30).
-        words.addAll(
-          rankVocabWords(
-            [
-              meaning,
-              listening,
-              VocabExtraTargetGenerator.get(
-                vocabConstructs,
-                PracticeExerciseTypeEnum.lemmaEmoji,
-                canTake: (construct) => !hasEmoji(construct.id),
-              ),
-              VocabExtraTargetGenerator.get(
-                vocabConstructs,
-                PracticeExerciseTypeEnum.readAloud,
-              ),
-            ],
-            typesOf: typesOf,
-            except: {for (final word in words) word.token.vocabConstructID},
-          ),
+        final others = rankVocabWords(
+          [
+            meaning,
+            listening,
+            VocabExtraTargetGenerator.get(
+              vocabConstructs,
+              PracticeExerciseTypeEnum.lemmaEmoji,
+              canTake: (construct) => !hasEmoji(construct.id),
+            ),
+            VocabExtraTargetGenerator.get(
+              vocabConstructs,
+              PracticeExerciseTypeEnum.readAloud,
+            ),
+          ],
+          typesOf: typesOf,
+          except: {for (final word in best) word.token.vocabConstructID},
         );
+        // Picked once, and the order is then fixed: the start page takes the
+        // first words that suit the types on.
+        words.addAll(pickVocabWords([...best, ...others], vocabConstructs));
         // The words not used yet come behind the learner's own, in a new order
         // each time so that sessions vary.
         addPlanWords(
@@ -283,10 +272,10 @@ class AnalyticsPracticeSessionRepo {
       GrammarErrorTargetGenerator.get(vocabConstructs, offline: offline),
       GrammarMatchTargetGenerator.get(morphConstructs, offline: offline),
     ]);
-    // Corrections come unranked, so any of them may come first.
     final pools = {
+      // Corrections come unranked, so any of them may come first.
       PracticeExerciseTypeEnum.grammarError: picked[0]..shuffle(),
-      PracticeExerciseTypeEnum.grammarCategory: weakestFirst(
+      PracticeExerciseTypeEnum.grammarCategory: pickGrammar(
         picked[1],
         morphConstructs,
       ),
@@ -305,28 +294,52 @@ class AnalyticsPracticeSessionRepo {
     );
   }
 
-  /// [ranked] with its best few shuffled and the rest left in order behind
-  /// them, so a usual session is a random pick of the best ranked and only a
-  /// longer one reaches past it. Of the best few, those that [comesLast] says
-  /// are suppressed stay behind the others. See
+  /// [ranked], best first, in a random order that favours the top: each item is
+  /// [AnalyticsPracticeConstants.rankWeight] times as likely to be picked next
+  /// as the one above it. Those that [isSuppressed] come last. See
   /// practice-targets.instructions.md, "Which words come first".
+  ///
+  /// The weight goes by rank, not score: most scores tie, so in a long list
+  /// the few weakest would be lost among the rest.
   @visibleForTesting
-  static List<T> bestFirst<T>(
+  static List<T> pickByRank<T>(
     List<T> ranked, {
-    required bool Function(T item) comesLast,
+    required bool Function(T item) isSuppressed,
+    Random? random,
   }) {
-    final best = ranked.take(AnalyticsPracticeConstants.targetsToGenerate);
-    return [
-      ...best.where((item) => !comesLast(item)).toList()..shuffle(),
-      ...best.where(comesLast),
-      ...ranked.skip(AnalyticsPracticeConstants.targetsToGenerate),
-    ];
+    final source = random ?? Random();
+    final step = -log(AnalyticsPracticeConstants.rankWeight);
+    // Sorting by these keys is a weighted draw without replacement (the
+    // Gumbel trick), and stays exact however long the list is.
+    final keyed = [
+      for (final (rank, item) in ranked.indexed)
+        if (!isSuppressed(item))
+          (key: rank * step + log(-log(source.nextDouble())), item: item),
+    ]..sort((a, b) => a.key.compareTo(b.key));
+    return [for (final k in keyed) k.item, ...ranked.where(isSuppressed)];
+  }
+
+  /// The learner's own words, [ranked] best first, in the order a session
+  /// takes them. [constructs] are those they were ranked from.
+  @visibleForTesting
+  static List<PracticeWord> pickVocabWords(
+    List<PracticeWord> ranked,
+    List<ConstructUses> constructs,
+  ) {
+    final suppressed = {
+      for (final construct in constructs)
+        if (construct.practiceTier == PracticeTier.suppressed) construct.id,
+    };
+    return pickByRank(
+      ranked,
+      isSuppressed: (word) => suppressed.contains(word.token.vocabConstructID),
+    );
   }
 
   /// The grammar values picked from [constructs], [ranked] weakest first, in
   /// the order a session takes them.
   @visibleForTesting
-  static List<AnalyticsPracticeTarget> weakestFirst(
+  static List<AnalyticsPracticeTarget> pickGrammar(
     List<AnalyticsPracticeTarget> ranked,
     List<ConstructUses> constructs,
   ) {
@@ -335,9 +348,9 @@ class AnalyticsPracticeSessionRepo {
         if (construct.practiceTier == PracticeTier.suppressed)
           (MorphFeaturesEnum.fromString(construct.category), construct.lemma),
     };
-    return bestFirst(
+    return pickByRank(
       ranked,
-      comesLast: (target) {
+      isSuppressed: (target) {
         final feature = target.target.morphFeature;
         return suppressed.contains((
           feature,

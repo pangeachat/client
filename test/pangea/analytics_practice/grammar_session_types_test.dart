@@ -138,33 +138,31 @@ void main() {
           ],
         );
 
-    test('a session of 10 is drawn from the 15 weakest', () {
-      final weakest = forms(ranked.take(15));
-      for (var i = 0; i < 20; i++) {
+    test('the weakest are in most sessions, and sessions vary', () {
+      final counts = <String, int>{};
+      final sessions = <String>{};
+      for (var i = 0; i < 1000; i++) {
         final session = grammar(
-          {_name: AnalyticsPracticeSessionRepo.weakestFirst(ranked, const [])},
+          {_name: AnalyticsPracticeSessionRepo.pickGrammar(ranked, const [])},
           {_name},
         );
-        expect(weakest, containsAll(forms(session.practiceTargets.take(10))));
+        final shown = forms(session.practiceTargets.take(10));
+        sessions.add(shown.join(','));
+        for (final form in shown) {
+          counts[form] = (counts[form] ?? 0) + 1;
+        }
       }
+      expect(counts['n0'], greaterThan(850));
+      expect(counts['n4'], greaterThan(650));
+      expect(counts['n20'] ?? 0, lessThan(250));
+      expect(sessions.length, greaterThan(900));
     });
 
-    test('a longer session goes on to the next weakest, in order', () {
+    test('every value is kept, once', () {
       final pool = forms(
-        AnalyticsPracticeSessionRepo.weakestFirst(ranked, const []),
+        AnalyticsPracticeSessionRepo.pickGrammar(ranked, const []),
       );
-      expect(pool.take(15), unorderedEquals(forms(ranked.take(15))));
-      expect(pool.skip(15), forms(ranked.skip(15)));
-    });
-
-    test('sessions vary', () {
-      final orders = {
-        for (var i = 0; i < 20; i++)
-          forms(
-            AnalyticsPracticeSessionRepo.weakestFirst(ranked, const []),
-          ).join(','),
-      };
-      expect(orders.length, greaterThan(1));
+      expect(pool, unorderedEquals(forms(ranked)));
     });
 
     test('grammar the learner writes correctly with help comes last', () {
@@ -175,7 +173,7 @@ void main() {
       ];
       for (var i = 0; i < 20; i++) {
         final pool = forms(
-          AnalyticsPracticeSessionRepo.weakestFirst(few, constructs),
+          AnalyticsPracticeSessionRepo.pickGrammar(few, constructs),
         );
         expect(pool.take(3), unorderedEquals(['n0', 'n1', 'n2']));
         expect(pool.skip(3), ['n3', 'n4', 'n5']);
