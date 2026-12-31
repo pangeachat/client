@@ -20,8 +20,8 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 - The analytics bar counts the learner's stars in their current language. The count shimmers until known, because a zero would read as no progress.
 - In a course, a Can-Do shows progress toward the XP the course asks for. No activity has a star.
 - On the learner's own Can-Dos page, a Can-Do shows progress toward its next star and is never marked complete, because the same Can-Do can be in several courses.
-- A **goal diamond** marks one activity goal: grey while open, <!-- private -->filling with gold as the learner works toward it, all <!-- /private -->gold once earned.
-- Diamonds show while a learner plays, in the session's goal header and the start page's role cards. <!-- private -->Anywhere else, a session or an activity shows the XP it earned and counts no goals. <!-- /private -->Goals are suggested, like the target vocab, so a session that leaves some open is not a failed one<!-- private -->, and a best-session diamond count undersold a replayed activity<!-- /private -->.
+- A **goal diamond** marks one activity goal: it starts grey<!-- private -->, fills with gold as the learner works toward it,<!-- /private --> and is all gold once earned.
+- Diamonds show while a learner plays, in the session's goal header and above the start page's buttons. <!-- private -->Anywhere else, a session or an activity shows the XP it earned and counts no goals. <!-- /private -->Goals are suggested, like the target vocab, so a session that leaves some open is not a failed one<!-- private -->, and a best-session diamond count undersold a replayed activity<!-- /private -->.
 
 <!-- private -->
 
@@ -54,6 +54,6 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 ## Which activities a Can-Do shows
 
 - A course shows its own Can-Do list's activities ([content lifecycle](../../../.github/.github/instructions/content-lifecycle.instructions.md#course-spaces)). A course with no list it can read shows no Can-Dos and says so. When the server confirms the course has no list, an admin is asked to confirm the course's quest, which builds one. A list that exists and cannot be read is left alone, and one saved by a newer version of the app says to update the app. A course preview shows the course's list.
-- A list naming none of a Can-Do's activities shows what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence).<!-- private --> A Can-Do whose activities the teacher has all removed is not shown.<!-- /private -->
+- When a list names none of a Can-Do's activities that can still be played, the Can-Do shows what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence), without any the teacher took out. If that leaves none, the Can-Do is not shown.
 - A Can-Do's note is the course list's.
 - The course's map shows the same activities. The world map is never filtered by a course's choices.
