@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:17.085932",
+    "@@last_modified": "2026-12-31 13:33:01.763607",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10221,5 +10221,10 @@
     "practiceEmojiAllChosen": "您已為這些單字挑選了表情符號",
     "practiceSizeSlider": "練習數量",
     "practiceChoiceCorrect": "正確",
-    "practiceChoiceIncorrect": "不正確"
+    "practiceChoiceIncorrect": "不正確",
+    "constructUseHintDesc": "使用了提示",
+    "practiceRightAnswers": "答對",
+    "practiceWrongAnswers": "答錯",
+    "practiceHints": "提示",
+    "practiceXpOfPossible": "獲得 {earned} 經驗值 (共 {possible})"
 }

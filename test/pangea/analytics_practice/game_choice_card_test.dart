@@ -278,16 +278,10 @@ void main() {
       );
     });
 
-    testWidgets('the hint button is named, says whether the hint is showing, '
-        'and is disabled only when a press does nothing', (tester) async {
+    testWidgets('the hint button is named, and says whether the hint '
+        'is showing', (tester) async {
       final semantics = tester.ensureSemantics();
-      for (final (enabled, showing) in [
-        (true, false),
-        // A second press hides the translation, so it still acts.
-        (true, true),
-        (false, true),
-        (false, false),
-      ]) {
+      for (final showing in [false, true]) {
         var presses = 0;
         await tester.pumpWidget(
           MaterialApp(
@@ -295,7 +289,7 @@ void main() {
             supportedLocales: L10n.supportedLocales,
             home: Scaffold(
               body: AnalyticsPracticeExerciseHintSection(
-                key: ValueKey((enabled, showing)),
+                key: ValueKey(showing),
                 analyticsPracticeExercise: GrammarErrorPracticeExerciseModel(
                   tokens: const [],
                   langCode: 'es',
@@ -310,7 +304,6 @@ void main() {
                   translation: 'The cat eats',
                 ),
                 onPressed: () => presses++,
-                enabled: enabled,
                 hintPressed: showing,
               ),
             ),
@@ -321,13 +314,14 @@ void main() {
           isSemantics(
             label: 'Hint',
             isButton: true,
-            isEnabled: enabled,
+            isEnabled: true,
             isExpanded: showing,
           ),
         );
         await tester.tap(find.byType(HintButton));
         await tester.pumpAndSettle();
-        expect(presses, enabled ? 1 : 0);
+        // A second press hides the translation.
+        expect(presses, 1);
       }
       semantics.dispose();
     });

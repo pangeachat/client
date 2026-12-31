@@ -1763,7 +1763,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-31 09:33:14.537284",
+    "@@last_modified": "2026-12-31 13:32:59.175361",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11054,5 +11054,10 @@
     "practiceEmojiAllChosen": "Za te besede ste že izbrali emojije",
     "practiceSizeSlider": "Število vaj",
     "practiceChoiceCorrect": "Pravilno",
-    "practiceChoiceIncorrect": "Nepravilno"
+    "practiceChoiceIncorrect": "Nepravilno",
+    "constructUseHintDesc": "Uporabljen namig",
+    "practiceRightAnswers": "Pravilni odgovori",
+    "practiceWrongAnswers": "Napačni odgovori",
+    "practiceHints": "Namigi",
+    "practiceXpOfPossible": "{earned} od {possible} XP"
 }

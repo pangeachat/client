@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-31 09:33:10.402056",
+    "@@last_modified": "2026-12-31 13:32:55.005594",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10218,5 +10218,10 @@
     "practiceEmojiAllChosen": "Már választottál emojit ezekhez a szavakhoz",
     "practiceSizeSlider": "Gyakorlatok száma",
     "practiceChoiceCorrect": "Helyes",
-    "practiceChoiceIncorrect": "Helytelen"
+    "practiceChoiceIncorrect": "Helytelen",
+    "constructUseHintDesc": "Tippet használt",
+    "practiceRightAnswers": "Helyes válaszok",
+    "practiceWrongAnswers": "Helytelen válaszok",
+    "practiceHints": "Tippek",
+    "practiceXpOfPossible": "{earned} / {possible} XP"
 }

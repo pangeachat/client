@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-31 09:33:23.267823",
+    "@@last_modified": "2026-12-31 13:32:58.010902",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "नखोईना वाहै असीगी इमोजी खन्नख्रे",
     "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि",
     "practiceChoiceCorrect": "চুম্নবা",
-    "practiceChoiceIncorrect": "চুমদ্রবা"
+    "practiceChoiceIncorrect": "চুমদ্রবা",
+    "constructUseHintDesc": "হিন্ট অমা শীজিন্নখি",
+    "practiceRightAnswers": "চুম্বা পাউখুমশিং",
+    "practiceWrongAnswers": "লানবা পাউখুমশিং",
+    "practiceHints": "হিন্টশিং",
+    "practiceXpOfPossible": "{possible} XP দগী {earned}"
 }

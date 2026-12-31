@@ -112,6 +112,8 @@ int xpForUse(ConstructUseTypeEnum type) {
     case ConstructUseTypeEnum.incWL:
     case ConstructUseTypeEnum.incHWL:
     case ConstructUseTypeEnum.incL:
+    // No more than a wrong guess, so asking for help is never the worse choice.
+    case ConstructUseTypeEnum.hint:
       return -1;
   }
 }

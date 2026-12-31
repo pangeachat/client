@@ -1223,7 +1223,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-31 09:33:16.973386",
+    "@@last_modified": "2026-12-31 13:33:01.454688",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11066,5 +11066,10 @@
     "practiceEmojiAllChosen": "你已經揀晒呢啲字嘅表情符號",
     "practiceSizeSlider": "練習題數量",
     "practiceChoiceCorrect": "正確",
-    "practiceChoiceIncorrect": "錯誤"
+    "practiceChoiceIncorrect": "錯誤",
+    "constructUseHintDesc": "用咗提示",
+    "practiceRightAnswers": "答啱",
+    "practiceWrongAnswers": "答錯",
+    "practiceHints": "提示",
+    "practiceXpOfPossible": "{earned} / {possible} 經驗值"
 }

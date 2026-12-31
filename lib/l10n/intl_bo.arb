@@ -2879,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-31 09:33:08.012735",
+    "@@last_modified": "2026-12-31 13:32:52.361762",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9724,5 +9724,10 @@
     "practiceEmojiAllChosen": "ཁྱེད་ཀྱིས་ཚིག་འདི་དག་ལ་ཨི་མོ་ཇི་བདམས་ཚར་འདུག",
     "practiceSizeSlider": "སྦྱོང་ཚན་གྱི་གྲངས།",
     "practiceChoiceCorrect": "འགྲིག",
-    "practiceChoiceIncorrect": "ནོར།"
+    "practiceChoiceIncorrect": "ནོར།",
+    "constructUseHintDesc": "བསམ་འཆར་བེད་སྤྱོད་བྱས་པ་",
+    "practiceRightAnswers": "ལན་གསལ་པོ་",
+    "practiceWrongAnswers": "ལན་ནོར་འཁྲུལ་",
+    "practiceHints": "བསམ་འཆར་",
+    "practiceXpOfPossible": "{possible} XP ནང་ནས་ {earned}"
 }

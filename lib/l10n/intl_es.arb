@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-31 09:33:09.454928",
+    "@@last_modified": "2026-12-31 13:32:53.374883",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8388,5 +8388,10 @@
     "practiceEmojiAllChosen": "Ya has elegido emojis para estas palabras",
     "practiceSizeSlider": "Número de ejercicios",
     "practiceChoiceCorrect": "Correcto",
-    "practiceChoiceIncorrect": "Incorrecto"
+    "practiceChoiceIncorrect": "Incorrecto",
+    "constructUseHintDesc": "Se usó una pista",
+    "practiceRightAnswers": "Respuestas correctas",
+    "practiceWrongAnswers": "Respuestas incorrectas",
+    "practiceHints": "Pistas",
+    "practiceXpOfPossible": "{earned} de {possible} XP"
 }

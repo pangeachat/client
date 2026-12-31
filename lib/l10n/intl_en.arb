@@ -4856,6 +4856,34 @@
     "constructUseIncGCDesc": "Incorrect grammar category practice",
     "constructUseCorGEDesc": "Correct grammar error practice",
     "constructUseIncGEDesc": "Incorrect grammar error practice",
+    "constructUseHintDesc": "Used a hint",
+    "@constructUseHintDesc": {
+        "description": "What a learner did with a word or grammar feature: took a hint on it in a practice exercise"
+    },
+    "practiceRightAnswers": "Right answers",
+    "@practiceRightAnswers": {
+        "description": "A line of the list on a finished practice session's page showing where its XP came from; the XP follows it"
+    },
+    "practiceWrongAnswers": "Wrong answers",
+    "@practiceWrongAnswers": {
+        "description": "A line of the list on a finished practice session's page: the XP wrong answers took off"
+    },
+    "practiceHints": "Hints",
+    "@practiceHints": {
+        "description": "A line of the list on a finished practice session's page: the XP that hints took off"
+    },
+    "practiceXpOfPossible": "{earned} of {possible} XP",
+    "@practiceXpOfPossible": {
+        "description": "The total on a finished practice session's page: the XP earned out of the most the session could have paid",
+        "placeholders": {
+            "earned": {
+                "type": "int"
+            },
+            "possible": {
+                "type": "int"
+            }
+        }
+    },
     "fillInBlank": "Fill in the blank with the correct choice",
     "learn": "Learn",
     "languageUpdated": "Target language updated!",

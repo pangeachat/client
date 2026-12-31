@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-31 09:33:10.270214",
+    "@@last_modified": "2026-12-31 13:32:54.949275",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
     "practiceSizeSlider": "Kantite egzèsis",
     "practiceChoiceCorrect": "Kòrèk",
-    "practiceChoiceIncorrect": "Malgre"
+    "practiceChoiceIncorrect": "Malgre",
+    "constructUseHintDesc": "Te itilize yon endikasyon",
+    "practiceRightAnswers": "Bon repons",
+    "practiceWrongAnswers": "Move repons",
+    "practiceHints": "Endikasyon",
+    "practiceXpOfPossible": "{earned} sou {possible} XP"
 }

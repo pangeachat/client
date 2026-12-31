@@ -51,13 +51,14 @@ class AnalyticsPracticeAnalyticsController {
     await analyticsService.updateService.addAnalytics(null, uses, language);
   }
 
+  /// The finishing bonuses. No XP animation of their own: the end screen
+  /// counts them up in its list.
   Future<void> addSessionAnalytics(
     List<OneConstructUse> uses,
-    String targetId,
     String language,
   ) async {
     await analyticsService.updateService.addAnalytics(
-      targetId,
+      null,
       uses,
       language,
       forceUpdate: true,

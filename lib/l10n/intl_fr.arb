@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-31 09:33:09.266919",
+    "@@last_modified": "2026-12-31 13:32:54.000084",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10467,5 +10467,10 @@
     "practiceEmojiAllChosen": "Vous avez déjà choisi des émojis pour ces mots",
     "practiceSizeSlider": "Nombre d'exercices",
     "practiceChoiceCorrect": "Correct",
-    "practiceChoiceIncorrect": "Incorrect"
+    "practiceChoiceIncorrect": "Incorrect",
+    "constructUseHintDesc": "Utilisation d'un indice",
+    "practiceRightAnswers": "Bonnes réponses",
+    "practiceWrongAnswers": "Mauvaises réponses",
+    "practiceHints": "Indices",
+    "practiceXpOfPossible": "{earned} sur {possible} XP"
 }

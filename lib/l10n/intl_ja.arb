@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-31 09:33:11.257047",
+    "@@last_modified": "2026-12-31 13:32:55.703052",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10878,5 +10878,10 @@
     "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
     "practiceSizeSlider": "問題数",
     "practiceChoiceCorrect": "正解",
-    "practiceChoiceIncorrect": "不正解"
+    "practiceChoiceIncorrect": "不正解",
+    "constructUseHintDesc": "ヒントを使用",
+    "practiceRightAnswers": "正解",
+    "practiceWrongAnswers": "不正解",
+    "practiceHints": "ヒント",
+    "practiceXpOfPossible": "{possible} XP中{earned}を獲得"
 }

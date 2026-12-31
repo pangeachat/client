@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:material_symbols_icons/symbols.dart';
-
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/morphs/morph_meaning_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_button_widget.dart';
@@ -10,14 +8,12 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
   final MultipleChoicePracticeExerciseModel analyticsPracticeExercise;
   final VoidCallback onPressed;
-  final bool enabled;
   final bool hintPressed;
 
   const AnalyticsPracticeExerciseHintSection({
     super.key,
     required this.analyticsPracticeExercise,
     required this.onPressed,
-    required this.enabled,
     required this.hintPressed,
   });
 
@@ -39,7 +35,7 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
               context,
             ).colorScheme.onSurfaceVariant,
           ),
-          icon: const Icon(Symbols.text_to_speech),
+          icon: const Icon(Icons.lightbulb_outline),
           label: Text(L10n.of(context).showTranscriptions),
         ),
       ),
@@ -53,9 +49,9 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
               : CrossFadeState.showFirst,
           firstChild: HintButton(
             icon: Icons.lightbulb_outline,
-            onPressed: enabled ? onPressed : () {},
-            depressed: !enabled,
-            enabled: enabled,
+            onPressed: hintPressed ? () {} : onPressed,
+            depressed: hintPressed,
+            enabled: !hintPressed,
           ),
           secondChild: MorphMeaningWidget(
             feature: exercise.morphFeature.name,
@@ -70,9 +66,10 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 50.0),
         child: HintButton(
           icon: Icons.lightbulb_outline,
-          onPressed: !enabled ? () {} : onPressed,
-          depressed: hintPressed || !enabled,
-          enabled: enabled,
+          // A second press hides the translation.
+          onPressed: onPressed,
+          depressed: hintPressed,
+          enabled: true,
           showing: hintPressed,
         ),
       ),

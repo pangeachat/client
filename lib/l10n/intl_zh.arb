@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-31 09:33:23.010739",
+    "@@last_modified": "2026-12-31 13:33:01.653786",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10115,5 +10115,10 @@
     "practiceEmojiAllChosen": "您已经为这些词选择了表情符号",
     "practiceSizeSlider": "练习数量",
     "practiceChoiceCorrect": "正确",
-    "practiceChoiceIncorrect": "不正确"
+    "practiceChoiceIncorrect": "不正确",
+    "constructUseHintDesc": "使用了提示",
+    "practiceRightAnswers": "正确答案",
+    "practiceWrongAnswers": "错误答案",
+    "practiceHints": "提示",
+    "practiceXpOfPossible": "{possible}经验值中的{earned}点"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-31 09:33:11.244995",
+    "@@last_modified": "2026-12-31 13:32:55.091912",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Koj twb xaiv emoji rau cov lus no lawm",
     "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog",
     "practiceChoiceCorrect": "Yog lawm",
-    "practiceChoiceIncorrect": "Tsis yog"
+    "practiceChoiceIncorrect": "Tsis yog",
+    "constructUseHintDesc": "Siv ib lub tswv yim",
+    "practiceRightAnswers": "Cov lus teb raug",
+    "practiceWrongAnswers": "Cov lus teb tsis raug",
+    "practiceHints": "Cov tswv yim",
+    "practiceXpOfPossible": "{earned} ntawm {possible} XP"
 }

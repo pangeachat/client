@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-31 09:33:10.741855",
+    "@@last_modified": "2026-12-31 13:32:55.744040",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Þú hefur nú þegar valið emoji fyrir þessi orð",
     "practiceSizeSlider": "Fjöldi æfinga",
     "practiceChoiceCorrect": "Rétt",
-    "practiceChoiceIncorrect": "Rangt"
+    "practiceChoiceIncorrect": "Rangt",
+    "constructUseHintDesc": "Notaði vísbendingu",
+    "practiceRightAnswers": "Rétt svör",
+    "practiceWrongAnswers": "Röng svör",
+    "practiceHints": "Vísbendingar",
+    "practiceXpOfPossible": "{earned} af {possible} XP"
 }

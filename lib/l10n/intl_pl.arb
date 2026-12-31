@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-31 09:33:13.701900",
+    "@@last_modified": "2026-12-31 13:32:58.541051",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10200,5 +10200,10 @@
     "practiceEmojiAllChosen": "Masz już wybrane emoji dla tych słów",
     "practiceSizeSlider": "Liczba ćwiczeń",
     "practiceChoiceCorrect": "Poprawnie",
-    "practiceChoiceIncorrect": "Niepoprawnie"
+    "practiceChoiceIncorrect": "Niepoprawnie",
+    "constructUseHintDesc": "Użyto podpowiedzi",
+    "practiceRightAnswers": "Poprawne odpowiedzi",
+    "practiceWrongAnswers": "Błędne odpowiedzi",
+    "practiceHints": "Podpowiedzi",
+    "practiceXpOfPossible": "{earned} z {possible} PD"
 }

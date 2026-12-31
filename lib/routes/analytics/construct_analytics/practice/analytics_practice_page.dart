@@ -44,6 +44,7 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practi
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -279,12 +280,49 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
     }
   }
 
-  void onHintPressed({bool increment = true}) {
+  /// The emoji cards of [exercise]'s word, each turn of which is a hint. Null
+  /// where the emoji is itself the answer: a miss there costs nothing, so there
+  /// is no hint.
+  EmojiHints? emojiHints(MultipleChoicePracticeExerciseModel exercise) =>
+      exercise.exerciseType == PracticeExerciseTypeEnum.lemmaEmoji
+      ? null
+      : EmojiHints(
+          deal: notifier.emojiDeal,
+          onTurn: () {
+            PracticeSessionHolder.instance.markInteraction();
+            _takeHint(exercise);
+          },
+        );
+
+  /// Records one hint on what [exercise] practises. No XP shows leaving: the
+  /// end screen says what hints took off (practice-exercises.instructions.md,
+  /// "Hints"). Free once the item is answered or gone, when there is nothing
+  /// left to give away.
+  void _takeHint(MultipleChoicePracticeExerciseModel exercise) {
+    if (!_holderState.isStillOn(exercise) ||
+        notifier.exerciseComplete(exercise)) {
+      return;
+    }
+    final uses = session.ownUses([exercise.hintUse]);
+    uses.forEach(session.addHint);
+    _analyticsController
+        .addCompletedExerciseAnalytics(uses, null, _l2!.langCodeShort)
+        .catchError(
+          (Object e, StackTrace s) => ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'exerciseType': exercise.exerciseType.name},
+          ),
+        );
+  }
+
+  void onHintPressed() {
+    final exercise = practiceExercise;
+    if (exercise == null) return;
     PracticeSessionHolder.instance.markInteraction();
-    if (increment) session.updateHintsPressed();
+    if (!notifier.hintTaken) _takeHint(exercise);
     final currentSpeed = audioPlaybackSpeedController.playbackSpeed.value;
-    if (currentSpeed > 0.75 &&
-        practiceExercise is VocabAudioPracticeExerciseModel) {
+    if (currentSpeed > 0.75 && exercise is VocabAudioPracticeExerciseModel) {
       audioPlaybackSpeedController.setSpeed(0.75);
     }
     notifier.toggleShowHint();
@@ -451,11 +489,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
     final bonus = session.bonusUses;
     final language = _l2!.langCodeShort;
     try {
-      await _analyticsController.addSessionAnalytics(
-        bonus,
-        AnalyticsPracticeUiController.earnedXpTargetId(widget.type),
-        language,
-      );
+      await _analyticsController.addSessionAnalytics(bonus, language);
     } finally {
       // Measured even when the bonus write fails: the view then shows what
       // did count rather than waiting on a number that never comes.
@@ -718,6 +752,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       exercise.takeUses(targetHeard: targetHeard, heard: heard),
     );
     session.submitAnswer(uses);
+    session.addMissed(exercise.missedUses(uses));
     notifier.selectChoice(exercise.heardAnswer);
     await _analyticsController.addCompletedExerciseAnalytics(
       uses,

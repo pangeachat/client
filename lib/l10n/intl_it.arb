@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:16.362658",
+    "@@last_modified": "2026-12-31 13:32:55.745563",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10188,5 +10188,10 @@
     "practiceEmojiAllChosen": "Hai già scelto le emoji per queste parole",
     "practiceSizeSlider": "Numero di esercizi",
     "practiceChoiceCorrect": "Corretto",
-    "practiceChoiceIncorrect": "Non corretto"
+    "practiceChoiceIncorrect": "Non corretto",
+    "constructUseHintDesc": "Usato un suggerimento",
+    "practiceRightAnswers": "Risposte corrette",
+    "practiceWrongAnswers": "Risposte sbagliate",
+    "practiceHints": "Suggerimenti",
+    "practiceXpOfPossible": "{earned} di {possible} XP"
 }

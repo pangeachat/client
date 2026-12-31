@@ -65,7 +65,10 @@ class ConstructUses {
   }
 
   bool get hasCorrectUse => _uses.any((use) => use.xp > 0);
-  bool get hasIncorrectUse => _uses.any((use) => use.xp < 0);
+  // A hint costs XP without being a wrong answer.
+  bool get hasIncorrectUse => _uses.any(
+    (use) => use.xp < 0 && use.useType != ConstructUseTypeEnum.hint,
+  );
 
   int get numTotalUses => _uses.length;
 

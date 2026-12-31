@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-31 09:33:17.217994",
+    "@@last_modified": "2026-12-31 13:33:01.840359",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Usuvele ukhethe ama-emoji alawa magama",
     "practiceSizeSlider": "Inani lezivivinyo",
     "practiceChoiceCorrect": "Kulungile",
-    "practiceChoiceIncorrect": "Akulungile"
+    "practiceChoiceIncorrect": "Akulungile",
+    "constructUseHintDesc": "Kusetshenziswe iseluleko",
+    "practiceRightAnswers": "Izimpendulo ezifanele",
+    "practiceWrongAnswers": "Izimpendulo ezingafanele",
+    "practiceHints": "Amacebo",
+    "practiceXpOfPossible": "{earned} kwangu-{possible} XP"
 }

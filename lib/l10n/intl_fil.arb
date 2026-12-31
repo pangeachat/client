@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-31 09:33:09.395033",
+    "@@last_modified": "2026-12-31 13:32:53.932052",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10969,5 +10969,10 @@
     "practiceEmojiAllChosen": "Nakapili ka na ng mga emoji para sa mga salitang ito",
     "practiceSizeSlider": "Bilang ng mga ehersisyo",
     "practiceChoiceCorrect": "Tama",
-    "practiceChoiceIncorrect": "Mali"
+    "practiceChoiceIncorrect": "Mali",
+    "constructUseHintDesc": "Gumamit ng pahiwatig",
+    "practiceRightAnswers": "Mga tamang sagot",
+    "practiceWrongAnswers": "Mga maling sagot",
+    "practiceHints": "Mga pahiwatig",
+    "practiceXpOfPossible": "{earned} sa {possible} XP"
 }

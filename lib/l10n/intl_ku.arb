@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-31 09:33:11.793267",
+    "@@last_modified": "2026-12-31 13:32:56.721831",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "تۆ پێشتر ئیمۆجییەکانت بۆ ئەم وشانە هەڵبژاردووە",
     "practiceSizeSlider": "ژمارەی ڕاهێنانەکان",
     "practiceChoiceCorrect": "ڕاستە",
-    "practiceChoiceIncorrect": "هەڵەیە"
+    "practiceChoiceIncorrect": "هەڵەیە",
+    "constructUseHintDesc": "ئاماژەیەکت بەکارهێنا",
+    "practiceRightAnswers": "وەڵامە ڕاستەکان",
+    "practiceWrongAnswers": "وەڵامە هەڵەکان",
+    "practiceHints": "ئاماژەکان",
+    "practiceXpOfPossible": "{earned} لە {possible} خاڵی ئەزموون"
 }

@@ -618,11 +618,16 @@ class AnalyticsPracticeSessionModel {
 
   /// Returns congratulations message based on performance
   String getCompletionMessage(BuildContext context) {
-    final hintsUsed = state.hintsUsed;
-
     final bool perfectAccuracy = state.accuracy == 100;
-    final bool noHintsUsed = hintsUsed == 0;
-    final bool hintsAvailable = type == ConstructTypeEnum.morph;
+    final bool noHintsUsed = state.hintUses.isEmpty;
+    // Speaking and emoji choice have no hint to go without.
+    final bool hintsAvailable = plannedTargets.any(
+      (planned) => switch (planned.target.exerciseType) {
+        PracticeExerciseTypeEnum.readAloud ||
+        PracticeExerciseTypeEnum.lemmaEmoji => false,
+        _ => true,
+      },
+    );
 
     //check how many conditions for bonuses the user met and return message accordingly
     final conditionsMet = [
@@ -670,8 +675,6 @@ class AnalyticsPracticeSessionModel {
 
   bool get earnsTimeBonus => state.bonusClockSeconds <= secondsForBonus;
 
-  int get timeBonusXP => earnsTimeBonus ? state._bonusXP : 0;
-
   void completeExercise() =>
       state = state.copyWith(currentIndex: state.currentIndex + 1);
 
@@ -697,7 +700,11 @@ class AnalyticsPracticeSessionModel {
       ),
   ];
 
-  void useHint() => state = state.copyWith(hintsUsed: state.hintsUsed + 1);
+  void addHint(OneConstructUse use) =>
+      state = state.copyWith(hintUses: [...state.hintUses, use]);
+
+  void addMissed(Iterable<OneConstructUse> uses) =>
+      state = state.copyWith(missedUses: [...state.missedUses, ...uses]);
 
   factory AnalyticsPracticeSessionModel.fromJson(Map<String, dynamic> json) {
     return AnalyticsPracticeSessionModel(
@@ -751,7 +758,13 @@ class AnalyticsPracticeSessionState {
   final int currentIndex;
   final bool finished;
 
-  final int hintsUsed;
+  /// The hints taken, one use each. Kept apart from [completedUses], which are
+  /// answers: a hint does not lower [accuracy] or the running tally.
+  final List<OneConstructUse> hintUses;
+
+  /// What a perfect read would have earned beyond what the session's reads
+  /// did. Recorded nowhere; it only raises what the session could have paid.
+  final List<OneConstructUse> missedUses;
   final int elapsedSeconds;
   final int skippedActivities;
 
@@ -765,7 +778,8 @@ class AnalyticsPracticeSessionState {
     this.completedUses = const [],
     this.currentIndex = 0,
     this.finished = false,
-    this.hintsUsed = 0,
+    this.hintUses = const [],
+    this.missedUses = const [],
     this.elapsedSeconds = 0,
     this.skippedActivities = 0,
     this.readAloudSeconds = 0,
@@ -776,11 +790,16 @@ class AnalyticsPracticeSessionState {
   /// read-aloud items were on screen.
   int get bonusClockSeconds => elapsedSeconds - readAloudSeconds;
 
-  /// Every use the session recorded: its answers, then its bonuses.
-  List<OneConstructUse> get recordedUses => [...completedUses, ...bonusUses];
+  /// Every use the session recorded: its answers, its hints, then its bonuses.
+  List<OneConstructUse> get recordedUses => [
+    ...completedUses,
+    ...hintUses,
+    ...bonusUses,
+  ];
 
   /// The XP the session's answers have earned so far, a wrong answer's loss
-  /// included, before its bonuses. The header's running tally; the
+  /// included, before its bonuses. Hints are left out: taking one shows no loss
+  /// until the end (Will, 2026-12-31). The header's running tally; the
   /// completion view reads the counted figure back from analytics
   /// ([PracticeSessionXp]), which leaves out XP past a word's cap.
   int get answeredXp => completedUses.fold(0, (sum, use) => sum + use.xp);
@@ -792,11 +811,7 @@ class AnalyticsPracticeSessionState {
     return (result * 100).truncateToDouble();
   }
 
-  bool get _giveAccuracyBonus => accuracy >= 100.0;
-
-  int get accuracyBonusXP => _giveAccuracyBonus ? _bonusXP : 0;
-
-  int get _bonusXP => _bonusUses.fold(0, (sum, use) => sum + use.xp);
+  bool get earnsAccuracyBonus => accuracy >= 100.0;
 
   List<OneConstructUse> get _bonusUses =>
       completedUses.where((use) => use.xp > 0).map(_bonusUse).toList();
@@ -804,7 +819,7 @@ class AnalyticsPracticeSessionState {
   /// The bonus uses the answers so far earn, freshly stamped on each read;
   /// [AnalyticsPracticeSessionModel.finishSession] fixes them as [bonusUses].
   List<OneConstructUse> earnedBonusUses({required bool timeBonus}) => [
-    if (_giveAccuracyBonus) ..._bonusUses,
+    if (earnsAccuracyBonus) ..._bonusUses,
     if (timeBonus) ..._bonusUses,
   ];
 
@@ -826,7 +841,8 @@ class AnalyticsPracticeSessionState {
     List<OneConstructUse>? completedUses,
     int? currentIndex,
     bool? finished,
-    int? hintsUsed,
+    List<OneConstructUse>? hintUses,
+    List<OneConstructUse>? missedUses,
     int? elapsedSeconds,
     int? skippedActivities,
     int? readAloudSeconds,
@@ -836,7 +852,8 @@ class AnalyticsPracticeSessionState {
       completedUses: completedUses ?? this.completedUses,
       currentIndex: currentIndex ?? this.currentIndex,
       finished: finished ?? this.finished,
-      hintsUsed: hintsUsed ?? this.hintsUsed,
+      hintUses: hintUses ?? this.hintUses,
+      missedUses: missedUses ?? this.missedUses,
       elapsedSeconds: elapsedSeconds ?? this.elapsedSeconds,
       skippedActivities: skippedActivities ?? this.skippedActivities,
       readAloudSeconds: readAloudSeconds ?? this.readAloudSeconds,
@@ -849,7 +866,8 @@ class AnalyticsPracticeSessionState {
       'completedUses': completedUses.map((e) => e.toJson()).toList(),
       'currentIndex': currentIndex,
       'finished': finished,
-      'hintsUsed': hintsUsed,
+      'hintUses': hintUses.map((e) => e.toJson()).toList(),
+      'missedUses': missedUses.map((e) => e.toJson()).toList(),
       'elapsedSeconds': elapsedSeconds,
       'skippedActivities': skippedActivities,
       'readAloudSeconds': readAloudSeconds,
@@ -862,7 +880,8 @@ class AnalyticsPracticeSessionState {
       completedUses: _usesFromJson(json['completedUses']),
       currentIndex: json['currentIndex'] as int? ?? 0,
       finished: json['finished'] as bool? ?? false,
-      hintsUsed: json['hintsUsed'] as int? ?? 0,
+      hintUses: _usesFromJson(json['hintUses']),
+      missedUses: _usesFromJson(json['missedUses']),
       elapsedSeconds: json['elapsedSeconds'] as int? ?? 0,
       skippedActivities: json['skippedActivities'] as int? ?? 0,
       readAloudSeconds: json['readAloudSeconds'] as int? ?? 0,

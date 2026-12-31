@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:15.031434",
+    "@@last_modified": "2026-12-31 13:32:59.853093",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11058,5 +11058,10 @@
     "practiceEmojiAllChosen": "Već ste izabrali emodžije za ove reči",
     "practiceSizeSlider": "Broj vežbi",
     "practiceChoiceCorrect": "Tačno",
-    "practiceChoiceIncorrect": "Netačno"
+    "practiceChoiceIncorrect": "Netačno",
+    "constructUseHintDesc": "Korišćen nagoveštaj",
+    "practiceRightAnswers": "Tačni odgovori",
+    "practiceWrongAnswers": "Pogrešni odgovori",
+    "practiceHints": "Nagoveštaji",
+    "practiceXpOfPossible": "{earned} od {possible} XP"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-31 09:33:15.647954",
+    "@@last_modified": "2026-12-31 13:33:00.666616",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Шумо аллакай барои ин калимаҳо эмодзи интихоб кардаед",
     "practiceSizeSlider": "Шумораи машқҳо",
     "practiceChoiceCorrect": "Дуруст",
-    "practiceChoiceIncorrect": "Нодуруст"
+    "practiceChoiceIncorrect": "Нодуруст",
+    "constructUseHintDesc": "Ишора истифода шуд",
+    "practiceRightAnswers": "Ҷавобҳои дуруст",
+    "practiceWrongAnswers": "Ҷавобҳои нодуруст",
+    "practiceHints": "Ишораҳо",
+    "practiceXpOfPossible": "{earned} аз {possible} XP"
 }

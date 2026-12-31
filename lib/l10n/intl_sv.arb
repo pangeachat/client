@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:15.563813",
+    "@@last_modified": "2026-12-31 13:33:00.125846",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10627,5 +10627,10 @@
     "practiceEmojiAllChosen": "Du har redan valt emojis för dessa ord",
     "practiceSizeSlider": "Antal övningar",
     "practiceChoiceCorrect": "Rätt",
-    "practiceChoiceIncorrect": "Fel"
+    "practiceChoiceIncorrect": "Fel",
+    "constructUseHintDesc": "Använde en ledtråd",
+    "practiceRightAnswers": "Rätt svar",
+    "practiceWrongAnswers": "Fel svar",
+    "practiceHints": "Ledtrådar",
+    "practiceXpOfPossible": "{earned} av {possible} XP"
 }

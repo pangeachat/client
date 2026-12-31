@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-31 09:33:08.575576",
+    "@@last_modified": "2026-12-31 13:32:52.944858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Nakapili na ka og mga emoji para ani nga mga pulong",
     "practiceSizeSlider": "Gidaghanon sa mga ehersisyo",
     "practiceChoiceCorrect": "Sakto",
-    "practiceChoiceIncorrect": "Sayop"
+    "practiceChoiceIncorrect": "Sayop",
+    "constructUseHintDesc": "Gigamit ang hint",
+    "practiceRightAnswers": "Sakto nga mga tubag",
+    "practiceWrongAnswers": "Sayop nga mga tubag",
+    "practiceHints": "Mga hint",
+    "practiceXpOfPossible": "{earned} sa {possible} XP"
 }

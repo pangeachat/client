@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-31 09:33:08.192636",
+    "@@last_modified": "2026-12-31 13:32:52.229149",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Jy het reeds emoji's vir hierdie woorde gekies",
     "practiceSizeSlider": "Aantal oefeninge",
     "practiceChoiceCorrect": "Korrek",
-    "practiceChoiceIncorrect": "Verkeerd"
+    "practiceChoiceIncorrect": "Verkeerd",
+    "constructUseHintDesc": "Het 'n wenk gebruik",
+    "practiceRightAnswers": "Regte antwoorde",
+    "practiceWrongAnswers": "Verkeerde antwoorde",
+    "practiceHints": "Wenke",
+    "practiceXpOfPossible": "{earned} van {possible} XP"
 }

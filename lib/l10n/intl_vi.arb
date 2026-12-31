@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:16.439779",
+    "@@last_modified": "2026-12-31 13:33:01.023183",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7466,5 +7466,10 @@
     "practiceEmojiAllChosen": "Bạn đã chọn biểu tượng cảm xúc cho những từ này rồi",
     "practiceSizeSlider": "Số lượng bài tập",
     "practiceChoiceCorrect": "Đúng",
-    "practiceChoiceIncorrect": "Sai"
+    "practiceChoiceIncorrect": "Sai",
+    "constructUseHintDesc": "Đã dùng gợi ý",
+    "practiceRightAnswers": "Trả lời đúng",
+    "practiceWrongAnswers": "Trả lời sai",
+    "practiceHints": "Gợi ý",
+    "practiceXpOfPossible": "{earned} trên {possible} XP"
 }

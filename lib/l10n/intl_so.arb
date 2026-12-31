@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-31 09:33:14.962644",
+    "@@last_modified": "2026-12-31 13:32:59.909667",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Waxaad horey u dooratay emojis ereyadan",
     "practiceSizeSlider": "Tirada laylisyada",
     "practiceChoiceCorrect": "Sax",
-    "practiceChoiceIncorrect": "Khalad"
+    "practiceChoiceIncorrect": "Khalad",
+    "constructUseHintDesc": "Isticmaalay tilmaan",
+    "practiceRightAnswers": "Jawaabo sax ah",
+    "practiceWrongAnswers": "Jawaabo qaldan",
+    "practiceHints": "Tilmaamo",
+    "practiceXpOfPossible": "{earned} oo ah {possible} XP"
 }

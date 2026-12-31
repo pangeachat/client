@@ -34,6 +34,17 @@ The start page names the activity.
 
 The learner picks an emoji for a word from the ones its word card suggests. No pick is wrong. It is saved as their emoji for the word, and is offered only for words that don't have one yet.
 
+## Hints
+
+In standalone practice a hint costs 1 XP, no more than a wrong guess, so asking for help is never the worse choice. Every hint button is a lightbulb.
+
+- **Meaning:** the practised word's card deals its emojis face down, in random order. Each flip is a hint, and finding the emoji that matches a choice is part of the game.
+- **Listening:** shows the transcriptions.
+- **Grammar:** shows the translation, or what the grammar value means.
+- **Speaking and emoji choice** have none, since a miss costs nothing.
+
+A hint is not a mistake: it is recorded on its word or grammar feature as its own kind of use, does not lower accuracy, and shows no loss when taken. The end screen shows the XP earned out of what the session could have paid, and what wrong answers and hints took off.
+
 ## Start page
 
 Every fresh standalone session opens on a start page, so a learner arriving from a reminder email or a Practice button lands somewhere calm. It previews what the session covers.

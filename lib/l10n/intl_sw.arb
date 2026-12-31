@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-31 09:33:15.238971",
+    "@@last_modified": "2026-12-31 13:33:00.259535",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Tayari umechagua emoji kwa maneno haya",
     "practiceSizeSlider": "Idadi ya mazoezi",
     "practiceChoiceCorrect": "Sahihi",
-    "practiceChoiceIncorrect": "Si sahihi"
+    "practiceChoiceIncorrect": "Si sahihi",
+    "constructUseHintDesc": "Umetumia kidokezo",
+    "practiceRightAnswers": "Majibu sahihi",
+    "practiceWrongAnswers": "Majibu mabaya",
+    "practiceHints": "Vidokezo",
+    "practiceXpOfPossible": "{earned} kati ya {possible} XP"
 }

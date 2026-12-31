@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-31 09:33:13.773408",
+    "@@last_modified": "2026-12-31 13:32:58.781729",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "تاسو لا دمخه د دې کلمو لپاره ایموجي غوره کړي دي",
     "practiceSizeSlider": "د تمرینونو شمیر",
     "practiceChoiceCorrect": "سم",
-    "practiceChoiceIncorrect": "غلط"
+    "practiceChoiceIncorrect": "غلط",
+    "constructUseHintDesc": "له اشارې کار واخیستل شو",
+    "practiceRightAnswers": "سم ځوابونه",
+    "practiceWrongAnswers": "غلط ځوابونه",
+    "practiceHints": "اشارې",
+    "practiceXpOfPossible": "د {possible} XP څخه {earned}"
 }

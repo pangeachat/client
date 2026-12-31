@@ -3495,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-31 09:33:08.082292",
+    "@@last_modified": "2026-12-31 13:32:52.430118",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10129,5 +10129,10 @@
     "practiceEmojiAllChosen": "Вы ўжо выбралі эмодзі для гэтых слоў",
     "practiceSizeSlider": "Колькасць практыкаванняў",
     "practiceChoiceCorrect": "Правільна",
-    "practiceChoiceIncorrect": "Няправільна"
+    "practiceChoiceIncorrect": "Няправільна",
+    "constructUseHintDesc": "Выкарыстана падказка",
+    "practiceRightAnswers": "Правільныя адказы",
+    "practiceWrongAnswers": "Няправільныя адказы",
+    "practiceHints": "Падказкі",
+    "practiceXpOfPossible": "{earned} з {possible} XP"
 }

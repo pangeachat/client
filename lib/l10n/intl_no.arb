@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-31 09:33:13.255787",
+    "@@last_modified": "2026-12-31 13:32:58.334646",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
     "practiceSizeSlider": "Antall øvelser",
     "practiceChoiceCorrect": "Riktig",
-    "practiceChoiceIncorrect": "Feil"
+    "practiceChoiceIncorrect": "Feil",
+    "constructUseHintDesc": "Brukte et hint",
+    "practiceRightAnswers": "Riktige svar",
+    "practiceWrongAnswers": "Gale svar",
+    "practiceHints": "Hint",
+    "practiceXpOfPossible": "{earned} av {possible} XP"
 }

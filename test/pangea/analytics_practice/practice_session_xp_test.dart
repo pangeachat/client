@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
 
@@ -109,6 +110,112 @@ void main() {
       expect(xp.counted, 5);
       expect(xp.missionGain, 2);
     });
+  });
+
+  group('where the XP came from', () {
+    OneConstructUse hint(String lemma) =>
+        use(lemma, -1, type: ConstructUseTypeEnum.hint);
+    OneConstructUse bonus(String lemma) =>
+        use(lemma, 1, type: ConstructUseTypeEnum.bonus);
+
+    PracticeSessionXp measure(
+      List<OneConstructUse> uses, {
+      bool accuracy = false,
+      bool speed = false,
+      List<OneConstructUse> missed = const [],
+      List<OneConstructUse> earlier = const [],
+    }) => PracticeSessionXp.measure(
+      sessionUses: uses,
+      learnerUses: [...earlier, ...uses],
+      accuracyBonus: accuracy,
+      speedBonus: speed,
+      missedUses: missed,
+    );
+
+    test('a perfect session earns all that was possible', () {
+      final xp = measure(
+        [
+          use('casa', 5),
+          use('perro', 5),
+          for (var i = 0; i < 2; i++) ...[bonus('casa'), bonus('perro')],
+        ],
+        accuracy: true,
+        speed: true,
+      );
+      expect(xp.answers, 10);
+      expect(xp.accuracyBonus, 2);
+      expect(xp.speedBonus, 2);
+      expect(xp.counted, 14);
+      expect(xp.possible, 14);
+    });
+
+    test('a wrong answer, a hint and a missed bonus each show', () {
+      final xp = measure([
+        use('casa', 5),
+        use('perro', -1),
+        use('perro', 5),
+        hint('casa'),
+        bonus('casa'),
+        bonus('perro'),
+      ], speed: true);
+      expect(xp.answers, 10);
+      expect(xp.wrongAnswers, -1);
+      expect(xp.hints, -1);
+      expect(xp.accuracyBonus, 0);
+      expect(xp.speedBonus, 2);
+      expect(xp.counted, 10);
+      expect(xp.possible, 14);
+    });
+
+    test('a missed read counts toward what was possible', () {
+      final xp = measure(
+        [use('casa', 5), bonus('casa')],
+        speed: true,
+        missed: [use('perro', 5)],
+      );
+      expect(xp.counted, 6);
+      // casa 5 and two bonuses, perro 5 and two bonuses.
+      expect(xp.possible, 14);
+    });
+
+    test('a word at its cap could have paid nothing more', () {
+      final full = [
+        use(
+          'casa',
+          kXpForFlower,
+          type: ConstructUseTypeEnum.wa,
+          at: session.subtract(const Duration(days: 1)),
+        ),
+      ];
+      final xp = measure([], missed: [use('casa', 5)], earlier: full);
+      expect(xp.possible, 0);
+    });
+  });
+
+  group('hints in a session', () {
+    test(
+      'are recorded without touching accuracy, the tally or the bonuses',
+      () {
+        final model = AnalyticsPracticeSessionModel(
+          type: ConstructTypeEnum.vocab,
+          practiceTargets: const [],
+          userL1: 'en',
+          userL2: 'es',
+        );
+        model.addHint(use('casa', -1, type: ConstructUseTypeEnum.hint));
+        model.submitAnswer([use('casa', 5)]);
+        expect(model.state.accuracy, 100);
+        expect(model.state.answeredXp, 5);
+        model.finishSession();
+        expect(model.state.bonusUses, hasLength(2));
+        expect(
+          AnalyticsPracticeSessionState.fromJson(
+            model.state.toJson(),
+          ).recordedUses.map((u) => u.useType),
+          contains(ConstructUseTypeEnum.hint),
+        );
+      },
+    );
   });
 
   group('session bonus uses', () {

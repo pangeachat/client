@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-31 09:33:11.661613",
+    "@@last_modified": "2026-12-31 13:32:56.625668",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Yu dɔn pik emojis fɔ dɛn wɔd dɛn ya",
     "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn",
     "practiceChoiceCorrect": "Korekt",
-    "practiceChoiceIncorrect": "Naw korekt"
+    "practiceChoiceIncorrect": "Naw korekt",
+    "constructUseHintDesc": "Bin yuz hint",
+    "practiceRightAnswers": "Korekt ansa dɛn",
+    "practiceWrongAnswers": "Rɔŋ ansa dɛn",
+    "practiceHints": "Hint dɛn",
+    "practiceXpOfPossible": "{earned} pan {possible} XP"
 }

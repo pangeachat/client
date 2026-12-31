@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-31 09:33:09.344635",
+    "@@last_modified": "2026-12-31 13:32:53.806067",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10115,5 +10115,10 @@
     "practiceEmojiAllChosen": "Dagoeneko aukeratu dituzu emojiak hitz hauetarako",
     "practiceSizeSlider": "Ariketa kopurua",
     "practiceChoiceCorrect": "Zuzena",
-    "practiceChoiceIncorrect": "Okerra"
+    "practiceChoiceIncorrect": "Okerra",
+    "constructUseHintDesc": "Aholku bat erabili duzu",
+    "practiceRightAnswers": "Erantzun zuzenak",
+    "practiceWrongAnswers": "Erantzun okerrak",
+    "practiceHints": "Aholkuak",
+    "practiceXpOfPossible": "{possible} XP-tik {earned}"
 }

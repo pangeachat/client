@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-31 09:33:08.645342",
+    "@@last_modified": "2026-12-31 13:32:52.997161",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Avete digià sceltu l'emoji per ste parolle",
     "practiceSizeSlider": "Numaru d'esercizii",
     "practiceChoiceCorrect": "Currettu",
-    "practiceChoiceIncorrect": "Micca currettu"
+    "practiceChoiceIncorrect": "Micca currettu",
+    "constructUseHintDesc": "Adupratu un aiutu",
+    "practiceRightAnswers": "Risposte ghjuste",
+    "practiceWrongAnswers": "Risposte sbagliate",
+    "practiceHints": "Aiuti",
+    "practiceXpOfPossible": "{earned} di {possible} XP"
 }

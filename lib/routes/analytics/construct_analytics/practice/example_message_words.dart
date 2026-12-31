@@ -12,6 +12,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_tap_targets.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
@@ -44,6 +45,10 @@ class ExampleMessageWords extends StatelessWidget {
   /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
   final bool concealTarget;
 
+  /// The concealed card's emojis, shared by every copy of the practised word
+  /// and by each opening of its card.
+  final EmojiHints? emojiHints;
+
   /// The words drawn in the target highlight, compared without case, in place
   /// of the one practised word. A listening item passes every word it asked
   /// for, so the transcript marks all of them or none (Will, 2026-12-12).
@@ -59,6 +64,7 @@ class ExampleMessageWords extends StatelessWidget {
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
+    this.emojiHints,
     this.highlightWords,
     this.holdsRoom = false,
     this.style,
@@ -146,6 +152,7 @@ class ExampleMessageWords extends StatelessWidget {
                 (token.text.offset == info.targetOffset ||
                     (targetConstruct != null &&
                         token.vocabConstructID == targetConstruct)),
+            emojiHints: emojiHints,
             offline: offline,
           ),
     ];
@@ -612,6 +619,7 @@ typedef ExampleWord = ({
   String overlayId,
   bool isTarget,
   bool conceal,
+  EmojiHints? emojiHints,
 
   /// In an offline session the card leaves out what needs the network.
   bool offline,
@@ -643,6 +651,7 @@ void _openWordCard(
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
+      emojiHints: word.conceal ? word.emojiHints : null,
       offline: word.offline,
       onClose: () {
         _clearOpenExampleWord(overlayId);

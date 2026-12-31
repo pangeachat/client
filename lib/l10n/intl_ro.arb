@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:14.028957",
+    "@@last_modified": "2026-12-31 13:32:59.027522",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10841,5 +10841,10 @@
     "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
     "practiceSizeSlider": "Număr de exerciții",
     "practiceChoiceCorrect": "Corect",
-    "practiceChoiceIncorrect": "Incorect"
+    "practiceChoiceIncorrect": "Incorect",
+    "constructUseHintDesc": "S-a folosit un indiciu",
+    "practiceRightAnswers": "Răspunsuri corecte",
+    "practiceWrongAnswers": "Răspunsuri greșite",
+    "practiceHints": "Indicii",
+    "practiceXpOfPossible": "{earned} din {possible} XP"
 }

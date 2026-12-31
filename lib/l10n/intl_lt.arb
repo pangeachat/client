@@ -2924,7 +2924,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-31 09:33:11.876474",
+    "@@last_modified": "2026-12-31 13:32:56.878639",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10890,5 +10890,10 @@
     "practiceEmojiAllChosen": "Jau pasirinkote jaustukus šiems žodžiams",
     "practiceSizeSlider": "Pratimų skaičius",
     "practiceChoiceCorrect": "Teisingai",
-    "practiceChoiceIncorrect": "Neteisingai"
+    "practiceChoiceIncorrect": "Neteisingai",
+    "constructUseHintDesc": "Panaudota užuomina",
+    "practiceRightAnswers": "Teisingi atsakymai",
+    "practiceWrongAnswers": "Neteisingi atsakymai",
+    "practiceHints": "Užuominos",
+    "practiceXpOfPossible": "{earned} iš {possible} XP"
 }

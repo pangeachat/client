@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-31 09:33:11.736921",
+    "@@last_modified": "2026-12-31 13:32:57.096565",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Du hues schonn Emojis fir dës Wierder gewielt",
     "practiceSizeSlider": "Zuel vun den Übungen",
     "practiceChoiceCorrect": "Richteg",
-    "practiceChoiceIncorrect": "Falsch"
+    "practiceChoiceIncorrect": "Falsch",
+    "constructUseHintDesc": "Hiweis benotzt",
+    "practiceRightAnswers": "Riechteg Äntwerten",
+    "practiceWrongAnswers": "Falsch Äntwerten",
+    "practiceHints": "Hiweiser",
+    "practiceXpOfPossible": "{earned} vun {possible} XP"
 }

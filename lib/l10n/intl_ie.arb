@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-31 09:33:10.562559",
+    "@@last_modified": "2026-12-31 13:32:55.517991",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10741,5 +10741,10 @@
     "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
     "practiceSizeSlider": "Număr de exerciții",
     "practiceChoiceCorrect": "Ceart",
-    "practiceChoiceIncorrect": "Mícheart"
+    "practiceChoiceIncorrect": "Mícheart",
+    "constructUseHintDesc": "Usó un indicio",
+    "practiceRightAnswers": "Respuestas correcte",
+    "practiceWrongAnswers": "Respuestas incorrecte",
+    "practiceHints": "Indicios",
+    "practiceXpOfPossible": "{earned} de {possible} XP"
 }

@@ -3050,7 +3050,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-31 09:33:09.900443",
+    "@@last_modified": "2026-12-31 13:32:54.771495",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10741,5 +10741,10 @@
     "practiceEmojiAllChosen": "आपने इन शब्दों के लिए पहले ही इमोजी चुन लिए हैं",
     "practiceSizeSlider": "अभ्यासों की संख्या",
     "practiceChoiceCorrect": "सही",
-    "practiceChoiceIncorrect": "गलत"
+    "practiceChoiceIncorrect": "गलत",
+    "constructUseHintDesc": "एक संकेत का इस्तेमाल किया",
+    "practiceRightAnswers": "सही जवाब",
+    "practiceWrongAnswers": "गलत जवाब",
+    "practiceHints": "संकेत",
+    "practiceXpOfPossible": "{possible} XP में से {earned}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-31 09:33:32.024681",
+    "@@last_modified": "2026-12-31 13:33:00.061496",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "O se o kgethile emoji bakeng sa mantswe ana",
     "practiceSizeSlider": "Palo ya ditsianeletso",
     "practiceChoiceCorrect": "E nepahetse",
-    "practiceChoiceIncorrect": "E fosahetse"
+    "practiceChoiceIncorrect": "E fosahetse",
+    "constructUseHintDesc": "O sebelisitse keletso",
+    "practiceRightAnswers": "Likarabo tse nepahetseng",
+    "practiceWrongAnswers": "Likarabo tse fosahetseng",
+    "practiceHints": "Litlhahiso",
+    "practiceXpOfPossible": "{earned} ho {possible} XP"
 }

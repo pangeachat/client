@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-31 09:33:14.339000",
+    "@@last_modified": "2026-12-31 13:32:59.294212",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "توهان اڳ ۾ ئي انهن لفظن لاءِ ايموجي چونڊي چڪا آهيو",
     "practiceSizeSlider": "مشقن جو تعداد",
     "practiceChoiceCorrect": "صحيح",
-    "practiceChoiceIncorrect": "غلط"
+    "practiceChoiceIncorrect": "غلط",
+    "constructUseHintDesc": "ھنٽ استعمال ڪيو ويو",
+    "practiceRightAnswers": "صحيح جواب",
+    "practiceWrongAnswers": "غلط جواب",
+    "practiceHints": "ھنٽس",
+    "practiceXpOfPossible": "{possible} XP مان {earned}"
 }

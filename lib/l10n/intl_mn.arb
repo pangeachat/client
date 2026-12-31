@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-31 09:33:12.262131",
+    "@@last_modified": "2026-12-31 13:32:57.619050",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Та эдгээр үгэнд эможи сонгосон байна",
     "practiceSizeSlider": "Дасгалын тоо",
     "practiceChoiceCorrect": "Зөв",
-    "practiceChoiceIncorrect": "Буруу"
+    "practiceChoiceIncorrect": "Буруу",
+    "constructUseHintDesc": "Зөвлөгөө ашигласан",
+    "practiceRightAnswers": "Зөв хариултууд",
+    "practiceWrongAnswers": "Буруу хариултууд",
+    "practiceHints": "Зөвлөмжүүд",
+    "practiceXpOfPossible": "{possible} XP-ээс {earned}"
 }

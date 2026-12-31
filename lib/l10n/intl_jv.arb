@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-31 09:33:11.053125",
+    "@@last_modified": "2026-12-31 13:32:55.911404",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "Sampeyan wis milih emoji kanggo tembung-tembung iki",
     "practiceSizeSlider": "Cacahing gladhen",
     "practiceChoiceCorrect": "Bener",
-    "practiceChoiceIncorrect": "Salah"
+    "practiceChoiceIncorrect": "Salah",
+    "constructUseHintDesc": "Nggunakake pitulung",
+    "practiceRightAnswers": "Wangsulan bener",
+    "practiceWrongAnswers": "Wangsulan salah",
+    "practiceHints": "Pitulung",
+    "practiceXpOfPossible": "{earned} saka {possible} XP"
 }

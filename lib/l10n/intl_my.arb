@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-31 09:33:12.787259",
+    "@@last_modified": "2026-12-31 13:32:58.085618",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "ဒီစကားလုံးတွေအတွက် အီမိုဂျီတွေ ရွေးပြီးပါပြီ",
     "practiceSizeSlider": "လေ့ကျင့်ခန်း အရေအတွက်",
     "practiceChoiceCorrect": "မှန်ပါတယ်",
-    "practiceChoiceIncorrect": "မှားပါတယ်"
+    "practiceChoiceIncorrect": "မှားပါတယ်",
+    "constructUseHintDesc": "အရိပ်အမြွက်ကို အသုံးပြုခဲ့သည်",
+    "practiceRightAnswers": "မှန်ကန်သောအဖြေများ",
+    "practiceWrongAnswers": "မှားယွင်းသောအဖြေများ",
+    "practiceHints": "အရိပ်အမြွက်များ",
+    "practiceXpOfPossible": "{possible} XP မှ {earned} ရရှိသည်"
 }

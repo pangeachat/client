@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-31 09:33:09.849343",
+    "@@last_modified": "2026-12-31 13:32:54.441831",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2769,5 +2769,10 @@
     "practiceEmojiAllChosen": "તમે આ શબ્દો માટે ઇમોજી પહેલેથી જ પસંદ કરી લીધા છે",
     "practiceSizeSlider": "કસરતોની સંખ્યા",
     "practiceChoiceCorrect": "સાચું",
-    "practiceChoiceIncorrect": "ખોટું"
+    "practiceChoiceIncorrect": "ખોટું",
+    "constructUseHintDesc": "સંકેતનો ઉપયોગ કર્યો",
+    "practiceRightAnswers": "સાચા જવાબો",
+    "practiceWrongAnswers": "ખોટા જવાબો",
+    "practiceHints": "સંકેતો",
+    "practiceXpOfPossible": "{possible} XP માંથી {earned}"
 }
