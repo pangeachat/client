@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-31 13:32:56.673237",
+    "@@last_modified": "2026-12-31 14:43:34.237583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Recta responsa",
     "practiceWrongAnswers": "Mala responsa",
     "practiceHints": "Indicium",
-    "practiceXpOfPossible": "{earned} e {possible} XP"
+    "practiceXpOfPossible": "{earned} e {possible} XP",
+    "practiceCorrectMeanings": "Rectae significationes",
+    "practiceEmojisChosen": "Emoji electa",
+    "practiceCorrectListening": "Recta auditio",
+    "practiceCorrectSpeaking": "Recta locutio",
+    "practiceOtherWordsSpoken": "Alia verba dicta",
+    "practiceCorrectGrammar": "Recta grammatica",
+    "practiceMistakesCorrected": "Erratum correctum"
 }

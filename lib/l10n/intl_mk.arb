@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-31 13:32:57.543605",
+    "@@last_modified": "2026-12-31 14:43:35.055586",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Точни одговори",
     "practiceWrongAnswers": "Погрешни одговори",
     "practiceHints": "Помош",
-    "practiceXpOfPossible": "{earned} од {possible} XP"
+    "practiceXpOfPossible": "{earned} од {possible} XP",
+    "practiceCorrectMeanings": "Точни значења",
+    "practiceEmojisChosen": "Избрани емоџиња",
+    "practiceCorrectListening": "Точно слушање",
+    "practiceCorrectSpeaking": "Точно зборување",
+    "practiceOtherWordsSpoken": "Други зборови кажани",
+    "practiceCorrectGrammar": "Точна граматика",
+    "practiceMistakesCorrected": "Поправени грешки"
 }

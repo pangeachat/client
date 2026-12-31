@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:59.027522",
+    "@@last_modified": "2026-12-31 14:43:37.180539",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10846,5 +10846,12 @@
     "practiceRightAnswers": "Răspunsuri corecte",
     "practiceWrongAnswers": "Răspunsuri greșite",
     "practiceHints": "Indicii",
-    "practiceXpOfPossible": "{earned} din {possible} XP"
+    "practiceXpOfPossible": "{earned} din {possible} XP",
+    "practiceCorrectMeanings": "Sensuri corecte",
+    "practiceEmojisChosen": "Emoji-uri alese",
+    "practiceCorrectListening": "Ascultare corectă",
+    "practiceCorrectSpeaking": "Vorbire corectă",
+    "practiceOtherWordsSpoken": "Alte cuvinte rostite",
+    "practiceCorrectGrammar": "Gramatică corectă",
+    "practiceMistakesCorrected": "Greșeli corectate"
 }

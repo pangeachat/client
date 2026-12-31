@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-31 13:32:58.334646",
+    "@@last_modified": "2026-12-31 14:43:36.470468",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Riktige svar",
     "practiceWrongAnswers": "Gale svar",
     "practiceHints": "Hint",
-    "practiceXpOfPossible": "{earned} av {possible} XP"
+    "practiceXpOfPossible": "{earned} av {possible} XP",
+    "practiceCorrectMeanings": "Riktige betydninger",
+    "practiceEmojisChosen": "Valgte emojier",
+    "practiceCorrectListening": "Riktig lytting",
+    "practiceCorrectSpeaking": "Riktig tale",
+    "practiceOtherWordsSpoken": "Andre ord sagt",
+    "practiceCorrectGrammar": "Riktig grammatikk",
+    "practiceMistakesCorrected": "Rettede feil"
 }

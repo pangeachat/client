@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-31 13:33:00.860922",
+    "@@last_modified": "2026-12-31 14:43:39.239683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "درست جوابات",
     "practiceWrongAnswers": "غلط جوابات",
     "practiceHints": "اشارے",
-    "practiceXpOfPossible": "{possible} XP میں سے {earned}"
+    "practiceXpOfPossible": "{possible} XP میں سے {earned}",
+    "practiceCorrectMeanings": "درست معنی",
+    "practiceEmojisChosen": "منتخب کردہ ایموجیز",
+    "practiceCorrectListening": "درست سننا",
+    "practiceCorrectSpeaking": "درست بولنا",
+    "practiceOtherWordsSpoken": "بولے گئے دوسرے الفاظ",
+    "practiceCorrectGrammar": "درست گرامر",
+    "practiceMistakesCorrected": "درست کی گئی غلطیاں"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-31 13:32:54.155544",
+    "@@last_modified": "2026-12-31 14:43:31.405640",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10120,5 +10120,12 @@
     "practiceRightAnswers": "Respostas correctas",
     "practiceWrongAnswers": "Respostas incorrectas",
     "practiceHints": "Pistas",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Significados correctos",
+    "practiceEmojisChosen": "Emojis escollidos",
+    "practiceCorrectListening": "Comprensión auditiva correcta",
+    "practiceCorrectSpeaking": "Expresión oral correcta",
+    "practiceOtherWordsSpoken": "Outras palabras faladas",
+    "practiceCorrectGrammar": "Gramática correcta",
+    "practiceMistakesCorrected": "Erros corrixidos"
 }

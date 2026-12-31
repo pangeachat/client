@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-31 13:32:55.091912",
+    "@@last_modified": "2026-12-31 14:43:31.893709",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Cov lus teb raug",
     "practiceWrongAnswers": "Cov lus teb tsis raug",
     "practiceHints": "Cov tswv yim",
-    "practiceXpOfPossible": "{earned} ntawm {possible} XP"
+    "practiceXpOfPossible": "{earned} ntawm {possible} XP",
+    "practiceCorrectMeanings": "Lub ntsiab lus raug",
+    "practiceEmojisChosen": "Cov emojis xaiv",
+    "practiceCorrectListening": "Mloog tau raug",
+    "practiceCorrectSpeaking": "Hais tau raug",
+    "practiceOtherWordsSpoken": "Lwm yam lus hais",
+    "practiceCorrectGrammar": "Ntsiab lus sau raug",
+    "practiceMistakesCorrected": "Cov yuam kev raug kho"
 }

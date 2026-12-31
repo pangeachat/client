@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-31 13:32:55.005594",
+    "@@last_modified": "2026-12-31 14:43:32.191773",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10223,5 +10223,12 @@
     "practiceRightAnswers": "Helyes válaszok",
     "practiceWrongAnswers": "Helytelen válaszok",
     "practiceHints": "Tippek",
-    "practiceXpOfPossible": "{earned} / {possible} XP"
+    "practiceXpOfPossible": "{earned} / {possible} XP",
+    "practiceCorrectMeanings": "Helyes jelentések",
+    "practiceEmojisChosen": "Kiválasztott hangulatjelek",
+    "practiceCorrectListening": "Helyes hallásértés",
+    "practiceCorrectSpeaking": "Helyes beszéd",
+    "practiceOtherWordsSpoken": "Egyéb kimondott szavak",
+    "practiceCorrectGrammar": "Helyes nyelvtan",
+    "practiceMistakesCorrected": "Javított hibák"
 }

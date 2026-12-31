@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-31 13:33:17.202760",
+    "@@last_modified": "2026-12-31 14:43:40.408821",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Àwọn ìdáhùn tó tọ́",
     "practiceWrongAnswers": "Àwọn ìdáhùn tí kò tọ́",
     "practiceHints": "Àwọn àmọ̀ràn",
-    "practiceXpOfPossible": "{earned} nínú {possible} XP"
+    "practiceXpOfPossible": "{earned} nínú {possible} XP",
+    "practiceCorrectMeanings": "Àwọn ìtumọ̀ tó tọ́",
+    "practiceEmojisChosen": "Àwọn emoji tí a yàn",
+    "practiceCorrectListening": "Gbígbọ́ tó tọ́",
+    "practiceCorrectSpeaking": "Sísọ̀rọ̀ tó tọ́",
+    "practiceOtherWordsSpoken": "Àwọn ọ̀rọ̀ mìíràn tí a sọ",
+    "practiceCorrectGrammar": "Gírámà tó tọ́",
+    "practiceMistakesCorrected": "Àwọn àṣìṣe tí a túnṣe"
 }

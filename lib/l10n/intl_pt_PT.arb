@@ -2519,7 +2519,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-31 13:32:58.978149",
+    "@@last_modified": "2026-12-31 14:43:36.980960",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11031,5 +11031,12 @@
     "practiceRightAnswers": "Respostas certas",
     "practiceWrongAnswers": "Respostas erradas",
     "practiceHints": "Dicas",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Significados corretos",
+    "practiceEmojisChosen": "Emojis escolhidos",
+    "practiceCorrectListening": "Escuta correta",
+    "practiceCorrectSpeaking": "Fala correta",
+    "practiceOtherWordsSpoken": "Outras palavras faladas",
+    "practiceCorrectGrammar": "Gramática correta",
+    "practiceMistakesCorrected": "Erros corrigidos"
 }

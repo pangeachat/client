@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-31 13:32:56.409563",
+    "@@last_modified": "2026-12-31 14:43:33.540676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "ಸರಿಯಾದ ಉತ್ತರಗಳು",
     "practiceWrongAnswers": "ತಪ್ಪಾದ ಉತ್ತರಗಳು",
     "practiceHints": "ಸುಳಿವುಗಳು",
-    "practiceXpOfPossible": "{possible} XP ಯಲ್ಲಿ {earned}"
+    "practiceXpOfPossible": "{possible} XP ಯಲ್ಲಿ {earned}",
+    "practiceCorrectMeanings": "ಸರಿಯಾದ ಅರ್ಥಗಳು",
+    "practiceEmojisChosen": "ಆಯ್ಕೆಮಾಡಿದ ಎಮೋಜಿಗಳು",
+    "practiceCorrectListening": "ಸರಿಯಾದ ಆಲಿಸುವಿಕೆ",
+    "practiceCorrectSpeaking": "ಸರಿಯಾದ ಮಾತು",
+    "practiceOtherWordsSpoken": "ಇತರ ಪದಗಳನ್ನು ಮಾತನಾಡಲಾಗಿದೆ",
+    "practiceCorrectGrammar": "ಸರಿಯಾದ ವ್ಯಾಕರಣ",
+    "practiceMistakesCorrected": "ತಪ್ಪುಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ"
 }

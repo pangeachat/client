@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-31 13:32:59.909667",
+    "@@last_modified": "2026-12-31 14:43:38.147883",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Jawaabo sax ah",
     "practiceWrongAnswers": "Jawaabo qaldan",
     "practiceHints": "Tilmaamo",
-    "practiceXpOfPossible": "{earned} oo ah {possible} XP"
+    "practiceXpOfPossible": "{earned} oo ah {possible} XP",
+    "practiceCorrectMeanings": "Macnayaasha saxda ah",
+    "practiceEmojisChosen": "Emojis-ka la doortay",
+    "practiceCorrectListening": "Dhageysiga saxda ah",
+    "practiceCorrectSpeaking": "Ku hadalka saxda ah",
+    "practiceOtherWordsSpoken": "Erayada kale ee la yiri",
+    "practiceCorrectGrammar": "Naxwaha saxda ah",
+    "practiceMistakesCorrected": "Qaladyada la saxay"
 }

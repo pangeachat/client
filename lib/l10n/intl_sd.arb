@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-31 13:32:59.294212",
+    "@@last_modified": "2026-12-31 14:43:37.290687",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "صحيح جواب",
     "practiceWrongAnswers": "غلط جواب",
     "practiceHints": "ھنٽس",
-    "practiceXpOfPossible": "{possible} XP مان {earned}"
+    "practiceXpOfPossible": "{possible} XP مان {earned}",
+    "practiceCorrectMeanings": "صحيح مطلب",
+    "practiceEmojisChosen": "چونڊيل ايموجي",
+    "practiceCorrectListening": "صحيح ٻڌڻ",
+    "practiceCorrectSpeaking": "صحيح ڳالهائڻ",
+    "practiceOtherWordsSpoken": "ٻيا ڳالهائيندڙ لفظ",
+    "practiceCorrectGrammar": "صحيح گرامر",
+    "practiceMistakesCorrected": "درست ڪيل غلطيون"
 }

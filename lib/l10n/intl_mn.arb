@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-31 13:32:57.619050",
+    "@@last_modified": "2026-12-31 14:43:35.014182",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Зөв хариултууд",
     "practiceWrongAnswers": "Буруу хариултууд",
     "practiceHints": "Зөвлөмжүүд",
-    "practiceXpOfPossible": "{possible} XP-ээс {earned}"
+    "practiceXpOfPossible": "{possible} XP-ээс {earned}",
+    "practiceCorrectMeanings": "Зөв утга",
+    "practiceEmojisChosen": "Сонгосон эможи",
+    "practiceCorrectListening": "Зөв сонсох",
+    "practiceCorrectSpeaking": "Зөв ярих",
+    "practiceOtherWordsSpoken": "Бусад хэлсэн үгс",
+    "practiceCorrectGrammar": "Зөв дүрэм",
+    "practiceMistakesCorrected": "Зассан алдаа"
 }

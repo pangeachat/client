@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-31 13:32:57.096565",
+    "@@last_modified": "2026-12-31 14:43:34.432963",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Riechteg Äntwerten",
     "practiceWrongAnswers": "Falsch Äntwerten",
     "practiceHints": "Hiweiser",
-    "practiceXpOfPossible": "{earned} vun {possible} XP"
+    "practiceXpOfPossible": "{earned} vun {possible} XP",
+    "practiceCorrectMeanings": "Korrekt Bedeitungen",
+    "practiceEmojisChosen": "Emojis ausgewielt",
+    "practiceCorrectListening": "Nolauschteren ass richteg",
+    "practiceCorrectSpeaking": "Schwätzen ass richteg",
+    "practiceOtherWordsSpoken": "Aner Wierder geschwat",
+    "practiceCorrectGrammar": "Korrekt Grammaire",
+    "practiceMistakesCorrected": "Feeler korrigéiert"
 }

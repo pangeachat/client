@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:52.108438",
+    "@@last_modified": "2026-12-31 14:43:28.477423",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10742,5 +10742,12 @@
     "practiceRightAnswers": "সঠিক উত্তর",
     "practiceWrongAnswers": "ভুল উত্তর",
     "practiceHints": "ইঙ্গিত",
-    "practiceXpOfPossible": "{possible} XP এর মধ্যে {earned}"
+    "practiceXpOfPossible": "{possible} XP এর মধ্যে {earned}",
+    "practiceCorrectMeanings": "সঠিক অর্থ",
+    "practiceEmojisChosen": "বাছাই করা ইমোজি",
+    "practiceCorrectListening": "সঠিক শোনা",
+    "practiceCorrectSpeaking": "সঠিক বলা",
+    "practiceOtherWordsSpoken": "অন্যান্য শব্দ বলা হয়েছে",
+    "practiceCorrectGrammar": "সঠিক ব্যাকরণ",
+    "practiceMistakesCorrected": "সংশোধন করা ভুল"
 }

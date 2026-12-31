@@ -3510,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-31 13:32:54.196722",
+    "@@last_modified": "2026-12-31 14:43:31.165786",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10131,5 +10131,12 @@
     "practiceRightAnswers": "Freagraí cearta",
     "practiceWrongAnswers": "Freagraí míchearta",
     "practiceHints": "Leideanna",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Bríonna cearta",
+    "practiceEmojisChosen": "Straoiseoga roghnaithe",
+    "practiceCorrectListening": "Éisteacht cheart",
+    "practiceCorrectSpeaking": "Labhairt cheart",
+    "practiceOtherWordsSpoken": "Focail eile labhartha",
+    "practiceCorrectGrammar": "Gramadach cheart",
+    "practiceMistakesCorrected": "Botúin cheartaithe"
 }

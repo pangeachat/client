@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-31 13:32:59.815111",
+    "@@last_modified": "2026-12-31 14:43:38.287067",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Përgjigje të sakta",
     "practiceWrongAnswers": "Përgjigje të gabuara",
     "practiceHints": "Sugjerime",
-    "practiceXpOfPossible": "{earned} nga {possible} XP"
+    "practiceXpOfPossible": "{earned} nga {possible} XP",
+    "practiceCorrectMeanings": "Kuptimet e sakta",
+    "practiceEmojisChosen": "Emoji të zgjedhura",
+    "practiceCorrectListening": "Dëgjim i saktë",
+    "practiceCorrectSpeaking": "Të folur i saktë",
+    "practiceOtherWordsSpoken": "Fjalë të tjera të folura",
+    "practiceCorrectGrammar": "Gramatikë e saktë",
+    "practiceMistakesCorrected": "Gabime të korrigjuara"
 }

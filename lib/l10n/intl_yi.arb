@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-31 13:33:01.447686",
+    "@@last_modified": "2026-12-31 14:43:40.172779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "ריכטיקע ענטפֿערס",
     "practiceWrongAnswers": "פֿאַלשע ענטפֿערס",
     "practiceHints": "עצות",
-    "practiceXpOfPossible": "{earned} פֿון {possible} XP"
+    "practiceXpOfPossible": "{earned} פֿון {possible} XP",
+    "practiceCorrectMeanings": "ריכטיקע באַדייטונגען",
+    "practiceEmojisChosen": "עמאָדזשיס אויסגעקליבן",
+    "practiceCorrectListening": "ריכטיק צוהערן",
+    "practiceCorrectSpeaking": "ריכטיק רעדן",
+    "practiceOtherWordsSpoken": "אַנדערע ווערטער גערעדט",
+    "practiceCorrectGrammar": "ריכטיקע גראַמאַטיק",
+    "practiceMistakesCorrected": "פֿעלערן פֿאַרריכטעט"
 }

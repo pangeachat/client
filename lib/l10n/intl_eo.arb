@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:53.259547",
+    "@@last_modified": "2026-12-31 14:43:30.013913",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11059,5 +11059,12 @@
     "practiceRightAnswers": "Ĝustaj respondoj",
     "practiceWrongAnswers": "Malgustaj respondoj",
     "practiceHints": "Sugestoj",
-    "practiceXpOfPossible": "{earned} el {possible} SP"
+    "practiceXpOfPossible": "{earned} el {possible} SP",
+    "practiceCorrectMeanings": "Ĝustaj signifoj",
+    "practiceEmojisChosen": "Elektitaj emojioj",
+    "practiceCorrectListening": "Ĝusta aŭskultado",
+    "practiceCorrectSpeaking": "Ĝusta parolado",
+    "practiceOtherWordsSpoken": "Aliaj vortoj parolitaj",
+    "practiceCorrectGrammar": "Ĝusta gramatiko",
+    "practiceMistakesCorrected": "Korektitaj eraroj"
 }

@@ -3050,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-31 13:33:00.663641",
+    "@@last_modified": "2026-12-31 14:43:39.128654",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10746,5 +10746,12 @@
     "practiceRightAnswers": "คำตอบที่ถูกต้อง",
     "practiceWrongAnswers": "คำตอบที่ผิด",
     "practiceHints": "คำใบ้",
-    "practiceXpOfPossible": "{earned} จาก {possible} XP"
+    "practiceXpOfPossible": "{earned} จาก {possible} XP",
+    "practiceCorrectMeanings": "ความหมายที่ถูกต้อง",
+    "practiceEmojisChosen": "อิโมจิที่เลือก",
+    "practiceCorrectListening": "การฟังที่ถูกต้อง",
+    "practiceCorrectSpeaking": "การพูดที่ถูกต้อง",
+    "practiceOtherWordsSpoken": "คำอื่น ๆ ที่พูด",
+    "practiceCorrectGrammar": "ไวยากรณ์ที่ถูกต้อง",
+    "practiceMistakesCorrected": "ข้อผิดพลาดที่แก้ไขแล้ว"
 }

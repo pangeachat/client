@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-31 13:32:58.010902",
+    "@@last_modified": "2026-12-31 14:43:35.545700",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "চুম্বা পাউখুমশিং",
     "practiceWrongAnswers": "লানবা পাউখুমশিং",
     "practiceHints": "হিন্টশিং",
-    "practiceXpOfPossible": "{possible} XP দগী {earned}"
+    "practiceXpOfPossible": "{possible} XP দগী {earned}",
+    "practiceCorrectMeanings": "अर्थশিং অদু চুনব",
+    "practiceEmojisChosen": "ইমোজিশিং খনখ্রে",
+    "practiceCorrectListening": "চুনব তাশিনবা",
+    "practiceCorrectSpeaking": "চুনব ঙাংবা",
+    "practiceOtherWordsSpoken": "অতোপ্পা ৱাহৈশিং ঙাংখ্রে",
+    "practiceCorrectGrammar": "চুনব ব্যাকরণ",
+    "practiceMistakesCorrected": "লানফমশিং শেমদোকখ্রে"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-31 13:32:55.911404",
+    "@@last_modified": "2026-12-31 14:43:33.189612",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Wangsulan bener",
     "practiceWrongAnswers": "Wangsulan salah",
     "practiceHints": "Pitulung",
-    "practiceXpOfPossible": "{earned} saka {possible} XP"
+    "practiceXpOfPossible": "{earned} saka {possible} XP",
+    "practiceCorrectMeanings": "Teges sing bener",
+    "practiceEmojisChosen": "Emoji sing dipilih",
+    "practiceCorrectListening": "Ngrungokake sing bener",
+    "practiceCorrectSpeaking": "Ngomong sing bener",
+    "practiceOtherWordsSpoken": "Tembung liyane sing diucapake",
+    "practiceCorrectGrammar": "Tata basa sing bener",
+    "practiceMistakesCorrected": "Kesalahan sing wis dibenerake"
 }

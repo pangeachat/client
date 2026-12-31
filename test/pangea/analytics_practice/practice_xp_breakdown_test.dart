@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_xp_breakdown.dart';
@@ -13,9 +14,12 @@ void main() {
   setUpAll(() async => l10n = await SyncL10n.delegates());
 
   const earned = PracticeSessionXp(
-    answers: 40,
-    wrongAnswers: -3,
-    hints: -4,
+    right: {
+      ConstructUseTypeEnum.corLA: (count: 2, xp: 10),
+      ConstructUseTypeEnum.corLM: (count: 6, xp: 30),
+    },
+    wrongAnswers: (count: 3, xp: -3),
+    hints: (count: 4, xp: -4),
     accuracyBonus: 0,
     speedBonus: 8,
     possible: 56,
@@ -51,10 +55,15 @@ void main() {
 
     // The first line has counted and the later ones have not.
     await tester.pump(PracticeXpBreakdown.perLine);
-    expect(find.text('+ 40'), findsOneWidget);
-    expect(find.text('40 of 56 XP'), findsOneWidget);
+    expect(find.text('Correct meanings × 6'), findsOneWidget);
+    expect(find.text('+ 30'), findsOneWidget);
+    expect(find.text('30 of 56 XP'), findsOneWidget);
 
     await tester.pumpAndSettle();
+    expect(find.text('Correct listening × 2'), findsOneWidget);
+    expect(find.text('+ 10'), findsOneWidget);
+    expect(find.text('Wrong answers × 3'), findsOneWidget);
+    expect(find.text('Hints × 4'), findsOneWidget);
     expect(find.text('− 3'), findsOneWidget);
     expect(find.text('− 4'), findsOneWidget);
     expect(find.text('Accuracy: 75%'), findsOneWidget);
@@ -85,9 +94,9 @@ void main() {
     await tester.pumpWidget(
       page(
         const PracticeSessionXp(
-          answers: 10,
-          wrongAnswers: 0,
-          hints: 0,
+          right: {ConstructUseTypeEnum.corLM: (count: 2, xp: 10)},
+          wrongAnswers: (count: 0, xp: 0),
+          hints: (count: 0, xp: 0),
           accuracyBonus: 2,
           speedBonus: 2,
           possible: 14,
@@ -96,9 +105,33 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('Wrong answers'), findsNothing);
-    expect(find.text('Hints'), findsNothing);
+    expect(find.textContaining('Wrong answers'), findsNothing);
+    expect(find.textContaining('Hints'), findsNothing);
     expect(find.text('14 of 14 XP'), findsOneWidget);
+  });
+
+  testWidgets('a kind with no line of its own still adds up to the total', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      page(
+        const PracticeSessionXp(
+          right: {
+            ConstructUseTypeEnum.corLM: (count: 1, xp: 5),
+            ConstructUseTypeEnum.corPA: (count: 2, xp: 10),
+          },
+          wrongAnswers: (count: 0, xp: 0),
+          hints: (count: 0, xp: 0),
+          accuracyBonus: 0,
+          speedBonus: 0,
+          possible: 21,
+        ),
+        still: true,
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Right answers × 2'), findsOneWidget);
+    expect(find.text('15 of 21 XP'), findsOneWidget);
   });
 
   testWidgets('shows no figure when measuring failed', (tester) async {

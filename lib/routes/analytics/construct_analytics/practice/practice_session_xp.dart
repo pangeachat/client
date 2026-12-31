@@ -6,19 +6,25 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 
+/// How many times something happened in a session, and the XP it came to. The
+/// XP can be less than the count suggests: a word at its flower cap earns no
+/// more.
+typedef PracticeXpSource = ({int count, int xp});
+
 /// What a finished practice session's XP did, read back from the learner's
 /// analytics by the rules the Mission meters read it by, rather than summed
 /// from the answers: XP past a word's flower cap counts nowhere, and a
 /// read-aloud item pays words outside the Mission's list (#9633).
 class PracticeSessionXp {
-  /// XP from right answers, each at least 0.
-  final int answers;
+  /// Right answers by the use each was recorded as, which says what kind of
+  /// exercise it was. Reading aloud also records the other words it heard.
+  final Map<ConstructUseTypeEnum, PracticeXpSource> right;
 
-  /// XP wrong answers took off, 0 or less.
-  final int wrongAnswers;
+  /// The XP is 0 or less.
+  final PracticeXpSource wrongAnswers;
 
-  /// XP hints took off, 0 or less.
-  final int hints;
+  /// The XP is 0 or less.
+  final PracticeXpSource hints;
 
   final int accuracyBonus;
   final int speedBonus;
@@ -37,10 +43,14 @@ class PracticeSessionXp {
   /// XP the session's uses earned within each word's flower cap: the sum of
   /// the sources above.
   int get counted =>
-      answers + wrongAnswers + hints + accuracyBonus + speedBonus;
+      right.values.fold<int>(0, (sum, source) => sum + source.xp) +
+      wrongAnswers.xp +
+      hints.xp +
+      accuracyBonus +
+      speedBonus;
 
   const PracticeSessionXp({
-    required this.answers,
+    required this.right,
     required this.wrongAnswers,
     required this.hints,
     required this.accuracyBonus,
@@ -89,21 +99,18 @@ class PracticeSessionXp {
       counted.add(use);
     }
 
-    var answers = 0;
-    var wrong = 0;
-    var hints = 0;
-    var bonuses = 0;
-    for (final use in counted) {
-      if (use.useType == ConstructUseTypeEnum.bonus) {
-        bonuses += use.xp;
-      } else if (use.useType == ConstructUseTypeEnum.hint) {
-        hints += use.xp;
-      } else if (use.xp < 0) {
-        wrong += use.xp;
-      } else {
-        answers += use.xp;
-      }
-    }
+    // Everything the session did is counted, and only what the learner's
+    // analytics kept adds XP.
+    PracticeXpSource source(bool Function(OneConstructUse) test) => (
+      count: sessionUses.where(test).length,
+      xp: counted.where(test).fold<int>(0, (sum, use) => sum + use.xp),
+    );
+    bool isHint(OneConstructUse use) =>
+        use.useType == ConstructUseTypeEnum.hint;
+    bool isBonus(OneConstructUse use) =>
+        use.useType == ConstructUseTypeEnum.bonus;
+    bool isRight(OneConstructUse use) => use.xp > 0 && !isBonus(use);
+    final bonuses = source(isBonus).xp;
     // The two bonuses are recorded as the same uses, so where both were
     // earned they share what counted.
     final speed = !speedBonus
@@ -115,10 +122,9 @@ class PracticeSessionXp {
     // A right answer that did not count is one past its word's cap; below the
     // cap, it is of a word that earns nothing, which could not have paid.
     final countedKeys = counted.map(_key).toSet();
-    final right = sessionUses.where(
+    final payable = sessionUses.where(
       (use) =>
-          use.xp > 0 &&
-          use.useType != ConstructUseTypeEnum.bonus &&
+          isRight(use) &&
           (countedKeys.contains(_key(use)) ||
               (wordXp[use.identifier.string] ?? 0) >= kXpForFlower),
     );
@@ -133,12 +139,18 @@ class PracticeSessionXp {
       missionGain = missionPractice(learnerUses) - missionPractice(others);
     }
     return PracticeSessionXp(
-      answers: answers,
-      wrongAnswers: wrong,
-      hints: hints,
+      right: {
+        for (final type in {
+          for (final use in sessionUses)
+            if (isRight(use)) use.useType,
+        })
+          type: source((use) => isRight(use) && use.useType == type),
+      },
+      wrongAnswers: source((use) => use.xp < 0 && !isHint(use)),
+      hints: source(isHint),
       accuracyBonus: bonuses - speed,
       speedBonus: speed,
-      possible: _perfectXp([...right, ...missedUses], before: others),
+      possible: _perfectXp([...payable, ...missedUses], before: others),
       missionGain: missionGain,
     );
   }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:33:01.763607",
+    "@@last_modified": "2026-12-31 14:43:40.098668",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10226,5 +10226,12 @@
     "practiceRightAnswers": "答對",
     "practiceWrongAnswers": "答錯",
     "practiceHints": "提示",
-    "practiceXpOfPossible": "獲得 {earned} 經驗值 (共 {possible})"
+    "practiceXpOfPossible": "獲得 {earned} 經驗值 (共 {possible})",
+    "practiceCorrectMeanings": "正確含義",
+    "practiceEmojisChosen": "選擇的表情符號",
+    "practiceCorrectListening": "正確聽力",
+    "practiceCorrectSpeaking": "正確口說",
+    "practiceOtherWordsSpoken": "說出的其他單字",
+    "practiceCorrectGrammar": "正確文法",
+    "practiceMistakesCorrected": "糾正的錯誤"
 }

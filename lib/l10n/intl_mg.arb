@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-31 13:32:57.079718",
+    "@@last_modified": "2026-12-31 14:43:34.680447",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Valiny marina",
     "practiceWrongAnswers": "Valiny diso",
     "practiceHints": "Fanoroana",
-    "practiceXpOfPossible": "{earned} amin'ny {possible} XP"
+    "practiceXpOfPossible": "{earned} amin'ny {possible} XP",
+    "practiceCorrectMeanings": "Heviny marina",
+    "practiceEmojisChosen": "Emojis voafidy",
+    "practiceCorrectListening": "Fihainoana marina",
+    "practiceCorrectSpeaking": "Fitenenana marina",
+    "practiceOtherWordsSpoken": "Teny hafa voalaza",
+    "practiceCorrectGrammar": "Fitsipiky ny teny marina",
+    "practiceMistakesCorrected": "Hadisoana nitsarana"
 }

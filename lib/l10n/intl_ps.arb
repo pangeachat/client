@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-31 13:32:58.781729",
+    "@@last_modified": "2026-12-31 14:43:36.815377",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "سم ځوابونه",
     "practiceWrongAnswers": "غلط ځوابونه",
     "practiceHints": "اشارې",
-    "practiceXpOfPossible": "د {possible} XP څخه {earned}"
+    "practiceXpOfPossible": "د {possible} XP څخه {earned}",
+    "practiceCorrectMeanings": "سم معنی",
+    "practiceEmojisChosen": "غوره شوي ایموجي",
+    "practiceCorrectListening": "سم اوریدل",
+    "practiceCorrectSpeaking": "سم خبرې کول",
+    "practiceOtherWordsSpoken": "نورې ویل شوې کلمې",
+    "practiceCorrectGrammar": "سمه ګرامر",
+    "practiceMistakesCorrected": "سمې شوې تېروتنې"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-31 13:32:57.754194",
+    "@@last_modified": "2026-12-31 14:43:35.261557",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "बरोबर उत्तरे",
     "practiceWrongAnswers": "चुकीची उत्तरे",
     "practiceHints": "इशारे",
-    "practiceXpOfPossible": "{possible} पैकी {earned} XP"
+    "practiceXpOfPossible": "{possible} पैकी {earned} XP",
+    "practiceCorrectMeanings": "योग्य अर्थ",
+    "practiceEmojisChosen": "निवडलेले इमोजी",
+    "practiceCorrectListening": "योग्य ऐकणे",
+    "practiceCorrectSpeaking": "योग्य बोलणे",
+    "practiceOtherWordsSpoken": "इतर शब्द बोलले",
+    "practiceCorrectGrammar": "योग्य व्याकरण",
+    "practiceMistakesCorrected": "दुरुस्त केलेल्या चुका"
 }

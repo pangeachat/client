@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-31 13:33:00.666616",
+    "@@last_modified": "2026-12-31 14:43:39.000938",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Ҷавобҳои дуруст",
     "practiceWrongAnswers": "Ҷавобҳои нодуруст",
     "practiceHints": "Ишораҳо",
-    "practiceXpOfPossible": "{earned} аз {possible} XP"
+    "practiceXpOfPossible": "{earned} аз {possible} XP",
+    "practiceCorrectMeanings": "Маъноҳои дуруст",
+    "practiceEmojisChosen": "Эмодзиҳои интихобшуда",
+    "practiceCorrectListening": "Гӯш кардани дуруст",
+    "practiceCorrectSpeaking": "Суханронии дуруст",
+    "practiceOtherWordsSpoken": "Калимаҳои дигар гуфта шуданд",
+    "practiceCorrectGrammar": "Грамматикаи дуруст",
+    "practiceMistakesCorrected": "Хатогиҳо ислоҳ карда шуданд"
 }

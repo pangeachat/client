@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-31 13:32:53.354698",
+    "@@last_modified": "2026-12-31 14:43:29.831416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Atebion cywir",
     "practiceWrongAnswers": "Atebion anghywir",
     "practiceHints": "Awgrymiadau",
-    "practiceXpOfPossible": "{earned} o {possible} pwynt profiad"
+    "practiceXpOfPossible": "{earned} o {possible} pwynt profiad",
+    "practiceCorrectMeanings": "Ystyron cywir",
+    "practiceEmojisChosen": "Emojis a ddewiswyd",
+    "practiceCorrectListening": "Gwrando cywir",
+    "practiceCorrectSpeaking": "Siarad cywir",
+    "practiceOtherWordsSpoken": "Geiriau eraill a siaredwyd",
+    "practiceCorrectGrammar": "Gramadeg cywir",
+    "practiceMistakesCorrected": "Camgymeriadau a gywirwyd"
 }

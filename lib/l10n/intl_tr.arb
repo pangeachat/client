@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-31 13:33:00.733908",
+    "@@last_modified": "2026-12-31 14:43:39.204267",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10418,5 +10418,12 @@
     "practiceRightAnswers": "Doğru cevaplar",
     "practiceWrongAnswers": "Yanlış cevaplar",
     "practiceHints": "İpuçları",
-    "practiceXpOfPossible": "{possible} XP'den {earned}"
+    "practiceXpOfPossible": "{possible} XP'den {earned}",
+    "practiceCorrectMeanings": "Doğru anlamlar",
+    "practiceEmojisChosen": "Seçilen emojiler",
+    "practiceCorrectListening": "Doğru dinleme",
+    "practiceCorrectSpeaking": "Doğru konuşma",
+    "practiceOtherWordsSpoken": "Söylenen diğer kelimeler",
+    "practiceCorrectGrammar": "Doğru dil bilgisi",
+    "practiceMistakesCorrected": "Düzeltilen hatalar"
 }

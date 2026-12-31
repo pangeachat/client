@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:55.338558",
+    "@@last_modified": "2026-12-31 14:43:32.276332",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10193,5 +10193,12 @@
     "practiceRightAnswers": "Jawaban benar",
     "practiceWrongAnswers": "Jawaban salah",
     "practiceHints": "Petunjuk",
-    "practiceXpOfPossible": "{earned} dari {possible} XP"
+    "practiceXpOfPossible": "{earned} dari {possible} XP",
+    "practiceCorrectMeanings": "Makna yang benar",
+    "practiceEmojisChosen": "Emoji yang dipilih",
+    "practiceCorrectListening": "Mendengarkan dengan benar",
+    "practiceCorrectSpeaking": "Berbicara dengan benar",
+    "practiceOtherWordsSpoken": "Kata lain yang diucapkan",
+    "practiceCorrectGrammar": "Tata bahasa yang benar",
+    "practiceMistakesCorrected": "Kesalahan yang diperbaiki"
 }

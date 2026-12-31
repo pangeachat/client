@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-31 13:32:58.512660",
+    "@@last_modified": "2026-12-31 14:43:36.335196",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Mayankho olondola",
     "practiceWrongAnswers": "Mayankho olakwika",
     "practiceHints": "Zithandizo",
-    "practiceXpOfPossible": "{earned} pa {possible} XP"
+    "practiceXpOfPossible": "{earned} pa {possible} XP",
+    "practiceCorrectMeanings": "Matanthauzo olondola",
+    "practiceEmojisChosen": "Ma emoji osankhidwa",
+    "practiceCorrectListening": "Kumvetsera kolondola",
+    "practiceCorrectSpeaking": "Kulankhula kolondola",
+    "practiceOtherWordsSpoken": "Mawu ena olankhulidwa",
+    "practiceCorrectGrammar": "Galamala yolondola",
+    "practiceMistakesCorrected": "Zolakwika zokonzedwa"
 }

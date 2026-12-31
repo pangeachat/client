@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-31 13:32:58.085618",
+    "@@last_modified": "2026-12-31 14:43:36.289453",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "မှန်ကန်သောအဖြေများ",
     "practiceWrongAnswers": "မှားယွင်းသောအဖြေများ",
     "practiceHints": "အရိပ်အမြွက်များ",
-    "practiceXpOfPossible": "{possible} XP မှ {earned} ရရှိသည်"
+    "practiceXpOfPossible": "{possible} XP မှ {earned} ရရှိသည်",
+    "practiceCorrectMeanings": "မှန်ကန်သော အဓိပ္ပါယ်များ",
+    "practiceEmojisChosen": "ရွေးချယ်ထားသော အီမိုဂျီများ",
+    "practiceCorrectListening": "နားထောင်မှု မှန်ကန်ခြင်း",
+    "practiceCorrectSpeaking": "ပြောဆိုမှု မှန်ကန်ခြင်း",
+    "practiceOtherWordsSpoken": "ပြောဆိုခဲ့သော အခြားစကားလုံးများ",
+    "practiceCorrectGrammar": "မှန်ကန်သော သဒ္ဒါ",
+    "practiceMistakesCorrected": "ပြင်ဆင်ပြီးသော အမှားများ"
 }

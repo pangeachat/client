@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-31 13:32:55.703052",
+    "@@last_modified": "2026-12-31 14:43:33.071111",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10883,5 +10883,12 @@
     "practiceRightAnswers": "正解",
     "practiceWrongAnswers": "不正解",
     "practiceHints": "ヒント",
-    "practiceXpOfPossible": "{possible} XP中{earned}を獲得"
+    "practiceXpOfPossible": "{possible} XP中{earned}を獲得",
+    "practiceCorrectMeanings": "意味の正しさ",
+    "practiceEmojisChosen": "選択された絵文字",
+    "practiceCorrectListening": "聞き取りの正しさ",
+    "practiceCorrectSpeaking": "発話の正しさ",
+    "practiceOtherWordsSpoken": "その他の発話",
+    "practiceCorrectGrammar": "文法の正しさ",
+    "practiceMistakesCorrected": "修正された間違い"
 }

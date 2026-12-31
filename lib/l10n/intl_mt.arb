@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-31 13:32:57.931640",
+    "@@last_modified": "2026-12-31 14:43:35.698250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Tweġibiet korretti",
     "practiceWrongAnswers": "Tweġibiet żbaljati",
     "practiceHints": "Ħjiel",
-    "practiceXpOfPossible": "{earned} minn {possible} XP"
+    "practiceXpOfPossible": "{earned} minn {possible} XP",
+    "practiceCorrectMeanings": "Tifsiriet korretti",
+    "practiceEmojisChosen": "Emojis magħżula",
+    "practiceCorrectListening": "Smigħ korrett",
+    "practiceCorrectSpeaking": "Taħdit korrett",
+    "practiceOtherWordsSpoken": "Kliem ieħor mitkellem",
+    "practiceCorrectGrammar": "Grammatika korretta",
+    "practiceMistakesCorrected": "Żbalji kkoreġuti"
 }

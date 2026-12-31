@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-31 13:32:54.178401",
+    "@@last_modified": "2026-12-31 14:43:31.319562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Freagairtean ceart",
     "practiceWrongAnswers": "Freagairtean ceàrr",
     "practiceHints": "Sanas",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Ciall cheart",
+    "practiceEmojisChosen": "Emoji taghte",
+    "practiceCorrectListening": "Èisteachd cheart",
+    "practiceCorrectSpeaking": "Bruidhinn cheart",
+    "practiceOtherWordsSpoken": "Faclan eile air an labhairt",
+    "practiceCorrectGrammar": "Gràmar ceart",
+    "practiceMistakesCorrected": "Mearachdan air an ceartachadh"
 }

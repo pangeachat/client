@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-31 13:32:52.346865",
+    "@@last_modified": "2026-12-31 14:43:28.990537",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "ትክክለኛ መልሶች",
     "practiceWrongAnswers": "የተሳሳቱ መልሶች",
     "practiceHints": "ፍንጮች",
-    "practiceXpOfPossible": "ከ{possible} XP {earned}"
+    "practiceXpOfPossible": "ከ{possible} XP {earned}",
+    "practiceCorrectMeanings": "ትክክለኛ ትርጉሞች",
+    "practiceEmojisChosen": "የተመረጡ ኢሞጂዎች",
+    "practiceCorrectListening": "ትክክለኛ ማዳመጥ",
+    "practiceCorrectSpeaking": "ትክክለኛ መናገር",
+    "practiceOtherWordsSpoken": "ሌሎች የተነገሩ ቃላት",
+    "practiceCorrectGrammar": "ትክክለኛ ሰዋስው",
+    "practiceMistakesCorrected": "የተስተካከሉ ስህተቶች"
 }

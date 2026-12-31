@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-31 13:32:58.541051",
+    "@@last_modified": "2026-12-31 14:43:36.559995",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10205,5 +10205,12 @@
     "practiceRightAnswers": "Poprawne odpowiedzi",
     "practiceWrongAnswers": "Błędne odpowiedzi",
     "practiceHints": "Podpowiedzi",
-    "practiceXpOfPossible": "{earned} z {possible} PD"
+    "practiceXpOfPossible": "{earned} z {possible} PD",
+    "practiceCorrectMeanings": "Poprawne znaczenia",
+    "practiceEmojisChosen": "Wybrane emoji",
+    "practiceCorrectListening": "Poprawne słuchanie",
+    "practiceCorrectSpeaking": "Poprawne mówienie",
+    "practiceOtherWordsSpoken": "Inne wypowiedziane słowa",
+    "practiceCorrectGrammar": "Poprawna gramatyka",
+    "practiceMistakesCorrected": "Poprawione błędy"
 }

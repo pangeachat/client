@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-31 13:32:59.728360",
+    "@@last_modified": "2026-12-31 14:43:37.620555",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Tali sa'o",
     "practiceWrongAnswers": "Tali sese",
     "practiceHints": "Fa'ailo",
-    "practiceXpOfPossible": "{earned} o le {possible} XP"
+    "practiceXpOfPossible": "{earned} o le {possible} XP",
+    "practiceCorrectMeanings": "Uiga saʻo",
+    "practiceEmojisChosen": "Emojis filifilia",
+    "practiceCorrectListening": "Faʻalogo saʻo",
+    "practiceCorrectSpeaking": "Tautala saʻo",
+    "practiceOtherWordsSpoken": "Isi upu na tautalagia",
+    "practiceCorrectGrammar": "Kalama saʻo",
+    "practiceMistakesCorrected": "Mea sese na faʻasaʻo"
 }

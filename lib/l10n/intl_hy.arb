@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-31 13:32:55.087788",
+    "@@last_modified": "2026-12-31 14:43:32.571625",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Ճիշտ պատասխաններ",
     "practiceWrongAnswers": "Սխալ պատասխաններ",
     "practiceHints": "Հուշումներ",
-    "practiceXpOfPossible": "{earned} / {possible} XP"
+    "practiceXpOfPossible": "{earned} / {possible} XP",
+    "practiceCorrectMeanings": "Ճիշտ իմաստներ",
+    "practiceEmojisChosen": "Ընտրված էմոջիներ",
+    "practiceCorrectListening": "Ճիշտ ունկնդրում",
+    "practiceCorrectSpeaking": "Ճիշտ խոսելաոճ",
+    "practiceOtherWordsSpoken": "Այլ արտասանված բառեր",
+    "practiceCorrectGrammar": "Ճիշտ քերականություն",
+    "practiceMistakesCorrected": "Ուղղված սխալներ"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:57.900188",
+    "@@last_modified": "2026-12-31 14:43:35.734423",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10177,5 +10177,12 @@
     "practiceRightAnswers": "Riktige svar",
     "practiceWrongAnswers": "Gale svar",
     "practiceHints": "Hint",
-    "practiceXpOfPossible": "{earned} av {possible} XP"
+    "practiceXpOfPossible": "{earned} av {possible} XP",
+    "practiceCorrectMeanings": "Riktige betydninger",
+    "practiceEmojisChosen": "Valgte emojier",
+    "practiceCorrectListening": "Riktig lytting",
+    "practiceCorrectSpeaking": "Riktig tale",
+    "practiceOtherWordsSpoken": "Andre ord sagt",
+    "practiceCorrectGrammar": "Riktig grammatikk",
+    "practiceMistakesCorrected": "Rettede feil"
 }

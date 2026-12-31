@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-31 13:32:56.812646",
+    "@@last_modified": "2026-12-31 14:43:34.155338",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "ຄຳຕອບທີ່ຖືກຕ້ອງ",
     "practiceWrongAnswers": "ຄຳຕອບທີ່ຜິດ",
     "practiceHints": "ຄຳແນະນຳ",
-    "practiceXpOfPossible": "{earned} ໃນ {possible} XP"
+    "practiceXpOfPossible": "{earned} ໃນ {possible} XP",
+    "practiceCorrectMeanings": "ຄວາມໝາຍທີ່ຖືກຕ້ອງ",
+    "practiceEmojisChosen": "ອີໂມຈິທີ່ເລືອກ",
+    "practiceCorrectListening": "ການຟັງທີ່ຖືກຕ້ອງ",
+    "practiceCorrectSpeaking": "ການເວົ້າທີ່ຖືກຕ້ອງ",
+    "practiceOtherWordsSpoken": "ຄຳສັບອື່ນໆທີ່ເວົ້າ",
+    "practiceCorrectGrammar": "ໄວຍາກອນທີ່ຖືກຕ້ອງ",
+    "practiceMistakesCorrected": "ຂໍ້ຜິດພາດທີ່ຖືກແກ້ໄຂ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-31 13:32:57.592291",
+    "@@last_modified": "2026-12-31 14:43:35.085136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Jawapan betul",
     "practiceWrongAnswers": "Jawapan salah",
     "practiceHints": "Pembayang",
-    "practiceXpOfPossible": "{earned} daripada {possible} XP"
+    "practiceXpOfPossible": "{earned} daripada {possible} XP",
+    "practiceCorrectMeanings": "Makna yang betul",
+    "practiceEmojisChosen": "Emoji yang dipilih",
+    "practiceCorrectListening": "Pendengaran yang betul",
+    "practiceCorrectSpeaking": "Pertuturan yang betul",
+    "practiceOtherWordsSpoken": "Perkataan lain yang dituturkan",
+    "practiceCorrectGrammar": "Tatabahasa yang betul",
+    "practiceMistakesCorrected": "Kesilapan diperbetulkan"
 }

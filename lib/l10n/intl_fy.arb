@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-31 13:32:54.115683",
+    "@@last_modified": "2026-12-31 14:43:31.013583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Goede antwurden",
     "practiceWrongAnswers": "Ferkearde antwurden",
     "practiceHints": "Oanwizings",
-    "practiceXpOfPossible": "{earned} fan {possible} XP"
+    "practiceXpOfPossible": "{earned} fan {possible} XP",
+    "practiceCorrectMeanings": "Krekte betsjuttings",
+    "practiceEmojisChosen": "Keazen emoji's",
+    "practiceCorrectListening": "Korrekt harkjen",
+    "practiceCorrectSpeaking": "Korrekt sprekken",
+    "practiceOtherWordsSpoken": "Oare wurden sprutsen",
+    "practiceCorrectGrammar": "Krekte grammatika",
+    "practiceMistakesCorrected": "Fersin ferbettere"
 }

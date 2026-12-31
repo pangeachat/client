@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:32:52.876532",
+    "@@last_modified": "2026-12-31 14:43:29.297290",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10247,5 +10247,12 @@
     "practiceRightAnswers": "Respostes correctes",
     "practiceWrongAnswers": "Respostes incorrectes",
     "practiceHints": "Pistes",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Significats correctes",
+    "practiceEmojisChosen": "Emojis triats",
+    "practiceCorrectListening": "Comprensió oral correcta",
+    "practiceCorrectSpeaking": "Expressió oral correcta",
+    "practiceOtherWordsSpoken": "Altres paraules dites",
+    "practiceCorrectGrammar": "Gramàtica correcta",
+    "practiceMistakesCorrected": "Errors corregits"
 }

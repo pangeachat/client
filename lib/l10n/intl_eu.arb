@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-31 13:32:53.806067",
+    "@@last_modified": "2026-12-31 14:43:30.643413",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10120,5 +10120,12 @@
     "practiceRightAnswers": "Erantzun zuzenak",
     "practiceWrongAnswers": "Erantzun okerrak",
     "practiceHints": "Aholkuak",
-    "practiceXpOfPossible": "{possible} XP-tik {earned}"
+    "practiceXpOfPossible": "{possible} XP-tik {earned}",
+    "practiceCorrectMeanings": "Esanahi zuzenak",
+    "practiceEmojisChosen": "Aukeratutako emojiak",
+    "practiceCorrectListening": "Entzumen zuzena",
+    "practiceCorrectSpeaking": "Hizketa zuzena",
+    "practiceOtherWordsSpoken": "Esandako beste hitz batzuk",
+    "practiceCorrectGrammar": "Gramatika zuzena",
+    "practiceMistakesCorrected": "Zuzendutako akatsak"
 }

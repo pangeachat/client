@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-31 13:32:52.997161",
+    "@@last_modified": "2026-12-31 14:43:29.475676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Risposte ghjuste",
     "practiceWrongAnswers": "Risposte sbagliate",
     "practiceHints": "Aiuti",
-    "practiceXpOfPossible": "{earned} di {possible} XP"
+    "practiceXpOfPossible": "{earned} di {possible} XP",
+    "practiceCorrectMeanings": "Significati curretti",
+    "practiceEmojisChosen": "Emojis scelti",
+    "practiceCorrectListening": "Ascoltu currettu",
+    "practiceCorrectSpeaking": "Parlà currettu",
+    "practiceOtherWordsSpoken": "Altre parolle parlate",
+    "practiceCorrectGrammar": "Grammatica curretta",
+    "practiceMistakesCorrected": "Errori curretti"
 }

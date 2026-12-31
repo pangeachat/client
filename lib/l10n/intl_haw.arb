@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-31 13:32:54.525296",
+    "@@last_modified": "2026-12-31 14:43:31.831838",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Nā pane pololei",
     "practiceWrongAnswers": "Nā pane hewa",
     "practiceHints": "Nā kōkua",
-    "practiceXpOfPossible": "{earned} o {possible} XP"
+    "practiceXpOfPossible": "{earned} o {possible} XP",
+    "practiceCorrectMeanings": "Nā manaʻo pololei",
+    "practiceEmojisChosen": "Nā emoji i koho ʻia",
+    "practiceCorrectListening": "Hoʻolohe pololei",
+    "practiceCorrectSpeaking": "ʻŌlelo pololei",
+    "practiceOtherWordsSpoken": "Nā huaʻōlelo ʻē aʻe i ʻōlelo ʻia",
+    "practiceCorrectGrammar": "Pelekikena pololei",
+    "practiceMistakesCorrected": "Nā hewa i hoʻoponopono ʻia"
 }

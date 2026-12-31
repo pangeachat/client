@@ -142,7 +142,7 @@ void main() {
         accuracy: true,
         speed: true,
       );
-      expect(xp.answers, 10);
+      expect(xp.right[ConstructUseTypeEnum.corLM], (count: 2, xp: 10));
       expect(xp.accuracyBonus, 2);
       expect(xp.speedBonus, 2);
       expect(xp.counted, 14);
@@ -158,13 +158,37 @@ void main() {
         bonus('casa'),
         bonus('perro'),
       ], speed: true);
-      expect(xp.answers, 10);
-      expect(xp.wrongAnswers, -1);
-      expect(xp.hints, -1);
+      expect(xp.right[ConstructUseTypeEnum.corLM], (count: 2, xp: 10));
+      expect(xp.wrongAnswers, (count: 1, xp: -1));
+      expect(xp.hints, (count: 1, xp: -1));
       expect(xp.accuracyBonus, 0);
       expect(xp.speedBonus, 2);
       expect(xp.counted, 10);
       expect(xp.possible, 14);
+    });
+
+    test('right answers are split by the kind of exercise', () {
+      final xp = measure([
+        use('casa', 5),
+        use('perro', 5),
+        use('gato', 5, type: ConstructUseTypeEnum.corLA),
+        use('sol', 3, type: ConstructUseTypeEnum.em),
+      ]);
+      expect(xp.right, {
+        ConstructUseTypeEnum.corLM: (count: 2, xp: 10),
+        ConstructUseTypeEnum.corLA: (count: 1, xp: 5),
+        ConstructUseTypeEnum.em: (count: 1, xp: 3),
+      });
+      expect(xp.counted, 18);
+    });
+
+    test('a right answer past its word\'s cap is counted and adds no XP', () {
+      final casa = use('casa', 5);
+      final xp = PracticeSessionXp.measure(
+        sessionUses: [casa, use('familia', 5)],
+        learnerUses: [casa],
+      );
+      expect(xp.right[ConstructUseTypeEnum.corLM], (count: 2, xp: 5));
     });
 
     test('a missed read counts toward what was possible', () {

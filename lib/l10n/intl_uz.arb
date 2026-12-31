@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-31 13:33:07.968617",
+    "@@last_modified": "2026-12-31 14:43:39.562246",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10124,5 +10124,12 @@
     "practiceRightAnswers": "Toʻgʻri javoblar",
     "practiceWrongAnswers": "Notoʻgʻri javoblar",
     "practiceHints": "Maslahatlar",
-    "practiceXpOfPossible": "{possible} XP dan {earned} XP"
+    "practiceXpOfPossible": "{possible} XP dan {earned} XP",
+    "practiceCorrectMeanings": "Toʻgʻri maʼnolar",
+    "practiceEmojisChosen": "Tanlangan emojilar",
+    "practiceCorrectListening": "Toʻgʻri tinglash",
+    "practiceCorrectSpeaking": "Toʻgʻri gapirish",
+    "practiceOtherWordsSpoken": "Boshqa soʻzlar aytilgan",
+    "practiceCorrectGrammar": "Toʻgʻri grammatika",
+    "practiceMistakesCorrected": "Xatolar tuzatildi"
 }

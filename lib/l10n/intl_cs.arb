@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-31 13:32:53.099740",
+    "@@last_modified": "2026-12-31 14:43:29.606849",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10608,5 +10608,12 @@
     "practiceRightAnswers": "Správné odpovědi",
     "practiceWrongAnswers": "Špatné odpovědi",
     "practiceHints": "Nápovědy",
-    "practiceXpOfPossible": "{earned} z {possible} XP"
+    "practiceXpOfPossible": "{earned} z {possible} XP",
+    "practiceCorrectMeanings": "Správné významy",
+    "practiceEmojisChosen": "Vybrané emotikony",
+    "practiceCorrectListening": "Správný poslech",
+    "practiceCorrectSpeaking": "Správná mluva",
+    "practiceOtherWordsSpoken": "Jiná slova řečena",
+    "practiceCorrectGrammar": "Správná gramatika",
+    "practiceMistakesCorrected": "Opravené chyby"
 }

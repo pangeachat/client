@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 13:33:00.254144",
+    "@@last_modified": "2026-12-31 14:43:38.583307",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10212,5 +10212,12 @@
     "practiceRightAnswers": "சரியான பதில்கள்",
     "practiceWrongAnswers": "தவறான பதில்கள்",
     "practiceHints": "குறிப்புகள்",
-    "practiceXpOfPossible": "{possible} XP இல் {earned}"
+    "practiceXpOfPossible": "{possible} XP இல் {earned}",
+    "practiceCorrectMeanings": "சரியான அர்த்தங்கள்",
+    "practiceEmojisChosen": "தேர்ந்தெடுக்கப்பட்ட ஈமோஜிகள்",
+    "practiceCorrectListening": "சரியான கேட்டல்",
+    "practiceCorrectSpeaking": "சரியான பேசுதல்",
+    "practiceOtherWordsSpoken": "பேசப்பட்ட பிற வார்த்தைகள்",
+    "practiceCorrectGrammar": "சரியான இலக்கணம்",
+    "practiceMistakesCorrected": "திருத்தப்பட்ட தவறுகள்"
 }

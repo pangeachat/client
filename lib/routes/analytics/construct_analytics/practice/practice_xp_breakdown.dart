@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_timer_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 
-/// Where a finished session's XP came from: a line for each source, then the
-/// total out of what the session could have paid. The lines appear one after
+/// Where a finished session's XP came from: a line for each kind of right
+/// answer, for wrong answers, hints and each bonus, then the total out of what the session could have paid. The lines appear one after
 /// another, each counting up to its figure, and the total runs along with them
 /// (Will, 2026-12-31). A hint shows no loss when it is taken, so this is where
 /// its cost is seen.
@@ -31,7 +36,7 @@ class PracticeXpBreakdown extends StatefulWidget {
   });
 
   /// How long one line takes to count.
-  static const Duration perLine = Duration(milliseconds: 600);
+  static const Duration perLine = Duration(milliseconds: 400);
 
   @override
   State<PracticeXpBreakdown> createState() => _PracticeXpBreakdownState();
@@ -76,18 +81,21 @@ class _PracticeXpBreakdownState extends State<PracticeXpBreakdown>
     final l10n = L10n.of(context);
     final xp = widget.xp;
     return [
-      (icon: Icons.check, label: l10n.practiceRightAnswers, xp: xp?.answers),
-      if (xp != null && xp.wrongAnswers != 0)
+      if (xp == null)
+        (icon: Icons.check, label: l10n.practiceRightAnswers, xp: null)
+      else
+        ..._rightLines(l10n, xp),
+      if (xp != null && xp.wrongAnswers.count > 0)
         (
           icon: Icons.close,
-          label: l10n.practiceWrongAnswers,
-          xp: xp.wrongAnswers,
+          label: _times(l10n.practiceWrongAnswers, xp.wrongAnswers.count),
+          xp: xp.wrongAnswers.xp,
         ),
-      if (xp != null && xp.hints != 0)
+      if (xp != null && xp.hints.count > 0)
         (
           icon: Icons.lightbulb_outline,
-          label: l10n.practiceHints,
-          xp: xp.hints,
+          label: _times(l10n.practiceHints, xp.hints.count),
+          xp: xp.hints.xp,
         ),
       (
         icon: Icons.my_location,
@@ -101,6 +109,70 @@ class _PracticeXpBreakdownState extends State<PracticeXpBreakdown>
             '${PracticeTimerWidget.formatTime(widget.elapsedSeconds)}',
         xp: xp?.speedBonus,
       ),
+    ];
+  }
+
+  static String _times(String label, int count) => '$label × $count';
+
+  /// Right answers by kind, in the order the start page lists the kinds. A
+  /// kind with no line of its own shares the last one, so the lines always add
+  /// up to the total.
+  static List<_Line> _rightLines(L10n l10n, PracticeSessionXp xp) {
+    final kinds = <(ConstructUseTypeEnum, IconData, String)>[
+      (
+        ConstructUseTypeEnum.corLM,
+        PracticeStartPage.vocabIcon(PracticeExerciseTypeEnum.lemmaMeaning),
+        l10n.practiceCorrectMeanings,
+      ),
+      (
+        ConstructUseTypeEnum.em,
+        PracticeStartPage.vocabIcon(PracticeExerciseTypeEnum.lemmaEmoji),
+        l10n.practiceEmojisChosen,
+      ),
+      (
+        ConstructUseTypeEnum.corLA,
+        PracticeStartPage.vocabIcon(PracticeExerciseTypeEnum.lemmaAudio),
+        l10n.practiceCorrectListening,
+      ),
+      (
+        ConstructUseTypeEnum.corRA,
+        PracticeStartPage.vocabIcon(PracticeExerciseTypeEnum.readAloud),
+        l10n.practiceCorrectSpeaking,
+      ),
+      (
+        ConstructUseTypeEnum.pvm,
+        Symbols.graphic_eq,
+        l10n.practiceOtherWordsSpoken,
+      ),
+      (
+        ConstructUseTypeEnum.corGC,
+        PracticeStartPage.grammarIcon(PracticeExerciseTypeEnum.grammarCategory),
+        l10n.practiceCorrectGrammar,
+      ),
+      (
+        ConstructUseTypeEnum.corGE,
+        PracticeStartPage.grammarIcon(PracticeExerciseTypeEnum.grammarError),
+        l10n.practiceMistakesCorrected,
+      ),
+    ];
+    final named = {for (final (type, _, _) in kinds) type};
+    var otherCount = 0;
+    var otherXp = 0;
+    for (final MapEntry(:key, :value) in xp.right.entries) {
+      if (named.contains(key)) continue;
+      otherCount += value.count;
+      otherXp += value.xp;
+    }
+    return [
+      for (final (type, icon, label) in kinds)
+        if (xp.right[type] case final source?)
+          (icon: icon, label: _times(label, source.count), xp: source.xp),
+      if (otherCount > 0)
+        (
+          icon: Icons.check,
+          label: _times(l10n.practiceRightAnswers, otherCount),
+          xp: otherXp,
+        ),
     ];
   }
 
@@ -147,7 +219,7 @@ class _PracticeXpBreakdownState extends State<PracticeXpBreakdown>
       alwaysIncludeSemantics: true,
       child: MergeSemantics(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Row(
             spacing: 12.0,
             children: [

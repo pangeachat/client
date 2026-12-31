@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-31 13:32:56.044307",
+    "@@last_modified": "2026-12-31 14:43:33.271262",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Дұрыс жауаптар",
     "practiceWrongAnswers": "Қате жауаптар",
     "practiceHints": "Көмекші сөздер",
-    "practiceXpOfPossible": "{possible} XP ішінен {earned}"
+    "practiceXpOfPossible": "{possible} XP ішінен {earned}",
+    "practiceCorrectMeanings": "Дұрыс мағыналар",
+    "practiceEmojisChosen": "Таңдалған эмодзилер",
+    "practiceCorrectListening": "Дұрыс тыңдау",
+    "practiceCorrectSpeaking": "Дұрыс сөйлеу",
+    "practiceOtherWordsSpoken": "Айтылған басқа сөздер",
+    "practiceCorrectGrammar": "Дұрыс грамматика",
+    "practiceMistakesCorrected": "Түзетілген қателер"
 }

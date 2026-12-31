@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-31 13:32:55.701592",
+    "@@last_modified": "2026-12-31 14:43:33.449845",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Azịza ziri ezi",
     "practiceWrongAnswers": "Azịza na-ezighi ezi",
     "practiceHints": "Ndụmọdụ",
-    "practiceXpOfPossible": "{earned} n'ime {possible} XP"
+    "practiceXpOfPossible": "{earned} n'ime {possible} XP",
+    "practiceCorrectMeanings": "Nkọwa ziri ezi",
+    "practiceEmojisChosen": "Eji emoji ahọpụtara",
+    "practiceCorrectListening": "Ịge ntị ziri ezi",
+    "practiceCorrectSpeaking": "Ịkwu okwu ziri ezi",
+    "practiceOtherWordsSpoken": "Okwu ndị ọzọ ekwuru",
+    "practiceCorrectGrammar": "Ụdaasụsụ ziri ezi",
+    "practiceMistakesCorrected": "Mmejọ edoziri"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-31 13:32:59.397190",
+    "@@last_modified": "2026-12-31 14:43:37.580838",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "නිවැරදි පිළිතුරු",
     "practiceWrongAnswers": "වැරදි පිළිතුරු",
     "practiceHints": "ඉඟි",
-    "practiceXpOfPossible": "{possible} XP වලින් {earned}"
+    "practiceXpOfPossible": "{possible} XP වලින් {earned}",
+    "practiceCorrectMeanings": "නිවැරදි අර්ථයන්",
+    "practiceEmojisChosen": "තෝරාගත් ඉමෝජි",
+    "practiceCorrectListening": "නිවැරදි සවන්දීම",
+    "practiceCorrectSpeaking": "නිවැරදි කථනය",
+    "practiceOtherWordsSpoken": "කතා කළ වෙනත් වචන",
+    "practiceCorrectGrammar": "නිවැරදි ව්‍යාකරණ",
+    "practiceMistakesCorrected": "නිවැරදි කළ වැරදි"
 }

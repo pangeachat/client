@@ -2879,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-31 13:32:52.361762",
+    "@@last_modified": "2026-12-31 14:43:28.920851",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9729,5 +9729,12 @@
     "practiceRightAnswers": "ལན་གསལ་པོ་",
     "practiceWrongAnswers": "ལན་ནོར་འཁྲུལ་",
     "practiceHints": "བསམ་འཆར་",
-    "practiceXpOfPossible": "{possible} XP ནང་ནས་ {earned}"
+    "practiceXpOfPossible": "{possible} XP ནང་ནས་ {earned}",
+    "practiceCorrectMeanings": "ត្រឹមត្រូវ",
+    "practiceEmojisChosen": "Emojis ជ្រើសរើស",
+    "practiceCorrectListening": "ការស្តាប់ត្រឹមត្រូវ",
+    "practiceCorrectSpeaking": "ការនិយាយត្រឹមត្រូវ",
+    "practiceOtherWordsSpoken": "ពាក្យផ្សេងទៀតដែលបាននិយាយ",
+    "practiceCorrectGrammar": "វេយ្យាករណ៍ត្រឹមត្រូវ",
+    "practiceMistakesCorrected": "កំហុសដែលបានកែ"
 }

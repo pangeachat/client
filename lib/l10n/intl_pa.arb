@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-31 13:32:58.629532",
+    "@@last_modified": "2026-12-31 14:43:36.473050",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "ਸਹੀ ਜਵਾਬ",
     "practiceWrongAnswers": "ਗਲਤ ਜਵਾਬ",
     "practiceHints": "ਸੰਕੇਤ",
-    "practiceXpOfPossible": "{possible} XP ਵਿੱਚੋਂ {earned}"
+    "practiceXpOfPossible": "{possible} XP ਵਿੱਚੋਂ {earned}",
+    "practiceCorrectMeanings": "ਸਹੀ ਅਰਥ",
+    "practiceEmojisChosen": "ਚੁਣੇ ਗਏ ਇਮੋਜੀ",
+    "practiceCorrectListening": "ਸਹੀ ਸੁਣਨਾ",
+    "practiceCorrectSpeaking": "ਸਹੀ ਬੋਲਣਾ",
+    "practiceOtherWordsSpoken": "ਬੋਲੇ ਗਏ ਹੋਰ ਸ਼ਬਦ",
+    "practiceCorrectGrammar": "ਸਹੀ ਵਿਆਕਰਨ",
+    "practiceMistakesCorrected": "ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ"
 }

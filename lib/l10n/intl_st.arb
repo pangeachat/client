@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-31 13:33:00.061496",
+    "@@last_modified": "2026-12-31 14:43:38.549056",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Likarabo tse nepahetseng",
     "practiceWrongAnswers": "Likarabo tse fosahetseng",
     "practiceHints": "Litlhahiso",
-    "practiceXpOfPossible": "{earned} ho {possible} XP"
+    "practiceXpOfPossible": "{earned} ho {possible} XP",
+    "practiceCorrectMeanings": "Dikahare tse nepahetseng",
+    "practiceEmojisChosen": "Li-emoji tse khethiloeng",
+    "practiceCorrectListening": "Ho mamela ho nepahetseng",
+    "practiceCorrectSpeaking": "Ho bua ho nepahetseng",
+    "practiceOtherWordsSpoken": "Mantsoe a mang a buuoang",
+    "practiceCorrectGrammar": "Sebopeho-puo se nepahetseng",
+    "practiceMistakesCorrected": "Liphoso tse lokisitsoeng"
 }

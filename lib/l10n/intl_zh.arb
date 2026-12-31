@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-31 13:33:01.653786",
+    "@@last_modified": "2026-12-31 14:43:40.277733",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10120,5 +10120,12 @@
     "practiceRightAnswers": "正确答案",
     "practiceWrongAnswers": "错误答案",
     "practiceHints": "提示",
-    "practiceXpOfPossible": "{possible}经验值中的{earned}点"
+    "practiceXpOfPossible": "{possible}经验值中的{earned}点",
+    "practiceCorrectMeanings": "正确含义",
+    "practiceEmojisChosen": "选择的表情符号",
+    "practiceCorrectListening": "听力正确",
+    "practiceCorrectSpeaking": "口语正确",
+    "practiceOtherWordsSpoken": "其他口语单词",
+    "practiceCorrectGrammar": "语法正确",
+    "practiceMistakesCorrected": "纠正的错误"
 }

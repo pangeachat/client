@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-31 13:32:57.376519",
+    "@@last_modified": "2026-12-31 14:43:34.981267",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Ngā whakautu tika",
     "practiceWrongAnswers": "Ngā whakautu hē",
     "practiceHints": "Ngā tohu",
-    "practiceXpOfPossible": "{earned} o {possible} XP"
+    "practiceXpOfPossible": "{earned} o {possible} XP",
+    "practiceCorrectMeanings": "Ngā tikanga tika",
+    "practiceEmojisChosen": "Ngā emoji i kōwhiria",
+    "practiceCorrectListening": "Te whakarongo tika",
+    "practiceCorrectSpeaking": "Te kōrero tika",
+    "practiceOtherWordsSpoken": "Ētahi atu kupu i kōrerohia",
+    "practiceCorrectGrammar": "Te wetereo tika",
+    "practiceMistakesCorrected": "Ngā hapa i whakatikahia"
 }

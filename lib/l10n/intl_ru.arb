@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-31 13:32:59.024159",
+    "@@last_modified": "2026-12-31 14:43:37.194371",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11090,5 +11090,12 @@
     "practiceRightAnswers": "Правильные ответы",
     "practiceWrongAnswers": "Неправильные ответы",
     "practiceHints": "Подсказки",
-    "practiceXpOfPossible": "{earned} из {possible} XP"
+    "practiceXpOfPossible": "{earned} из {possible} XP",
+    "practiceCorrectMeanings": "Правильные значения",
+    "practiceEmojisChosen": "Выбранные эмодзи",
+    "practiceCorrectListening": "Правильное восприятие на слух",
+    "practiceCorrectSpeaking": "Правильная речь",
+    "practiceOtherWordsSpoken": "Другие произнесенные слова",
+    "practiceCorrectGrammar": "Правильная грамматика",
+    "practiceMistakesCorrected": "Исправленные ошибки"
 }

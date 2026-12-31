@@ -122,7 +122,7 @@ class PracticeStartPage extends StatelessWidget {
       ? l10n.practiceSkillNeedsConnection
       : l10n.practiceGrammarTypeNothingNow;
 
-  static IconData _grammarIcon(PracticeExerciseTypeEnum type) =>
+  static IconData grammarIcon(PracticeExerciseTypeEnum type) =>
       type == PracticeExerciseTypeEnum.grammarError
       ? PracticeStartGrammarIcons.correctionIcon
       : Symbols.category;
@@ -134,7 +134,7 @@ class PracticeStartPage extends StatelessWidget {
 
   /// Icons and names are the skills' own, except that Meaning's tile is named
   /// for what it asks (Will, 2026-12-13) and emoji choice is no skill.
-  static IconData _vocabIcon(PracticeExerciseTypeEnum type) => switch (type) {
+  static IconData vocabIcon(PracticeExerciseTypeEnum type) => switch (type) {
     PracticeExerciseTypeEnum.lemmaEmoji => Icons.emoji_emotions_outlined,
     PracticeExerciseTypeEnum.lemmaAudio => LearningSkillsEnum.hearing.icon,
     PracticeExerciseTypeEnum.readAloud => LearningSkillsEnum.speaking.icon,
@@ -270,7 +270,7 @@ class PracticeStartPage extends StatelessWidget {
       ? [
           for (final vocabType in PracticeSkillsStore.vocabTypes)
             PracticeSkillTile(
-              icon: _vocabIcon(vocabType),
+              icon: vocabIcon(vocabType),
               label: _vocabLabel(l10n, vocabType),
               selected: vocabTypes.contains(vocabType),
               onChanged: availableVocabTypes.contains(vocabType)
@@ -283,7 +283,7 @@ class PracticeStartPage extends StatelessWidget {
       : [
           for (final grammarType in PracticeSkillsStore.grammarTypes)
             PracticeSkillTile(
-              icon: _grammarIcon(grammarType),
+              icon: grammarIcon(grammarType),
               label: _grammarLabel(l10n, grammarType),
               selected: grammarTypes.contains(grammarType),
               onChanged:

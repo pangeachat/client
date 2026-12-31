@@ -52,7 +52,7 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
                 return Avatar(
                   name: username,
                   showPresence: false,
-                  size: 100,
+                  size: 72,
                   mxContent: avatarUrl,
                   userId: Matrix.of(context).client.userID,
                 );

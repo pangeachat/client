@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-31 13:32:58.226810",
+    "@@last_modified": "2026-12-31 14:43:36.043176",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "सही उत्तरहरू",
     "practiceWrongAnswers": "गलत उत्तरहरू",
     "practiceHints": "संकेतहरू",
-    "practiceXpOfPossible": "{possible} XP मध्ये {earned}"
+    "practiceXpOfPossible": "{possible} XP मध्ये {earned}",
+    "practiceCorrectMeanings": "सही अर्थहरू",
+    "practiceEmojisChosen": "छानिएका इमोजीहरू",
+    "practiceCorrectListening": "सही सुन्ने",
+    "practiceCorrectSpeaking": "सही बोल्ने",
+    "practiceOtherWordsSpoken": "बोलिएका अन्य शब्दहरू",
+    "practiceCorrectGrammar": "सही व्याकरण",
+    "practiceMistakesCorrected": "सुधारिएका गल्तीहरू"
 }

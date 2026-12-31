@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-31 13:32:53.932052",
+    "@@last_modified": "2026-12-31 14:43:30.600390",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10974,5 +10974,12 @@
     "practiceRightAnswers": "Mga tamang sagot",
     "practiceWrongAnswers": "Mga maling sagot",
     "practiceHints": "Mga pahiwatig",
-    "practiceXpOfPossible": "{earned} sa {possible} XP"
+    "practiceXpOfPossible": "{earned} sa {possible} XP",
+    "practiceCorrectMeanings": "Mga tamang kahulugan",
+    "practiceEmojisChosen": "Mga napiling emoji",
+    "practiceCorrectListening": "Tamang pakikinig",
+    "practiceCorrectSpeaking": "Tamang pagsasalita",
+    "practiceOtherWordsSpoken": "Iba pang salitang sinabi",
+    "practiceCorrectGrammar": "Tamang gramatika",
+    "practiceMistakesCorrected": "Mga pagkakamaling naitama"
 }

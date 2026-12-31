@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-31 13:32:56.586662",
+    "@@last_modified": "2026-12-31 14:43:34.106333",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Туура жооптор",
     "practiceWrongAnswers": "Туура эмес жооптор",
     "practiceHints": "Кеңештер",
-    "practiceXpOfPossible": "{possible} XP ичинен {earned}"
+    "practiceXpOfPossible": "{possible} XP ичинен {earned}",
+    "practiceCorrectMeanings": "Туура маанилер",
+    "practiceEmojisChosen": "Тандалган эмодзилер",
+    "practiceCorrectListening": "Туура угуу",
+    "practiceCorrectSpeaking": "Туура сүйлөө",
+    "practiceOtherWordsSpoken": "Айтылган башка сөздөр",
+    "practiceCorrectGrammar": "Туура грамматика",
+    "practiceMistakesCorrected": "Оңдолгон каталар"
 }

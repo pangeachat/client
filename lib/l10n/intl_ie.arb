@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-31 13:32:55.517991",
+    "@@last_modified": "2026-12-31 14:43:32.769380",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10746,5 +10746,12 @@
     "practiceRightAnswers": "Respuestas correcte",
     "practiceWrongAnswers": "Respuestas incorrecte",
     "practiceHints": "Indicios",
-    "practiceXpOfPossible": "{earned} de {possible} XP"
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Signifikezi korekte",
+    "practiceEmojisChosen": "Emojis selektet",
+    "practiceCorrectListening": "Auskultation korekte",
+    "practiceCorrectSpeaking": "Parolation korekte",
+    "practiceOtherWordsSpoken": "Altri vordes parolat",
+    "practiceCorrectGrammar": "Grammatica korekte",
+    "practiceMistakesCorrected": "Errares korektet"
 }

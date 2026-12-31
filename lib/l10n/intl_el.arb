@@ -3357,7 +3357,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-31 13:32:53.181810",
+    "@@last_modified": "2026-12-31 14:43:30.163179",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10989,5 +10989,12 @@
     "practiceRightAnswers": "Σωστές απαντήσεις",
     "practiceWrongAnswers": "Λάθος απαντήσεις",
     "practiceHints": "Υποδείξεις",
-    "practiceXpOfPossible": "{earned} από {possible} XP"
+    "practiceXpOfPossible": "{earned} από {possible} XP",
+    "practiceCorrectMeanings": "Σωστές σημασίες",
+    "practiceEmojisChosen": "Επιλεγμένα emoji",
+    "practiceCorrectListening": "Σωστή ακρόαση",
+    "practiceCorrectSpeaking": "Σωστή ομιλία",
+    "practiceOtherWordsSpoken": "Άλλες λέξεις που ειπώθηκαν",
+    "practiceCorrectGrammar": "Σωστή γραμματική",
+    "practiceMistakesCorrected": "Διορθωμένα λάθη"
 }

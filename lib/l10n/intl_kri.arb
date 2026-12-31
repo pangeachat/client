@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-31 13:32:56.625668",
+    "@@last_modified": "2026-12-31 14:43:34.144377",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2774,5 +2774,12 @@
     "practiceRightAnswers": "Korekt ansa dɛn",
     "practiceWrongAnswers": "Rɔŋ ansa dɛn",
     "practiceHints": "Hint dɛn",
-    "practiceXpOfPossible": "{earned} pan {possible} XP"
+    "practiceXpOfPossible": "{earned} pan {possible} XP",
+    "practiceCorrectMeanings": "Minin dɛn we kɔrɛkt",
+    "practiceEmojisChosen": "Imoji dɛn we dɛn pik",
+    "practiceCorrectListening": "Lisin we kɔrɛkt",
+    "practiceCorrectSpeaking": "Spiik we kɔrɛkt",
+    "practiceOtherWordsSpoken": "Ɔda wɔd dɛn we dɛn tɔk",
+    "practiceCorrectGrammar": "Grama we kɔrɛkt",
+    "practiceMistakesCorrected": "Mistek dɛn we dɛn kɔrɛkt"
 }
