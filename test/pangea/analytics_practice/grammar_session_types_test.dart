@@ -6,6 +6,7 @@ import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_icon_lines.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
@@ -106,6 +107,46 @@ void main() {
   List<PracticeExerciseTypeEnum> typesOf(AnalyticsPracticeSessionModel s) => [
     for (final t in s.practiceTargets) t.target.exerciseType,
   ];
+
+  group('weakest grammar first', () {
+    final ranked = _pool('n', 55, _name);
+    List<String> forms(Iterable<AnalyticsPracticeTarget> targets) => [
+      for (final t in targets) t.target.tokens.first.text.content,
+    ];
+
+    test('a session of 10 is drawn from the 15 weakest', () {
+      final weakest = forms(ranked.take(15));
+      for (var i = 0; i < 20; i++) {
+        final session = grammar(
+          {_name: AnalyticsPracticeSessionRepo.weakestFirst(ranked)},
+          {_name},
+        );
+        expect(weakest, containsAll(forms(session.practiceTargets.take(10))));
+      }
+    });
+
+    test('a longer session goes on to the next weakest, in order', () {
+      final pool = forms(AnalyticsPracticeSessionRepo.weakestFirst(ranked));
+      expect(pool.take(15), unorderedEquals(forms(ranked.take(15))));
+      expect(pool.skip(15), forms(ranked.skip(15)));
+    });
+
+    test('sessions vary', () {
+      final orders = {
+        for (var i = 0; i < 20; i++)
+          forms(AnalyticsPracticeSessionRepo.weakestFirst(ranked)).join(','),
+      };
+      expect(orders.length, greaterThan(1));
+    });
+
+    test('a short list is kept whole', () {
+      final few = _pool('n', 3, _name);
+      expect(
+        forms(AnalyticsPracticeSessionRepo.weakestFirst(few)),
+        unorderedEquals(forms(few)),
+      );
+    });
+  });
 
   group('dealing', () {
     test('both on: the types take turns, corrections first', () {

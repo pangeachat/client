@@ -274,9 +274,10 @@ class AnalyticsPracticeSessionRepo {
       GrammarErrorTargetGenerator.get(vocabConstructs, offline: offline),
       GrammarMatchTargetGenerator.get(morphConstructs, offline: offline),
     ]);
+    // Corrections come unranked, so any of them may come first.
     final pools = {
       PracticeExerciseTypeEnum.grammarError: picked[0]..shuffle(),
-      PracticeExerciseTypeEnum.grammarCategory: picked[1]..shuffle(),
+      PracticeExerciseTypeEnum.grammarCategory: weakestFirst(picked[1]),
     };
     if (pools.values.every((pool) => pool.isEmpty)) {
       throw InsufficientDataException(offline: offline);
@@ -291,6 +292,19 @@ class AnalyticsPracticeSessionRepo {
       offline: offline,
     );
   }
+
+  /// [ranked] with its best few shuffled and the rest left in order behind
+  /// them, so a usual session is a random pick of the weakest grammar and only
+  /// a longer one reaches past it. See practice-targets.instructions.md,
+  /// "Which words come first".
+  @visibleForTesting
+  static List<AnalyticsPracticeTarget> weakestFirst(
+    List<AnalyticsPracticeTarget> ranked,
+  ) => [
+    ...ranked.take(AnalyticsPracticeConstants.targetsToGenerate).toList()
+      ..shuffle(),
+    ...ranked.skip(AnalyticsPracticeConstants.targetsToGenerate),
+  ];
 
   /// Words ranked across exercise types: the [rankings] take turns, each word
   /// once, up to [total] when given. [except] are words already picked.
