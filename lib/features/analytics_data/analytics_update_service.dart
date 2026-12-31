@@ -132,6 +132,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     },
   );
 
+  /// See [CourseProgressWriter.idle].
+  @visibleForTesting
+  Future<void> get courseProgressIdle => _courseProgress.idle;
+
   /// What the connection banner says. Uploads pause while it says the
   /// connection is lost, and run once when it returns.
   final ValueListenable<ConnectionStatus> _connectionStatus;
