@@ -625,7 +625,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             foregroundColor: recording
                 ? theme.colorScheme.onError
                 : theme.colorScheme.onPrimary,
-          ),
+          ).copyWith(side: practiceFocusRing(context)),
         ),
       ),
     );
@@ -843,6 +843,7 @@ class ReadAloudContinueRow extends StatelessWidget {
           Expanded(
             child: PracticeFocusTarget.continueButton(
               child: ElevatedButton(
+                style: ButtonStyle(side: practiceFocusRing(context)),
                 onPressed: complete ? onContinue : null,
                 child: Text(
                   l10n.continueText,

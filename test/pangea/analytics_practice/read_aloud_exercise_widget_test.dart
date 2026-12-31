@@ -217,6 +217,14 @@ void main() {
       Focus.of(tester.element(find.byIcon(Icons.mic))).hasPrimaryFocus,
       isTrue,
     );
+    // Ringed, so the learner sees where the focus went.
+    await tester.pumpAndSettle();
+    final button = tester.widget<Material>(
+      find
+          .ancestor(of: find.byIcon(Icons.mic), matching: find.byType(Material))
+          .first,
+    );
+    expect((button.shape! as OutlinedBorder).side.width, 2.0);
   });
 
   testWidgets('says the mic is getting ready until it is live, and never '

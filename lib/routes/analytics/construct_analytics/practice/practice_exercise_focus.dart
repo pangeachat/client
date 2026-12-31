@@ -225,3 +225,14 @@ class PracticeFocusTarget extends StatelessWidget {
     );
   }
 }
+
+/// The ring around a practice button that has the keyboard's focus, set off
+/// from its edge: the button's own focus shade is too faint to see.
+WidgetStateBorderSide practiceFocusRing(BuildContext context) {
+  final color = Theme.of(context).colorScheme.primary;
+  return WidgetStateBorderSide.resolveWith(
+    (states) => states.contains(WidgetState.focused)
+        ? BorderSide(color: color, width: 2.0, strokeAlign: 3.0)
+        : null,
+  );
+}

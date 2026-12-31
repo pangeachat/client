@@ -67,6 +67,7 @@ class AudioContinueButton extends StatelessWidget {
             width: double.infinity,
             child: PracticeFocusTarget.continueButton(
               child: ElevatedButton(
+                style: ButtonStyle(side: practiceFocusRing(context)),
                 onPressed: exerciseComplete ? onContinue : null,
                 child: Text(
                   L10n.of(context).continueText,

@@ -9,6 +9,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_example_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/listening_transcript.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_parts.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
@@ -83,54 +84,32 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       // The message drawn as the chat draws a voice message: who sent it,
       // and the player in the bubble. Its words, which would give the answer
       // away, join the bubble under the player once the item is answered.
-      // An unseen copy of the answered message holds its room from the start,
-      // so the transcript moves nothing else on the page (Will, 2026-12-31).
-      VocabAudioPracticeExerciseModel() => Stack(
-        alignment: Alignment.topCenter,
-        children: [
-          Visibility(
-            key: listeningRoomKey,
-            visible: false,
-            maintainSize: true,
-            maintainAnimation: true,
-            maintainState: true,
-            child: ExcludeFocus(
-              child: _listeningMessage(
-                exercise,
-                player: (_) => const SizedBox.shrink(),
-                transcript: (textColor) =>
-                    _transcript(exercise, textColor, holdsRoom: true),
-              ),
-            ),
+      VocabAudioPracticeExerciseModel() => _listeningMessage(
+        exercise,
+        player: (textColor) => Builder(
+          builder: (context) => AudioPlayerWidget(
+            null,
+            key: ValueKey('audio_${exercise.eventId}'),
+            color: textColor,
+            linkColor: practiceBubbleLinkColor(context, textColor),
+            fontSize: AppConfig.messageFontSize,
+            eventId: '${exercise.eventId}_practice',
+            roomId: exercise.roomId!,
+            senderId: Matrix.of(context).client.userID!,
+            matrixFile: audioFile,
+            autoplay: true,
+            alwaysShowLength: true,
+            listeningCategory: DosageListeningCategory.practiceAudio,
+            playbackSpeedController: playbackSpeedController,
           ),
-          _listeningMessage(
-            exercise,
-            player: (textColor) => Builder(
-              builder: (context) => AudioPlayerWidget(
-                null,
-                key: ValueKey('audio_${exercise.eventId}'),
-                color: textColor,
-                linkColor: practiceBubbleLinkColor(context, textColor),
-                fontSize: AppConfig.messageFontSize,
-                eventId: '${exercise.eventId}_practice',
-                roomId: exercise.roomId!,
-                senderId: Matrix.of(context).client.userID!,
-                matrixFile: audioFile,
-                autoplay: true,
-                alwaysShowLength: true,
-                listeningCategory: DosageListeningCategory.practiceAudio,
-                playbackSpeedController: playbackSpeedController,
-              ),
-            ),
-            transcript: (textColor) => AnimatedSize(
-              duration: FluffyThemes.animationDuration,
-              alignment: Alignment.topCenter,
-              child: isComplete
-                  ? _transcript(exercise, textColor)
-                  : const SizedBox(width: 0),
-            ),
-          ),
-        ],
+        ),
+        transcript: (textColor) => AnimatedSize(
+          duration: FluffyThemes.animationDuration,
+          alignment: Alignment.topCenter,
+          child: isComplete
+              ? _transcript(exercise, textColor)
+              : const SizedBox(width: 0),
+        ),
       ),
       // The example message scales with the device text size, so the slot it
       // sits in has to grow with it — a fixed 100 clips the bubble outright at
@@ -164,6 +143,30 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       ),
     };
   }
+
+  /// An unseen copy of a listening item's answered message, whose size
+  /// [PracticeParts] holds room for; null for the other exercises.
+  Widget? get room => switch (analyticsPracticeExercise) {
+    final VocabAudioPracticeExerciseModel exercise => Visibility(
+      key: listeningRoomKey,
+      visible: false,
+      maintainSize: true,
+      maintainAnimation: true,
+      maintainState: true,
+      child: ExcludeFocus(
+        child: Center(
+          heightFactor: 1.0,
+          child: _listeningMessage(
+            exercise,
+            player: (_) => const SizedBox.shrink(),
+            transcript: (textColor) =>
+                _transcript(exercise, textColor, holdsRoom: true),
+          ),
+        ),
+      ),
+    ),
+    _ => null,
+  };
 
   Widget _listeningMessage(
     VocabAudioPracticeExerciseModel exercise, {
