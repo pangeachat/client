@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// Keeps keyboard focus with the exercises. An answered exercise's choices
 /// can no longer hold focus, which would then fall back to whatever had it
 /// before, such as the header's End practice. Focus waits here instead, where
-/// Enter does nothing, then moves to the next exercise's first choice, or to
+/// Enter does nothing. It goes back to a button that was only busy, or moves to the next exercise's first choice, or to
 /// the Continue an answered exercise shows. Focus outside the exercises is
 /// left alone, so a learner using a mouse sees no change.
 class PracticeExerciseFocus extends StatefulWidget {
@@ -39,12 +39,50 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     canRequestFocus: false,
   );
 
+  /// What has focus among the exercises, and what lost it by being disabled,
+  /// such as the microphone while a recording starts.
+  FocusNode? _focused;
+  FocusNode? _busy;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addListener(_onFocusMoved);
+  }
+
+  void _onFocusMoved() {
+    final focused = _focused;
+    if (_all.hasPrimaryFocus) return;
+    _setBusy(null);
+    if (_all.hasFocus) {
+      _focused = FocusManager.instance.primaryFocus;
+      return;
+    }
+    _focused = null;
+    if (focused?.context == null || focused!.canRequestFocus) return;
+    _setBusy(focused);
+    _all.requestFocus();
+  }
+
+  void _setBusy(FocusNode? node) {
+    _busy?.removeListener(_onBusyChanged);
+    _busy = node?..addListener(_onBusyChanged);
+  }
+
+  void _onBusyChanged() {
+    final busy = _busy;
+    if (busy == null || !busy.canRequestFocus) return;
+    _setBusy(null);
+    if (_all.hasPrimaryFocus) busy.requestFocus();
+  }
+
   @override
   void didUpdateWidget(PracticeExerciseFocus oldWidget) {
     super.didUpdateWidget(oldWidget);
     final changed = !identical(oldWidget.exercise, widget.exercise);
     final completed = !oldWidget.isComplete && widget.isComplete;
     if (!(changed || completed) || !_all.hasFocus) return;
+    _setBusy(null);
     _all.requestFocus();
     if (widget.exercise == null) return;
     final target = widget.isComplete ? _continue : _choices;
@@ -55,6 +93,8 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
 
   @override
   void dispose() {
+    FocusManager.instance.removeListener(_onFocusMoved);
+    _setBusy(null);
     _all.dispose();
     _choices.dispose();
     _continue.dispose();

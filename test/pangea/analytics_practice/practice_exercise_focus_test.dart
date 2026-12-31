@@ -155,6 +155,55 @@ void main() {
     expect(skipped, 0);
   });
 
+  testWidgets('a button that is busy for a moment gets focus back', (
+    tester,
+  ) async {
+    var taps = 0;
+    Future<void> pumpMic({required bool busy}) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              TextButton(onPressed: () => ended++, child: const Text('End')),
+              PracticeExerciseFocus(
+                exercise: '1',
+                isComplete: false,
+                child: IconButton(
+                  onPressed: busy ? null : () => taps++,
+                  icon: const Icon(Icons.mic),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await pumpMic(busy: false);
+    await press(tester, LogicalKeyboardKey.tab);
+    await press(tester, LogicalKeyboardKey.tab);
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(taps, 1);
+
+    await pumpMic(busy: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 0);
+
+    await pumpMic(busy: false);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(taps, 2);
+
+    // Focus the learner moved away is not taken back.
+    await press(tester, LogicalKeyboardKey.tab);
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 1);
+    await pumpMic(busy: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 2);
+  });
+
   testWidgets('focus outside the exercises stays where it is', (tester) async {
     await pump(tester, exercise: '1');
     await press(tester, LogicalKeyboardKey.tab);
