@@ -57,7 +57,7 @@ Decision; reason. Who re-decides is unassigned throughout.
 - Nothing is recorded while ringing, while the other person is gone or offline, or while muted.
 - One device per account records, so speech never counts twice; a call moved between devices has two recordings.
 - Silence is not transcribed; providers invent words for it ([call-silence-trim-design](call-silence-trim-design.instructions.md)).
-- The call screen shows no notice of recording; the privacy policy says that calls are recorded.
+- The call screen shows no recording notice; the privacy policy says that calls are recorded and who can hear them.
 - Call audio, never video, is saved like a voice message, with the same retention; unsent, it waits on the device, even on web.
 - A whole-call recording is shown only when every piece is accounted for.
 <!-- /private -->

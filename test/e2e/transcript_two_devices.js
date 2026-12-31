@@ -2324,10 +2324,9 @@ async function main() {
     // keys as the evidence.
     await wait(6000);
     await A1.page.screenshot({ path: shot('two-devices-transcript.png') }).catch(() => {});
-    // The dialog's own title, from the page TEXT rather than from a label --
-    // `transcript.js` reads its consent notice the same way and for the same
-    // reason. Prose is not required to be in the accessibility tree, and this
-    // one happens to be there.
+    // The dialog's own title, from the page TEXT rather than from a label:
+    // prose is not required to be in the accessibility tree, and this one
+    // happens to be there.
     const text = await A1.page
       .evaluate(() => document.body.innerText || '')
       .catch(() => '');
