@@ -38,7 +38,7 @@ The learner picks an emoji for a word from the ones its word card suggests. No p
 
 Every fresh standalone session opens on a start page, so a learner arriving from a reminder email or a Practice button lands somewhere calm. It previews what the session covers.
 
-The learner picks how many exercises to do, from 5 to 50, and sees the most XP that many can earn. It starts at 10. They can turn exercise types off, all but one. The device keeps both choices until logout. The session fills with words that suit the types still on, and is shorter only when there aren't enough.
+The device keeps the learner's session length and exercise types until logout. The session fills with words that suit the types still on, and is shorter only when there aren't enough.
 
 Before Start the session is [not live](routing.instructions.md#practice-is-a-persistent-background-session). Resuming a live session, or going another round, skips the page.
 
