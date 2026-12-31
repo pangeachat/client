@@ -8,7 +8,7 @@ public: true
 
 A course is a Matrix course space. A learner gets into one in the app by opening a class link, typing a class code, or asking to join. Every way into a course, emailed invitations included, is in the org [joining courses](../../../.github/.github/instructions/joining-courses.instructions.md) doc; link shapes are in the org [deep-linking](../../../.github/.github/instructions/deep-linking.instructions.md) contract.
 
-Joining does not by itself change what a learner is learning; a learner whose language differs from the course's can switch from its page ([Switching language](language-switching.instructions.md#where-a-switch-is-offered)).
+Joining a course during onboarding sets the language a new learner is learning to the course's, unless they already speak it. Joining later does not change it; a learner whose language differs from the course's can switch from its page, with the same exception ([Switching language](language-switching.instructions.md#where-a-switch-is-offered)).
 
 ## Class link
 
