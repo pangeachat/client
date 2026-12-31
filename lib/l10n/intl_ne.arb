@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-30 10:03:01.612640",
+    "@@last_modified": "2026-12-30 15:36:12.320984",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "भ्वाइस/भिडियो कलहरू",
     "xpKindPracticeExercises": "अभ्यास अभ्यासहरू",
     "openCanDoPage": "{canDo} पृष्ठ खोल्नुहोस्",
-    "sessionClosedToNewPlayers": "धेरै ढिलो भयो! यो सत्रले नयाँ खेलाडीहरू लिन सक्दैन।"
+    "sessionClosedToNewPlayers": "धेरै ढिलो भयो! यो सत्रले नयाँ खेलाडीहरू लिन सक्दैन।",
+    "selectEmoji": "यो शब्दको लागि एउटा इमोजी छान्नुहोस्",
+    "practiceEmojiChoice": "इमोजी छनोट",
+    "practiceEmojiAllChosen": "तपाईंले यी शब्दहरूको लागि पहिले नै इमोजीहरू छनोट गरिसक्नुभएको छ",
+    "practiceSizeSlider": "अभ्यासहरूको संख्या"
 }

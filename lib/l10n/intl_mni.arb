@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-30 10:03:01.262251",
+    "@@last_modified": "2026-12-30 15:36:12.162912",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯧꯁꯤꯡ",
     "xpKindPracticeExercises": "ꯄ꯭ꯔꯦꯛꯇꯤꯁ ꯑꯦꯛꯁꯔꯁꯥꯏꯁꯁꯤꯡ",
     "openCanDoPage": "{canDo} ꯄꯦꯖ ꯍꯣꯡꯗꯣꯛꯎ",
-    "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।"
+    "sessionClosedToNewPlayers": "হাওবা! অসি সেশন অসিদা অনৌবা প্লেয়ারশিং য়াওবা ঙম্লোই।",
+    "selectEmoji": "अदुम्वुगी वाहै असीदा इमोजी अम खन्निबियु",
+    "practiceEmojiChoice": "इमोजी खन्निबा",
+    "practiceEmojiAllChosen": "नखोईना वाहै असीगी इमोजी खन्नख्रे",
+    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 10:02:58.490108",
+    "@@last_modified": "2026-12-30 15:36:08.621953",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10542,5 +10542,9 @@
     "xpKindCalls": "Glasovni/video pozivi",
     "xpKindPracticeExercises": "Vježbe za praksu",
     "openCanDoPage": "Otvori stranicu {canDo}",
-    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače."
+    "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače.",
+    "selectEmoji": "Odaberite emoji za ovu riječ",
+    "practiceEmojiChoice": "Odabir emojija",
+    "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
+    "practiceSizeSlider": "Broj vježbi"
 }

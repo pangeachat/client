@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-30 10:03:04.035897",
+    "@@last_modified": "2026-12-30 15:36:15.171928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "Зангҳои овозӣ/видеоӣ",
     "xpKindPracticeExercises": "Машқҳои амалӣ",
     "openCanDoPage": "Саҳифаи {canDo}-ро кушоед",
-    "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад."
+    "sessionClosedToNewPlayers": "Дер шуд! Ин сессия наметавонад бозигарони нав қабул кунад.",
+    "selectEmoji": "Барои ин калима эмодзи интихоб кунед",
+    "practiceEmojiChoice": "Интихоби эмодзи",
+    "practiceEmojiAllChosen": "Шумо аллакай барои ин калимаҳо эмодзи интихоб кардаед",
+    "practiceSizeSlider": "Шумораи машқҳо"
 }

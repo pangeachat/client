@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:04.678647",
+    "@@last_modified": "2026-12-30 15:36:15.333676",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7460,5 +7460,9 @@
     "xpKindCalls": "Cuộc gọi thoại/video",
     "xpKindPracticeExercises": "Bài tập thực hành",
     "openCanDoPage": "Mở trang {canDo}",
-    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới."
+    "sessionClosedToNewPlayers": "Quá muộn! Phiên này không thể nhận người chơi mới.",
+    "selectEmoji": "Chọn một biểu tượng cảm xúc cho từ này",
+    "practiceEmojiChoice": "Lựa chọn biểu tượng cảm xúc",
+    "practiceEmojiAllChosen": "Bạn đã chọn biểu tượng cảm xúc cho những từ này rồi",
+    "practiceSizeSlider": "Số lượng bài tập"
 }

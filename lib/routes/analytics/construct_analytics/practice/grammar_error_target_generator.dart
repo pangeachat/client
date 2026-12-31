@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_practice_generator.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_target_lookup.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -25,13 +26,13 @@ class GrammarErrorTargetGenerator {
     bool offline = false,
   }) async {
     final client = MatrixState.pangeaController.matrixState.client;
-    final Map<String, PangeaMessageEvent?> seenEventIDs = {};
+    // One use for each message, whose correction is looked up once.
+    final Map<String, OneConstructUse> useByEventID = {};
 
     // Enforce the 24-hour rule at the sentence (event) level: any message
     // practiced within the cooldown is excluded (see [recentlyPracticedEventIDs]).
     final recentlyPracticedIDs = recentlyPracticedEventIDs(constructs);
 
-    final targets = <AnalyticsPracticeTarget>[];
     for (final construct in constructs) {
       if (construct.shouldSkipForRecentPractice(exerciseType)) {
         continue;
@@ -54,29 +55,23 @@ class GrammarErrorTargetGenerator {
         if (recentlyPracticedIDs.contains(eventID)) {
           continue; // Practiced this sentence within the last 24 hours.
         }
-        if (seenEventIDs.containsKey(eventID) &&
-            seenEventIDs[eventID] == null) {
-          continue; // Already checked this event and it had no valid grammar error match
-        }
-
-        final event =
-            seenEventIDs[eventID] ??
-            await client.getEventByConstructUse(use, savedOnly: offline);
-
-        seenEventIDs[eventID] = event;
+        useByEventID.putIfAbsent(eventID, () => use);
       }
     }
 
-    final events = seenEventIDs.values.whereType<PangeaMessageEvent>();
-    for (final event in events) {
-      final eventTargets = await _getTargetFromEvent(event, offline: offline);
-      targets.addAll(eventTargets);
-      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
-        return targets;
-      }
-    }
-
-    return targets;
+    return lookUpPracticeTargets(
+      useByEventID.values.toList(),
+      limit: AnalyticsPracticeConstants.targetsPerType,
+      targetsOf: (use) async {
+        final event = await client.getEventByConstructUse(
+          use,
+          savedOnly: offline,
+        );
+        return event == null
+            ? const []
+            : await _getTargetFromEvent(event, offline: offline);
+      },
+    );
   }
 
   /// The set of source-message eventIDs practiced within the last 24 hours,
@@ -134,7 +129,6 @@ class GrammarErrorTargetGenerator {
       return targets;
     }
 
-    String? translation;
     for (int i = 0; i < choreo.choreoSteps.length; i++) {
       final step = choreo.choreoSteps[i];
       if (!step.isGrammarErrorPracticeTarget) {
@@ -183,29 +177,6 @@ class GrammarErrorTargetGenerator {
         continue;
       }
 
-      // The translation is the exercise's hint, and it comes from the network,
-      // so an offline exercise goes without it.
-      if (!offline) {
-        try {
-          final resp = await event.requestTranslationByL1();
-          translation ??= resp.bestTranslation;
-        } catch (e, s) {
-          ErrorHandler.logError(
-            e: e,
-            s: s,
-            data: {
-              'context': 'AnalyticsPracticeSessionRepo._fetchErrors',
-              'message': 'Failed to fetch translation for analytics practice',
-              'event_id': event.eventId,
-            },
-          );
-        }
-
-        if (translation == null) {
-          continue;
-        }
-      }
-
       targets.add(
         AnalyticsPracticeTarget(
           target: PracticeTarget(
@@ -216,7 +187,14 @@ class GrammarErrorTargetGenerator {
             choreo: choreo,
             stepIndex: i,
             eventID: event.eventId,
-            translation: translation,
+            // The translation is the exercise's hint, and it comes from the
+            // network: an offline exercise goes without it, and otherwise it
+            // is asked for only when the exercise is made, so a long list of
+            // corrections does not hold up the start page.
+            loadTranslation: offline
+                ? null
+                : () async =>
+                      (await event.requestTranslationByL1()).bestTranslation,
             // The example is shown off the sent message, which is gated to L2
             // above, so it reads as L2 with every correction applied (#8044).
             sentText: originalSent?.text ?? event.body,

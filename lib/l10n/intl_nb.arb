@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:03:01.409025",
+    "@@last_modified": "2026-12-30 15:36:12.196790",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10166,5 +10166,9 @@
     "xpKindCalls": "Tale-/videoanrop",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åpne {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne økten kan ikke ta imot nye spillere.",
+    "selectEmoji": "Velg en emoji for dette ordet",
+    "practiceEmojiChoice": "Emoji-valg",
+    "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
+    "practiceSizeSlider": "Antall øvelser"
 }

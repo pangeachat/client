@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-30 10:02:57.994904",
+    "@@last_modified": "2026-12-30 15:36:08.372861",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10109,5 +10109,9 @@
     "xpKindCalls": "Chamadas de voz/vídeo",
     "xpKindPracticeExercises": "Exercicios de práctica",
     "openCanDoPage": "Abrir páxina de {canDo}",
-    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sesión non pode aceptar novos xogadores."
+    "sessionClosedToNewPlayers": "Demasiado tarde! Esta sesión non pode aceptar novos xogadores.",
+    "selectEmoji": "Escolle un emoji para esta palabra",
+    "practiceEmojiChoice": "Elección de emoji",
+    "practiceEmojiAllChosen": "Xa escolliches emojis para estas palabras",
+    "practiceSizeSlider": "Número de exercicios"
 }

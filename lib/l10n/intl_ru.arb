@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-30 10:03:02.382530",
+    "@@last_modified": "2026-12-30 15:36:13.531728",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11079,5 +11079,9 @@
     "xpKindCalls": "Голосовые/видеозвонки",
     "xpKindPracticeExercises": "Практические упражнения",
     "openCanDoPage": "Открыть страницу {canDo}",
-    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков."
+    "sessionClosedToNewPlayers": "Слишком поздно! Эта сессия не может принять новых игроков.",
+    "selectEmoji": "Выберите эмодзи для этого слова",
+    "practiceEmojiChoice": "Выбор эмодзи",
+    "practiceEmojiAllChosen": "Вы уже выбрали эмодзи для этих слов",
+    "practiceSizeSlider": "Количество упражнений"
 }

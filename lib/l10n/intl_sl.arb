@@ -1763,7 +1763,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-30 10:03:02.776284",
+    "@@last_modified": "2026-12-30 15:36:13.781680",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11048,5 +11048,9 @@
     "xpKindCalls": "Glasovni/video klici",
     "xpKindPracticeExercises": "Vaje za vadbo",
     "openCanDoPage": "Odpri stran {canDo}",
-    "sessionClosedToNewPlayers": "Prepozno! Ta seja ne more sprejeti novih igralcev."
+    "sessionClosedToNewPlayers": "Prepozno! Ta seja ne more sprejeti novih igralcev.",
+    "selectEmoji": "Izberite emoji za to besedo",
+    "practiceEmojiChoice": "Izbira emojija",
+    "practiceEmojiAllChosen": "Za te besede ste že izbrali emojije",
+    "practiceSizeSlider": "Število vaj"
 }

@@ -53,7 +53,7 @@ class VocabMeaningTargetGenerator {
           ),
         ),
       );
-      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+      if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
         break;
       }
     }

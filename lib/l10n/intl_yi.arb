@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 10:03:04.853926",
+    "@@last_modified": "2026-12-30 15:36:16.028760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "קול/ווידעאָ רופן",
     "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
     "openCanDoPage": "עפֿן {canDo} בלאַט",
-    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער."
+    "sessionClosedToNewPlayers": "צו שפּעט! די סעסיע קען נישט נעמען קיין נײַע שפּילער.",
+    "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
+    "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",
+    "practiceEmojiAllChosen": "איר האָט שוין אויסגעקליבן עמאָדזשיס פֿאַר די ווערטער",
+    "practiceSizeSlider": "צאָל איבונגען"
 }

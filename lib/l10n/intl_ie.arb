@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-30 10:02:58.881953",
+    "@@last_modified": "2026-12-30 15:36:09.440667",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10735,5 +10735,9 @@
     "xpKindCalls": "Voice/video calls",
     "xpKindPracticeExercises": "Practice exercises",
     "openCanDoPage": "Open {canDo} page",
-    "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir leis an seisiún seo glacadh le himreoirí nua."
+    "sessionClosedToNewPlayers": "Ró-dhéanach! Ní féidir leis an seisiún seo glacadh le himreoirí nua.",
+    "selectEmoji": "Alege un emoji pentru acest cuvânt",
+    "practiceEmojiChoice": "Alegere emoji",
+    "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
+    "practiceSizeSlider": "Număr de exerciții"
 }

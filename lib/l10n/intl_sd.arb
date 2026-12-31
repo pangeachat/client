@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-30 10:03:03.318968",
+    "@@last_modified": "2026-12-30 15:36:13.723979",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "وائس/ويڊيو ڪالز",
     "xpKindPracticeExercises": "مشقون",
     "openCanDoPage": "{canDo} صفحو کوليو",
-    "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي."
+    "sessionClosedToNewPlayers": "گهڻي دير ٿي وئي! هي سيشن نون رانديگرن کي نٿو وٺي سگهي.",
+    "selectEmoji": "هن لفظ لاءِ هڪ ايموجي چونڊيو",
+    "practiceEmojiChoice": "ايموجي جي چونڊ",
+    "practiceEmojiAllChosen": "توهان اڳ ۾ ئي انهن لفظن لاءِ ايموجي چونڊي چڪا آهيو",
+    "practiceSizeSlider": "مشقن جو تعداد"
 }

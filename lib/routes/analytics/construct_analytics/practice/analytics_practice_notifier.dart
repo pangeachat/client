@@ -54,6 +54,10 @@ class AnalyticsPracticeNotifier extends ChangeNotifier {
 
   bool exerciseComplete(MultipleChoicePracticeExerciseModel? exercise) {
     if (exercise == null) return false;
+    // Any one emoji answers it.
+    if (exercise is VocabEmojiPracticeExerciseModel) {
+      return _clickedChoices.isNotEmpty;
+    }
     final allAnswers = exercise.multipleChoiceContent.answers;
     return allAnswers.every((answer) => _clickedChoices.contains(answer));
   }

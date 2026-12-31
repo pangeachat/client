@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-30 10:03:00.062167",
+    "@@last_modified": "2026-12-30 15:36:10.052974",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "Telpon swara/video",
     "xpKindPracticeExercises": "Latihan praktik",
     "openCanDoPage": "Bukak kaca {canDo}",
-    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar."
+    "sessionClosedToNewPlayers": "Kasep! Sesi iki ora bisa nampa pemain anyar.",
+    "selectEmoji": "Pilih emoji kanggo tembung iki",
+    "practiceEmojiChoice": "Pilihan emoji",
+    "practiceEmojiAllChosen": "Sampeyan wis milih emoji kanggo tembung-tembung iki",
+    "practiceSizeSlider": "Cacahing gladhen"
 }

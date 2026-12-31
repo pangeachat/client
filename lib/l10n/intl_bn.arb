@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 10:02:55.416911",
+    "@@last_modified": "2026-12-30 15:36:05.727984",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10731,5 +10731,9 @@
     "xpKindCalls": "ভয়েস/ভিডিও কল",
     "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
     "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন",
-    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।"
+    "sessionClosedToNewPlayers": "অনেক দেরি হয়ে গেছে! এই সেশনে নতুন খেলোয়াড় নেওয়া যাবে না।",
+    "selectEmoji": "এই শব্দের জন্য একটি ইমোজি বেছে নিন",
+    "practiceEmojiChoice": "ইমোজি পছন্দ",
+    "practiceEmojiAllChosen": "আপনি ইতিমধ্যেই এই শব্দগুলির জন্য ইমোজি বেছে নিয়েছেন",
+    "practiceSizeSlider": "অনুশীলনের সংখ্যা"
 }

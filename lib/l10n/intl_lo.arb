@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 10:03:00.703567",
+    "@@last_modified": "2026-12-30 15:36:11.262006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "ການໂທດ້ວຍສຽງ/ວິດີໂອ",
     "xpKindPracticeExercises": "ແບບຝຶກຫັດ",
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
-    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ."
+    "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
+    "selectEmoji": "ເລືອກອີໂມຈິສຳລັບຄຳສັບນີ້",
+    "practiceEmojiChoice": "ການເລືອກອີໂມຈິ",
+    "practiceEmojiAllChosen": "ທ່ານໄດ້ເລືອກອີໂມຈິສຳລັບຄຳສັບເຫຼົ່ານີ້ແລ້ວ",
+    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ"
 }

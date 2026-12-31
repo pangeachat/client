@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-30 10:03:03.609509",
+    "@@last_modified": "2026-12-30 15:36:14.436418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "Telepon sora/video",
     "xpKindPracticeExercises": "Latihan prakték",
     "openCanDoPage": "Buka halaman {canDo}",
-    "sessionClosedToNewPlayers": "Kacida telat! Sési ieu teu tiasa nampi pamaén énggal."
+    "sessionClosedToNewPlayers": "Kacida telat! Sési ieu teu tiasa nampi pamaén énggal.",
+    "selectEmoji": "Pilih emoji pikeun kecap ieu",
+    "practiceEmojiChoice": "Pilihan emoji",
+    "practiceEmojiAllChosen": "Anjeun parantos milih emoji pikeun kecap-kecap ieu",
+    "practiceSizeSlider": "Jumlah latihan"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-30 10:03:02.475373",
+    "@@last_modified": "2026-12-30 15:36:12.809639",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10194,5 +10194,9 @@
     "xpKindCalls": "Rozmowy głosowe/wideo",
     "xpKindPracticeExercises": "Ćwiczenia praktyczne",
     "openCanDoPage": "Otwórz stronę {canDo}",
-    "sessionClosedToNewPlayers": "Za późno! Ta sesja nie może przyjmować nowych graczy."
+    "sessionClosedToNewPlayers": "Za późno! Ta sesja nie może przyjmować nowych graczy.",
+    "selectEmoji": "Wybierz emoji dla tego słowa",
+    "practiceEmojiChoice": "Wybór emoji",
+    "practiceEmojiAllChosen": "Masz już wybrane emoji dla tych słów",
+    "practiceSizeSlider": "Liczba ćwiczeń"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-30 10:02:56.890316",
+    "@@last_modified": "2026-12-30 15:36:07.648540",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10109,5 +10109,9 @@
     "xpKindCalls": "Ahots/bideo deiak",
     "xpKindPracticeExercises": "Praktika-ariketak",
     "openCanDoPage": "Ireki {canDo} orria",
-    "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu."
+    "sessionClosedToNewPlayers": "Beranduegi! Saio honek ezin du jokalari berririk onartu.",
+    "selectEmoji": "Aukeratu emoji bat hitz honetarako",
+    "practiceEmojiChoice": "Emoji aukeraketa",
+    "practiceEmojiAllChosen": "Dagoeneko aukeratu dituzu emojiak hitz hauetarako",
+    "practiceSizeSlider": "Ariketa kopurua"
 }

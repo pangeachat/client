@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-30 10:02:56.070734",
+    "@@last_modified": "2026-12-30 15:36:06.799704",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "Chjame vucali/video",
     "xpKindPracticeExercises": "Esercizii di pratica",
     "openCanDoPage": "Apre a pagina {canDo}",
-    "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori."
+    "sessionClosedToNewPlayers": "Troppu tardi! Sta sessione ùn pò piglià novi ghjucadori.",
+    "selectEmoji": "Sceglite un emoji per sta parolla",
+    "practiceEmojiChoice": "Scelta di l'emoji",
+    "practiceEmojiAllChosen": "Avete digià sceltu l'emoji per ste parolle",
+    "practiceSizeSlider": "Numaru d'esercizii"
 }

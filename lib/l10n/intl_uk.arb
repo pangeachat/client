@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 10:03:04.341885",
+    "@@last_modified": "2026-12-30 15:36:15.046401",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10109,5 +10109,9 @@
     "xpKindCalls": "Голосові/відеодзвінки",
     "xpKindPracticeExercises": "Практичні вправи",
     "openCanDoPage": "Відкрити сторінку {canDo}",
-    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців."
+    "sessionClosedToNewPlayers": "Запізно! Ця сесія не може прийняти нових гравців.",
+    "selectEmoji": "Виберіть емодзі для цього слова",
+    "practiceEmojiChoice": "Вибір емодзі",
+    "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
+    "practiceSizeSlider": "Кількість вправ"
 }

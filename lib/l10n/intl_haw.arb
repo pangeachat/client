@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-30 10:02:58.146895",
+    "@@last_modified": "2026-12-30 15:36:08.590995",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2763,5 +2763,9 @@
     "xpKindCalls": "Nā kelepona leo/wikiō",
     "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
     "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}",
-    "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou."
+    "sessionClosedToNewPlayers": "Ua lohi! ʻAʻole hiki i kēia kau ke lawe i nā mea pāʻani hou.",
+    "selectEmoji": "E koho i kahi emoji no kēia huaʻōlelo",
+    "practiceEmojiChoice": "Koho emoji",
+    "practiceEmojiAllChosen": "Ua koho mua ʻoe i nā emoji no kēia mau huaʻōlelo",
+    "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa"
 }

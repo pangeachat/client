@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
@@ -129,6 +130,58 @@ void main() {
     expect(find.byIcon(Icons.stop), findsOneWidget);
     expect(find.byTooltip('Stop recording'), findsOneWidget);
     expect(find.byType(LiveAmplitudeBars), findsOneWidget);
+  });
+
+  testWidgets('focus goes from the last exercise to the mic', (tester) async {
+    final speed = AudioPlaybackSpeedController();
+    addTearDown(speed.dispose);
+    Future<void> pumpItem(Object? exercise, Widget child) => tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: PracticeExerciseFocus(
+            exercise: exercise,
+            isComplete: false,
+            child: child,
+          ),
+        ),
+      ),
+    );
+    await pumpItem(
+      '1',
+      TextButton(onPressed: () {}, child: const Text('Skip')),
+    );
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await pumpItem(null, const SizedBox());
+    await tester.pump();
+
+    final exercise = _exercise();
+    await pumpItem(
+      exercise,
+      ReadAloudExerciseWidget(
+        exercise: exercise,
+        referenceAudio: null,
+        hearItFirst: true,
+        playbackSpeedController: speed,
+        recorderFactory: (reference) => ReadAloudRecorder(
+          reference: reference,
+          hasMicPermission: () async => true,
+          streamingSessionFactory: null,
+          captureFactory: _FakeCapture.new,
+          transcribe: (_) async => const [],
+        ),
+        onRecorded: (_, _) {},
+        onMicUnavailable: () {},
+      ),
+    );
+    await tester.pump();
+    expect(
+      Focus.of(tester.element(find.byIcon(Icons.mic))).hasPrimaryFocus,
+      isTrue,
+    );
   });
 
   testWidgets('says the mic is getting ready until it is live, and never '

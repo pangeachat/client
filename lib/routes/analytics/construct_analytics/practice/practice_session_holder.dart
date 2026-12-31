@@ -71,6 +71,16 @@ class PracticeSessionState {
         sessionController.sessionError == null;
   }
 
+  /// Whether this is still the held session, with [exercise] on screen. A
+  /// dropped session keeps its last exercise, so what an answer waited for
+  /// must ask both before it goes on.
+  bool isStillOn(MultipleChoicePracticeExerciseModel exercise) =>
+      identical(PracticeSessionHolder.instance.current, this) &&
+      switch (practiceExerciseState.value) {
+        AsyncLoaded(value: final shown) => identical(shown, exercise),
+        _ => false,
+      };
+
   /// Its words are picked and Start has not been tapped. Exercises load
   /// behind the start page, so all of them can have failed already: the page
   /// stays, with its exercise types to choose from, and Start says so.

@@ -62,6 +62,7 @@ class PracticeStartGrammarIcons extends StatelessWidget {
   }
 
   Widget _icon(MorphFeaturesEnum? feature, String? tag) => SizedBox.square(
+    key: ValueKey((feature, tag)),
     dimension: PracticeStartIconLines.slotSize,
     child: Center(
       child: feature == null
