@@ -21,6 +21,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_emoji_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -380,7 +381,12 @@ class PracticeSessionController {
 
     // A failed generation was reported by PracticeRepo.
     if (result.isError) {
-      throw result.error ?? Exception("Failed to fetch exercise");
+      final error = result.error;
+      // Only a failed fetch is worth trying again.
+      if (error is NoExerciseContentException) {
+        throw error.fetchError ?? InsufficientDataException();
+      }
+      throw error ?? Exception("Failed to fetch exercise");
     }
     if (result.result is! MultipleChoicePracticeExerciseModel) {
       final e = StateError('Practice exercise is not multiple choice');

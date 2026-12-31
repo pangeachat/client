@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
+import 'package:fluffychat/pangea/lemmas/lemma_info_response.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_choices_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
@@ -47,6 +49,37 @@ void main() {
         'a',
       ]),
       {'☀️', '👨‍👩‍👧', '🇪🇸', '1️⃣'},
+    );
+  });
+
+  test('tells a word with no emojis from a failed look-up', () {
+    Matcher noContent(Object? fetchError) => throwsA(
+      isA<NoExerciseContentException>().having(
+        (e) => e.fetchError,
+        'fetchError',
+        fetchError,
+      ),
+    );
+    LemmaInfoResponse entry(List<String> emoji) =>
+        LemmaInfoResponse(emoji: emoji, meaning: 'dog');
+
+    expect(
+      VocabEmojiPracticeExerciseGenerator.choices(
+        Result.value(entry(['🐶', '🐕'])),
+      ),
+      {'🐶', '🐕'},
+    );
+    expect(
+      () => VocabEmojiPracticeExerciseGenerator.choices(
+        Result.value(entry(['🐶', '~'])),
+      ),
+      noContent(null),
+    );
+    expect(
+      () => VocabEmojiPracticeExerciseGenerator.choices(
+        Result.error('unreachable'),
+      ),
+      noContent('unreachable'),
     );
   });
 

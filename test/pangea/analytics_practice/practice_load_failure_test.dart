@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:matrix/matrix.dart' hide Profile;
+import 'package:matrix/matrix.dart' hide Profile, Result;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -19,6 +20,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_emoji_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
@@ -213,6 +215,23 @@ void main() {
         await failToLoad(controller),
         allOf(isNotNull, isNot(isA<InsufficientDataException>())),
       );
+    });
+
+    test('says there is nothing to practise when no word has emojis, unless a '
+        'look-up failed', () async {
+      Future<Object?> failWith(List<Object?> fetchErrors) {
+        final left = [...fetchErrors];
+        return failToLoad(
+          PracticeSessionController(
+            makeExercise: (_, {required messageInfo}) async =>
+                Result.error(NoExerciseContentException(left.removeAt(0))),
+          )..session = _session(),
+        );
+      }
+
+      expect(await failWith([null, null]), isA<InsufficientDataException>());
+      expect(await failWith([null, 'unreachable']), 'unreachable');
+      expect(await failWith(['unreachable', null]), 'unreachable');
     });
 
     test('offline, says what this device lacks', () async {
