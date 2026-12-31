@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:13.072454",
+    "@@last_modified": "2026-12-31 14:43:35.734423",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10172,5 +10172,17 @@
     "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
     "practiceSizeSlider": "Antall øvelser",
     "practiceChoiceCorrect": "Riktig",
-    "practiceChoiceIncorrect": "Feil"
+    "practiceChoiceIncorrect": "Feil",
+    "constructUseHintDesc": "Brukte et hint",
+    "practiceRightAnswers": "Riktige svar",
+    "practiceWrongAnswers": "Gale svar",
+    "practiceHints": "Hint",
+    "practiceXpOfPossible": "{earned} av {possible} XP",
+    "practiceCorrectMeanings": "Riktige betydninger",
+    "practiceEmojisChosen": "Valgte emojier",
+    "practiceCorrectListening": "Riktig lytting",
+    "practiceCorrectSpeaking": "Riktig tale",
+    "practiceOtherWordsSpoken": "Andre ord sagt",
+    "practiceCorrectGrammar": "Riktig grammatikk",
+    "practiceMistakesCorrected": "Rettede feil"
 }

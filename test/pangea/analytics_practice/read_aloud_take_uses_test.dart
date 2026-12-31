@@ -79,4 +79,23 @@ void main() {
     expect(uses.first.xp, 0);
     expect(uses.where((u) => u.xp == 0).length, 1);
   });
+
+  test('hearing the target only at its other place in the sentence still '
+      'misses the target\'s own use', () {
+    final exercise = ReadAloudPracticeExerciseModel(
+      targetLemma: 'gato',
+      exampleTokens: [_token('gato', 0), _token('ve', 5), _token('gato', 8)],
+      langCode: 'es',
+      exampleMessage: const ExampleMessageInfo(
+        exampleMessage: [TextSpan(text: 'gato ve gato')],
+      ),
+    );
+    final earned = exercise.takeUses(
+      targetHeard: false,
+      heard: [false, true, true],
+    );
+    expect(exercise.missedUses(earned).map((u) => u.useType), [
+      ConstructUseTypeEnum.corRA,
+    ]);
+  });
 }

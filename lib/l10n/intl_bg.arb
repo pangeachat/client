@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-31 09:33:08.109696",
+    "@@last_modified": "2026-12-31 14:43:30.434867",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Вече сте избрали емоджита за тези думи",
     "practiceSizeSlider": "Брой упражнения",
     "practiceChoiceCorrect": "Вярно",
-    "practiceChoiceIncorrect": "Грешно"
+    "practiceChoiceIncorrect": "Грешно",
+    "constructUseHintDesc": "Използвахте подсказка",
+    "practiceRightAnswers": "Верни отговори",
+    "practiceWrongAnswers": "Грешни отговори",
+    "practiceHints": "Подсказки",
+    "practiceXpOfPossible": "{earned} от {possible} XP",
+    "practiceCorrectMeanings": "Правилни значения",
+    "practiceEmojisChosen": "Избрани емоджита",
+    "practiceCorrectListening": "Правилно слушане",
+    "practiceCorrectSpeaking": "Правилно говорене",
+    "practiceOtherWordsSpoken": "Други изговорени думи",
+    "practiceCorrectGrammar": "Правилна граматика",
+    "practiceMistakesCorrected": "Коригирани грешки"
 }

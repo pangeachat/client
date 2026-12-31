@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-31 09:33:12.985261",
+    "@@last_modified": "2026-12-31 14:43:35.085136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Anda telah memilih emoji untuk perkataan ini",
     "practiceSizeSlider": "Bilangan latihan",
     "practiceChoiceCorrect": "Betul",
-    "practiceChoiceIncorrect": "Salah"
+    "practiceChoiceIncorrect": "Salah",
+    "constructUseHintDesc": "Menggunakan pembayang",
+    "practiceRightAnswers": "Jawapan betul",
+    "practiceWrongAnswers": "Jawapan salah",
+    "practiceHints": "Pembayang",
+    "practiceXpOfPossible": "{earned} daripada {possible} XP",
+    "practiceCorrectMeanings": "Makna yang betul",
+    "practiceEmojisChosen": "Emoji yang dipilih",
+    "practiceCorrectListening": "Pendengaran yang betul",
+    "practiceCorrectSpeaking": "Pertuturan yang betul",
+    "practiceOtherWordsSpoken": "Perkataan lain yang dituturkan",
+    "practiceCorrectGrammar": "Tatabahasa yang betul",
+    "practiceMistakesCorrected": "Kesilapan diperbetulkan"
 }

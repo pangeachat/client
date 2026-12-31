@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-31 09:33:09.465663",
+    "@@last_modified": "2026-12-31 14:43:31.013583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
     "practiceSizeSlider": "Oantal oefeningen",
     "practiceChoiceCorrect": "Goed",
-    "practiceChoiceIncorrect": "Fout"
+    "practiceChoiceIncorrect": "Fout",
+    "constructUseHintDesc": "In oanwizing brûkt",
+    "practiceRightAnswers": "Goede antwurden",
+    "practiceWrongAnswers": "Ferkearde antwurden",
+    "practiceHints": "Oanwizings",
+    "practiceXpOfPossible": "{earned} fan {possible} XP",
+    "practiceCorrectMeanings": "Krekte betsjuttings",
+    "practiceEmojisChosen": "Keazen emoji's",
+    "practiceCorrectListening": "Korrekt harkjen",
+    "practiceCorrectSpeaking": "Korrekt sprekken",
+    "practiceOtherWordsSpoken": "Oare wurden sprutsen",
+    "practiceCorrectGrammar": "Krekte grammatika",
+    "practiceMistakesCorrected": "Fersin ferbettere"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-31 09:33:15.103198",
+    "@@last_modified": "2026-12-31 14:43:38.506161",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Anjeun parantos milih emoji pikeun kecap-kecap ieu",
     "practiceSizeSlider": "Jumlah latihan",
     "practiceChoiceCorrect": "Leres",
-    "practiceChoiceIncorrect": "Teu leres"
+    "practiceChoiceIncorrect": "Teu leres",
+    "constructUseHintDesc": "Ngagunakeun pitulung",
+    "practiceRightAnswers": "Jawaban bener",
+    "practiceWrongAnswers": "Jawaban salah",
+    "practiceHints": "Pitulung",
+    "practiceXpOfPossible": "{earned} tina {possible} XP",
+    "practiceCorrectMeanings": "Harti nu bener",
+    "practiceEmojisChosen": "Émoji nu dipilih",
+    "practiceCorrectListening": "Ngaregepkeun nu bener",
+    "practiceCorrectSpeaking": "Nyarios nu bener",
+    "practiceOtherWordsSpoken": "Kecap sanés nu diucapkeun",
+    "practiceCorrectGrammar": "Tatabasa nu bener",
+    "practiceMistakesCorrected": "Kasalahan nu dilereskeun"
 }

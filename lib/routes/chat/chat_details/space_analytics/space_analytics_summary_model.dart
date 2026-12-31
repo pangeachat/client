@@ -275,6 +275,8 @@ class SpaceAnalyticsSummaryModel {
       // correct/incorrect figures; the three-way split over `cleanedVocab`
       // above is what actually does that.
       for (final use in entry.cappedUses) {
+        // Help, neither a right answer nor a wrong one.
+        if (use.useType == ConstructUseTypeEnum.hint) continue;
         if (originalUseTypes.contains(use.useType)) {
           use.xp > 0
               ? originalUsesCorrect.add(use)

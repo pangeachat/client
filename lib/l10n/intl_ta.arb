@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:15.607791",
+    "@@last_modified": "2026-12-31 14:43:38.583307",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10207,5 +10207,17 @@
     "practiceEmojiAllChosen": "இந்த வார்த்தைகளுக்கு நீங்கள் ஏற்கனவே ஈமோஜிகளைத் தேர்ந்தெடுத்துவிட்டீர்கள்",
     "practiceSizeSlider": "பயிற்சிகளின் எண்ணிக்கை",
     "practiceChoiceCorrect": "சரி",
-    "practiceChoiceIncorrect": "தவறு"
+    "practiceChoiceIncorrect": "தவறு",
+    "constructUseHintDesc": "ஒரு குறிப்பைப் பயன்படுத்தப்பட்டது",
+    "practiceRightAnswers": "சரியான பதில்கள்",
+    "practiceWrongAnswers": "தவறான பதில்கள்",
+    "practiceHints": "குறிப்புகள்",
+    "practiceXpOfPossible": "{possible} XP இல் {earned}",
+    "practiceCorrectMeanings": "சரியான அர்த்தங்கள்",
+    "practiceEmojisChosen": "தேர்ந்தெடுக்கப்பட்ட ஈமோஜிகள்",
+    "practiceCorrectListening": "சரியான கேட்டல்",
+    "practiceCorrectSpeaking": "சரியான பேசுதல்",
+    "practiceOtherWordsSpoken": "பேசப்பட்ட பிற வார்த்தைகள்",
+    "practiceCorrectGrammar": "சரியான இலக்கணம்",
+    "practiceMistakesCorrected": "திருத்தப்பட்ட தவறுகள்"
 }

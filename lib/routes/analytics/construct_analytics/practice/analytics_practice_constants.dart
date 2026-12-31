@@ -20,7 +20,6 @@ class AnalyticsPracticeConstants {
   /// for them: one spare each, so that words with nothing to ask, such as one
   /// with no emojis to choose from, seldom leave it short.
   static int maxAttempts(int size) => size * 2;
-  static const int maxHints = 5;
   static const Duration recentPracticeCooldown = Duration(hours: 24);
 
   /// How long a right answer stays on screen before practice moves on. Message

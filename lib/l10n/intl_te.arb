@@ -1285,7 +1285,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-31 09:33:15.772113",
+    "@@last_modified": "2026-12-31 14:43:38.561068",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11059,5 +11059,17 @@
     "practiceEmojiAllChosen": "మీరు ఇప్పటికే ఈ పదాలకు ఎమోజీలను ఎంచుకున్నారు",
     "practiceSizeSlider": "అభ్యాసాల సంఖ్య",
     "practiceChoiceCorrect": "సరైనది",
-    "practiceChoiceIncorrect": "తప్పు"
+    "practiceChoiceIncorrect": "తప్పు",
+    "constructUseHintDesc": "సూచనను ఉపయోగించారు",
+    "practiceRightAnswers": "సరైన సమాధానాలు",
+    "practiceWrongAnswers": "తప్పు సమాధానాలు",
+    "practiceHints": "సూచనలు",
+    "practiceXpOfPossible": "{possible} XPలో {earned}",
+    "practiceCorrectMeanings": "సరైన అర్థాలు",
+    "practiceEmojisChosen": "ఎంచుకున్న ఎమోజీలు",
+    "practiceCorrectListening": "సరైన వినడం",
+    "practiceCorrectSpeaking": "సరైన మాట్లాడటం",
+    "practiceOtherWordsSpoken": "మాట్లాడిన ఇతర పదాలు",
+    "practiceCorrectGrammar": "సరైన వ్యాకరణం",
+    "practiceMistakesCorrected": "సరిచేసిన తప్పులు"
 }

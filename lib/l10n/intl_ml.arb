@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-31 09:33:12.382501",
+    "@@last_modified": "2026-12-31 14:43:35.271110",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "ഈ വാക്കുകൾക്ക് നിങ്ങൾ ഇതിനകം ഇമോജികൾ തിരഞ്ഞെടുത്തിട്ടുണ്ട്",
     "practiceSizeSlider": "വ്യായാമങ്ങളുടെ എണ്ണം",
     "practiceChoiceCorrect": "ശരിയാണ്",
-    "practiceChoiceIncorrect": "തെറ്റാണ്"
+    "practiceChoiceIncorrect": "തെറ്റാണ്",
+    "constructUseHintDesc": "സൂചന ഉപയോഗിച്ചു",
+    "practiceRightAnswers": "ശരിയായ ഉത്തരങ്ങൾ",
+    "practiceWrongAnswers": "തെറ്റായ ഉത്തരങ്ങൾ",
+    "practiceHints": "സൂചനകൾ",
+    "practiceXpOfPossible": "{possible} XP-യിൽ {earned}",
+    "practiceCorrectMeanings": "ശരിയായ അർത്ഥങ്ങൾ",
+    "practiceEmojisChosen": "തിരഞ്ഞെടുത്ത ഇമോജികൾ",
+    "practiceCorrectListening": "ശരിയായ കേൾവി",
+    "practiceCorrectSpeaking": "ശരിയായ സംസാരം",
+    "practiceOtherWordsSpoken": "സംസാരിച്ച മറ്റ് വാക്കുകൾ",
+    "practiceCorrectGrammar": "ശരിയായ വ്യാകരണം",
+    "practiceMistakesCorrected": "തെറ്റുകൾ തിരുത്തി"
 }

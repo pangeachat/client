@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-31 09:33:14.420517",
+    "@@last_modified": "2026-12-31 14:43:37.644650",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11054,5 +11054,17 @@
     "practiceEmojiAllChosen": "Pre tieto slová ste už vybrali emoji",
     "practiceSizeSlider": "Počet cvičení",
     "practiceChoiceCorrect": "Správne",
-    "practiceChoiceIncorrect": "Nesprávne"
+    "practiceChoiceIncorrect": "Nesprávne",
+    "constructUseHintDesc": "Použil pomôcku",
+    "practiceRightAnswers": "Správne odpovede",
+    "practiceWrongAnswers": "Nesprávne odpovede",
+    "practiceHints": "Pomôcky",
+    "practiceXpOfPossible": "{earned} z {possible} XP",
+    "practiceCorrectMeanings": "Správne významy",
+    "practiceEmojisChosen": "Vybrané emoji",
+    "practiceCorrectListening": "Správne počúvanie",
+    "practiceCorrectSpeaking": "Správna výslovnosť",
+    "practiceOtherWordsSpoken": "Iné vyslovené slová",
+    "practiceCorrectGrammar": "Správna gramatika",
+    "practiceMistakesCorrected": "Opravené chyby"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-31 09:33:16.546985",
+    "@@last_modified": "2026-12-31 14:43:39.861318",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Sele ukhethe ii-emoji zamagama onke",
     "practiceSizeSlider": "Inani lezinto zokuziqhelanisa",
     "practiceChoiceCorrect": "Ichule",
-    "practiceChoiceIncorrect": "Ayichule"
+    "practiceChoiceIncorrect": "Ayichule",
+    "constructUseHintDesc": "Kusetyenziswe icebiso",
+    "practiceRightAnswers": "Iimpendulo ezichanekileyo",
+    "practiceWrongAnswers": "Iimpendulo ezingachanekanga",
+    "practiceHints": "Amacebiso",
+    "practiceXpOfPossible": "{earned} ye-{possible} XP",
+    "practiceCorrectMeanings": "Iintsingiselo ezichanekileyo",
+    "practiceEmojisChosen": "Ii-emoji ezikhethiweyo",
+    "practiceCorrectListening": "Ukuphulaphula okuchanekileyo",
+    "practiceCorrectSpeaking": "Ukuthetha okuchanekileyo",
+    "practiceOtherWordsSpoken": "Amanye amagama athethiweyo",
+    "practiceCorrectGrammar": "Igrama echanekileyo",
+    "practiceMistakesCorrected": "Iimpazamo ezilungisiweyo"
 }

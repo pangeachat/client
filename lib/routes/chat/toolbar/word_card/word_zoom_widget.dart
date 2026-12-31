@@ -25,6 +25,7 @@ import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_tr
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_models.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/new_word_overlay.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_meaning_display.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_reaction_picker.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/message_unsubscribed_card.dart';
@@ -69,6 +70,10 @@ class WordZoomWidget extends StatelessWidget {
   /// card does not open the word's analytics, which show its meaning.
   final bool concealAnswer;
 
+  /// See [LemmaReactionPicker.hints]. A concealed card without them leaves
+  /// the emojis out.
+  final EmojiHints? emojiHints;
+
   /// An offline practice session's card: it leaves out the pronunciation
   /// line, which needs the network (practice-exercises.instructions.md,
   /// "Offline practice").
@@ -92,6 +97,7 @@ class WordZoomWidget extends StatelessWidget {
     this.maxWidth,
     this.messenger,
     this.concealAnswer = false,
+    this.emojiHints,
     this.offline = false,
   });
 
@@ -209,17 +215,18 @@ class WordZoomWidget extends StatelessWidget {
                                 style: const TextStyle(fontSize: 14.0),
                                 maxLines: 2,
                               ),
-                            LemmaReactionPicker(
-                              controller: lemma,
-                              constructId: construct,
-                              langCode: langCode,
-                              event: event,
-                              enableSelection: enableEmojiSelection,
-                              enableReactions: enableEmojiReactions,
-                              form: token.content,
-                              messenger: messenger,
-                              concealEmojis: concealAnswer,
-                            ),
+                            if (!concealAnswer || emojiHints != null)
+                              LemmaReactionPicker(
+                                controller: lemma,
+                                constructId: construct,
+                                langCode: langCode,
+                                event: event,
+                                enableSelection: enableEmojiSelection,
+                                enableReactions: enableEmojiReactions,
+                                form: token.content,
+                                messenger: messenger,
+                                hints: emojiHints,
+                              ),
                             LemmaMeaningDisplay(
                               controller: lemma,
                               constructId: construct,

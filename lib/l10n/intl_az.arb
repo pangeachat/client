@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-31 09:33:08.006867",
+    "@@last_modified": "2026-12-31 14:43:28.770964",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Bu sözlər üçün artıq emojilər seçmisiniz",
     "practiceSizeSlider": "Məşqlərin sayı",
     "practiceChoiceCorrect": "Düzgündür",
-    "practiceChoiceIncorrect": "Səhvdir"
+    "practiceChoiceIncorrect": "Səhvdir",
+    "constructUseHintDesc": "İpucu istifadə edildi",
+    "practiceRightAnswers": "Düzgün cavablar",
+    "practiceWrongAnswers": "Səhv cavablar",
+    "practiceHints": "İpuçları",
+    "practiceXpOfPossible": "{possible} XP-dən {earned}",
+    "practiceCorrectMeanings": "Düzgün mənalar",
+    "practiceEmojisChosen": "Seçilmiş emojilər",
+    "practiceCorrectListening": "Düzgün dinləmə",
+    "practiceCorrectSpeaking": "Düzgün danışma",
+    "practiceOtherWordsSpoken": "Söylənilən digər sözlər",
+    "practiceCorrectGrammar": "Düzgün qrammatika",
+    "practiceMistakesCorrected": "Düzəldilmiş səhvlər"
 }

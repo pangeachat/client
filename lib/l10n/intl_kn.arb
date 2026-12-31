@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-31 09:33:11.087855",
+    "@@last_modified": "2026-12-31 14:43:33.540676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "ಈ ಪದಗಳಿಗೆ ನೀವು ಈಗಾಗಲೇ ಎಮೋಜಿಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ್ದೀರಿ",
     "practiceSizeSlider": "ವ್ಯಾಯಾಮಗಳ ಸಂಖ್ಯೆ",
     "practiceChoiceCorrect": "ಸರಿ",
-    "practiceChoiceIncorrect": "ತಪ್ಪು"
+    "practiceChoiceIncorrect": "ತಪ್ಪು",
+    "constructUseHintDesc": "ಸುಳಿವು ಬಳಸಲಾಗಿದೆ",
+    "practiceRightAnswers": "ಸರಿಯಾದ ಉತ್ತರಗಳು",
+    "practiceWrongAnswers": "ತಪ್ಪಾದ ಉತ್ತರಗಳು",
+    "practiceHints": "ಸುಳಿವುಗಳು",
+    "practiceXpOfPossible": "{possible} XP ಯಲ್ಲಿ {earned}",
+    "practiceCorrectMeanings": "ಸರಿಯಾದ ಅರ್ಥಗಳು",
+    "practiceEmojisChosen": "ಆಯ್ಕೆಮಾಡಿದ ಎಮೋಜಿಗಳು",
+    "practiceCorrectListening": "ಸರಿಯಾದ ಆಲಿಸುವಿಕೆ",
+    "practiceCorrectSpeaking": "ಸರಿಯಾದ ಮಾತು",
+    "practiceOtherWordsSpoken": "ಇತರ ಪದಗಳನ್ನು ಮಾತನಾಡಲಾಗಿದೆ",
+    "practiceCorrectGrammar": "ಸರಿಯಾದ ವ್ಯಾಕರಣ",
+    "practiceMistakesCorrected": "ತಪ್ಪುಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ"
 }

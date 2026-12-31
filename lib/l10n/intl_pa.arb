@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-31 09:33:13.636158",
+    "@@last_modified": "2026-12-31 14:43:36.473050",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਹਨਾਂ ਸ਼ਬਦਾਂ ਲਈ ਇਮੋਜੀ ਚੁਣ ਚੁੱਕੇ ਹੋ",
     "practiceSizeSlider": "ਅਭਿਆਸਾਂ ਦੀ ਗਿਣਤੀ",
     "practiceChoiceCorrect": "ਸਹੀ",
-    "practiceChoiceIncorrect": "ਗਲਤ"
+    "practiceChoiceIncorrect": "ਗਲਤ",
+    "constructUseHintDesc": "ਇੱਕ ਸੰਕੇਤ ਵਰਤਿਆ",
+    "practiceRightAnswers": "ਸਹੀ ਜਵਾਬ",
+    "practiceWrongAnswers": "ਗਲਤ ਜਵਾਬ",
+    "practiceHints": "ਸੰਕੇਤ",
+    "practiceXpOfPossible": "{possible} XP ਵਿੱਚੋਂ {earned}",
+    "practiceCorrectMeanings": "ਸਹੀ ਅਰਥ",
+    "practiceEmojisChosen": "ਚੁਣੇ ਗਏ ਇਮੋਜੀ",
+    "practiceCorrectListening": "ਸਹੀ ਸੁਣਨਾ",
+    "practiceCorrectSpeaking": "ਸਹੀ ਬੋਲਣਾ",
+    "practiceOtherWordsSpoken": "ਬੋਲੇ ਗਏ ਹੋਰ ਸ਼ਬਦ",
+    "practiceCorrectGrammar": "ਸਹੀ ਵਿਆਕਰਨ",
+    "practiceMistakesCorrected": "ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ"
 }

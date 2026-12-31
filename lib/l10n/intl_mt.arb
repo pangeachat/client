@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-31 09:33:13.055695",
+    "@@last_modified": "2026-12-31 14:43:35.698250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Diġà għażilt emojis għal dawn il-kliem",
     "practiceSizeSlider": "Numru ta' eżerċizzji",
     "practiceChoiceCorrect": "Korrett",
-    "practiceChoiceIncorrect": "Żbaljat"
+    "practiceChoiceIncorrect": "Żbaljat",
+    "constructUseHintDesc": "Uża ħjiel",
+    "practiceRightAnswers": "Tweġibiet korretti",
+    "practiceWrongAnswers": "Tweġibiet żbaljati",
+    "practiceHints": "Ħjiel",
+    "practiceXpOfPossible": "{earned} minn {possible} XP",
+    "practiceCorrectMeanings": "Tifsiriet korretti",
+    "practiceEmojisChosen": "Emojis magħżula",
+    "practiceCorrectListening": "Smigħ korrett",
+    "practiceCorrectSpeaking": "Taħdit korrett",
+    "practiceOtherWordsSpoken": "Kliem ieħor mitkellem",
+    "practiceCorrectGrammar": "Grammatika korretta",
+    "practiceMistakesCorrected": "Żbalji kkoreġuti"
 }

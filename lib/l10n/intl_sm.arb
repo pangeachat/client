@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-31 09:33:14.661757",
+    "@@last_modified": "2026-12-31 14:43:37.620555",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Ua uma ona e filifilia emojis mo nei upu",
     "practiceSizeSlider": "Numera o faʻamalositino",
     "practiceChoiceCorrect": "Sa'o",
-    "practiceChoiceIncorrect": "Sese"
+    "practiceChoiceIncorrect": "Sese",
+    "constructUseHintDesc": "Na fa'aaoga se fa'ailo",
+    "practiceRightAnswers": "Tali sa'o",
+    "practiceWrongAnswers": "Tali sese",
+    "practiceHints": "Fa'ailo",
+    "practiceXpOfPossible": "{earned} o le {possible} XP",
+    "practiceCorrectMeanings": "Uiga saʻo",
+    "practiceEmojisChosen": "Emojis filifilia",
+    "practiceCorrectListening": "Faʻalogo saʻo",
+    "practiceCorrectSpeaking": "Tautala saʻo",
+    "practiceOtherWordsSpoken": "Isi upu na tautalagia",
+    "practiceCorrectGrammar": "Kalama saʻo",
+    "practiceMistakesCorrected": "Mea sese na faʻasaʻo"
 }

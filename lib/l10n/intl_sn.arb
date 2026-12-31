@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-31 09:33:14.688079",
+    "@@last_modified": "2026-12-31 14:43:37.931099",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Watosarudza ma emoji emazwi aya",
     "practiceSizeSlider": "Nhamba yemaekisesaizi",
     "practiceChoiceCorrect": "Zvakanaka",
-    "practiceChoiceIncorrect": "Hazvina kunaka"
+    "practiceChoiceIncorrect": "Hazvina kunaka",
+    "constructUseHintDesc": "Washandisa zano",
+    "practiceRightAnswers": "Mhinduro dzakarurama",
+    "practiceWrongAnswers": "Mhinduro dzisina kururama",
+    "practiceHints": "Mazano",
+    "practiceXpOfPossible": "{earned} ye {possible} XP",
+    "practiceCorrectMeanings": "Zvirevo zvakarurama",
+    "practiceEmojisChosen": "Ma-emoji akasarudzwa",
+    "practiceCorrectListening": "Kuteerera kwakarurama",
+    "practiceCorrectSpeaking": "Kutaura kwakarurama",
+    "practiceOtherWordsSpoken": "Mamwe mazwi akataurwa",
+    "practiceCorrectGrammar": "Girama yakarurama",
+    "practiceMistakesCorrected": "Zvikanganiso zvakagadziriswa"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-31 09:33:10.270214",
+    "@@last_modified": "2026-12-31 14:43:32.178087",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
     "practiceSizeSlider": "Kantite egzèsis",
     "practiceChoiceCorrect": "Kòrèk",
-    "practiceChoiceIncorrect": "Malgre"
+    "practiceChoiceIncorrect": "Malgre",
+    "constructUseHintDesc": "Te itilize yon endikasyon",
+    "practiceRightAnswers": "Bon repons",
+    "practiceWrongAnswers": "Move repons",
+    "practiceHints": "Endikasyon",
+    "practiceXpOfPossible": "{earned} sou {possible} XP",
+    "practiceCorrectMeanings": "Sans ki kòrèk",
+    "practiceEmojisChosen": "Emojis yo chwazi",
+    "practiceCorrectListening": "Koute kòrèkteman",
+    "practiceCorrectSpeaking": "Pale kòrèkteman",
+    "practiceOtherWordsSpoken": "Lòt mo yo pale",
+    "practiceCorrectGrammar": "Gramè kòrèk",
+    "practiceMistakesCorrected": "Erè yo korije"
 }

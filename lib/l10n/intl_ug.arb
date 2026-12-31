@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-31 09:33:16.322491",
+    "@@last_modified": "2026-12-31 14:43:39.468395",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "بۇ سۆزلەر ئۈچۈن ئېموجى تاللاپ بولدىڭىز",
     "practiceSizeSlider": "مەشقلەر سانى",
     "practiceChoiceCorrect": "توغرا",
-    "practiceChoiceIncorrect": "خاتالىق"
+    "practiceChoiceIncorrect": "خاتالىق",
+    "constructUseHintDesc": "يوللانمىنى ئىشلەتتى",
+    "practiceRightAnswers": "توغرا جاۋابلار",
+    "practiceWrongAnswers": "خاتا جاۋابلار",
+    "practiceHints": "يوللانمىلار",
+    "practiceXpOfPossible": "{possible} XP ئىچىدىن {earned} XP",
+    "practiceCorrectMeanings": "توغرا مەنىلەر",
+    "practiceEmojisChosen": "تاللانغان ئېموجىلار",
+    "practiceCorrectListening": "توغرا ئاڭلاش",
+    "practiceCorrectSpeaking": "توغرا سۆزلەش",
+    "practiceOtherWordsSpoken": "باشقا سۆزلەر سۆزلەنگەن",
+    "practiceCorrectGrammar": "توغرا گرامماتىكا",
+    "practiceMistakesCorrected": "تۈزىتىلگەن خاتالىقلار"
 }

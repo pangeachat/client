@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-31 09:33:12.498921",
+    "@@last_modified": "2026-12-31 14:43:34.680447",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
     "practiceSizeSlider": "Isan'ny fanazaran-tena",
     "practiceChoiceCorrect": "Marina",
-    "practiceChoiceIncorrect": "Diso"
+    "practiceChoiceIncorrect": "Diso",
+    "constructUseHintDesc": "Nampiasa fanoroana",
+    "practiceRightAnswers": "Valiny marina",
+    "practiceWrongAnswers": "Valiny diso",
+    "practiceHints": "Fanoroana",
+    "practiceXpOfPossible": "{earned} amin'ny {possible} XP",
+    "practiceCorrectMeanings": "Heviny marina",
+    "practiceEmojisChosen": "Emojis voafidy",
+    "practiceCorrectListening": "Fihainoana marina",
+    "practiceCorrectSpeaking": "Fitenenana marina",
+    "practiceOtherWordsSpoken": "Teny hafa voalaza",
+    "practiceCorrectGrammar": "Fitsipiky ny teny marina",
+    "practiceMistakesCorrected": "Hadisoana nitsarana"
 }

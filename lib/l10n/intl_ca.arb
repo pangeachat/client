@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:08.601971",
+    "@@last_modified": "2026-12-31 14:43:29.297290",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10242,5 +10242,17 @@
     "practiceEmojiAllChosen": "Ja has triat emojis per a aquestes paraules",
     "practiceSizeSlider": "Nombre d'exercicis",
     "practiceChoiceCorrect": "Correcte",
-    "practiceChoiceIncorrect": "Incorrecte"
+    "practiceChoiceIncorrect": "Incorrecte",
+    "constructUseHintDesc": "S'ha utilitzat una pista",
+    "practiceRightAnswers": "Respostes correctes",
+    "practiceWrongAnswers": "Respostes incorrectes",
+    "practiceHints": "Pistes",
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Significats correctes",
+    "practiceEmojisChosen": "Emojis triats",
+    "practiceCorrectListening": "Comprensió oral correcta",
+    "practiceCorrectSpeaking": "Expressió oral correcta",
+    "practiceOtherWordsSpoken": "Altres paraules dites",
+    "practiceCorrectGrammar": "Gramàtica correcta",
+    "practiceMistakesCorrected": "Errors corregits"
 }

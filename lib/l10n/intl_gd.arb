@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-31 09:33:09.652317",
+    "@@last_modified": "2026-12-31 14:43:31.319562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Tha thu air emojis a thaghadh airson na faclan seo mu thràth",
     "practiceSizeSlider": "Àireamh eacarsaichean",
     "practiceChoiceCorrect": "Ceart",
-    "practiceChoiceIncorrect": "Ceàrr"
+    "practiceChoiceIncorrect": "Ceàrr",
+    "constructUseHintDesc": "Chleachd thu sanas",
+    "practiceRightAnswers": "Freagairtean ceart",
+    "practiceWrongAnswers": "Freagairtean ceàrr",
+    "practiceHints": "Sanas",
+    "practiceXpOfPossible": "{earned} de {possible} XP",
+    "practiceCorrectMeanings": "Ciall cheart",
+    "practiceEmojisChosen": "Emoji taghte",
+    "practiceCorrectListening": "Èisteachd cheart",
+    "practiceCorrectSpeaking": "Bruidhinn cheart",
+    "practiceOtherWordsSpoken": "Faclan eile air an labhairt",
+    "practiceCorrectGrammar": "Gràmar ceart",
+    "practiceMistakesCorrected": "Mearachdan air an ceartachadh"
 }

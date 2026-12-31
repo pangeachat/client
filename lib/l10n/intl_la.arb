@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-31 09:33:11.745070",
+    "@@last_modified": "2026-12-31 14:43:34.237583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Iam elegisti emoji his verbis",
     "practiceSizeSlider": "Numerus exercitationum",
     "practiceChoiceCorrect": "Recte",
-    "practiceChoiceIncorrect": "Perperam"
+    "practiceChoiceIncorrect": "Perperam",
+    "constructUseHintDesc": "Indicium adhibitum",
+    "practiceRightAnswers": "Recta responsa",
+    "practiceWrongAnswers": "Mala responsa",
+    "practiceHints": "Indicium",
+    "practiceXpOfPossible": "{earned} e {possible} XP",
+    "practiceCorrectMeanings": "Rectae significationes",
+    "practiceEmojisChosen": "Emoji electa",
+    "practiceCorrectListening": "Recta auditio",
+    "practiceCorrectSpeaking": "Recta locutio",
+    "practiceOtherWordsSpoken": "Alia verba dicta",
+    "practiceCorrectGrammar": "Recta grammatica",
+    "practiceMistakesCorrected": "Erratum correctum"
 }

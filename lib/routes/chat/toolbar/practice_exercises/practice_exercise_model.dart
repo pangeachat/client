@@ -288,6 +288,15 @@ sealed class MultipleChoicePracticeExerciseModel extends PracticeExerciseModel {
         .toList();
   }
 
+  /// The use one hint on this exercise records, on the word or grammar feature
+  /// it practises. One however many words the exercise asks for, since a hint
+  /// has one price.
+  OneConstructUse get hintUse =>
+      constructUses(multipleChoiceContent.answers.first).first.copyWith(
+        useType: ConstructUseTypeEnum.hint,
+        xp: ConstructUseTypeEnum.hint.pointValue,
+      );
+
   /// Metadata stamped onto each recorded practice use. Subclasses override to
   /// attach identifying context (e.g. the source [GrammarErrorPracticeExerciseModel]
   /// stamps its `eventID` so the 24-hour rotation rule can dedup by sentence).
@@ -467,6 +476,15 @@ class VocabAudioPracticeExerciseModel
     ];
   }
 
+  /// On the word the item was picked for, the first of [tokens]; the others
+  /// are the known words around it.
+  @override
+  OneConstructUse get hintUse =>
+      constructUses(tokens.first.text.content).first.copyWith(
+        useType: ConstructUseTypeEnum.hint,
+        xp: ConstructUseTypeEnum.hint.pointValue,
+      );
+
   @override
   Map<String, dynamic> toJson() {
     final json = super.toJson();
@@ -559,6 +577,20 @@ class ReadAloudPracticeExerciseModel
       );
     }
     return uses;
+  }
+
+  /// What a perfect read would have earned beyond [earned], one take's uses.
+  /// Matched by kind of use too: the target can come up twice in a sentence,
+  /// and hearing its other occurrence does not earn the target's own use.
+  List<OneConstructUse> missedUses(List<OneConstructUse> earned) {
+    final paid = [
+      for (final use in earned)
+        if (use.xp > 0) (use.identifier, use.useType),
+    ];
+    return takeUses(
+      targetHeard: true,
+      heard: List.filled(referenceTokens.length, true),
+    ).where((use) => !paid.remove((use.identifier, use.useType))).toList();
   }
 
   /// Submitted for a miss. An empty string is never a spoken word, so it can

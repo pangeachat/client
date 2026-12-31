@@ -43,6 +43,7 @@ import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_repo.
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../contrast_ratio.dart';
@@ -743,7 +744,10 @@ class _ListeningPractice with Diagnosticable implements AnalyticsPracticeState {
       practiceExercise.exampleMessage;
 
   @override
-  void onHintPressed({bool increment = true}) => notifier.toggleShowHint();
+  EmojiHints? emojiHints(MultipleChoicePracticeExerciseModel exercise) => null;
+
+  @override
+  void onHintPressed() => notifier.toggleShowHint();
 
   @override
   Future<void> onSelectChoice(String choiceContent) async =>

@@ -13,6 +13,7 @@ import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -28,6 +29,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
   final MultipleChoicePracticeExerciseModel analyticsPracticeExercise;
 
   final bool showHint;
+
+  /// The practised word's face-down emojis; see [EmojiHints].
+  final EmojiHints? emojiHints;
   final Future<ExampleMessageInfo?> exampleMessage;
   final PangeaAudioFile? audioFile;
   final AudioPlaybackSpeedController playbackSpeedController;
@@ -47,6 +51,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
     super.key,
     required this.analyticsPracticeExercise,
     required this.showHint,
+    this.emojiHints,
     required this.exampleMessage,
     required this.playbackSpeedController,
     required this.isComplete,
@@ -133,6 +138,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
             wordHelp: true,
             offline: offline,
             concealTarget: !isComplete,
+            emojiHints: emojiHints,
           ),
         ),
       ),

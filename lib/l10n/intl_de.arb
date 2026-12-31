@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-31 09:33:08.760584",
+    "@@last_modified": "2026-12-31 14:43:29.725690",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10102,5 +10102,17 @@
     "practiceEmojiAllChosen": "Du hast bereits Emojis für diese Wörter ausgewählt",
     "practiceSizeSlider": "Anzahl der Übungen",
     "practiceChoiceCorrect": "Richtig",
-    "practiceChoiceIncorrect": "Falsch"
+    "practiceChoiceIncorrect": "Falsch",
+    "constructUseHintDesc": "Hinweis verwendet",
+    "practiceRightAnswers": "Richtige Antworten",
+    "practiceWrongAnswers": "Falsche Antworten",
+    "practiceHints": "Hinweise",
+    "practiceXpOfPossible": "{earned} von {possible} XP",
+    "practiceCorrectMeanings": "Richtige Bedeutungen",
+    "practiceEmojisChosen": "Ausgewählte Emojis",
+    "practiceCorrectListening": "Richtiges Hörverständnis",
+    "practiceCorrectSpeaking": "Richtiges Sprechen",
+    "practiceOtherWordsSpoken": "Andere gesprochene Wörter",
+    "practiceCorrectGrammar": "Richtige Grammatik",
+    "practiceMistakesCorrected": "Korrigierte Fehler"
 }

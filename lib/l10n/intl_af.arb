@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-31 09:33:08.192636",
+    "@@last_modified": "2026-12-31 14:43:28.769730",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Jy het reeds emoji's vir hierdie woorde gekies",
     "practiceSizeSlider": "Aantal oefeninge",
     "practiceChoiceCorrect": "Korrek",
-    "practiceChoiceIncorrect": "Verkeerd"
+    "practiceChoiceIncorrect": "Verkeerd",
+    "constructUseHintDesc": "Het 'n wenk gebruik",
+    "practiceRightAnswers": "Regte antwoorde",
+    "practiceWrongAnswers": "Verkeerde antwoorde",
+    "practiceHints": "Wenke",
+    "practiceXpOfPossible": "{earned} van {possible} XP",
+    "practiceCorrectMeanings": "Korrekte betekenisse",
+    "practiceEmojisChosen": "Gekose emoji's",
+    "practiceCorrectListening": "Korrekte luister",
+    "practiceCorrectSpeaking": "Korrekte praat",
+    "practiceOtherWordsSpoken": "Ander woorde gepraat",
+    "practiceCorrectGrammar": "Korrekte grammatika",
+    "practiceMistakesCorrected": "Foute reggestel"
 }

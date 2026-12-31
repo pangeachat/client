@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-31 09:33:07.920518",
+    "@@last_modified": "2026-12-31 14:43:28.632194",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10418,5 +10418,17 @@
     "practiceEmojiAllChosen": "لقد اخترت بالفعل رموزًا تعبيرية لهذه الكلمات",
     "practiceSizeSlider": "عدد التمارين",
     "practiceChoiceCorrect": "صحيح",
-    "practiceChoiceIncorrect": "غير صحيح"
+    "practiceChoiceIncorrect": "غير صحيح",
+    "constructUseHintDesc": "استخدم تلميحًا",
+    "practiceRightAnswers": "إجابات صحيحة",
+    "practiceWrongAnswers": "إجابات خاطئة",
+    "practiceHints": "تلميحات",
+    "practiceXpOfPossible": "{earned} من {possible} نقطة خبرة",
+    "practiceCorrectMeanings": "المعاني الصحيحة",
+    "practiceEmojisChosen": "الرموز التعبيرية المختارة",
+    "practiceCorrectListening": "الاستماع الصحيح",
+    "practiceCorrectSpeaking": "التحدث الصحيح",
+    "practiceOtherWordsSpoken": "كلمات أخرى منطوقة",
+    "practiceCorrectGrammar": "القواعد الصحيحة",
+    "practiceMistakesCorrected": "الأخطاء المصححة"
 }

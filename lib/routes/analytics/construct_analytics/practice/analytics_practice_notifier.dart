@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 
 class SelectedMorphChoice {
   final MorphFeaturesEnum feature;
@@ -22,23 +22,19 @@ typedef ExerciseNotifier =
 class AnalyticsPracticeNotifier extends ChangeNotifier {
   String? _lastSelectedChoice;
   bool showHint = false;
+
+  /// Whether this exercise's hint was ever shown: hiding it and showing it
+  /// again is not a second hint.
+  bool hintTaken = false;
+
+  /// The practised word's emojis, dealt once for the exercise.
+  EmojiDeal emojiDeal = EmojiDeal();
   final Set<String> _clickedChoices = {};
 
   int correctAnswersSelected(MultipleChoicePracticeExerciseModel? exercise) {
     if (exercise == null) return 0;
     final allAnswers = exercise.multipleChoiceContent.answers;
     return _clickedChoices.where((c) => allAnswers.contains(c)).length;
-  }
-
-  bool enableHintPress(
-    MultipleChoicePracticeExerciseModel? exercise,
-    int hintsUsed,
-  ) {
-    if (showHint) return false;
-    return switch (exercise) {
-      VocabAudioPracticeExerciseModel() => true,
-      _ => hintsUsed < AnalyticsPracticeConstants.maxHints,
-    };
   }
 
   SelectedMorphChoice? selectedMorphChoice(
@@ -70,10 +66,13 @@ class AnalyticsPracticeNotifier extends ChangeNotifier {
     _lastSelectedChoice = null;
     _clickedChoices.clear();
     showHint = false;
+    hintTaken = false;
+    emojiDeal = EmojiDeal();
   }
 
   void toggleShowHint() {
     showHint = !showHint;
+    hintTaken = true;
     notifyListeners();
   }
 

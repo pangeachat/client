@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:08.053826",
+    "@@last_modified": "2026-12-31 14:43:28.477423",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10737,5 +10737,17 @@
     "practiceEmojiAllChosen": "আপনি ইতিমধ্যেই এই শব্দগুলির জন্য ইমোজি বেছে নিয়েছেন",
     "practiceSizeSlider": "অনুশীলনের সংখ্যা",
     "practiceChoiceCorrect": "সঠিক",
-    "practiceChoiceIncorrect": "ভুল"
+    "practiceChoiceIncorrect": "ভুল",
+    "constructUseHintDesc": "একটি ইঙ্গিত ব্যবহার করা হয়েছে",
+    "practiceRightAnswers": "সঠিক উত্তর",
+    "practiceWrongAnswers": "ভুল উত্তর",
+    "practiceHints": "ইঙ্গিত",
+    "practiceXpOfPossible": "{possible} XP এর মধ্যে {earned}",
+    "practiceCorrectMeanings": "সঠিক অর্থ",
+    "practiceEmojisChosen": "বাছাই করা ইমোজি",
+    "practiceCorrectListening": "সঠিক শোনা",
+    "practiceCorrectSpeaking": "সঠিক বলা",
+    "practiceOtherWordsSpoken": "অন্যান্য শব্দ বলা হয়েছে",
+    "practiceCorrectGrammar": "সঠিক ব্যাকরণ",
+    "practiceMistakesCorrected": "সংশোধন করা ভুল"
 }

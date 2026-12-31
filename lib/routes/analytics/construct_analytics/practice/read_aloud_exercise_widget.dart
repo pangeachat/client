@@ -220,6 +220,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           overlayId: overlayId(token),
           isTarget: false,
           conceal: false,
+          emojiHints: null,
           offline: false,
         ));
       }

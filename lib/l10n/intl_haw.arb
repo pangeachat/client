@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-31 09:33:09.867118",
+    "@@last_modified": "2026-12-31 14:43:31.831838",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Ua koho mua ʻoe i nā emoji no kēia mau huaʻōlelo",
     "practiceSizeSlider": "Ka helu o nā hoʻomaʻamaʻa",
     "practiceChoiceCorrect": "Pololei",
-    "practiceChoiceIncorrect": "Hewa"
+    "practiceChoiceIncorrect": "Hewa",
+    "constructUseHintDesc": "Ua hoʻohana i kōkua",
+    "practiceRightAnswers": "Nā pane pololei",
+    "practiceWrongAnswers": "Nā pane hewa",
+    "practiceHints": "Nā kōkua",
+    "practiceXpOfPossible": "{earned} o {possible} XP",
+    "practiceCorrectMeanings": "Nā manaʻo pololei",
+    "practiceEmojisChosen": "Nā emoji i koho ʻia",
+    "practiceCorrectListening": "Hoʻolohe pololei",
+    "practiceCorrectSpeaking": "ʻŌlelo pololei",
+    "practiceOtherWordsSpoken": "Nā huaʻōlelo ʻē aʻe i ʻōlelo ʻia",
+    "practiceCorrectGrammar": "Pelekikena pololei",
+    "practiceMistakesCorrected": "Nā hewa i hoʻoponopono ʻia"
 }

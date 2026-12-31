@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-31 09:33:07.901625",
+    "@@last_modified": "2026-12-31 14:43:28.789005",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "আপুনি এই শব্দবোৰৰ বাবে ইতিমধ্যে ইমোজি বাছনি কৰিছে",
     "practiceSizeSlider": "অনুশীলনৰ সংখ্যা",
     "practiceChoiceCorrect": "শুদ্ধ",
-    "practiceChoiceIncorrect": "অশুদ্ধ"
+    "practiceChoiceIncorrect": "অশুদ্ধ",
+    "constructUseHintDesc": "এটা ইংগিত ব্যৱহাৰ কৰা হৈছে",
+    "practiceRightAnswers": "শুদ্ধ উত্তৰ",
+    "practiceWrongAnswers": "ভুল উত্তৰ",
+    "practiceHints": "ইংগিতসমূহ",
+    "practiceXpOfPossible": "{possible} XP ৰ ভিতৰত {earned}",
+    "practiceCorrectMeanings": "শুদ্ধ অৰ্থ",
+    "practiceEmojisChosen": "বাছনি কৰা ইম'জি",
+    "practiceCorrectListening": "শুদ্ধ শুনা",
+    "practiceCorrectSpeaking": "শুদ্ধ কোৱা",
+    "practiceOtherWordsSpoken": "কোৱা আন শব্দ",
+    "practiceCorrectGrammar": "শুদ্ধ ব্যাকৰণ",
+    "practiceMistakesCorrected": "শুদ্ধ কৰা ভুল"
 }

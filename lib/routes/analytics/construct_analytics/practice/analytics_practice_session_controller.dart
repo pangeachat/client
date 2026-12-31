@@ -97,17 +97,15 @@ class PracticeSessionController {
 
   List<OneConstructUse> get bonusUses => session?.state.bonusUses ?? [];
 
-  int get hintsUsed => session?.state.hintsUsed ?? 0;
-
   double get progress => session?.progress ?? 0;
 
   void updateElapsedTime(int seconds) {
     session?.setElapsedSeconds(seconds);
   }
 
-  void updateHintsPressed() {
-    session?.useHint();
-  }
+  void addHint(OneConstructUse use) => session?.addHint(use);
+
+  void addMissed(Iterable<OneConstructUse> uses) => session?.addMissed(uses);
 
   void completeExercise() {
     session?.completeExercise();
@@ -229,7 +227,11 @@ class PracticeSessionController {
                 .joinedMissionGroup(missionId);
       return PracticeSessionXp.measure(
         sessionUses: session.state.recordedUses,
+        missedUses: session.state.missedUses,
+        accuracyBonus: session.state.earnsAccuracyBonus,
+        speedBonus: session.earnsTimeBonus,
         learnerUses: await analytics.getUses(language),
+        blocked: analytics.blockedConstructs,
         // The words the Mission's total counts: every joined course's for it,
         // not only this one's (`CanDoTotals`).
         missionLemmas: mission == null

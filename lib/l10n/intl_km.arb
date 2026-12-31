@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-31 09:33:11.613828",
+    "@@last_modified": "2026-12-31 14:43:33.222755",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "អ្នក​បាន​ជ្រើសរើស​រូបអារម្មណ៍​សម្រាប់​ពាក្យ​ទាំងនេះ​រួចហើយ",
     "practiceSizeSlider": "ចំនួន​លំហាត់",
     "practiceChoiceCorrect": "ត្រឹមត្រូវ",
-    "practiceChoiceIncorrect": "មិនត្រឹមត្រូវ"
+    "practiceChoiceIncorrect": "មិនត្រឹមត្រូវ",
+    "constructUseHintDesc": "បានប្រើជំនួយ",
+    "practiceRightAnswers": "ចម្លើយត្រឹមត្រូវ",
+    "practiceWrongAnswers": "ចម្លើយខុស",
+    "practiceHints": "ជំនួយ",
+    "practiceXpOfPossible": "{earned} ក្នុងចំណោម {possible} XP",
+    "practiceCorrectMeanings": "អត្ថន័យត្រឹមត្រូវ",
+    "practiceEmojisChosen": "បានជ្រើសរើសសញ្ញាអារម្មណ៍",
+    "practiceCorrectListening": "ការស្ដាប់ត្រឹមត្រូវ",
+    "practiceCorrectSpeaking": "ការនិយាយត្រឹមត្រូវ",
+    "practiceOtherWordsSpoken": "ពាក្យផ្សេងទៀតដែលបាននិយាយ",
+    "practiceCorrectGrammar": "វេយ្យាករណ៍ត្រឹមត្រូវ",
+    "practiceMistakesCorrected": "កំហុសដែលបានកែ"
 }

@@ -139,6 +139,11 @@ enum ConstructUseTypeEnum {
   corGE,
   incGE,
 
+  /// A hint taken on a standalone practice exercise, recorded on the word or
+  /// grammar feature it helped with. It costs XP but is not a wrong answer
+  /// (practice-exercises.instructions.md, "Hints").
+  hint,
+
   /// lemma heard through read-aloud or voice-message playback. Passive
   /// receptive exposure, worth 0 XP: the count is the data. Bucketed rather
   /// than stored one row per event - see [OneConstructUse.count] and
@@ -254,6 +259,8 @@ enum ConstructUseTypeEnum {
         return L10n.of(context).constructUseCorGEDesc;
       case ConstructUseTypeEnum.incGE:
         return L10n.of(context).constructUseIncGEDesc;
+      case ConstructUseTypeEnum.hint:
+        return L10n.of(context).constructUseHintDesc;
       case ConstructUseTypeEnum.hrd:
         return L10n.of(context).constructUseHrdDesc;
     }
@@ -326,6 +333,8 @@ enum ConstructUseTypeEnum {
         return Icons.lightbulb_outline;
       case ConstructUseTypeEnum.hrd:
         return Icons.volume_up;
+      case ConstructUseTypeEnum.hint:
+        return Icons.lightbulb_outline;
     }
   }
 
@@ -385,6 +394,7 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.incGC:
       case ConstructUseTypeEnum.corGE:
       case ConstructUseTypeEnum.incGE:
+      case ConstructUseTypeEnum.hint:
       // Heard, not produced. Keeping exposure out of here is what keeps it out
       // of the turn and target-language-word counters downstream.
       case ConstructUseTypeEnum.hrd:
@@ -447,6 +457,8 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.bonus:
       case ConstructUseTypeEnum.nan:
       case ConstructUseTypeEnum.aud:
+      // Taken on reading, listening and grammar items alike.
+      case ConstructUseTypeEnum.hint:
         return LearningSkillsEnum.other;
     }
   }
@@ -504,6 +516,8 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.click:
       case ConstructUseTypeEnum.bonus:
       case ConstructUseTypeEnum.nan:
+      // A hint is help, not a wrong answer.
+      case ConstructUseTypeEnum.hint:
       // Exposure is neither a correct nor an incorrect answer, and it is not a
       // typed word. It belongs in none of the summary buckets.
       case ConstructUseTypeEnum.hrd:

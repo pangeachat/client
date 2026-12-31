@@ -3869,6 +3869,12 @@
       "summaryEnumType": "numChoicesIncorrect"
     },
     {
+      "name": "hint",
+      "pointValue": -1,
+      "sentByUser": false,
+      "summaryEnumType": null
+    },
+    {
       "name": "hrd",
       "pointValue": 0,
       "sentByUser": false,

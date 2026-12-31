@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-31 09:33:09.849343",
+    "@@last_modified": "2026-12-31 14:43:31.388067",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "તમે આ શબ્દો માટે ઇમોજી પહેલેથી જ પસંદ કરી લીધા છે",
     "practiceSizeSlider": "કસરતોની સંખ્યા",
     "practiceChoiceCorrect": "સાચું",
-    "practiceChoiceIncorrect": "ખોટું"
+    "practiceChoiceIncorrect": "ખોટું",
+    "constructUseHintDesc": "સંકેતનો ઉપયોગ કર્યો",
+    "practiceRightAnswers": "સાચા જવાબો",
+    "practiceWrongAnswers": "ખોટા જવાબો",
+    "practiceHints": "સંકેતો",
+    "practiceXpOfPossible": "{possible} XP માંથી {earned}",
+    "practiceCorrectMeanings": "સાચા અર્થો",
+    "practiceEmojisChosen": "પસંદ કરેલા ઇમોજીસ",
+    "practiceCorrectListening": "સાચું સાંભળવું",
+    "practiceCorrectSpeaking": "સાચું બોલવું",
+    "practiceOtherWordsSpoken": "બોલાયેલા અન્ય શબ્દો",
+    "practiceCorrectGrammar": "સાચું વ્યાકરણ",
+    "practiceMistakesCorrected": "સુધારેલી ભૂલો"
 }

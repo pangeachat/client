@@ -18,6 +18,7 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
 import 'package:fluffychat/routes/chat/reaction_listener.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -33,11 +34,11 @@ class LemmaReactionPicker extends StatefulWidget {
   final bool enableSelection;
   final bool enableReactions;
 
-  /// Deals every emoji face down, as a question-mark card the learner turns
-  /// over one at a time. On a practice item one of them may be the emoji on
-  /// the right choice: a turn is a gamble on a clue, not a way to read them
-  /// all at a glance (Will, 2026-12-13).
-  final bool concealEmojis;
+  /// Deals every emoji face down, as a lightbulb card the learner turns over
+  /// one at a time. On a practice item one of them may be the emoji on the
+  /// right choice: a turn is a gamble on a clue, not a way to read them all at
+  /// a glance (Will, 2026-12-13). Null shows them all.
+  final EmojiHints? hints;
 
   /// The messenger that shows the emoji notice, resolved from the context
   /// that opened the card rather than from the card's own. A card in the root
@@ -55,7 +56,7 @@ class LemmaReactionPicker extends StatefulWidget {
     this.event,
     this.form,
     this.messenger,
-    this.concealEmojis = false,
+    this.hints,
   });
 
   @override
@@ -66,8 +67,13 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
     with LemmaEmojiSetter {
   String? _selectedEmoji;
 
-  /// The emojis of a concealed card the learner has turned face up.
-  final Set<String> _flipped = {};
+  void _turnOver(String emoji) {
+    final hints = widget.hints;
+    if (hints == null || !hints.deal.turn(emoji)) return;
+    setState(() {});
+    hints.onTurn();
+  }
+
   Map<String, Event> _userReactionEvents = {};
 
   ScaffoldMessengerState? _noticeMessenger;
@@ -268,106 +274,109 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       AsyncError() => const SizedBox.shrink(),
       AsyncLoaded(value: final lemmaInfo) => ScrollableEmojiRow(
         children: [
-          ...lemmaInfo.emoji.map((emoji) {
-            final selected = _selectedEmoji == emoji;
-            final targetId = "$targetIdBase-$emoji";
+          ...(widget.hints?.deal.inOrder(lemmaInfo.emoji) ?? lemmaInfo.emoji)
+              .map((emoji) {
+                final selected = _selectedEmoji == emoji;
+                final targetId = "$targetIdBase-$emoji";
 
-            final showReactionBadge = canShowReactionBadge && selected;
-            final badge = showReactionBadge
-                ? const Icon(Icons.add_reaction, size: 12.0)
-                : null;
+                final showReactionBadge = canShowReactionBadge && selected;
+                final badge = showReactionBadge
+                    ? const Icon(Icons.add_reaction, size: 12.0)
+                    : null;
 
-            final hidden = widget.concealEmojis && !_flipped.contains(emoji);
-            final enabled =
-                !hidden &&
-                (selected ? globallyEnableReactions : globallyEnableSelection);
-            final flip = hidden
-                ? () => setState(() => _flipped.add(emoji))
-                : null;
-            final emojiStyle = Theme.of(context).textTheme.headlineSmall;
+                final hidden = widget.hints?.deal.isTurned(emoji) == false;
+                final enabled =
+                    !hidden &&
+                    (selected
+                        ? globallyEnableReactions
+                        : globallyEnableSelection);
+                final flip = hidden ? () => _turnOver(emoji) : null;
+                final emojiStyle = Theme.of(context).textTheme.headlineSmall;
 
-            return HoverBuilder(
-              // An InkWell, not a bare gesture, so a face-down card can be
-              // reached and turned over from the keyboard.
-              builder: (context, hovered) => Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  mouseCursor: enabled || hidden
-                      ? SystemMouseCursors.click
-                      : SystemMouseCursors.basic,
-                  borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-                  splashFactory: NoSplash.splashFactory,
-                  hoverColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  focusColor: Theme.of(
-                    context,
-                  ).colorScheme.primary.withAlpha(60),
-                  onTap: enabled
-                      ? () => emoji != _selectedEmoji
-                            ? _setLemmaEmoji(emoji, targetId)
-                            : _sendOrRedactReaction(emoji)
-                      : flip,
-                  child: Stack(
-                    children: [
-                      PulsingGlow(
-                        enabled: enabled && _selectedEmoji == null,
-                        child: CompositedTransformTarget(
-                          link: MatrixState.pAnyState
-                              .layerLinkAndKey(targetId)
-                              .link,
-                          child: AnimatedContainer(
-                            key: MatrixState.pAnyState
-                                .layerLinkAndKey(targetId)
-                                .key,
-                            duration: const Duration(milliseconds: 200),
-                            decoration: BoxDecoration(
-                              // A face-down card draws its own back, and
-                              // doesn't show which emoji the learner gave
-                              // the word.
-                              color:
-                                  !hidden &&
-                                      globallyEnableSelection &&
-                                      (hovered || selected)
-                                  ? Theme.of(
-                                      context,
-                                    ).colorScheme.secondary.withAlpha(30)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(
-                                AppConfig.borderRadius,
+                return HoverBuilder(
+                  // An InkWell, not a bare gesture, so a face-down card can be
+                  // reached and turned over from the keyboard.
+                  builder: (context, hovered) => Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      mouseCursor: enabled || hidden
+                          ? SystemMouseCursors.click
+                          : SystemMouseCursors.basic,
+                      borderRadius: BorderRadius.circular(
+                        AppConfig.borderRadius,
+                      ),
+                      splashFactory: NoSplash.splashFactory,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      focusColor: Theme.of(
+                        context,
+                      ).colorScheme.primary.withAlpha(60),
+                      onTap: enabled
+                          ? () => emoji != _selectedEmoji
+                                ? _setLemmaEmoji(emoji, targetId)
+                                : _sendOrRedactReaction(emoji)
+                          : flip,
+                      child: Stack(
+                        children: [
+                          PulsingGlow(
+                            enabled: enabled && _selectedEmoji == null,
+                            child: CompositedTransformTarget(
+                              link: MatrixState.pAnyState
+                                  .layerLinkAndKey(targetId)
+                                  .link,
+                              child: AnimatedContainer(
+                                key: MatrixState.pAnyState
+                                    .layerLinkAndKey(targetId)
+                                    .key,
+                                duration: const Duration(milliseconds: 200),
+                                decoration: BoxDecoration(
+                                  // A face-down card draws its own back, and
+                                  // doesn't show which emoji the learner gave
+                                  // the word.
+                                  color:
+                                      !hidden &&
+                                          globallyEnableSelection &&
+                                          (hovered || selected)
+                                      ? Theme.of(
+                                          context,
+                                        ).colorScheme.secondary.withAlpha(30)
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(
+                                    AppConfig.borderRadius,
+                                  ),
+                                  border: selected && !hidden
+                                      ? Border.all(
+                                          color: Colors.transparent,
+                                          width: 4,
+                                        )
+                                      : null,
+                                ),
+                                child: _FlipSwitcher(
+                                  child: hidden
+                                      ? _FaceDownEmoji(
+                                          key: const ValueKey(false),
+                                          emoji: emoji,
+                                          style: emojiStyle,
+                                          hovered: hovered,
+                                          onFlip: flip,
+                                        )
+                                      : Padding(
+                                          key: const ValueKey(true),
+                                          padding: _emojiPadding,
+                                          child: Text(emoji, style: emojiStyle),
+                                        ),
+                                ),
                               ),
-                              border: selected && !hidden
-                                  ? Border.all(
-                                      color: Colors.transparent,
-                                      width: 4,
-                                    )
-                                  : null,
-                            ),
-                            child: _FlipSwitcher(
-                              child: hidden
-                                  ? _FaceDownEmoji(
-                                      key: const ValueKey(false),
-                                      emoji: emoji,
-                                      style: emojiStyle,
-                                      hovered: hovered,
-                                      onFlip: flip,
-                                    )
-                                  : Padding(
-                                      key: const ValueKey(true),
-                                      padding: _emojiPadding,
-                                      child: Text(emoji, style: emojiStyle),
-                                    ),
                             ),
                           ),
-                        ),
+                          if (badge != null)
+                            Positioned(right: 6, bottom: 6, child: badge),
+                        ],
                       ),
-                      if (badge != null)
-                        Positioned(right: 6, bottom: 6, child: badge),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            );
-          }),
+                );
+              }),
         ],
       ),
       _ => ScrollableEmojiRow(
@@ -395,8 +404,8 @@ const EdgeInsets _emojiPadding = EdgeInsets.all(10);
 
 /// The back of an emoji dealt face down on a concealed word card: a raised
 /// tile the size of the emoji's own box, so turning it over moves nothing,
-/// with a question mark on it (Will, 2026-12-13). It replaces a blur, whose
-/// colours still hinted at the emoji under it.
+/// with a lightbulb on it, since turning it over is a hint (Will, 2026-12-31).
+/// It replaces a blur, whose colours still hinted at the emoji under it.
 class _FaceDownEmoji extends StatelessWidget {
   final String emoji;
   final TextStyle? style;
@@ -418,7 +427,7 @@ class _FaceDownEmoji extends StatelessWidget {
     final theme = Theme.of(context);
     return Semantics(
       button: true,
-      label: L10n.of(context).showEmojis,
+      label: L10n.of(context).goalHint,
       onTap: onFlip,
       excludeSemantics: true,
       child: AnimatedContainer(
@@ -442,12 +451,12 @@ class _FaceDownEmoji extends StatelessWidget {
           children: [
             // The emoji, unpainted, to give the tile its exact size.
             Opacity(opacity: 0, child: Text(emoji, style: style)),
-            Text(
-              '?',
-              style: style?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.bold,
-              ),
+            Icon(
+              Icons.lightbulb_outline,
+              size: MediaQuery.textScalerOf(
+                context,
+              ).scale(style?.fontSize ?? 24.0),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ],
         ),

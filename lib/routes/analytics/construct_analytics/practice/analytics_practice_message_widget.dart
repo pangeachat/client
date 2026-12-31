@@ -4,6 +4,7 @@ import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 
 class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
   final Future<ExampleMessageInfo?> future;
@@ -18,12 +19,16 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
   /// See [ExampleMessageWords.concealTarget].
   final bool concealTarget;
 
+  /// See [ExampleMessageWords.emojiHints].
+  final EmojiHints? emojiHints;
+
   const AnalyticsPracticeExerciseExampleMessage(
     this.future, {
     required this.langCode,
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
+    this.emojiHints,
     super.key,
   });
 
@@ -49,6 +54,7 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
               wordHelp: wordHelp,
               offline: offline,
               concealTarget: concealTarget,
+              emojiHints: emojiHints,
               style: textStyle?.copyWith(color: textColor),
             ),
           ),

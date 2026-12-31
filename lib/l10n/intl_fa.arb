@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:09.278564",
+    "@@last_modified": "2026-12-31 14:43:30.549720",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10203,5 +10203,17 @@
     "practiceEmojiAllChosen": "شما قبلاً برای این کلمات اموجی انتخاب کرده‌اید",
     "practiceSizeSlider": "تعداد تمرین‌ها",
     "practiceChoiceCorrect": "درست",
-    "practiceChoiceIncorrect": "نادرست"
+    "practiceChoiceIncorrect": "نادرست",
+    "constructUseHintDesc": "از یک راهنمایی استفاده شد",
+    "practiceRightAnswers": "پاسخ‌های صحیح",
+    "practiceWrongAnswers": "پاسخ‌های غلط",
+    "practiceHints": "راهنمایی‌ها",
+    "practiceXpOfPossible": "{earned} از {possible} امتیاز تجربه",
+    "practiceCorrectMeanings": "معانی صحیح",
+    "practiceEmojisChosen": "ایموجی‌های انتخاب‌شده",
+    "practiceCorrectListening": "درست گوش دادن",
+    "practiceCorrectSpeaking": "درست صحبت کردن",
+    "practiceOtherWordsSpoken": "کلمات دیگر گفته‌شده",
+    "practiceCorrectGrammar": "گرامر صحیح",
+    "practiceMistakesCorrected": "اشتباهات تصحیح‌شده"
 }

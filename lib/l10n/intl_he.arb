@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:26.747835",
+    "@@last_modified": "2026-12-31 14:43:31.545146",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11023,5 +11023,17 @@
     "practiceEmojiAllChosen": "כבר בחרת אימוג'י למילים אלה",
     "practiceSizeSlider": "מספר התרגילים",
     "practiceChoiceCorrect": "נכון",
-    "practiceChoiceIncorrect": "לא נכון"
+    "practiceChoiceIncorrect": "לא נכון",
+    "constructUseHintDesc": "השתמשת ברמז",
+    "practiceRightAnswers": "תשובות נכונות",
+    "practiceWrongAnswers": "תשובות שגויות",
+    "practiceHints": "רמזים",
+    "practiceXpOfPossible": "{earned} מתוך {possible} נקודות ניסיון",
+    "practiceCorrectMeanings": "משמעויות נכונות",
+    "practiceEmojisChosen": "אימוג'י נבחרים",
+    "practiceCorrectListening": "האזנה נכונה",
+    "practiceCorrectSpeaking": "דיבור נכון",
+    "practiceOtherWordsSpoken": "מילים אחרות שנאמרו",
+    "practiceCorrectGrammar": "דקדוק נכון",
+    "practiceMistakesCorrected": "טעויות תוקנו"
 }

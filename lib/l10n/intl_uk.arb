@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-31 09:33:16.201625",
+    "@@last_modified": "2026-12-31 14:43:39.431995",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10115,5 +10115,17 @@
     "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
     "practiceSizeSlider": "Кількість вправ",
     "practiceChoiceCorrect": "Правильно",
-    "practiceChoiceIncorrect": "Неправильно"
+    "practiceChoiceIncorrect": "Неправильно",
+    "constructUseHintDesc": "Використано підказку",
+    "practiceRightAnswers": "Правильні відповіді",
+    "practiceWrongAnswers": "Неправильні відповіді",
+    "practiceHints": "Підказки",
+    "practiceXpOfPossible": "{earned} з {possible} XP",
+    "practiceCorrectMeanings": "Правильні значення",
+    "practiceEmojisChosen": "Вибрані емодзі",
+    "practiceCorrectListening": "Правильне аудіювання",
+    "practiceCorrectSpeaking": "Правильне говоріння",
+    "practiceOtherWordsSpoken": "Інші сказані слова",
+    "practiceCorrectGrammar": "Правильна граматика",
+    "practiceMistakesCorrected": "Виправлені помилки"
 }

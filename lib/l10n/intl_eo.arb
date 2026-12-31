@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:08.873793",
+    "@@last_modified": "2026-12-31 14:43:30.013913",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11054,5 +11054,17 @@
     "practiceEmojiAllChosen": "Vi jam elektis piktogramojn por ĉi tiuj vortoj",
     "practiceSizeSlider": "Nombro de ekzercoj",
     "practiceChoiceCorrect": "Ĝuste",
-    "practiceChoiceIncorrect": "Malĝuste"
+    "practiceChoiceIncorrect": "Malĝuste",
+    "constructUseHintDesc": "Uzis sugeston",
+    "practiceRightAnswers": "Ĝustaj respondoj",
+    "practiceWrongAnswers": "Malgustaj respondoj",
+    "practiceHints": "Sugestoj",
+    "practiceXpOfPossible": "{earned} el {possible} SP",
+    "practiceCorrectMeanings": "Ĝustaj signifoj",
+    "practiceEmojisChosen": "Elektitaj emojioj",
+    "practiceCorrectListening": "Ĝusta aŭskultado",
+    "practiceCorrectSpeaking": "Ĝusta parolado",
+    "practiceOtherWordsSpoken": "Aliaj vortoj parolitaj",
+    "practiceCorrectGrammar": "Ĝusta gramatiko",
+    "practiceMistakesCorrected": "Korektitaj eraroj"
 }

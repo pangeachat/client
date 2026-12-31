@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-31 09:33:07.957137",
+    "@@last_modified": "2026-12-31 14:43:28.662337",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
     "practiceSizeSlider": "Broj vježbi",
     "practiceChoiceCorrect": "Tačno",
-    "practiceChoiceIncorrect": "Netačno"
+    "practiceChoiceIncorrect": "Netačno",
+    "constructUseHintDesc": "Korišten savjet",
+    "practiceRightAnswers": "Tačni odgovori",
+    "practiceWrongAnswers": "Pogrešni odgovori",
+    "practiceHints": "Savjeti",
+    "practiceXpOfPossible": "{earned} od {possible} XP",
+    "practiceCorrectMeanings": "Tačna značenja",
+    "practiceEmojisChosen": "Odabrani emojiji",
+    "practiceCorrectListening": "Tačno slušanje",
+    "practiceCorrectSpeaking": "Tačan govor",
+    "practiceOtherWordsSpoken": "Izgovorene druge riječi",
+    "practiceCorrectGrammar": "Tačna gramatika",
+    "practiceMistakesCorrected": "Ispravljene greške"
 }

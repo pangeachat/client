@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-31 09:33:09.185370",
+    "@@last_modified": "2026-12-31 14:43:30.444902",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10112,5 +10112,17 @@
     "practiceEmojiAllChosen": "Oled nendele sõnadele juba emotikonid valinud",
     "practiceSizeSlider": "Harjutuste arv",
     "practiceChoiceCorrect": "Õige",
-    "practiceChoiceIncorrect": "Vale"
+    "practiceChoiceIncorrect": "Vale",
+    "constructUseHintDesc": "Kasutas vihjet",
+    "practiceRightAnswers": "Õiged vastused",
+    "practiceWrongAnswers": "Valed vastused",
+    "practiceHints": "Vihjed",
+    "practiceXpOfPossible": "{earned} / {possible} XP",
+    "practiceCorrectMeanings": "Õiged tähendused",
+    "practiceEmojisChosen": "Valitud emotikonid",
+    "practiceCorrectListening": "Õige kuulamine",
+    "practiceCorrectSpeaking": "Õige rääkimine",
+    "practiceOtherWordsSpoken": "Muud öeldud sõnad",
+    "practiceCorrectGrammar": "Õige grammatika",
+    "practiceMistakesCorrected": "Parandatud vead"
 }

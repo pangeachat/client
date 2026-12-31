@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-31 09:33:08.535950",
+    "@@last_modified": "2026-12-31 14:43:29.606849",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10603,5 +10603,17 @@
     "practiceEmojiAllChosen": "Pro tato slova už jste vybrali emoji",
     "practiceSizeSlider": "Počet cvičení",
     "practiceChoiceCorrect": "Správně",
-    "practiceChoiceIncorrect": "Nesprávně"
+    "practiceChoiceIncorrect": "Nesprávně",
+    "constructUseHintDesc": "Použil nápovědu",
+    "practiceRightAnswers": "Správné odpovědi",
+    "practiceWrongAnswers": "Špatné odpovědi",
+    "practiceHints": "Nápovědy",
+    "practiceXpOfPossible": "{earned} z {possible} XP",
+    "practiceCorrectMeanings": "Správné významy",
+    "practiceEmojisChosen": "Vybrané emotikony",
+    "practiceCorrectListening": "Správný poslech",
+    "practiceCorrectSpeaking": "Správná mluva",
+    "practiceOtherWordsSpoken": "Jiná slova řečena",
+    "practiceCorrectGrammar": "Správná gramatika",
+    "practiceMistakesCorrected": "Opravené chyby"
 }

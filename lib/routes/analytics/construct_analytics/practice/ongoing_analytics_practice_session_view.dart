@@ -11,7 +11,6 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_feedback_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_section_widget.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hints_progress_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
@@ -100,6 +99,9 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                     : AnalyticsPracticeExerciseContent(
                                         analyticsPracticeExercise: exercise,
                                         showHint: controller.notifier.showHint,
+                                        emojiHints: controller.emojiHints(
+                                          exercise,
+                                        ),
                                         exampleMessage:
                                             controller.exampleMessage,
                                         audioFile: controller.data.getAudioFile(
@@ -132,20 +134,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                       const Center(
                                         child: OfflinePracticeNote.session(),
                                       ),
-                                      //Hints counter bar for grammar activities only
-                                      if (controller.widget.type ==
-                                          ConstructTypeEnum.morph)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            bottom: 16.0,
-                                          ),
-                                          child:
-                                              AnalyticsPracticeExerciseHintsProgress(
-                                                hintsUsed: controller
-                                                    .session
-                                                    .hintsUsed,
-                                              ),
-                                        ),
                                       // Listening and speaking have no heading: in
                                       // listening the word is what the learner
                                       // listens for, and speaking practises the whole
@@ -261,11 +249,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                           onPressed: controller.onHintPressed,
                                           hintPressed:
                                               controller.notifier.showHint,
-                                          enabled: controller.notifier
-                                              .enableHintPress(
-                                                exercise,
-                                                controller.session.hintsUsed,
-                                              ),
                                         ),
                                       switch (state) {
                                         AsyncError(
@@ -335,11 +318,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                           onPressed: controller.onHintPressed,
                                           hintPressed:
                                               controller.notifier.showHint,
-                                          enabled: controller.notifier
-                                              .enableHintPress(
-                                                exercise,
-                                                controller.session.hintsUsed,
-                                              ),
                                         ),
                                       // Per-exercise instructions sit under the
                                       // choices, so the prompt, the example and the

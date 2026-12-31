@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-31 09:33:11.361566",
+    "@@last_modified": "2026-12-31 14:43:33.654490",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10308,5 +10308,17 @@
     "practiceEmojiAllChosen": "이 단어들에 대한 이모티콘을 이미 선택하셨습니다",
     "practiceSizeSlider": "연습 문제 수",
     "practiceChoiceCorrect": "정답",
-    "practiceChoiceIncorrect": "오답"
+    "practiceChoiceIncorrect": "오답",
+    "constructUseHintDesc": "힌트 사용",
+    "practiceRightAnswers": "정답",
+    "practiceWrongAnswers": "오답",
+    "practiceHints": "힌트",
+    "practiceXpOfPossible": "{possible} XP 중 {earned} 획득",
+    "practiceCorrectMeanings": "정답 의미",
+    "practiceEmojisChosen": "선택한 이모티콘",
+    "practiceCorrectListening": "정답 듣기",
+    "practiceCorrectSpeaking": "정답 말하기",
+    "practiceOtherWordsSpoken": "말한 다른 단어",
+    "practiceCorrectGrammar": "정답 문법",
+    "practiceMistakesCorrected": "수정된 오류"
 }

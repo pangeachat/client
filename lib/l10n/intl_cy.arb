@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-31 09:33:08.659501",
+    "@@last_modified": "2026-12-31 14:43:29.831416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Rydych chi eisoes wedi dewis emojis ar gyfer y geiriau hyn",
     "practiceSizeSlider": "Nifer yr ymarferion",
     "practiceChoiceCorrect": "Cywir",
-    "practiceChoiceIncorrect": "Anghywir"
+    "practiceChoiceIncorrect": "Anghywir",
+    "constructUseHintDesc": "Defnyddiwyd awgrym",
+    "practiceRightAnswers": "Atebion cywir",
+    "practiceWrongAnswers": "Atebion anghywir",
+    "practiceHints": "Awgrymiadau",
+    "practiceXpOfPossible": "{earned} o {possible} pwynt profiad",
+    "practiceCorrectMeanings": "Ystyron cywir",
+    "practiceEmojisChosen": "Emojis a ddewiswyd",
+    "practiceCorrectListening": "Gwrando cywir",
+    "practiceCorrectSpeaking": "Siarad cywir",
+    "practiceOtherWordsSpoken": "Geiriau eraill a siaredwyd",
+    "practiceCorrectGrammar": "Gramadeg cywir",
+    "practiceMistakesCorrected": "Camgymeriadau a gywirwyd"
 }

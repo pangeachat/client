@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-31 09:33:09.935284",
+    "@@last_modified": "2026-12-31 14:43:31.805036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "Kun riga kun zaɓi emojis don waɗannan kalmomin",
     "practiceSizeSlider": "Adadin atisaye",
     "practiceChoiceCorrect": "Daidai",
-    "practiceChoiceIncorrect": "Ba daidai ba"
+    "practiceChoiceIncorrect": "Ba daidai ba",
+    "constructUseHintDesc": "An yi amfani da taimako",
+    "practiceRightAnswers": "Amsoshi daidai",
+    "practiceWrongAnswers": "Amsoshi ba daidai ba",
+    "practiceHints": "Taimako",
+    "practiceXpOfPossible": "{earned} cikin {possible} XP",
+    "practiceCorrectMeanings": "Ma'anoni daidai",
+    "practiceEmojisChosen": "An zaɓi Emojis",
+    "practiceCorrectListening": "Sauraro daidai",
+    "practiceCorrectSpeaking": "Maganar daidai",
+    "practiceOtherWordsSpoken": "Sauran kalmomin da aka faɗa",
+    "practiceCorrectGrammar": "Nahawu daidai",
+    "practiceMistakesCorrected": "An gyara kurakurai"
 }

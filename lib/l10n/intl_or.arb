@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-31 09:33:13.452588",
+    "@@last_modified": "2026-12-31 14:43:36.581964",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "ଆପଣ ଏହି ଶବ୍ଦଗୁଡ଼ିକ ପାଇଁ ପୂର୍ବରୁ ଇମୋଜି ବାଛିସାରିଛନ୍ତି",
     "practiceSizeSlider": "ବ୍ୟାୟାମ ସଂଖ୍ୟା",
     "practiceChoiceCorrect": "ଠିକ୍",
-    "practiceChoiceIncorrect": "ଭୁଲ୍"
+    "practiceChoiceIncorrect": "ଭୁଲ୍",
+    "constructUseHintDesc": "ସୂଚନା ବ୍ୟବହାର କରାଗଲା",
+    "practiceRightAnswers": "ଠିକ୍ ଉତ୍ତର",
+    "practiceWrongAnswers": "ଭୁଲ୍ ଉତ୍ତର",
+    "practiceHints": "ସୂଚନା",
+    "practiceXpOfPossible": "{possible} XP ରୁ {earned}",
+    "practiceCorrectMeanings": "ସଠିକ୍ ଅର୍ଥ",
+    "practiceEmojisChosen": "ଇମୋଜି ବଛାଯାଇଛି",
+    "practiceCorrectListening": "ସଠିକ୍ ଶ୍ରବଣ",
+    "practiceCorrectSpeaking": "ସଠିକ୍ କଥାବାର୍ତ୍ତା",
+    "practiceOtherWordsSpoken": "ଅନ୍ୟ ଶବ୍ଦ କୁହାଯାଇଛି",
+    "practiceCorrectGrammar": "ସଠିକ୍ ବ୍ୟାକରଣ",
+    "practiceMistakesCorrected": "ଭୁଲ୍ ସୁଧାରି ଦିଆଯାଇଛି"
 }

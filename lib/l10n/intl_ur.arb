@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-31 09:33:16.326400",
+    "@@last_modified": "2026-12-31 14:43:39.239683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2769,5 +2769,17 @@
     "practiceEmojiAllChosen": "آپ پہلے ہی ان الفاظ کے لیے ایموجیز منتخب کر چکے ہیں",
     "practiceSizeSlider": "مشقوں کی تعداد",
     "practiceChoiceCorrect": "درست",
-    "practiceChoiceIncorrect": "غلط"
+    "practiceChoiceIncorrect": "غلط",
+    "constructUseHintDesc": "ایک اشارہ استعمال کیا",
+    "practiceRightAnswers": "درست جوابات",
+    "practiceWrongAnswers": "غلط جوابات",
+    "practiceHints": "اشارے",
+    "practiceXpOfPossible": "{possible} XP میں سے {earned}",
+    "practiceCorrectMeanings": "درست معنی",
+    "practiceEmojisChosen": "منتخب کردہ ایموجیز",
+    "practiceCorrectListening": "درست سننا",
+    "practiceCorrectSpeaking": "درست بولنا",
+    "practiceOtherWordsSpoken": "بولے گئے دوسرے الفاظ",
+    "practiceCorrectGrammar": "درست گرامر",
+    "practiceMistakesCorrected": "درست کی گئی غلطیاں"
 }

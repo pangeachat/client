@@ -29,6 +29,7 @@ import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_repo.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/emoji_hints.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -168,6 +169,7 @@ void main() {
     String word, {
     ScaffoldMessengerState? messenger,
     bool conceal = false,
+    EmojiHints? hints,
   }) => WordZoomWidget(
     token: PangeaTokenText(offset: 0, content: word, length: word.length),
     construct: ConstructIdentifier(
@@ -181,6 +183,7 @@ void main() {
     enableEmojiReactions: false,
     messenger: messenger,
     concealAnswer: conceal,
+    emojiHints: hints,
   );
 
   /// Opens [child] in the root overlay, as a page with no Navigator of its own
@@ -500,41 +503,106 @@ void main() {
         find.byWidgetPredicate((w) => w is Text && w.data == e).hitTestable();
 
     await runWithClient(() async {
-      await tester.pumpWidget(workspace(card('perro', conceal: true)));
-      for (var i = 0; i < 40 && find.text('?').evaluate().isEmpty; i++) {
+      await tester.pumpWidget(
+        workspace(
+          card(
+            'perro',
+            conceal: true,
+            hints: EmojiHints(deal: EmojiDeal(seed: 1), onTurn: () {}),
+          ),
+        ),
+      );
+      for (
+        var i = 0;
+        i < 40 && find.byIcon(Icons.lightbulb_outline).evaluate().isEmpty;
+        i++
+      ) {
         await tester.runAsync(
           () => Future.delayed(const Duration(milliseconds: 20)),
         );
         await tester.pump(const Duration(seconds: 1));
       }
 
-      expect(find.text('?'), findsNWidgets(2), reason: 'one card per emoji');
+      expect(
+        find.byIcon(Icons.lightbulb_outline),
+        findsNWidgets(2),
+        reason: 'one card per emoji',
+      );
       expect(shown(emoji), findsNothing);
       expect(shown(otherEmoji), findsNothing);
 
-      await tester.tap(find.text('?').first);
+      await tester.tap(find.byIcon(Icons.lightbulb_outline).first);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(shown(emoji), findsOneWidget, reason: 'the tapped card');
-      expect(shown(otherEmoji), findsNothing, reason: 'not its neighbour');
-      expect(find.text('?'), findsOneWidget);
+      final turned = shown(emoji).evaluate().isEmpty ? otherEmoji : emoji;
+      final other = turned == emoji ? otherEmoji : emoji;
+      expect(shown(turned), findsOneWidget, reason: 'the tapped card');
+      expect(shown(other), findsNothing, reason: 'not its neighbour');
+      expect(find.byIcon(Icons.lightbulb_outline), findsOneWidget);
       expect(noticeSpent(), isFalse, reason: 'a turn chooses nothing');
 
       // The other card turns over from the keyboard too: focus it, press
       // Enter.
       final inkWells = find.ancestor(
-        of: find.text('?'),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(InkWell),
       );
-      Focus.of(tester.element(find.text('?'))).requestFocus();
+      Focus.of(
+        tester.element(find.byIcon(Icons.lightbulb_outline)),
+      ).requestFocus();
       final well = tester.widget<InkWell>(inkWells.first);
       expect(well.onTap, isNotNull, reason: 'a face-down card is focusable');
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(shown(otherEmoji), findsOneWidget, reason: 'Enter turned it over');
+      expect(shown(other), findsOneWidget, reason: 'Enter turned it over');
+    }, backend);
+  });
+
+  testWidgets('a concealed card with no hints leaves the emojis out', (
+    tester,
+  ) async {
+    await runWithClient(() async {
+      await tester.pumpWidget(workspace(card('perro', conceal: true)));
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
+      expect(find.text(emoji), findsNothing);
+    }, backend);
+  });
+
+  testWidgets('a practice item charges once per emoji, and keeps the ones '
+      'turned over when its card is opened again', (tester) async {
+    final bulbs = find.byIcon(Icons.lightbulb_outline);
+    var hints = 0;
+    final deal = EmojiHints(deal: EmojiDeal(seed: 1), onTurn: () => hints++);
+
+    await runWithClient(() async {
+      for (final faceDown in [2, 1]) {
+        await tester.pumpWidget(
+          workspace(card('perro', conceal: true, hints: deal)),
+        );
+        for (var i = 0; i < 40 && bulbs.evaluate().isEmpty; i++) {
+          await tester.runAsync(
+            () => Future.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect(bulbs, findsNWidgets(faceDown));
+        await tester.tap(bulbs.first);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(hints, 3 - faceDown);
+        // Closes the card.
+        await tester.pumpWidget(workspace(const SizedBox.expand()));
+        await tester.pump(const Duration(seconds: 1));
+      }
     }, backend);
   });
 }
