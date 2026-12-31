@@ -18,7 +18,7 @@ Opening it joins straight away; a failed join shows the code form with the error
 
 **Where a join lands**, for a link or a code:
 
-- A course, or a chat in a course: the course page.
+- A course, or a chat in a course they have joined: the course page. Any other chat: the chat itself.
 - An activity session: the activity page with that session, because the invitation means "come join my session". Someone outside the course cannot load it, so it is not opened beside the activity.
 
 **Signed out.** The visitor is sent to log in and the link waits for them ([routing § A signed-out visitor's destination](routing.instructions.md#a-signed-out-visitors-destination)), used once whether or not the join works, so a later sign-in does not join a course by surprise. The login and signup screens say the code was kept ([signup-and-login](signup-and-login.instructions.md#arriving-with-a-class-code)); a new user joins during [onboarding](onboarding.instructions.md#joining-a-course-during-onboarding). Activity and DM invite links wait through sign-in the same way.
@@ -45,7 +45,7 @@ Admins ask for a student's analytics the same way.
 
 ## Invites the app accepts without asking
 
-The app joins a learner without asking when the invite comes from their own class link or code, answers their own request to join, is to a course inside a course they are in, or is to their analytics room. Tapping an invited chat in a chat list asks first, with Accept, Decline or Block. Tapping a course they left joins it again, and the server adds them to a course's [default chats](../../../synapse-pangea-chat/.github/instructions/course-default-chats.instructions.md). Any other course invite asks them to accept or decline. Requests to join are remembered in the learner's account, so an approval is recognized on any device.
+The app joins a learner without asking when the invite comes from their own class link or code, answers their own request to join, is to a course inside a course they are in, or is to their analytics room. Tapping an invited chat in a chat list asks first, with Accept, Decline or Block. Tapping a course they left joins it again if it is Public; any other kind needs the class link or code, an invitation or an admin's approval. The server adds them to a course's [default chats](../../../synapse-pangea-chat/.github/instructions/course-default-chats.instructions.md). Any other course invite asks them to accept or decline. Requests to join are remembered in the learner's account, so an approval is recognized on any device.
 
 **Tapping an invite notification** does not open the invited room<!-- private -->, because opening a chat joins it<!-- /private -->. An activity session opens its activity page; a chat in a joined course opens the course's page; anything else shows the accept or decline prompt (with Block, for a chat). An invite the app accepts without asking opens directly.
 
