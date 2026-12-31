@@ -83,6 +83,7 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
     // A second finger is a zoom, not a hold.
     if (_down.length > 1) return _stop();
     if (_isReporting ||
+        ReportIssueDialog.isOpen ||
         event.buttons != kPrimaryButton ||
         !widget.isEnabled(context)) {
       return;

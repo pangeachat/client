@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/support/report/report_hold_detector.dart';
+import 'package:fluffychat/features/support/report/report_issue_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/recording_mic_button.dart';
 import 'package:fluffychat/routes/chat/recording_press.dart';
@@ -237,6 +238,27 @@ void main() {
 
     await hold.up(timeStamp: ReportHoldDetector.holdTime * 2);
     expect(ends, [RecordingPressEnd.released]);
+  });
+
+  testWidgets('nothing starts while a report is open, also one from Settings', (
+    tester,
+  ) async {
+    Future<void> holdOnTheEdge() async {
+      final hold = await tester.startGesture(const Offset(5, 5));
+      await tester.pump(ReportHoldDetector.showCountAfter);
+      await tester.pump(ReportHoldDetector.holdTime);
+      await settlePicture(tester);
+      await hold.up();
+      await tester.pump(fade);
+    }
+
+    await pumpApp(tester, ReportIssueDialog(onSend: (_, _) async => true));
+    await holdOnTheEdge();
+    expect(reports, isEmpty);
+
+    await pumpApp(tester, const Text('Broken'));
+    await holdOnTheEdge();
+    expect(reports, hasLength(1));
   });
 
   testWidgets('nothing starts where reports are off', (tester) async {

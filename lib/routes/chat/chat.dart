@@ -32,7 +32,6 @@ import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
-import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
 import 'package:fluffychat/features/dosage/dosage_message_signals.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -122,6 +121,7 @@ import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
 import 'package:fluffychat/routes/chat/recording_result.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
+import 'package:fluffychat/routes/chat/redoable_answer_extension.dart';
 import 'package:fluffychat/routes/chat/scroll_target_move.dart';
 import 'package:fluffychat/routes/chat/send_refused_dialog.dart';
 import 'package:fluffychat/routes/chat/start_poll_bottom_sheet.dart';
@@ -3118,26 +3118,7 @@ class ChatController extends State<ChatPageWithRoom>
       )
       ?.eventId;
 
-  String? get refreshEventID {
-    final candidate = timeline!.events.firstWhereOrNull(
-      (event) =>
-          event.isVisibleInGui &&
-          !event.isBotNotice &&
-          event.senderId != room.client.userID &&
-          event.senderId == BotName.byEnvironment,
-    );
-    if (candidate == null) return null;
-
-    final hasEdit = candidate.hasAggregatedEvents(
-      timeline!,
-      RelationshipTypes.edit,
-    );
-    final isRedacted = candidate.redacted;
-    final isFirstBotDMMessage = candidate.isFirstBotDMMessage;
-
-    if (hasEdit || isRedacted || isFirstBotDMMessage) return null;
-    return candidate.eventId;
-  }
+  String? get refreshEventID => timeline!.redoableAnswerId;
 
   final StreamController<void> stopMediaStream = StreamController.broadcast();
 

@@ -43,6 +43,11 @@ class ReportIssueDialog extends StatefulWidget {
     super.key,
   });
 
+  static int _openCount = 0;
+
+  /// Whether a report is on the screen, however it was started.
+  static bool get isOpen => _openCount > 0;
+
   /// A report started by holding on a screen. [picture] is null when it could
   /// not be taken.
   static Future<void> showForScreen(GoRouter router, Uint8List? picture) =>
@@ -199,7 +204,14 @@ class _ReportIssueDialogState extends State<ReportIssueDialog> {
   bool _isSending = false;
 
   @override
+  void initState() {
+    super.initState();
+    ReportIssueDialog._openCount++;
+  }
+
+  @override
   void dispose() {
+    ReportIssueDialog._openCount--;
     _words.dispose();
     super.dispose();
   }
