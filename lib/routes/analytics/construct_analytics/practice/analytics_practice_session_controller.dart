@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -12,13 +14,14 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_emoji_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -35,13 +38,26 @@ class _PracticeQueueEntry {
 }
 
 class PracticeSessionController {
-  PracticeSessionController();
+  PracticeSessionController({
+    this.makeExercise = PracticeRepo.getPracticeExercise,
+  });
+
+  /// Makes one exercise; a test passes its own.
+  @visibleForTesting
+  final Future<Result<PracticeExerciseModel>> Function(
+    MessagePracticeExerciseRequest req, {
+    required Map<String, dynamic> messageInfo,
+  })
+  makeExercise;
 
   AnalyticsPracticeSessionModel? session;
   bool isLoadingSession = false;
   Object? sessionError;
 
   final Queue<_PracticeQueueEntry> _queue = Queue();
+
+  /// The session's exercises not started on yet, in order.
+  final Queue<MessagePracticeExerciseRequest> _waiting = Queue();
 
   /// Bumped whenever the session's words are picked again, so a pick or an
   /// exercise load still in flight for the words it replaced is dropped
@@ -56,6 +72,7 @@ class PracticeSessionController {
   void clear() {
     _generation++;
     _queue.clear();
+    _waiting.clear();
     _loadError = null;
   }
 
@@ -113,9 +130,10 @@ class PracticeSessionController {
     ConstructTypeEnum type, {
     String? missionId,
     String? activityRoomId,
-    Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> vocabTypes = PracticeSkillsStore.vocabTypes,
     Set<PracticeExerciseTypeEnum> grammarTypes =
         PracticeSkillsStore.grammarTypes,
+    int size = AnalyticsPracticeConstants.practiceGroupSize,
   }) async {
     clear();
     final generation = _generation;
@@ -134,8 +152,9 @@ class PracticeSessionController {
         l2,
         missionId: missionId,
         activityRoomId: activityRoomId,
-        skills: skills,
+        vocabTypes: vocabTypes,
         grammarTypes: grammarTypes,
+        size: size,
       );
       if (generation != _generation) return false;
       session = picked;
@@ -153,13 +172,13 @@ class PracticeSessionController {
     return true;
   }
 
-  /// Deal the session's words for other start page chips. The words stay;
-  /// only their exercises change, so any exercise already loading is dropped.
-  void dealSkills(Set<LearningSkillsEnum> skills) {
+  /// Deal the session's words for other start page chips; any exercise
+  /// already loading is dropped.
+  void dealVocabTypes(Set<PracticeExerciseTypeEnum> vocabTypes) {
     final current = session;
     if (current == null) return;
     clear();
-    session = current.withSkills(skills);
+    session = current.withVocabTypes(vocabTypes);
   }
 
   /// Share the grammar session's targets for other start page tiles; any
@@ -169,6 +188,15 @@ class PracticeSessionController {
     if (current == null) return;
     clear();
     session = current.withGrammarTypes(types);
+  }
+
+  /// Give the session another number of exercises; any exercise already
+  /// loading is dropped.
+  void resize(int size) {
+    final current = session;
+    if (current == null) return;
+    clear();
+    session = current.withSize(size);
   }
 
   Future<void> completeSession() async {
@@ -236,7 +264,8 @@ class PracticeSessionController {
         // The words were picked again while this loaded; the new pick fills
         // the queue with its own.
         if (generation != _generation) return null;
-        _fillExerciseQueue(requests.skip(i + 1).toList(), onSkip, onFetch);
+        _waiting.addAll(requests.skip(i + 1));
+        _fillExerciseQueue(onSkip, onFetch);
         return res;
       } catch (e, s) {
         // silent-ok: a skip would count against the session that replaced it.
@@ -250,13 +279,23 @@ class PracticeSessionController {
     return null;
   }
 
-  Future<void> _fillExerciseQueue(
-    List<MessagePracticeExerciseRequest> requests,
+  /// Starts making the next exercises, up to
+  /// [AnalyticsPracticeConstants.exercisesAhead] ready or on their way, and
+  /// near the end no more than the session needs with a few spares.
+  void _fillExerciseQueue(
     Future Function(PracticeTarget) onSkip,
     Future Function(MultipleChoicePracticeExerciseModel) onFetch,
-  ) async {
+  ) {
     final generation = _generation;
-    for (final request in requests) {
+    final ahead = min(
+      AnalyticsPracticeConstants.exercisesAhead,
+      // Less the one about to be on screen.
+      (session?.exercisesLeft ?? 0) -
+          1 +
+          AnalyticsPracticeConstants.errorBufferSize,
+    );
+    while (_queue.length < ahead && _waiting.isNotEmpty) {
+      final request = _waiting.removeFirst();
       final completer = Completer<MultipleChoicePracticeExerciseModel?>();
       _queue.add(_PracticeQueueEntry(request: request, completer: completer));
       _fetchExercise(request, onFetch)
@@ -335,14 +374,19 @@ class PracticeSessionController {
     }
   }
 
-  static Future<MultipleChoicePracticeExerciseModel> _generateExercise(
+  Future<MultipleChoicePracticeExerciseModel> _generateExercise(
     MessagePracticeExerciseRequest req,
   ) async {
-    final result = await PracticeRepo.getPracticeExercise(req, messageInfo: {});
+    final result = await makeExercise(req, messageInfo: {});
 
     // A failed generation was reported by PracticeRepo.
     if (result.isError) {
-      throw result.error ?? Exception("Failed to fetch exercise");
+      final error = result.error;
+      // Only a failed fetch is worth trying again.
+      if (error is NoExerciseContentException) {
+        throw error.fetchError ?? InsufficientDataException();
+      }
+      throw error ?? Exception("Failed to fetch exercise");
     }
     if (result.result is! MultipleChoicePracticeExerciseModel) {
       final e = StateError('Practice exercise is not multiple choice');
@@ -380,6 +424,7 @@ class PracticeSessionController {
 
     while (_queue.isNotEmpty) {
       final nextExerciseCompleter = _queue.removeFirst();
+      _fillExerciseQueue(onSkip, onFetch);
       // Never completes with an error: _fillExerciseQueue completes a failed
       // fetch with null.
       final exercise = await nextExerciseCompleter.completer.future;

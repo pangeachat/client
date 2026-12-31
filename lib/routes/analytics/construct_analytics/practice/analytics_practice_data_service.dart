@@ -174,6 +174,14 @@ class AnalyticsPracticeDataService {
       }
     }
 
+    // An emoji choice is its own text, never a word's id to look up.
+    if (exercise is VocabEmojiPracticeExerciseModel) {
+      _setLemmaInfo(exercise.storageKey, {
+        for (final emoji in exercise.multipleChoiceContent.choices)
+          emoji: emoji,
+      }, const {});
+    }
+
     // Prefetch audio for audio activities before marking ready
     if (exercise is VocabAudioPracticeExerciseModel) {
       await _prefetchAudioInfo(exercise);

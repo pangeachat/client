@@ -2924,7 +2924,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-30 10:03:00.571333",
+    "@@last_modified": "2026-12-30 15:36:11.291845",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10886,5 +10886,9 @@
     "xpKindCalls": "Balso/vaizdo skambučiai",
     "xpKindPracticeExercises": "Praktikos pratimai",
     "openCanDoPage": "Atidaryti {canDo} puslapį",
-    "sessionClosedToNewPlayers": "Per vėlu! Ši sesija negali priimti naujų žaidėjų."
+    "sessionClosedToNewPlayers": "Per vėlu! Ši sesija negali priimti naujų žaidėjų.",
+    "selectEmoji": "Pasirinkite šiam žodžiui skirtą jaustuką",
+    "practiceEmojiChoice": "Jaustuko pasirinkimas",
+    "practiceEmojiAllChosen": "Jau pasirinkote jaustukus šiems žodžiams",
+    "practiceSizeSlider": "Pratimų skaičius"
 }

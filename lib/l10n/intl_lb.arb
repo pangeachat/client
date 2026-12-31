@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-30 10:03:00.229366",
+    "@@last_modified": "2026-12-30 15:36:11.257790",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Stëmm-/Video-Uriff",
     "xpKindPracticeExercises": "Übungsaufgaben",
     "openCanDoPage": "Säit {canDo} opmaachen",
-    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen."
+    "sessionClosedToNewPlayers": "Ze spéit! Dës Sessioun kann keng nei Spiller méi ophuelen.",
+    "selectEmoji": "Wiel en Emoji fir dëst Wuert",
+    "practiceEmojiChoice": "Emoji Wiel",
+    "practiceEmojiAllChosen": "Du hues schonn Emojis fir dës Wierder gewielt",
+    "practiceSizeSlider": "Zuel vun den Übungen"
 }

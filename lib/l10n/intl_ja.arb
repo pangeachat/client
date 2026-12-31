@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-30 10:02:59.107177",
+    "@@last_modified": "2026-12-30 15:36:09.846727",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10874,5 +10874,9 @@
     "xpKindCalls": "音声/ビデオ通話",
     "xpKindPracticeExercises": "練習問題",
     "openCanDoPage": "{canDo} ページを開く",
-    "sessionClosedToNewPlayers": "遅すぎます！このセッションは新しいプレイヤーを受け付けられません。"
+    "sessionClosedToNewPlayers": "遅すぎます！このセッションは新しいプレイヤーを受け付けられません。",
+    "selectEmoji": "この単語の絵文字を選択",
+    "practiceEmojiChoice": "絵文字の選択",
+    "practiceEmojiAllChosen": "これらの単語の絵文字はすべて選択済みです",
+    "practiceSizeSlider": "問題数"
 }

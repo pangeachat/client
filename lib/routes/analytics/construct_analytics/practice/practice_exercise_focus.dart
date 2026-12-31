@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+
+/// Keeps keyboard focus with the exercises. An answered exercise's choices
+/// can no longer hold focus, which would then fall back to whatever had it
+/// before, such as the header's End practice. Focus waits here instead, where
+/// Enter does nothing. It goes back to a button that was only busy, or moves
+/// to the next exercise's first choice or microphone, or to the Continue an
+/// answered exercise shows. Focus outside the exercises is left alone, so a
+/// learner using a mouse sees no change.
+class PracticeExerciseFocus extends StatefulWidget {
+  /// The exercise on screen, or null while one loads.
+  final Object? exercise;
+  final bool isComplete;
+  final Widget child;
+
+  const PracticeExerciseFocus({
+    required this.exercise,
+    required this.isComplete,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  State<PracticeExerciseFocus> createState() => _PracticeExerciseFocusState();
+}
+
+class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
+  final FocusNode _all = FocusNode(
+    debugLabel: 'practice exercise',
+    skipTraversal: true,
+  );
+  final FocusNode _choices = FocusNode(
+    debugLabel: 'practice choices',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+  final FocusNode _continue = FocusNode(
+    debugLabel: 'practice continue',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+
+  /// What has focus among the exercises, and what lost it by being disabled,
+  /// such as the microphone while a recording starts.
+  FocusNode? _focused;
+  FocusNode? _busy;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addListener(_onFocusMoved);
+  }
+
+  void _onFocusMoved() {
+    final previous = _focused;
+    _focused = null;
+    // Focus that a disabled button gave up may have landed on another control
+    // of the exercise, outside it, or here, where it last waited.
+    if (previous?.context != null && !previous!.canRequestFocus) {
+      _setBusy(previous);
+      if (!_all.hasPrimaryFocus) _all.requestFocus();
+      return;
+    }
+    if (_all.hasPrimaryFocus) return;
+    _setBusy(null);
+    if (_all.hasFocus) _focused = FocusManager.instance.primaryFocus;
+  }
+
+  void _setBusy(FocusNode? node) {
+    _busy?.removeListener(_onBusyChanged);
+    _busy = node?..addListener(_onBusyChanged);
+  }
+
+  void _onBusyChanged() {
+    final busy = _busy;
+    if (busy == null || !busy.canRequestFocus) return;
+    _setBusy(null);
+    if (_all.hasPrimaryFocus) busy.requestFocus();
+  }
+
+  @override
+  void didUpdateWidget(PracticeExerciseFocus oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final changed = !identical(oldWidget.exercise, widget.exercise);
+    final completed = !oldWidget.isComplete && widget.isComplete;
+    if (!(changed || completed) || !_all.hasFocus) return;
+    _focused = null;
+    _setBusy(null);
+    _all.requestFocus();
+    if (widget.exercise == null) return;
+    final target = widget.isComplete ? _continue : _choices;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) target.traversalDescendants.firstOrNull?.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeListener(_onFocusMoved);
+    _setBusy(null);
+    _all.dispose();
+    _choices.dispose();
+    _continue.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _PracticeFocusNodes(
+    choices: _choices,
+    continueButton: _continue,
+    child: Focus(focusNode: _all, includeSemantics: false, child: widget.child),
+  );
+}
+
+class _PracticeFocusNodes extends InheritedWidget {
+  final FocusNode choices;
+  final FocusNode continueButton;
+
+  const _PracticeFocusNodes({
+    required this.choices,
+    required this.continueButton,
+    required super.child,
+  });
+
+  @override
+  bool updateShouldNotify(_PracticeFocusNodes oldWidget) => false;
+}
+
+/// Marks an exercise's choices (the microphone, for one spoken), or its
+/// Continue, for [PracticeExerciseFocus];
+/// only [child] outside one.
+class PracticeFocusTarget extends StatelessWidget {
+  final bool _isContinue;
+  final Widget child;
+
+  const PracticeFocusTarget.choices({required this.child, super.key})
+    : _isContinue = false;
+
+  const PracticeFocusTarget.continueButton({required this.child, super.key})
+    : _isContinue = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final nodes = context
+        .dependOnInheritedWidgetOfExactType<_PracticeFocusNodes>();
+    if (nodes == null) return child;
+    return Focus(
+      focusNode: _isContinue ? nodes.continueButton : nodes.choices,
+      includeSemantics: false,
+      child: child,
+    );
+  }
+}

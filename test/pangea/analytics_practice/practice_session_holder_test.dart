@@ -10,6 +10,8 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
@@ -305,6 +307,32 @@ void main() {
       expect(resumed.progress.value, 0.4);
       expect(resumed.notifier.hasSelectedChoice('some-choice'), isTrue);
       expect(holder.liveType, ConstructTypeEnum.vocab);
+    });
+
+    test('an answer that waited goes on only in the held session, on its own '
+        'exercise', () {
+      VocabMeaningPracticeExerciseModel exercise() =>
+          VocabMeaningPracticeExerciseModel(
+            tokens: [_makeToken()],
+            langCode: 'es',
+            multipleChoiceContent: MultipleChoicePracticeExercise(
+              choices: {'cat', 'dog'},
+              answers: {'cat'},
+            ),
+          );
+      final state = holder.claim(ConstructTypeEnum.vocab);
+      final answered = exercise();
+      state.practiceExerciseState.value = AsyncState.loaded(answered);
+      expect(state.isStillOn(answered), isTrue);
+
+      state.practiceExerciseState.value = AsyncState.loaded(exercise());
+      expect(state.isStillOn(answered), isFalse);
+
+      // Dropped by a language change with the panel closed: its exercise is
+      // still there.
+      state.practiceExerciseState.value = AsyncState.loaded(answered);
+      holder.end();
+      expect(state.isStillOn(answered), isFalse);
     });
   });
 }

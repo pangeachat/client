@@ -24,7 +24,7 @@ class VocabAudioTargetGenerator {
     final targets = <AnalyticsPracticeTarget>[];
 
     for (final construct in sortedConstructs) {
-      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+      if (targets.length >= AnalyticsPracticeConstants.targetsPerType) {
         break;
       }
 

@@ -48,38 +48,45 @@ ChoreoRecordModel _record() {
   return record;
 }
 
-GrammarErrorRequestInfo _info({String? translation}) => GrammarErrorRequestInfo(
+GrammarErrorRequestInfo _info({
+  String? translation,
+  Future<String> Function()? load,
+}) => GrammarErrorRequestInfo(
   choreo: _record(),
   stepIndex: 0,
   eventID: r'$event',
   translation: translation,
+  loadTranslation: load,
   sentText: 'Ich habe ein Hund',
 );
 
-MessagePracticeExerciseRequest _request({String? translation}) =>
-    MessagePracticeExerciseRequest(
-      userL1: 'en',
-      userL2: 'de',
-      exerciseQualityFeedback: null,
-      target: PracticeTarget(
-        tokens: [
-          PangeaToken(
-            text: PangeaTokenText.fromJson({'content': 'habe', 'offset': 4}),
-            lemma: Lemma(text: 'haben', saveVocab: true, form: 'habe'),
-            pos: 'VERB',
-            morph: const {},
-          ),
-        ],
-        exerciseType: PracticeExerciseTypeEnum.grammarError,
+MessagePracticeExerciseRequest _request({
+  String? translation,
+  Future<String> Function()? load,
+}) => MessagePracticeExerciseRequest(
+  userL1: 'en',
+  userL2: 'de',
+  exerciseQualityFeedback: null,
+  target: PracticeTarget(
+    tokens: [
+      PangeaToken(
+        text: PangeaTokenText.fromJson({'content': 'habe', 'offset': 4}),
+        lemma: Lemma(text: 'haben', saveVocab: true, form: 'habe'),
+        pos: 'VERB',
+        morph: const {},
       ),
-      grammarErrorInfo: _info(translation: translation),
-    );
+    ],
+    exerciseType: PracticeExerciseTypeEnum.grammarError,
+  ),
+  grammarErrorInfo: _info(translation: translation, load: load),
+);
 
 Future<GrammarErrorPracticeExerciseModel> _exercise({
   String? translation,
+  Future<String> Function()? load,
 }) async {
   final response = await GrammarErrorPracticeGenerator.get(
-    _request(translation: translation),
+    _request(translation: translation, load: load),
   );
   return response.exercise as GrammarErrorPracticeExerciseModel;
 }
@@ -99,6 +106,20 @@ void main() {
     expect(exercise.translation, 'I have a dog');
     expect(exercise.multipleChoiceContent.choices, isNot(contains('have')));
   });
+
+  test(
+    'online, the translation is fetched when the exercise is made',
+    () async {
+      final exercise = await _exercise(load: () async => 'I have a dog');
+      expect(exercise.translation, 'I have a dog');
+      expect(exercise.multipleChoiceContent.choices, isNot(contains('have')));
+
+      await expectLater(
+        _exercise(load: () async => throw Exception('no translation')),
+        throwsException,
+      );
+    },
+  );
 
   test('an exercise without a translation survives a round trip', () {
     final restored = GrammarErrorRequestInfo.fromJson(_info().toJson());

@@ -9,6 +9,8 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 
 class AnalyticsPracticeExerciseChoices extends StatelessWidget {
+  static const double _emojiChoiceSize = 80.0;
+
   final MultipleChoicePracticeExerciseModel analyticsPracticeExercise;
   final List<AnalyticsPracticeChoice> choices;
   final ConstructTypeEnum type;
@@ -65,6 +67,36 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
               )
               .toList(),
         ),
+      );
+    }
+
+    if (analyticsPracticeExercise.exerciseType ==
+        PracticeExerciseTypeEnum.lemmaEmoji) {
+      // Squares side by side, not stretched to the panel's width.
+      return BalancedWrap(
+        spacing: 16.0,
+        runSpacing: 16.0,
+        children: [
+          for (final choice in choices)
+            SizedBox(
+              width: _emojiChoiceSize,
+              child: AnalyticsPracticeExerciseChoiceCard(
+                analyticsPracticeExercise: analyticsPracticeExercise,
+                targetId: AnalyticsPracticeUiController.getChoiceTargetId(
+                  choice.choiceId,
+                  type,
+                ),
+                choiceId: choice.choiceId,
+                onPressed: () => onSelectChoice(choice.choiceId),
+                cardHeight: _emojiChoiceSize,
+                showHint: showHint,
+                choiceText: choice.choiceText,
+                choiceEmoji: choice.choiceEmoji,
+                enabled: !isComplete,
+                isSelected: selectedChoices.contains(choice.choiceId),
+              ),
+            ),
+        ],
       );
     }
 

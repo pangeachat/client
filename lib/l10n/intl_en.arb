@@ -4747,6 +4747,18 @@
     "constructUseBonus": "Bonus during vocab practice",
     "practiceVocab": "Practice vocabulary",
     "selectMeaning": "Select the meaning",
+    "selectEmoji": "Pick an emoji for this word",
+    "@selectEmoji": {
+        "description": "Short tip under a vocabulary exercise that shows one word and a few emojis. The learner picks the one they like best for the word; none is wrong."
+    },
+    "practiceEmojiChoice": "Emoji choice",
+    "@practiceEmojiChoice": {
+        "description": "Name of an exercise type tile on the vocabulary practice start page: exercises where the learner picks an emoji of their own for a word."
+    },
+    "practiceEmojiAllChosen": "You've already picked emojis for these words",
+    "@practiceEmojiAllChosen": {
+        "description": "Why the Emoji choice tile on the vocabulary practice start page cannot be turned on: the learner has already picked an emoji for every word in the session."
+    },
     "anotherRound": "Another round",
     "practiceStartWordCount": "{count, plural, =1{word to practice} other{words to practice}}",
     "@practiceStartWordCount": {
@@ -4768,9 +4780,13 @@
             }
         }
     },
+    "practiceSizeSlider": "Number of exercises",
+    "@practiceSizeSlider": {
+        "description": "Screen-reader name for the slider on the practice start page that sets how many exercises to do."
+    },
     "practiceStartExerciseTypes": "Exercise types",
     "@practiceStartExerciseTypes": {
-        "description": "Screen-reader name for the exercise type tiles on the practice start page (Meaning, Listening and Speaking for vocabulary; Grammar name and Correction review for grammar)."
+        "description": "Screen-reader name for the exercise type tiles on the practice start page (Meaning, Emoji choice, Listening and Speaking for vocabulary; Grammar name and Correction review for grammar)."
     },
     "practiceSkillPausedToday": "You practiced these words this way today. Try again tomorrow.",
     "@practiceSkillPausedToday": {

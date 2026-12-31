@@ -49,6 +49,9 @@ class GrammarErrorRequestInfo {
   /// session, which has no hint because the translation needs the network.
   final String? translation;
 
+  /// Fetches [translation] when the exercise is made. Not stored.
+  final Future<String> Function()? loadTranslation;
+
   /// The message as it was actually sent — every accepted writing-assistance
   /// correction applied. The example sentence is rendered off this, not off the
   /// choreo step's own text, which only carries the corrections made up to that
@@ -65,6 +68,7 @@ class GrammarErrorRequestInfo {
     required this.stepIndex,
     required this.eventID,
     this.translation,
+    this.loadTranslation,
     this.sentText,
     this.source,
   });

@@ -47,7 +47,7 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
     final int elapsedSeconds = session.state.elapsedSeconds;
 
     final bool accuracyAchievement = accuracy == 100;
-    final bool timeAchievement = elapsedSeconds <= 60;
+    final bool timeAchievement = session.earnsTimeBonus;
     final earnedXpAnchor = MatrixState.pAnyState.layerLinkAndKey(
       AnalyticsPracticeUiController.earnedXpTargetId(session.type),
     );
@@ -114,7 +114,7 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
                   text:
                       "${L10n.of(context).time}: ${_formatTime(elapsedSeconds)}",
                   isAchievement: timeAchievement,
-                  achievementText: "+ ${session.state.timeBonusXP} XP",
+                  achievementText: "+ ${session.timeBonusXP} XP",
                 ),
                 const OfflinePracticeNote.completed(
                   padding: EdgeInsets.only(top: 32.0),

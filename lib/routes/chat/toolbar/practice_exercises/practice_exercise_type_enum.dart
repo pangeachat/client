@@ -14,6 +14,10 @@ enum PracticeExerciseTypeEnum {
   morphId,
   messageMeaning,
   lemmaMeaning,
+
+  /// Emoji choice in vocab practice: give a word an emoji of the learner's own.
+  /// [emoji] is message practice's matching of words to emojis.
+  lemmaEmoji,
   lemmaAudio,
   grammarCategory,
   grammarError,
@@ -33,6 +37,7 @@ enum PracticeExerciseTypeEnum {
       case PracticeExerciseTypeEnum.hiddenWordListening:
       case PracticeExerciseTypeEnum.lemmaAudio:
       case PracticeExerciseTypeEnum.lemmaMeaning:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
       case PracticeExerciseTypeEnum.grammarCategory:
       case PracticeExerciseTypeEnum.grammarError:
         return true;
@@ -67,6 +72,9 @@ enum PracticeExerciseTypeEnum {
       case 'lemma_meaning':
       case 'lemmaMeaning':
         return PracticeExerciseTypeEnum.lemmaMeaning;
+      case 'lemma_emoji':
+      case 'lemmaEmoji':
+        return PracticeExerciseTypeEnum.lemmaEmoji;
       case 'lemma_audio':
       case 'lemmaAudio':
         return PracticeExerciseTypeEnum.lemmaAudio;
@@ -111,6 +119,7 @@ enum PracticeExerciseTypeEnum {
           ConstructUseTypeEnum.ignL,
         ];
       case PracticeExerciseTypeEnum.emoji:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
         return [ConstructUseTypeEnum.em];
       case PracticeExerciseTypeEnum.morphId:
         return [
@@ -148,6 +157,7 @@ enum PracticeExerciseTypeEnum {
       case PracticeExerciseTypeEnum.lemmaId:
         return ConstructUseTypeEnum.corL;
       case PracticeExerciseTypeEnum.emoji:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
         return ConstructUseTypeEnum.em;
       case PracticeExerciseTypeEnum.morphId:
         return ConstructUseTypeEnum.corM;
@@ -177,6 +187,7 @@ enum PracticeExerciseTypeEnum {
       case PracticeExerciseTypeEnum.lemmaId:
         return ConstructUseTypeEnum.incL;
       case PracticeExerciseTypeEnum.emoji:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
         return ConstructUseTypeEnum.em;
       case PracticeExerciseTypeEnum.morphId:
         return ConstructUseTypeEnum.incM;
@@ -207,6 +218,7 @@ enum PracticeExerciseTypeEnum {
       case PracticeExerciseTypeEnum.lemmaId:
         return Symbols.dictionary;
       case PracticeExerciseTypeEnum.emoji:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
         return Icons.emoji_emotions;
       case PracticeExerciseTypeEnum.morphId:
         return Icons.format_shapes;
@@ -232,6 +244,7 @@ enum PracticeExerciseTypeEnum {
       case PracticeExerciseTypeEnum.morphId:
       case PracticeExerciseTypeEnum.messageMeaning:
       case PracticeExerciseTypeEnum.lemmaMeaning:
+      case PracticeExerciseTypeEnum.lemmaEmoji:
       case PracticeExerciseTypeEnum.lemmaAudio:
       case PracticeExerciseTypeEnum.grammarCategory:
       case PracticeExerciseTypeEnum.grammarError:
