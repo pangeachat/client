@@ -10,7 +10,7 @@ Writing assistance helps learners write and send messages in their target langua
 
 ## When it runs
 
-A button beside Send<!-- private --> (`StartIGCButton`)<!-- /private --> triggers writing assistance. It also runs on send or after a long typing pause if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores)<!-- private --> (`autoIGC`)<!-- /private --> is enabled.
+A button beside Send<!-- private --> (`StartIGCButton`)<!-- /private --> triggers writing assistance. It also runs on send or after a long typing pause if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores)<!-- private --> (`autoIGC`)<!-- /private --> is enabled. In the support chat, Send does not run a check.
 
 Editing the text clears the result. Small surface fixes (punctuation, accents and capitals) are applied when results arrive.
 
