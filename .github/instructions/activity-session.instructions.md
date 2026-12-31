@@ -28,7 +28,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 - Diamonds keep the goals' order; the current goal, the first unfinished, is larger and highlighted. Each is grey and fills with gold.
 - A hint on what the current goal still needs opens in the message bar for every learner, subscribed or not. Closed, the lightbulb beside Send or a new hint reopens it.
 - "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which <!-- private -->[records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and <!-- /private -->changes no diamond or XP<!-- private -->; a failed send is shown<!-- /private -->. They can undo the ending: in a discussion at any time, in a roleplay until every player has finished, and never in Hard.
-- <!-- private -->Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). <!-- /private -->In a roleplay, admins still get "End for all", except in two-person bot sessions.
+- <!-- private -->Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). <!-- /private -->In a roleplay, admins still get "End for all", except in Hard and in two-person bot sessions.
 - With no goals the header still opens the actions, so nobody is stranded.
 - A discussion uses the same header, with its questions as the goals.
 
