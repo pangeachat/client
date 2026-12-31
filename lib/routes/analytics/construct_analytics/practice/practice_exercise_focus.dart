@@ -83,7 +83,8 @@ class _PracticeFocusNodes extends InheritedWidget {
   bool updateShouldNotify(_PracticeFocusNodes oldWidget) => false;
 }
 
-/// Marks an exercise's choices, or its Continue, for [PracticeExerciseFocus].
+/// Marks an exercise's choices, or its Continue, for [PracticeExerciseFocus];
+/// only [child] outside one.
 class PracticeFocusTarget extends StatelessWidget {
   final bool _isContinue;
   final Widget child;
@@ -97,7 +98,8 @@ class PracticeFocusTarget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final nodes = context
-        .dependOnInheritedWidgetOfExactType<_PracticeFocusNodes>()!;
+        .dependOnInheritedWidgetOfExactType<_PracticeFocusNodes>();
+    if (nodes == null) return child;
     return Focus(
       focusNode: _isContinue ? nodes.continueButton : nodes.choices,
       includeSemantics: false,

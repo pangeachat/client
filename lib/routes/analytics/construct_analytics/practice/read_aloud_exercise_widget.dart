@@ -13,6 +13,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -763,11 +764,13 @@ class ReadAloudContinueRow extends StatelessWidget {
         children: [
           TextButton(onPressed: onSkip, child: Text(l10n.skip)),
           Expanded(
-            child: ElevatedButton(
-              onPressed: complete ? onContinue : null,
-              child: Text(
-                l10n.continueText,
-                style: const TextStyle(fontSize: 16.0),
+            child: PracticeFocusTarget.continueButton(
+              child: ElevatedButton(
+                onPressed: complete ? onContinue : null,
+                child: Text(
+                  l10n.continueText,
+                  style: const TextStyle(fontSize: 16.0),
+                ),
               ),
             ),
           ),

@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
 
 /// After a keyboard answer, focus stays with the exercises and never lands on
 /// the header's End practice.
@@ -120,6 +122,37 @@ void main() {
     await press(tester, LogicalKeyboardKey.enter);
     expect(picked, ['1b', '2a']);
     expect(ended, 0);
+  });
+
+  testWidgets('a spoken exercise gives focus to Continue, not Skip', (
+    tester,
+  ) async {
+    var skipped = 0;
+    Future<void> pumpRow({required bool complete}) => tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: PracticeExerciseFocus(
+            exercise: '1',
+            isComplete: complete,
+            child: ReadAloudContinueRow(
+              complete: complete,
+              onContinue: () => continued++,
+              onSkip: () => skipped++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await pumpRow(complete: false);
+    await tester.pumpAndSettle();
+    await press(tester, LogicalKeyboardKey.tab);
+    await pumpRow(complete: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(continued, 1);
+    expect(skipped, 0);
   });
 
   testWidgets('focus outside the exercises stays where it is', (tester) async {

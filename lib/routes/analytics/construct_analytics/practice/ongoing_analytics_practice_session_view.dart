@@ -395,28 +395,24 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                   listenable: controller.notifier,
                   builder: (context, _) => Container(
                     alignment: Alignment.bottomCenter,
-                    child: PracticeFocusTarget.continueButton(
-                      child: AudioContinueButton(
-                        analyticsPracticeExercise: exercise,
-                        onContinue: controller.startNextExercise,
-                        exerciseComplete: controller.notifier.exerciseComplete(
-                          exercise,
-                        ),
-                        correctAnswers: controller.notifier
-                            .correctAnswersSelected(exercise),
+                    child: AudioContinueButton(
+                      analyticsPracticeExercise: exercise,
+                      onContinue: controller.startNextExercise,
+                      exerciseComplete: controller.notifier.exerciseComplete(
+                        exercise,
                       ),
+                      correctAnswers: controller.notifier
+                          .correctAnswersSelected(exercise),
                     ),
                   ),
                 ),
               if (exercise is ReadAloudPracticeExerciseModel)
                 ListenableBuilder(
                   listenable: controller.notifier,
-                  builder: (context, _) => PracticeFocusTarget.continueButton(
-                    child: ReadAloudContinueRow(
-                      complete: controller.notifier.exerciseComplete(exercise),
-                      onContinue: controller.startNextExercise,
-                      onSkip: () => controller.skipReadAloud(exercise),
-                    ),
+                  builder: (context, _) => ReadAloudContinueRow(
+                    complete: controller.notifier.exerciseComplete(exercise),
+                    onContinue: controller.startNextExercise,
+                    onSkip: () => controller.skipReadAloud(exercise),
                   ),
                 ),
             ],
