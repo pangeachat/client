@@ -19,7 +19,7 @@ Opening it joins straight away; a failed join shows the code form with the error
 **Where a join lands**, for a link or a code:
 
 - A course, or a chat in a course they have joined: the course page. Any other chat: the chat itself.
-- An activity session: the activity page with that session, because the invitation means "come join my session". Someone outside the course cannot load it, so it is not opened beside the activity.
+- An activity session: that session's start page while it waits for players, or its chat once it has started, because the invitation means "come join my session". Someone outside the course cannot load it, so it is not opened beside the activity.
 
 **Signed out.** The visitor is sent to log in and the link waits for them ([routing § A signed-out visitor's destination](routing.instructions.md#a-signed-out-visitors-destination)), used once whether or not the join works, so a later sign-in does not join a course by surprise. The login and signup screens say the code was kept ([signup-and-login](signup-and-login.instructions.md#arriving-with-a-class-code)); a new user joins during [onboarding](onboarding.instructions.md#joining-a-course-during-onboarding). Activity and DM invite links wait through sign-in the same way.
 

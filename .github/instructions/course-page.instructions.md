@@ -16,7 +16,7 @@ The course page is a course's main view.<!-- private --> The page itself is the 
 - A Can-Do's star here means it is [complete in this course](../../../.github/.github/instructions/can-do-progress.instructions.md#complete-in-a-course), a different count from the learner's own stars.
 - **Class location** is the Can-Do the teacher's due dates put the class on: the first still due, else the last dated one. Today a due date blocks, hides and locks nothing<!-- private -->; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression))<!-- /private -->.
 - A coursemate's open ping in a Can-Do not on show is still signalled, because the map shows only the Can-Do on show.
-- A Can-Do's accessible name carries its state and XP, so colour is never the only carrier. Progress still loading never reads as zero.
+- A Can-Do's accessible name carries its state and, until it is complete, its XP, so colour is never the only carrier. Progress still loading never reads as zero.
 
 ## The activity row
 
@@ -27,7 +27,7 @@ The row holds every activity of the Can-Do, as [activity cards](activities.instr
 3. what they have finished;
 4. what they can't start yet, dimmed: more roles than the course can fill and no live session to join.
 
-- Within each group the row uses the world map's [priority matrix](world-map.instructions.md#priority-matrix), so the page and the map agree.<!-- private --> The map's first-map, dismissal and recency terms do not apply: the course's author picked its activities, nothing is dismissed here, and the row should not reorder while a learner reads it.<!-- /private -->
+- Within each group the row uses the world map's [priority matrix](world-map.instructions.md#priority-matrix), so the page and the map mostly agree.<!-- private --> The map's first-map, dismissal and recency terms do not apply: the course's author picked its activities, nothing is dismissed here, and the row should not reorder while a learner reads it.<!-- /private -->
 - A card whose session the learner is in reopens that session, at its waiting room until the seats fill; any other opens the activity's start page.
 
 ## The full course plan
