@@ -18,7 +18,7 @@ An item is the sentence holding the word in its example message. A sentence over
 
 ## What counts
 
-The item is correct when the target word is heard; the target alone decides. Every other vocabulary word heard in the take that settles the item earns what a word in a voice message earns, because a read-aloud is a voice message of a known sentence. A word not heard earns nothing and is not recorded as a miss, so a slip elsewhere cannot cost the accuracy bonus<!-- private --> (playtest, 2026-10-22)<!-- /private -->. A word counts as heard whatever its case or vowel accents.
+The item is correct when the target word is heard; the target alone decides. Every other vocabulary word heard in the take that settles the item earns what a voice message pays for the word itself, because a read-aloud is a voice message of a known sentence, but nothing for its grammar. A word not heard earns nothing and is not recorded as a miss, so a slip elsewhere cannot cost the accuracy bonus<!-- private --> (playtest, 2026-10-22)<!-- /private -->. A word counts as heard whatever its case or vowel accents.
 
 **Not heard means try again.** A miss is as likely the recognizer's as the learner's, so an item allows three takes: enough to fix a slip, few enough that a word the recognizer never hears does not trap the learner. It is recorded once: correct on the first take that hears the target, incorrect when the takes run out. **Skip** is there throughout, for a learner who cannot speak where they are. The app says what it heard and does not grade pronunciation; the filled sentence is the feedback.
 
