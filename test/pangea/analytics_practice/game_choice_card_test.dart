@@ -5,8 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_button_widget.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_section_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/emoji_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../contrast_ratio.dart';
 import '../sync_l10n.dart';
@@ -213,29 +216,56 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('the hint button is named, and disabled once pressed', (
-      tester,
-    ) async {
+    testWidgets('the hint button is named, says whether the hint is showing, '
+        'and is disabled only when a press does nothing', (tester) async {
       final semantics = tester.ensureSemantics();
-      for (final depressed in [false, true]) {
+      for (final (enabled, showing) in [
+        (true, false),
+        // A second press hides the translation, so it still acts.
+        (true, true),
+        (false, true),
+        (false, false),
+      ]) {
+        var presses = 0;
         await tester.pumpWidget(
           MaterialApp(
             localizationsDelegates: l10n,
             supportedLocales: L10n.supportedLocales,
             home: Scaffold(
-              body: HintButton(
-                key: ValueKey(depressed),
-                icon: Icons.lightbulb_outline,
-                onPressed: () {},
-                depressed: depressed,
+              body: AnalyticsPracticeExerciseHintSection(
+                key: ValueKey((enabled, showing)),
+                analyticsPracticeExercise: GrammarErrorPracticeExerciseModel(
+                  tokens: const [],
+                  langCode: 'es',
+                  multipleChoiceContent: MultipleChoicePracticeExercise(
+                    choices: {'come', 'comes'},
+                    answers: {'come'},
+                  ),
+                  text: 'El gato comes',
+                  errorOffset: 8,
+                  errorLength: 5,
+                  eventID: r'$evt',
+                  translation: 'The cat eats',
+                ),
+                onPressed: () => presses++,
+                enabled: enabled,
+                hintPressed: showing,
               ),
             ),
           ),
         );
         expect(
           tester.getSemantics(find.byType(HintButton)),
-          isSemantics(label: 'Hint', isButton: true, isEnabled: !depressed),
+          isSemantics(
+            label: 'Hint',
+            isButton: true,
+            isEnabled: enabled,
+            isExpanded: showing,
+          ),
         );
+        await tester.tap(find.byType(HintButton));
+        await tester.pumpAndSettle();
+        expect(presses, enabled ? 1 : 0);
       }
       semantics.dispose();
     });

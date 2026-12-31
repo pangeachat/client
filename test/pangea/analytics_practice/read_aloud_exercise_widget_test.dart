@@ -470,6 +470,53 @@ void main() {
     }
   }
 
+  // The mic and Start over keep their size when the text is made smaller, so
+  // the height that gives them a quarter does not shrink with it.
+  for (final height in const [440.0, 500.0, 520.0]) {
+    testWidgets('fits the mic and Start over at $height with small text', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(375, height);
+      tester.view.devicePixelRatio = 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = 0.85;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final speed = AudioPlaybackSpeedController();
+      addTearDown(speed.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: ReadAloudExerciseWidget(
+              exercise: _exercise(),
+              referenceAudio: null,
+              hearItFirst: true,
+              playbackSpeedController: speed,
+              recorderFactory: (reference) => ReadAloudRecorder(
+                reference: reference,
+                hasMicPermission: () async => true,
+                streamingSessionFactory: null,
+                captureFactory: _FakeCapture.new,
+                transcribe: (_) async => const [],
+              ),
+              onRecorded: (_, _) {},
+              onMicUnavailable: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      for (final icon in [Icons.mic, Icons.replay]) {
+        expect(
+          tester.getRect(find.byIcon(icon)).bottom,
+          lessThanOrEqualTo(height),
+        );
+      }
+    });
+  }
+
   // Short panels: what is left of these screens under the header and the
   // clock, with the tip open and a player in the message.
   group('on a short screen with its tip open', () {

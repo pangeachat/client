@@ -708,9 +708,14 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final scale = MediaQuery.textScalerOf(
-                context,
-              ).factorAt(AppConfig.messageFontSize);
+              // Never below 1: the mic and Start over keep their size when the
+              // text is made smaller, and the mic's part must hold them.
+              final scale = math.max(
+                1.0,
+                MediaQuery.textScalerOf(
+                  context,
+                ).factorAt(AppConfig.messageFontSize),
+              );
               return constraints.maxHeight >= _roomyHeight * scale
                   ? roomy()
                   : short();

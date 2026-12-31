@@ -7,11 +7,21 @@ import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 class HintButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool depressed;
+
+  /// Whether a press does anything. A pressed-in button may still act: the
+  /// translation hint's second press hides it again.
+  final bool enabled;
+
+  /// Whether the hint this button shows and hides is showing, for a button
+  /// that stays on screen beside its hint.
+  final bool? showing;
   final IconData icon;
 
   const HintButton({
     required this.onPressed,
     required this.depressed,
+    required this.enabled,
+    this.showing,
     super.key,
     required this.icon,
   });
@@ -22,7 +32,8 @@ class HintButton extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
-      enabled: !depressed,
+      enabled: enabled,
+      expanded: showing,
       label: L10n.of(context).goalHint,
       child: PressableButton(
         borderRadius: BorderRadius.circular(20),
