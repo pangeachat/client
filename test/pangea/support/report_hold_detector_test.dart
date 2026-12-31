@@ -1,4 +1,6 @@
 import 'dart:typed_data';
+import 'dart:ui' as ui;
+import 'dart:ui' show PointerChange;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -187,6 +189,109 @@ void main() {
     expect(taps, 1);
     expect(longPresses, 1);
     expect(reports, isEmpty);
+  });
+
+  group('a hold that opens a menu on the way', () {
+    late GoRouter router;
+    const row = Offset(300, 300);
+
+    /// What the device itself reports, which is all there is once the menu
+    /// has made Flutter cancel the press.
+    void device(WidgetTester tester, PointerChange change, Offset at) {
+      final ratio = tester.view.devicePixelRatio;
+      tester.binding.platformDispatcher.onPointerDataPacket!(
+        ui.PointerDataPacket(
+          data: [
+            ui.PointerData(
+              viewId: tester.view.viewId,
+              change: change,
+              device: 7,
+              pointerIdentifier: 7,
+              physicalX: at.dx * ratio,
+              physicalY: at.dy * ratio,
+              timeStamp: const Duration(seconds: 5),
+            ),
+          ],
+        ),
+      );
+    }
+
+    Future<void> holdUntilTheMenu(WidgetTester tester) async {
+      router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, _) => Material(
+              child: InkWell(
+                onLongPress: () => showMenu<void>(
+                  context: context,
+                  position: RelativeRect.fill,
+                  items: [const PopupMenuItem(child: Text('Leave'))],
+                ),
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          routerConfig: router,
+          builder: (_, child) => ReportHoldDetector(
+            router: router,
+            isEnabled: (_) => true,
+            onReport: (_, picture) async => reports.add(picture),
+            child: child!,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      device(tester, PointerChange.add, row);
+      device(tester, PointerChange.down, row);
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Leave'), findsOneWidget);
+    }
+
+    testWidgets('still starts a report, and closes the menu', (tester) async {
+      final before = tester.binding.platformDispatcher.onPointerDataPacket;
+      await holdUntilTheMenu(tester);
+      await tester.pump(wait);
+      await tester.pump();
+      expect(hint, findsOneWidget);
+      await tester.pump(ReportHoldDetector.holdTime);
+      await settlePicture(tester);
+      expect(reports, hasLength(1));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave'), findsNothing);
+      expect(tester.binding.platformDispatcher.onPointerDataPacket, before);
+      device(tester, PointerChange.up, row);
+    });
+
+    for (final (change, at, what) in [
+      (PointerChange.up, row, 'lifting'),
+      (PointerChange.move, row + const Offset(0, 40), 'moving'),
+    ]) {
+      testWidgets('ends on $what, and leaves the menu open', (tester) async {
+        await holdUntilTheMenu(tester);
+        device(tester, PointerChange.move, row + const Offset(2, 2));
+        await tester.pump(wait * 2);
+        await tester.pump();
+        expect(hint, findsOneWidget);
+        device(tester, change, at);
+        await tester.pump();
+        await tester.pump(fade);
+        expect(hint, findsNothing);
+        await tester.pump(ReportHoldDetector.holdTime);
+        await settlePicture(tester);
+        expect(reports, isEmpty);
+        expect(find.text('Leave'), findsOneWidget);
+        if (change != PointerChange.up) device(tester, PointerChange.up, at);
+      });
+    }
   });
 
   testWidgets('lifting after the report does not tap the held button', (

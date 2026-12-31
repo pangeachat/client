@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:fluffychat/features/support/report/counted_hold.dart';
 import 'package:fluffychat/features/support/report/held_element.dart';
 import 'package:fluffychat/features/support/report/lasting_holds.dart';
+import 'package:fluffychat/features/support/report/raw_press_watch.dart';
 import 'package:fluffychat/features/support/report/report_hold_indicator.dart';
 import 'package:fluffychat/features/support/report/report_issue_dialog.dart';
 import 'package:fluffychat/features/support/report/screen_picture.dart';
@@ -67,11 +68,15 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
   PointerDownEvent? _press;
   HeldElement? _held;
   Timer? _timer;
+
+  /// Set while the hold goes on although the app has cancelled its press.
+  RawPressWatch? _watch;
   bool _isReporting = false;
 
   @override
   void dispose() {
     _timer?.cancel();
+    _watch?.stop();
     _counted.dispose();
     super.dispose();
   }
@@ -106,12 +111,23 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
   void _onEnd(PointerEvent event) {
     // By pointer: a cancel made by the app does not carry the device.
     _down.removeWhere((_, pointer) => pointer == event.pointer);
-    if (event.pointer == _press?.pointer) _stop();
+    final press = _press;
+    if (press == null || event.pointer != press.pointer) return;
+    // What the device reports has a time. Without one it is the app that
+    // cancelled the press, for a menu that opened, and the finger is still
+    // down.
+    if (event is PointerCancelEvent && event.timeStamp == Duration.zero) {
+      _watch ??= RawPressWatch(press, View.of(context).devicePixelRatio, _stop);
+    } else {
+      _stop();
+    }
   }
 
   void _stop() {
     _timer?.cancel();
     _timer = null;
+    _watch?.stop();
+    _watch = null;
     _press = null;
     _held = null;
     _counted.value = null;
@@ -138,16 +154,29 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
     if (press == null || screen == null) return _stop();
     if (LastingHolds.isClaimed(press.pointer)) return _stop();
     final held = _held?.bounds;
+    final hasOpenedMenu = _watch != null;
     _stop();
     _isReporting = true;
     try {
       GestureBinding.instance.cancelPointer(press.pointer);
       unawaited(HapticFeedback.mediumImpact());
       final picture = await _takePicture(screen, held, press.localPosition);
+      if (hasOpenedMenu) _closeMenu();
       if (mounted) await widget.onReport(widget.router, picture);
     } finally {
       _isReporting = false;
     }
+  }
+
+  /// The menu the hold opened on the way. It is in the picture, and would be
+  /// left open over the support chat.
+  void _closeMenu() {
+    var isTop = true;
+    widget.router.routerDelegate.navigatorKey.currentState?.popUntil((route) {
+      final isMenu = isTop && route is PopupRoute;
+      isTop = false;
+      return !isMenu;
+    });
   }
 
   /// Null when the picture failed: the report still opens without one.
