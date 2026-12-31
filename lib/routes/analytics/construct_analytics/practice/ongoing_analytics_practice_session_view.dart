@@ -355,10 +355,13 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                               _ => null,
                                             }
                                             case final InstructionsEnum tip)
-                                          InstructionsInlineTooltip(
-                                            instructionsEnum: tip,
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 8.0,
+                                          PracticeFocusTarget.tip(
+                                            child: InstructionsInlineTooltip(
+                                              instructionsEnum: tip,
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 8.0,
+                                                  ),
                                             ),
                                           ),
                                       ],
@@ -424,9 +427,11 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
         exercise.heardAnswer,
         controller.widget.type,
       ),
-      footer: const InstructionsInlineTooltip(
-        instructionsEnum: InstructionsEnum.readAloud,
-        padding: EdgeInsets.symmetric(vertical: 8.0),
+      footer: const PracticeFocusTarget.tip(
+        child: InstructionsInlineTooltip(
+          instructionsEnum: InstructionsEnum.readAloud,
+          padding: EdgeInsets.symmetric(vertical: 8.0),
+        ),
       ),
     );
   }

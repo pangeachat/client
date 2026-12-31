@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
@@ -405,5 +407,96 @@ void main() {
     await press(tester, LogicalKeyboardKey.enter);
     expect(ended, 1);
     expect(picked, isEmpty);
+  });
+
+  group('closing the hint', () {
+    Future<void> pumpHint(WidgetTester tester, {bool complete = false}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: l10n,
+            supportedLocales: L10n.supportedLocales,
+            theme: ThemeData(extensions: [PangeaColors.of(Brightness.light)]),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  PracticeExerciseFocus(
+                    exercise: '1',
+                    isComplete: complete,
+                    child: Column(
+                      children: [
+                        PracticeFocusTarget.choices(
+                          child: Column(
+                            children: [
+                              for (final choice in ['a', 'b'])
+                                TextButton(
+                                  onPressed: complete
+                                      ? null
+                                      : () => picked.add(choice),
+                                  child: Text(choice),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const PracticeFocusTarget.tip(
+                          child: InlineTooltip(
+                            message: 'Pick one',
+                            isClosed: false,
+                          ),
+                        ),
+                        PracticeFocusTarget.continueButton(
+                          child: TextButton(
+                            onPressed: complete ? () => continued++ : null,
+                            child: const Text('Continue'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => ended++,
+                    child: const Text('Settings'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+    FocusNode nodeOf(WidgetTester tester, Finder finder) =>
+        Focus.of(tester.element(finder));
+
+    for (final complete in [false, true]) {
+      testWidgets('goes from its X to '
+          '${complete ? 'Continue' : 'the first choice'}', (tester) async {
+        await pumpHint(tester, complete: complete);
+        await tester.pumpAndSettle();
+        nodeOf(tester, find.byIcon(Icons.close_outlined)).requestFocus();
+        await tester.pump();
+        await press(tester, LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await press(tester, LogicalKeyboardKey.enter);
+        expect(picked, complete ? isEmpty : ['a']);
+        expect(continued, complete ? 1 : 0);
+
+        // The closed hint's X is no longer a stop on the way out.
+        if (!complete) {
+          await press(tester, LogicalKeyboardKey.tab);
+          await press(tester, LogicalKeyboardKey.tab);
+          expect(nodeOf(tester, find.text('Settings')).hasPrimaryFocus, isTrue);
+        }
+      });
+    }
+
+    testWidgets('with a pointer leaves focus on the choice that has it', (
+      tester,
+    ) async {
+      await pumpHint(tester);
+      await tester.pumpAndSettle();
+      nodeOf(tester, find.text('b')).requestFocus();
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.close_outlined));
+      await tester.pumpAndSettle();
+      expect(nodeOf(tester, find.text('b')).hasPrimaryFocus, isTrue);
+    });
   });
 }

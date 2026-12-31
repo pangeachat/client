@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 /// before, such as the header's End practice. Focus waits here instead, where
 /// Enter does nothing. It goes back to a button that was only busy, or moves
 /// to the next exercise's first choice or microphone, or to the Continue an
-/// answered exercise shows. Focus outside the exercises is left alone, so a
+/// answered exercise shows. A closed hint's focus moves there too, since the
+/// hint may sit after the choices. Focus outside the exercises is left alone, so a
 /// learner using a mouse sees no change.
 ///
 /// Inside a [PracticePanelFocus] it also takes the focus of what it replaces:
@@ -43,6 +44,12 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     canRequestFocus: false,
   );
 
+  final FocusNode _tip = FocusNode(
+    debugLabel: 'practice tip',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+
   /// What has focus among the exercises, and what lost it by being disabled,
   /// such as the microphone while a recording starts.
   FocusNode? _focused;
@@ -65,6 +72,12 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     // Focus that a disabled button gave up may have landed on another control
     // of the exercise, outside it, or here, where it last waited.
     if (previous?.context != null && !previous!.canRequestFocus) {
+      if (previous.ancestors.contains(_tip)) {
+        _setBusy(null);
+        _all.requestFocus();
+        _focusExercise();
+        return;
+      }
       _setBusy(previous);
       if (!_all.hasPrimaryFocus) _all.requestFocus();
       return;
@@ -114,6 +127,7 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
     _all.dispose();
     _choices.dispose();
     _continue.dispose();
+    _tip.dispose();
     super.dispose();
   }
 
@@ -121,6 +135,7 @@ class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
   Widget build(BuildContext context) => _PracticeFocusNodes(
     choices: _choices,
     continueButton: _continue,
+    tip: _tip,
     child: Focus(focusNode: _all, includeSemantics: false, child: widget.child),
   );
 }
@@ -164,10 +179,12 @@ class _PracticePanelFocusState extends State<PracticePanelFocus> {
 class _PracticeFocusNodes extends InheritedWidget {
   final FocusNode choices;
   final FocusNode continueButton;
+  final FocusNode tip;
 
   const _PracticeFocusNodes({
     required this.choices,
     required this.continueButton,
+    required this.tip,
     required super.child,
   });
 
@@ -175,18 +192,26 @@ class _PracticeFocusNodes extends InheritedWidget {
   bool updateShouldNotify(_PracticeFocusNodes oldWidget) => false;
 }
 
-/// Marks an exercise's choices (the microphone, for one spoken), or its
-/// Continue, for [PracticeExerciseFocus];
-/// only [child] outside one.
+/// Marks an exercise's choices (the microphone, for one spoken), its Continue
+/// or its closable hint, for [PracticeExerciseFocus]; only [child] outside
+/// one.
 class PracticeFocusTarget extends StatelessWidget {
-  final bool _isContinue;
+  final FocusNode Function(_PracticeFocusNodes nodes) _node;
   final Widget child;
 
   const PracticeFocusTarget.choices({required this.child, super.key})
-    : _isContinue = false;
+    : _node = _choicesOf;
 
   const PracticeFocusTarget.continueButton({required this.child, super.key})
-    : _isContinue = true;
+    : _node = _continueOf;
+
+  const PracticeFocusTarget.tip({required this.child, super.key})
+    : _node = _tipOf;
+
+  static FocusNode _choicesOf(_PracticeFocusNodes nodes) => nodes.choices;
+  static FocusNode _continueOf(_PracticeFocusNodes nodes) =>
+      nodes.continueButton;
+  static FocusNode _tipOf(_PracticeFocusNodes nodes) => nodes.tip;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +219,7 @@ class PracticeFocusTarget extends StatelessWidget {
         .dependOnInheritedWidgetOfExactType<_PracticeFocusNodes>();
     if (nodes == null) return child;
     return Focus(
-      focusNode: _isContinue ? nodes.continueButton : nodes.choices,
+      focusNode: _node(nodes),
       includeSemantics: false,
       child: child,
     );

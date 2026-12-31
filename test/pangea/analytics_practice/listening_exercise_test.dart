@@ -82,6 +82,27 @@ void main() {
     return (container.decoration! as BoxDecoration).color!;
   }
 
+  // The tip sits under the choices, so its spent X would send the next Tab
+  // out of the exercise.
+  testWidgets('closing the tip with the keyboard goes to the first choice', (
+    tester,
+  ) async {
+    await pumpListening(tester, client: client, store: store);
+    final close = find.byTooltip('Close hint');
+    Focus.of(tester.element(find.byIcon(Icons.close_outlined))).requestFocus();
+    await tester.pump();
+    expect(close, findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+
+    expect(tester.getSize(find.byType(InstructionsInlineTooltip)).height, 0);
+    final focused = FocusManager.instance.primaryFocus!.context!;
+    expect(
+      focused.findAncestorWidgetOfExactType<GameChoiceCard>(),
+      tester.widget(find.byType(GameChoiceCard).first),
+    );
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets(
       'transcriptions clear $minTextRatio:1 on every chip, ${brightness.name}',
@@ -662,6 +683,12 @@ class _Learner implements UserController {
     userSettings: UserSettings(),
     instructionSettings: InstructionSettings(instructions: {}),
   );
+
+  @override
+  Future<void> updateProfile(
+    Profile Function(Profile) update, {
+    waitForDataInSync = false,
+  }) async => profile = update(profile);
 
   @override
   String get accessToken => 'syt_test_token';
