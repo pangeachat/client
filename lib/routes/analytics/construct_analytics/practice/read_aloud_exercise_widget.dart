@@ -13,6 +13,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -608,31 +609,33 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   SizedBox(
                     width: 72.0,
                     height: 72.0,
-                    child: IconButton.filled(
-                      iconSize: 36.0,
-                      tooltip: micLabel,
-                      onPressed: canRecord || recording ? _onMicTap : null,
-                      icon: switch (phase) {
-                        ReadAloudPhase.recording => const Icon(Icons.stop),
-                        ReadAloudPhase.starting ||
-                        ReadAloudPhase.finalizing => const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator.adaptive(),
+                    child: PracticeFocusTarget.choices(
+                      child: IconButton.filled(
+                        iconSize: 36.0,
+                        tooltip: micLabel,
+                        onPressed: canRecord || recording ? _onMicTap : null,
+                        icon: switch (phase) {
+                          ReadAloudPhase.recording => const Icon(Icons.stop),
+                          ReadAloudPhase.starting ||
+                          ReadAloudPhase.finalizing => const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator.adaptive(),
+                          ),
+                          // With a take made, the next recording replaces
+                          // it, so the button says redo.
+                          _ => Icon(
+                            lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
+                          ),
+                        },
+                        style: IconButton.styleFrom(
+                          backgroundColor: recording
+                              ? theme.colorScheme.error
+                              : theme.colorScheme.primary,
+                          foregroundColor: recording
+                              ? theme.colorScheme.onError
+                              : theme.colorScheme.onPrimary,
                         ),
-                        // With a take made, the next recording replaces
-                        // it, so the button says redo.
-                        _ => Icon(
-                          lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
-                        ),
-                      },
-                      style: IconButton.styleFrom(
-                        backgroundColor: recording
-                            ? theme.colorScheme.error
-                            : theme.colorScheme.primary,
-                        foregroundColor: recording
-                            ? theme.colorScheme.onError
-                            : theme.colorScheme.onPrimary,
                       ),
                     ),
                   ),
@@ -763,11 +766,13 @@ class ReadAloudContinueRow extends StatelessWidget {
         children: [
           TextButton(onPressed: onSkip, child: Text(l10n.skip)),
           Expanded(
-            child: ElevatedButton(
-              onPressed: complete ? onContinue : null,
-              child: Text(
-                l10n.continueText,
-                style: const TextStyle(fontSize: 16.0),
+            child: PracticeFocusTarget.continueButton(
+              child: ElevatedButton(
+                onPressed: complete ? onContinue : null,
+                child: Text(
+                  l10n.continueText,
+                  style: const TextStyle(fontSize: 16.0),
+                ),
               ),
             ),
           ),

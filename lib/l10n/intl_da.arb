@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-30 10:02:56.188477",
+    "@@last_modified": "2026-12-30 15:36:06.755778",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11025,5 +11025,9 @@
     "xpKindCalls": "Tale-/videoopkald",
     "xpKindPracticeExercises": "Øvelser",
     "openCanDoPage": "Åbn {canDo}-side",
-    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere."
+    "sessionClosedToNewPlayers": "For sent! Denne session kan ikke tage nye spillere.",
+    "selectEmoji": "Vælg en emoji til dette ord",
+    "practiceEmojiChoice": "Emoji-valg",
+    "practiceEmojiAllChosen": "Du har allerede valgt emojis til disse ord",
+    "practiceSizeSlider": "Antal øvelser"
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 
 class AudioContinueButton extends StatelessWidget {
@@ -64,11 +65,13 @@ class AudioContinueButton extends StatelessWidget {
           // Continue button
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              onPressed: exerciseComplete ? onContinue : null,
-              child: Text(
-                L10n.of(context).continueText,
-                style: const TextStyle(fontSize: 16.0),
+            child: PracticeFocusTarget.continueButton(
+              child: ElevatedButton(
+                onPressed: exerciseComplete ? onContinue : null,
+                child: Text(
+                  L10n.of(context).continueText,
+                  style: const TextStyle(fontSize: 16.0),
+                ),
               ),
             ),
           ),

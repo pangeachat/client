@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
@@ -21,7 +21,10 @@ import '../storage_clearing_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const vocabChoice = {LearningSkillsEnum.reading, LearningSkillsEnum.hearing};
+  const vocabChoice = {
+    PracticeExerciseTypeEnum.lemmaMeaning,
+    PracticeExerciseTypeEnum.lemmaAudio,
+  };
   const grammarChoice = {PracticeExerciseTypeEnum.grammarError};
 
   final harness = StorageClearingHarness();
@@ -37,11 +40,11 @@ void main() {
   for (final MapEntry(key: name, value: update) in languageSwitches.entries) {
     testWidgets('the start page still shows the choice after a $name-language '
         'switch', (tester) async {
-      late Set<LearningSkillsEnum> skills;
+      late Set<PracticeExerciseTypeEnum> vocabTypes;
       await tester.runAsync(() async {
         await makeChoice();
         await harness.switchLanguage(update);
-        skills = await PracticeSkillsStore.load();
+        vocabTypes = await PracticeSkillsStore.load();
         expect(await PracticeSkillsStore.loadGrammar(), grammarChoice);
       });
 
@@ -56,10 +59,10 @@ void main() {
                 pos: 'NOUN',
                 morph: const {},
               ),
-              skills: PracticeSkillsStore.vocabSkills,
+              types: PracticeSkillsStore.vocabTypes,
             ),
         ],
-        skills: skills,
+        vocabTypes: vocabTypes,
         userL1: update.baseLang.langCode,
         userL2: update.targetLang.langCode,
       );
@@ -71,11 +74,17 @@ void main() {
             body: PracticeStartPage(
               type: ConstructTypeEnum.vocab,
               count: session.plannedPoints.length,
+              size: session.plannedSize,
+              maxSize: session.maxSize,
+              maxXp: session.maxXp,
+              secondsForBonus: session.secondsForBonus,
+              onSizeChanged: (_) {},
+              onSizeChosen: (_) {},
               emojiWords: const [],
               offline: false,
-              skills: session.skills,
-              availableSkills: session.availableSkills,
-              onSkillsChanged: (_) {},
+              vocabTypes: session.vocabTypes,
+              availableVocabTypes: session.availableVocabTypes,
+              onVocabTypesChanged: (_) {},
               onStart: () {},
             ),
           ),
@@ -94,12 +103,33 @@ void main() {
     });
   }
 
+  testWidgets('a choice made before emoji choice keeps what it turned off', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await harness.start();
+      await GetStorage.init(PracticeSkillsStore.storageKey);
+      final box = GetStorage(PracticeSkillsStore.storageKey);
+      await box.erase();
+      await box.write('vocab_skills', ['reading', 'hearing']);
+      expect(await PracticeSkillsStore.load(), {
+        PracticeExerciseTypeEnum.lemmaMeaning,
+        PracticeExerciseTypeEnum.lemmaAudio,
+        PracticeExerciseTypeEnum.lemmaEmoji,
+      });
+
+      // Once chosen again, the new choice stands.
+      await PracticeSkillsStore.save(vocabChoice);
+      expect(await PracticeSkillsStore.load(), vocabChoice);
+    });
+  });
+
   testWidgets('logging out erases the choice', (tester) async {
     final context = await harness.pumpLogoutContext(tester);
     await tester.runAsync(() async {
       await makeChoice();
       await harness.logOut(context);
-      expect(await PracticeSkillsStore.load(), PracticeSkillsStore.vocabSkills);
+      expect(await PracticeSkillsStore.load(), PracticeSkillsStore.vocabTypes);
       expect(
         await PracticeSkillsStore.loadGrammar(),
         PracticeSkillsStore.grammarTypes,

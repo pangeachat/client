@@ -36,6 +36,28 @@ void main() {
       );
     });
 
+    // Will, 2026-12-30.
+    for (final (size, limit) in [(5, 30), (10, 60), (20, 120)]) {
+      test('the speed bonus allows $limit seconds for $size exercises', () {
+        AnalyticsPracticeSessionModel after(int seconds) =>
+            AnalyticsPracticeSessionModel(
+              type: ConstructTypeEnum.vocab,
+              practiceTargets: const [],
+              userL1: 'en',
+              userL2: 'de',
+              size: size,
+            )..setElapsedSeconds(seconds);
+        expect(after(limit).earnsTimeBonus, isTrue);
+        expect(after(limit + 1).earnsTimeBonus, isFalse);
+        expect(
+          AnalyticsPracticeSessionModel.fromJson(
+            after(limit).toJson(),
+          ).secondsForBonus,
+          limit,
+        );
+      });
+    }
+
     test('markStarted stamps the clock', () {
       final model = session();
       final before = DateTime.now();

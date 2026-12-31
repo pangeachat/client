@@ -89,18 +89,20 @@ class ExampleMessageUtil {
 
   /// [maxContextChars] is how much of the message around the target to keep;
   /// the read-aloud exercise asks for more so the target's whole sentence is
-  /// there to cut to.
+  /// there to cut to. [exceptIds] are messages not to use.
   static Future<AudioExampleMessage?> getAudioExampleMessage(
     ConstructUses construct, {
     String? form,
     bool noBold = false,
     int maxContextChars = defaultMaxContextChars,
+    Set<String> exceptIds = const {},
   }) async {
     final result = await _getExampleMessageResult(
       construct,
       form: form,
       noBold: noBold,
       maxContextChars: maxContextChars,
+      exceptIds: exceptIds,
     );
     return result?.toAudioExampleMessage();
   }
@@ -139,6 +141,7 @@ class ExampleMessageUtil {
     bool noBold = false,
     bool savedOnly = false,
     int maxContextChars = defaultMaxContextChars,
+    Set<String> exceptIds = const {},
   }) async {
     final uses = construct.exampleUses;
     uses.shuffle(); // Shuffle to get a random example message each time
@@ -150,7 +153,7 @@ class ExampleMessageUtil {
         use,
         savedOnly: savedOnly,
       );
-      if (event == null) continue;
+      if (event == null || exceptIds.contains(event.eventId)) continue;
 
       final result = _buildExampleMessage(
         use.form,

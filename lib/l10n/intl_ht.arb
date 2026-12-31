@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 10:02:58.480638",
+    "@@last_modified": "2026-12-30 15:36:09.206029",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2765,5 +2765,9 @@
     "xpKindCalls": "Apèl vokal/videyo",
     "xpKindPracticeExercises": "Egzèsis pratik",
     "openCanDoPage": "Louvri paj {canDo}",
-    "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè."
+    "sessionClosedToNewPlayers": "Twò ta! Sesyon sa a pa ka pran nouvo jwè.",
+    "selectEmoji": "Chwazi yon emoji pou mo sa a",
+    "practiceEmojiChoice": "Chwa emoji",
+    "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
+    "practiceSizeSlider": "Kantite egzèsis"
 }

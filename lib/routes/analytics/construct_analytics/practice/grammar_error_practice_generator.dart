@@ -47,7 +47,10 @@ class GrammarErrorPracticeGenerator {
       matchOffset: igcMatch.offset,
       correctChoice: correctChoice,
     );
-    final translation = req.grammarErrorInfo!.translation;
+    // A failed fetch fails the exercise, and a spare takes its place.
+    final translation =
+        req.grammarErrorInfo!.translation ??
+        await req.grammarErrorInfo!.loadTranslation?.call();
     if (errorSpan != null &&
         (translation == null || !translation.contains(errorSpan))) {
       choices.add(errorSpan);
@@ -74,7 +77,7 @@ class GrammarErrorPracticeGenerator {
         errorOffset: example.offset,
         errorLength: example.length,
         eventID: eventID,
-        translation: req.grammarErrorInfo!.translation,
+        translation: translation,
         source: req.grammarErrorInfo!.source,
       ),
     );
