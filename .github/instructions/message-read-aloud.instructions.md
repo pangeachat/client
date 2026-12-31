@@ -61,7 +61,7 @@ Tapping a message is a deliberate request to engage with it, so it speaks that m
 - **Chat only.** The example-message toolbar on analytics detail pages is a reference lookup, not a message in a conversation.
 
 ## Audio source
-A voice the learner picked in Audio settings is used for every read, a server voice included (Will, 2026-12-30). A picked device voice is used whatever its quality, as long as the device still has it. Server voices need Pro; without it, a picked server voice counts as Auto.
+A voice the learner picked in Audio settings is used for every read, a server voice included. A picked device voice is used whatever its quality, as long as the device still has it. Server voices need Pro; without it, a picked server voice counts as Auto.
 
 On Auto, setting-driven reads use device text-to-speech only and do not call the choreographer. Backend TTS is paid per request, and unlike a deliberate word tap this fires on every eligible incoming message, so the volume is unbounded and driven by how much other people type rather than by the learner.
 

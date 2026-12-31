@@ -13,7 +13,7 @@ The toolbar can be opened for message in chats and example messages in vocab con
 
 1. **Think in your target language**: The toolbar emphasizes word-level interaction over full-sentence translation. The goal is to encourage users to engage with the text and discover meanings themselves, rather than relying on passive translation. Translation is available but intentionally one step removed. Further, messages can be viewed in 'emoji mode' where known words show their emoji associations above the text.
 2. **Encourage exploration**: Word cards are simple and feature playful emoji associations and encourage exploration via the vocab collection mechanic and rewarding of the first tap with XP and visual feedback. The experience should feel like discovering hidden treasures in the text.
-3. **Opportunities for hearing the language**: On each click of a word, its audio is played, unless word audio is turned off in Audio settings. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
+3. **Opportunities for hearing the language**: Selecting a word plays its audio, unless word audio is turned off in Audio settings or the toolbar is in audio mode. The audio mode with word-by-word highlighting provides a karaoke-like experience that helps users connect written and spoken forms.
 
 ## The User Experience
 
@@ -38,7 +38,7 @@ User taps a message → the message appears in an overlay with each word individ
 
 - The word card appears above with the lemma (dictionary form), meaning, phonetic transcription, and emojis.
 - TTS speaks the word aloud (unless the user is already in audio mode or has turned word audio off)
-- If this is the **first time** the user has ever tapped this word, it silently earns a small amount of XP — the word has been "planted" as a seed in their vocabulary garden
+- With Pro or a trial, tapping a **new word**, one the learner has no record of using, silently earns a small amount of XP — the word has been "planted" as a seed in their vocabulary garden
 - A green underline effect on new words draws the eye to words worth exploring.
 
 ### Toolbar Modes
@@ -52,7 +52,7 @@ The toolbar offers several assistance modes. Which ones appear depends on the me
 | **Practice**           | Transitions to practice mode<!-- private --> (see [practice-exercises.instructions.md](practice-exercises.instructions.md))<!-- /private -->                           | Text messages in user's L2               |
 | **Emoji**              | Emoji picker appears for each word — user can assign personal emoji associations | Text messages in user's L2               |
 | **Speech Translation** | Shows STT transcript + translation for audio messages                            | Audio messages not in user's L1          |
-| **Regenerate**         | Asks the bot to write its message again, with an optional reason                 | The bot's latest message, until it has been rewritten |
+| **Regenerate**         | Asks the bot to write its message again, with an optional reason                 | The bot's latest message, until it has been rewritten or deleted; never its first greeting in a direct chat |
 
 **Mode availability logic:**
 
@@ -137,8 +137,8 @@ AI-generated content in the toolbar — word card info and translations — can 
 ### Design Principles
 
 - **Low friction**: One tap to flag, one text field, done. The user shouldn't need to know *what* is wrong technically — just describe it in their own words.
-- **Immediate improvement**: After flagging, the UI shows any correction in place of the old content right away. A report does not always change the content.
-- **Same interaction everywhere**: Word card flagging and translation flagging look and feel identical to the user. Same icon, same dialog, same flow.
+- **Immediate improvement**: After a translation is flagged, any correction replaces it right away. After a word card is flagged in a chat, the toolbar closes and the app shows a reply; opening the word again shows any correction. A report does not always change the content.
+- **Same interaction everywhere**: Word card flagging and translation flagging start the same way: same icon, same dialog.
 - **Auditable**: Every report is saved with the account that sent it, and helps improve future results for all users.
 
 ### Word Card Feedback (exists)
@@ -147,7 +147,7 @@ The word card already has a flag button. When tapped, the user can report issues
 
 ### Translation Feedback (exists)
 
-The full-text translation shown in Translate mode has a flag button: same icon, same dialog, same UX as word card feedback. When the user flags a bad translation, the server regenerates it with <!-- private -->a stronger model and <!-- /private -->the user's feedback as context.
+The full-text translation shown in Translate mode has a flag button, with the same icon and dialog as word card feedback. When the user flags a bad translation, the server regenerates it with <!-- private -->a stronger model and <!-- /private -->the user's feedback as context.
 
 <!-- private -->
 This is especially important for mixed-language and polysemous inputs where the default model gets it wrong (see [#1311](https://github.com/pangeachat/2-step-choreographer/issues/1311), [#1477](https://github.com/pangeachat/2-step-choreographer/issues/1477)). No new server endpoint is needed — the existing translation endpoint already supports feedback. See [direct-translate.instructions.md](../../2-step-choreographer/.github/instructions/direct-translate.instructions.md).
