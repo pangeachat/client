@@ -45,7 +45,7 @@ Unread chats are listed in the course's Chats section and counted on the Chats i
 
 ## The Chats list
 
-The list puts unanswered invitations first, then favourites (pinned chats), then chats with unread messages, most unread first, then the rest by newest. Newest-first alone buried an unread chat under read ones. A muted chat keeps its place by time.
+The list puts unanswered invitations first, then favourites (pinned chats), then chats with unread messages, most unread first, then the rest by newest.<!-- private --> Newest-first alone buried an unread chat under read ones.<!-- /private --> A muted chat keeps its place by time.
 
 ## When a badge clears
 
