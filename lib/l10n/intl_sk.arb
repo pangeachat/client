@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-30 13:46:50.843646",
+    "@@last_modified": "2026-12-30 15:36:13.685754",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10438,7 +10438,6 @@
     "resetBaseLanguage": "Obnoviť základný jazyk",
     "selectedLanguageLevel": "Vybraná úroveň jazyka: {level}",
     "resetLanguageLevel": "Obnoviť úroveň jazyka",
-    "callTranscriptSharedNotice": "Tento hovor je prepísaný a uložený. Vy a druhá osoba si ho môžete prečítať neskôr.",
     "callTranscriptTitle": "Prepis hovoru",
     "callTranscriptLoadFailed": "Prepis sa nepodarilo načítať",
     "callTranscriptRetry": "Skúsiť znova",
@@ -10810,7 +10809,6 @@
     "activityCallFull": "Táto aktivita je už plná, takže hovor bol odmietnutý.",
     "activityCallJoinFailed": "Aktivitu pre tento hovor sa nepodarilo otvoriť, takže hovor bol odmietnutý.",
     "activityCallIncoming": "Aktivita: {title}",
-    "activityCallRecordingNotice": "Tento hovor je prepísaný a uložený v aktivite. Každý v aktivite, vrátane učiteľov, si ho môže prečítať a vypočuť.",
     "activityCallSaving": "Ukladám váš hovor a kontrolujem vaše ciele",
     "activityCallStillSaving": "Váš hovor sa stále ukladá. Môžete odísť; dokončí sa sám.",
     "activityCallPartner": "Hovor",
@@ -11061,5 +11059,9 @@
     "reportIssueSend": "Odoslať podpore",
     "reportIssueSent": "Vaše hlásenie bolo odoslané podpore",
     "askForPerson": "Požiadať o osobu",
-    "askForPersonMessage": "Chcel by som hovoriť s osobou."
+    "askForPersonMessage": "Chcel by som hovoriť s osobou.",
+    "selectEmoji": "Vyberte emoji pre toto slovo",
+    "practiceEmojiChoice": "Výber emoji",
+    "practiceEmojiAllChosen": "Pre tieto slová ste už vybrali emoji",
+    "practiceSizeSlider": "Počet cvičení"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-30 13:46:42.444985",
+    "@@last_modified": "2026-12-30 15:36:09.020847",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Rov pib lus pib",
     "selectedLanguageLevel": "Tau xaiv {level} ua theem lus",
     "resetLanguageLevel": "Rov pib theem lus",
-    "callTranscriptSharedNotice": "Kev sib tham no tau muab sau tseg lawm. Koj thiab lwm tus tuaj yeem nyeem tau tom qab.",
     "callTranscriptTitle": "Kev sib tham sau tseg",
     "callTranscriptLoadFailed": "Nyeem tsis tau cov lus sau tseg",
     "callTranscriptRetry": "Sim dua",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Qhov kev ua si no puv lawm, yog li kev hu xov tooj raug tsis kam.",
     "activityCallJoinFailed": "Qhov kev ua si rau kev hu no tsis tuaj yeem qhib, yog li kev hu xov tooj raug tsis kam.",
     "activityCallIncoming": "Kev ua si: {title}",
-    "activityCallRecordingNotice": "Kev hu no raug sau thiab khaws cia hauv kev ua si. Txhua tus hauv kev ua si, suav nrog cov kws qhia ntawv, tuaj yeem nyeem thiab mloog nws.",
     "activityCallSaving": "Txuag koj qhov kev hu thiab tshuaj xyuas koj lub hom phiaj",
     "activityCallStillSaving": "Koj qhov kev hu tseem tab tom khaws cia. Koj tuaj yeem tawm; nws yuav ua tiav nws tus kheej.",
     "activityCallPartner": "Hu",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Xa mus rau kev txhawb nqa",
     "reportIssueSent": "Koj daim ntawv qhia tau raug xa mus rau kev txhawb nqa",
     "askForPerson": "Thov ib tug neeg",
-    "askForPersonMessage": "Kuv xav tham nrog ib tug neeg."
+    "askForPersonMessage": "Kuv xav tham nrog ib tug neeg.",
+    "selectEmoji": "Xaiv ib lub emoji rau lo lus no",
+    "practiceEmojiChoice": "Xaiv emoji",
+    "practiceEmojiAllChosen": "Koj twb xaiv emoji rau cov lus no lawm",
+    "practiceSizeSlider": "Tus naj npawb ntawm kev tawm dag zog"
 }

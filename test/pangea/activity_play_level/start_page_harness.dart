@@ -11,7 +11,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Visibility;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
@@ -38,6 +38,20 @@ import '../activity_session_fixtures.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import 'ready_pangea_controller.dart';
+
+/// [text] where the learner can see it, not where only its space is held.
+Finder shownText(String text) => find.byElementPredicate((element) {
+  final widget = element.widget;
+  if (widget is! Text) return false;
+  if ((widget.data ?? widget.textSpan?.toPlainText()) != text) return false;
+  var shown = true;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    shown = widget is! Visibility || widget.visible;
+    return shown;
+  });
+  return shown;
+}, skipOffstage: false);
 
 const twoSeatId = 'two-seat-activity';
 const threeSeatId = 'three-seat-activity';
@@ -77,6 +91,29 @@ class RecordingMatrixApi extends http.BaseClient {
   /// The session previews the learner's courses list, by room id. Null fails
   /// the read.
   Map<String, Object?>? sessionPreviews;
+
+  /// While set, that read is answered only once it completes.
+  Future<void>? sessionPreviewsHeldUntil;
+
+  /// The previews read room by room, by room id: the linked session, and
+  /// saved ones outside the courses. Null leaves them to [FakeMatrixApi].
+  Map<String, Object?>? roomPreviews;
+
+  /// While set, those reads are answered only once it completes.
+  Future<void>? roomPreviewsHeldUntil;
+
+  static const _sessionPreviewsPath =
+      '/_synapse/client/pangea/v1/activity_session_previews';
+  static const _roomPreviewPath =
+      '/_synapse/client/unstable/org.pangea/room_preview';
+
+  /// How many times the courses' sessions were read.
+  int get sessionPreviewReads => requests
+      .where((request) => request.endsWith(_sessionPreviewsPath))
+      .length;
+
+  /// The room ids each room-by-room read named, in order.
+  final List<List<String>> roomPreviewReads = [];
 
   /// The sessions the page offers, by room id, and the activity version they
   /// were started on.
@@ -123,6 +160,9 @@ class RecordingMatrixApi extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     requests.add('${request.method} $path');
+    if (path == _roomPreviewPath) {
+      roomPreviewReads.add(request.url.queryParameters['rooms']!.split(','));
+    }
     final hold = this.hold;
     return hold == null
         ? _answer(request, path)
@@ -202,9 +242,15 @@ class RecordingMatrixApi extends http.BaseClient {
     )) {
       return Future.value(_json({'chunk': []}));
     }
-    if (path == '/_synapse/client/pangea/v1/activity_session_previews' &&
-        sessionPreviews != null) {
-      return Future.value(_json({'rooms': sessionPreviews}));
+    if (path == _sessionPreviewsPath && sessionPreviews != null) {
+      return (sessionPreviewsHeldUntil ?? Future<void>.value()).then(
+        (_) => _json({'rooms': sessionPreviews}),
+      );
+    }
+    if (path == _roomPreviewPath && roomPreviews != null) {
+      return (roomPreviewsHeldUntil ?? Future<void>.value()).then(
+        (_) => _json({'rooms': roomPreviews}),
+      );
     }
     return _inner.send(request);
   }
@@ -219,7 +265,7 @@ class StartPageHarness {
   late SharedPreferences store;
   GoRouter? router;
 
-  static Map<String, dynamic> _plan(
+  static Map<String, dynamic> planJson(
     String activityId,
     String mode,
     List<String> roles,
@@ -283,9 +329,9 @@ class StartPageHarness {
       accessToken: 'test-token',
     );
     final plans = {
-      twoSeatId: _plan(twoSeatId, 'Roleplay', ['Waiter', 'Customer']),
-      threeSeatId: _plan(threeSeatId, 'Roleplay', ['A', 'B', 'C']),
-      discussionId: _plan(discussionId, 'Discussion', ['participant']),
+      twoSeatId: planJson(twoSeatId, 'Roleplay', ['Waiter', 'Customer']),
+      threeSeatId: planJson(threeSeatId, 'Roleplay', ['A', 'B', 'C']),
+      discussionId: planJson(discussionId, 'Discussion', ['participant']),
     };
     await http.runWithClient(
       () async {
@@ -351,7 +397,9 @@ class StartPageHarness {
     'pangea.activity_roles': {
       'default': {
         'content': {
-          'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
+          'roles': {
+            'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
+          },
         },
       },
     },
@@ -374,7 +422,8 @@ class StartPageHarness {
   /// it in the wide layout's left panel. [launch] opens it on the role picker,
   /// as a launch link does. [wrap] puts the narrow page inside a widget of the
   /// test's own. [roomId] opens it on that session, as a ping, a push or a
-  /// link does.
+  /// link does. [onFirstFrame] runs after the page's first frame, and
+  /// [whileOpening] once what can arrive without the plan's read has.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
@@ -383,6 +432,8 @@ class StartPageHarness {
     bool wide = false,
     bool launch = false,
     Widget Function(Widget page)? wrap,
+    void Function()? onFirstFrame,
+    Future<void> Function()? whileOpening,
   }) async {
     if (wide) {
       tester.view.physicalSize = const Size(1280, 800);
@@ -423,9 +474,19 @@ class StartPageHarness {
         ),
       ),
     );
+    // The app's own text loads before it draws a page.
+    final pageFinder = find.byType(
+      ActivitySessionStartPage,
+      skipOffstage: false,
+    );
+    for (var i = 0; i < 20 && pageFinder.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 1));
+    }
+    onFirstFrame?.call();
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+    await whileOpening?.call();
     // The plan comes out of the plan cache through file reads, which finish
     // only on the real clock, never on the test's fake one.
     final page = tester.state<ActivitySessionStartState>(

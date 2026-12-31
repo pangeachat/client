@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:42.990546",
+    "@@last_modified": "2026-12-30 15:36:09.465865",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -9572,7 +9572,6 @@
     "resetBaseLanguage": "Reimposta lingua base",
     "selectedLanguageLevel": "Selezionato {level} come livello di lingua",
     "resetLanguageLevel": "Reimposta livello di lingua",
-    "callTranscriptSharedNotice": "Questa chiamata è trascritta e salvata. Tu e l'altra persona potrete leggerla in seguito.",
     "callTranscriptTitle": "Trascrizione della chiamata",
     "callTranscriptLoadFailed": "Impossibile caricare la trascrizione",
     "callTranscriptRetry": "Riprova",
@@ -9944,7 +9943,6 @@
     "activityCallFull": "Questa attività è già piena, quindi la chiamata è stata rifiutata.",
     "activityCallJoinFailed": "L'attività per questa chiamata non è stata aperta, quindi la chiamata è stata rifiutata.",
     "activityCallIncoming": "Attività: {title}",
-    "activityCallRecordingNotice": "Questa chiamata viene trascritta e salvata nell'attività. Tutti i partecipanti all'attività, inclusi gli insegnanti, possono leggerla e ascoltarla.",
     "activityCallSaving": "Salvataggio della chiamata e verifica dei tuoi obiettivi",
     "activityCallStillSaving": "La tua chiamata è ancora in fase di salvataggio. Puoi uscire; finirà da sola.",
     "activityCallPartner": "Chiama",
@@ -10195,5 +10193,9 @@
     "reportIssueSend": "Invia al supporto",
     "reportIssueSent": "La tua segnalazione è stata inviata al supporto",
     "askForPerson": "Chiedi di parlare con una persona",
-    "askForPersonMessage": "Vorrei parlare con una persona."
+    "askForPersonMessage": "Vorrei parlare con una persona.",
+    "selectEmoji": "Scegli un'emoji per questa parola",
+    "practiceEmojiChoice": "Scelta emoji",
+    "practiceEmojiAllChosen": "Hai già scelto le emoji per queste parole",
+    "practiceSizeSlider": "Numero di esercizi"
 }

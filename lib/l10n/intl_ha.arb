@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-30 13:46:41.238080",
+    "@@last_modified": "2026-12-30 15:36:08.690935",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Sake saita harshen tushe",
     "selectedLanguageLevel": "An zaɓi matakin harshe {level}",
     "resetLanguageLevel": "Sake saita matakin harshe",
-    "callTranscriptSharedNotice": "An rubuta kuma an adana wannan kiran. Kai da ɗayan mutumin za ku iya karanta shi daga baya.",
     "callTranscriptTitle": "Rubutun kira",
     "callTranscriptLoadFailed": "An kasa ɗauko rubutun",
     "callTranscriptRetry": "Sake gwadawa",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Wannan aikin ya riga ya cika, don haka an ƙi kiran.",
     "activityCallJoinFailed": "Ba a iya buɗe aikin don wannan kiran ba, don haka an ƙi kiran.",
     "activityCallIncoming": "Aiki: {title}",
-    "activityCallRecordingNotice": "An rubuta wannan kiran kuma an adana shi a cikin aikin. Kowa a cikin aikin, ciki har da malamai, zai iya karanta shi da sauraron sa.",
     "activityCallSaving": "Ana adana kiran ku da kuma duba burin ku",
     "activityCallStillSaving": "Har yanzu ana adana kiran ku. Kuna iya tafiya; zai gama da kansa.",
     "activityCallPartner": "Kira",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Aika zuwa tallafi",
     "reportIssueSent": "An aika rahotonku zuwa tallafi",
     "askForPerson": "Nemi mutum",
-    "askForPersonMessage": "Ina so in yi magana da mutum."
+    "askForPersonMessage": "Ina so in yi magana da mutum.",
+    "selectEmoji": "Zaɓi emoji don wannan kalmar",
+    "practiceEmojiChoice": "Zaɓin emoji",
+    "practiceEmojiAllChosen": "Kun riga kun zaɓi emojis don waɗannan kalmomin",
+    "practiceSizeSlider": "Adadin atisaye"
 }

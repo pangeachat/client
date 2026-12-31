@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-30 13:46:44.280741",
+    "@@last_modified": "2026-12-30 15:36:10.422655",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "ಮೂಲ ಭಾಷೆಯನ್ನು ಮರುಹೊಂದಿಸಿ",
     "selectedLanguageLevel": "ಭಾಷಾ ಮಟ್ಟವಾಗಿ {level} ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ",
     "resetLanguageLevel": "ಭಾಷಾ ಮಟ್ಟವನ್ನು ಮರುಹೊಂದಿಸಿ",
-    "callTranscriptSharedNotice": "ಈ ಕರೆಯನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಉಳಿಸಲಾಗಿದೆ. ನೀವು ಮತ್ತು ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿ ನಂತರ ಅದನ್ನು ಓದಬಹುದು.",
     "callTranscriptTitle": "ಕರೆ ಪ್ರತಿಲೇಖನ",
     "callTranscriptLoadFailed": "ಪ್ರತಿಲೇಖನವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "callTranscriptRetry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "ಈ ಚಟುವಟಿಕೆ ಈಗಾಗಲೇ ತುಂಬಿದೆ, ಆದ್ದರಿಂದ ಕರೆಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
     "activityCallJoinFailed": "ಈ ಕರೆಯ ಚಟುವಟಿಕೆಯನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಕರೆಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
     "activityCallIncoming": "ಚಟುವಟಿಕೆ: {title}",
-    "activityCallRecordingNotice": "ಈ ಕರೆಯನ್ನು ಪ್ರತಿಲೇಖನ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಚಟುವಟಿಕೆಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಶಿಕ್ಷಕರು ಸೇರಿದಂತೆ ಚಟುವಟಿಕೆಯಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಅದನ್ನು ಓದಬಹುದು ಮತ್ತು ಕೇಳಬಹುದು.",
     "activityCallSaving": "ನಿಮ್ಮ ಕರೆಯನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ ಮತ್ತು ನಿಮ್ಮ ಗುರಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ",
     "activityCallStillSaving": "ನಿಮ್ಮ ಕರೆಯನ್ನು ಇನ್ನೂ ಉಳಿಸಲಾಗುತ್ತಿದೆ. ನೀವು ಹೊರಡಬಹುದು; ಅದು ತನ್ನಷ್ಟಕ್ಕೆ ತಾನೇ ಮುಗಿಯುತ್ತದೆ.",
     "activityCallPartner": "ಕರೆ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ಬೆಂಬಲಕ್ಕೆ ಕಳುಹಿಸಿ",
     "reportIssueSent": "ನಿಮ್ಮ ವರದಿಯನ್ನು ಬೆಂಬಲಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ",
     "askForPerson": "ವ್ಯಕ್ತಿಯನ್ನು ಕೇಳಿ",
-    "askForPersonMessage": "ನಾನು ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಬಯಸುತ್ತೇನೆ."
+    "askForPersonMessage": "ನಾನು ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಬಯಸುತ್ತೇನೆ.",
+    "selectEmoji": "ಈ ಪದಕ್ಕೆ ಎಮೋಜಿಯನ್ನು ಆರಿಸಿ",
+    "practiceEmojiChoice": "ಎಮೋಜಿ ಆಯ್ಕೆ",
+    "practiceEmojiAllChosen": "ಈ ಪದಗಳಿಗೆ ನೀವು ಈಗಾಗಲೇ ಎಮೋಜಿಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ್ದೀರಿ",
+    "practiceSizeSlider": "ವ್ಯಾಯಾಮಗಳ ಸಂಖ್ಯೆ"
 }

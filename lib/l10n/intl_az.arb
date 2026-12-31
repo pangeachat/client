@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-30 13:46:36.864781",
+    "@@last_modified": "2026-12-30 15:36:06.148390",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Əsas dili sıfırla",
     "selectedLanguageLevel": "Dil səviyyəsi olaraq {level} seçildi",
     "resetLanguageLevel": "Dil səviyyəsini sıfırla",
-    "callTranscriptSharedNotice": "Bu zəng yazılıb və saxlanılıb. Siz və digər şəxs onu sonra oxuya bilərsiniz.",
     "callTranscriptTitle": "Zəng transkripti",
     "callTranscriptLoadFailed": "Transkript yüklənə bilmədi",
     "callTranscriptRetry": "Yenidən cəhd edin",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Bu fəaliyyət artıq doludur, ona görə də zəng rədd edildi.",
     "activityCallJoinFailed": "Bu zəng üçün fəaliyyət açıla bilmədi, ona görə də zəng rədd edildi.",
     "activityCallIncoming": "Fəaliyyət: {title}",
-    "activityCallRecordingNotice": "Bu zəng transkript edilir və fəaliyyətdə saxlanılır. Müəllimlər də daxil olmaqla, fəaliyyətdə olan hər kəs onu oxuya və dinləyə bilər.",
     "activityCallSaving": "Zənginizi yadda saxlayır və hədəflərinizi yoxlayır",
     "activityCallStillSaving": "Zənginiz hələ də yadda saxlanılır. Gedə bilərsiniz; öz-özünə tamamlanacaq.",
     "activityCallPartner": "Zəng",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Dəstəyə göndərin",
     "reportIssueSent": "Hesabatınız dəstəyə göndərildi",
     "askForPerson": "Bir şəxs istəyin",
-    "askForPersonMessage": "Bir şəxslə danışmaq istərdim."
+    "askForPersonMessage": "Bir şəxslə danışmaq istərdim.",
+    "selectEmoji": "Bu söz üçün bir emoji seçin",
+    "practiceEmojiChoice": "Emoji seçimi",
+    "practiceEmojiAllChosen": "Bu sözlər üçün artıq emojilər seçmisiniz",
+    "practiceSizeSlider": "Məşqlərin sayı"
 }

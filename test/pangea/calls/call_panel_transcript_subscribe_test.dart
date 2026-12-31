@@ -53,15 +53,15 @@ class _NullSink implements CallAudioSink {
   Future<bool> close() async => true;
 }
 
-/// Task 4 (#8792): beside `callTranscriptSharedNotice`, an unsubscribed local
-/// user gets a "Subscribe for Transcription" button that opens subscription
-/// settings; a subscribed one sees nothing extra.
+/// Task 4 (#8792): during a call an unsubscribed local user gets a "Subscribe
+/// for Transcription" button that opens subscription settings; a subscribed one
+/// sees nothing extra.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
 
   setUpAll(() async {
-    // Both the notice and the gold button draw text through the app's real
+    // The gold button draws text through the app's real
     // L10n/theme machinery, which needs the same environment bootstrap
     // `call_mini_tile_test.dart` uses for the same call UI.
     final tempDir = await Directory.systemTemp.createTemp(

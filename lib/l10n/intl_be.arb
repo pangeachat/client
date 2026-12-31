@@ -3495,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-30 13:46:36.835230",
+    "@@last_modified": "2026-12-30 15:36:05.742596",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9513,7 +9513,6 @@
     "resetBaseLanguage": "Скінуць базавую мову",
     "selectedLanguageLevel": "Выбраны ўзровень мовы: {level}",
     "resetLanguageLevel": "Скінуць узровень мовы",
-    "callTranscriptSharedNotice": "Гэты званок расшыфраваны і захаваны. Вы і іншы чалавек можаце прачытаць яго пасля.",
     "callTranscriptTitle": "Стэнаграма званка",
     "callTranscriptLoadFailed": "Не ўдалося загрузіць стэнаграму",
     "callTranscriptRetry": "Паспрабаваць яшчэ раз",
@@ -9885,7 +9884,6 @@
     "activityCallFull": "Гэтае заданне ўжо запоўнена, таму званок быў адхілены.",
     "activityCallJoinFailed": "Заданне для гэтага званка не магло быць адкрыта, таму званок быў адхілены.",
     "activityCallIncoming": "Заданне: {title}",
-    "activityCallRecordingNotice": "Гэты званок расшыфроўваецца і захоўваецца ў заданні. Усе ўдзельнікі задання, уключаючы настаўнікаў, могуць яго прачытаць і праслухаць.",
     "activityCallSaving": "Захоўваем ваш званок і правяраем вашыя мэты",
     "activityCallStillSaving": "Ваш званок усё яшчэ захоўваецца. Вы можаце выйсці; ён завершыцца сам па сабе.",
     "activityCallPartner": "Званок",
@@ -10136,5 +10134,9 @@
     "reportIssueSend": "Адправіць у службу падтрымкі",
     "reportIssueSent": "Ваша справаздача адпраўлена ў службу падтрымкі",
     "askForPerson": "Папрасіць чалавека",
-    "askForPersonMessage": "Я хацеў бы паразмаўляць з чалавекам."
+    "askForPersonMessage": "Я хацеў бы паразмаўляць з чалавекам.",
+    "selectEmoji": "Выберыце эмодзі для гэтага слова",
+    "practiceEmojiChoice": "Выбар эмодзі",
+    "practiceEmojiAllChosen": "Вы ўжо выбралі эмодзі для гэтых слоў",
+    "practiceSizeSlider": "Колькасць практыкаванняў"
 }

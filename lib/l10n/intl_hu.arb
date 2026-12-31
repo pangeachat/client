@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-30 13:46:42.110238",
+    "@@last_modified": "2026-12-30 15:36:09.303669",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9602,7 +9602,6 @@
     "resetBaseLanguage": "Alapnyelv visszaállítása",
     "selectedLanguageLevel": "A nyelvi szint a következőre lett beállítva: {level}",
     "resetLanguageLevel": "Nyelvi szint visszaállítása",
-    "callTranscriptSharedNotice": "Ez a hívás átírva és elmentve. Ön és a másik személy később elolvashatja.",
     "callTranscriptTitle": "Hívás átirata",
     "callTranscriptLoadFailed": "Nem sikerült betölteni az átiratot",
     "callTranscriptRetry": "Próbálja újra",
@@ -9974,7 +9973,6 @@
     "activityCallFull": "Ez a tevékenység már tele van, így a hívást elutasítottuk.",
     "activityCallJoinFailed": "A híváshoz tartozó tevékenység nem nyitható meg, így a hívást elutasítottuk.",
     "activityCallIncoming": "Tevékenység: {title}",
-    "activityCallRecordingNotice": "Ez a hívás átírásra kerül és mentve van a tevékenységben. Mindenki, aki részt vesz a tevékenységben, beleértve a tanárokat is, elolvashatja és meghallgathatja.",
     "activityCallSaving": "Hívás mentése és célok ellenőrzése",
     "activityCallStillSaving": "A hívás mentése még folyamatban van. Elhagyhatod; magától befejeződik.",
     "activityCallPartner": "Hívás",
@@ -10225,5 +10223,9 @@
     "reportIssueSend": "Küldés a támogatásnak",
     "reportIssueSent": "Jelentése elküldve a támogatásnak",
     "askForPerson": "Kérjen egy személyt",
-    "askForPersonMessage": "Szeretnék egy személlyel beszélni."
+    "askForPersonMessage": "Szeretnék egy személlyel beszélni.",
+    "selectEmoji": "Válassz emojit ehhez a szóhoz",
+    "practiceEmojiChoice": "Emoji választás",
+    "practiceEmojiAllChosen": "Már választottál emojit ezekhez a szavakhoz",
+    "practiceSizeSlider": "Gyakorlatok száma"
 }

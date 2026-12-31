@@ -58,6 +58,53 @@ bool botCallPanelCovers(String roomId, {required bool docksUnderGoals}) {
   return !(bot.minimized && docksUnderGoals);
 }
 
+/// The app's dark theme for [child], a part of an activity session's goal
+/// header, while a call's panel, a friend's or Pangea Bot's, fills the screen
+/// under it: the panel is dark in both modes, so a light header over it would
+/// mix the two. A direct chat's header is left as it is.
+class CallHeaderTheme extends StatelessWidget {
+  final String roomId;
+
+  /// As [ChatCallHost.docksUnderGoals].
+  final bool docksUnderGoals;
+
+  /// The app's active call; [MatrixState.activeCall] when null.
+  final ValueListenable<CallSession?>? calls;
+  final Widget child;
+
+  const CallHeaderTheme({
+    required this.roomId,
+    required this.docksUnderGoals,
+    required this.child,
+    @visibleForTesting this.calls,
+    super.key,
+  });
+
+  bool _covered(CallSession? friend) =>
+      botCallPanelCovers(roomId, docksUnderGoals: docksUnderGoals) ||
+      (friend?.activityRoomId != null &&
+          callPanelCovers(roomId, friend, docksUnderGoals: docksUnderGoals));
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: calls ?? Matrix.of(context).activeCall,
+    builder: (context, friend, _) => ValueListenableBuilder(
+      valueListenable: BotCallSession.active,
+      builder: (context, bot, _) => ListenableBuilder(
+        listenable: Listenable.merge([?friend, ?bot]),
+        // Always a Theme, so the header keeps its state as a call comes and
+        // goes.
+        builder: (context, _) => Theme(
+          data: _covered(friend)
+              ? FluffyThemes.darkOf(context)
+              : Theme.of(context),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
+
 /// The bot call shown as the tile docked under [roomId]'s goals.
 BotCallSession? botCallDockedIn(String roomId) {
   final bot = BotCallSession.presentedIn(roomId);

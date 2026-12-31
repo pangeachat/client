@@ -2040,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-30 13:46:39.911358",
+    "@@last_modified": "2026-12-30 15:36:07.705940",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10353,7 +10353,6 @@
     "resetBaseLanguage": "I-reset ang base na wika",
     "selectedLanguageLevel": "Napili ang {level} bilang antas ng wika",
     "resetLanguageLevel": "I-reset ang antas ng wika",
-    "callTranscriptSharedNotice": "Ang tawag na ito ay na-transcribe at na-save. Ikaw at ang ibang tao ay maaaring basahin ito pagkatapos.",
     "callTranscriptTitle": "Transcript ng tawag",
     "callTranscriptLoadFailed": "Hindi ma-load ang transcript",
     "callTranscriptRetry": "Subukang muli",
@@ -10725,7 +10724,6 @@
     "activityCallFull": "Puno na ang aktibidad na ito, kaya hindi natuloy ang tawag.",
     "activityCallJoinFailed": "Hindi mabuksan ang aktibidad para sa tawag na ito, kaya hindi natuloy ang tawag.",
     "activityCallIncoming": "Aktibidad: {title}",
-    "activityCallRecordingNotice": "Ang tawag na ito ay na-transcribe at na-save sa aktibidad. Lahat ng nasa aktibidad, kasama ang mga guro, ay maaaring basahin at pakinggan ito.",
     "activityCallSaving": "Sinisave ang iyong tawag at tinitingnan ang iyong mga layunin",
     "activityCallStillSaving": "Sinisave pa rin ang iyong tawag. Maaari kang umalis; matatapos ito nang kusa.",
     "activityCallPartner": "Tawag",
@@ -10976,5 +10974,9 @@
     "reportIssueSend": "Ipadala sa suporta",
     "reportIssueSent": "Naipadala ang iyong ulat sa suporta",
     "askForPerson": "Magtanong para sa isang tao",
-    "askForPersonMessage": "Gusto kong makipag-usap sa isang tao."
+    "askForPersonMessage": "Gusto kong makipag-usap sa isang tao.",
+    "selectEmoji": "Pumili ng emoji para sa salitang ito",
+    "practiceEmojiChoice": "Pagpili ng emoji",
+    "practiceEmojiAllChosen": "Nakapili ka na ng mga emoji para sa mga salitang ito",
+    "practiceSizeSlider": "Bilang ng mga ehersisyo"
 }

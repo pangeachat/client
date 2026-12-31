@@ -2924,7 +2924,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-30 13:46:46.046410",
+    "@@last_modified": "2026-12-30 15:36:11.291845",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10274,7 +10274,6 @@
     "resetBaseLanguage": "Atstatyti pagrindinę kalbą",
     "selectedLanguageLevel": "Pasirinktas {level} kaip kalbos lygis",
     "resetLanguageLevel": "Atstatyti kalbos lygį",
-    "callTranscriptSharedNotice": "Šis pokalbis yra perrašytas ir išsaugotas. Jūs ir kitas asmuo galite jį perskaityti vėliau.",
     "callTranscriptTitle": "Pokalbio stenograma",
     "callTranscriptLoadFailed": "Nepavyko įkelti stenogramos",
     "callTranscriptRetry": "Bandyti dar kartą",
@@ -10646,7 +10645,6 @@
     "activityCallFull": "Ši veikla jau pilna, todėl skambutis buvo atmestas.",
     "activityCallJoinFailed": "Šio skambučio veikla negalėjo būti atidaryta, todėl skambutis buvo atmestas.",
     "activityCallIncoming": "Veikla: {title}",
-    "activityCallRecordingNotice": "Šis skambutis yra transkribuojamas ir išsaugomas veikloje. Visi veiklos dalyviai, įskaitant mokytojus, gali jį skaityti ir klausytis.",
     "activityCallSaving": "Išsaugomas jūsų skambutis ir tikrinami jūsų tikslai",
     "activityCallStillSaving": "Jūsų skambutis vis dar išsaugomas. Galite išeiti; jis baigsis pats.",
     "activityCallPartner": "Skambutis",
@@ -10897,5 +10895,9 @@
     "reportIssueSend": "Siųsti palaikymo komandai",
     "reportIssueSent": "Jūsų pranešimas buvo išsiųstas palaikymo komandai",
     "askForPerson": "Paprašyti žmogaus",
-    "askForPersonMessage": "Norėčiau pasikalbėti su žmogumi."
+    "askForPersonMessage": "Norėčiau pasikalbėti su žmogumi.",
+    "selectEmoji": "Pasirinkite šiam žodžiui skirtą jaustuką",
+    "practiceEmojiChoice": "Jaustuko pasirinkimas",
+    "practiceEmojiAllChosen": "Jau pasirinkote jaustukus šiems žodžiams",
+    "practiceSizeSlider": "Pratimų skaičius"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-30 13:46:43.326116",
+    "@@last_modified": "2026-12-30 15:36:09.431791",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Վերականգնել հիմնական լեզուն",
     "selectedLanguageLevel": "Ընտրվել է {level}-ը որպես լեզվի մակարդակ",
     "resetLanguageLevel": "Վերականգնել լեզվի մակարդակը",
-    "callTranscriptSharedNotice": "Այս զանգը տառադարձված է և պահպանված։ Դուք և մյուս անձը կարող եք այն կարդալ հետո։",
     "callTranscriptTitle": "Զանգի տառադարձում",
     "callTranscriptLoadFailed": "Հնարավոր չէր բեռնել տառադարձումը",
     "callTranscriptRetry": "Կրկին փորձել",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Այս ակտիվությունն արդեն լի է, ուստի զանգը մերժվեց։",
     "activityCallJoinFailed": "Այս զանգի համար նախատեսված ակտիվությունը չհաջողվեց բացել, ուստի զանգը մերժվեց։",
     "activityCallIncoming": "Ակտիվություն՝ {title}",
-    "activityCallRecordingNotice": "Այս զանգը սղագրվում և պահպանվում է ակտիվության մեջ։ Ակտիվության բոլոր մասնակիցները, ներառյալ ուսուցիչները, կարող են կարդալ և լսել այն։",
     "activityCallSaving": "Ձեր զանգը պահպանվում է և ստուգվում են ձեր նպատակները",
     "activityCallStillSaving": "Ձեր զանգը դեռ պահպանվում է։ Կարող եք հեռանալ. այն ինքնուրույն կավարտվի։",
     "activityCallPartner": "Զանգ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Ուղարկել աջակցությանը",
     "reportIssueSent": "Ձեր հաշվետվությունն ուղարկվել է աջակցությանը",
     "askForPerson": "Խնդրել անձնակազմի անդամի",
-    "askForPersonMessage": "Ես կցանկանայի խոսել անձնակազմի անդամի հետ։"
+    "askForPersonMessage": "Ես կցանկանայի խոսել անձնակազմի անդամի հետ։",
+    "selectEmoji": "Ընտրեք էմոջի այս բառի համար",
+    "practiceEmojiChoice": "Էմոջիի ընտրություն",
+    "practiceEmojiAllChosen": "Դուք արդեն ընտրել եք էմոջիներ այս բառերի համար",
+    "practiceSizeSlider": "Վարժությունների քանակը"
 }

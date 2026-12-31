@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-30 13:46:52.888907",
+    "@@last_modified": "2026-12-30 15:36:15.158938",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -9797,7 +9797,6 @@
     "resetBaseLanguage": "Temel dili sıfırla",
     "selectedLanguageLevel": "Dil seviyesi olarak {level} seçildi",
     "resetLanguageLevel": "Dil seviyesini sıfırla",
-    "callTranscriptSharedNotice": "Bu arama yazıya döküldü ve kaydedildi. Siz ve diğer kişi daha sonra okuyabilirsiniz.",
     "callTranscriptTitle": "Arama dökümü",
     "callTranscriptLoadFailed": "Döküm yüklenemedi",
     "callTranscriptRetry": "Tekrar dene",
@@ -10169,7 +10168,6 @@
     "activityCallFull": "Bu etkinlik zaten dolu, bu yüzden arama reddedildi.",
     "activityCallJoinFailed": "Bu arama için etkinlik açılamadı, bu yüzden arama reddedildi.",
     "activityCallIncoming": "Etkinlik: {title}",
-    "activityCallRecordingNotice": "Bu arama dökümü çıkarılır ve etkinliğe kaydedilir. Öğretmenler de dahil olmak üzere etkinlikteki herkes bunu okuyabilir ve dinleyebilir.",
     "activityCallSaving": "Aramanız kaydediliyor ve hedefleriniz kontrol ediliyor",
     "activityCallStillSaving": "Aramanız hala kaydediliyor. Ayrılabilirsiniz; kendi kendine bitecektir.",
     "activityCallPartner": "Ara",
@@ -10420,5 +10418,9 @@
     "reportIssueSend": "Desteğe gönder",
     "reportIssueSent": "Raporunuz desteğe gönderildi",
     "askForPerson": "Bir kişi isteyin",
-    "askForPersonMessage": "Bir kişiyle konuşmak istiyorum."
+    "askForPersonMessage": "Bir kişiyle konuşmak istiyorum.",
+    "selectEmoji": "Bu kelime için bir emoji seçin",
+    "practiceEmojiChoice": "Emoji seçimi",
+    "practiceEmojiAllChosen": "Bu kelimeler için zaten emoji seçtiniz",
+    "practiceSizeSlider": "Alıştırma sayısı"
 }

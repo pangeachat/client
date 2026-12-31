@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-30 13:46:55.637237",
+    "@@last_modified": "2026-12-30 15:36:16.028760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "באַשטעטיק באַזע שפּראַך",
     "selectedLanguageLevel": "אויסגעקליבן {level} אלס שפּראַך ניוואָ",
     "resetLanguageLevel": "באַשטעטיק שפּראַך ניוואָ",
-    "callTranscriptSharedNotice": "דער רוף איז טראַנסקריבירט און געראַטעוועט. איר און דער אַנדערער מענטש קענען עס לייענען דערנאָך.",
     "callTranscriptTitle": "רוף טראַנסקריפּט",
     "callTranscriptLoadFailed": "נישט געקענט לאָדן דעם טראַנסקריפּט",
     "callTranscriptRetry": "פּרוּוו ווידער",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "די אַקטיוויטעט איז שוין פול, אַזוי דער רוף איז אָפּגעזאָגט געוואָרן.",
     "activityCallJoinFailed": "די אַקטיוויטעט פֿאַר דעם רוף האָט זיך נישט געקענט עפֿענען, אַזוי דער רוף איז אָפּגעזאָגט געוואָרן.",
     "activityCallIncoming": "אַקטיוויטעט: {title}",
-    "activityCallRecordingNotice": "דער רוף ווערט טראַנסקריבירט און געראַטעוועט אין דער אַקטיוויטעט. אַלע אין דער אַקטיוויטעט, אַרייַנגערעכנט לערערס, קענען עס לייענען און צוהערן.",
     "activityCallSaving": "ראַטעווען דיין רוף און קאָנטראָלירן דיין צילן",
     "activityCallStillSaving": "דיין רוף ווערט נאָך געראַטעוועט. דו קענסט אַוועקגיין; עס וועט זיך אַליין ענדיקן.",
     "activityCallPartner": "רוף",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "שיקן צו שטיצע",
     "reportIssueSent": "דיין באַריכט איז געשיקט געוואָרן צו שטיצע",
     "askForPerson": "בעטן אַ מענטש",
-    "askForPersonMessage": "איך וואָלט וועלן רעדן מיט אַ מענטש."
+    "askForPersonMessage": "איך וואָלט וועלן רעדן מיט אַ מענטש.",
+    "selectEmoji": "קלויבט אויס אַן עמאָדזשי פֿאַר דעם וואָרט",
+    "practiceEmojiChoice": "עמאָדזשי אויסקלײַב",
+    "practiceEmojiAllChosen": "איר האָט שוין אויסגעקליבן עמאָדזשיס פֿאַר די ווערטער",
+    "practiceSizeSlider": "צאָל איבונגען"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-30 13:46:48.135822",
+    "@@last_modified": "2026-12-30 15:36:12.370003",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Tilbakestill grunnspråk",
     "selectedLanguageLevel": "Valgte {level} som språknivå",
     "resetLanguageLevel": "Tilbakestill språknivå",
-    "callTranscriptSharedNotice": "Denne samtalen er transkribert og lagret. Du og den andre personen kan lese den etterpå.",
     "callTranscriptTitle": "Samtaleutskrift",
     "callTranscriptLoadFailed": "Kunne ikke laste utskriften",
     "callTranscriptRetry": "Prøv igjen",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Denne aktiviteten er allerede full, så samtalen ble avvist.",
     "activityCallJoinFailed": "Aktiviteten for denne samtalen kunne ikke åpnes, så samtalen ble avvist.",
     "activityCallIncoming": "Aktivitet: {title}",
-    "activityCallRecordingNotice": "Denne samtalen transkriberes og lagres i aktiviteten. Alle i aktiviteten, inkludert lærere, kan lese og lytte til den.",
     "activityCallSaving": "Lagrer samtalen din og sjekker målene dine",
     "activityCallStillSaving": "Samtalen din lagres fortsatt. Du kan dra; den vil fullføres av seg selv.",
     "activityCallPartner": "Samtale",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Send til kundestøtte",
     "reportIssueSent": "Rapporten din ble sendt til kundestøtte",
     "askForPerson": "Spør etter en person",
-    "askForPersonMessage": "Jeg vil gjerne snakke med en person."
+    "askForPersonMessage": "Jeg vil gjerne snakke med en person.",
+    "selectEmoji": "Velg en emoji for dette ordet",
+    "practiceEmojiChoice": "Emoji-valg",
+    "practiceEmojiAllChosen": "Du har allerede valgt emojier for disse ordene",
+    "practiceSizeSlider": "Antall øvelser"
 }

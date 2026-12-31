@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-30 13:46:53.088529",
+    "@@last_modified": "2026-12-30 15:36:14.436418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Reset basa dasar",
     "selectedLanguageLevel": "{level} dipilih salaku tingkat basa",
     "resetLanguageLevel": "Reset tingkat basa",
-    "callTranscriptSharedNotice": "Telepon ieu ditranskripsi sareng disimpen. Anjeun sareng jalmi sanés tiasa maca saatosna.",
     "callTranscriptTitle": "Transkrip telepon",
     "callTranscriptLoadFailed": "Henteu tiasa ngamuat transkrip",
     "callTranscriptRetry": "Cobi deui",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Kagiatan ieu parantos pinuh, janten telepon ditolak.",
     "activityCallJoinFailed": "Kagiatan pikeun telepon ieu teu tiasa dibuka, janten telepon ditolak.",
     "activityCallIncoming": "Kagiatan: {title}",
-    "activityCallRecordingNotice": "Telepon ieu ditranskrip sareng disimpen dina kagiatan. Sadayana dina kagiatan, kalebet guru, tiasa maca sareng ngadangukeunana.",
     "activityCallSaving": "Nyimpen telepon anjeun sareng mariksa tujuan anjeun",
     "activityCallStillSaving": "Telepon anjeun masih disimpen. Anjeun tiasa angkat; éta bakal réngsé sorangan.",
     "activityCallPartner": "Telepon",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Kirim ka dukungan",
     "reportIssueSent": "Laporan anjeun parantos dikirim ka dukungan",
     "askForPerson": "Tanya ka jalma",
-    "askForPersonMessage": "Abdi hoyong ngobrol sareng jalma."
+    "askForPersonMessage": "Abdi hoyong ngobrol sareng jalma.",
+    "selectEmoji": "Pilih emoji pikeun kecap ieu",
+    "practiceEmojiChoice": "Pilihan emoji",
+    "practiceEmojiAllChosen": "Anjeun parantos milih emoji pikeun kecap-kecap ieu",
+    "practiceSizeSlider": "Jumlah latihan"
 }

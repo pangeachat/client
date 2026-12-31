@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:44.441221",
+    "@@last_modified": "2026-12-30 15:36:10.233509",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -9692,7 +9692,6 @@
     "resetBaseLanguage": "기본 언어 재설정",
     "selectedLanguageLevel": "언어 레벨로 {level} 선택됨",
     "resetLanguageLevel": "언어 레벨 재설정",
-    "callTranscriptSharedNotice": "이 통화는 녹취되어 저장됩니다. 통화가 끝난 후 본인과 상대방 모두 확인할 수 있습니다.",
     "callTranscriptTitle": "통화 녹취록",
     "callTranscriptLoadFailed": "녹취록을 불러올 수 없습니다",
     "callTranscriptRetry": "다시 시도",
@@ -10064,7 +10063,6 @@
     "activityCallFull": "이 활동은 이미 가득 찼으므로 통화가 거절되었습니다.",
     "activityCallJoinFailed": "이 통화에 대한 활동을 열 수 없었으므로 통화가 거절되었습니다.",
     "activityCallIncoming": "활동: {title}",
-    "activityCallRecordingNotice": "이 통화는 활동에 기록되고 저장됩니다. 선생님을 포함한 활동의 모든 사람이 읽고 들을 수 있습니다.",
     "activityCallSaving": "통화 저장 및 목표 확인 중",
     "activityCallStillSaving": "통화가 아직 저장 중입니다. 나가셔도 자동으로 완료됩니다.",
     "activityCallPartner": "통화",
@@ -10315,5 +10313,9 @@
     "reportIssueSend": "지원팀에 보내기",
     "reportIssueSent": "신고가 지원팀에 전송되었습니다",
     "askForPerson": "담당자 요청",
-    "askForPersonMessage": "담당자와 대화하고 싶습니다."
+    "askForPersonMessage": "담당자와 대화하고 싶습니다.",
+    "selectEmoji": "이 단어에 대한 이모티콘을 선택하세요",
+    "practiceEmojiChoice": "이모티콘 선택",
+    "practiceEmojiAllChosen": "이 단어들에 대한 이모티콘을 이미 선택하셨습니다",
+    "practiceSizeSlider": "연습 문제 수"
 }

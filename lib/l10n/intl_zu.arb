@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-30 13:46:55.635201",
+    "@@last_modified": "2026-12-30 15:36:16.375272",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Setha kabusha ulimi oluyisisekelo",
     "selectedLanguageLevel": "Kukhethwe {level} njengezinga lolimi",
     "resetLanguageLevel": "Setha kabusha izinga lolimi",
-    "callTranscriptSharedNotice": "Lolu cingo lubhalwe phansi futhi lulondoloziwe. Wena nomunye umuntu ningalufunda ngemuva.",
     "callTranscriptTitle": "Umbhalo wocingo",
     "callTranscriptLoadFailed": "Ayikwazanga ukulayisha umbhalo",
     "callTranscriptRetry": "Zama futhi",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Lo msebenzi usuvele ugcwele, ngakho-ke ucingo lwenqatshwa.",
     "activityCallJoinFailed": "Umsebenzi walolu cingo awukwazanga ukuvulwa, ngakho-ke ucingo lwenqatshwa.",
     "activityCallIncoming": "Umsebenzi: {title}",
-    "activityCallRecordingNotice": "Lolu cingo luyalotshwa futhi lugcinwe emsebenzini. Wonke umuntu osebenzini, kuhlanganise nothisha, angalufunda futhi alulalele.",
     "activityCallSaving": "Iyalondoloza ucingo lwakho futhi ihlola izinhloso zakho",
     "activityCallStillSaving": "Ucingo lwakho lusagcinwa. Ungahamba; luzoqeda ngokwalo.",
     "activityCallPartner": "Shayela",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Thumela kusekelo",
     "reportIssueSent": "Umbiko wakho uthunyelwe kusekelo",
     "askForPerson": "Cela umuntu",
-    "askForPersonMessage": "Ngingathanda ukukhuluma nomuntu."
+    "askForPersonMessage": "Ngingathanda ukukhuluma nomuntu.",
+    "selectEmoji": "Khetha i-emoji yaleli gama",
+    "practiceEmojiChoice": "Ukukhetha i-emoji",
+    "practiceEmojiAllChosen": "Usuvele ukhethe ama-emoji alawa magama",
+    "practiceSizeSlider": "Inani lezivivinyo"
 }

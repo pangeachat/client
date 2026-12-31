@@ -3050,7 +3050,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-30 13:46:41.306625",
+    "@@last_modified": "2026-12-30 15:36:08.661059",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10125,7 +10125,6 @@
     "resetBaseLanguage": "आधार भाषा रीसेट करें",
     "selectedLanguageLevel": "भाषा स्तर के रूप में {level} चुना गया",
     "resetLanguageLevel": "भाषा स्तर रीसेट करें",
-    "callTranscriptSharedNotice": "यह कॉल ट्रांसक्राइब और सेव की गई है। आप और दूसरा व्यक्ति इसे बाद में पढ़ सकते हैं।",
     "callTranscriptTitle": "कॉल ट्रांसक्रिप्ट",
     "callTranscriptLoadFailed": "ट्रांसक्रिप्ट लोड नहीं हो पाई",
     "callTranscriptRetry": "फिर से कोशिश करें",
@@ -10497,7 +10496,6 @@
     "activityCallFull": "यह गतिविधि पहले से ही भरी हुई है, इसलिए कॉल अस्वीकार कर दी गई।",
     "activityCallJoinFailed": "इस कॉल के लिए गतिविधि नहीं खोली जा सकी, इसलिए कॉल अस्वीकार कर दी गई।",
     "activityCallIncoming": "गतिविधि: {title}",
-    "activityCallRecordingNotice": "यह कॉल ट्रांसक्राइब की जाती है और गतिविधि में सहेजी जाती है। गतिविधि में शामिल हर कोई, शिक्षकों सहित, इसे पढ़ और सुन सकता है।",
     "activityCallSaving": "आपकी कॉल सहेजी जा रही है और आपके लक्ष्यों की जाँच की जा रही है",
     "activityCallStillSaving": "आपकी कॉल अभी भी सहेजी जा रही है। आप जा सकते हैं; यह अपने आप पूरी हो जाएगी।",
     "activityCallPartner": "कॉल",
@@ -10748,5 +10746,9 @@
     "reportIssueSend": "सहायता को भेजें",
     "reportIssueSent": "आपकी रिपोर्ट सहायता को भेज दी गई है",
     "askForPerson": "किसी व्यक्ति से पूछें",
-    "askForPersonMessage": "मैं किसी व्यक्ति से बात करना चाहूँगा।"
+    "askForPersonMessage": "मैं किसी व्यक्ति से बात करना चाहूँगा।",
+    "selectEmoji": "इस शब्द के लिए एक इमोजी चुनें",
+    "practiceEmojiChoice": "इमोजी का चुनाव",
+    "practiceEmojiAllChosen": "आपने इन शब्दों के लिए पहले ही इमोजी चुन लिए हैं",
+    "practiceSizeSlider": "अभ्यासों की संख्या"
 }

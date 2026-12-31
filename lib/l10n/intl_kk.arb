@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-30 13:46:44.451989",
+    "@@last_modified": "2026-12-30 15:36:10.510956",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Негізгі тілді қалпына келтіру",
     "selectedLanguageLevel": "Тіл деңгейі ретінде {level} таңдалды",
     "resetLanguageLevel": "Тіл деңгейін қалпына келтіру",
-    "callTranscriptSharedNotice": "Бұл қоңырау транскрипцияланып, сақталды. Сіз және басқа адам оны кейін оқи аласыздар.",
     "callTranscriptTitle": "Қоңырау транскрипциясы",
     "callTranscriptLoadFailed": "Транскрипцияны жүктеу мүмкін болмады",
     "callTranscriptRetry": "Қайталау",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Бұл әрекет толық, сондықтан қоңырау қабылданбады.",
     "activityCallJoinFailed": "Бұл қоңырауға арналған әрекетті ашу мүмкін болмады, сондықтан қоңырау қабылданбады.",
     "activityCallIncoming": "Әрекет: {title}",
-    "activityCallRecordingNotice": "Бұл қоңырау транскрипцияланып, әрекетте сақталады. Әрекеттегі барлық адамдар, соның ішінде мұғалімдер де оны оқи алады және тыңдай алады.",
     "activityCallSaving": "Қоңырауыңызды сақтау және мақсаттарыңызды тексеру",
     "activityCallStillSaving": "Қоңырауыңыз әлі сақталуда. Сіз кете аласыз; ол өздігінен аяқталады.",
     "activityCallPartner": "Қоңырау",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Қолдау қызметіне жіберу",
     "reportIssueSent": "Есебіңіз қолдау қызметіне жіберілді",
     "askForPerson": "Адамды сұрау",
-    "askForPersonMessage": "Мен адаммен сөйлескім келеді."
+    "askForPersonMessage": "Мен адаммен сөйлескім келеді.",
+    "selectEmoji": "Бұл сөз үшін эмодзи таңдаңыз",
+    "practiceEmojiChoice": "Эмодзи таңдау",
+    "practiceEmojiAllChosen": "Бұл сөздер үшін эмодзилерді таңдап қойдыңыз",
+    "practiceSizeSlider": "Жаттығулар саны"
 }

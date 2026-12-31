@@ -115,6 +115,15 @@ class CourseProgressWriter {
     return _inflight = _run(analyticsRoom, language, newCompletionsOnly);
   }
 
+  /// Completes once no check is running or waiting its turn. A check reads the
+  /// local store, which answers from another isolate, so a test cannot count
+  /// event loop turns to know that it ended.
+  Future<void> get idle async {
+    while (_inflight != null) {
+      await _inflight;
+    }
+  }
+
   Future<void> _run(
     Room analyticsRoom,
     String language,

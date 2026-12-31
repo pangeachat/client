@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-30 13:46:47.106451",
+    "@@last_modified": "2026-12-30 15:36:12.004427",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "मूळ भाषा रीसेट करा",
     "selectedLanguageLevel": "भाषा स्तर म्हणून {level} निवडले",
     "resetLanguageLevel": "भाषा स्तर रीसेट करा",
-    "callTranscriptSharedNotice": "हा कॉल ट्रान्सक्राईब केला आहे आणि सेव्ह केला आहे. तुम्ही आणि दुसरी व्यक्ती तो नंतर वाचू शकता.",
     "callTranscriptTitle": "कॉल ट्रान्सक्रिप्ट",
     "callTranscriptLoadFailed": "ट्रान्सक्रिप्ट लोड करता आले नाही",
     "callTranscriptRetry": "पुन्हा प्रयत्न करा",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "ही ॲक्टिव्हिटी आधीच पूर्ण आहे, त्यामुळे कॉल नाकारण्यात आला.",
     "activityCallJoinFailed": "या कॉलसाठी ॲक्टिव्हिटी उघडता आली नाही, त्यामुळे कॉल नाकारण्यात आला.",
     "activityCallIncoming": "ॲक्टिव्हिटी: {title}",
-    "activityCallRecordingNotice": "हा कॉल ट्रान्सक्राईब केला जातो आणि ॲक्टिव्हिटीमध्ये सेव्ह केला जातो. ॲक्टिव्हिटीमधील प्रत्येकजण, शिक्षकांसह, तो वाचू आणि ऐकू शकतो.",
     "activityCallSaving": "तुमचा कॉल सेव्ह करत आहे आणि तुमची उद्दिष्ट्ये तपासत आहे",
     "activityCallStillSaving": "तुमचा कॉल अजूनही सेव्ह होत आहे. तुम्ही सोडून जाऊ शकता; तो आपोआप पूर्ण होईल.",
     "activityCallPartner": "कॉल",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "सहाय्याला पाठवा",
     "reportIssueSent": "तुमचा अहवाल सहाय्याला पाठवला गेला",
     "askForPerson": "एखाद्या व्यक्तीला विचारा",
-    "askForPersonMessage": "मला एका व्यक्तीशी बोलायचे आहे."
+    "askForPersonMessage": "मला एका व्यक्तीशी बोलायचे आहे.",
+    "selectEmoji": "या शब्दासाठी इमोजी निवडा",
+    "practiceEmojiChoice": "इमोजी निवड",
+    "practiceEmojiAllChosen": "तुम्ही या शब्दांसाठी आधीच इमोजी निवडले आहेत",
+    "practiceSizeSlider": "व्यायामांची संख्या"
 }

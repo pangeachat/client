@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-30 13:46:40.717862",
+    "@@last_modified": "2026-12-30 15:36:08.739886",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "મૂળ ભાષા રીસેટ કરો",
     "selectedLanguageLevel": "ભાષા સ્તર તરીકે {level} પસંદ કર્યું",
     "resetLanguageLevel": "ભાષા સ્તર રીસેટ કરો",
-    "callTranscriptSharedNotice": "આ કૉલ ટ્રાન્સક્રાઇબ કરવામાં આવ્યો છે અને સેવ કરવામાં આવ્યો છે. તમે અને અન્ય વ્યક્તિ તેને પછીથી વાંચી શકો છો.",
     "callTranscriptTitle": "કૉલ ટ્રાન્સક્રિપ્ટ",
     "callTranscriptLoadFailed": "ટ્રાન્સક્રિપ્ટ લોડ કરી શકાયું નથી",
     "callTranscriptRetry": "ફરી પ્રયાસ કરો",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "આ પ્રવૃત્તિ પહેલેથી જ ભરાઈ ગઈ છે, તેથી કૉલ નકારવામાં આવ્યો હતો.",
     "activityCallJoinFailed": "આ કૉલ માટેની પ્રવૃત્તિ ખોલી શકાઈ નથી, તેથી કૉલ નકારવામાં આવ્યો હતો.",
     "activityCallIncoming": "પ્રવૃત્તિ: {title}",
-    "activityCallRecordingNotice": "આ કૉલ ટ્રાન્સક્રાઇબ કરવામાં આવ્યો છે અને પ્રવૃત્તિમાં સેવ કરવામાં આવ્યો છે. શિક્ષકો સહિત પ્રવૃત્તિમાંના દરેક તેને વાંચી અને સાંભળી શકે છે.",
     "activityCallSaving": "તમારા કૉલને સેવ કરી રહ્યા છીએ અને તમારા લક્ષ્યો તપાસી રહ્યા છીએ",
     "activityCallStillSaving": "તમારો કૉલ હજી પણ સેવ થઈ રહ્યો છે. તમે છોડી શકો છો; તે જાતે જ પૂર્ણ થશે.",
     "activityCallPartner": "કૉલ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "સપોર્ટને મોકલો",
     "reportIssueSent": "તમારો રિપોર્ટ સપોર્ટને મોકલવામાં આવ્યો હતો",
     "askForPerson": "વ્યક્તિ માટે પૂછો",
-    "askForPersonMessage": "હું કોઈ વ્યક્તિ સાથે વાત કરવા માંગુ છું."
+    "askForPersonMessage": "હું કોઈ વ્યક્તિ સાથે વાત કરવા માંગુ છું.",
+    "selectEmoji": "આ શબ્દ માટે ઇમોજી પસંદ કરો",
+    "practiceEmojiChoice": "ઇમોજી પસંદગી",
+    "practiceEmojiAllChosen": "તમે આ શબ્દો માટે ઇમોજી પહેલેથી જ પસંદ કરી લીધા છે",
+    "practiceSizeSlider": "કસરતોની સંખ્યા"
 }

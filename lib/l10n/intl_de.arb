@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-30 13:46:37.824405",
+    "@@last_modified": "2026-12-30 15:36:06.836687",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9486,7 +9486,6 @@
     "resetBaseLanguage": "Ausgangssprache zurücksetzen",
     "selectedLanguageLevel": "{level} als Sprachniveau ausgewählt",
     "resetLanguageLevel": "Sprachniveau zurücksetzen",
-    "callTranscriptSharedNotice": "Dieser Anruf wird transkribiert und gespeichert. Sie und die andere Person können ihn danach lesen.",
     "callTranscriptTitle": "Anruf-Transkript",
     "callTranscriptLoadFailed": "Transkript konnte nicht geladen werden",
     "callTranscriptRetry": "Erneut versuchen",
@@ -9858,7 +9857,6 @@
     "activityCallFull": "Diese Aktivität ist bereits voll, daher wurde der Anruf abgelehnt.",
     "activityCallJoinFailed": "Die Aktivität für diesen Anruf konnte nicht geöffnet werden, daher wurde der Anruf abgelehnt.",
     "activityCallIncoming": "Aktivität: {title}",
-    "activityCallRecordingNotice": "Dieser Anruf wird transkribiert und in der Aktivität gespeichert. Jeder in der Aktivität, einschließlich der Lehrer, kann ihn lesen und anhören.",
     "activityCallSaving": "Dein Anruf wird gespeichert und deine Ziele werden überprüft",
     "activityCallStillSaving": "Dein Anruf wird noch gespeichert. Du kannst gehen; er wird von selbst abgeschlossen.",
     "activityCallPartner": "Anruf",
@@ -10109,5 +10107,9 @@
     "reportIssueSend": "An den Support senden",
     "reportIssueSent": "Dein Bericht wurde an den Support gesendet",
     "askForPerson": "Eine Person anfragen",
-    "askForPersonMessage": "Ich möchte mit einer Person sprechen."
+    "askForPersonMessage": "Ich möchte mit einer Person sprechen.",
+    "selectEmoji": "Wähle ein Emoji für dieses Wort",
+    "practiceEmojiChoice": "Emoji-Auswahl",
+    "practiceEmojiAllChosen": "Du hast bereits Emojis für diese Wörter ausgewählt",
+    "practiceSizeSlider": "Anzahl der Übungen"
 }

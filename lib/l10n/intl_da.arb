@@ -1295,7 +1295,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-30 13:46:38.628402",
+    "@@last_modified": "2026-12-30 15:36:06.755778",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10413,7 +10413,6 @@
     "resetBaseLanguage": "Nulstil grundsprog",
     "selectedLanguageLevel": "{level} valgt som sprogniveau",
     "resetLanguageLevel": "Nulstil sprogniveau",
-    "callTranscriptSharedNotice": "Dette opkald er transskriberet og gemt. Du og den anden person kan læse det bagefter.",
     "callTranscriptTitle": "Opkaldstranskription",
     "callTranscriptLoadFailed": "Kunne ikke indlæse transskriptionen",
     "callTranscriptRetry": "Prøv igen",
@@ -10785,7 +10784,6 @@
     "activityCallFull": "Denne aktivitet er allerede fuld, så opkaldet blev afvist.",
     "activityCallJoinFailed": "Aktiviteten for dette opkald kunne ikke åbnes, så opkaldet blev afvist.",
     "activityCallIncoming": "Aktivitet: {title}",
-    "activityCallRecordingNotice": "Dette opkald transskriberes og gemmes i aktiviteten. Alle i aktiviteten, inklusive lærere, kan læse og lytte til det.",
     "activityCallSaving": "Gemmer dit opkald og tjekker dine mål",
     "activityCallStillSaving": "Dit opkald gemmes stadig. Du kan forlade; det vil afslutte af sig selv.",
     "activityCallPartner": "Ring",
@@ -11036,5 +11034,9 @@
     "reportIssueSend": "Send til support",
     "reportIssueSent": "Din rapport blev sendt til support",
     "askForPerson": "Spørg efter en person",
-    "askForPersonMessage": "Jeg vil gerne tale med en person."
+    "askForPersonMessage": "Jeg vil gerne tale med en person.",
+    "selectEmoji": "Vælg en emoji til dette ord",
+    "practiceEmojiChoice": "Emoji-valg",
+    "practiceEmojiAllChosen": "Du har allerede valgt emojis til disse ord",
+    "practiceSizeSlider": "Antal øvelser"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-30 13:46:46.662558",
+    "@@last_modified": "2026-12-30 15:36:11.580852",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Averina amin'ny laoniny ny fiteny fototra",
     "selectedLanguageLevel": "Voafidy ny {level} ho haavon'ny fiteny",
     "resetLanguageLevel": "Averina amin'ny laoniny ny haavon'ny fiteny",
-    "callTranscriptSharedNotice": "Voarakitra sy voatahiry ity antso ity. Afaka mamaky izany ianao sy ilay olona iray hafa aorian’izay.",
     "callTranscriptTitle": "Dika soratra antso",
     "callTranscriptLoadFailed": "Tsy afaka nampiditra ny dika soratra",
     "callTranscriptRetry": "Andramo indray",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Efa feno ity hetsika ity, ka nolavina ny antso.",
     "activityCallJoinFailed": "Tsy afaka nosokafana ny hetsika ho an'ity antso ity, ka nolavina ny antso.",
     "activityCallIncoming": "Hetsika: {title}",
-    "activityCallRecordingNotice": "Voasoratra sy voatahiry ao anatin'ny hetsika ity antso ity. Afaka mamaky sy mihaino izany ny rehetra ao anatin'ny hetsika, anisan'izany ny mpampianatra.",
     "activityCallSaving": "Mitahiry ny antsonao sy manamarina ny tanjonao",
     "activityCallStillSaving": "Mbola voatahiry ny antsonao. Afaka mandeha ianao; ho vita ho azy izany.",
     "activityCallPartner": "Antso",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Alefaso any amin'ny fanohanana",
     "reportIssueSent": "Nalefa tany amin'ny fanohanana ny tatitrao",
     "askForPerson": "Mangataha olona",
-    "askForPersonMessage": "Te hiresaka amin'olona aho."
+    "askForPersonMessage": "Te hiresaka amin'olona aho.",
+    "selectEmoji": "Mifidiana emoji ho an'ity teny ity",
+    "practiceEmojiChoice": "Safidy emoji",
+    "practiceEmojiAllChosen": "Efa nisafidy emoji ho an'ireo teny ireo ianao",
+    "practiceSizeSlider": "Isan'ny fanazaran-tena"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-30 13:46:45.190610",
+    "@@last_modified": "2026-12-30 15:36:10.779811",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Linguam fundamentalem reponere",
     "selectedLanguageLevel": "{level} ut gradus linguae electus est",
     "resetLanguageLevel": "Gradum linguae reponere",
-    "callTranscriptSharedNotice": "Haec vocatio transcribitur et servatur. Tu et alter postea legere potestis.",
     "callTranscriptTitle": "Transcriptum vocationis",
     "callTranscriptLoadFailed": "Transcriptum onerari non potuit",
     "callTranscriptRetry": "Iterum conare",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Haec actio iam plena est, ergo vocatio recusata est.",
     "activityCallJoinFailed": "Actio huius vocationis aperiri non potuit, ergo vocatio recusata est.",
     "activityCallIncoming": "Actio: {title}",
-    "activityCallRecordingNotice": "Haec vocatio transscripta et in actione servata est. Omnes in actione, inclusis magistris, eam legere et audire possunt.",
     "activityCallSaving": "Vocationem tuam servans et proposita tua comprobans",
     "activityCallStillSaving": "Vocatio tua adhuc servatur. Abire potes; per se perficietur.",
     "activityCallPartner": "Voca",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Mitte ad auxilium",
     "reportIssueSent": "Relatio tua ad auxilium missa est",
     "askForPerson": "Pete hominem",
-    "askForPersonMessage": "Vellem cum homine loqui."
+    "askForPersonMessage": "Vellem cum homine loqui.",
+    "selectEmoji": "Elige emoji huic verbo",
+    "practiceEmojiChoice": "Electio emoji",
+    "practiceEmojiAllChosen": "Iam elegisti emoji his verbis",
+    "practiceSizeSlider": "Numerus exercitationum"
 }

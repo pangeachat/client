@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-30 13:46:52.353418",
+    "@@last_modified": "2026-12-30 15:36:14.567246",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Weka upya lugha msingi",
     "selectedLanguageLevel": "Umechagua kiwango cha lugha {level}",
     "resetLanguageLevel": "Weka upya kiwango cha lugha",
-    "callTranscriptSharedNotice": "Simu hii imeandikwa na kuhifadhiwa. Wewe na mtu mwingine mnaweza kuisoma baadaye.",
     "callTranscriptTitle": "Nakala ya simu",
     "callTranscriptLoadFailed": "Imeshindwa kupakia nakala",
     "callTranscriptRetry": "Jaribu tena",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Shughuli hii tayari imejaa, kwa hivyo simu ilikataliwa.",
     "activityCallJoinFailed": "Shughuli ya simu hii haikuweza kufunguliwa, kwa hivyo simu ilikataliwa.",
     "activityCallIncoming": "Shughuli: {title}",
-    "activityCallRecordingNotice": "Simu hii inanukuliwa na kuhifadhiwa kwenye shughuli. Kila mtu kwenye shughuli, ikiwemo walimu, anaweza kuisoma na kuisikiliza.",
     "activityCallSaving": "Inahifadhi simu yako na kuangalia malengo yako",
     "activityCallStillSaving": "Simu yako bado inahifadhiwa. Unaweza kuondoka; itamaliza yenyewe.",
     "activityCallPartner": "Piga simu",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Tuma kwa usaidizi",
     "reportIssueSent": "Ripoti yako imetumwa kwa usaidizi",
     "askForPerson": "Omba mtu",
-    "askForPersonMessage": "Ningependa kuzungumza na mtu."
+    "askForPersonMessage": "Ningependa kuzungumza na mtu.",
+    "selectEmoji": "Chagua emoji kwa neno hili",
+    "practiceEmojiChoice": "Chaguo la emoji",
+    "practiceEmojiAllChosen": "Tayari umechagua emoji kwa maneno haya",
+    "practiceSizeSlider": "Idadi ya mazoezi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-30 13:46:40.268476",
+    "@@last_modified": "2026-12-30 15:36:07.825585",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Basistaal weromsette",
     "selectedLanguageLevel": "{level} selektearre as taalnivo",
     "resetLanguageLevel": "Taalnivo weromsette",
-    "callTranscriptSharedNotice": "Dit petear is transkribearre en bewarre. Do en de oare persoan kinne it neitiid lêze.",
     "callTranscriptTitle": "Petearútprint",
     "callTranscriptLoadFailed": "De útprint koe net laden wurde",
     "callTranscriptRetry": "Besykje it opnij",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Dizze aktiviteit is al fol, dus de oprop waard ôfwiisd.",
     "activityCallJoinFailed": "De aktiviteit foar dizze oprop koe net iepene wurde, dus de oprop waard ôfwiisd.",
     "activityCallIncoming": "Aktiviteit: {title}",
-    "activityCallRecordingNotice": "Dizze oprop wurdt transkribearre en bewarre yn 'e aktiviteit. Elkenien yn 'e aktiviteit, ynklusyf learkrêften, kin it lêze en dernei harkje.",
     "activityCallSaving": "Jo oprop bewarje en jo doelen kontrolearje",
     "activityCallStillSaving": "Jo oprop wurdt noch bewarre. Jo kinne fuortgean; it sil fan himsels ôfmakke wurde.",
     "activityCallPartner": "Oprop",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Ferstjoere nei stipe",
     "reportIssueSent": "Jo rapport is ferstjoerd nei stipe",
     "askForPerson": "Freegje om in persoan",
-    "askForPersonMessage": "Ik wol graach mei in persoan prate."
+    "askForPersonMessage": "Ik wol graach mei in persoan prate.",
+    "selectEmoji": "Kies in emoji foar dit wurd",
+    "practiceEmojiChoice": "Emoji-kar",
+    "practiceEmojiAllChosen": "Jo hawwe al emoji's keazen foar dizze wurden",
+    "practiceSizeSlider": "Oantal oefeningen"
 }

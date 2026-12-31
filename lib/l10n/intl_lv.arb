@@ -3484,7 +3484,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-30 13:46:46.344706",
+    "@@last_modified": "2026-12-30 15:36:11.442141",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -9499,7 +9499,6 @@
     "resetBaseLanguage": "Atiestatīt pamatvalodu",
     "selectedLanguageLevel": "Valodas līmenis „{level}” izvēlēts",
     "resetLanguageLevel": "Atiestatīt valodas līmeni",
-    "callTranscriptSharedNotice": "Šis zvans ir pārrakstīts un saglabāts. Jūs un otra persona varat to izlasīt pēc tam.",
     "callTranscriptTitle": "Zvana transkripts",
     "callTranscriptLoadFailed": "Nevarēja ielādēt transkriptu",
     "callTranscriptRetry": "Mēģināt vēlreiz",
@@ -9871,7 +9870,6 @@
     "activityCallFull": "Šī aktivitāte jau ir pilna, tāpēc zvans tika atteikts.",
     "activityCallJoinFailed": "Šī zvana aktivitāti nevarēja atvērt, tāpēc zvans tika atteikts.",
     "activityCallIncoming": "Aktivitāte: {title}",
-    "activityCallRecordingNotice": "Šis zvans tiek atšifrēts un saglabāts aktivitātē. Ikviens aktivitātes dalībnieks, ieskaitot skolotājus, var to lasīt un klausīties.",
     "activityCallSaving": "Saglabājam jūsu zvanu un pārbaudām jūsu mērķus",
     "activityCallStillSaving": "Jūsu zvans joprojām tiek saglabāts. Varat doties prom; tas pabeigsies pats.",
     "activityCallPartner": "Zvans",
@@ -10122,5 +10120,9 @@
     "reportIssueSend": "Nosūtīt atbalsta dienestam",
     "reportIssueSent": "Jūsu ziņojums tika nosūtīts atbalsta dienestam",
     "askForPerson": "Palūgt sarunāties ar cilvēku",
-    "askForPersonMessage": "Es vēlētos runāt ar cilvēku."
+    "askForPersonMessage": "Es vēlētos runāt ar cilvēku.",
+    "selectEmoji": "Izvēlies emocijzīmi šim vārdam",
+    "practiceEmojiChoice": "Emocijzīmes izvēle",
+    "practiceEmojiAllChosen": "Jūs jau esat izvēlējies emocijzīmes šiem vārdiem",
+    "practiceSizeSlider": "Vingrinājumu skaits"
 }

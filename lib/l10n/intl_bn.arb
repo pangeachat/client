@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:36.884892",
+    "@@last_modified": "2026-12-30 15:36:05.727984",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10121,7 +10121,6 @@
     "resetBaseLanguage": "ভিত্তি ভাষা রিসেট করুন",
     "selectedLanguageLevel": "ভাষা স্তর হিসেবে {level} নির্বাচিত",
     "resetLanguageLevel": "ভাষা স্তর রিসেট করুন",
-    "callTranscriptSharedNotice": "এই কলটি প্রতিলিপি করা হয়েছে এবং সংরক্ষণ করা হয়েছে। আপনি এবং অন্য ব্যক্তি এটি পরে পড়তে পারবেন।",
     "callTranscriptTitle": "কল প্রতিলিপি",
     "callTranscriptLoadFailed": "প্রতিলিপি লোড করা যায়নি",
     "callTranscriptRetry": "আবার চেষ্টা করুন",
@@ -10493,7 +10492,6 @@
     "activityCallFull": "এই কার্যকলাপটি ইতিমধ্যেই পূর্ণ, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
     "activityCallJoinFailed": "এই কলের জন্য কার্যকলাপটি খোলা যায়নি, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
     "activityCallIncoming": "কার্যকলাপ: {title}",
-    "activityCallRecordingNotice": "এই কলটি প্রতিলিপি করা হয়েছে এবং কার্যকলাপে সংরক্ষণ করা হয়েছে। শিক্ষক সহ কার্যকলাপের সবাই এটি পড়তে এবং শুনতে পারবে।",
     "activityCallSaving": "আপনার কল সংরক্ষণ করা হচ্ছে এবং আপনার লক্ষ্যগুলি পরীক্ষা করা হচ্ছে",
     "activityCallStillSaving": "আপনার কল এখনও সংরক্ষণ করা হচ্ছে। আপনি চলে যেতে পারেন; এটি নিজে থেকেই শেষ হবে।",
     "activityCallPartner": "কল",
@@ -10744,5 +10742,9 @@
     "reportIssueSend": "সহায়তায় পাঠান",
     "reportIssueSent": "আপনার রিপোর্ট সহায়তায় পাঠানো হয়েছে",
     "askForPerson": "একজন ব্যক্তির জন্য জিজ্ঞাসা করুন",
-    "askForPersonMessage": "আমি একজন ব্যক্তির সাথে কথা বলতে চাই।"
+    "askForPersonMessage": "আমি একজন ব্যক্তির সাথে কথা বলতে চাই।",
+    "selectEmoji": "এই শব্দের জন্য একটি ইমোজি বেছে নিন",
+    "practiceEmojiChoice": "ইমোজি পছন্দ",
+    "practiceEmojiAllChosen": "আপনি ইতিমধ্যেই এই শব্দগুলির জন্য ইমোজি বেছে নিয়েছেন",
+    "practiceSizeSlider": "অনুশীলনের সংখ্যা"
 }

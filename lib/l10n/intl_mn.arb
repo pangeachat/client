@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-30 13:46:47.500599",
+    "@@last_modified": "2026-12-30 15:36:11.631213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Үндсэн хэлийг дахин тохируулах",
     "selectedLanguageLevel": "Хэлний түвшинг {level} гэж сонгосон",
     "resetLanguageLevel": "Хэлний түвшинг дахин тохируулах",
-    "callTranscriptSharedNotice": "Энэ дуудлагыг хуулбарлан хадгалсан. Та болон нөгөө хүн дараа нь уншиж болно.",
     "callTranscriptTitle": "Дуудлагын хуулбар",
     "callTranscriptLoadFailed": "Хуулбарыг ачаалж чадсангүй",
     "callTranscriptRetry": "Дахин оролдох",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Энэ үйл ажиллагаа дүүрсэн тул дуудлагыг татгалзсан.",
     "activityCallJoinFailed": "Энэ дуудлагын үйл ажиллагааг нээх боломжгүй байсан тул дуудлагыг татгалзсан.",
     "activityCallIncoming": "Үйл ажиллагаа: {title}",
-    "activityCallRecordingNotice": "Энэ дуудлагыг бичиж, үйл ажиллагаанд хадгалсан. Багш нарыг оролцуулаад үйл ажиллагаанд оролцогч бүх хүн үүнийг уншиж, сонсох боломжтой.",
     "activityCallSaving": "Таны дуудлагыг хадгалж, зорилгоо шалгаж байна",
     "activityCallStillSaving": "Таны дуудлага одоо ч хадгалагдаж байна. Та гарч болно; энэ нь өөрөө дуусна.",
     "activityCallPartner": "Дуудлага",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Дэмжлэгт илгээх",
     "reportIssueSent": "Таны тайланг дэмжлэгт илгээсэн",
     "askForPerson": "Хүнтэй ярихыг хүсэх",
-    "askForPersonMessage": "Би хүнтэй ярихыг хүсэж байна."
+    "askForPersonMessage": "Би хүнтэй ярихыг хүсэж байна.",
+    "selectEmoji": "Энэ үгэнд эможи сонгоно уу",
+    "practiceEmojiChoice": "Эможи сонголт",
+    "practiceEmojiAllChosen": "Та эдгээр үгэнд эможи сонгосон байна",
+    "practiceSizeSlider": "Дасгалын тоо"
 }

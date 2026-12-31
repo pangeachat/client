@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-30 13:46:42.269343",
+    "@@last_modified": "2026-12-30 15:36:09.206029",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Reyajiste lang baz",
     "selectedLanguageLevel": "Chwazi {level} kòm nivo lang",
     "resetLanguageLevel": "Reyajiste nivo lang",
-    "callTranscriptSharedNotice": "Apèl sa a transkri epi sove. Ou menm ak lòt moun nan ka li li apre sa.",
     "callTranscriptTitle": "Transkripsyon apèl la",
     "callTranscriptLoadFailed": "Nou pa t' kapab chaje transkripsyon an",
     "callTranscriptRetry": "Eseye ankò",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Aktivite sa a deja plen, kidonk apèl la te refize.",
     "activityCallJoinFailed": "Aktivite pou apèl sa a pa t' kapab louvri, kidonk apèl la te refize.",
     "activityCallIncoming": "Aktivite: {title}",
-    "activityCallRecordingNotice": "Apèl sa a transkri epi sove nan aktivite a. Tout moun nan aktivite a, ki gen ladan pwofesè yo, ka li li epi koute li.",
     "activityCallSaving": "Ap sove apèl ou epi tcheke objektif ou yo",
     "activityCallStillSaving": "Apèl ou a toujou ap sove. Ou ka ale; li pral fini poukont li.",
     "activityCallPartner": "Apèl",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Voye bay sipò",
     "reportIssueSent": "Rapò w la te voye bay sipò",
     "askForPerson": "Mande pou yon moun",
-    "askForPersonMessage": "Mwen ta renmen pale ak yon moun."
+    "askForPersonMessage": "Mwen ta renmen pale ak yon moun.",
+    "selectEmoji": "Chwazi yon emoji pou mo sa a",
+    "practiceEmojiChoice": "Chwa emoji",
+    "practiceEmojiAllChosen": "Ou deja chwazi emoji pou mo sa yo",
+    "practiceSizeSlider": "Kantite egzèsis"
 }

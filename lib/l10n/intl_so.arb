@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-30 13:46:51.642066",
+    "@@last_modified": "2026-12-30 15:36:14.140895",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Dib u deji luqadda aasaasiga ah",
     "selectedLanguageLevel": "Waxaa loo doortay {level} heerka luqadda",
     "resetLanguageLevel": "Dib u deji heerka luqadda",
-    "callTranscriptSharedNotice": "Wicitaankan waa la qoray oo waa la kaydiyay. Adiga iyo qofka kaleba waad akhrisan kartaan gadaal.",
     "callTranscriptTitle": "Qoraalka wicitaanka",
     "callTranscriptLoadFailed": "Lama soo shubin karin qoraalka",
     "callTranscriptRetry": "Isku day mar kale",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Hawshan horeyba way u buuxsantay, sidaa darteed wicitaanka waa la diiday.",
     "activityCallJoinFailed": "Hawsha wicitaankan lama furi karin, sidaa darteed wicitaanka waa la diiday.",
     "activityCallIncoming": "Hawl: {title}",
-    "activityCallRecordingNotice": "Wicitaankan waa la qoray oo lagu keydiyay hawsha. Qof kasta oo ku jira hawsha, oo ay ku jiraan macallimiinta, wuu akhrin karaa oo dhegeysan karaa.",
     "activityCallSaving": "Wicitaankaaga oo la keydinayo iyo hubinta yoolalkaaga",
     "activityCallStillSaving": "Wicitaankaaga wali waa la keydinayaa. Waad bixi kartaa; isagaa iskiis u dhamaan doona.",
     "activityCallPartner": "Wac",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "U dir taageerada",
     "reportIssueSent": "Warbixintaada waxaa loo diray taageerada",
     "askForPerson": "Weydii qof",
-    "askForPersonMessage": "Waxaan jeclaan lahaa inaan la hadlo qof."
+    "askForPersonMessage": "Waxaan jeclaan lahaa inaan la hadlo qof.",
+    "selectEmoji": "Dooro emoji ereygan",
+    "practiceEmojiChoice": "Xulashada emoji",
+    "practiceEmojiAllChosen": "Waxaad horey u dooratay emojis ereyadan",
+    "practiceSizeSlider": "Tirada laylisyada"
 }

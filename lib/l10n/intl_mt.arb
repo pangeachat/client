@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-30 13:46:48.149643",
+    "@@last_modified": "2026-12-30 15:36:12.672210",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Irrisettja l-lingwa bażi",
     "selectedLanguageLevel": "Għażilt il-{level} bħala l-livell tal-lingwa",
     "resetLanguageLevel": "Irrisettja l-livell tal-lingwa",
-    "callTranscriptSharedNotice": "Din is-sejħa hija traskritta u ssejvjata. Int u l-persuna l-oħra tistgħu taqrawha wara.",
     "callTranscriptTitle": "Traskrizzjoni tas-sejħa",
     "callTranscriptLoadFailed": "Ma setgħetx titgħabba t-traskrizzjoni",
     "callTranscriptRetry": "Erġa' pprova",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Din l-attività diġà hija mimlija, għalhekk is-sejħa ġiet irrifjutata.",
     "activityCallJoinFailed": "L-attività għal din is-sejħa ma setgħetx tinfetaħ, għalhekk is-sejħa ġiet irrifjutata.",
     "activityCallIncoming": "Attività: {title}",
-    "activityCallRecordingNotice": "Din is-sejħa hija traskritta u ssejvjata fl-attività. Kulħadd fl-attività, inklużi l-għalliema, jista' jaqraha u jismagħha.",
     "activityCallSaving": "Qed nissejvjaw is-sejħa tiegħek u niċċekkjaw l-għanijiet tiegħek",
     "activityCallStillSaving": "Is-sejħa tiegħek għadha qed tiġi ssejvjata. Tista' titlaq; tispiċċa waħedha.",
     "activityCallPartner": "Sejħa",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Ibgħat lill-appoġġ",
     "reportIssueSent": "Ir-rapport tiegħek intbagħat lill-appoġġ",
     "askForPerson": "Staqsi għal persuna",
-    "askForPersonMessage": "Nixtieq nitkellem ma' persuna."
+    "askForPersonMessage": "Nixtieq nitkellem ma' persuna.",
+    "selectEmoji": "Agħżel emoji għal din il-kelma",
+    "practiceEmojiChoice": "Għażla tal-emoji",
+    "practiceEmojiAllChosen": "Diġà għażilt emojis għal dawn il-kliem",
+    "practiceSizeSlider": "Numru ta' eżerċizzji"
 }

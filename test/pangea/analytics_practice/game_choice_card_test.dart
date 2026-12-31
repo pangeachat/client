@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,7 +44,9 @@ void main() {
       ),
     );
     // Nothing is painted over the card's text.
-    expect(container.foregroundDecoration, isNull);
+    final foreground = container.foregroundDecoration as BoxDecoration?;
+    expect(foreground?.color, isNull);
+    expect(foreground?.border, isNull);
     return (container.decoration as BoxDecoration?)?.color;
   }
 
@@ -76,6 +79,40 @@ void main() {
         isNotNull,
       );
     });
+
+    for (final key in [LogicalKeyboardKey.enter, LogicalKeyboardKey.space]) {
+      testWidgets('is reached by Tab and picked by ${key.keyLabel}', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await pumpCard(tester, isSelected: false);
+        final size = tester.getSize(find.text('choice'));
+        final content = tester.element(find.text('choice'));
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        Container card() => tester.widget<Container>(
+          find.descendant(
+            of: find.byType(GameChoiceCard),
+            matching: find.byType(Container),
+          ),
+        );
+        final ring = card().foregroundDecoration as BoxDecoration?;
+        expect(ring?.border, isNotNull);
+        expect(ring?.color, isNull);
+        expect(tester.getSize(find.text('choice')), size);
+        // The same element: content with its own loading does not start over.
+        expect(tester.element(find.text('choice')), same(content));
+
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+        expect((card().decoration as BoxDecoration?)?.color, wrongFill(tester));
+        expect(
+          tester.getSemantics(find.text('choice')),
+          isSemantics(isButton: true, isSelected: true, hasTapAction: true),
+        );
+        semantics.dispose();
+      });
+    }
 
     testWidgets('tapping tints the card', (tester) async {
       await pumpCard(tester, isSelected: false);

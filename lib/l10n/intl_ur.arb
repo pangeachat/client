@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-30 13:46:53.675901",
+    "@@last_modified": "2026-12-30 15:36:15.389017",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "بنیادی زبان دوبارہ سیٹ کریں",
     "selectedLanguageLevel": "زبان کی سطح کے طور پر {level} منتخب کی گئی",
     "resetLanguageLevel": "زبان کی سطح دوبارہ سیٹ کریں",
-    "callTranscriptSharedNotice": "یہ کال نقل کی گئی ہے اور محفوظ کی گئی ہے۔ آپ اور دوسرا شخص اسے بعد میں پڑھ سکتے ہیں۔",
     "callTranscriptTitle": "کال ٹرانسکرپٹ",
     "callTranscriptLoadFailed": "ٹرانسکرپٹ لوڈ نہیں ہو سکا",
     "callTranscriptRetry": "دوبارہ کوشش کریں",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "یہ سرگرمی پہلے ہی مکمل ہے، اس لیے کال مسترد کر دی گئی۔",
     "activityCallJoinFailed": "اس کال کے لیے سرگرمی نہیں کھولی جا سکی، اس لیے کال مسترد کر دی گئی۔",
     "activityCallIncoming": "سرگرمی: {title}",
-    "activityCallRecordingNotice": "یہ کال ٹرانسکرائب کی گئی ہے اور سرگرمی میں محفوظ کی گئی ہے۔ سرگرمی میں شامل ہر کوئی، بشمول اساتذہ، اسے پڑھ اور سن سکتا ہے۔",
     "activityCallSaving": "آپ کی کال محفوظ کی جا رہی ہے اور آپ کے اہداف کی جانچ کی جا رہی ہے",
     "activityCallStillSaving": "آپ کی کال ابھی بھی محفوظ کی جا رہی ہے۔ آپ جا سکتے ہیں؛ یہ خود ہی مکمل ہو جائے گی۔",
     "activityCallPartner": "کال",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "سپورٹ کو بھیجیں",
     "reportIssueSent": "آپ کی رپورٹ سپورٹ کو بھیج دی گئی ہے",
     "askForPerson": "کسی شخص کے لیے پوچھیں",
-    "askForPersonMessage": "میں کسی شخص سے بات کرنا چاہوں گا۔"
+    "askForPersonMessage": "میں کسی شخص سے بات کرنا چاہوں گا۔",
+    "selectEmoji": "اس لفظ کے لیے ایک ایموجی منتخب کریں",
+    "practiceEmojiChoice": "ایموجی کا انتخاب",
+    "practiceEmojiAllChosen": "آپ پہلے ہی ان الفاظ کے لیے ایموجیز منتخب کر چکے ہیں",
+    "practiceSizeSlider": "مشقوں کی تعداد"
 }

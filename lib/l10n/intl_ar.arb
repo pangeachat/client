@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-30 13:46:36.578567",
+    "@@last_modified": "2026-12-30 15:36:05.856120",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9802,7 +9802,6 @@
     "resetBaseLanguage": "إعادة تعيين اللغة الأساسية",
     "selectedLanguageLevel": "تم اختيار {level} كمستوى للغة",
     "resetLanguageLevel": "إعادة تعيين مستوى اللغة",
-    "callTranscriptSharedNotice": "تم نسخ هذه المكالمة وحفظها. يمكنك أنت والشخص الآخر قراءتها لاحقًا.",
     "callTranscriptTitle": "نسخة المكالمة",
     "callTranscriptLoadFailed": "تعذر تحميل النسخة",
     "callTranscriptRetry": "حاول مرة أخرى",
@@ -10174,7 +10173,6 @@
     "activityCallFull": "هذا النشاط ممتلئ بالفعل، لذلك تم رفض المكالمة.",
     "activityCallJoinFailed": "تعذر فتح النشاط لهذه المكالمة، لذلك تم رفض المكالمة.",
     "activityCallIncoming": "النشاط: {title}",
-    "activityCallRecordingNotice": "يتم نسخ هذه المكالمة وحفظها في النشاط. يمكن للجميع في النشاط، بما في ذلك المعلمون، قراءتها والاستماع إليها.",
     "activityCallSaving": "جارٍ حفظ مكالمتك والتحقق من أهدافك",
     "activityCallStillSaving": "لا تزال مكالمتك قيد الحفظ. يمكنك المغادرة؛ ستنتهي من تلقاء نفسها.",
     "activityCallPartner": "مكالمة",
@@ -10425,5 +10423,9 @@
     "reportIssueSend": "إرسال إلى الدعم",
     "reportIssueSent": "تم إرسال تقريرك إلى الدعم",
     "askForPerson": "اطلب التحدث مع شخص",
-    "askForPersonMessage": "أود التحدث مع شخص."
+    "askForPersonMessage": "أود التحدث مع شخص.",
+    "selectEmoji": "اختر رمزًا تعبيريًا لهذه الكلمة",
+    "practiceEmojiChoice": "اختيار الرمز التعبيري",
+    "practiceEmojiAllChosen": "لقد اخترت بالفعل رموزًا تعبيرية لهذه الكلمات",
+    "practiceSizeSlider": "عدد التمارين"
 }

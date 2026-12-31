@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-30 13:46:37.068280",
+    "@@last_modified": "2026-12-30 15:36:06.040760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "መሠረት ቋንቋን ዳግም አስጀምር",
     "selectedLanguageLevel": "የቋንቋ ደረጃ {level} ተመርጧል",
     "resetLanguageLevel": "የቋንቋ ደረጃን ዳግም አስጀምር",
-    "callTranscriptSharedNotice": "ይህ ጥሪ ተገልብጦ ተቀምጧል። እርስዎ እና ሌላው ሰው በኋላ ማንበብ ይችላሉ።",
     "callTranscriptTitle": "የጥሪ ግልባጭ",
     "callTranscriptLoadFailed": "ግልባጩን መጫን አልተቻለም",
     "callTranscriptRetry": "እንደገና ይሞክሩ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "ይህ እንቅስቃሴ ሞልቷል፣ ስለዚህ ጥሪው ተቋርጧል።",
     "activityCallJoinFailed": "ለዚህ ጥሪ ያለው እንቅስቃሴ ሊከፈት አልቻለም፣ ስለዚህ ጥሪው ተቋርጧል።",
     "activityCallIncoming": "እንቅስቃሴ: {title}",
-    "activityCallRecordingNotice": "ይህ ጥሪ ተገልብጦ በእንቅስቃሴው ውስጥ ይቀመጣል። በአክቲቪቲው ውስጥ ያሉ ሁሉም ሰው፣ አስተማሪዎችን ጨምሮ፣ ማንበብ እና ማዳመጥ ይችላሉ።",
     "activityCallSaving": "ጥሪዎን በማስቀመጥ እና ግቦችዎን በመፈተሽ ላይ",
     "activityCallStillSaving": "ጥሪዎ አሁንም እየተቀመጠ ነው። መውጣት ይችላሉ፤ በራሱ ይጠናቀቃል።",
     "activityCallPartner": "ጥሪ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ለድጋፍ ይላኩ",
     "reportIssueSent": "ሪፖርትዎ ለድጋፍ ተልኳል",
     "askForPerson": "ሰው ይጠይቁ",
-    "askForPersonMessage": "ከአንድ ሰው ጋር ማውራት እፈልጋለሁ።"
+    "askForPersonMessage": "ከአንድ ሰው ጋር ማውራት እፈልጋለሁ።",
+    "selectEmoji": "ለዚህ ቃል ገላጭ ምስል ይምረጡ",
+    "practiceEmojiChoice": "የገላጭ ምስል ምርጫ",
+    "practiceEmojiAllChosen": "ለእነዚህ ቃላት አስቀድመው ገላጭ ምስሎችን መርጠዋል",
+    "practiceSizeSlider": "የልምምዶች ብዛት"
 }

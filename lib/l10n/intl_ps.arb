@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-30 13:46:50.499803",
+    "@@last_modified": "2026-12-30 15:36:13.230028",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "اساس ژبه بیا تنظیم کړئ",
     "selectedLanguageLevel": "{level} د ژبې د کچې په توګه وټاکل شوه",
     "resetLanguageLevel": "د ژبې کچه بیا تنظیم کړئ",
-    "callTranscriptSharedNotice": "دا زنګ لیکل شوی او خوندي شوی دی. تاسو او بل کس کولی شئ وروسته یې ولولئ.",
     "callTranscriptTitle": "د زنګ متن",
     "callTranscriptLoadFailed": "د متن بارول ممکن نه وو",
     "callTranscriptRetry": "بیا هڅه وکړئ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "دا فعالیت لا دمخه ډک دی، نو زنګ رد شو.",
     "activityCallJoinFailed": "د دې زنګ لپاره فعالیت خلاص نه شو، نو زنګ رد شو.",
     "activityCallIncoming": "فعالیت: {title}",
-    "activityCallRecordingNotice": "دا زنګ لیکل شوی او په فعالیت کې خوندي شوی. په فعالیت کې هرڅوک، د ښوونکو په ګډون، کولی شي دا ولولي او واوري.",
     "activityCallSaving": "ستاسو زنګ خوندي کول او ستاسو اهداف چک کول",
     "activityCallStillSaving": "ستاسو زنګ لاهم خوندي کیږي. تاسو کولی شئ لاړ شئ؛ دا به پخپله پای ته ورسیږي.",
     "activityCallPartner": "زنګ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ملاتړ ته واستوئ",
     "reportIssueSent": "ستاسو راپور ملاتړ ته واستول شو",
     "askForPerson": "د یو شخص غوښتنه وکړئ",
-    "askForPersonMessage": "زه غواړم له یو شخص سره خبرې وکړم."
+    "askForPersonMessage": "زه غواړم له یو شخص سره خبرې وکړم.",
+    "selectEmoji": "دې کلمې لپاره یو ایموجي وټاکئ",
+    "practiceEmojiChoice": "د ایموجي انتخاب",
+    "practiceEmojiAllChosen": "تاسو لا دمخه د دې کلمو لپاره ایموجي غوره کړي دي",
+    "practiceSizeSlider": "د تمرینونو شمیر"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-30 13:46:44.883994",
+    "@@last_modified": "2026-12-30 15:36:10.577952",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "កំណត់ភាសាមូលដ្ឋានឡើងវិញ",
     "selectedLanguageLevel": "បានជ្រើសរើស {level} ជាកម្រិតភាសា",
     "resetLanguageLevel": "កំណត់កម្រិតភាសាឡើងវិញ",
-    "callTranscriptSharedNotice": "ការហៅនេះត្រូវបានចម្លង និងរក្សាទុក។ អ្នក និងអ្នកផ្សេងទៀតអាចអានវាបាននៅពេលក្រោយ។",
     "callTranscriptTitle": "ប្រតិចារិកការហៅ",
     "callTranscriptLoadFailed": "មិនអាចផ្ទុកប្រតិចារិកបានទេ",
     "callTranscriptRetry": "ព្យាយាម​ម្ដង​ទៀត",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "សកម្មភាពនេះពេញហើយ ដូច្នេះការហៅត្រូវបានបដិសេធ។",
     "activityCallJoinFailed": "សកម្មភាពសម្រាប់ការហៅនេះមិនអាចបើកបានទេ ដូច្នេះការហៅត្រូវបានបដិសេធ។",
     "activityCallIncoming": "សកម្មភាព៖ {title}",
-    "activityCallRecordingNotice": "ការហៅនេះត្រូវបានប្រតិចារិក និងរក្សាទុកក្នុងសកម្មភាព។ គ្រប់គ្នាដែលនៅក្នុងសកម្មភាព រួមទាំងគ្រូបង្រៀន អាចអាន និងស្តាប់វាបាន។",
     "activityCallSaving": "កំពុងរក្សាទុកការហៅរបស់អ្នក និងពិនិត្យមើលគោលដៅរបស់អ្នក",
     "activityCallStillSaving": "ការហៅរបស់អ្នកនៅតែត្រូវបានរក្សាទុក។ អ្នកអាចចេញបាន; វានឹងបញ្ចប់ដោយខ្លួនឯង។",
     "activityCallPartner": "ហៅ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ផ្ញើទៅផ្នែកជំនួយ",
     "reportIssueSent": "របាយការណ៍របស់អ្នកត្រូវបានផ្ញើទៅផ្នែកជំនួយ",
     "askForPerson": "សុំនិយាយជាមួយមនុស្ស",
-    "askForPersonMessage": "ខ្ញុំចង់និយាយជាមួយមនុស្សម្នាក់។"
+    "askForPersonMessage": "ខ្ញុំចង់និយាយជាមួយមនុស្សម្នាក់។",
+    "selectEmoji": "ជ្រើសរើស​រូបអារម្មណ៍​សម្រាប់​ពាក្យ​នេះ",
+    "practiceEmojiChoice": "ជម្រើស​រូបអារម្មណ៍",
+    "practiceEmojiAllChosen": "អ្នក​បាន​ជ្រើសរើស​រូបអារម្មណ៍​សម្រាប់​ពាក្យ​ទាំងនេះ​រួចហើយ",
+    "practiceSizeSlider": "ចំនួន​លំហាត់"
 }

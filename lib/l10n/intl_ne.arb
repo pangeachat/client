@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-30 13:46:48.142237",
+    "@@last_modified": "2026-12-30 15:36:12.320984",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "आधार भाषा रिसेट गर्नुहोस्",
     "selectedLanguageLevel": "भाषा स्तरको रूपमा {level} चयन गरियो",
     "resetLanguageLevel": "भाषा स्तर रिसेट गर्नुहोस्",
-    "callTranscriptSharedNotice": "यो कल ट्रान्सक्राइब गरिएको छ र सुरक्षित गरिएको छ। तपाईं र अर्को व्यक्तिले यसलाई पछि पढ्न सक्नुहुन्छ।",
     "callTranscriptTitle": "कल ट्रान्सक्रिप्ट",
     "callTranscriptLoadFailed": "ट्रान्सक्रिप्ट लोड गर्न सकिएन",
     "callTranscriptRetry": "फेरि प्रयास गर्नुहोस्",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "यो गतिविधि पहिले नै भरिएको छ, त्यसैले कल अस्वीकार गरियो।",
     "activityCallJoinFailed": "यो कलको लागि गतिविधि खोल्न सकिएन, त्यसैले कल अस्वीकार गरियो।",
     "activityCallIncoming": "गतिविधि: {title}",
-    "activityCallRecordingNotice": "यो कल ट्रान्सक्राइब गरिएको छ र गतिविधिमा बचत गरिएको छ। शिक्षकहरू सहित गतिविधिमा रहेका सबैले यसलाई पढ्न र सुन्न सक्छन्।",
     "activityCallSaving": "तपाईंको कल बचत गर्दै र तपाईंको लक्ष्यहरू जाँच गर्दै",
     "activityCallStillSaving": "तपाईंको कल अझै बचत भइरहेको छ। तपाईं जान सक्नुहुन्छ; यो आफैं समाप्त हुनेछ।",
     "activityCallPartner": "कल",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "समर्थनमा पठाउनुहोस्",
     "reportIssueSent": "तपाईंको रिपोर्ट समर्थनमा पठाइएको छ",
     "askForPerson": "एक व्यक्तिलाई सोध्नुहोस्",
-    "askForPersonMessage": "म एक व्यक्तिसँग कुरा गर्न चाहन्छु।"
+    "askForPersonMessage": "म एक व्यक्तिसँग कुरा गर्न चाहन्छु।",
+    "selectEmoji": "यो शब्दको लागि एउटा इमोजी छान्नुहोस्",
+    "practiceEmojiChoice": "इमोजी छनोट",
+    "practiceEmojiAllChosen": "तपाईंले यी शब्दहरूको लागि पहिले नै इमोजीहरू छनोट गरिसक्नुभएको छ",
+    "practiceSizeSlider": "अभ्यासहरूको संख्या"
 }

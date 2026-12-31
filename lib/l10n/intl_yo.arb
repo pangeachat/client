@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-30 13:46:55.393239",
+    "@@last_modified": "2026-12-30 15:36:15.746878",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Tún èdè ìpìlẹ̀ bẹ̀rẹ̀",
     "selectedLanguageLevel": "Ìpele èdè tí a yàn ni {level}",
     "resetLanguageLevel": "Tún ìpele èdè bẹ̀rẹ̀",
-    "callTranscriptSharedNotice": "A ti kọ ọrọ ipe yii silẹ ti a si ti fi pamọ. Iwọ ati ẹnikeji rẹ le ka a lẹhinna.",
     "callTranscriptTitle": "Ọrọ ipe",
     "callTranscriptLoadFailed": "Ko le gbe ọrọ ipe naa wọle",
     "callTranscriptRetry": "Tun gbiyanju",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Iṣẹ yii ti kun tẹlẹ, nitorinaa a ti kọ ipe naa silẹ.",
     "activityCallJoinFailed": "Iṣẹ fun ipe yii ko le ṣii, nitorinaa a ti kọ ipe naa silẹ.",
     "activityCallIncoming": "Iṣẹ: {title}",
-    "activityCallRecordingNotice": "Ipe yii ti kọ silẹ ati ti fipamọ sinu iṣẹ naa. Gbogbo eniyan ninu iṣẹ naa, pẹlu awọn olukọ, le ka ati tẹtisi rẹ.",
     "activityCallSaving": "Fifipamọ ipe rẹ ati ṣayẹwo awọn ibi-afẹde rẹ",
     "activityCallStillSaving": "Ipe rẹ tun n fipamọ. O le lọ; yoo pari funrararẹ.",
     "activityCallPartner": "Ipe",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Fi ránṣẹ́ sí atilẹ́yìn",
     "reportIssueSent": "A ti fi ìròyìn rẹ ránṣẹ́ sí atilẹ́yìn",
     "askForPerson": "Béèrè fún ènìyàn kan",
-    "askForPersonMessage": "Mo fẹ́ bá ènìyàn kan sọ̀rọ̀."
+    "askForPersonMessage": "Mo fẹ́ bá ènìyàn kan sọ̀rọ̀.",
+    "selectEmoji": "Yan emoji kan fun ọrọ yii",
+    "practiceEmojiChoice": "Aṣayan emoji",
+    "practiceEmojiAllChosen": "O ti yan emoji tẹlẹ fun awọn ọrọ wọnyi",
+    "practiceSizeSlider": "Nọmba awọn adaṣe"
 }

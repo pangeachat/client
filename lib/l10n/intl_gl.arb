@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-30 13:46:40.683256",
+    "@@last_modified": "2026-12-30 15:36:08.372861",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9499,7 +9499,6 @@
     "resetBaseLanguage": "Restablecer idioma base",
     "selectedLanguageLevel": "Seleccionado {level} como nivel de idioma",
     "resetLanguageLevel": "Restablecer nivel de idioma",
-    "callTranscriptSharedNotice": "Esta chamada transcríbese e gárdase. Vostede e a outra persoa poden lela despois.",
     "callTranscriptTitle": "Transcrición da chamada",
     "callTranscriptLoadFailed": "Non se puido cargar a transcrición",
     "callTranscriptRetry": "Tentar de novo",
@@ -9871,7 +9870,6 @@
     "activityCallFull": "Esta actividade xa está completa, polo que a chamada foi rexeitada.",
     "activityCallJoinFailed": "Non se puido abrir a actividade para esta chamada, polo que a chamada foi rexeitada.",
     "activityCallIncoming": "Actividade: {title}",
-    "activityCallRecordingNotice": "Esta chamada transcríbese e gárdase na actividade. Todos os participantes na actividade, incluídos os profesores, poden lela e escoitala.",
     "activityCallSaving": "Gardando a túa chamada e comprobando os teus obxectivos",
     "activityCallStillSaving": "A túa chamada aínda se está gardando. Podes marchar; rematará por si soa.",
     "activityCallPartner": "Chamar",
@@ -10122,5 +10120,9 @@
     "reportIssueSend": "Enviar a soporte",
     "reportIssueSent": "O teu informe foi enviado a soporte",
     "askForPerson": "Pedir unha persoa",
-    "askForPersonMessage": "Gustaríame falar cunha persoa."
+    "askForPersonMessage": "Gustaríame falar cunha persoa.",
+    "selectEmoji": "Escolle un emoji para esta palabra",
+    "practiceEmojiChoice": "Elección de emoji",
+    "practiceEmojiAllChosen": "Xa escolliches emojis para estas palabras",
+    "practiceSizeSlider": "Número de exercicios"
 }

@@ -1763,7 +1763,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-30 13:46:50.498272",
+    "@@last_modified": "2026-12-30 15:36:13.781680",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10438,7 +10438,6 @@
     "resetBaseLanguage": "Ponastavi osnovni jezik",
     "selectedLanguageLevel": "Izbrana {level} kot raven jezika",
     "resetLanguageLevel": "Ponastavi raven jezika",
-    "callTranscriptSharedNotice": "Ta klic je prepisan in shranjen. Vi in druga oseba ga lahko prebereta pozneje.",
     "callTranscriptTitle": "Prepis klica",
     "callTranscriptLoadFailed": "Prepisa ni bilo mogoče naložiti",
     "callTranscriptRetry": "Poskusite znova",
@@ -10810,7 +10809,6 @@
     "activityCallFull": "Ta dejavnost je že polna, zato je bil klic zavrnjen.",
     "activityCallJoinFailed": "Dejavnosti za ta klic ni bilo mogoče odpreti, zato je bil klic zavrnjen.",
     "activityCallIncoming": "Dejavnost: {title}",
-    "activityCallRecordingNotice": "Ta klic je prepisan in shranjen v dejavnosti. Vsi v dejavnosti, vključno z učitelji, ga lahko preberejo in poslušajo.",
     "activityCallSaving": "Shranjevanje klica in preverjanje ciljev",
     "activityCallStillSaving": "Vaš klic se še vedno shranjuje. Lahko odidete; dokončal se bo sam.",
     "activityCallPartner": "Klic",
@@ -11061,5 +11059,9 @@
     "reportIssueSend": "Pošlji podpori",
     "reportIssueSent": "Vaše poročilo je bilo poslano podpori",
     "askForPerson": "Vprašaj za osebo",
-    "askForPersonMessage": "Rad bi govoril z osebo."
+    "askForPersonMessage": "Rad bi govoril z osebo.",
+    "selectEmoji": "Izberite emoji za to besedo",
+    "practiceEmojiChoice": "Izbira emojija",
+    "practiceEmojiAllChosen": "Za te besede ste že izbrali emojije",
+    "practiceSizeSlider": "Število vaj"
 }

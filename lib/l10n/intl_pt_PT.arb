@@ -2519,7 +2519,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-30 13:46:49.617870",
+    "@@last_modified": "2026-12-30 15:36:13.242016",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10410,7 +10410,6 @@
     "resetBaseLanguage": "Redefinir idioma de base",
     "selectedLanguageLevel": "{level} selecionado como nível de idioma",
     "resetLanguageLevel": "Redefinir nível de idioma",
-    "callTranscriptSharedNotice": "Esta chamada é transcrita e guardada. Você e a outra pessoa podem lê-la depois.",
     "callTranscriptTitle": "Transcrição da chamada",
     "callTranscriptLoadFailed": "Não foi possível carregar a transcrição",
     "callTranscriptRetry": "Tentar novamente",
@@ -10782,7 +10781,6 @@
     "activityCallFull": "Esta atividade já está cheia, por isso a chamada foi recusada.",
     "activityCallJoinFailed": "A atividade para esta chamada não pôde ser aberta, por isso a chamada foi recusada.",
     "activityCallIncoming": "Atividade: {title}",
-    "activityCallRecordingNotice": "Esta chamada é transcrita e guardada na atividade. Todos na atividade, incluindo professores, podem lê-la e ouvi-la.",
     "activityCallSaving": "A guardar a sua chamada e a verificar os seus objetivos",
     "activityCallStillSaving": "A sua chamada ainda está a ser guardada. Pode sair; ela terminará sozinha.",
     "activityCallPartner": "Chamada",
@@ -11033,5 +11031,9 @@
     "reportIssueSend": "Enviar para o suporte",
     "reportIssueSent": "O seu relatório foi enviado para o suporte",
     "askForPerson": "Pedir para falar com uma pessoa",
-    "askForPersonMessage": "Gostaria de falar com uma pessoa."
+    "askForPersonMessage": "Gostaria de falar com uma pessoa.",
+    "selectEmoji": "Escolha um emoji para esta palavra",
+    "practiceEmojiChoice": "Escolha de emoji",
+    "practiceEmojiAllChosen": "Já escolheu emojis para estas palavras",
+    "practiceSizeSlider": "Número de exercícios"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-30 13:46:47.032330",
+    "@@last_modified": "2026-12-30 15:36:11.996213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Tetapkan semula bahasa asas",
     "selectedLanguageLevel": "{level} dipilih sebagai tahap bahasa",
     "resetLanguageLevel": "Tetapkan semula tahap bahasa",
-    "callTranscriptSharedNotice": "Panggilan ini ditranskripsi dan disimpan. Anda dan orang lain boleh membacanya selepas itu.",
     "callTranscriptTitle": "Transkrip panggilan",
     "callTranscriptLoadFailed": "Tidak dapat memuatkan transkrip",
     "callTranscriptRetry": "Cuba lagi",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Aktiviti ini sudah penuh, jadi panggilan ditolak.",
     "activityCallJoinFailed": "Aktiviti untuk panggilan ini tidak dapat dibuka, jadi panggilan ditolak.",
     "activityCallIncoming": "Aktiviti: {title}",
-    "activityCallRecordingNotice": "Panggilan ini ditranskripsi dan disimpan dalam aktiviti. Semua orang dalam aktiviti, termasuk guru, boleh membacanya dan mendengarnya.",
     "activityCallSaving": "Menyimpan panggilan anda dan menyemak matlamat anda",
     "activityCallStillSaving": "Panggilan anda masih disimpan. Anda boleh pergi; ia akan selesai dengan sendirinya.",
     "activityCallPartner": "Panggilan",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Hantar kepada sokongan",
     "reportIssueSent": "Laporan anda telah dihantar kepada sokongan",
     "askForPerson": "Minta seseorang",
-    "askForPersonMessage": "Saya ingin bercakap dengan seseorang."
+    "askForPersonMessage": "Saya ingin bercakap dengan seseorang.",
+    "selectEmoji": "Pilih emoji untuk perkataan ini",
+    "practiceEmojiChoice": "Pilihan emoji",
+    "practiceEmojiAllChosen": "Anda telah memilih emoji untuk perkataan ini",
+    "practiceSizeSlider": "Bilangan latihan"
 }

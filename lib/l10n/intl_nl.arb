@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:48.261065",
+    "@@last_modified": "2026-12-30 15:36:12.185999",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9499,7 +9499,6 @@
     "resetBaseLanguage": "Basistaal resetten",
     "selectedLanguageLevel": "{level} geselecteerd als taalniveau",
     "resetLanguageLevel": "Taalniveau resetten",
-    "callTranscriptSharedNotice": "Dit gesprek is getranscribeerd en opgeslagen. Jij en de andere persoon kunnen het achteraf lezen.",
     "callTranscriptTitle": "Gesprekstranscript",
     "callTranscriptLoadFailed": "Transcript kon niet worden geladen",
     "callTranscriptRetry": "Opnieuw proberen",
@@ -9871,7 +9870,6 @@
     "activityCallFull": "Deze activiteit is al vol, dus het gesprek is geweigerd.",
     "activityCallJoinFailed": "De activiteit voor dit gesprek kon niet worden geopend, dus het gesprek is geweigerd.",
     "activityCallIncoming": "Activiteit: {title}",
-    "activityCallRecordingNotice": "Dit gesprek wordt getranscribeerd en opgeslagen in de activiteit. Iedereen in de activiteit, inclusief docenten, kan het lezen en beluisteren.",
     "activityCallSaving": "Je gesprek opslaan en je doelen controleren",
     "activityCallStillSaving": "Je gesprek wordt nog steeds opgeslagen. Je kunt weggaan; het wordt vanzelf voltooid.",
     "activityCallPartner": "Bellen",
@@ -10122,5 +10120,9 @@
     "reportIssueSend": "Verstuur naar support",
     "reportIssueSent": "Je rapport is naar support verstuurd",
     "askForPerson": "Vraag om een persoon",
-    "askForPersonMessage": "Ik wil graag met een persoon spreken."
+    "askForPersonMessage": "Ik wil graag met een persoon spreken.",
+    "selectEmoji": "Kies een emoji voor dit woord",
+    "practiceEmojiChoice": "Emoji-keuze",
+    "practiceEmojiAllChosen": "Je hebt al emoji's gekozen voor deze woorden",
+    "practiceSizeSlider": "Aantal oefeningen"
 }

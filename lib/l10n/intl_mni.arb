@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-30 13:46:48.319212",
+    "@@last_modified": "2026-12-30 15:36:12.162912",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "মফম লোন হিংথোকখ্রে",
     "selectedLanguageLevel": "{level} অসি লোনগী থাক ওইনা খনখ্রে",
     "resetLanguageLevel": "লোনগী থাক হিংথোকখ্রে",
-    "callTranscriptSharedNotice": "কল অসিগী ৱারী অসি ইদুনা থম্লি। নঙ অমসুং অতোপ্পা মীওইদুনা মতুংদা অদু পাদুনা য়েংবা য়াগনি।",
     "callTranscriptTitle": "কলগী ৱারী",
     "callTranscriptLoadFailed": "ৱারী অসি লৌথোকপা ঙমদ্রে",
     "callTranscriptRetry": "অমুক হোৎনৌ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "মসিগী এক্টিভিটি অসি মপুং ফারে, অদুনদি কল অদু থিংখ্রে।",
     "activityCallJoinFailed": "মসিগী কল অসিগী এক্টিভিটি অদু হাংবা ঙমখিদ্রে, অদুনদি কল অদু থিংখ্রে।",
     "activityCallIncoming": "এক্টিভিটি: {title}",
-    "activityCallRecordingNotice": "মসিগী কল অসি ত্রান্সক্রাইব তৌরি অমসুং এক্টিভিটি অদুদা সেভ তৌরি। এক্টিভিটি অদুদা লৈবা মীওই খুদিংমক, ওজাশিং য়াওনা, অদু পাজবা অমসুং তাঞ্জবা ঙমগনি।",
     "activityCallSaving": "নখোইগী কল অদু সেভ তৌরি অমসুং নখোইগী গোলশিং চেক তৌরি",
     "activityCallStillSaving": "নখোইগী কল অদু অদুমক সেভ তৌরি। নখোইনা থোকখিদুনা য়াই; মহাক্না মহাক্কী মফমদা লোইশিনগনি।",
     "activityCallPartner": "কল",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "सपोर्टता थजुई",
     "reportIssueSent": "नंगगी रिपोर्ट अदु सपोर्टता थजुई",
     "askForPerson": "मी अम हैयू",
-    "askForPersonMessage": "ईंगोंना मी अमगा वारी सानिंगी."
+    "askForPersonMessage": "ईंगोंना मी अमगा वारी सानिंगी.",
+    "selectEmoji": "अदुम्वुगी वाहै असीदा इमोजी अम खन्निबियु",
+    "practiceEmojiChoice": "इमोजी खन्निबा",
+    "practiceEmojiAllChosen": "नखोईना वाहै असीगी इमोजी खन्नख्रे",
+    "practiceSizeSlider": "एक्सरसाइज कय़ाम पांग्गानि"
 }

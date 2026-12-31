@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-30 13:46:50.690680",
+    "@@last_modified": "2026-12-30 15:36:13.723979",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "بنيادي ٻولي ري سيٽ ڪريو",
     "selectedLanguageLevel": "ٻولي جي سطح طور {level} چونڊيو ويو",
     "resetLanguageLevel": "ٻولي جي سطح ري سيٽ ڪريو",
-    "callTranscriptSharedNotice": "هي ڪال لکيل ۽ محفوظ ٿيل آهي. توهان ۽ ٻيو شخص ان کي بعد ۾ پڙهي سگهو ٿا.",
     "callTranscriptTitle": "ڪال ٽرانسڪرپٽ",
     "callTranscriptLoadFailed": "ٽرانسڪرپٽ لوڊ نه ٿي سگهيو",
     "callTranscriptRetry": "ٻيهر ڪوشش ڪريو",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "هي سرگرمي اڳ ۾ ئي ڀريل آهي، ان ڪري ڪال رد ڪئي وئي.",
     "activityCallJoinFailed": "هن ڪال لاءِ سرگرمي کولي نه سگهي، ان ڪري ڪال رد ڪئي وئي.",
     "activityCallIncoming": "سرگرمي: {title}",
-    "activityCallRecordingNotice": "هي ڪال ٽرانسڪرائب ڪئي وئي آهي ۽ سرگرمي ۾ محفوظ ڪئي وئي آهي. سرگرمي ۾ شامل هرڪو، استادن سميت، ان کي پڙهي ۽ ٻڌي سگهي ٿو.",
     "activityCallSaving": "توهان جي ڪال محفوظ ڪندي ۽ توهان جي مقصدن جي جانچ ڪندي",
     "activityCallStillSaving": "توهان جي ڪال اڃا محفوظ ٿي رهي آهي. توهان وڃي سگهو ٿا؛ اها پاڻ ئي ختم ٿي ويندي.",
     "activityCallPartner": "ڪال",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "سپورٽ ڏانهن موڪليو",
     "reportIssueSent": "توهان جي رپورٽ سپورٽ ڏانهن موڪلي وئي",
     "askForPerson": "ڪنهن شخص لاءِ پڇو",
-    "askForPersonMessage": "مان هڪ شخص سان ڳالهائڻ چاهيان ٿو."
+    "askForPersonMessage": "مان هڪ شخص سان ڳالهائڻ چاهيان ٿو.",
+    "selectEmoji": "هن لفظ لاءِ هڪ ايموجي چونڊيو",
+    "practiceEmojiChoice": "ايموجي جي چونڊ",
+    "practiceEmojiAllChosen": "توهان اڳ ۾ ئي انهن لفظن لاءِ ايموجي چونڊي چڪا آهيو",
+    "practiceSizeSlider": "مشقن جو تعداد"
 }

@@ -1898,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-30 13:46:44.689168",
+    "@@last_modified": "2026-12-30 15:36:10.450576",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10393,7 +10393,6 @@
     "resetBaseLanguage": "საბაზისო ენის გადაყენება",
     "selectedLanguageLevel": "არჩეულია {level} ენის დონედ",
     "resetLanguageLevel": "ენის დონის გადაყენება",
-    "callTranscriptSharedNotice": "ეს ზარი ჩაწერილია და შენახულია. თქვენ და მეორე პირს შეგიძლიათ მისი წაკითხვა მოგვიანებით.",
     "callTranscriptTitle": "ზარის ჩანაწერი",
     "callTranscriptLoadFailed": "ჩანაწერის ჩატვირთვა ვერ მოხერხდა",
     "callTranscriptRetry": "ხელახლა ცდა",
@@ -10765,7 +10764,6 @@
     "activityCallFull": "ეს აქტივობა უკვე სავსეა, ამიტომ ზარი უარყოფილია.",
     "activityCallJoinFailed": "ამ ზარისთვის აქტივობის გახსნა ვერ მოხერხდა, ამიტომ ზარი უარყოფილია.",
     "activityCallIncoming": "აქტივობა: {title}",
-    "activityCallRecordingNotice": "ეს ზარი ტრანსკრიბირებულია და შენახულია აქტივობაში. აქტივობის ყველა მონაწილეს, მასწავლებლების ჩათვლით, შეუძლია მისი წაკითხვა და მოსმენა.",
     "activityCallSaving": "თქვენი ზარის შენახვა და თქვენი მიზნების შემოწმება",
     "activityCallStillSaving": "თქვენი ზარი ჯერ კიდევ ინახება. შეგიძლიათ წახვიდეთ; ის თავისით დასრულდება.",
     "activityCallPartner": "ზარი",
@@ -11016,5 +11014,9 @@
     "reportIssueSend": "მხარდაჭერისთვის გაგზავნა",
     "reportIssueSent": "თქვენი მოხსენება გაიგზავნა მხარდაჭერისთვის",
     "askForPerson": "ადამიანის მოთხოვნა",
-    "askForPersonMessage": "მსურს ადამიანთან საუბარი."
+    "askForPersonMessage": "მსურს ადამიანთან საუბარი.",
+    "selectEmoji": "აირჩიეთ ემოჯი ამ სიტყვისთვის",
+    "practiceEmojiChoice": "ემოჯის არჩევანი",
+    "practiceEmojiAllChosen": "თქვენ უკვე შეარჩიეთ ემოჯი ამ სიტყვებისთვის",
+    "practiceSizeSlider": "სავარჯიშოების რაოდენობა"
 }

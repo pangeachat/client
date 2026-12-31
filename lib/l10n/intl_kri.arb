@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-30 13:46:45.037325",
+    "@@last_modified": "2026-12-30 15:36:10.391658",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Chenj di langwej we yu dɔn sabi",
     "selectedLanguageLevel": "Dɛn pik {level} fɔ bi di langwej level",
     "resetLanguageLevel": "Chenj di langwej level",
-    "callTranscriptSharedNotice": "Dis kol gɛt transkrip ɛn dɛn sev am. Yu ɛn di ɔda pɔsin go ebul rid am afta.",
     "callTranscriptTitle": "Kol transkrip",
     "callTranscriptLoadFailed": "Dɛn nɔ ebul fɔ lod di transkrip",
     "callTranscriptRetry": "Tray bak",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Dis aktiviti ful ɔlrɛdi, so dɛn tɔn di kɔl dɔŋ.",
     "activityCallJoinFailed": "Di aktiviti fɔ dis kɔl nɔ bin ebul fɔ opin, so dɛn tɔn di kɔl dɔŋ.",
     "activityCallIncoming": "Aktiviti: {title}",
-    "activityCallRecordingNotice": "Dɛn de tranksrayb dis kɔl ɛn sev am insay di aktiviti. Ɛvriwan insay di aktiviti, inklud ticha dɛn, go ebul fɔ rid am ɛn lisin to am.",
     "activityCallSaving": "De sev yu kɔl ɛn de chɛk yu gol dɛn",
     "activityCallStillSaving": "Yu kɔl stil de sev. Yu go ebul fɔ go; i go finish in yon.",
     "activityCallPartner": "Kɔl",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Sɛn to sɔpɔt",
     "reportIssueSent": "Yu report dɔn go to sɔpɔt",
     "askForPerson": "Aks fɔ pɔsin",
-    "askForPersonMessage": "A want fɔ tɔk to wan pɔsin."
+    "askForPersonMessage": "A want fɔ tɔk to wan pɔsin.",
+    "selectEmoji": "Pik wan emoji fɔ dis wɔd",
+    "practiceEmojiChoice": "Emoji we yu pik",
+    "practiceEmojiAllChosen": "Yu dɔn pik emojis fɔ dɛn wɔd dɛn ya",
+    "practiceSizeSlider": "Nɔmba fɔ ɛksasayz dɛn"
 }

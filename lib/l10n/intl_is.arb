@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-30 13:46:43.072952",
+    "@@last_modified": "2026-12-30 15:36:09.438052",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Endurstilla grunnmál",
     "selectedLanguageLevel": "{level} valið sem tungumálastig",
     "resetLanguageLevel": "Endurstilla tungumálastig",
-    "callTranscriptSharedNotice": "Þetta símtal er umritað og vistað. Þú og hinn aðilinn getið lesið það eftir á.",
     "callTranscriptTitle": "Umskrift símtals",
     "callTranscriptLoadFailed": "Ekki tókst að hlaða umskriftina",
     "callTranscriptRetry": "Reyna aftur",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Þessi virkni er þegar full, svo símtalinu var hafnað.",
     "activityCallJoinFailed": "Ekki tókst að opna virknina fyrir þetta símtal, svo símtalinu var hafnað.",
     "activityCallIncoming": "Virkni: {title}",
-    "activityCallRecordingNotice": "Þetta símtal er afritað og vistað í virkninni. Allir í virkninni, þar á meðal kennarar, geta lesið og hlustað á það.",
     "activityCallSaving": "Vista símtalið þitt og athuga markmiðin þín",
     "activityCallStillSaving": "Símtalið þitt er enn að vistast. Þú getur farið; það mun klárast af sjálfu sér.",
     "activityCallPartner": "Hringja",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Senda á þjónustuver",
     "reportIssueSent": "Tilkynningin þín var send á þjónustuver",
     "askForPerson": "Biðja um að tala við mann",
-    "askForPersonMessage": "Ég vil gjarnan tala við mann."
+    "askForPersonMessage": "Ég vil gjarnan tala við mann.",
+    "selectEmoji": "Veldu emoji fyrir þetta orð",
+    "practiceEmojiChoice": "Emoji val",
+    "practiceEmojiAllChosen": "Þú hefur nú þegar valið emoji fyrir þessi orð",
+    "practiceSizeSlider": "Fjöldi æfinga"
 }

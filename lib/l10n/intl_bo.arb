@@ -2879,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-30 13:46:38.072181",
+    "@@last_modified": "2026-12-30 15:36:06.951482",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9108,7 +9108,6 @@
     "resetBaseLanguage": "གཞི་རྩའི་སྐད་ཡིག་སླར་གསོ་བྱེད།",
     "selectedLanguageLevel": "སྐད་ཡིག་གི་ཆུ་ཚད་ {level} བདམས་ཟིན།",
     "resetLanguageLevel": "སྐད་ཡིག་གི་ཆུ་ཚད་སླར་གསོ་བྱེད།",
-    "callTranscriptSharedNotice": "འདི་ནི་སྐད་ཆ་བཤད་པའི་ཟིན་ཐོ་ཡིན་པ་དང་། ཁྱེད་རང་དང་མི་གཞན་གྱིས་རྗེས་སུ་ཀློག་ཐུབ།",
     "callTranscriptTitle": "སྐད་ཆ་བཤད་པའི་ཟིན་ཐོ།",
     "callTranscriptLoadFailed": "ཟིན་ཐོ་འདི་འགུལ་སྐྱོད་བྱེད་མ་ཐུབ།",
     "callTranscriptRetry": "བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།",
@@ -9480,7 +9479,6 @@
     "activityCallFull": "བྱེད་སྒོ་འདི་ཁེངས་ཚར་བས་ཁ་པར་དེ་བཀག་པ་རེད།",
     "activityCallJoinFailed": "ཁ་པར་འདིའི་བྱེད་སྒོ་འབྱེད་མ་ཐུབ་པས་ཁ་པར་དེ་བཀག་པ་རེད།",
     "activityCallIncoming": "བྱེད་སྒོ། {title}",
-    "activityCallRecordingNotice": "ཁ་པར་འདི་བྱེད་སྒོ་ནང་དུ་བསྡུས་ནས་ཉར་ཚགས་བྱས་ཡོད། དགེ་རྒན་ཚུད་པའི་བྱེད་སྒོ་ནང་གི་མི་ཚང་མས་དེ་ཀློག་པ་དང་ཉན་ཐུབ།",
     "activityCallSaving": "ཁྱེད་ཀྱི་ཁ་པར་ཉར་ཚགས་བྱེད་པ་དང་དམིགས་ཡུལ་ལ་ཞིབ་བཤེར་བྱེད་པ།",
     "activityCallStillSaving": "ཁྱེད་ཀྱི་ཁ་པར་ད་དུང་ཉར་ཚགས་བྱེད་བཞིན་ཡོད། ཁྱེད་ཀྱིས་འགྲོ་ཆོག དེ་རང་ཉིད་ཀྱིས་ཚར་བར་བྱེད་ངེས།",
     "activityCallPartner": "ཁ་པར།",
@@ -9731,5 +9729,9 @@
     "reportIssueSend": "རྒྱབ་སྐྱོར་ལ་གཏོང་བ།",
     "reportIssueSent": "ཁྱེད་ཀྱི་སྙན་ཞུ་རྒྱབ་སྐྱོར་ལ་བསྐུར་ཟིན།",
     "askForPerson": "མི་ཞིག་ལ་འདྲི་བ།",
-    "askForPersonMessage": "ང་མི་ཞིག་དང་སྐད་ཆ་ཤོད་འདོད་ཡོད།"
+    "askForPersonMessage": "ང་མི་ཞིག་དང་སྐད་ཆ་ཤོད་འདོད་ཡོད།",
+    "selectEmoji": "ཚིག་འདིར་ཨི་མོ་ཇི་ཞིག་འདེམས་རོགས།",
+    "practiceEmojiChoice": "ཨི་མོ་ཇི་འདེམས་པ།",
+    "practiceEmojiAllChosen": "ཁྱེད་ཀྱིས་ཚིག་འདི་དག་ལ་ཨི་མོ་ཇི་བདམས་ཚར་འདུག",
+    "practiceSizeSlider": "སྦྱོང་ཚན་གྱི་གྲངས།"
 }

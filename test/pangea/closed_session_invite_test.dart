@@ -32,6 +32,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/chat_list/chat_invite_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'activity_play_level/start_page_harness.dart';
 import 'activity_session_fixtures.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
@@ -514,7 +515,7 @@ void main() {
       expect(find.text(notice), findsOneWidget);
       expect(find.text(l10n(tester).dismiss), findsOneWidget);
       expect(find.text(l10n(tester).openChat), findsOneWidget);
-      expect(find.text(l10n(tester).confirm), findsNothing);
+      expect(shownText(l10n(tester).confirm), findsNothing);
     }
 
     pageTest('a full session says so, and Dismiss declines and leaves', (
@@ -577,7 +578,7 @@ void main() {
       server.previewHeldUntil = previewArrives.future;
       await pumpStartPage(tester);
 
-      expect(find.text(l10n(tester).confirm), findsNothing);
+      expect(shownText(l10n(tester).confirm), findsNothing);
       expect(find.text(l10n(tester).dismiss), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
@@ -601,7 +602,7 @@ void main() {
       server.previewHeldUntil = previewArrives.future;
       await pumpStartPage(tester);
 
-      expect(find.text(l10n(tester).confirm), findsNothing);
+      expect(shownText(l10n(tester).confirm), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       previewArrives.complete();

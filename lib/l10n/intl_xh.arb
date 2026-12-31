@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-30 13:46:54.705187",
+    "@@last_modified": "2026-12-30 15:36:15.904671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Setha kwakhona ulwimi olusisiseko",
     "selectedLanguageLevel": "Ukhethe inqanaba lesi-{level} njengenqanaba lolwimi",
     "resetLanguageLevel": "Setha kwakhona inqanaba lolwimi",
-    "callTranscriptSharedNotice": "Le nxoxo ibhalwe phantsi kwaye igciniwe. Wena nomnye umntu ningayifunda emva koko.",
     "callTranscriptTitle": "Umbhalo wenxoxo",
     "callTranscriptLoadFailed": "Ayikwazanga ukulayisha umbhalo",
     "callTranscriptRetry": "Zama kwakhona",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Lo msebenzi sele ugcwele, ngoko umnxeba uvaliwe.",
     "activityCallJoinFailed": "Umsebenzi walo mnxeba awukwazanga ukuvulwa, ngoko umnxeba uvaliwe.",
     "activityCallIncoming": "Umsebenzi: {title}",
-    "activityCallRecordingNotice": "Lo mnxeba ubhaliwe kwaye ugcinwe kumsebenzi. Wonke umntu okulo msebenzi, kuquka ootitshala, unokuwufunda kwaye awumamela.",
     "activityCallSaving": "Ukugcina umnxeba wakho nokujonga iinjongo zakho",
     "activityCallStillSaving": "Umnxeba wakho usagcinwa. Ungahamba; uya kugqiba ngokwawo.",
     "activityCallPartner": "Fowuna",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Thumela kwinkxaso",
     "reportIssueSent": "Ingxelo yakho ithunyelwe kwinkxaso",
     "askForPerson": "Cela umntu",
-    "askForPersonMessage": "Ndingathanda ukuthetha nomntu."
+    "askForPersonMessage": "Ndingathanda ukuthetha nomntu.",
+    "selectEmoji": "Khetha i-emoji yeli gama",
+    "practiceEmojiChoice": "Ukukhetha i-emoji",
+    "practiceEmojiAllChosen": "Sele ukhethe ii-emoji zamagama onke",
+    "practiceSizeSlider": "Inani lezinto zokuziqhelanisa"
 }

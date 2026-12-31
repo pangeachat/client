@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-30 13:46:53.354122",
+    "@@last_modified": "2026-12-30 15:36:15.046401",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9499,7 +9499,6 @@
     "resetBaseLanguage": "Скинути базову мову",
     "selectedLanguageLevel": "Вибрано {level} як рівень володіння мовою",
     "resetLanguageLevel": "Скинути рівень володіння мовою",
-    "callTranscriptSharedNotice": "Цей дзвінок розшифровано та збережено. Ви та інша особа можете прочитати його потім.",
     "callTranscriptTitle": "Розшифровка дзвінка",
     "callTranscriptLoadFailed": "Не вдалося завантажити розшифровку",
     "callTranscriptRetry": "Спробувати ще раз",
@@ -9871,7 +9870,6 @@
     "activityCallFull": "Ця активність вже заповнена, тому дзвінок було відхилено.",
     "activityCallJoinFailed": "Активність для цього дзвінка не вдалося відкрити, тому дзвінок було відхилено.",
     "activityCallIncoming": "Активність: {title}",
-    "activityCallRecordingNotice": "Цей дзвінок розшифровується та зберігається в активності. Усі учасники активності, включно з викладачами, можуть його прочитати та прослухати.",
     "activityCallSaving": "Зберігаємо ваш дзвінок та перевіряємо ваші цілі",
     "activityCallStillSaving": "Ваш дзвінок все ще зберігається. Ви можете вийти; він завершиться сам.",
     "activityCallPartner": "Дзвінок",
@@ -10122,5 +10120,9 @@
     "reportIssueSend": "Надіслати в підтримку",
     "reportIssueSent": "Ваш звіт надіслано в підтримку",
     "askForPerson": "Попросити оператора",
-    "askForPersonMessage": "Я хотів би поговорити з оператором."
+    "askForPersonMessage": "Я хотів би поговорити з оператором.",
+    "selectEmoji": "Виберіть емодзі для цього слова",
+    "practiceEmojiChoice": "Вибір емодзі",
+    "practiceEmojiAllChosen": "Ви вже вибрали емодзі для цих слів",
+    "practiceSizeSlider": "Кількість вправ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-30 13:46:36.599299",
+    "@@last_modified": "2026-12-30 15:36:05.713388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Stel basistaal terug",
     "selectedLanguageLevel": "{level} as taalvlak gekies",
     "resetLanguageLevel": "Stel taalvlak terug",
-    "callTranscriptSharedNotice": "Hierdie oproep is getranskribeer en gestoor. Jy en die ander persoon kan dit agterna lees.",
     "callTranscriptTitle": "Oproep-transkripsie",
     "callTranscriptLoadFailed": "Kon nie die transkripsie laai nie",
     "callTranscriptRetry": "Probeer weer",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Hierdie aktiwiteit is reeds vol, so die oproep is afgekeur.",
     "activityCallJoinFailed": "Die aktiwiteit vir hierdie oproep kon nie oopgemaak word nie, so die oproep is afgekeur.",
     "activityCallIncoming": "Aktiwiteit: {title}",
-    "activityCallRecordingNotice": "Hierdie oproep word getranskribeer en in die aktiwiteit gestoor. Almal in die aktiwiteit, insluitend onderwysers, kan dit lees en daarna luister.",
     "activityCallSaving": "Stoor jou oproep en kontroleer jou doelwitte",
     "activityCallStillSaving": "Jou oproep word nog gestoor. Jy kan gaan; dit sal vanself klaarmaak.",
     "activityCallPartner": "Oproep",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Stuur na ondersteuning",
     "reportIssueSent": "Jou verslag is na ondersteuning gestuur",
     "askForPerson": "Vra vir 'n persoon",
-    "askForPersonMessage": "Ek wil graag met 'n persoon praat."
+    "askForPersonMessage": "Ek wil graag met 'n persoon praat.",
+    "selectEmoji": "Kies 'n emoji vir hierdie woord",
+    "practiceEmojiChoice": "Emoji-keuse",
+    "practiceEmojiAllChosen": "Jy het reeds emoji's vir hierdie woorde gekies",
+    "practiceSizeSlider": "Aantal oefeninge"
 }

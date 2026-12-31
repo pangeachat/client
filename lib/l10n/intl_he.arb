@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:41.267312",
+    "@@last_modified": "2026-12-30 15:36:08.597217",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10407,7 +10407,6 @@
     "resetBaseLanguage": "איפוס שפת בסיס",
     "selectedLanguageLevel": "רמת השפה {level} נבחרה",
     "resetLanguageLevel": "איפוס רמת השפה",
-    "callTranscriptSharedNotice": "שיחה זו תומללה ונשמרה. אתה והאדם השני יכולים לקרוא אותה לאחר מכן.",
     "callTranscriptTitle": "תמלול שיחה",
     "callTranscriptLoadFailed": "לא ניתן היה לטעון את התמלול",
     "callTranscriptRetry": "נסה שוב",
@@ -10779,7 +10778,6 @@
     "activityCallFull": "פעילות זו כבר מלאה, ולכן השיחה נדחתה.",
     "activityCallJoinFailed": "לא ניתן היה לפתוח את הפעילות עבור שיחה זו, ולכן השיחה נדחתה.",
     "activityCallIncoming": "פעילות: {title}",
-    "activityCallRecordingNotice": "שיחה זו מתומללת ונשמרת בפעילות. כל המשתתפים בפעילות, כולל מורים, יכולים לקרוא ולהאזין לה.",
     "activityCallSaving": "שומרים את השיחה שלך ובודקים את היעדים שלך",
     "activityCallStillSaving": "השיחה שלך עדיין נשמרת. אתה יכול לעזוב; היא תסתיים מעצמה.",
     "activityCallPartner": "שיחה",
@@ -11030,5 +11028,9 @@
     "reportIssueSend": "שלח לתמיכה",
     "reportIssueSent": "הדיווח שלך נשלח לתמיכה",
     "askForPerson": "בקש נציג אנושי",
-    "askForPersonMessage": "אני רוצה לדבר עם נציג אנושי."
+    "askForPersonMessage": "אני רוצה לדבר עם נציג אנושי.",
+    "selectEmoji": "בחר אימוג'י למילה זו",
+    "practiceEmojiChoice": "בחירת אימוג'י",
+    "practiceEmojiAllChosen": "כבר בחרת אימוג'י למילים אלה",
+    "practiceSizeSlider": "מספר התרגילים"
 }

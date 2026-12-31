@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-30 13:46:41.324973",
+    "@@last_modified": "2026-12-30 15:36:08.267608",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Ath-shuidhich bun-chànan",
     "selectedLanguageLevel": "Chaidh {level} a thaghadh mar ìre cànain",
     "resetLanguageLevel": "Ath-shuidhich ìre cànain",
-    "callTranscriptSharedNotice": "Tha an gairm seo air a thras-sgrìobhadh agus air a shàbhaladh. Faodaidh tu fhèin agus an neach eile a leughadh às a dhèidh.",
     "callTranscriptTitle": "Tar-sgrìobhadh gairm",
     "callTranscriptLoadFailed": "Cha b' urrainn dhuinn an tar-sgrìobhadh a luchdachadh",
     "callTranscriptRetry": "Feuch a-rithist",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Tha an gnìomhachd seo làn mu thràth, agus mar sin chaidh a' ghairm a dhiùltadh.",
     "activityCallJoinFailed": "Cha b' urrainn an gnìomhachd airson na gairme seo fhosgladh, agus mar sin chaidh a' ghairm a dhiùltadh.",
     "activityCallIncoming": "Gnìomhachd: {title}",
-    "activityCallRecordingNotice": "Tha a' ghairm seo air a tar-sgrìobhadh agus air a sàbhaladh sa ghnìomhachd. Faodaidh a h-uile duine sa ghnìomhachd, a' gabhail a-steach tidsearan, a leughadh agus èisteachd rithe.",
     "activityCallSaving": "A' sàbhaladh do ghairm agus a' sgrùdadh do amasan",
     "activityCallStillSaving": "Tha do ghairm fhathast ga sàbhaladh. Faodaidh tu falbh; crìochnaichidh i leatha fhèin.",
     "activityCallPartner": "Gairm",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Cuir gu taic",
     "reportIssueSent": "Chaidh an aithisg agad a chur gu taic",
     "askForPerson": "Iarr neach",
-    "askForPersonMessage": "Bu mhath leam bruidhinn ri neach."
+    "askForPersonMessage": "Bu mhath leam bruidhinn ri neach.",
+    "selectEmoji": "Tagh emoji airson an fhacail seo",
+    "practiceEmojiChoice": "Roghainn emoji",
+    "practiceEmojiAllChosen": "Tha thu air emojis a thaghadh airson na faclan seo mu thràth",
+    "practiceSizeSlider": "Àireamh eacarsaichean"
 }

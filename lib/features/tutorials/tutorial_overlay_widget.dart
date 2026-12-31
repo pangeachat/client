@@ -16,6 +16,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_tooltip_container_widget.dart';
+import 'package:fluffychat/features/tutorials/tutorial_tooltip_widget.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -772,8 +773,25 @@ class _TutorialStepCard extends StatelessWidget {
   /// padding on both sides of its width, and once on its height.
   Size get _paddedSize => Size(
     step.style.tooltipSize.width + _tooltipPadding * 2,
-    step.style.tooltipSize.height + _tooltipPadding,
+    _cardHeight + _tooltipPadding,
   );
+
+  /// The step's height, less the progress row on a run that has none. A
+  /// message-only card keeps the whole height as its limit: it takes only
+  /// what its message needs, and a long translation at a large text size
+  /// needs the room.
+  double get _cardHeight {
+    final keepsHeight =
+        TutorialTooltipWidget.showsProgress(totalSteps) ||
+        TutorialTooltipWidget.isMessageOnly(
+          totalSteps: totalSteps,
+          hasSkip: showsSkip,
+          hasNext: showsNext,
+          hasChoices: step.style.choices.isNotEmpty,
+        );
+    return step.style.tooltipSize.height -
+        (keepsHeight ? 0.0 : TutorialTooltipWidget.progressRowHeight);
+  }
 
   /// The vertical room one placement needs: the card plus the breathing space
   /// on both sides of it.
@@ -843,9 +861,19 @@ class _TutorialStepCard extends StatelessWidget {
     final anchor = this.anchor;
     final style = step.style;
     final onCardTap = this.onCardTap;
+    final placement = _placement(context);
+    final showAbove = anchor != null && _showAbove(context, anchor);
     final card = TutorialTooltipContainerWidget(
       width: style.tooltipSize.width,
-      height: style.tooltipSize.height,
+      height: _cardHeight,
+      // A card shorter than its room stays against what it describes: under
+      // a target it sits below, in the middle when centred, otherwise at the
+      // bottom, which is the target's side or the screen's edge.
+      alignment: switch (placement) {
+        _TooltipPlacement.centered => Alignment.center,
+        _TooltipPlacement.anchored when !showAbove => Alignment.topCenter,
+        _ => Alignment.bottomCenter,
+      },
       padding: _tooltipPadding,
       // On an armed card it is a real click target like everywhere else: the
       // card sits above the armed step's pointer barrier.
@@ -865,9 +893,9 @@ class _TutorialStepCard extends StatelessWidget {
     );
 
     return _TutorialTooltipPlacement(
-      placement: _placement(context),
+      placement: placement,
       anchor: anchor,
-      showAbove: anchor != null && _showAbove(context, anchor),
+      showAbove: showAbove,
       left: anchor == null ? null : _left(context, anchor),
       padding: _tooltipPadding,
       tooltipSize: _paddedSize,
@@ -879,18 +907,7 @@ class _TutorialStepCard extends StatelessWidget {
         child: Opacity(
           opacity: visible ? 1.0 : 0.0,
           alwaysIncludeSemantics: true,
-          child: MouseRegion(
-            cursor: onCardTap != null
-                ? SystemMouseCursors.click
-                : SystemMouseCursors.basic,
-            // Pointer only: the card's accessible tap is the message's.
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              excludeFromSemantics: true,
-              onTap: onCardTap,
-              child: card,
-            ),
-          ),
+          child: card,
         ),
       ),
     );

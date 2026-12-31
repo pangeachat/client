@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-30 13:46:43.632533",
+    "@@last_modified": "2026-12-30 15:36:09.401186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Tọgharịa asụsụ ntọala",
     "selectedLanguageLevel": "Ahọpụtara {level} dị ka ọkwa asụsụ",
     "resetLanguageLevel": "Tọgharịa ọkwa asụsụ",
-    "callTranscriptSharedNotice": "Adekọ oku a ka edekọrọ ma chekwaa ya. Gị na onye nke ọzọ nwere ike ịgụ ya ma emechaa.",
     "callTranscriptTitle": "Adekọ oku",
     "callTranscriptLoadFailed": "Enweghị ike ibunye adekọ ahụ",
     "callTranscriptRetry": "Gbalịa ọzọ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Ihe omume a ejupụtalarị, yabụ na agbanyụrụ oku ahụ.",
     "activityCallJoinFailed": "Enweghị ike imepe ihe omume maka oku a, yabụ na agbanyụrụ oku ahụ.",
     "activityCallIncoming": "Ihe omume: {title}",
-    "activityCallRecordingNotice": "Edere oku a ma chekwaa ya na ihe omume ahụ. Onye ọ bụla nọ na ihe omume ahụ, gụnyere ndị nkuzi, nwere ike ịgụ ya ma gee ya ntị.",
     "activityCallSaving": "Na-echekwa oku gị ma na-enyocha ebumnuche gị",
     "activityCallStillSaving": "A ka na-echekwa oku gị. Ị nwere ike ịpụ; ọ ga-emecha n'onwe ya.",
     "activityCallPartner": "Oku",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Zipụ na nkwado",
     "reportIssueSent": "Ezigara akụkọ gị na nkwado",
     "askForPerson": "Jụọ maka mmadụ",
-    "askForPersonMessage": "Ọ ga-amasị m ịgwa mmadụ okwu."
+    "askForPersonMessage": "Ọ ga-amasị m ịgwa mmadụ okwu.",
+    "selectEmoji": "Họrọ emoji maka okwu a",
+    "practiceEmojiChoice": "Nhọrọ emoji",
+    "practiceEmojiAllChosen": "Ị họrọla emoji maka okwu ndị a",
+    "practiceSizeSlider": "Ọnụọgụ mmega ahụ"
 }

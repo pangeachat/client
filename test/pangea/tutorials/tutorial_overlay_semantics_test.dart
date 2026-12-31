@@ -15,6 +15,7 @@ import 'package:fluffychat/features/tutorials/tutorial_overlay_widget.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_tooltip_container_widget.dart';
+import 'package:fluffychat/features/tutorials/tutorial_tooltip_widget.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -77,6 +78,8 @@ void main() {
     int totalSteps = 4,
     FocusNode? behindFocus,
     double textScale = 1.0,
+    double targetTop = 300,
+    double targetHeight = 40,
   }) {
     final target = MatrixState.pAnyState.layerLinkAndKey(targetId);
     return MaterialApp(
@@ -104,10 +107,14 @@ void main() {
             ),
             Positioned(
               left: 100,
-              top: 300,
+              top: targetTop,
               child: CompositedTransformTarget(
                 link: target.link,
-                child: SizedBox(key: target.key, width: 40, height: 40),
+                child: SizedBox(
+                  key: target.key,
+                  width: 40,
+                  height: targetHeight,
+                ),
               ),
             ),
             if (tutorial != null)
@@ -256,6 +263,175 @@ void main() {
       );
       await pumpFrames(tester);
       expect(find.text(l10n.next), findsOneWidget);
+    });
+  });
+
+  group('progress', () {
+    testWidgets('a run of several steps shows its bar and count', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.playLevels)),
+      );
+      await pumpFrames(tester);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text('1 / 4'), findsOneWidget);
+    });
+
+    // #10148: there is nothing to progress through.
+    testWidgets('a one-step run shows neither, and keeps its Next', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.coursePlan),
+          kind: TutorialSequenceKind.courseOrientation,
+          totalSteps: 1,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.text('1 / 1'), findsNothing);
+      expect(find.text(l10n.next), findsOneWidget);
+    });
+
+    // #10107: a one-step card with no button under its message was as tall
+    // as a card with rows, the message floating in the middle of it.
+    testWidgets('a card with only its message is as tall as the message and '
+        'sits against what it lit', (tester) async {
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.readingAssistance), totalSteps: 1),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final message = tester.getRect(find.byKey(messageKey));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      // The same space above and below the message, and nothing else.
+      expect(message.top - card.top, card.bottom - message.bottom);
+      expect(card.height, lessThan(room.height - 8.0));
+      // Above the target (top: 300), at the usual distance from it.
+      expect(card.bottom, 300.0 - 16.0);
+    });
+
+    testWidgets('the room a short card leaves empty takes no taps and draws '
+        'nothing, armed or not', (tester) async {
+      // The two ways a one-step card has no button: it lights something to
+      // tap, or it is armed and the tap is the learner's own choice.
+      for (final tutorial in [
+        model(TutorialEnum.readingAssistance),
+        model(
+          TutorialEnum.activityRoles,
+          arming: TutorialStepArming(
+            signal: ValueNotifier(0),
+            isSatisfied: () => false,
+          ),
+        ),
+      ]) {
+        await tester.pumpWidget(harness(tutorial: tutorial, totalSteps: 1));
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull);
+
+        final card = tester.getRect(find.byType(TutorialTooltipWidget));
+        final room = tester.getRect(
+          find.byType(TutorialTooltipContainerWidget),
+        );
+        expect(room.top, lessThan(card.top - 20.0));
+
+        // The shadow's box is the card's, not the room's.
+        final shadow = tester.getRect(
+          find.descendant(
+            of: find.byType(TutorialTooltipContainerWidget),
+            matching: find.byType(Material),
+          ),
+        );
+        expect(shadow.top, card.top);
+
+        // A point in the empty room above the card lands on nothing of the
+        // card's.
+        final cardBox = tester.renderObject(
+          find.byType(TutorialTooltipContainerWidget),
+        );
+        final hit = tester.hitTestOnBinding(
+          Offset(card.center.dx, room.top + 10.0),
+        );
+        expect(hit.path.map((entry) => entry.target), isNot(contains(cardBox)));
+        expect(
+          tester
+              .hitTestOnBinding(card.center)
+              .path
+              .map((entry) => entry.target),
+          contains(cardBox),
+        );
+      }
+    });
+
+    testWidgets('a short card under its target sits against it', (
+      tester,
+    ) async {
+      // No room above a target this near the top, so the card goes below.
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.readingAssistance),
+          totalSteps: 1,
+          targetTop: 20,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      expect(card.height, lessThan(room.height - 28.0));
+      expect(card.top, 20.0 + 40.0 + 8.0);
+    });
+
+    testWidgets('a short card on a target too tall to sit beside rests at the '
+        'bottom of its room', (tester) async {
+      // The test screen is 600 tall: no room above or below this target.
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.readingAssistance),
+          totalSteps: 1,
+          targetTop: 10,
+          targetHeight: 570,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      expect(card.height, lessThan(room.height - 28.0));
+      // Inside the target, at the distance a full-height card keeps from its
+      // bottom edge.
+      expect(room.bottom, 580.0 - 16.0);
+      expect(card.bottom, room.bottom - 8.0);
+    });
+
+    testWidgets('a message-only card at a large text size stays inside its '
+        'room', (tester) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(
+            TutorialEnum.activityRoles,
+            arming: TutorialStepArming(
+              signal: ValueNotifier(0),
+              isSatisfied: () => false,
+            ),
+          ),
+          totalSteps: 1,
+          textScale: 2.0,
+        ),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+      final card = tester.getRect(find.byType(TutorialTooltipWidget));
+      final room = tester.getRect(find.byType(TutorialTooltipContainerWidget));
+      // The whole of the step's height, with no row's worth held back.
+      expect(card.height, lessThanOrEqualTo(190.0));
+      expect(room.height, 190.0 + 8.0);
     });
   });
 

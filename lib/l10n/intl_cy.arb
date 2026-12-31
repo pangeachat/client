@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-30 13:46:38.710057",
+    "@@last_modified": "2026-12-30 15:36:06.941917",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Ailosod iaith sylfaen",
     "selectedLanguageLevel": "Dewiswyd {level} fel lefel iaith",
     "resetLanguageLevel": "Ailosod lefel iaith",
-    "callTranscriptSharedNotice": "Mae'r alwad hon wedi'i thrawsgrifio a'i chadw. Gallwch chi a'r person arall ei darllen wedyn.",
     "callTranscriptTitle": "Trawsgrifiad galwad",
     "callTranscriptLoadFailed": "Doedd dim modd llwytho'r trawsgrifiad",
     "callTranscriptRetry": "Rhowch gynnig arall",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Mae'r gweithgaredd hwn eisoes yn llawn, felly gwrthodwyd yr alwad.",
     "activityCallJoinFailed": "Ni ellid agor y gweithgaredd ar gyfer yr alwad hon, felly gwrthodwyd yr alwad.",
     "activityCallIncoming": "Gweithgaredd: {title}",
-    "activityCallRecordingNotice": "Mae'r alwad hon yn cael ei thrawsgrifio a'i chadw yn y gweithgaredd. Gall pawb yn y gweithgaredd, gan gynnwys athrawon, ei darllen a gwrando arni.",
     "activityCallSaving": "Yn arbed eich galwad ac yn gwirio eich nodau",
     "activityCallStillSaving": "Mae eich galwad yn dal i gael ei chadw. Gallwch adael; bydd yn gorffen ar ei phen ei hun.",
     "activityCallPartner": "Galwad",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Anfon at gymorth",
     "reportIssueSent": "Anfonwyd eich adroddiad at gymorth",
     "askForPerson": "Gofyn am berson",
-    "askForPersonMessage": "Hoffwn siarad â pherson."
+    "askForPersonMessage": "Hoffwn siarad â pherson.",
+    "selectEmoji": "Dewiswch emoji ar gyfer y gair hwn",
+    "practiceEmojiChoice": "Dewis emoji",
+    "practiceEmojiAllChosen": "Rydych chi eisoes wedi dewis emojis ar gyfer y geiriau hyn",
+    "practiceSizeSlider": "Nifer yr ymarferion"
 }

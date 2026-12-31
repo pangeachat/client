@@ -29,6 +29,7 @@ enum InstructionsEnum {
   setLemmaEmoji,
   disableLanguageTools,
   selectMeaning,
+  selectEmoji,
   selectHeardWords,
   readAloud,
   dismissSupportChat,
@@ -58,6 +59,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.clickMessageTitle;
       case InstructionsEnum.chooseWordAudio:
       case InstructionsEnum.selectMeaning:
+      case InstructionsEnum.selectEmoji:
       case InstructionsEnum.selectHeardWords:
       case InstructionsEnum.readAloud:
       case InstructionsEnum.chooseEmoji:
@@ -162,6 +164,8 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.disableLanguageToolsDesc;
       case InstructionsEnum.selectMeaning:
         return l10n.selectMeaning;
+      case InstructionsEnum.selectEmoji:
+        return l10n.selectEmoji;
       case InstructionsEnum.selectHeardWords:
         return l10n.selectAllWords;
       case InstructionsEnum.readAloud:

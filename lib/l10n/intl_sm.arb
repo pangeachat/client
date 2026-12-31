@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-30 13:46:51.692917",
+    "@@last_modified": "2026-12-30 15:36:14.108091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Toe seti le gagana autu",
     "selectedLanguageLevel": "Ua filifilia le {level} e fai ma tulaga o le gagana",
     "resetLanguageLevel": "Toe seti le tulaga o le gagana",
-    "callTranscriptSharedNotice": "O lenei valaau ua tusia ma faasaoina. E mafai ona e faitauina ma le isi tagata pe a uma.",
     "callTranscriptTitle": "Tusitusiga o le valaau",
     "callTranscriptLoadFailed": "E le mafai ona utaina le tusitusiga",
     "callTranscriptRetry": "Toe taumafai",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Ua tumu lenei gaioiga, o lea na teena ai le valaau.",
     "activityCallJoinFailed": "E le'i mafai ona tatalaina le gaioiga mo lenei valaau, o lea na teena ai le valaau.",
     "activityCallIncoming": "Gaioiga: {title}",
-    "activityCallRecordingNotice": "O lenei valaau ua tusia ma fa'asaoina i le gaioiga. E mafai e tagata uma i le gaioiga, e aofia ai faiaoga, ona faitau ma fa'alogo i ai.",
     "activityCallSaving": "Fa'asaoina lau valaau ma siaki au sini",
     "activityCallStillSaving": "O lo'o fa'asaoina pea lau valaau. E mafai ona e alu; o le a mae'a na o ia.",
     "activityCallPartner": "Valaau",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Auina atu i le lagolago",
     "reportIssueSent": "Ua lafoina lau lipoti i le lagolago",
     "askForPerson": "Fesili mo se tagata",
-    "askForPersonMessage": "Ou te fia talanoa i se tagata."
+    "askForPersonMessage": "Ou te fia talanoa i se tagata.",
+    "selectEmoji": "Filifili se emoji mo lenei upu",
+    "practiceEmojiChoice": "Filifiliga o emoji",
+    "practiceEmojiAllChosen": "Ua uma ona e filifilia emojis mo nei upu",
+    "practiceSizeSlider": "Numera o faʻamalositino"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-30 13:46:46.557217",
+    "@@last_modified": "2026-12-30 15:36:11.346817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Ресетирај основен јазик",
     "selectedLanguageLevel": "Избрано е {level} како ниво на јазик",
     "resetLanguageLevel": "Ресетирај ниво на јазик",
-    "callTranscriptSharedNotice": "Овој повик е транскрибиран и зачуван. Вие и другото лице можете да го прочитате потоа.",
     "callTranscriptTitle": "Транскрипт на повик",
     "callTranscriptLoadFailed": "Транскриптот не можеше да се вчита",
     "callTranscriptRetry": "Обидете се повторно",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Оваа активност е веќе полна, така што повикот беше одбиен.",
     "activityCallJoinFailed": "Активноста за овој повик не можеше да се отвори, така што повикот беше одбиен.",
     "activityCallIncoming": "Активност: {title}",
-    "activityCallRecordingNotice": "Овој повик е транскрибиран и зачуван во активноста. Секој во активноста, вклучувајќи ги и наставниците, може да го прочита и да го слуша.",
     "activityCallSaving": "Го зачувувам вашиот повик и ги проверувам вашите цели",
     "activityCallStillSaving": "Вашиот повик сè уште се зачувува. Можете да заминете; ќе заврши сам.",
     "activityCallPartner": "Повик",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Испрати до поддршка",
     "reportIssueSent": "Вашиот извештај е испратен до поддршка",
     "askForPerson": "Побарајте лице",
-    "askForPersonMessage": "Би сакал да разговарам со некое лице."
+    "askForPersonMessage": "Би сакал да разговарам со некое лице.",
+    "selectEmoji": "Изберете емоџи за овој збор",
+    "practiceEmojiChoice": "Избор на емоџи",
+    "practiceEmojiAllChosen": "Веќе избравте емоџи за овие зборови",
+    "practiceSizeSlider": "Број на вежби"
 }

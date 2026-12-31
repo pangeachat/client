@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-30 13:46:45.988878",
+    "@@last_modified": "2026-12-30 15:36:11.262006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "ຕັ້ງຄ່າພາສາພື້ນຖານຄືນໃໝ່",
     "selectedLanguageLevel": "ເລືອກ {level} ເປັນລະດັບພາສາ",
     "resetLanguageLevel": "ຕັ້ງຄ່າລະດັບພາສາຄືນໃໝ່",
-    "callTranscriptSharedNotice": "ການໂທນີ້ຖືກຖອດສຽງ ແລະ ບັນທຶກໄວ້. ທ່ານ ແລະ ອີກຝ່າຍໜຶ່ງສາມາດອ່ານໄດ້ພາຍຫຼັງ.",
     "callTranscriptTitle": "ບົດບັນທຶກການໂທ",
     "callTranscriptLoadFailed": "ບໍ່ສາມາດໂຫຼດບົດບັນທຶກໄດ້",
     "callTranscriptRetry": "ລອງໃໝ່ອີກຄັ້ງ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "ກິດຈະກໍານີ້ເຕັມແລ້ວ, ສະນັ້ນການໂທຈຶ່ງຖືກປະຕິເສດ.",
     "activityCallJoinFailed": "ບໍ່ສາມາດເປີດກິດຈະກໍາສໍາລັບການໂທນີ້ໄດ້, ສະນັ້ນການໂທຈຶ່ງຖືກປະຕິເສດ.",
     "activityCallIncoming": "ກິດຈະກໍາ: {title}",
-    "activityCallRecordingNotice": "ການໂທນີ້ຖືກບັນທຶກແລະເກັບໄວ້ໃນກິດຈະກໍາ. ທຸກຄົນໃນກິດຈະກໍາ, ລວມທັງຄູສອນ, ສາມາດອ່ານແລະຟັງມັນໄດ້.",
     "activityCallSaving": "ກຳລັງບັນທຶກການໂທຂອງທ່ານ ແລະກວດສອບເປົ້າໝາຍຂອງທ່ານ",
     "activityCallStillSaving": "ການໂທຂອງທ່ານຍັງກຳລັງຖືກບັນທຶກຢູ່. ທ່ານສາມາດອອກໄດ້; ມັນຈະສຳເລັດເອງ.",
     "activityCallPartner": "ໂທ",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ສົ່ງຫາຝ່າຍຊ່ວຍເຫຼືອ",
     "reportIssueSent": "ລາຍງານຂອງທ່ານຖືກສົ່ງໄປຫາຝ່າຍຊ່ວຍເຫຼືອແລ້ວ",
     "askForPerson": "ຂໍຄົນ",
-    "askForPersonMessage": "ຂ້ອຍຢາກລົມກັບຄົນ."
+    "askForPersonMessage": "ຂ້ອຍຢາກລົມກັບຄົນ.",
+    "selectEmoji": "ເລືອກອີໂມຈິສຳລັບຄຳສັບນີ້",
+    "practiceEmojiChoice": "ການເລືອກອີໂມຈິ",
+    "practiceEmojiAllChosen": "ທ່ານໄດ້ເລືອກອີໂມຈິສຳລັບຄຳສັບເຫຼົ່ານີ້ແລ້ວ",
+    "practiceSizeSlider": "ຈຳນວນບົດຝຶກຫັດ"
 }

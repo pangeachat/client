@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-30 13:46:51.715481",
+    "@@last_modified": "2026-12-30 15:36:14.310541",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Rivendos gjuhën bazë",
     "selectedLanguageLevel": "U zgjodh {level} si nivel gjuhe",
     "resetLanguageLevel": "Rivendos nivelin e gjuhës",
-    "callTranscriptSharedNotice": "Kjo thirrje transkriptohet dhe ruhet. Ju dhe personi tjetër mund ta lexoni më pas.",
     "callTranscriptTitle": "Transkripti i thirrjes",
     "callTranscriptLoadFailed": "Nuk u ngarkua dot transkripti",
     "callTranscriptRetry": "Provo sërish",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Ky aktivitet është tashmë plot, prandaj thirrja u refuzua.",
     "activityCallJoinFailed": "Aktiviteti për këtë thirrje nuk mund të hapej, prandaj thirrja u refuzua.",
     "activityCallIncoming": "Aktiviteti: {title}",
-    "activityCallRecordingNotice": "Kjo thirrje transkriptohet dhe ruhet në aktivitet. Të gjithë në aktivitet, përfshirë mësuesit, mund ta lexojnë dhe ta dëgjojnë.",
     "activityCallSaving": "Po ruaj thirrjen tënde dhe po kontrolloj qëllimet e tua",
     "activityCallStillSaving": "Thirrja jote është ende duke u ruajtur. Mund të largohesh; do të përfundojë vetë.",
     "activityCallPartner": "Thirrje",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Dërgo te mbështetja",
     "reportIssueSent": "Raporti juaj u dërgua te mbështetja",
     "askForPerson": "Kërko një person",
-    "askForPersonMessage": "Do të doja të flisja me një person."
+    "askForPersonMessage": "Do të doja të flisja me një person.",
+    "selectEmoji": "Zgjidh një emoji për këtë fjalë",
+    "practiceEmojiChoice": "Zgjedhja e emojis",
+    "practiceEmojiAllChosen": "Ke zgjedhur tashmë emoji për këto fjalë",
+    "practiceSizeSlider": "Numri i ushtrimeve"
 }

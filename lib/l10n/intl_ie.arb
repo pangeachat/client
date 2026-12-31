@@ -3050,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-30 13:46:42.831639",
+    "@@last_modified": "2026-12-30 15:36:09.440667",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10125,7 +10125,6 @@
     "resetBaseLanguage": "Reset base language",
     "selectedLanguageLevel": "Selected {level} as language level",
     "resetLanguageLevel": "Reset language level",
-    "callTranscriptSharedNotice": "Tá an glao seo tras-scríofa agus sábháilte. Is féidir leat féin agus leis an duine eile é a léamh ina dhiaidh sin.",
     "callTranscriptTitle": "Tras-scríbhinn an ghlao",
     "callTranscriptLoadFailed": "Níorbh fhéidir an tras-scríbhinn a luchtú",
     "callTranscriptRetry": "Bain triail eile as",
@@ -10497,7 +10496,6 @@
     "activityCallFull": "Tá an ghníomhaíocht seo lán cheana féin, mar sin diúltaíodh don ghlao.",
     "activityCallJoinFailed": "Níorbh fhéidir an ghníomhaíocht don ghlao seo a oscailt, mar sin diúltaíodh don ghlao.",
     "activityCallIncoming": "Gníomhaíocht: {title}",
-    "activityCallRecordingNotice": "Déantar an glao seo a thras-scríobh agus a shábháil sa ghníomhaíocht. Is féidir le gach duine sa ghníomhaíocht, múinteoirí san áireamh, é a léamh agus éisteacht leis.",
     "activityCallSaving": "Ag sábháil do ghlao agus ag seiceáil do spriocanna",
     "activityCallStillSaving": "Tá do ghlao fós á shábháil. Is féidir leat imeacht; críochnóidh sé leis féin.",
     "activityCallPartner": "Glao",
@@ -10748,5 +10746,9 @@
     "reportIssueSend": "Seol chuig tacaíocht",
     "reportIssueSent": "Seoladh do thuairisc chuig tacaíocht",
     "askForPerson": "Iarr duine",
-    "askForPersonMessage": "Ba mhaith liom labhairt le duine."
+    "askForPersonMessage": "Ba mhaith liom labhairt le duine.",
+    "selectEmoji": "Alege un emoji pentru acest cuvânt",
+    "practiceEmojiChoice": "Alegere emoji",
+    "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
+    "practiceSizeSlider": "Număr de exerciții"
 }

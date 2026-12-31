@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:39.482741",
+    "@@last_modified": "2026-12-30 15:36:07.767402",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9587,7 +9587,6 @@
     "resetBaseLanguage": "بازنشانی زبان پایه",
     "selectedLanguageLevel": "{level} به عنوان سطح زبان انتخاب شد",
     "resetLanguageLevel": "بازنشانی سطح زبان",
-    "callTranscriptSharedNotice": "این تماس رونویسی و ذخیره شده است. شما و شخص دیگر می‌توانید بعداً آن را بخوانید.",
     "callTranscriptTitle": "رونوشت تماس",
     "callTranscriptLoadFailed": "بارگیری رونوشت انجام نشد",
     "callTranscriptRetry": "دوباره تلاش کنید",
@@ -9959,7 +9958,6 @@
     "activityCallFull": "این فعالیت از قبل پر است، بنابراین تماس رد شد.",
     "activityCallJoinFailed": "فعالیت مربوط به این تماس باز نشد، بنابراین تماس رد شد.",
     "activityCallIncoming": "فعالیت: {title}",
-    "activityCallRecordingNotice": "این تماس رونویسی شده و در فعالیت ذخیره می‌شود. همه افراد در فعالیت، از جمله معلمان، می‌توانند آن را بخوانند و گوش دهند.",
     "activityCallSaving": "در حال ذخیره تماس شما و بررسی اهدافتان",
     "activityCallStillSaving": "تماس شما هنوز در حال ذخیره شدن است. می‌توانید خارج شوید؛ خودش تمام خواهد شد.",
     "activityCallPartner": "تماس",
@@ -10210,5 +10208,9 @@
     "reportIssueSend": "ارسال به پشتیبانی",
     "reportIssueSent": "گزارش شما به پشتیبانی ارسال شد",
     "askForPerson": "درخواست صحبت با یک شخص",
-    "askForPersonMessage": "مایلم با یک شخص صحبت کنم."
+    "askForPersonMessage": "مایلم با یک شخص صحبت کنم.",
+    "selectEmoji": "یک اموجی برای این کلمه انتخاب کنید",
+    "practiceEmojiChoice": "انتخاب اموجی",
+    "practiceEmojiAllChosen": "شما قبلاً برای این کلمات اموجی انتخاب کرده‌اید",
+    "practiceSizeSlider": "تعداد تمرین‌ها"
 }

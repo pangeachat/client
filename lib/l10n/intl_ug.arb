@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-30 13:46:54.540943",
+    "@@last_modified": "2026-12-30 15:36:15.794582",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "ئاساسىي تىلنى ئەسلىگە قايتۇرۇش",
     "selectedLanguageLevel": "{level} نى تىل سەۋىيىسى قىلىپ تاللىدى",
     "resetLanguageLevel": "تىل سەۋىيىسىنى ئەسلىگە قايتۇرۇش",
-    "callTranscriptSharedNotice": "بۇ سۆھبەت خاتىرىلەندى ۋە ساقلاندى. سىز ۋە باشقا كىشى كېيىن ئۇنى ئوقۇيالايسىز.",
     "callTranscriptTitle": "سۆھبەت خاتىرىسى",
     "callTranscriptLoadFailed": "خاتىرىنى يۈكلىگىلى بولمىدى",
     "callTranscriptRetry": "قايتا سىناڭ",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "بۇ پائالىيەت توشۇپ كەتتى، شۇڭا تېلېفون رەت قىلىندى.",
     "activityCallJoinFailed": "بۇ تېلېفوننىڭ پائالىيىتىنى ئېچىش مۇمكىن بولمىدى، شۇڭا تېلېفون رەت قىلىندى.",
     "activityCallIncoming": "پائالىيەت: {title}",
-    "activityCallRecordingNotice": "بۇ تېلېفون خاتىرىلىنىپ پائالىيەتكە ساقلىنىدۇ. پائالىيەتتىكى ھەممە ئادەم، جۈملىدىن ئوقۇتقۇچىلارمۇ ئۇنى ئوقۇيالايدۇ ۋە ئاڭلىيالايدۇ.",
     "activityCallSaving": "تېلېفونىڭىزنى ساقلاۋاتىدۇ ۋە نىشانىڭىزنى تەكشۈرۈۋاتىدۇ",
     "activityCallStillSaving": "تېلېفونىڭىز يەنىلا ساقلىنىۋاتىدۇ. سىز كېتەلەيسىز؛ ئۇ ئۆزلۈكىدىن تاماملىنىدۇ.",
     "activityCallPartner": "تېلېفون",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "ياردەمگە ئەۋەتىڭ",
     "reportIssueSent": "دوكلاتىڭىز ياردەمگە ئەۋەتىلدى",
     "askForPerson": "بىر ئادەمنى تەلەپ قىلىڭ",
-    "askForPersonMessage": "مەن بىر ئادەم بىلەن پاراڭلاشماقچى."
+    "askForPersonMessage": "مەن بىر ئادەم بىلەن پاراڭلاشماقچى.",
+    "selectEmoji": "بۇ سۆز ئۈچۈن بىر ئېموجى تاللاڭ",
+    "practiceEmojiChoice": "ئېموجى تاللاش",
+    "practiceEmojiAllChosen": "بۇ سۆزلەر ئۈچۈن ئېموجى تاللاپ بولدىڭىز",
+    "practiceSizeSlider": "مەشقلەر سانى"
 }

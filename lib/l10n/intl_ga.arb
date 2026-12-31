@@ -3510,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-30 13:46:41.152796",
+    "@@last_modified": "2026-12-30 15:36:08.070360",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9510,7 +9510,6 @@
     "resetBaseLanguage": "Athshocraigh bunteanga",
     "selectedLanguageLevel": "Roghnaíodh {level} mar leibhéal teanga",
     "resetLanguageLevel": "Athshocraigh leibhéal teanga",
-    "callTranscriptSharedNotice": "Tá an glao seo trascríofa agus sábháilte. Is féidir leat féin agus leis an duine eile é a léamh ina dhiaidh sin.",
     "callTranscriptTitle": "Tras-scríbhinn Glao",
     "callTranscriptLoadFailed": "Níorbh fhéidir an tras-scríbhinn a luchtú",
     "callTranscriptRetry": "Bain triail eile as",
@@ -9882,7 +9881,6 @@
     "activityCallFull": "Tá an ghníomhaíocht seo lán cheana féin, mar sin diúltaíodh don ghlao.",
     "activityCallJoinFailed": "Níorbh fhéidir an ghníomhaíocht don ghlao seo a oscailt, mar sin diúltaíodh don ghlao.",
     "activityCallIncoming": "Gníomhaíocht: {title}",
-    "activityCallRecordingNotice": "Déantar an glao seo a thras-scríobh agus a shábháil sa ghníomhaíocht. Is féidir le gach duine sa ghníomhaíocht, múinteoirí san áireamh, é a léamh agus éisteacht leis.",
     "activityCallSaving": "Ag sábháil do ghlao agus ag seiceáil do spriocanna",
     "activityCallStillSaving": "Tá do ghlao fós á shábháil. Is féidir leat imeacht; críochnóidh sé leis féin.",
     "activityCallPartner": "Glao",
@@ -10133,5 +10131,9 @@
     "reportIssueSend": "Seol chuig tacaíocht",
     "reportIssueSent": "Seoladh do thuairisc chuig tacaíocht",
     "askForPerson": "Iarr duine",
-    "askForPersonMessage": "Ba mhaith liom labhairt le duine."
+    "askForPersonMessage": "Ba mhaith liom labhairt le duine.",
+    "selectEmoji": "Roghnaigh emoji don fhocal seo",
+    "practiceEmojiChoice": "Rogha emoji",
+    "practiceEmojiAllChosen": "Tá emojis roghnaithe agat cheana féin do na focail seo",
+    "practiceSizeSlider": "Líon na gcleachtaí"
 }

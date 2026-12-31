@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-30 13:46:48.826240",
+    "@@last_modified": "2026-12-30 15:36:12.660447",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "Bwezerani chilankhulo choyambira",
     "selectedLanguageLevel": "Mwasankha mulingo wa chilankhulo {level}",
     "resetLanguageLevel": "Bwezerani mulingo wa chilankhulo",
-    "callTranscriptSharedNotice": "Kuyitana uku kwalembedwa ndipo kwasungidwa. Inu ndi munthu winayo mutha kukuwerenga pambuyo pake.",
     "callTranscriptTitle": "Zolembedwa za kuyitana",
     "callTranscriptLoadFailed": "Zolembedwazo sizinatheke kutsitsa",
     "callTranscriptRetry": "Yesaninso",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "Ntchito iyi yadzaza kale, choncho kuyimba kudakanidwa.",
     "activityCallJoinFailed": "Ntchito ya kuyimba uku sinathe kutsegulidwa, choncho kuyimba kudakanidwa.",
     "activityCallIncoming": "Ntchito: {title}",
-    "activityCallRecordingNotice": "Kuyimba uku kudalembedwa ndikusungidwa mu ntchito. Aliyense mu ntchito, kuphatikizapo aphunzitsi, akhoza kukuwerenga ndikumvetsera.",
     "activityCallSaving": "Kusunga kuyimba kwanu ndikuyang'ana zolinga zanu",
     "activityCallStillSaving": "Kuyimba kwanu kukusungidwabe. Mutha kuchoka; kumaliza kokha.",
     "activityCallPartner": "Imbani",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "Tumizani ku thandizo",
     "reportIssueSent": "Lipoti lanu latumizidwa ku thandizo",
     "askForPerson": "Funsani munthu",
-    "askForPersonMessage": "Ndikufuna kulankhula ndi munthu."
+    "askForPersonMessage": "Ndikufuna kulankhula ndi munthu.",
+    "selectEmoji": "Sankhani emoji ya mawu awa",
+    "practiceEmojiChoice": "Kusankha emoji",
+    "practiceEmojiAllChosen": "Mwasankha kale ma emoji a mawu awa",
+    "practiceSizeSlider": "Chiwerengero cha zochita"
 }

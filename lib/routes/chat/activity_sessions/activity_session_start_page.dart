@@ -119,6 +119,12 @@ class ActivitySessionStartPage extends StatefulWidget {
   /// while its green came from every joined course.
   final bool scopeSessionsToCourse;
 
+  /// Whether the course is still being looked up, so a null [parentId] means
+  /// "not known yet" rather than "none". The page shows at once either way;
+  /// only what depends on the course waits, so a session can't start
+  /// attributed to no course (#10363).
+  final bool parentPending;
+
   const ActivitySessionStartPage({
     super.key,
     required this.activityId,
@@ -126,6 +132,7 @@ class ActivitySessionStartPage extends StatefulWidget {
     this.roomId,
     this.launch = false,
     this.scopeSessionsToCourse = false,
+    this.parentPending = false,
   });
 
   @override
@@ -148,6 +155,11 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// or failed. [_summariesLoading] can't say: discovery may have cached this
   /// activity's sessions without the one the learner is invited to.
   bool _sessionReadEnded = false;
+
+  /// The page's read of its plan has not ended. The plan may be on screen
+  /// already, from the copy on the device, but its uploaded pictures may have
+  /// no address yet.
+  bool planReadPending = false;
 
   Object? error;
 
@@ -174,6 +186,9 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// The learner's saved sessions of this activity outside the course in
   /// context (#9559), for the finished view's "Other courses".
   Map<String, RoomSummaryResponse> _otherCompletedSessions = const {};
+
+  /// The ones among [_otherCompletedSessions] still being read.
+  final Set<String> _otherCompletedBeingRead = {};
 
   bool showInstructions = false;
 
@@ -312,12 +327,20 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       _load();
       _syncTutorialRegistration();
       _subscribeTutorialRoomState();
+    } else if (_scopeId(oldWidget) != _scopeId(widget)) {
+      // The sessions on the page are the other scope's.
+      setState(_initSummariesFromCache);
+      unawaited(_loadSummary());
     }
     // Unconditional: the launch flag alone flips [_sessionState] to role
     // selection with no id change, and narrow layouts publish no focus token
     // that would otherwise re-ask.
     _maybeStartStartPageTutorials();
   }
+
+  /// The course that scopes [page]'s join list, by id ([_sessionScope]).
+  static String? _scopeId(ActivitySessionStartPage page) =>
+      page.scopeSessionsToCourse ? page.parentId : null;
 
   /// A page taken out of the tree is cut off from its ancestors while
   /// [mounted] still says true, so it stops hearing the map's reads until it
@@ -418,12 +441,14 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
         : _roomSummariesModel.getRoomSummary(roomId)?.goalXp ?? kGoalXp;
   }
 
-  /// The preview hasn't said yet whether this learner's invite still has a
-  /// seat, so the page can't offer one.
-  bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
+  /// A new session can't be made yet: its course isn't known, or the plan's
+  /// pictures have no address, one of which becomes the session's avatar.
+  bool get awaitingLaunch =>
+      widget.roomId == null && (widget.parentPending || planReadPending);
 
-  /// The preview hasn't said yet whether the session a ping, a push or a
-  /// link led to can still be joined, so the page can't offer a seat in it.
+  /// The preview hasn't said yet which seats are taken in the session a ping,
+  /// a push or a link led to, or whether it can still be joined, so the page
+  /// can't offer a seat in it. A member's seats come from the room instead.
   bool get awaitingLinkedSession =>
       widget.roomId != null &&
       activityRoom?.membership != Membership.join &&
@@ -485,27 +510,42 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
         activity?.versionId == pinned;
   }
 
+  /// The plan this page can show before its read: the one on screen when it
+  /// is still the right one, else the copy on the device. A session's must be
+  /// the version it is pinned to, since role ids differ between versions and
+  /// another's would show taken roles as open (#8213). So a session whose
+  /// version isn't known here waits for the read.
+  ActivityPlanModel? get _planOnDevice {
+    if (_showsSessionPlan) return activity;
+    final pinned = activityRoom?.pinnedActivityVersionId;
+    if (widget.roomId != null && pinned == null) return null;
+    final repo = ActivityPlanRepo.instance;
+    if (repo.isKnownRemoved(widget.activityId)) return null;
+    return repo.cachedPlan(widget.activityId, version: pinned);
+  }
+
   Future<void> _load() async {
     final activityId = widget.activityId;
     final roomId = widget.roomId;
-    final keepsPlan = _showsSessionPlan;
+    final planOnDevice = _planOnDevice;
     _translationReread?.cancel();
     _translationReread = null;
+    setState(() {
+      activity = planOnDevice ?? activity;
+      loading = planOnDevice == null;
+      planReadPending = true;
+      error = null;
+      activityRemoved = false;
+    });
+    // Beside the activity's read, which it needs nothing from. Never awaited,
+    // so a slow or stalled read of the sessions cannot block the
+    // activity-or-error render (#7085, #7159).
+    unawaited(_loadSummary());
     try {
-      setState(() {
-        loading = !keepsPlan;
-        error = null;
-        activityRemoved = false;
-      });
-      // Gate `loading` on the bounded activity fetch ALONE, so the page always
-      // resolves to the activity or the not-found error. The room summaries are
-      // non-essential to that render and their fetch can stall, so they load as
-      // a self-catching side-effect (below) that must never wedge the spinner
-      // (#7085, #7159).
       await _loadActivity();
     } catch (e, s) {
-      // A plan kept on screen is still good when its re-read fails.
-      if (_stillShows(activityId, roomId) && !keepsPlan) error = e;
+      // A plan already on screen is still good when its read fails.
+      if (_stillShows(activityId, roomId) && planOnDevice == null) error = e;
       ErrorHandler.logError(
         e: e,
         s: s,
@@ -517,11 +557,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
       );
     }
     if (!_stillShows(activityId, roomId)) return;
-    setState(() => loading = false);
-    // Refresh summary-derived UI (member counts, role availability) when it
-    // lands; never awaited, so a slow or stalled summary fetch cannot block the
-    // activity-or-error render.
-    unawaited(_loadSummary());
+    setState(() {
+      loading = false;
+      planReadPending = false;
+    });
+    // Some saved sessions are known to be in the learner's language only by
+    // their plan, so ones the sessions' read passed over may count now.
+    if (_sessionReadEnded) unawaited(_loadOtherCompletedSessions());
     _maybeStartStartPageTutorials();
   }
 
@@ -550,6 +592,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
         _maybeStartStartPageTutorials();
       }
     }
+    await _loadOtherCompletedSessions();
   }
 
   /// Re-reads this activity's sessions now and returns them. Unlike
@@ -592,17 +635,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
           .map((r) => r.id),
     };
 
-    // The learner's own saved sessions of this activity, in any course or
-    // none: the finished view lists the ones outside the course in context
-    // under "Other courses", since the total over it counts them (#9559).
-    final savedIds = <String>{
-      for (final room
-          in client.savedSessionsByActivity[activityId] ?? const <Room>[])
-        room.id,
-    };
-
-    if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty && savedIds.isEmpty) {
-      if (mounted) setState(() => _summariesLoading = false);
+    if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _summariesLoading = false;
+          _sessionReadEnded = true;
+        });
+      }
       return _roomSummariesModel;
     }
     final l1Code = MatrixState.pangeaController.userController.userL1Code;
@@ -646,12 +685,6 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
                 course: _sessionScope,
               ) ??
               const <String, RoomSummaryResponse>{};
-    final otherSaved = await _loadOtherSavedSessions(
-      savedIds: savedIds,
-      known: {...results[0], ...results[1]},
-      inScope: {...courseSessions.keys, ...results[1].keys},
-      l1Code: l1Code,
-    );
     final summaries = ActivitySessionSummariesModel(
       client.openToInvitees({...courseSessions, ...results[1]}),
       activityId: activityId,
@@ -659,7 +692,6 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     if (!_stillShows(activityId, roomId)) return summaries;
     setState(() {
       _roomSummariesModel = summaries;
-      _otherCompletedSessions = otherSaved;
       _summariesLoading = false;
       _sessionReadEnded = true;
     });
@@ -669,38 +701,66 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     return summaries;
   }
 
-  /// The learner's saved sessions of this activity that the page's own
-  /// list leaves out — played in another course, or in none — read from
-  /// [known] where the course read already has them, else in one batched
-  /// read. Best-effort: a failed read lists none of them (the total over the
-  /// view still counts them).
-  Future<Map<String, RoomSummaryResponse>> _loadOtherSavedSessions({
-    required Set<String> savedIds,
-    required Map<String, RoomSummaryResponse> known,
-    required Set<String> inScope,
-    required String? l1Code,
-  }) async {
-    final otherIds = savedIds.difference(inScope);
-    if (otherIds.isEmpty) return const {};
-    final missing = otherIds.difference(known.keys.toSet());
-    var fetched = const <String, RoomSummaryResponse>{};
-    if (missing.isNotEmpty) {
-      try {
-        fetched = await Matrix.of(context).client
-            .loadRoomSummaries(missing.toList(), l1Code: l1Code)
-            .timeoutNamed(
-              const Duration(seconds: 30),
-              'loadRoomSummaries: other courses\' sessions',
-            );
-      } catch (e, s) {
-        ErrorHandler.logError(
-          e: e,
-          s: s,
-          data: {"activityId": widget.activityId},
-        );
-      }
+  /// Reads the learner's own saved sessions of this activity that the page's
+  /// list leaves out: played in another course, or in none. The finished view
+  /// lists them under "Other courses", since the total over it counts them
+  /// (#9559). Nothing else waits for them, so they are read once the page's
+  /// own sessions are in, and only the ones that read didn't come across.
+  Future<void> _loadOtherCompletedSessions() async {
+    if (!mounted) return;
+    final activityId = widget.activityId;
+    final saved = Matrix.of(context).client.savedSessionsByActivity[activityId];
+    final discovered =
+        DiscoveredSessionsCache.instance.forActivity(activityId) ?? const {};
+    final others = {
+      for (final room in saved ?? const <Room>[])
+        if (_roomSummariesModel.getRoomSummary(room.id) == null &&
+            !_otherCompletedSessions.containsKey(room.id) &&
+            !_otherCompletedBeingRead.contains(room.id))
+          room.id,
+    };
+    if (others.isEmpty) return;
+    final unread = others.difference(discovered.keys.toSet());
+    setState(() {
+      _otherCompletedSessions = {
+        ..._otherCompletedSessions,
+        for (final id in others) id: ?discovered[id],
+      };
+      _otherCompletedBeingRead.addAll(unread);
+    });
+    if (unread.isEmpty) return;
+    final read = await _loadSavedSessions(unread);
+    if (!mounted || widget.activityId != activityId) return;
+    setState(() {
+      _otherCompletedSessions = {..._otherCompletedSessions, ...read};
+      _otherCompletedBeingRead.removeAll(unread);
+    });
+  }
+
+  /// The learner's saved sessions [roomIds], in one batched read.
+  /// Best-effort: a failed read lists none of them (the total over the
+  /// finished view still counts them).
+  Future<Map<String, RoomSummaryResponse>> _loadSavedSessions(
+    Set<String> roomIds,
+  ) async {
+    try {
+      return await Matrix.of(context).client
+          .loadRoomSummaries(
+            roomIds.toList(),
+            l1Code: MatrixState.pangeaController.userController.userL1Code,
+          )
+          .timeoutNamed(
+            const Duration(seconds: 30),
+            'loadRoomSummaries: other courses\' sessions',
+          );
+    } catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {"activityId": widget.activityId},
+      );
+      return const {};
     }
-    return {for (final id in otherIds) id: ?(known[id] ?? fetched[id])};
   }
 
   Future<void> _loadActivity() async {
@@ -1230,7 +1290,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
           activity: activity,
           activityId: widget.activityId,
           summaries: _roomSummariesModel,
-          otherCompletedSessions: _otherCompletedSessions,
+          otherCompletedSessions: {
+            // Less any the page's own list has since come to hold.
+            for (final other in _otherCompletedSessions.entries)
+              if (_roomSummariesModel.getRoomSummary(other.key) == null)
+                other.key: other.value,
+          },
+          otherCompletedLoading: _otherCompletedBeingRead.isNotEmpty,
           summariesLoading: _summariesLoading,
           scrollController: scrollController,
           controller: this,

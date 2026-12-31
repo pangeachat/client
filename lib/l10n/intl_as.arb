@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-30 13:46:37.803914",
+    "@@last_modified": "2026-12-30 15:36:06.037367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2157,7 +2157,6 @@
     "resetBaseLanguage": "মূল ভাষা পুনৰ নিৰ্ধাৰণ কৰক",
     "selectedLanguageLevel": "ভাষাৰ স্তৰ হিচাপে {level} বাছনি কৰা হৈছে",
     "resetLanguageLevel": "ভাষাৰ স্তৰ পুনৰ নিৰ্ধাৰণ কৰক",
-    "callTranscriptSharedNotice": "এই কলটো লিপিবদ্ধ কৰা হৈছে আৰু সংৰক্ষণ কৰা হৈছে। আপুনি আৰু আনজনে পিছত ইয়াক পঢ়িব পাৰিব।",
     "callTranscriptTitle": "কলৰ ট্ৰান্সক্ৰিপ্ট",
     "callTranscriptLoadFailed": "ট্ৰান্সক্ৰিপ্ট লোড কৰিব পৰা নগ'ল",
     "callTranscriptRetry": "পুনৰ চেষ্টা কৰক",
@@ -2525,7 +2524,6 @@
     "activityCallFull": "এই কাৰ্যকলাপটো ইতিমধ্যে পূৰ্ণ হৈ আছে, সেয়েহে কলটো নাকচ কৰা হৈছিল।",
     "activityCallJoinFailed": "এই কলটোৰ বাবে কাৰ্যকলাপটো খুলিব পৰা নগ'ল, সেয়েহে কলটো নাকচ কৰা হৈছিল।",
     "activityCallIncoming": "কাৰ্যকলাপ: {title}",
-    "activityCallRecordingNotice": "এই কলটো ট্ৰান্সক্ৰাইব কৰা হৈছে আৰু কাৰ্যকলাপত সংৰক্ষণ কৰা হৈছে। শিক্ষককে ধৰি কাৰ্যকলাপত থকা সকলোৱে ইয়াক পঢ়িব আৰু শুনিব পাৰিব।",
     "activityCallSaving": "আপোনাৰ কল সংৰক্ষণ কৰা হৈছে আৰু আপোনাৰ লক্ষ্যসমূহ পৰীক্ষা কৰা হৈছে",
     "activityCallStillSaving": "আপোনাৰ কলটো এতিয়াও সংৰক্ষণ কৰা হৈ আছে। আপুনি এতিয়া যাব পাৰে; ই নিজে নিজে শেষ হ'ব।",
     "activityCallPartner": "কল",
@@ -2776,5 +2774,9 @@
     "reportIssueSend": "সমৰ্থনলৈ পঠিয়াওক",
     "reportIssueSent": "আপোনাৰ ৰিপ'ৰ্ট সমৰ্থনলৈ পঠিওৱা হ'ল",
     "askForPerson": "এজন ব্যক্তি বিচাৰক",
-    "askForPersonMessage": "মই এজন ব্যক্তিৰ সৈতে কথা পাতিব বিচাৰোঁ।"
+    "askForPersonMessage": "মই এজন ব্যক্তিৰ সৈতে কথা পাতিব বিচাৰোঁ।",
+    "selectEmoji": "এই শব্দটোৰ বাবে এটা ইমোজি বাছনি কৰক",
+    "practiceEmojiChoice": "ইমোজি বাছনি",
+    "practiceEmojiAllChosen": "আপুনি এই শব্দবোৰৰ বাবে ইতিমধ্যে ইমোজি বাছনি কৰিছে",
+    "practiceSizeSlider": "অনুশীলনৰ সংখ্যা"
 }

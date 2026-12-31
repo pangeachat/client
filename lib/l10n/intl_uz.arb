@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-30 13:46:54.851801",
+    "@@last_modified": "2026-12-30 15:36:15.395999",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9503,7 +9503,6 @@
     "resetBaseLanguage": "Asosiy tilni tiklash",
     "selectedLanguageLevel": "Til darajasi sifatida {level} tanlandi",
     "resetLanguageLevel": "Til darajasini tiklash",
-    "callTranscriptSharedNotice": "Bu qo'ng'iroq transkripsiya qilingan va saqlangan. Siz va boshqa shaxs uni keyinroq o'qishingiz mumkin.",
     "callTranscriptTitle": "Qo'ng'iroq transkripti",
     "callTranscriptLoadFailed": "Transkriptni yuklab bo'lmadi",
     "callTranscriptRetry": "Qayta urinish",
@@ -9875,7 +9874,6 @@
     "activityCallFull": "Bu faoliyat allaqachon toʻla, shuning uchun qoʻngʻiroq rad etildi.",
     "activityCallJoinFailed": "Bu qoʻngʻiroq uchun faoliyat ochilmadi, shuning uchun qoʻngʻiroq rad etildi.",
     "activityCallIncoming": "Faoliyat: {title}",
-    "activityCallRecordingNotice": "Bu qoʻngʻiroq transkript qilinadi va faoliyatda saqlanadi. Faoliyatdagi hamma, shu jumladan oʻqituvchilar ham uni oʻqishi va tinglashi mumkin.",
     "activityCallSaving": "Qoʻngʻirogʻingizni saqlash va maqsadlaringizni tekshirish",
     "activityCallStillSaving": "Qoʻngʻirogʻingiz hali ham saqlanmoqda. Siz chiqib ketishingiz mumkin; u oʻz-oʻzidan tugaydi.",
     "activityCallPartner": "Qoʻngʻiroq",
@@ -10126,5 +10124,9 @@
     "reportIssueSend": "Qo'llab-quvvatlash xizmatiga yuborish",
     "reportIssueSent": "Hisobotingiz qo'llab-quvvatlash xizmatiga yuborildi",
     "askForPerson": "Odamni so'rash",
-    "askForPersonMessage": "Men bir kishi bilan gaplashmoqchiman."
+    "askForPersonMessage": "Men bir kishi bilan gaplashmoqchiman.",
+    "selectEmoji": "Bu soʻz uchun emojini tanlang",
+    "practiceEmojiChoice": "Emoji tanlovi",
+    "practiceEmojiAllChosen": "Bu soʻzlar uchun emojilarni allaqachon tanlagansiz",
+    "practiceSizeSlider": "Mashqlar soni"
 }

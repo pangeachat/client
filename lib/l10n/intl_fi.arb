@@ -3483,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-30 13:46:39.829381",
+    "@@last_modified": "2026-12-30 15:36:07.717646",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9536,7 +9536,6 @@
     "resetBaseLanguage": "Nollaa peruskieli",
     "selectedLanguageLevel": "Kielitasoksi valittu {level}",
     "resetLanguageLevel": "Nollaa kielitaso",
-    "callTranscriptSharedNotice": "Tämä puhelu on litteroitu ja tallennettu. Sinä ja toinen henkilö voitte lukea sen jälkeenpäin.",
     "callTranscriptTitle": "Puhelun litterointi",
     "callTranscriptLoadFailed": "Litterointia ei voitu ladata",
     "callTranscriptRetry": "Yritä uudelleen",
@@ -9908,7 +9907,6 @@
     "activityCallFull": "Tämä aktiviteetti on jo täynnä, joten puhelu hylättiin.",
     "activityCallJoinFailed": "Tämän puhelun aktiviteettia ei voitu avata, joten puhelu hylättiin.",
     "activityCallIncoming": "Aktiviteetti: {title}",
-    "activityCallRecordingNotice": "Tämä puhelu litteroidaan ja tallennetaan aktiviteettiin. Kaikki aktiviteetissa olevat, mukaan lukien opettajat, voivat lukea ja kuunnella sen.",
     "activityCallSaving": "Tallennetaan puheluasi ja tarkistetaan tavoitteitasi",
     "activityCallStillSaving": "Puheluasi tallennetaan edelleen. Voit poistua; se valmistuu itsestään.",
     "activityCallPartner": "Puhelu",
@@ -10159,5 +10157,9 @@
     "reportIssueSend": "Lähetä tukeen",
     "reportIssueSent": "Ilmoituksesi lähetettiin tukeen",
     "askForPerson": "Pyydä henkilöä",
-    "askForPersonMessage": "Haluaisin puhua henkilön kanssa."
+    "askForPersonMessage": "Haluaisin puhua henkilön kanssa.",
+    "selectEmoji": "Valitse emoji tälle sanalle",
+    "practiceEmojiChoice": "Emojin valinta",
+    "practiceEmojiAllChosen": "Olet jo valinnut emojit näille sanoille",
+    "practiceSizeSlider": "Harjoitusten määrä"
 }

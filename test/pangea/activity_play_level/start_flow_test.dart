@@ -706,7 +706,7 @@ void main() {
       final course = addCourse();
       await h.openStartPage(tester, twoSeatId, parentId: courseId);
       final l10n = h.l10n(tester);
-      final others = find.text(l10n.playWithOthers);
+      final others = shownText(l10n.playWithOthers);
       await until(tester, () => others.evaluate().isNotEmpty);
       await tapAction(tester, l10n.playWithOthers);
       await tester.ensureVisible(easy);
@@ -735,7 +735,7 @@ void main() {
       };
       await h.openStartPage(tester, twoSeatId, parentId: courseId);
       final l10n = h.l10n(tester);
-      final others = find.text(l10n.playWithOthers);
+      final others = shownText(l10n.playWithOthers);
       await until(tester, () => others.evaluate().isNotEmpty);
       await tapAction(tester, l10n.playWithOthers);
       await tester.ensureVisible(easy);

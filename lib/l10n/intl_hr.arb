@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-30 13:46:41.442859",
+    "@@last_modified": "2026-12-30 15:36:08.621953",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "resetBaseLanguage": "Poništi osnovni jezik",
     "selectedLanguageLevel": "Odabrana razina jezika: {level}",
     "resetLanguageLevel": "Poništi razinu jezika",
-    "callTranscriptSharedNotice": "Ovaj je poziv transkribiran i spremljen. Vi i druga osoba možete ga pročitati poslije.",
     "callTranscriptTitle": "Transkript poziva",
     "callTranscriptLoadFailed": "Učitavanje transkripta nije uspjelo",
     "callTranscriptRetry": "Pokušaj ponovo",
@@ -10304,7 +10303,6 @@
     "activityCallFull": "Ova aktivnost je već puna, tako da je poziv odbijen.",
     "activityCallJoinFailed": "Aktivnost za ovaj poziv nije se mogla otvoriti, tako da je poziv odbijen.",
     "activityCallIncoming": "Aktivnost: {title}",
-    "activityCallRecordingNotice": "Ovaj poziv je transkribiran i spremljen u aktivnosti. Svi u aktivnosti, uključujući učitelje, mogu ga pročitati i poslušati.",
     "activityCallSaving": "Spremanje poziva i provjera vaših ciljeva",
     "activityCallStillSaving": "Vaš poziv se još uvijek sprema. Možete otići; završit će sam od sebe.",
     "activityCallPartner": "Poziv",
@@ -10555,5 +10553,9 @@
     "reportIssueSend": "Pošalji podršci",
     "reportIssueSent": "Vaše izvješće je poslano podršci",
     "askForPerson": "Zatraži osobu",
-    "askForPersonMessage": "Želio/željela bih razgovarati s osobom."
+    "askForPersonMessage": "Želio/željela bih razgovarati s osobom.",
+    "selectEmoji": "Odaberite emoji za ovu riječ",
+    "practiceEmojiChoice": "Odabir emojija",
+    "practiceEmojiAllChosen": "Već ste odabrali emojije za ove riječi",
+    "practiceSizeSlider": "Broj vježbi"
 }

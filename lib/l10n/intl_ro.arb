@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-30 13:46:49.905873",
+    "@@last_modified": "2026-12-30 15:36:13.431808",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10225,7 +10225,6 @@
     "resetBaseLanguage": "Resetare limbă de bază",
     "selectedLanguageLevel": "Nivel de limbă selectat: {level}",
     "resetLanguageLevel": "Resetare nivel de limbă",
-    "callTranscriptSharedNotice": "Acest apel este transcris și salvat. Tu și cealaltă persoană îl puteți citi ulterior.",
     "callTranscriptTitle": "Transcrierea apelului",
     "callTranscriptLoadFailed": "Transcrierea nu a putut fi încărcată",
     "callTranscriptRetry": "Reîncercați",
@@ -10597,7 +10596,6 @@
     "activityCallFull": "Această activitate este deja plină, așa că apelul a fost refuzat.",
     "activityCallJoinFailed": "Activitatea pentru acest apel nu a putut fi deschisă, așa că apelul a fost refuzat.",
     "activityCallIncoming": "Activitate: {title}",
-    "activityCallRecordingNotice": "Acest apel este transcris și salvat în activitate. Toți participanții la activitate, inclusiv profesorii, îl pot citi și asculta.",
     "activityCallSaving": "Se salvează apelul și se verifică obiectivele",
     "activityCallStillSaving": "Apelul tău este încă în curs de salvare. Poți pleca; se va finaliza singur.",
     "activityCallPartner": "Apel",
@@ -10848,5 +10846,9 @@
     "reportIssueSend": "Trimite la asistență",
     "reportIssueSent": "Raportul tău a fost trimis la asistență",
     "askForPerson": "Cere o persoană",
-    "askForPersonMessage": "Aș dori să vorbesc cu o persoană."
+    "askForPersonMessage": "Aș dori să vorbesc cu o persoană.",
+    "selectEmoji": "Alege un emoji pentru acest cuvânt",
+    "practiceEmojiChoice": "Alegere emoji",
+    "practiceEmojiAllChosen": "Ai ales deja emoji-uri pentru aceste cuvinte",
+    "practiceSizeSlider": "Număr de exerciții"
 }
