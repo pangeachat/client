@@ -3,11 +3,14 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_button_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_section_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/emoji_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/meaning_choice_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -214,6 +217,65 @@ void main() {
       );
       expect(find.byIcon(Icons.check_circle), findsNothing);
       semantics.dispose();
+    });
+
+    testWidgets('the mark on a chip sits clear of its edge and its text', (
+      tester,
+    ) async {
+      await pumpCard(tester, isSelected: true, shrinkWrap: true);
+      final card = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(GameChoiceCard),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      final mark = tester.getRect(find.byIcon(Icons.cancel));
+      expect(card.right - mark.right, 4.0);
+      expect(mark.top - card.top, 4.0);
+      expect(mark.left, greaterThanOrEqualTo(card.right - 16.0));
+    });
+
+    testWidgets('the mark mirrors the emoji at the other end of the card', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: l10n,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: MeaningChoiceCard(
+              choiceId: ConstructIdentifier(
+                lemma: 'aceptar',
+                type: ConstructTypeEnum.vocab,
+                category: 'verb',
+              ).string,
+              targetId: 'mirror',
+              displayText: 'accept',
+              emoji: '✅',
+              onPressed: () {},
+              isCorrect: false,
+              height: 60.0,
+              isSelected: true,
+            ),
+          ),
+        ),
+      );
+      final card = tester.getRect(find.byType(GameChoiceCard));
+      final emoji = tester.getRect(find.text('✅'));
+      final mark = tester.getRect(find.byIcon(Icons.cancel));
+      expect(
+        card.right - mark.center.dx,
+        moreOrLessEquals(emoji.center.dx - card.left, epsilon: 0.5),
+      );
+      expect(mark.center.dy, moreOrLessEquals(card.center.dy, epsilon: 0.5));
+      // The circle is 20 of the icon's 24, and an emoji 1.15 of its font size.
+      expect(mark.width * 20 / 24, moreOrLessEquals(19.2 * 1.15, epsilon: 0.1));
+      expect(
+        tester.getRect(find.text('aceptar')).right,
+        lessThanOrEqualTo(mark.left + mark.width * 2 / 24),
+      );
     });
 
     testWidgets('the hint button is named, says whether the hint is showing, '

@@ -15,6 +15,24 @@ class AnalyticsPracticeUiController {
   static String getChoiceTargetId(String choiceId, ConstructTypeEnum type) =>
       '${type.name}-choice-card-${choiceId.replaceAll(' ', '_')}';
 
+  /// Give a picked choice its XP once its card has turned over ([wait]), so
+  /// the XP lands on the answer and its work does not make the flip stutter
+  /// (Will, 2026-12-31). The learner can leave meanwhile: the answer still
+  /// earns, but a session it is no longer on does not count it. Returns
+  /// whether the session is still on the exercise.
+  static Future<bool> awardAnswer({
+    required Duration wait,
+    required bool Function() isStillOn,
+    required void Function() addToSession,
+    required Future<void> Function() record,
+  }) async {
+    if (wait > Duration.zero) await Future.delayed(wait);
+    final stillOn = isStillOn();
+    if (stillOn) addToSession();
+    await record();
+    return stillOn;
+  }
+
   /// The finished session's XP figure.
   static String earnedXpTargetId(ConstructTypeEnum type) =>
       '${type.name}-practice-earned-xp';

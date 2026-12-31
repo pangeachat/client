@@ -22,6 +22,9 @@ class ListeningTranscript extends StatelessWidget {
   /// ([ExampleMessageWords.highlightWords]).
   final Set<String> answerWords;
 
+  /// See [ExampleMessageWords.holdsRoom].
+  final bool holdsRoom;
+
   const ListeningTranscript({
     super.key,
     required this.example,
@@ -30,6 +33,7 @@ class ListeningTranscript extends StatelessWidget {
     required this.showHint,
     required this.textColor,
     required this.answerWords,
+    this.holdsRoom = false,
   });
 
   @override
@@ -82,6 +86,7 @@ class ListeningTranscript extends StatelessWidget {
             langCode: langCode,
             wordHelp: true,
             highlightWords: answerWords,
+            holdsRoom: holdsRoom,
             style: textStyle,
           ),
           if (translation.isNotEmpty)

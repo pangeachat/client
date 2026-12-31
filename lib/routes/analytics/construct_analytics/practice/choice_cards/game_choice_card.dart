@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
@@ -27,6 +29,12 @@ class GameChoiceCard extends StatefulWidget {
   /// it by [isCorrect].
   final Color? pickedFill;
 
+  /// The width of the space at a full-width card's end that the right or wrong
+  /// mark is centred in, and how wide the mark looks. A card that starts with
+  /// an emoji or icon gives that one's, so the two ends mirror each other.
+  final double? markSlot;
+  final double markSize;
+
   const GameChoiceCard({
     required this.child,
     required this.onPressed,
@@ -39,6 +47,8 @@ class GameChoiceCard extends StatefulWidget {
     this.shrinkWrap = false,
     this.isSelected = false,
     this.pickedFill,
+    this.markSlot,
+    this.markSize = 22.0,
     super.key,
   });
 
@@ -62,7 +72,15 @@ class GameChoiceCard extends StatefulWidget {
 
   /// What a full-width card's content leaves free at its end, where the right
   /// or wrong mark appears without moving it.
-  static const double markRoom = 28.0;
+  static double markRoom({required double slot, double size = 22.0}) =>
+      (slot + size) / 2 + 4.0;
+
+  /// Half a flip, down to flat, and the whole of it, over and back up.
+  static const Duration halfFlip = Duration(milliseconds: 220);
+  static const Duration flip = Duration(milliseconds: 440);
+
+  /// The width of the space a card's emoji is centred in at its start.
+  static double emojiSlot(double height) => height * .7;
 
   @override
   State<GameChoiceCard> createState() => _GameChoiceCardState();
@@ -87,7 +105,7 @@ class _GameChoiceCardState extends State<GameChoiceCard>
     super.initState();
 
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 220),
+      duration: GameChoiceCard.halfFlip,
       vsync: this,
     );
 
@@ -143,6 +161,7 @@ class _GameChoiceCardState extends State<GameChoiceCard>
         widget.pickedFill ??
         GameChoiceCard.answerFill(theme, isCorrect: widget.isCorrect);
 
+    final markSlot = widget.markSlot ?? GameChoiceCard.emojiSlot(widget.height);
     final answered = _clicked || _revealed;
     // Said and drawn, so right or wrong is not left to the colour. Not where
     // no choice is right or wrong.
@@ -205,6 +224,8 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                               shrinkWrap: widget.shrinkWrap,
                               focused: _focused,
                               mark: mark,
+                              markSlot: markSlot,
+                              markSize: widget.markSize,
                               child: Opacity(
                                 opacity: showContent ? 1 : 0,
                                 child: _revealed
@@ -223,6 +244,8 @@ class _GameChoiceCardState extends State<GameChoiceCard>
                         shrinkWrap: widget.shrinkWrap,
                         focused: _focused,
                         mark: mark,
+                        markSlot: markSlot,
+                        markSize: widget.markSize,
                         child: widget.child,
                       ),
               ),
@@ -243,11 +266,15 @@ class _CardContainer extends StatelessWidget {
 
   /// Whether to mark the card right or wrong; null for neither.
   final bool? mark;
+  final double markSlot;
+  final double markSize;
 
   const _CardContainer({
     required this.height,
     required this.fill,
     required this.child,
+    required this.markSlot,
+    required this.markSize,
     this.shrinkWrap = false,
     this.focused = false,
     this.mark,
@@ -285,15 +312,20 @@ class _CardContainer extends StatelessWidget {
         card,
         if (mark != null)
           PositionedDirectional(
-            top: shrinkWrap ? 1.0 : 0.0,
+            top: shrinkWrap ? 4.0 : 0.0,
             bottom: shrinkWrap ? null : 0.0,
-            end: shrinkWrap ? 1.0 : 4.0,
-            child: Icon(
-              mark ? Icons.check_circle : Icons.cancel,
-              size: shrinkWrap ? 14.0 : 20.0,
-              color: mark
-                  ? theme.pangea.successGraphic
-                  : theme.pangea.errorGraphic,
+            end: shrinkWrap ? 4.0 : 0.0,
+            width: shrinkWrap ? null : markSlot,
+            child: Center(
+              widthFactor: shrinkWrap ? 1.0 : null,
+              child: Icon(
+                mark ? Icons.check_circle : Icons.cancel,
+                // The circle fills 20 of the icon's 24.
+                size: shrinkWrap ? 12.0 : math.min(markSize, markSlot) * 1.2,
+                color: mark
+                    ? theme.pangea.successGraphic
+                    : theme.pangea.errorGraphic,
+              ),
             ),
           ),
       ],

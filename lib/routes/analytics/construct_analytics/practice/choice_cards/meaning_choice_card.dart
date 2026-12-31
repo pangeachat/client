@@ -39,6 +39,10 @@ class MeaningChoiceCard extends StatelessWidget {
         (Theme.of(context).textTheme.titleMedium?.fontSize ?? 16) *
         (height / 72.0).clamp(1.0, 1.4);
     final emojiSize = baseTextSize * 1.2;
+    final slot = GameChoiceCard.emojiSlot(height);
+    // An emoji is drawn a little wider than its font size.
+    final markSize = MediaQuery.textScalerOf(context).scale(emojiSize) * 1.15;
+    final markRoom = GameChoiceCard.markRoom(slot: slot, size: markSize);
     final emoji = this.emoji;
     final lemma = ConstructIdentifier.fromString(choiceId)!.lemma;
 
@@ -50,13 +54,15 @@ class MeaningChoiceCard extends StatelessWidget {
       height: height,
       isEnabled: isEnabled,
       isSelected: isSelected,
+      markSlot: slot,
+      markSize: markSize,
       altChild: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // Kept when there is no emoji, so every choice's text starts at the
           // same place instead of against the card's edge.
           SizedBox(
-            width: height * .7,
+            width: slot,
             height: height,
             child: emoji == null || emoji.isEmpty
                 ? null
@@ -83,7 +89,7 @@ class MeaningChoiceCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: GameChoiceCard.markRoom),
+          SizedBox(width: markRoom),
         ],
       ),
       child: Row(
@@ -92,7 +98,7 @@ class MeaningChoiceCard extends StatelessWidget {
           // Kept when there is no emoji, so every choice's text starts at the
           // same place instead of against the card's edge.
           SizedBox(
-            width: height * .7,
+            width: slot,
             height: height,
             child: emoji == null || emoji.isEmpty
                 ? null
@@ -109,7 +115,7 @@ class MeaningChoiceCard extends StatelessWidget {
               style: TextStyle(fontSize: baseTextSize),
             ),
           ),
-          const SizedBox(width: GameChoiceCard.markRoom),
+          SizedBox(width: markRoom),
         ],
       ),
     );

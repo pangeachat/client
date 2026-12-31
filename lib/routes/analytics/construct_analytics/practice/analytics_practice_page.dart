@@ -26,6 +26,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
@@ -591,17 +592,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       }
       if (!pick.earns) uses = const [];
     }
-    session.submitAnswer(uses);
-    await _analyticsController.addCompletedExerciseAnalytics(
-      uses,
-      AnalyticsPracticeUiController.getChoiceTargetId(
-        choiceContent,
-        widget.type,
-      ),
-      _l2!.langCodeShort,
-    );
-
     final isComplete = notifier.exerciseComplete(exercise);
+    final language = _l2!.langCodeShort;
 
     // Every tap speaks the word it landed on. The audio exercise takes one tap
     // per word it heard, and the tap that finishes it is a word tap like the
@@ -617,17 +609,34 @@ class AnalyticsPracticeState extends State<AnalyticsPractice> {
       AnalyticsPracticeUiController.playChoiceAudio(
         exercise,
         choiceContent,
-        _l2!.langCodeShort,
+        language,
       );
     }
 
-    if (!isComplete) return;
+    if (isComplete) _playExerciseAudio(exercise);
 
-    _playExerciseAudio(exercise);
+    // Only a meaning choice turns over.
+    final flip = exercise is VocabMeaningPracticeExerciseModel
+        ? GameChoiceCard.flip
+        : Duration.zero;
+    final stillOn = await AnalyticsPracticeUiController.awardAnswer(
+      wait: flip,
+      isStillOn: () => _holderState.isStillOn(exercise),
+      addToSession: () => session.submitAnswer(uses),
+      record: () => _analyticsController.addCompletedExerciseAnalytics(
+        uses,
+        AnalyticsPracticeUiController.getChoiceTargetId(
+          choiceContent,
+          widget.type,
+        ),
+        language,
+      ),
+    );
 
-    if (_autoLaunchNextExercise(exercise)) {
+    if (stillOn && isComplete && _autoLaunchNextExercise(exercise)) {
+      // The flip is part of the hold, so it does not slow the session.
       await Future.delayed(
-        AnalyticsPracticeConstants.correctAnswerHold,
+        AnalyticsPracticeConstants.correctAnswerHold - flip,
         startNextExercise,
       );
     }

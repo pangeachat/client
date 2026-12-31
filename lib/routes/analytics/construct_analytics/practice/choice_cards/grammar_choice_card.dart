@@ -53,6 +53,8 @@ class GrammarChoiceCard extends StatelessWidget {
       height: height,
       isEnabled: enabled,
       isSelected: isSelected,
+      markSlot: height,
+      markSize: emojiSize,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -75,7 +77,9 @@ class GrammarChoiceCard extends StatelessWidget {
               style: TextStyle(fontSize: baseTextSize),
             ),
           ),
-          const SizedBox(width: GameChoiceCard.markRoom),
+          SizedBox(
+            width: GameChoiceCard.markRoom(slot: height, size: emojiSize),
+          ),
         ],
       ),
     );

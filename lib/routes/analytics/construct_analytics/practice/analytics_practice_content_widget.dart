@@ -20,6 +20,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 @visibleForTesting
 const exampleMessageSlotKey = ValueKey('practice_example_message_slot');
 
+/// The unseen copy of a listening item's answered message.
+@visibleForTesting
+const listeningRoomKey = ValueKey('practice_listening_room');
+
 class AnalyticsPracticeExerciseContent extends StatelessWidget {
   final MultipleChoicePracticeExerciseModel analyticsPracticeExercise;
 
@@ -79,18 +83,30 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       // The message drawn as the chat draws a voice message: who sent it,
       // and the player in the bubble. Its words, which would give the answer
       // away, join the bubble under the player once the item is answered.
-      VocabAudioPracticeExerciseModel() => ExampleMessageBubble(
-        source: exercise.exampleMessage.source,
-        builder: (context, textColor) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          // The player is usually wider than the transcript, which then
-          // starts at the side its language reads from.
-          textDirection: exampleTextDirection(exercise.langCode),
-          children: [
-            SizedBox(
-              height: 60.0,
-              child: AudioPlayerWidget(
+      // An unseen copy of the answered message holds its room from the start,
+      // so the transcript moves nothing else on the page (Will, 2026-12-31).
+      VocabAudioPracticeExerciseModel() => Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          Visibility(
+            key: listeningRoomKey,
+            visible: false,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: ExcludeFocus(
+              child: _listeningMessage(
+                exercise,
+                player: (_) => const SizedBox.shrink(),
+                transcript: (textColor) =>
+                    _transcript(exercise, textColor, holdsRoom: true),
+              ),
+            ),
+          ),
+          _listeningMessage(
+            exercise,
+            player: (textColor) => Builder(
+              builder: (context) => AudioPlayerWidget(
                 null,
                 key: ValueKey('audio_${exercise.eventId}'),
                 color: textColor,
@@ -106,25 +122,15 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                 playbackSpeedController: playbackSpeedController,
               ),
             ),
-            AnimatedSize(
+            transcript: (textColor) => AnimatedSize(
               duration: FluffyThemes.animationDuration,
               alignment: Alignment.topCenter,
               child: isComplete
-                  ? ListeningTranscript(
-                      example: exercise.exampleMessage,
-                      langCode: exercise.langCode,
-                      translation: audioTranslation ?? '',
-                      showHint: showHint,
-                      textColor: textColor,
-                      answerWords: {
-                        for (final token in exercise.tokens)
-                          token.text.content.toLowerCase(),
-                      },
-                    )
+                  ? _transcript(exercise, textColor)
                   : const SizedBox(width: 0),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       // The example message scales with the device text size, so the slot it
       // sits in has to grow with it — a fixed 100 clips the bubble outright at
@@ -156,4 +162,39 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       ),
     };
   }
+
+  Widget _listeningMessage(
+    VocabAudioPracticeExerciseModel exercise, {
+    required Widget Function(Color textColor) player,
+    required Widget Function(Color textColor) transcript,
+  }) => ExampleMessageBubble(
+    source: exercise.exampleMessage.source,
+    builder: (context, textColor) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      // The player is usually wider than the transcript, which then
+      // starts at the side its language reads from.
+      textDirection: exampleTextDirection(exercise.langCode),
+      children: [
+        SizedBox(height: 60.0, child: player(textColor)),
+        transcript(textColor),
+      ],
+    ),
+  );
+
+  Widget _transcript(
+    VocabAudioPracticeExerciseModel exercise,
+    Color textColor, {
+    bool holdsRoom = false,
+  }) => ListeningTranscript(
+    example: exercise.exampleMessage,
+    langCode: exercise.langCode,
+    translation: audioTranslation ?? '',
+    showHint: showHint,
+    textColor: textColor,
+    answerWords: {
+      for (final token in exercise.tokens) token.text.content.toLowerCase(),
+    },
+    holdsRoom: holdsRoom,
+  );
 }

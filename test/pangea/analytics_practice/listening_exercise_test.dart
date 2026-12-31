@@ -209,7 +209,7 @@ void main() {
         senderId: senderId,
       );
 
-      final avatar = find.byType(Avatar);
+      final avatar = _seen(find.byType(Avatar));
       expect(tester.widget<Avatar>(avatar).userId, senderId);
       final avatarRect = tester.getRect(avatar);
       final player = tester.getRect(find.byType(AudioPlayerWidget));
@@ -300,14 +300,36 @@ void main() {
       'translation in italics', (tester) async {
     await pumpListening(tester, client: client, store: store);
     await showTranscriptions(tester);
-    expect(find.text(messageTranscription), findsNothing);
+    expect(_seen(find.text(messageTranscription)), findsNothing);
     await answerAll(tester);
 
     FontStyle? styleOf(String text) =>
-        tester.widget<Text>(find.text(text)).style!.fontStyle;
+        tester.widget<Text>(_seen(find.text(text))).style!.fontStyle;
     expect(styleOf(messageTranscription), isNot(FontStyle.italic));
     expect(styleOf(messageTranslation), FontStyle.italic);
   });
+
+  for (final size in const [Size(360, 740), Size(700, 900)]) {
+    testWidgets('answering moves nothing on the page at $size', (tester) async {
+      await pumpListening(tester, client: client, store: store, size: size);
+      List<Offset> places() => [
+        tester.getTopLeft(find.byType(AudioPlayerWidget)),
+        for (final word in listeningWords.keys)
+          tester.getTopLeft(_choice(word)),
+        tester.getTopLeft(find.text('Show transcriptions')),
+      ];
+      final before = places();
+      for (final token in _tokens) {
+        await tester.tap(_choice(token.text.content));
+      }
+      // While the bubble grows, and after.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(places(), before);
+      }
+      expect(find.text(messageTranslation).hitTestable(), findsOneWidget);
+    });
+  }
 
   testWidgets('an answered item starts its transcript at the side its '
       'language reads from, beside the wider player', (tester) async {
@@ -316,7 +338,7 @@ void main() {
       await pumpListening(tester, client: client, store: store);
       await answerAll(tester);
       return (
-        tester.getRect(find.byType(ExampleMessageWords)),
+        tester.getRect(_seen(find.byType(ExampleMessageWords))),
         tester.getRect(find.byType(AudioPlayerWidget)),
       );
     }
@@ -342,6 +364,22 @@ void main() {
     expect(find.text('00:03'), findsOneWidget);
   });
 }
+
+/// Leaves out the unseen copy that holds the answered message's room.
+Finder _seen(Finder finder) {
+  final unseen = find
+      .descendant(of: find.byKey(listeningRoomKey), matching: finder)
+      .evaluate()
+      .toSet();
+  return find.byElementPredicate(
+    (element) =>
+        finder.evaluate().contains(element) && !unseen.contains(element),
+  );
+}
+
+Finder _choice(String word) => find.byWidgetPredicate(
+  (widget) => widget is AudioChoiceCard && widget.choiceId == word,
+);
 
 /// The choices and their transcriptions; 我想喝茶 is the message.
 const listeningWords = {
