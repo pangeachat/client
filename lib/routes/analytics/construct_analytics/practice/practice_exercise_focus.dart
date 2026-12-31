@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+
+/// Keeps keyboard focus with the exercises. An answered exercise's choices
+/// can no longer hold focus, which would then fall back to whatever had it
+/// before, such as the header's End practice. Focus waits here instead, where
+/// Enter does nothing, then moves to the next exercise's first choice, or to
+/// the Continue an answered exercise shows. Focus outside the exercises is
+/// left alone, so a learner using a mouse sees no change.
+class PracticeExerciseFocus extends StatefulWidget {
+  /// The exercise on screen, or null while one loads.
+  final Object? exercise;
+  final bool isComplete;
+  final Widget child;
+
+  const PracticeExerciseFocus({
+    required this.exercise,
+    required this.isComplete,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  State<PracticeExerciseFocus> createState() => _PracticeExerciseFocusState();
+}
+
+class _PracticeExerciseFocusState extends State<PracticeExerciseFocus> {
+  final FocusNode _all = FocusNode(
+    debugLabel: 'practice exercise',
+    skipTraversal: true,
+  );
+  final FocusNode _choices = FocusNode(
+    debugLabel: 'practice choices',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+  final FocusNode _continue = FocusNode(
+    debugLabel: 'practice continue',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+
+  @override
+  void didUpdateWidget(PracticeExerciseFocus oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final changed = !identical(oldWidget.exercise, widget.exercise);
+    final completed = !oldWidget.isComplete && widget.isComplete;
+    if (!(changed || completed) || !_all.hasFocus) return;
+    _all.requestFocus();
+    if (widget.exercise == null) return;
+    final target = widget.isComplete ? _continue : _choices;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) target.traversalDescendants.firstOrNull?.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _all.dispose();
+    _choices.dispose();
+    _continue.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _PracticeFocusNodes(
+    choices: _choices,
+    continueButton: _continue,
+    child: Focus(focusNode: _all, includeSemantics: false, child: widget.child),
+  );
+}
+
+class _PracticeFocusNodes extends InheritedWidget {
+  final FocusNode choices;
+  final FocusNode continueButton;
+
+  const _PracticeFocusNodes({
+    required this.choices,
+    required this.continueButton,
+    required super.child,
+  });
+
+  @override
+  bool updateShouldNotify(_PracticeFocusNodes oldWidget) => false;
+}
+
+/// Marks an exercise's choices, or its Continue, for [PracticeExerciseFocus].
+class PracticeFocusTarget extends StatelessWidget {
+  final bool _isContinue;
+  final Widget child;
+
+  const PracticeFocusTarget.choices({required this.child, super.key})
+    : _isContinue = false;
+
+  const PracticeFocusTarget.continueButton({required this.child, super.key})
+    : _isContinue = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final nodes = context
+        .dependOnInheritedWidgetOfExactType<_PracticeFocusNodes>()!;
+    return Focus(
+      focusNode: _isContinue ? nodes.continueButton : nodes.choices,
+      includeSemantics: false,
+      child: child,
+    );
+  }
+}

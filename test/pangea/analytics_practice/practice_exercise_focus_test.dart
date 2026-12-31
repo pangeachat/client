@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
+
+/// After a keyboard answer, focus stays with the exercises and never lands on
+/// the header's End practice.
+void main() {
+  late int ended;
+  late List<String> picked;
+  late int continued;
+
+  setUp(() {
+    ended = 0;
+    picked = [];
+    continued = 0;
+  });
+
+  Future<void> pump(
+    WidgetTester tester, {
+    required String? exercise,
+    bool complete = false,
+    bool hasContinue = false,
+  }) => tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Column(
+          children: [
+            TextButton(onPressed: () => ended++, child: const Text('End')),
+            PracticeExerciseFocus(
+              exercise: exercise,
+              isComplete: complete,
+              child: Column(
+                children: [
+                  if (exercise != null)
+                    PracticeFocusTarget.choices(
+                      child: Column(
+                        children: [
+                          for (final choice in ['a', 'b'])
+                            GameChoiceCard(
+                              key: ValueKey('$exercise$choice'),
+                              targetId: '$exercise$choice',
+                              onPressed: () => picked.add('$exercise$choice'),
+                              isCorrect: true,
+                              isEnabled: !complete,
+                              child: Text('$exercise$choice'),
+                            ),
+                        ],
+                      ),
+                    ),
+                  if (hasContinue)
+                    PracticeFocusTarget.continueButton(
+                      child: TextButton(
+                        onPressed: complete ? () => continued++ : null,
+                        child: const Text('Continue'),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+    await tester.sendKeyEvent(key);
+    await tester.pump();
+  }
+
+  /// Tabs past End to the second choice.
+  Future<void> tabToSecond(WidgetTester tester) async {
+    for (var i = 0; i < 3; i++) {
+      await press(tester, LogicalKeyboardKey.tab);
+    }
+  }
+
+  testWidgets('focus goes from an answer to the next first choice', (
+    tester,
+  ) async {
+    await pump(tester, exercise: '1');
+    await tabToSecond(tester);
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(picked, ['1b']);
+
+    // Answered, and then while the next one loads, Enter does nothing.
+    await pump(tester, exercise: '1', complete: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    await pump(tester, exercise: null);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 0);
+    expect(picked, ['1b']);
+
+    await pump(tester, exercise: '2');
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(picked, ['1b', '2a']);
+    expect(ended, 0);
+  });
+
+  testWidgets('focus goes from an answer to Continue, then on', (tester) async {
+    await pump(tester, exercise: '1', hasContinue: true);
+    await tabToSecond(tester);
+    await press(tester, LogicalKeyboardKey.enter);
+    await pump(tester, exercise: '1', complete: true, hasContinue: true);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(continued, 1);
+
+    await pump(tester, exercise: null);
+    await tester.pump();
+    await pump(tester, exercise: '2');
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(picked, ['1b', '2a']);
+    expect(ended, 0);
+  });
+
+  testWidgets('focus outside the exercises stays where it is', (tester) async {
+    await pump(tester, exercise: '1');
+    await press(tester, LogicalKeyboardKey.tab);
+    await tester.tap(find.text('1a'));
+    await pump(tester, exercise: '1', complete: true);
+    await pump(tester, exercise: '2');
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(ended, 1);
+    expect(picked, ['1a']);
+  });
+}
