@@ -672,8 +672,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     );
     // A short panel's shares would cut all three. The mic, which never
     // scrolls out of reach, takes the height it needs, with Start over beside
-    // it, and the message and the recording scroll above it as one list.
-    Widget short() => Column(
+    // it, and the message and the recording scroll above it as one list, with
+    // the [tip] between them where it has no room of its own.
+    Widget short({Widget? tip}) => Column(
       children: [
         Expanded(
           child: LayoutBuilder(
@@ -685,7 +686,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [message, takes],
+                  children: [message, ?tip, takes],
                 ),
               ),
             ),
@@ -703,29 +704,34 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ),
       ],
     );
-    return Column(
-      children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // Never below 1: the mic and Start over keep their size when the
-              // text is made smaller, and the mic's part must hold them.
-              final scale = math.max(
-                1.0,
-                MediaQuery.textScalerOf(
-                  context,
-                ).factorAt(AppConfig.messageFontSize),
-              );
-              return constraints.maxHeight >= _roomyHeight * scale
-                  ? roomy()
-                  : short();
-            },
-          ),
-        ),
-        // Outside the scrolling area, so the hint is never cut off when
-        // space runs short.
-        ?widget.footer,
-      ],
+    // Never scaled below 1: the mic and Start over keep their size when the
+    // text is made smaller, and the mic's part must hold them.
+    final roomyHeight =
+        _roomyHeight *
+        math.max(
+          1.0,
+          MediaQuery.textScalerOf(context).factorAt(AppConfig.messageFontSize),
+        );
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          // Too short even with the tip closed, so the tip scrolls with the
+          // message rather than taking the message's room.
+          constraints.maxHeight < roomyHeight
+          ? short(tip: widget.footer)
+          : Column(
+              children: [
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) =>
+                        constraints.maxHeight >= roomyHeight
+                        ? roomy()
+                        : short(),
+                  ),
+                ),
+                // Outside the scrolling area, so the hint is never cut off.
+                ?widget.footer,
+              ],
+            ),
     );
   }
 }

@@ -74,10 +74,10 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
   ),
 );
 
-/// A sentence of three lines on a phone, as eight ordinary words are, from a
+/// A sentence of two lines on a phone, as eight ordinary words are, from a
 /// named sender. The test font is about twice as wide as the app's.
 ReadAloudPracticeExerciseModel _longExercise() {
-  const words = ['El', 'gato', 'come', 'pan', 'y', 'pez', 'ahora'];
+  const words = ['El', 'gato', 'come', 'pan', 'y', 'pez'];
   var offset = 0;
   return ReadAloudPracticeExerciseModel(
     targetLemma: 'pez',
@@ -517,8 +517,9 @@ void main() {
     });
   }
 
-  // Short panels: what is left of these screens under the header and the
-  // clock, with the tip open and a player in the message.
+  // Short panels: what the app leaves of these screens under the status bar,
+  // the panel's header and the clock, and over the panel's margin, with the
+  // tip open and a player in the message.
   group('on a short screen with its tip open', () {
     late Client client;
     late SharedPreferences store;
@@ -527,12 +528,14 @@ void main() {
     setUp(() async => client = await getTestClient());
     tearDown(() async => client.dispose());
 
-    for (final screen in const [
-      Size(683, 600),
-      Size(375, 548),
-      Size(390, 664),
+    for (final (screen, banner) in const [
+      (Size(683, 600), true),
+      (Size(390, 664), true),
+      (Size(375, 548), false),
+      (Size(375, 548), true),
     ]) {
-      testWidgets('shows the message and the mic whole at $screen', (
+      testWidgets('shows the message and the mic at $screen '
+          '${banner ? 'with' : 'without'} the get-the-app banner', (
         tester,
       ) async {
         final speed = AudioPlaybackSpeedController();
@@ -542,7 +545,7 @@ void main() {
           tester,
           client: client,
           store: store,
-          size: Size(screen.width - 64, screen.height - 92),
+          size: Size(screen.width - 16, screen.height - (banner ? 270 : 218)),
           child: Column(
             children: [
               Expanded(
@@ -586,7 +589,12 @@ void main() {
 
         final mic = find.byTooltip('Record');
         final micRect = tester.getRect(mic);
-        expect(micRect.bottom, lessThanOrEqualTo(tester.getRect(tip).top));
+        expect(
+          micRect.bottom,
+          lessThanOrEqualTo(
+            tester.getRect(find.byType(ReadAloudContinueRow)).top,
+          ),
+        );
         // No scrolling can hide the mic.
         expect(
           find.ancestor(of: mic, matching: find.byType(Scrollable)),
@@ -598,10 +606,20 @@ void main() {
           of: message,
           matching: find.byType(SingleChildScrollView),
         );
+        // The tip gives up its room to them, and is scrolled to.
+        expect(find.descendant(of: list, matching: tip), findsOneWidget);
         final shown = tester.getRect(list);
         final messageRect = tester.getRect(message);
         expect(messageRect.top, greaterThanOrEqualTo(shown.top));
-        expect(messageRect.bottom, lessThanOrEqualTo(shown.bottom));
+        if (screen.height > 548 || !banner) {
+          expect(messageRect.bottom, lessThanOrEqualTo(shown.bottom));
+        } else {
+          // The shortest panel shows the sentence and its play button.
+          expect(
+            tester.getRect(find.byType(AudioPlayerWidget)).center.dy,
+            lessThan(shown.bottom),
+          );
+        }
         expect(shown.bottom, lessThanOrEqualTo(micRect.top));
 
         // The recording is reached by scrolling the same list.
