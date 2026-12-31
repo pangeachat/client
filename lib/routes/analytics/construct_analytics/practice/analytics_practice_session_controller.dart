@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'package:async/async.dart' show Result;
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -14,10 +15,12 @@ import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_constants.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
@@ -60,10 +63,32 @@ class PracticeSessionController {
   /// rather than landing in the new session.
   int _generation = 0;
 
+  /// Why an exercise of this session failed to load, for a session none of
+  /// whose exercises did. A failure is kept over a lack of material, which
+  /// trying again cannot help.
+  (Object, StackTrace)? _loadError;
+
   void clear() {
     _generation++;
     _queue.clear();
     _waiting.clear();
+    _loadError = null;
+  }
+
+  void _keepLoadError(Object e, StackTrace s) {
+    if (_loadError == null || _loadError!.$1 is InsufficientDataException) {
+      _loadError = (e, s);
+    }
+  }
+
+  /// No exercise loaded. Offline, what is missing is data
+  /// saved on this device, which only being online can add.
+  Never _throwNothingLoaded(AnalyticsPracticeSessionModel session) {
+    final error = _loadError;
+    if (session.offline || error == null) {
+      throw InsufficientDataException(offline: session.offline);
+    }
+    Error.throwWithStackTrace(error.$1, error.$2);
   }
 
   List<MessagePracticeExerciseRequest> get exerciseRequests =>
@@ -241,9 +266,10 @@ class PracticeSessionController {
         _waiting.addAll(requests.skip(i + 1));
         _fillExerciseQueue(onSkip, onFetch);
         return res;
-      } catch (e) {
+      } catch (e, s) {
         // silent-ok: a skip would count against the session that replaced it.
         if (generation != _generation) return null;
+        _keepLoadError(e, s);
         await onSkip(requests[i].target);
         // Try next request
         continue;
@@ -277,7 +303,8 @@ class PracticeSessionController {
                 ? completer.complete(exercise)
                 : completer.complete(null);
           })
-          .catchError((e, s) async {
+          .catchError((Object e, StackTrace s) async {
+            if (generation == _generation) _keepLoadError(e, s);
             completer.complete(null);
             // A skip would count against the session that replaced this one.
             if (generation == _generation) await onSkip(request.target);
@@ -289,6 +316,65 @@ class PracticeSessionController {
   Future<MultipleChoicePracticeExerciseModel?> _fetchExercise(
     MessagePracticeExerciseRequest req,
     Future Function(MultipleChoicePracticeExerciseModel) onFetch,
+  ) {
+    final generation = _generation;
+    return loadUsable(
+      req,
+      _generateExercise,
+      onFetch,
+      isCurrent: () => generation == _generation,
+    );
+  }
+
+  /// How many of a word's messages a listening exercise tries. Each may cost
+  /// a new audio request, and the learner may be waiting.
+  static const int _maxListeningMessages = 3;
+
+  /// The exercise for [req], generated and with what it shows loaded by
+  /// [onFetch]. A listening exercise whose message cannot be used tries the
+  /// word's other messages, then becomes a meaning exercise for the word
+  /// (practice-exercises.instructions.md, "Loading"). Once [isCurrent] is
+  /// false the session was replaced, so nothing more is tried.
+  @visibleForTesting
+  static Future<MultipleChoicePracticeExerciseModel> loadUsable(
+    MessagePracticeExerciseRequest req,
+    Future<MultipleChoicePracticeExerciseModel> Function(
+      MessagePracticeExerciseRequest,
+    )
+    generate,
+    Future Function(MultipleChoicePracticeExerciseModel) onFetch, {
+    required bool Function() isCurrent,
+  }) async {
+    final unusable = <String>{};
+    var request = req;
+    for (var tried = 1; ; tried++) {
+      final exercise = await generate(request);
+      try {
+        await onFetch(exercise);
+        return exercise;
+      } on UnusableListeningMessageException catch (e, s) {
+        // The learner just sees another exercise, so say why, once a session.
+        ErrorHandler.logErrorOnce(
+          key: 'listening_message_${e.reason}',
+          e: e,
+          s: s,
+          data: {'language': req.userL2, 'tried': tried},
+          level: SentryLevel.warning,
+        );
+        if (!isCurrent()) rethrow;
+        final eventId = exercise is VocabAudioPracticeExerciseModel
+            ? exercise.eventId
+            : null;
+        if (eventId != null) unusable.add(eventId);
+        request = eventId == null || tried >= _maxListeningMessages
+            ? VocabAudioPracticeExerciseGenerator.asMeaningRequest(req)
+            : req.withoutExamples({...unusable});
+      }
+    }
+  }
+
+  Future<MultipleChoicePracticeExerciseModel> _generateExercise(
+    MessagePracticeExerciseRequest req,
   ) async {
     final result = await makeExercise(req, messageInfo: {});
 
@@ -310,9 +396,7 @@ class PracticeSessionController {
       throw e;
     }
 
-    final exerciseModel = result.result as MultipleChoicePracticeExerciseModel;
-    await onFetch(exerciseModel);
-    return exerciseModel;
+    return result.result as MultipleChoicePracticeExerciseModel;
   }
 
   Future<MultipleChoicePracticeExerciseModel?> getNextExercise(
@@ -326,9 +410,8 @@ class PracticeSessionController {
 
     if (!session.isComplete && _queue.isEmpty) {
       final initialExercise = await _initExerciseData(onSkip, onFetch);
-      if (initialExercise == null && session.state.currentIndex == 0) {
-        // No activities were successfully loaded, and we haven't completed any yet, so throw an error
-        throw InsufficientDataException(offline: session.offline);
+      if (initialExercise == null && session.nothingShown) {
+        _throwNothingLoaded(session);
       }
       return initialExercise;
     }
@@ -342,9 +425,8 @@ class PracticeSessionController {
       if (exercise != null) return exercise;
     }
 
-    if (session.state.currentIndex == 0) {
-      // No activities were successfully loaded, and we haven't completed any yet, so throw an error
-      throw InsufficientDataException(offline: session.offline);
+    if (session.nothingShown) {
+      _throwNothingLoaded(session);
     }
 
     return null;

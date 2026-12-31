@@ -7,7 +7,6 @@ import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
-import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_choices_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_feedback_widget.dart';
@@ -20,12 +19,12 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/audio_a
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/offline_practice_note.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_exercise_focus.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_load_failed_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_exercise_widget.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
-import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
@@ -44,6 +43,14 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: controller.practiceExerciseState,
       builder: (context, state, _) {
+        if (state case AsyncError(
+          :final error,
+        ) when error is! InsufficientDataException) {
+          return PracticeLoadFailedView(
+            error: error,
+            onTryAgain: controller.startSession,
+          );
+        }
         final exercise = controller.practiceExercise;
         final readAloud = switch (state) {
           AsyncLoaded(value: final ReadAloudPracticeExerciseModel loaded) =>
@@ -263,40 +270,14 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                                 ),
                                           ),
                                         switch (state) {
-                                          AsyncError(error: final error) =>
-                                            error is InsufficientDataException
-                                                ? InsufficientDataIndicator(
-                                                    offline: error.offline,
-                                                  )
-                                                : Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      //allow try to reload exercise in case of error
-                                                      ErrorIndicator(
-                                                        message: error
-                                                            .toLocalizedString(
-                                                              context,
-                                                            ),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 16,
-                                                      ),
-                                                      TextButton.icon(
-                                                        onPressed: controller
-                                                            .startSession,
-                                                        icon: const Icon(
-                                                          Icons.refresh,
-                                                        ),
-                                                        label: Text(
-                                                          L10n.of(
-                                                            context,
-                                                          ).tryAgain,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
+                                          AsyncError(
+                                            error: InsufficientDataException(
+                                              :final offline,
+                                            ),
+                                          ) =>
+                                            InsufficientDataIndicator(
+                                              offline: offline,
+                                            ),
                                           AsyncLoaded(value: final exercise) =>
                                             Builder(
                                               builder: (context) {

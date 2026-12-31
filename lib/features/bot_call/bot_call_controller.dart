@@ -99,11 +99,15 @@ typedef RequestBotCall =
 /// is, when a turn ends, which reply answers which turn, and the order in
 /// which turns and bot lines leave for the session room.
 ///
-/// - The model never replies on its own; exactly one `response.create` is
-///   sent per committed item, plus one for the opener, one at a time.
+/// - The model never replies on its own; one `response.create` is sent per
+///   run of committed items, plus one for the opener, one at a time.
 /// - A turn ends when the model commits it (its own voice detection) or when
 ///   the microphone has been quiet for [silenceToCommit] after speech; a
 ///   commit stops the silence timer, and only the next speech re-arms it.
+/// - The reply to a turn is held until the learner has been quiet for
+///   [replyAfterQuiet], since the model's detection can end a turn at a
+///   thinking pause. Speech within the hold joins the same reply: the
+///   learner's turns before it are answered together, once.
 /// - Each reply is tagged at `response.created` with the turn it answers and
 ///   queued behind that turn; turns and replies leave in conversation order,
 ///   a turn when its transcript arrives or it is closed, a reply when it is
@@ -124,12 +128,17 @@ class BotCallController extends ChangeNotifier {
   final Duration openerGrace;
   final double speechLevel;
 
+  /// The silence after the learner's speech before the bot replies (about
+  /// two seconds, activities-by-call.instructions.md).
+  final Duration replyAfterQuiet;
+
   BotCallController({
     required this.engine,
     required this.requestCall,
     required this.onItem,
     required this.onEnded,
-    this.silenceToCommit = const Duration(milliseconds: 1800),
+    this.silenceToCommit = const Duration(seconds: 2),
+    this.replyAfterQuiet = const Duration(seconds: 2),
     this.pollEvery = const Duration(milliseconds: 100),
     this.maxLength = const Duration(minutes: 5),
     this.dropAfter = const Duration(seconds: 5),
@@ -249,6 +258,21 @@ class BotCallController extends ChangeNotifier {
   bool _heard = false;
   DateTime? _quietSince;
 
+  /// Turns committed and not yet answered: their one reply waits for
+  /// [replyAfterQuiet] of quiet.
+  bool _replyHeld = false;
+  Timer? _holdTimer;
+
+  /// The learner's reply let go and not yet asked for (waiting behind a line
+  /// or a hint): speech before it is asked for takes it back into the hold.
+  _ReplySlot? _answerQueued;
+
+  /// When the model last heard the learner's speech stop.
+  DateTime? _stoppedAt;
+
+  /// The silence timer asked for a commit not yet confirmed.
+  bool _commitAsked = false;
+
   /// Connects: asks choreo through [requestCall] (with any refund owed) and
   /// starts the engine. Throws [BotCallRefused] on a refusal.
   Future<void> start() async {
@@ -298,6 +322,9 @@ class BotCallController extends ChangeNotifier {
         _dropTimer?.cancel();
         _dropTimer = null;
         _live = true;
+        // What waited while the connection was down goes now, if due.
+        _scheduleReply();
+        _pumpCreates();
         if (!_connected) {
           _connected = true;
           _connectedAt = _now();
@@ -372,6 +399,7 @@ class BotCallController extends ChangeNotifier {
         _armed = true;
         _heard = true;
         _quietSince = null;
+        _holdForSpeech();
       case 'input_audio_buffer.speech_stopped':
         // Stopped before it counted as an interruption: a short sound over
         // the line, which goes on.
@@ -380,6 +408,8 @@ class BotCallController extends ChangeNotifier {
           _interruptTimer?.cancel();
           _interruptTimer = null;
           _interruptItem = null;
+        } else if (!_overLine.contains(stoppedItem)) {
+          _stoppedAt = _now();
         }
       case 'input_audio_buffer.committed':
         final itemId = data['item_id'];
@@ -390,21 +420,28 @@ class BotCallController extends ChangeNotifier {
           Logs().i('Bot call: dropped a short sound heard while the bot spoke');
           return;
         }
-        _armed = false;
-        final speechAt = _speechAt;
-        _speechAt = null;
+        // Speech that began after the silence timer asked for this commit
+        // is a newer turn still being said: it stays open.
+        final newerSpeech = _commitAsked && _armed && _stoppedAt == null;
+        _commitAsked = false;
+        final speechAt = newerSpeech ? null : _speechAt;
+        if (!newerSpeech) {
+          _armed = false;
+          _speechAt = null;
+        }
         if (itemId is String && !_turns.containsKey(itemId)) {
           final slot = _TurnSlot(itemId, _nextTurn++)
             ..atMs = speechAt ?? nowMs();
           _turns[itemId] = slot;
-          // The turn, and right behind it the place of the reply to it, so
-          // nothing said later can go out before that reply.
-          final reply = _ReplySlot(_nextLine++);
-          _slots
-            ..add(slot)
-            ..add(reply);
-          _createQueue.add(reply);
-          _pumpCreates();
+          _slots.add(slot);
+          final stopped = _stoppedAt ?? _quietSince;
+          Logs().i(
+            'Bot call: turn committed '
+            '${stopped == null ? 'with no stop heard' : '${_now().difference(stopped).inMilliseconds} ms after speech stopped'}',
+          );
+          // Its reply waits for the learner to have finished.
+          _replyHeld = true;
+          _scheduleReply();
         }
       case 'conversation.item.input_audio_transcription.completed':
         final slot = _turns[data['item_id']];
@@ -565,6 +602,11 @@ class BotCallController extends ChangeNotifier {
           _pumpCreates();
           _notify();
         }
+        // A commit that found nothing leaves no turn to wait for.
+        if (code == 'input_audio_buffer_commit_empty') {
+          _commitAsked = false;
+          _scheduleReply();
+        }
         // Committing an empty buffer is an error the model reports and
         // nothing more (the silence timer can race its own detection). So is
         // cancelling a reply that finished while the cancel was on its way:
@@ -618,6 +660,9 @@ class BotCallController extends ChangeNotifier {
     if (_ended || _stopping || _responding || _awaitingCreated.isNotEmpty) {
       return;
     }
+    // The connection is down: a reply asked for now could be lost and hold
+    // every later one. It goes when the connection is back.
+    if (_down) return;
     // The bot's line plays to its end before the next reply is asked for.
     if (_playingId != null) return;
     // A hint asked for and not started yet: its start comes first, so the
@@ -625,6 +670,7 @@ class BotCallController extends ChangeNotifier {
     if (_hintPending && _hintResponseId == null) return;
     if (_createQueue.isEmpty) return;
     final reply = _createQueue.removeAt(0);
+    if (identical(reply, _answerQueued)) _answerQueued = null;
     _awaitingCreated.add(reply);
     var instructions = reply.instructions;
     // Nearly out of time: the next reply closes the scene, once.
@@ -833,6 +879,64 @@ class BotCallController extends ChangeNotifier {
     _armed = true;
     _heard = true;
     _quietSince = null;
+    _holdForSpeech();
+  }
+
+  // ------------------------------------------------------------ holding
+
+  /// The learner speaks again: a held reply waits for this speech too.
+  void _holdForSpeech() {
+    _holdTimer?.cancel();
+    _holdTimer = null;
+    _stoppedAt = null;
+    final queued = _answerQueued;
+    if (queued != null && _createQueue.remove(queued)) {
+      // Let go but not yet asked for: it waits for this speech too, and
+      // takes its place again behind the turns it will answer.
+      _answerQueued = null;
+      _slots.remove(queued);
+      _replyHeld = true;
+      _heldSlot = queued;
+    }
+  }
+
+  /// Whether the connection dropped and has not come back: a reply asked
+  /// for now could be lost, so it waits.
+  bool get _down => _connected && !_live;
+
+  /// The reply slot taken back into the hold, reused when it goes again.
+  _ReplySlot? _heldSlot;
+
+  /// Asks for the held reply once the learner has been quiet for
+  /// [replyAfterQuiet], counted from when their speech stopped; not while
+  /// they are still speaking.
+  void _scheduleReply() {
+    _holdTimer?.cancel();
+    _holdTimer = null;
+    if (!_replyHeld || _ended || _armed || _down) return;
+    final quietFrom = _stoppedAt ?? _quietSince ?? _now();
+    final wait = replyAfterQuiet - _now().difference(quietFrom);
+    if (wait <= Duration.zero) {
+      _askHeldReply();
+    } else {
+      _holdTimer = Timer(wait, _askHeldReply);
+    }
+  }
+
+  void _askHeldReply() {
+    _holdTimer = null;
+    if (!_replyHeld || _ended || _armed || _down) return;
+    _replyHeld = false;
+    _stoppedAt = null;
+    Logs().i('Bot call: the learner has finished; the reply is asked for');
+    // Right behind the turns it answers, so nothing said later can go out
+    // before it.
+    final reply = _heldSlot ?? _ReplySlot(_nextLine++);
+    _heldSlot = null;
+    _answerQueued = reply;
+    _slots.add(reply);
+    _createQueue.add(reply);
+    _pumpCreates();
   }
 
   /// Whether a started response says it is a hint: its metadata, or the
@@ -945,6 +1049,7 @@ class BotCallController extends ChangeNotifier {
     final since = _quietSince ??= now;
     if (now.difference(since) >= silenceToCommit) {
       _armed = false;
+      _commitAsked = true;
       engine.commit();
     }
   }
@@ -1072,6 +1177,7 @@ class BotCallController extends ChangeNotifier {
       _hintStartTimer,
       _playEndTimer,
       _interruptTimer,
+      _holdTimer,
     ]) {
       timer?.cancel();
     }

@@ -31,6 +31,17 @@ class AnalyticsPracticeChoice {
   });
 }
 
+/// A listening exercise's message cannot be played for one: it is out of
+/// reach, or too short or too long to pick words out of. Loading it again
+/// would end the same way, so the word needs another message.
+class UnusableListeningMessageException implements Exception {
+  final String reason;
+  const UnusableListeningMessageException(this.reason);
+
+  @override
+  String toString() => 'Listening message unusable: $reason';
+}
+
 class AnalyticsPracticeDataService {
   final Map<String, Map<String, String>> _choiceTexts = {};
   final Map<String, Map<String, String?>> _choiceEmojis = {};
@@ -245,19 +256,19 @@ class AnalyticsPracticeDataService {
     final eventId = exercise.eventId;
     final roomId = exercise.roomId;
     if (eventId == null || roomId == null) {
-      throw Exception("Missing eventId or roomId in _prefetchAudioInfo");
+      throw const UnusableListeningMessageException('no_message_id');
     }
 
     final client = MatrixState.pangeaController.matrixState.client;
     final room = client.getRoomById(roomId);
 
     if (room == null) {
-      throw Exception("Room not found in _prefetchAudioInfo");
+      throw const UnusableListeningMessageException('room_not_found');
     }
 
     final event = await room.getEventById(eventId);
     if (event == null) {
-      throw Exception("Event not found in _prefetchAudioInfo");
+      throw const UnusableListeningMessageException('message_not_found');
     }
 
     final timeline = await room.getTimeline();
@@ -270,7 +281,9 @@ class AnalyticsPracticeDataService {
       // message it edits does the edit read as its new text.
       final original = await room.getEventById(originalId);
       if (original == null) {
-        throw Exception("Edited message not found in _prefetchAudioInfo");
+        throw const UnusableListeningMessageException(
+          'edited_message_not_found',
+        );
       }
       message = original;
       timeline.addAggregatedEvent(event);
@@ -283,15 +296,18 @@ class AnalyticsPracticeDataService {
     );
 
     final tokens = pangeaEvent.correctedSent?.tokens;
-    if (tokens == null || tokens.length > 25) {
-      throw Exception("Too many tokens in _prefetchAudioInfo");
+    if (tokens == null) {
+      throw const UnusableListeningMessageException('no_tokens');
+    }
+    if (tokens.length > 25) {
+      throw const UnusableListeningMessageException('too_long');
     }
 
     // Prefetch the audio file
     final audioFile = await pangeaEvent.requestTextToSpeech(exercise.langCode);
 
     if (audioFile.duration == null || audioFile.duration! <= 2000) {
-      throw Exception("Audio file too short");
+      throw const UnusableListeningMessageException('too_short');
     }
 
     // Prefetch the translation
