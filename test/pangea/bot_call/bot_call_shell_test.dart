@@ -202,8 +202,9 @@ void main() {
         home: Scaffold(
           appBar: PreferredSize(
             preferredSize: const Size.fromHeight(kToolbarHeight),
-            child: BotCallHeaderTheme(
+            child: CallHeaderTheme(
               roomId: '!session:x',
+              calls: ValueNotifier(null),
               docksUnderGoals: true,
               child: AppBar(title: const Text('Goals')),
             ),

@@ -39,13 +39,8 @@ async function runStandardCall(def) {
     if (!call) return R.finish(s, opened, { def, closed });
     console.log(`   (call key ${call.callKey})`);
 
-    // The consent notice (before the recording is read back).
     await wait(5000);
-    const during = await R.dumpLabels(A, 'in-call');
-    const panelText = (await A.page.evaluate(() => document.body.innerText || '').catch(() => '')).replace(/\s+/g, ' ');
-    const notice = R.L('callTranscriptSharedNotice').map((t) => t.split('.')[0].trim()).filter((t) => t.length > 12);
-    h.check(s, 'the recording notice is shown during the call', notice.some((t) => panelText.includes(t) || during.some((l) => l.includes(t))),
-      'no "This call is transcribed and saved" notice on the caller');
+    await R.dumpLabels(A, 'in-call');
 
     // On the web, leaving asks first while a call is on (owner decision).
     if (def.killDuringUpload) {

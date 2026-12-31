@@ -7,11 +7,7 @@
 // because "the transcript at the other end is what proves it, and this
 // scenario does not reach it".
 //
-// Three things, and each fails in a way nothing else here would catch.
-//
-// CONSENT. The notice is a promise made to the person before they are
-// recorded. It is product copy, not decoration, and it can be lost to a layout
-// change with every other check in this suite still green.
+// Two things, and each fails in a way nothing else here would catch.
 //
 // ATTRIBUTION. This is the one a person cannot test by hand. One laptop has
 // one microphone, so a hand-driven call records the same room twice and both
@@ -71,7 +67,6 @@
 // called silent when they spoke, which is the wrong answer that hurts most.
 const h = require('./harness');
 const { ui, mx, wait } = h;
-const labels = require('./labels');
 
 const { room: ROOM, roomId: ROOM_ID, shot } = h.cfg;
 
@@ -239,19 +234,6 @@ async function main() {
     'the callee never published a call membership');
   if (!joined) { h.report(); process.exit(2); }
   await wait(6000);
-
-  // The consent notice belongs to the moment BEFORE the recording is read
-  // back, so it is asked for here rather than at the end. Read from the page
-  // TEXT: it is a line of prose in the panel, not a control, and prose is not
-  // required to appear in the accessibility tree.
-  const panelText = (await A.page.evaluate(() => document.body.innerText || ''))
-    .replace(/\s+/g, ' ');
-  const notices = labels.labelsFor('callTranscriptSharedNotice')
-    .map((t) => t.split('.')[0].trim())
-    .filter((t) => t.length > 12);
-  h.check(s, 'the recording notice is shown to the caller',
-    notices.some((t) => panelText.includes(t)),
-    `no consent notice while recording; on screen: ${panelText.slice(0, 180)}`);
 
   // Long enough that both fixtures have spoken and the chunker has cut. Any
   // shorter and an empty transcript would mean "we did not wait", which is

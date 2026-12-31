@@ -60,7 +60,7 @@ void main() {
   sqfliteFfiInit();
 
   setUpAll(() async {
-    // Both the notice and the gold button draw text through the app's real
+    // The gold button draws text through the app's real
     // L10n/theme machinery, which needs the same environment bootstrap
     // `call_mini_tile_test.dart` uses for the same call UI.
     final tempDir = await Directory.systemTemp.createTemp('call_panel_layout');
@@ -154,11 +154,11 @@ void main() {
   }
 
   /// The name and the timer/status line are laid out whole, below the header,
-  /// above the recording notice: never clipped or scrolled out of sight.
+  /// above the controls: never clipped or scrolled out of sight.
   void expectEssentialsVisible(WidgetTester tester, double inset) {
     final panel = tester.getRect(find.byType(CallPanel));
     final l10n = L10n.of(tester.element(find.byType(CallPanel)));
-    final notice = tester.getRect(find.text(l10n.callTranscriptSharedNotice));
+    final controls = tester.getRect(find.byType(CallControlRow));
     for (final text in [
       session.room.getLocalizedDisplayname(),
       callStatusLine(l10n, session),
@@ -167,7 +167,7 @@ void main() {
       expect(finder, findsOneWidget, reason: text);
       final rect = tester.getRect(finder);
       expect(rect.top, greaterThanOrEqualTo(panel.top + inset), reason: text);
-      expect(rect.bottom, lessThanOrEqualTo(notice.top), reason: text);
+      expect(rect.bottom, lessThanOrEqualTo(controls.top), reason: text);
     }
     expect(tester.takeException(), isNull);
   }

@@ -12,6 +12,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/calls/active_call.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
@@ -63,6 +64,57 @@ class _NullSink implements CallAudioSink {
   // Discards do not change that: they were set aside on purpose, so they are
   // not outstanding work.
   Future<bool> close() async => true;
+}
+
+/// A call that is up, with its clock running: what the panel reads of one,
+/// which a session with no server never reaches.
+class _LiveCall extends ChangeNotifier implements CallSession {
+  _LiveCall(this.room);
+
+  @override
+  final matrix.Room room;
+  @override
+  CallStage get stage => CallStage.connected;
+  @override
+  bool get hadPeer => true;
+  @override
+  final DateTime callStartedAt = DateTime.now().subtract(
+    const Duration(minutes: 2, seconds: 2),
+  );
+  @override
+  bool get isOver => false;
+  @override
+  bool get isFailed => false;
+  @override
+  bool get wasDeclined => false;
+  @override
+  bool get movedToOtherDevice => false;
+  @override
+  bool get peerWasBusy => false;
+  @override
+  bool get microphoneRefused => false;
+  @override
+  bool get isReconnecting => false;
+  @override
+  bool get peerReconnecting => false;
+  @override
+  bool get peerMuted => false;
+  @override
+  bool get mediaHeld => false;
+  @override
+  bool get muted => false;
+  @override
+  bool get cameraOn => false;
+  @override
+  bool get fullscreen => false;
+  @override
+  bool get showingSummary => false;
+  @override
+  List<CallVideoFeed> videoFeeds() => const [];
+
+  /// Null for the rest the panel reads: no activity, prompt or known peer.
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
 
 void main() {
@@ -189,13 +241,77 @@ void main() {
     handle.dispose();
   });
 
-  // One order for every call in the app: camera, mute, hang up last.
-  testWidgets("a direct-chat call's controls are camera, mute, then hang up "
-      'last', (tester) async {
-    await pumpCallUi(tester, CallPanel(session: session));
+  // One order for every call in the app, a friend's or the bot's: hang up
+  // first, then mute; all one size and named without a caption.
+  for (final width in [320.0, 360.0, 820.0]) {
+    testWidgets("a call's controls are hang up, mute, then camera, equal and "
+        'uncaptioned, at $width wide', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 740);
+      addTearDown(tester.view.reset);
+      final handle = tester.ensureSemantics();
+      await pumpCallUi(tester, CallPanel(session: session));
+      final l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      final names = [l10n.callHangUp, l10n.callMute, l10n.callCameraOn];
+      expect(
+        tester
+            .widgetList<CallControl>(find.byType(CallControl))
+            .map((c) => c.label),
+        names,
+      );
+      double? lastX;
+      for (final name in names) {
+        expect(find.text(name), findsNothing, reason: name);
+        expect(find.bySemanticsLabel(name), findsOneWidget, reason: name);
+        expect(find.byTooltip(name), findsOneWidget, reason: name);
+        final rect = tester.getRect(
+          find.byWidgetPredicate((w) => w is CallControl && w.label == name),
+        );
+        expect(rect.size, const Size.square(CallControl.defaultSize));
+        expect(rect.left, greaterThan(lastX ?? 0), reason: name);
+        lastX = rect.right;
+      }
+      handle.dispose();
+    });
+  }
+
+  // The clock belongs to the whole call, so it is in the panel's corner; only
+  // words about the call sit with the person on it.
+  for (final size in const [Size(360, 740), Size(667, 320), Size(820, 1180)]) {
+    testWidgets('a live call shows its clock once, in the top corner clear of '
+        'Minimize, at $size', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.reset);
+      await pumpCallUi(
+        tester,
+        CallPanel(session: session, contentTopInset: 40),
+      );
+      final l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      expect(callClockLine(l10n, session), isNull);
+      final status = tester.getCenter(find.text(callStatusLine(l10n, session)));
+      expect(status.dx, closeTo(size.width / 2, 1));
+
+      final live = _LiveCall(session.room);
+      addTearDown(live.dispose);
+      await pumpCallUi(tester, CallPanel(session: live, contentTopInset: 40));
+      final clock = tester.getRect(find.textContaining(RegExp(r'^2:0\d$')));
+      expect(clock.left, 16);
+      expect(clock.top, greaterThanOrEqualTo(40));
+      final minimize = tester.getRect(find.byIcon(Icons.expand_more));
+      final fullscreen = tester.getRect(find.byIcon(Icons.fullscreen));
+      expect(clock.right, lessThan(minimize.left));
+      expect(minimize.center.dy, closeTo(clock.center.dy, 1));
+      expect(minimize.right, lessThan(fullscreen.left));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the minimized tile keeps the order of the panel: hang up, then '
+      'mute', (tester) async {
+    await pumpCallUi(tester, CallMiniTile(session: session, onOpen: () {}));
     double x(IconData icon) => tester.getCenter(find.byIcon(icon)).dx;
-    expect(x(Icons.videocam_off), lessThan(x(Icons.mic)));
-    expect(x(Icons.mic), lessThan(x(Icons.call_end)));
+    expect(x(Icons.call_end), lessThan(x(Icons.mic)));
   });
 
   group('a call played for an activity', () {
@@ -206,17 +322,17 @@ void main() {
     );
     tearDown(() => activityCall.dispose());
 
-    // Minimized from the control row, next to Mute and Hang up, never from
-    // a top bar; never full screen. A direct-chat call keeps its top bar.
-    testWidgets('its panel minimizes from the control row and has no full '
-        "screen; a direct-chat call's panel is unchanged", (tester) async {
+    // Minimized from the top corner, as a direct-chat call and a call with
+    // Pangea Bot are; never full screen.
+    testWidgets('its panel minimizes from the corner and has no full screen; '
+        'a direct-chat call has both', (tester) async {
       final handle = tester.ensureSemantics();
       // On a screen with no goals header to dock under, minimizing would
       // show nothing new: it is not offered.
       await pumpCallUi(tester, CallPanel(session: activityCall));
       var l10n = L10n.of(tester.element(find.byType(CallPanel)));
       expect(find.byIcon(Icons.expand_more), findsNothing);
-      expect(find.text(l10n.callMinimize), findsNothing);
+      expect(find.bySemanticsLabel(l10n.callMinimize), findsNothing);
 
       // On its session's screen, which docks, it is.
       await pumpCallUi(
@@ -224,23 +340,15 @@ void main() {
         CallPanel(session: activityCall, canMinimize: true),
       );
       l10n = L10n.of(tester.element(find.byType(CallPanel)));
-      // The control and its caption, as every button in the row.
       final minimize = find.byIcon(Icons.expand_more);
       expect(minimize, findsOneWidget);
-      expect(find.text(l10n.callMinimize), findsOneWidget);
-      expect(
-        tester.getCenter(minimize).dy,
-        closeTo(tester.getCenter(find.byIcon(Icons.call_end)).dy, 1),
-        reason: 'in the control row with Hang up, not at the top',
-      );
+      expect(find.bySemanticsLabel(l10n.callMinimize), findsOneWidget);
+      final corner = tester.getCenter(minimize);
+      final panel = tester.getRect(find.byType(CallPanel));
+      expect(corner.dx, greaterThan(panel.right - 48));
+      expect(corner.dy, lessThan(panel.top + 80));
       expect(find.bySemanticsLabel(l10n.callFullscreen), findsNothing);
       expect(find.byIcon(Icons.fullscreen), findsNothing);
-      // One order for a call played as an activity: minimize, camera, mute,
-      // and hang up last, so the red button is always in the same place.
-      double x(IconData icon) => tester.getCenter(find.byIcon(icon)).dx;
-      expect(x(Icons.expand_more), lessThan(x(Icons.videocam_off)));
-      expect(x(Icons.videocam_off), lessThan(x(Icons.mic)));
-      expect(x(Icons.mic), lessThan(x(Icons.call_end)));
 
       await tester.tap(minimize);
       await tester.pump();
@@ -319,6 +427,53 @@ void main() {
       await tester.pumpAndSettle();
       expect(activityCall.minimized, isFalse);
       expect(find.byType(CallMiniTile), findsNothing);
+    });
+
+    testWidgets("the header over it is in the app's dark theme only while its "
+        "panel shows; a direct chat's header never is", (tester) async {
+      final calls = ValueNotifier<CallSession?>(null);
+      Future<void> pumpHeader(String roomId) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.light(),
+            darkTheme: ThemeData.dark(),
+            themeMode: ThemeMode.light,
+            home: CallHeaderTheme(
+              roomId: roomId,
+              docksUnderGoals: true,
+              calls: calls,
+              child: const Text('Goals'),
+            ),
+          ),
+        );
+        await tester.pump();
+      }
+
+      Brightness header() =>
+          Theme.of(tester.element(find.text('Goals'))).brightness;
+
+      await pumpHeader('!activity:server');
+      expect(header(), Brightness.light);
+      calls.value = activityCall;
+      await tester.pump();
+      expect(header(), Brightness.dark);
+      activityCall.minimize();
+      await tester.pump();
+      expect(header(), Brightness.light);
+      activityCall.expand();
+      await tester.pump();
+      expect(header(), Brightness.dark);
+      calls.value = null;
+      await tester.pump();
+      expect(header(), Brightness.light);
+
+      calls.value = session;
+      await pumpHeader(session.room.id);
+      expect(
+        callPanelCovers(session.room.id, session, docksUnderGoals: true),
+        isTrue,
+      );
+      expect(header(), Brightness.light);
     });
 
     // The session screen decides whether it docks, and the host and the

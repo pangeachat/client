@@ -13,9 +13,8 @@ Two learners in a direct chat can talk by voice or video, and each person's spee
 
 1. The call button is greyed until the other person has joined the chat.
 2. A call rings the other person's devices, even a locked phone; unanswered, it becomes "Missed call".
-3. Before recording, the call says it is transcribed and saved, and both people can read it.
-4. Leaving the chat mid-call keeps the call, as a floating tile.
-5. Afterwards the chat shows one card and a transcript that reads like the chat.
+3. Leaving the chat mid-call keeps the call, as a floating tile.
+4. Afterwards the chat shows one card and a transcript that reads like the chat.
 
 ## Decisions
 
@@ -47,7 +46,7 @@ Decision; reason. Who re-decides is unassigned throughout.
 - Nothing is recorded while ringing, while the other person is gone or offline, or while muted.
 - One device per account records, so speech never counts twice.
 - Silence is not transcribed; providers invent words for it ([call-silence-trim-design](call-silence-trim-design.instructions.md)).
-- The notice says what happens to the words: that makes recording the other speaker legitimate.
+- The call screen shows no recording notice; the privacy policy says that calls are recorded and who can hear them.
 - Call audio, never video, is saved like a voice message, with the same retention; unsent, it waits on the device, even on web.
 - A whole-call recording is shown only when every piece is accounted for.
 
