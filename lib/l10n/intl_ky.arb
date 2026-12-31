@@ -2765,7 +2765,7 @@
     "openCanDoPage": "{canDo} барагын ачуу",
     "sessionClosedToNewPlayers": "Кеч болуп калды! Бул сессияга жаңы оюнчулар кошула албайт.",
     "reportIssue": "Маселе тууралуу билдирүү",
-    "reportHoldHint": "Маселе тууралуу билдирүү үчүн кармап туруңуз",
+    "reportHoldHint": "Колдоону ачуу үчүн кармап туруңуз",
     "reportIssuePrompt": "Сурооңуз барбы же жакшыртууну сунуштайсызбы?",
     "reportIssueHint": "Бизге айтып бериңиз",
     "reportIssuePicture": "Отчет менен кошо экрандын сүрөтү",

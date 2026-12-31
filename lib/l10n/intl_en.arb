@@ -7643,9 +7643,9 @@
     "@reportIssue": {
         "description": "Settings entry and dialog title. The user reports something wrong in the app, or suggests an improvement, to the support team."
     },
-    "reportHoldHint": "Keep holding to report an issue",
+    "reportHoldHint": "Keep holding to open support",
     "@reportHoldHint": {
-        "description": "Shown while the user holds a finger on the screen, before a report to support starts. Lifting the finger cancels."
+        "description": "Shown beside a finger that is held down on the screen. If it stays there a moment longer, a form for writing to the support team opens. Support means the customer support team of the app."
     },
     "reportIssuePrompt": "Do you have a question or want to suggest an improvement?",
     "@reportIssuePrompt": {

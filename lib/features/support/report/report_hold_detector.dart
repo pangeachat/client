@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/support/report/counted_hold.dart';
 import 'package:fluffychat/features/support/report/held_element.dart';
 import 'package:fluffychat/features/support/report/lasting_holds.dart';
 import 'package:fluffychat/features/support/report/report_hold_indicator.dart';
@@ -56,8 +57,8 @@ class ReportHoldDetector extends StatefulWidget {
 class _ReportHoldDetectorState extends State<ReportHoldDetector> {
   final GlobalKey _screenKey = GlobalKey();
 
-  /// Where to show the count, null while nothing is counting.
-  final ValueNotifier<Offset?> _countAt = ValueNotifier(null);
+  /// The hold to show the count for, null while nothing is counting.
+  final ValueNotifier<CountedHold?> _counted = ValueNotifier(null);
 
   /// The fingers and mice pressing now: the pointer of each device. Kept by
   /// device, so a mouse whose release never arrived counts once, not as a
@@ -71,7 +72,7 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
   @override
   void dispose() {
     _timer?.cancel();
-    _countAt.dispose();
+    _counted.dispose();
     super.dispose();
   }
 
@@ -113,7 +114,7 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
     _timer = null;
     _press = null;
     _held = null;
-    _countAt.value = null;
+    _counted.value = null;
   }
 
   void _showCount() {
@@ -121,7 +122,10 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
     final screen = _screen;
     if (press == null || screen == null) return _stop();
     if (LastingHolds.isClaimed(press.pointer)) return _stop();
-    _countAt.value = press.localPosition;
+    _counted.value = CountedHold(
+      finger: press.localPosition,
+      held: _held?.bounds,
+    );
     _timer = Timer(
       ReportHoldDetector.holdTime - ReportHoldDetector.showCountAfter,
       _start,
@@ -179,7 +183,7 @@ class _ReportHoldDetectorState extends State<ReportHoldDetector> {
         RepaintBoundary(key: _screenKey, child: widget.child),
         // Outside the boundary, so it is never in the picture.
         ReportHoldIndicator(
-          at: _countAt,
+          hold: _counted,
           duration:
               ReportHoldDetector.holdTime - ReportHoldDetector.showCountAfter,
         ),

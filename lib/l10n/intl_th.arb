@@ -10737,7 +10737,7 @@
     "openCanDoPage": "เปิดหน้า {canDo}",
     "sessionClosedToNewPlayers": "สายไปแล้ว! เซสชันนี้ไม่สามารถรับผู้เล่นใหม่ได้",
     "reportIssue": "รายงานปัญหา",
-    "reportHoldHint": "กดค้างไว้เพื่อรายงานปัญหา",
+    "reportHoldHint": "กดค้างไว้เพื่อเปิดฝ่ายสนับสนุน",
     "reportIssuePrompt": "มีคำถามหรือต้องการเสนอแนะการปรับปรุงหรือไม่",
     "reportIssueHint": "บอกเราเกี่ยวกับเรื่องนี้",
     "reportIssuePicture": "รูปภาพหน้าจอของคุณที่มาพร้อมกับรายงาน",

@@ -10148,7 +10148,7 @@
     "openCanDoPage": "Avaa {canDo}-sivu",
     "sessionClosedToNewPlayers": "Liian myöhäistä! Tähän istuntoon ei voi enää liittyä uusia pelaajia.",
     "reportIssue": "Ilmoita ongelmasta",
-    "reportHoldHint": "Pidä pohjassa ilmoittaaksesi ongelmasta",
+    "reportHoldHint": "Pidä pohjassa avataksesi tuen",
     "reportIssuePrompt": "Onko sinulla kysyttävää tai haluatko ehdottaa parannusta?",
     "reportIssueHint": "Kerro meille siitä",
     "reportIssuePicture": "Kuva näytöstäsi, joka liittyy ilmoitukseen",

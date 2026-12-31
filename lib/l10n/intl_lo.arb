@@ -2765,7 +2765,7 @@
     "openCanDoPage": "ເປີດໜ້າ {canDo}",
     "sessionClosedToNewPlayers": "ຊ້າໂພດ! ເຊສຊັນນີ້ບໍ່ສາມາດຮັບຜູ້ຫຼິ້ນໃໝ່ໄດ້ແລ້ວ.",
     "reportIssue": "ລາຍງານບັນຫາ",
-    "reportHoldHint": "ກົດຄ້າງໄວ້ເພື່ອລາຍງານບັນຫາ",
+    "reportHoldHint": "ກົດຄ້າງໄວ້ເພື່ອເປີດການຊ່ວຍເຫຼືອ",
     "reportIssuePrompt": "ທ່ານມີຄຳຖາມ ຫຼື ຢາກແນະນຳການປັບປຸງບໍ?",
     "reportIssueHint": "ບອກພວກເຮົາກ່ຽວກັບມັນ",
     "reportIssuePicture": "ຮູບພາບໜ້າຈໍຂອງທ່ານທີ່ມາພ້ອມກັບລາຍງານ",

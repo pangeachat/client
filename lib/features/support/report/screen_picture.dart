@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 
+import 'package:fluffychat/features/support/report/held_outline.dart';
+
 /// A picture of the app as it is drawn now, with an outline around what the
 /// user was holding on.
 ///
@@ -12,13 +14,6 @@ import 'package:flutter/rendering.dart';
 abstract class ScreenPicture {
   /// Enough to read small text on a phone, and small enough to upload quickly.
   static const double _maxSide = 2000;
-
-  static const double _outlineWidth = 4;
-  static const double _outlineGap = 4;
-  static const Radius _outlineCorner = Radius.circular(8);
-
-  /// The circle drawn where the finger was when nothing under it has edges.
-  static const double _spotRadius = 32;
 
   /// [held] is what to outline and [finger] where the hold was, both in the
   /// coordinates of [screen]. Returns the picture as a PNG.
@@ -34,7 +29,13 @@ abstract class ScreenPicture {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..drawImage(plain, Offset.zero, Paint());
     canvas.scale(scale);
-    _drawOutline(canvas, screen.size, held, finger, outline);
+    HeldOutline.draw(
+      canvas,
+      screen.size,
+      held: held,
+      finger: finger,
+      color: outline,
+    );
     final drawing = recorder.endRecording();
     final outlined = await drawing.toImage(plain.width, plain.height);
     try {
@@ -46,39 +47,5 @@ abstract class ScreenPicture {
       drawing.dispose();
       outlined.dispose();
     }
-  }
-
-  static void _drawOutline(
-    Canvas canvas,
-    Size size,
-    Rect? held,
-    Offset finger,
-    Color color,
-  ) {
-    // Inside the picture even when the element touches the screen's edge.
-    final area = (Offset.zero & size).deflate(_outlineWidth);
-    final shape = held == null
-        ? RRect.fromRectAndRadius(
-            Rect.fromCircle(center: finger, radius: _spotRadius),
-            const Radius.circular(_spotRadius),
-          )
-        : RRect.fromRectAndRadius(
-            held.inflate(_outlineGap).intersect(area),
-            _outlineCorner,
-          );
-    final line = Paint()..style = PaintingStyle.stroke;
-    // The white edge keeps the line visible on any background.
-    canvas.drawRRect(
-      shape,
-      line
-        ..color = const Color(0xFFFFFFFF)
-        ..strokeWidth = _outlineWidth * 2,
-    );
-    canvas.drawRRect(
-      shape,
-      line
-        ..color = color
-        ..strokeWidth = _outlineWidth,
-    );
   }
 }

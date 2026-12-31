@@ -10544,7 +10544,7 @@
     "openCanDoPage": "Otvori stranicu {canDo}",
     "sessionClosedToNewPlayers": "Prekasno! Ova sesija ne može primiti nove igrače.",
     "reportIssue": "Prijavi problem",
-    "reportHoldHint": "Nastavite držati za prijavu problema",
+    "reportHoldHint": "Držite za otvaranje podrške",
     "reportIssuePrompt": "Imate li pitanje ili želite predložiti poboljšanje?",
     "reportIssueHint": "Recite nam nešto o tome",
     "reportIssuePicture": "Slika zaslona koja ide uz izvješće",

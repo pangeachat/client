@@ -10111,7 +10111,7 @@
     "openCanDoPage": "打开 {canDo} 页面",
     "sessionClosedToNewPlayers": "太迟了！此会话无法加入新玩家。",
     "reportIssue": "报告问题",
-    "reportHoldHint": "继续按住以报告问题",
+    "reportHoldHint": "按住以打开支持",
     "reportIssuePrompt": "您有问题或想提出改进建议吗？",
     "reportIssueHint": "告诉我们详情",
     "reportIssuePicture": "随报告附带的屏幕截图",

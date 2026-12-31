@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/support/report/held_outline.dart';
 import 'package:fluffychat/features/support/report/report_hold_detector.dart';
 import 'package:fluffychat/features/support/report/report_issue_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -59,7 +60,7 @@ void main() {
     }
   }
 
-  final hint = find.text('Keep holding to report an issue');
+  final hint = find.text('Keep holding to open support');
   const fade = Duration(milliseconds: 200);
 
   testWidgets('a three second hold starts one report with a picture', (
@@ -274,7 +275,7 @@ void main() {
     await hold.up();
   });
 
-  testWidgets('the count is at the end of the screen the finger is not near', (
+  testWidgets('over nothing, the count is at the end the finger is not near', (
     tester,
   ) async {
     await pumpApp(tester, const SizedBox.expand());
@@ -299,6 +300,81 @@ void main() {
       await tester.pump(fade);
       expect(hint, findsNothing);
     }
+  });
+
+  /// Holds at [position] until the count shows, and returns where it is.
+  Future<Rect> countAt(WidgetTester tester, Offset position) async {
+    final hold = await tester.startGesture(position);
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump();
+    await tester.pump(fade);
+    final count = tester.getRect(
+      find.ancestor(of: hint, matching: find.byType(Material)).first,
+    );
+    await hold.up();
+    await tester.pump();
+    await tester.pump(fade);
+    return count;
+  }
+
+  testWidgets('the count is beside what is held, above it where it fits', (
+    tester,
+  ) async {
+    for (final (alignment, isAbove) in [
+      (Alignment.center, true),
+      (Alignment.bottomRight, true),
+      (Alignment.topLeft, false),
+    ]) {
+      await pumpApp(
+        tester,
+        SizedBox.expand(
+          child: Align(
+            alignment: alignment,
+            child: FilledButton(onPressed: () {}, child: const Text('Broken')),
+          ),
+        ),
+      );
+      final button = tester.getRect(find.byType(FilledButton));
+      final count = await countAt(tester, button.center);
+      final screen = tester.getRect(find.byType(ReportHoldDetector));
+      expect(count.overlaps(button), isFalse, reason: '$alignment');
+      expect(count.center.dy < button.center.dy, isAbove);
+      final between = isAbove
+          ? button.top - count.bottom
+          : count.top - button.bottom;
+      expect(between, lessThan(40), reason: '$alignment');
+      expect(count.left, greaterThanOrEqualTo(screen.left + 16));
+      expect(count.right, lessThanOrEqualTo(screen.right - 16));
+      if (alignment == Alignment.center) {
+        expect(count.center.dx, closeTo(button.center.dx, 1));
+      }
+    }
+  });
+
+  testWidgets('what is held is outlined while the count shows', (tester) async {
+    await pumpApp(
+      tester,
+      FilledButton(onPressed: () {}, child: const Text('Broken')),
+    );
+    final outline = find.byWidgetPredicate(
+      (widget) => widget is CustomPaint && widget.painter is HeldOutline,
+    );
+    // Its visible edge, not the larger area that answers a touch.
+    final button = tester.getRect(
+      find.descendant(
+        of: find.byType(FilledButton),
+        matching: find.byType(Material),
+      ),
+    );
+    final hold = await tester.startGesture(button.center);
+    await tester.pump(ReportHoldDetector.showCountAfter);
+    await tester.pump();
+    final painter = tester.widget<CustomPaint>(outline).painter! as HeldOutline;
+    expect(painter.held, button);
+    await hold.up();
+    await tester.pump();
+    await tester.pump(fade);
+    expect(outline, findsNothing);
   });
 
   testWidgets('reduced motion does not shorten the hold', (tester) async {

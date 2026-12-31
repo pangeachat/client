@@ -2765,7 +2765,7 @@
     "openCanDoPage": "បើកទំព័រ {canDo}",
     "sessionClosedToNewPlayers": "យឺតពេលហើយ! វគ្គនេះមិនអាចទទួលអ្នកលេងថ្មីបានទេ",
     "reportIssue": "រាយការណ៍បញ្ហា",
-    "reportHoldHint": "បន្ត​ចុច​ឱ្យ​ជាប់​ដើម្បី​រាយការណ៍​បញ្ហា",
+    "reportHoldHint": "បន្ត​សង្កត់​ដើម្បី​បើក​ផ្នែក​ជំនួយ",
     "reportIssuePrompt": "តើអ្នកមានសំណួរ ឬចង់ស្នើការកែលម្អទេ?",
     "reportIssueHint": "ប្រាប់យើងអំពីវា",
     "reportIssuePicture": "រូបភាពអេក្រង់របស់អ្នកដែលភ្ជាប់ជាមួយរបាយការណ៍",

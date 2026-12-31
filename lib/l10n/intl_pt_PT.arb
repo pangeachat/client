@@ -11022,7 +11022,7 @@
     "openCanDoPage": "Abrir página {canDo}",
     "sessionClosedToNewPlayers": "Demasiado tarde! Esta sessão não pode aceitar novos jogadores.",
     "reportIssue": "Comunicar um problema",
-    "reportHoldHint": "Continue a segurar para comunicar um problema",
+    "reportHoldHint": "Continue a segurar para abrir o suporte",
     "reportIssuePrompt": "Tens uma pergunta ou queres sugerir uma melhoria?",
     "reportIssueHint": "Conte-nos",
     "reportIssuePicture": "Imagem do seu ecrã que acompanha o relatório",

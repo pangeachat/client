@@ -8384,7 +8384,7 @@
     "openCanDoPage": "Abrir página de {canDo}",
     "sessionClosedToNewPlayers": "¡Demasiado tarde! Esta sesión no puede aceptar nuevos jugadores.",
     "reportIssue": "Reportar un problema",
-    "reportHoldHint": "Sigue presionando para reportar un problema",
+    "reportHoldHint": "Mantén presionado para abrir el soporte",
     "reportIssuePrompt": "¿Tienes alguna pregunta o quieres sugerir una mejora?",
     "reportIssueHint": "Cuéntanos",
     "reportIssuePicture": "Imagen de tu pantalla que acompaña el informe",
