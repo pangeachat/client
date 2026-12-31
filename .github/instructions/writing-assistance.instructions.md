@@ -14,7 +14,7 @@ A button beside Send<!-- private --> (`StartIGCButton`)<!-- /private --> trigger
 
 Editing the text clears the result. Small surface fixes (punctuation, accents and capitals) are applied when results arrive.
 
-Writing assistance needs Pro or a trial. Without it, the button opens the subscription page and messages send unchecked. It is off in activities played on Medium.
+Writing assistance needs Pro or a trial. Without it, messages send unchecked, and the button shows an upgrade card that leads to the subscription page. Pressing Send can show the card first; pressing it again sends the message. In some app store regions the card is not shown. It is off in activities played on Medium.
 
 ## What it looks like
 
