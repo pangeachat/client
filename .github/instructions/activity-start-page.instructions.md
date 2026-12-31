@@ -43,7 +43,7 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 ### Open sessions
 
 - Listed above the buttons at full, with each open role and when members were last online, most recent first. Played roles go unmarked in this list: activities are replayable.
-- Play with others joins one (a course ping's, else the most recently active) instead of opening its own, so partners meet. If the seat is gone it tries the next, up to three, so simultaneous tappers pair up, then starts a new session.
+- Play with others joins one at the level the learner picked (a course ping's, else the most recently active) instead of opening its own, so partners meet. If the seat is gone it tries the next, up to three, so simultaneous tappers pair up, then starts a new session.
 - One open role is taken at once; several keep the picker. Backing out of a viewed session with the page's back arrow leaves it, so looking joins nobody.
 - A quiet Start my own keeps joining the default.
 
@@ -58,7 +58,7 @@ A [discussion](../../../.github/.github/instructions/activities.instructions.md#
 ## The waiting room
 
 - A status line: time waited since creation, and coursemates online; or, when the bot will take the last seat ([when](../../../.github/.github/instructions/open-activity-sessions.instructions.md)), a countdown to it.
-- Invite friends and Ping course participants lead, both filled; Play with Pangea Bot follows, quieter. Each device can ping once a minute, against spam.
+- Invite friends and Ping course participants lead, both filled, each only when available; Play with Pangea Bot follows, quieter. In Hard, Call a friend comes first and there is no bot button. After a ping, its button is off for a minute, against spam.
 - Ping, Invite and the online count use the session's starting course, named on the page.
 
 ## When the activity can't be fetched
