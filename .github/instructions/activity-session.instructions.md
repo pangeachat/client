@@ -27,14 +27,14 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 - Learners' faces beside the XP open everyone's session XP, live, highest first, bot excluded.
 - Diamonds keep the goals' order; the current goal, the first unfinished, is larger and highlighted. Each is grey and fills with gold.
 - A hint on what the current goal still needs opens in the message bar for every learner, subscribed or not. Closed, the lightbulb beside Send or a new hint reopens it.
-- "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which <!-- private -->[records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and <!-- /private -->changes no diamond or XP<!-- private -->; a failed send is shown<!-- /private -->. They can undo the ending: in a discussion at any time, in a roleplay until every player has finished, and never in Hard.
+- "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which <!-- private -->[records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and <!-- /private -->changes no diamond or XP<!-- private -->; a failed send is shown<!-- /private -->. They can undo the ending: in a discussion at any time, in a roleplay until every player has finished or left, and never in Hard.
 - <!-- private -->Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). <!-- /private -->In a roleplay, admins still get "End for all", except in Hard and in two-person bot sessions.
 - With no goals the header still opens the actions, so nobody is stranded.
 - A discussion uses the same header, with its questions as the goals.
 
 ## Voice and emoji tips
 
-- After three typed messages and no voice message, a closable line above the message box tells a Pro learner voice earns more XP, else points to word emojis. Without Pro, neither earns XP.
+- After three typed messages, a closable line above the message box gives a Pro learner a tip: voice earns more XP or, once they use voice, give words an emoji. Without Pro, neither earns XP.
 - One tip per session and per day, hidden while typing or recording, until that mode is used three times.
 
 ## The summary
