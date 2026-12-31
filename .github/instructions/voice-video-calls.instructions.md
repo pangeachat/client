@@ -14,11 +14,11 @@ Two learners in a direct chat can talk by voice or video, and each person's spee
 
 1. The call button is greyed until the other person has joined the chat.
 2. A call rings the other person's devices, even a locked phone; unanswered, it becomes "Missed call".
+3. Leaving the chat mid-call keeps the call, as a floating tile.
+4. Afterwards the chat shows one card and a transcript that reads like the chat.
 <!-- private -->
-3. Calls are recorded and saved for learning; the privacy policy says so, and the call screen shows no notice.
+5. Calls are recorded and saved for learning; the privacy policy says so, and the call screen shows no notice.
 <!-- /private -->
-4. Leaving the chat mid-call keeps the call, as a floating tile.
-5. Afterwards the chat shows one card and a transcript that reads like the chat.
 
 ## Decisions
 

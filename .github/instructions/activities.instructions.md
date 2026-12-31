@@ -13,7 +13,7 @@ How learners find and start activities, and the record they leave. What an activ
 ## The experience
 
 1. A card on the map or in a course shows an activity's basics and first media item; opening it shows the whole activity on its start page.
-2. In a course, the learner's own unfinished sessions come first, then open sessions, then activities to start. On the map, open sessions come first, then the learner's own.
+2. In a course, the learner's own unfinished sessions come first, then open sessions, then activities to start. On the map, open sessions usually come first, then the learner's own.
 3. The learner starts a new session or joins an open one. Joining, they pick a role and wait for the session to fill. Starting, they pick a role, then find players: ping the course, invite someone, or play with the bot. A [discussion](#discussions) offers one Join instead, to a room the server picks.
 4. After finishing, the learner is prompted to rate the activity and optionally comment, which affects its ranking for everyone.
 5. Once it ends, it leaves Chats, and the Can-Dos page keeps the record.
