@@ -11,12 +11,11 @@ extension SupportEventExtension on Event {
   bool get isFromSupport =>
       room.isSupportDM && senderId == Environment.supportUserId;
 
-  /// Whether the support bot can be asked for another answer in place of this
-  /// one: it wrote it, and did not hand the chat to the team with it.
-  bool get isRedoableSupportAnswer =>
-      isFromSupport &&
-      content[SupportEventKeys.supportBot] == true &&
-      !content.containsKey(SupportEventKeys.escalated);
+  /// Of a message [isFromSupport]: the bot wrote it, not a person on the team.
+  bool get isBySupportBot => content[SupportEventKeys.supportBot] == true;
+
+  /// Of a message [isFromSupport]: it handed the chat to the team.
+  bool get isSupportHandover => content[SupportEventKeys.escalated] == true;
 
   /// The app path of the screen this answer offers, or null. Followed only on
   /// a message [isFromSupport]: some paths do more than open a page (a

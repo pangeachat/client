@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/support/support_event_extension.dart';
+import 'package:fluffychat/features/support/support_quiet_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 
 extension RedoableAnswerExtension on Timeline {
@@ -24,8 +25,13 @@ extension RedoableAnswerExtension on Timeline {
         latest.hasAggregatedEvents(this, RelationshipTypes.edit)) {
       return null;
     }
-    // A person on the team can write as Support too.
-    if (latest.isFromSupport && !latest.isRedoableSupportAnswer) return null;
+    // The server ignores a request in any of these cases, with no answer.
+    if (latest.isFromSupport &&
+        (!latest.isBySupportBot ||
+            latest.isSupportHandover ||
+            isSupportBotQuiet)) {
+      return null;
+    }
     return latest.eventId;
   }
 }

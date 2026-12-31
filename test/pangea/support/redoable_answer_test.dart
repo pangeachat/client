@@ -74,14 +74,13 @@ void main() {
     String senderId, {
     String roomId = supportChatId,
     Map<String, Object?> extra = const {},
-    Map<String, Object?>? unsigned,
+    int hoursAgo = 0,
   }) => Event(
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': 'Words $id', ...extra},
     senderId: senderId,
     eventId: id,
-    originServerTs: DateTime.now(),
-    unsigned: unsigned,
+    originServerTs: DateTime.now().subtract(Duration(hours: hoursAgo)),
     room: client.getRoomById(roomId)!,
   );
 
@@ -114,16 +113,65 @@ void main() {
     );
   });
 
-  test('nothing once the bot handed the chat to the team', () {
+  const handover = {...byBot, SupportEventKeys.escalated: true};
+
+  test('nothing from a handover until a day of silence, nor for it', () {
     expect(
       redoable([
-        message(
-          r'$bot',
-          supportId,
-          extra: {...byBot, SupportEventKeys.escalated: true},
-        ),
+        message(r'$bot', supportId, extra: byBot),
+        message(r'$handover', supportId, extra: handover, hoursAgo: 23),
       ]),
       isNull,
+    );
+    expect(
+      redoable([
+        message(r'$bot', supportId, extra: byBot),
+        message(r'$handover', supportId, extra: handover, hoursAgo: 25),
+      ]),
+      r'$bot',
+    );
+    expect(
+      redoable([
+        message(r'$handover', supportId, extra: handover, hoursAgo: 25),
+      ]),
+      isNull,
+    );
+  });
+
+  test('nothing after a person wrote, until a day of silence', () {
+    // The user's own messages keep the chat from being silent.
+    expect(
+      redoable([
+        message(r'$bot', supportId, extra: byBot),
+        message(r'$user', client.userID!, hoursAgo: 20),
+        message(r'$person', supportId, hoursAgo: 40),
+      ]),
+      isNull,
+    );
+    expect(
+      redoable([
+        message(r'$bot', supportId, extra: byBot),
+        message(r'$user', client.userID!, hoursAgo: 1),
+        message(r'$person', supportId, hoursAgo: 26),
+      ]),
+      r'$bot',
+    );
+    // The silence can also be the one since the last message.
+    expect(
+      redoable([
+        message(r'$bot', supportId, extra: byBot, hoursAgo: 25),
+        message(r'$person', supportId, hoursAgo: 26),
+      ]),
+      r'$bot',
+    );
+  });
+
+  test('a removed message of a person does not count', () {
+    final removed = message(r'$person', supportId, hoursAgo: 1);
+    removed.setRedactionEvent(message(r'$removal', supportId));
+    expect(
+      redoable([message(r'$bot', supportId, extra: byBot), removed]),
+      r'$bot',
     );
   });
 
