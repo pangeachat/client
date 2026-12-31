@@ -9,7 +9,9 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot/widgets/bot_settings_language_icon.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -21,7 +23,14 @@ class ActivityParticipantIndicator extends StatelessWidget {
   final User? user;
   final Room? room;
 
+  /// Picks this card. Null when the card isn't on offer (a taken seat, or one
+  /// whose holder is still being read): it is then no keyboard stop, and a
+  /// click opens [user]'s menu if the seat has one.
   final VoidCallback? onTap;
+
+  /// This card's id in the [RovingFocusGroup] around it, or null when it is a
+  /// Tab stop of its own. Read only while [onTap] is set.
+  final String? rovingId;
   final bool selected;
   final bool selectable;
   final bool shimmer;
@@ -55,6 +64,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
     this.selectable = true,
     this.shimmer = false,
     this.onTap,
+    this.rovingId,
     this.opacity = 1.0,
     this.padding,
     this.borderRadius,
@@ -164,7 +174,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
     final theme = Theme.of(context);
     final borderRadius = this.borderRadius ?? BorderRadius.circular(8.0);
 
-    final avatar = userId == null
+    final profileAvatar = userId == null
         ? CircleAvatar(
             radius: _avatarSize / 2,
             backgroundColor: theme.colorScheme.primaryContainer,
@@ -185,15 +195,116 @@ class ActivityParticipantIndicator extends StatelessWidget {
                 : null,
           );
 
-    final onTap =
-        this.onTap ??
-        (user != null
-            ? () => showMemberActionsPopupMenu(
-                context: context,
-                user: user!,
-                room: room,
-              )
-            : null);
+    final pick = onTap;
+    final rovingId = this.rovingId;
+    // The name line says who holds the seat, after the role. Read from the
+    // avatar too, it would come first and twice.
+    final avatar = ExcludeSemantics(
+      excluding: pick != null && goals == null,
+      child: profileAvatar,
+    );
+    final openMenu = pick == null && user != null
+        ? () => showMemberActionsPopupMenu(
+            context: context,
+            user: user!,
+            room: room,
+          )
+        : null;
+
+    // Innermost, or the tap target's own cursor, plain on desktop, wins.
+    final card = MouseRegion(
+      cursor: pick != null || openMenu != null
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      child: AbsorbPointer(
+        absorbing: !selectable,
+        child: HoverBuilder(
+          builder: (context, hovered) => Opacity(
+            opacity: opacity,
+            child: PulsingGlow(
+              // Hover deliberately doesn't gate this. Flipping `enabled`
+              // off stops the glow, so un-hovering left one card pulsing
+              // against its neighbours (#9220).
+              enabled: shimmer,
+              // Picking a role is the only thing this page waits on, so
+              // the cards pulse until one is picked (#10003).
+              continuous: true,
+              borderRadius: borderRadius,
+              child: Container(
+                alignment: nameUnderAvatar
+                    ? Alignment.topCenter
+                    : Alignment.center,
+                padding: padding ?? _defaultPadding,
+                decoration: BoxDecoration(
+                  borderRadius: borderRadius,
+                  color: (hovered || selected) && selectable
+                      ? theme.colorScheme.surfaceContainerHighest
+                      : theme.colorScheme.surfaceContainerLow,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(25),
+                      blurRadius: 4.0,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                constraints: nameUnderAvatar
+                    ? BoxConstraints(minHeight: minHeight)
+                    : const BoxConstraints.tightFor(height: 125.0),
+                child: nameUnderAvatar
+                    ? _underAvatar(context, avatar)
+                    : goals != null
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Text(
+                            name,
+                            style: const TextStyle(fontSize: 12.0),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                          ),
+                          avatar,
+                          ActivityStarRow(
+                            total: goals!.length,
+                            earned: goals!
+                                .where(
+                                  (g) =>
+                                      completedGoalIds?.contains(g.id) ?? false,
+                                )
+                                .length,
+                            iconSize: _goalIconSize,
+                          ),
+                        ],
+                      )
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            name,
+                            style: const TextStyle(fontSize: 12.0),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                          ),
+                          avatar,
+                          UserProfileName(
+                            userId: userId,
+                            fallback: L10n.of(context).openRoleLabel,
+                            style: const TextStyle(fontSize: 12.0),
+                            colorize: true,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
 
     // The card is solid, so a click anywhere on it stays on it. On web with
     // the semantics tree on, clicks go to the semantics DOM, where a card with
@@ -203,103 +314,22 @@ class ActivityParticipantIndicator extends StatelessWidget {
     return Semantics(
       container: true,
       hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
-      child: MouseRegion(
-        cursor: onTap != null
-            ? SystemMouseCursors.click
-            : SystemMouseCursors.basic,
-        child: GestureDetector(
-          onTap: onTap,
-          child: AbsorbPointer(
-            absorbing: !selectable,
-            child: HoverBuilder(
-              builder: (context, hovered) => Opacity(
-                opacity: opacity,
-                child: PulsingGlow(
-                  // Hover deliberately doesn't gate this. Flipping `enabled`
-                  // off stops the glow, so un-hovering left one card pulsing
-                  // against its neighbours (#9220).
-                  enabled: shimmer,
-                  // Picking a role is the only thing this page waits on, so
-                  // the cards pulse until one is picked (#10003).
-                  continuous: true,
-                  borderRadius: borderRadius,
-                  child: Container(
-                    alignment: nameUnderAvatar
-                        ? Alignment.topCenter
-                        : Alignment.center,
-                    padding: padding ?? _defaultPadding,
-                    decoration: BoxDecoration(
-                      borderRadius: borderRadius,
-                      color: (hovered || selected) && selectable
-                          ? theme.colorScheme.surfaceContainerHighest
-                          : theme.colorScheme.surfaceContainerLow,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withAlpha(25),
-                          blurRadius: 4.0,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    constraints: nameUnderAvatar
-                        ? BoxConstraints(minHeight: minHeight)
-                        : const BoxConstraints.tightFor(height: 125.0),
-                    child: nameUnderAvatar
-                        ? _underAvatar(context, avatar)
-                        : goals != null
-                        ? Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Text(
-                                name,
-                                style: const TextStyle(fontSize: 12.0),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                              ),
-                              avatar,
-                              ActivityStarRow(
-                                total: goals!.length,
-                                earned: goals!
-                                    .where(
-                                      (g) =>
-                                          completedGoalIds?.contains(g.id) ??
-                                          false,
-                                    )
-                                    .length,
-                                iconSize: _goalIconSize,
-                              ),
-                            ],
-                          )
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                name,
-                                style: const TextStyle(fontSize: 12.0),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                              ),
-                              avatar,
-                              UserProfileName(
-                                userId: userId,
-                                fallback: L10n.of(context).openRoleLabel,
-                                style: const TextStyle(fontSize: 12.0),
-                                colorize: true,
-                                textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                  ),
-                ),
+      child: pick != null
+          // Not on the node above: that one takes clicks and never merges
+          // with what is in it, so it would be a second, nameless button.
+          ? Semantics(
+              button: true,
+              selected: selected,
+              child: FocusRingTapTarget(
+                onTap: pick,
+                focusNode: rovingId == null
+                    ? null
+                    : RovingFocusGroup.nodeOf(context, rovingId),
+                shape: RoundedRectangleBorder(borderRadius: borderRadius),
+                child: card,
               ),
-            ),
-          ),
-        ),
-      ),
+            )
+          : GestureDetector(onTap: openMenu, child: card),
     );
   }
 }

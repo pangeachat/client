@@ -16,6 +16,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_response_
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
@@ -376,18 +377,26 @@ class ActivityParticipantSummaries extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (view.cards.length > 1)
-          Wrap(
-            spacing: 8.0,
-            runSpacing: 8.0,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final card in view.cards)
-                _ParticipantPickerTile(
-                  userId: card.userId,
-                  activityController: activityController,
-                  selected: card.userId == selected.userId,
-                ),
-            ],
+          // One Tab stop, with the arrow keys moving between the learners.
+          RovingFocusGroup(
+            ids: [for (final card in view.cards) card.userId],
+            selectedId: selected.userId,
+            child: Wrap(
+              spacing: 8.0,
+              runSpacing: 8.0,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final card in view.cards)
+                  _ParticipantPickerTile(
+                    // A learner who finishes later can be listed before the
+                    // others; the focus stays on the learner it was on.
+                    key: ValueKey(card.userId),
+                    userId: card.userId,
+                    activityController: activityController,
+                    selected: card.userId == selected.userId,
+                  ),
+              ],
+            ),
           ),
         // The goal header steps aside once the summary lands, so the stars
         // come along with it (#8289) — and they follow the picker, so a
@@ -426,6 +435,7 @@ class _ParticipantPickerTile extends StatelessWidget {
   final bool selected;
 
   const _ParticipantPickerTile({
+    super.key,
     required this.userId,
     required this.activityController,
     required this.selected,
@@ -456,6 +466,7 @@ class _ParticipantPickerTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(4),
         selected: selected,
         onTap: () => activityController.highlightRole(role),
+        rovingId: userId,
         room: room,
       ),
     );
