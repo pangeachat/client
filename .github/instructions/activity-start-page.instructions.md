@@ -42,7 +42,7 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 
 ### Open sessions
 
-- Listed above the buttons at full, with each open role and when members were last online, most recent first. Played roles go unmarked: activities are replayable.
+- Listed above the buttons at full, with each open role and when members were last online, most recent first. Played roles go unmarked in this list: activities are replayable.
 - Play with others joins one (a course ping's, else the most recently active) instead of opening its own, so partners meet. If the seat is gone it tries the next, up to three, so simultaneous tappers pair up, then starts a new session.
 - One open role is taken at once; several keep the picker. Backing out of a viewed session with the page's back arrow leaves it, so looking joins nobody.
 - A quiet Start my own keeps joining the default.
