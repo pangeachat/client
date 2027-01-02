@@ -68,6 +68,9 @@ class ImageByUrl extends StatelessWidget {
                       width: width,
                       height: width,
                       fit: fit,
+                      // The package defaults to `low`, which skips pixels when
+                      // a full-size picture is shrunk to an avatar.
+                      filterQuality: FilterQuality.medium,
                       imageUrl: imageUrl.toString(),
                       placeholder: (context, url) => Shimmer.fromColors(
                         baseColor: Theme.of(
