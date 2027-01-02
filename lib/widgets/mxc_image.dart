@@ -189,9 +189,9 @@ class _MxcImageState extends State<MxcImage> {
                 semanticLabel: widget.semanticLabel,
                 excludeFromSemantics: widget.excludeFromSemantics,
                 // Pangea#
-                filterQuality: widget.isThumbnail
-                    ? FilterQuality.low
-                    : FilterQuality.medium,
+                // Thumbnails too: the server often returns one several times
+                // larger than asked, and `low` skips pixels when shrinking it.
+                filterQuality: FilterQuality.medium,
                 errorBuilder: (context, e, s) {
                   Logs().d('Unable to render mxc image', e, s);
                   return SizedBox(
